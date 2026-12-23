@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AW-HE20 camera menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#26282b;color:#f2f4f4;font:16px/1.45 Barlow,Arial,sans-serif;padding:12px}
+canvas{display:block;width:100%;height:auto;border:4px solid #050506;border-radius:5px;touch-action:manipulation;cursor:pointer}
+#b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;min-width:48px;padding:6px 14px;border:1px solid #6b7779;border-radius:4px;background:#17181b;color:#f2f4f4;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:#86d3d1}button:focus-visible{outline:3px solid #86d3d1;outline-offset:1px}button[aria-pressed=true]{background:#86d3d1;color:#111}
+#s{min-height:5.6em;margin:12px 0 0;max-width:70ch}#s b{display:block}
+</style></head><body><canvas width="1280" height="720" role="img" aria-label="Camera menu on the monitor. The text below the buttons says what is selected."></canvas><div id="b" role="group" aria-label="Buttons of the wireless remote control"></div><p id="s" aria-live="polite"></p>
+<script>window.UE20_HE=1</script><script src="menus.js"></script><script src="sim.js"></script></body></html>

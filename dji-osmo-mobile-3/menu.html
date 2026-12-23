@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DJI Osmo Mobile 3 practice panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#s{position:relative;max-width:420px;margin:0 auto;aspect-ratio:4;background:#4a4c4e;border-radius:14px}#s canvas{width:100%;height:100%;display:block}
+#v{position:relative;max-width:760px;margin:0 auto;aspect-ratio:1000/563}#v canvas{width:100%;height:100%;display:block}#v button{position:absolute;padding:0;border:0;border-radius:4px;background:none}#v button:hover{box-shadow:0 0 0 2px #86d3d1}#v button[aria-pressed=true]{box-shadow:0 0 0 3px #ff5a5f}[hidden]{display:none!important}
+#t{text-align:center;margin:8px 0 0;font-size:14px;color:#b9c5c5}.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600;text-align:left}.b button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0}#p small{color:#b9c5c5;font-size:14px}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+</style></head><body><div id="w">
+<div id="s"><canvas width="1200" height="300" role="img" aria-label="Status light, with the three battery lights next to it"></canvas></div>
+<div id="v" hidden><canvas width="1500" height="845" role="img" aria-label="Camera view of the DJI Mimo app, as drawn in the manual"></canvas></div><p id="t"></p>
+<div class="b" id="c" role="group" aria-label="Choose a part"></div><div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),all=MENUS.tabs.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x]));
+/* the connection is unknown until you choose it: the manual gives no start value. The settings on p. 12 name the follow modes; the panel shows on or off only */
+const st={on:false,sys:'',mode:'',t:0};let tab=0,item=null,note='';
+const SYS={nobt:['yellow',0],bt:['green',0],standby:['yellow',1],fw:['alt',0],error:['red',0]};
+const HOT=OM3_UI.hot;$('#v').insertAdjacentHTML('beforeend',HOT.map(h=>`<button data-i="${h[0]}" aria-label="${esc(by[h[0]].n)}" title="${esc(by[h[0]].n)}" style="left:${h[1]}%;top:${h[2]}%;width:${h[3]}%;height:${h[4]}%"></button>`).join(''));
+function power(v){st.on=v;st.sys='';st.mode=v?'follow':''}
+function pick(id){const x=by[id];if(!x)return;tab=x.ti;item=id;note='';if(MENUS.tabs[tab].view)return;
+ if(x.need=='on'&&!st.on){power(true);note='The gimbal was off, so it is turned on first.'}
+ if(x.need=='off'&&st.on){power(false);note='The gimbal was on, so it is turned off first.'}
+ if(st.sys=='standby'&&id!='m-standby'){st.sys='';note='The gimbal wakes from standby.'}
+ if(x.pick&&!st.on)power(true);
+ const s=x.set||{};if('on' in s)power(s.on);if(s.mode)st.mode=s.mode;if(s.sys)st.sys=s.sys}
+function draw(){const T=MENUS.tabs[tab],q=SYS[st.sys]||['',0],s={on:st.on,sys:q[0],pulse:!!q[1],t:st.t};
+ OM3_UI.panel($('#s canvas').getContext('2d'),1200,300,s);$('#s').hidden=!!T.view;$('#v').hidden=!T.view;if(T.view)OM3_UI.view($('#v canvas').getContext('2d'),1500,845);parent.postMessage({sim:{h:$('#w').offsetHeight,state:s}},'*')}
+const vals=(k,v)=>`<div class="b">${v.map(([i,n])=>`<button data-k="${k}" data-v="${i}" aria-pressed="${st[k]==i}">${esc(n)}</button>`).join('')}</div>`;
+function ui(){const x=by[item],T=MENUS.tabs[tab],h0=T.hot||item;
+ document.querySelectorAll('#v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==h0));
+ $('#t').textContent=T.view?'Camera view of the DJI Mimo app, redrawn from page 11. The picture behind it is left out.':st.sys=='standby'?'Standby.':st.on?'On.':'Off.';
+ $('#c').innerHTML=MENUS.tabs.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==tab}">${esc(t.n)}</button>`).join('');
+ const L=`<h2>${esc(T.n)}</h2><div class="l b">${T.items.map(q=>`<button data-i="${q.id}" aria-pressed="${q.id==item}">${esc(q.n)}</button>`).join('')}</div>`,I=x?`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.</small>${note?`<p><b>${esc(note)}</b></p>`:''}<p>${esc(x.what)}</p>${x.opts?`<p>${T.hot?'Choices: ':''}${esc(x.opts)}.</p>`:''}${x.pick?vals(x.pick,x.vals):''}`:'';
+ $('#p').innerHTML=T.view?I+L:L+I;draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){tab=+b.dataset.t;item=null;note=''}else if(b.dataset.i)pick(b.dataset.i);else{st[b.dataset.k]=b.dataset.v;}ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;pick(g.go||g.act);ui()});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!calm)setInterval(()=>{if(st.on&&(SYS[st.sys]?.[1]||st.sys=='fw')){st.t++;draw()}},320);
+new ResizeObserver(draw).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>

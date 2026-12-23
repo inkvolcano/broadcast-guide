@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ATEM LCD menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--warn:light-dark(#b4101b,#ff7a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}#dev{background:#1b1d20;border-radius:8px;padding:14px;display:grid;gap:10px}
+canvas{display:block;width:100%;height:auto;border-radius:5px;background:#000}
+button{font:600 14px/1.1 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:5px;cursor:pointer;touch-action:manipulation;padding:3px;color:#eef1f2;background:#363b40;user-select:none;-webkit-user-select:none;white-space:pre-line}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}button.on{background:#e9ecec;color:#14181a}button:disabled{opacity:.35;cursor:default}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.r3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.kn{display:grid;grid-template-columns:1fr 1fr;gap:3px}.kn button:first-child{border-radius:22px 4px 4px 22px}.kn button:nth-child(2){border-radius:4px 22px 22px 4px}.kn button{font-size:18px}
+.soft button{min-height:36px;position:relative}.soft button::after{content:"";display:block;width:34%;height:4px;background:currentColor;border-radius:2px;margin:auto}
+.keys{display:grid;grid-template-columns:5fr 3fr;gap:14px;margin-top:4px}.sys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.sys button,.pad button{font-size:11.5px;padding:2px;overflow-wrap:anywhere}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:118px}#say b{font-size:18px}#say p{margin:2px 0}#say .m{color:var(--mut)}#say .x{color:var(--warn)}#say a{color:inherit;font-weight:600}
+@media(max-width:520px){.keys{grid-template-columns:1fr}.sys button{font-size:10px;padding:1px;letter-spacing:-.02em}}
+</style></head><body><div id="w"><div id="dev"></div><div id="say" aria-live="polite"></div></div>
+<script src="menus.js"></script>
+<script>{
+try{const r=parent.document.documentElement,f=()=>{const t=r.dataset.theme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};f();new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+const $=i=>document.getElementById(i),id=ATEMMENU.copy(location.hash.slice(1).split('/')[0])?location.hash.slice(1).split('/')[0]:'con-2me-4k',D=ATEMMENU.get(id),S=ATEMMENU.start(id),url=ATEMMENU.url(id),list=D.kind=='list',B=(a,t,l)=>`<button data-a="${a}"${l?` aria-label="${l}"`:''}>${t}</button>`;
+$('dev').innerHTML=list?`<canvas id="lcd" width="960" height="720" role="img"></canvas><div class="r3"><div class="kn">${B('dial:-1','◀','Turn the knob left')}${B('dial:1','▶','Turn the knob right')}</div>${B('menu','MENU')}${B('set','SET')}</div>`
+ :`<div class="r4 soft">${[0,1,2,3].map(i=>B('soft:'+i,'','Soft button '+(i+1))).join('')}</div><canvas id="lcd" width="1100" height="${D.cam?725:620}" role="img"></canvas><div class="r4">${[0,1,2,3].map(i=>`<div class="kn">${B(`kn:${i}:-1`,'◀',`Knob ${i+1} left`)}${B(`kn:${i}:1`,'▶',`Knob ${i+1} right`)}</div>`).join('')}</div>${D.cam?'':`<div class="r4">${[0,1,2,3].map(i=>B('push:'+i,'Press knob')).join('')}</div><div class="keys"><div class="sys">${D.keys.flat().map(k=>{const [a,l]=k.split(':');return l?B(a=='prev'||a=='next'?a:'scr:'+a,l,a=='prev'?'Previous page':a=='next'?'Next page':''):'<span></span>'}).join('')}</div><div class="pad">${['1','2','3','4','5','6','7','8','9','ENTER','0','RESET'].map(k=>B('pad:'+k,k)).join('')}</div></div>`}`;
+const c=$('lcd'),g=c.getContext('2d'),esc=s=>String(s).replace(/[&<>"]/g,m=>`&#${m.charCodeAt()};`);
+function show(){const v=S.view(),q=S.cur();ATEMMENU.draw(g,c.width,c.height,v);
+ c.setAttribute('aria-label','LCD: '+(v.t=='page'?(v.home?'Home, '+v.home.join(' '):v.title)+'. '+v.kn.filter(Boolean).map(k=>k.n+' '+k.v).join(', '):v.t=='menu'?v.title+'. '+v.rows.items.filter(r=>r.n).map(r=>(r.sel?'selected: ':'')+r.n+' '+(r.v||'')).join(', '):v.t=='none'?v.title+'. '+v.txt:v.t=='ip'?v.title+' '+v.o.join('.'):v.label));
+ $('say').innerHTML=`<b>${esc(ATEMMENU.up(q.n))}</b><p>${esc(q.w)}</p>${q.warn?`<p class="x">Watch out: ${esc(q.warn)}</p>`:''}${q.how?`<p class="m">${esc(q.how)}</p>`:''}<p class="m">Manual ${[].concat(q.p).map(p=>`<a href="${url}#page=${p}" target="_blank" rel="noopener">p. ${p}</a>`).join(', ')}</p>`;
+ if(!list){document.querySelectorAll('[data-a^="scr:"]').forEach(b=>b.classList.toggle('on',b.dataset.a=='scr:'+S.s));[0,1,2,3].forEach(i=>{const on=!!(v.tabs?v.tabs[i]:v.soft[i]),k=v.kn?.[i];document.querySelector(`[data-a="soft:${i}"]`).disabled=!on;document.querySelectorAll(`[data-a^="kn:${i}:"],[data-a="push:${i}"]`).forEach(b=>b.disabled=!k)})}
+ parent.postMessage({sim:{h:document.documentElement.offsetHeight,state:{scr:v}}},'*')}
+let hold;const act=a=>{S.act(a);show()};
+/* holding a knob button keeps turning it, faster after a while */
+document.addEventListener('pointerdown',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a||!/^(dial|kn)/.test(a))return;let n=0;const step=()=>{n++;for(let i=0;i<(n>25?10:n>12?4:1);i++)S.act(a);show();hold=setTimeout(step,110)};hold=setTimeout(step,420)});
+for(const t of ['pointerup','pointercancel','pointerleave','blur'])addEventListener(t,()=>clearTimeout(hold));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a)});
+c.addEventListener('wheel',e=>{if(!list)return;e.preventDefault();act('dial:'+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener('keydown',e=>{if(!list||e.target.closest('button,a'))return;const a={ArrowDown:'dial:1',ArrowUp:'dial:-1',ArrowRight:'dial:1',ArrowLeft:'dial:-1',Enter:'set',Escape:'menu'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{const m=e.data?.guide;if(!m)return;if(m.go!=null)S.go(m.go);if(m.act)S.act(m.act);show()});
+addEventListener('resize',show);(document.fonts?.load?Promise.all([document.fonts.load('600 16px Barlow'),document.fonts.load('400 16px Barlow')]):Promise.resolve()).then(show,show);show()
+}</script></body></html>

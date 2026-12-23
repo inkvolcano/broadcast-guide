@@ -1,0 +1,103 @@
+/* Practice copy of the two menus of the KAIROS control panels. Screens and texts are in menus.js. */
+(()=>{
+const $=q=>document.querySelector(q),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const small=/c2/.test(location.search+location.hash);if(small)document.body.classList.add('c2');
+const I={core:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9M12 12l8-4.5M12 12L4 7.500"/>',gears:'<circle cx="9" cy="9" r="4"/><circle cx="9" cy="9" r="1"/><circle cx="17" cy="17" r="3"/><path d="M9 3v2M9 13v2M3 9h2M13 9h2M17 12.500v1.500M17 20v1.500M12.500 17H14M20 17h1.500"/>',net:'<circle cx="11" cy="11" r="8"/><path d="M3 11h16M11 3c5 5 5 11 0 16M11 3c-5 5-5 11 0 16"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',ok:'<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M7.500 12l3 3 6-6" stroke="#fff"/>',no:'<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M8.500 8.500l7 7M15.500 8.500l-7 7" stroke="#fff"/>',bs:'<path d="M8 5h13v14H8L2 12z"/><path d="M11 9l6 6M17 9l-6 6"/>',fader:'<path d="M12 3v13M6 18h12"/>',joy:'<path d="M12 9v7M5 20h14v-4H5z"/><circle cx="12" cy="6" r="3"/>',reboot:'<path d="M12 3v8M7 6a8 8 0 1 0 10 0"/>',restart:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2"/>',user:'<rect x="4" y="3" width="16" height="18"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-5 9-5 10 0"/>',info:'<path d="M12 11v8M10 19h4M10.500 11H12"/><circle cx="12" cy="6" r="1"/>',contr:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>',font:'<path d="M3 5h12M9 5v14M14 11h8M18 11v8"/>',saver:'<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 17l4-6 3 3 2-3 2 6z"/>',time:'<circle cx="12" cy="13" r="8"/><path d="M12 8v5h4M4 3v5h5"/>',mac:'<path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8"/>',rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',del:'<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M8 12h8" stroke="#000"/>',add:'<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M8 12h8M12 8v8" stroke="#000"/>',snap:'<path d="M12 3l9 9-9 9-9-9zM12 9l3 3-3 3-3-3z"/>',begin:'<path d="M5 5v14M19 5L8 12l11 7z" fill="currentColor"/>',end:'<path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/>',stepb:'<path d="M17 5v14M21 5v14M13 5L3 12l10 7z"/>',stepf:'<path d="M3 5v14M7 5v14M11 5l10 7-10 7z"/>',loop:'<path d="M4 12a5 5 0 0 1 5-5h9M15 4l3 3-3 3M20 12a5 5 0 0 1-5 5H6M9 14l-3 3 3 3"/>',rev:'<path d="M18 5L6 12l12 7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',play:'<path d="M6 5l12 7-12 7z" fill="currentColor"/>'};
+const svg=n=>I[n]?`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`:'',B=(h,a,c='',x='')=>`<button data-a="${esc(a)}" class="${c}"${x}>${h}</button>`;
+/* start values: those in the pictures of the manual */
+const s={v:{server:'192.168.40.50',ext:'192.168.30.15',ip:'0.0.0.0',mask:'0.0.0.0',gate:'0.0.0.0',dns:'0.0.0.0',bright:'100',profile:'Profile 1',font:'Auto',contrast:'Mid',saver:'10 Min.',dur:'50',dur1:'15',webapi:'On',easyip:'Off',auth:'Basic',code:''},con:1,xcon:1,
+ scr:'home',mode:'Menu',e:null,ch:null,back:'home',hold:0,sec:'Panel',mac:{Global:[...KC_MAC.Global],Scene:[...KC_MAC.Scene],Panel:[...KC_MAC.Panel]},rec:0,snap:['SNP1','SNP2'],dev:0,vt:['Pause','Play'],vl:[0,1],
+ pg:1,arr:0,ed:null,ex:'',cur:0,cat:0,up:0,cal:null,code:'',key:null};
+let msg='',tm=0;const say=(t,p,b)=>{msg=`${b?`<b>${esc(b)}</b>`:''}${esc(t)}${p?` Page ${[].concat(p).join(', ')}.`:''}`};
+const isTD=()=>small;
+/* ----- numeric keypad ----- */
+const open=(id)=>{const S=KC_PAD[id];s.scr=id;s.e=null;s.ch=S.ch?s.v[S.ch]:null;s.hold=0;s.key=null};
+const pad=()=>KC_PAD[s.scr];
+const keys=()=>{const S=pad();if(s.scr=='macro'){const o={},l=s.mac[s.sec];l.slice(0,10).forEach((n,i)=>o[i<9?i:10]=[n,'mac','mc:'+i]);o[9]=['Delete','del','hold',null,null,s.hold];o[11]=['Record','rec','rec'];return o}
+ if(s.scr=='tl'){const o={};s.snap.slice(0,10).forEach((n,i)=>o[i<9?i:10]=[n,'snap','sn:'+i]);o[9]=['Delete','del','hold',null,null,s.hold];o[11]=['Store','add','store'];return o}return S.k};
+const DEV=[['CP1','00:00:00:00','Kairos Solution Tutorial'],['RAM1','00:00:05:21','BGD-LOOP']];
+const title=()=>{const S=pad();if(S.t=='core')return s.con?`Connected to<br>${esc(s.v.server)}`:'Disconnected';if(S.t=='macro')return s.sec+' Macros<br>1-10';if(S.t=='vtr')return DEV[s.dev].map(esc).join('<br>');
+ const v=S.v?(s.e??(s.scr=='bright'||s.scr=='dur'||s.scr=='dur1'?s.v[S.v]:'')):'';const t=S.t.split('|').map(esc).join('<br>');return t+(S.v?'<br>'+(S.v=='code'?'•'.repeat(v.length):esc(v))+(s.scr=='bright'?' %<br>(0-100%)':''):'')};
+const ip4=v=>/^(\d{1,3})(\.\d{1,3}){3}$/.test(v)&&v.split('.').every(n=>+n<256);
+function padAct(a){const [c,...r]=a.split(':'),x=r.join(':'),S=pad();
+ if(a=='mode'||c=='mode'){s.mode=x;s.rec=0;open({Macro:'macro',VTR:'vtr',TL:'tl',Menu:'home'}[x]);say({Macro:'The keypad now recalls and records macros.',VTR:'The keypad now works the clip players, RAM players and external devices.',TL:'The keypad now recalls, stores and deletes snapshots of the scene.',Menu:'The keypad now shows the menu of the panel.'}[x],{Macro:197,VTR:198,TL:199,Menu:189}[x],x);return}
+ if(s.scr=='locked'&&!['d','bs','unlock'].includes(c)){say('The panel is locked. Type the code and press Unlock. Switching the panel off and on unlocks it too.',195);return}
+ if(c=='s'){const K=Object.values(S.k).find(k=>k[2]==a);s.back=s.scr;open(x);say(K?.[3]||'',K?.[4]||pad().p,pad().t=='core'?'Menu':pad().t.split('|').join(' '));return}
+ if(c=='m'){say('Holds Connect and Disconnect for a second core. The manual has no picture of these screens, so they are not drawn here.',189,'Extens.');return}
+ if(a=='discon'){s.con=0;say('The connection with the core has ended.',189,'Discon.');return}
+ if(a=='x'){const u=S.up;s.e=null;const n=S.t.split('|').join(' ');if(u=='back')open(s.back||'home');else open(u||'home');say('Closed without a change.',S.p,n);return}
+ if(c=='d'){const max=S.v=='code'?15:S.v=='bright'?3:S.v.startsWith('dur')?4:15,v=s.e??'';if(v.length<max)s.e=v+x;else say(S.v=='code'?'The code can have up to 15 figures.':'No more figures fit here.',S.p);return}
+ if(a=='bs'){s.e=(s.e??String(s.v[S.v]||'')).slice(0,-1);return}
+ if(c=='c'){s.ch=x;say('Press OK to keep it, or the red cross to leave.',S.p,x);return}
+ if(a=='ok'){if(S.ch){s.v[S.ch]=s.ch;const n=s.ch;open(S.up);say(n+' is now in use.',KC_PAD[S.up]?.p&&S.p,S.t);return}
+  if(S.v=='code'){s.code=s.e??'';open('locked');say('The panel is locked now. Type the same code and press Unlock.',195,'Lock');return}
+  if(S.v=='bright'){const n=+(s.e??s.v.bright);if(s.e===''||n>100){say('Type a number from 0 to 100.',193);return}s.v.bright=String(n);open('config');say('The buttons now light at '+n+'%.',193,'Brightness');return}
+  if(S.v.startsWith('dur')){if(s.e!=null&&s.e!==''){s.v[S.v]=String(+s.e);s.e=null;say('The new time is in use. You can try another, or press OK to close.',184,s.v[S.v]+' frames')}else{open(s.back||'home');say('Closed.',184)}return}
+  const v=s.e??'';if(!ip4(v)){say('Type four numbers with points between them, such as 192.168.40.50.',S.p);return}s.v[S.v]=v;if(S.v=='server')s.con=1;const n=S.t;open(S.up);say(S.v=='server'?'The panel connects to '+v+'. It remembers the address and connects by itself after a restart.':v+' is stored.',S.p,n);return}
+ if(a=='unlock'){if((s.e??'')==s.code){open('home');say('The panel is unlocked.',195)}else{s.e='';say('That is not the code you set.',195)}return}
+ if(a=='boot'){const n=s.scr;open('home');s.pg=1;say(n=='reboot'?'The whole panel restarts now.':'Only the software of the panel restarts now.',n=='reboot'?192:193);return}
+ if(c=='cal'){s.cal=x;say('Follow the steps on the upper transition display.',x=='j'?192:191,x=='j'?'Joystick calibration':'Fader calibration');return}
+ if(a=='hold'){s.hold=!s.hold;say(s.hold?'On the panel you keep Delete pressed. Here it stays pressed until you press it again. What you pick now is deleted at once, without a question.':'Delete is released.',s.scr=='tl'?199:198,'Delete');return}
+ if(c=='mc'){const l=s.mac[s.sec],n=l[x];if(s.hold){l.splice(x,1);say(n+' is deleted.',198)}else say('This macro runs now.',197,n);return}
+ if(a=='rec'){if(s.scr=='macro'){s.sec='Panel';open('delay');s.rec=1;s.dl=0;say('The panel records what you do. Press a time to add a pause, and Record again to stop.',197,'Record');return}const l=s.mac.Panel;let n=1;while(l.includes('Rec-'+n))n++;l.push('Rec-'+n);s.rec=0;open('macro');say('Recording has stopped. The new macro is stored under this name. You can rename it in Kairos Creator.',197,'Rec-'+n);return}
+ if(c=='delay'){s.dl=(s.dl||0)+ +x;say('Pause in the macro so far: '+s.dl+' frames. Pressing several times adds up.',197);return}
+ if(c=='sn'){const n=s.snap[x];if(s.hold){s.snap.splice(x,1);say(n+' is deleted.',199)}else say('This snapshot of the scene is recalled.',199,n);return}
+ if(a=='store'){let n=1;while(s.snap.includes('SNP'+n))n++;if(s.snap.length<10)s.snap.push('SNP'+n);say('The scene is stored as a new snapshot.',199,'SNP'+n);return}
+ if(c=='vt'){s.vt[s.dev]=x;say(DEV[s.dev][0]+': '+x+'.',198);return}
+ if(a=='vloop'){s.vl[s.dev]=!s.vl[s.dev];say('Loop is '+(s.vl[s.dev]?'on':'off')+' for '+DEV[s.dev][0]+'.',198);return}
+ if(c=='ar'){if(s.scr=='vtr'){s.dev=(s.dev+ +x+2)%2;say('You now work '+DEV[s.dev][0]+'.',198);return}say(s.scr=='tl'?'Goes to the next or previous ten snapshots. There is one bank in this example.':'Goes to the next or previous ten macros. There is one bank in this example.',S.p);return}
+ if(c=='dial'){const [w,d]=x.split(','),D=+d;if(w=='1'){if(s.scr=='macro'){const L=['Global','Scene','Panel'];s.sec=L[Math.max(0,Math.min(2,L.indexOf(s.sec)+D))];say('The upper dial chooses global, scene or panel macros.',196,s.sec+' Macros')}else if(s.scr=='vtr')padAct('ar:'+d);else if(s.scr=='dur1')say('Here the upper dial goes from the time to the direction and the active elements of the transition. The manual has no picture of those screens.',196);else say('The upper dial does nothing on this screen.',196);return}
+  if(s.scr=='bright'){s.e=String(Math.max(0,Math.min(100,+(s.e||s.v.bright)+D)));say('The lower dial changes the brightness.',193)}else if(S.v&&S.v.startsWith('dur')){s.e=String(Math.max(0,+(s.e||s.v[S.v])+D));say('The lower dial changes the time.',[184,196])}else if(s.scr=='macro'||s.scr=='tl')say('The lower dial goes through the banks. There is one bank in this example.',s.scr=='tl'?199:196);else say('The lower dial does nothing on this screen.',196);return}
+}
+/* ----- transition display ----- */
+const TI=['Mix','MixViaBlack','MixViaWhite','WipeLeft','WipeCircle','Scale','Zoom','PushLeft'],find=id=>{for(const p of [2,3,4]){const r=KC_TD[p].find(r=>r[0]==id);if(r)return [p,r]}};
+const tval=id=>({core:s.con?'Core Connected!\n'+s.v.server:'Core Disconnected!\n0.0.0.0',ext:s.xcon?'Ext. Core Connected!\n'+s.v.ext:'Ext. Core Disconnected!\n0.0.0.0',ver:'Version 2.0.0',host:'Hostname\npanel_os',bright:'Brightness\n'+s.v.bright+'%'}[id]);
+const src={core:'server'},digits=v=>v.split('.').map(n=>n.padStart(3,'0')).join('.');
+function tdAct(a){const [c,...r]=a.split(':'),x=r.join(':');
+ if(a=='touch'){s.arr=1;clearTimeout(tm);tm=setTimeout(()=>{s.arr=0;draw()},3000);say('An arrow appears. It goes away after about 3 seconds.',202,'Transition display');return}
+ if(c=='pg'){s.pg=Math.max(1,Math.min(4,+x));s.arr=0;s.ed=null;say(s.pg==1?'The eight transitions of the scene.':'Press a field to change it.',202,'Page '+s.pg);return}
+ if(c=='o'){const [,q]=find(x),k=q[6];if(s.ed&&s.ed!=x)return;if(k=='net'){if(x=='discore')s.con=0;else s.xcon=0;say(q[7],q[8]);return}if(k=='i'){say(q[7],q[8],q[4]);return}if(k=='cal'){s.cal='f';say('Move all faders as the display asks.',205,'Fader calibration');return}if(k=='boot'){s.cal=x;say(q[7],205);return}
+  if((x=='core'&&s.con)||(x=='ext'&&s.xcon)){say('The manual shows the address field with the core disconnected. Press the globe beside it first.',204);return}
+  s.ed=x;s.cur=0;s.cat=0;s.up=0;s.ex=k=='c'?s.v[x]:k=='n'?s.v.bright.padStart(3,'0'):k=='ip'?digits(x=='core'||x=='ext'?'0.0.0.0':s.v[x]):'';say(q[7],q[8],q[4]=='core'||q[4]=='ext'?'IP-Address':q[4]);return}
+ if(!s.ed)return;const [,q]=find(s.ed),k=q[6];
+ if(a=='no'){s.ed=null;say('Closed without a change.',q[8]);return}
+ if(a=='yes'){const id=s.ed;if(k=='n'){if(+s.ex>100){say('The brightness goes from 0 to 100%.',203);return}s.v.bright=String(+s.ex)}else if(k=='ip'){const v=s.ex.split('.').map(Number).join('.');if(!ip4(v)){say('Each of the four numbers goes up to 255.',204);return}s.v[id=='core'?'server':id]=v;if(id=='core')s.con=1;if(id=='ext')s.xcon=1}else if(k=='c')s.v[id]=s.ex;s.ed=null;say(k=='p'?'The password is stored.':'The new setting is in use.',q[8],q[4]=='core'||q[4]=='ext'?'IP-Address':q[4]);return}
+ if(c=='c'){s.ex=x;say('Press the green tick to keep it.',q[8],x);return}
+ if(c=='n'){if(k=='p'){if(s.ex.length<30)s.ex+=x}else{s.ex=s.ex.slice(0,s.cur)+x+s.ex.slice(s.cur+1);tdMove(1)}return}
+ if(a=='bs'){s.ex=s.ex.slice(0,-1);return}if(a=='cat'){s.cat=(s.cat+1)%4;return}if(a=='shift'){s.up=!s.up;return}
+ if(c=='mv'){if(x=='u'||x=='d'){say('The manual shows this arrow but does not say what it does here.',q[8]);return}const D=x=='r'?1:-1;if(k=='c'){const l=KC_OPT[s.ed];s.ex=l[Math.max(0,Math.min(l.length-1,l.indexOf(s.ex)+D))]}else tdMove(D);return}
+}
+const tdMove=D=>{let c=s.cur+D;if(s.ex[c]=='.')c+=D;if(c>=0&&c<s.ex.length)s.cur=c};
+function act(a){const t=a.startsWith('t!');(t?tdAct:a.startsWith('q!')?calAct:padAct)(a.replace(/^[tq]!/,''));draw()}
+function calAct(a){const c=s.cal;if(a=='no'){s.cal=null;say('The calibration is cancelled. Nothing has changed.',c=='j'?192:191);if(c!='f'&&c!='j'&&c!='f2')say('Cancelled.',205);return}if(c=='f'){s.cal='f2';return}s.cal=null;if(c=='restart'||c=='reboot'){s.pg=1;say(c=='reboot'?'The whole panel restarts now.':'Only the software of the panel restarts now.',205)}else say('The calibration is done.',c=='j'?192:191)}
+/* ----- drawing ----- */
+const st=(c,r,w,h=1)=>` style="left:${c/12*100}%;top:${r/3*100+1}%;width:${w/12*100}%;height:${h/3*100-2}%"`;
+function drawTD(){let h='';
+ if(s.cal){const c=s.cal,T={f:['MOVE ALL FADERS TO MIN/DOWN POSITION','1. '],f2:['MOVE ALL FADERS TO MAX/UP POSITION','2. '],j:['1. Rotate Z axis in Clockwise and counter clockwise direction to Max Limits<br><br>2. Rotate the Joystick Clockwise OR Counter Clockwise in a full circle, 2-3 times to be sure',''],restart:['The Device is going to restart the application now.<br>Do you really want to proceed?',''],reboot:['The Device is going to reboot now.<br>Do you really want to proceed?','']}[c];
+  h=`<div class="full"><div${c[0]=='f'?' style="text-align:center"':''}>${T[1]+T[0]}</div><div class="bs">${B(c=='f'||c=='f2'||c=='j'?'Ok':'OK','q!ok')}${c=='f2'?'':B('Cancel','q!no',c=='f'||c=='j'?'r':'')}</div></div>`}
+ else if(s.pg==1){h=TI.map((n,i)=>`<div class="tr" style="left:${i*12.5}%;top:0;width:12.5%;height:100%;${i>4?'background:none;border:0;grid-template-rows:1fr 3.5fr':''}"><div class="h">${n}</div>${i<5?`<div>${i?'Layer-'+i:'Background'}<br>Black</div><div class="m${i?' o':''}">Mix</div><div>${i?'L'+i:'BgdMix'}</div>`:''}</div>`).join('')+`<button data-a="t!touch" style="inset:0;width:100%;height:100%" aria-label="Touch the transition display"></button>`+(s.arr?B('›','t!pg:2','b c ar',st(11.3,1,.65)+' aria-label="Next page"'):'')}
+ else{const E=s.ed;h=KC_TD[s.pg].map(q=>{const [id,row,c,w,lab,ic,k]=q,on=E==id,dim=E&&!on;let t=tval(id)??lab+(k=='c'||k=='ip'?'\n'+(s.v[id]??''):'');if(on)t=(k=='ip'||k=='n'||k=='p'?(k=='ip'&&(id=='core'||id=='ext')?'IP-Address':lab)+'\n':lab+'\n');
+   let v=esc(t).replace('\n','<br>');if(on)v+=k=='c'?esc(s.ex):k=='p'?esc(s.ex)+'<mark>&nbsp;</mark>':esc(s.ex.slice(0,s.cur))+'<mark>'+esc(s.ex[s.cur]??' ')+'</mark>'+esc(s.ex.slice(s.cur+1));
+   const icn=id=='core'?(s.con?'ok':'net'):id=='ext'?(s.xcon?'ok':'net'):ic;return `<button data-a="t!o:${id}" class="b${on?' sel':''}${dim?' dim':''}${k=='i'?' i':''}${lab==''?' c':''}"${st(c,row,w)}${dim?' disabled':''}${lab==''?` aria-label="${esc(q[7])}"`:''}><i class="${icn=='ok'?'okc':''}">${svg(icn)}</i>${lab==''?'':`<span>${v}</span>`}</button>`}).join('');
+  if(!E)h+=B('‹','t!pg:'+(s.pg-1),'b c ar',st(.03,1,.52)+' aria-label="Previous page"')+(s.pg<4?B('›','t!pg:'+(s.pg+1),'b c ar',st(11.35,1,.6)+' aria-label="Next page"'):'');
+  else{const k=find(E)[1][6],cc=x=>B(x[0],x[1],'b c'+(x[2]||''),x[3]);
+   if(k=='c')h+=KC_OPT[E].map((o,i)=>B(esc(o.replace(' Min.',' Min.')),'t!c:'+o,'b c'+(o==s.ex?' sel':''),st(i+(E=='auth'?1:0),2,.97)+' aria-pressed="'+(o==s.ex)+'"')).join('');else h+=[...(k=='p'?KC_CHARS[s.cat+(s.up?4:0)][1]:'1234567890')].map((o,i)=>B(esc(o),'t!n:'+o,'b c',st(i,2,.97))).join('');
+   h+=B(svg('no'),'t!no','b c no',st(10,0,.97)+' aria-label="Cancel"')+B(svg('ok'),'t!yes','b c ok',st(11,0,.97)+' aria-label="Confirm"');
+   h+=k=='p'?B(KC_CHARS[s.cat+(s.up?4:0)][0],'t!cat','b c',st(10,1,.97)+' aria-label="Other characters"')+B(s.up?'⬆':'⇧','t!shift','b c',st(11,1,.97)+' aria-label="Capitals"')+B(svg('bs'),'t!bs','b c',st(11,2,.97)+' aria-label="Backspace"'):[['▲','u',10,1,'Up'],['▼','d',11,1,'Down'],['◀','l',10,2,'Left'],['▶','r',11,2,'Right']].map(([g,m,c,r,n])=>B(g,'t!mv:'+m,'b c',st(c,r,.97)+` aria-label="${n}"`)).join('')}}
+ $('#td').innerHTML=h}
+function drawPad(){const S=pad(),K=keys();let h=`<div id="hd">${S.x?B(svg('no'),'x','no',' aria-label="Cancel"'):S.a?B('◀','ar:-1','',' aria-label="Previous"'):'<i></i>'}<span>${title()}</span>${S.b?B(svg('bs'),'bs','',' aria-label="Backspace"'):S.a?B('▶','ar:1','',' aria-label="Next"'):'<i></i>'}</div>`;
+ for(let i=0;i<12;i++){const k=K[i];if(!k){h+='<i></i>';continue}let [n,ic,a,,,on]=k;const sel=on||(S.ch&&a=='c:'+s.ch)||(s.scr=='vtr'&&(a=='vt:'+s.vt[s.dev]&&!(s.dev==0&&s.vt[0]=='Pause')||a=='vloop'&&s.vl[s.dev]))||s.key===i;if(a=='ok'&&S.v&&S.v.startsWith('dur')&&s.e)n='Apply';
+  h+=B((n=='Apply'?'':svg(ic))+`<span>${esc(n)}</span>`,a,'k'+(ic?'':' n')+(sel?' sel':'')+(ic=='ok'?' ok':'')+(a=='rec'&&s.rec?' rec':''),sel?' aria-pressed="true"':'')}
+ $('#lcd').innerHTML=h;
+ const D=(w,n)=>`<div class="dg"><b></b>${B('↺',`dial:${w},-1`,'',` aria-label="Turn the ${n} dial left"`)}${B('↻',`dial:${w},1`,'',` aria-label="Turn the ${n} dial right"`)}</div>`;
+ $('#rt').innerHTML=D(1,'upper')+D(2,'lower')+['Macro','VTR','TL','Menu'].map(m=>B(m,'mode:'+m,'f',` aria-pressed="${m==s.mode}"`)).join('')}
+const padNow=()=>{const K=keys(),S=pad();return {t:title().split('<br>'),x:!!S.x,b:!!S.b,a:!!S.a,mode:s.mode,k:Object.fromEntries(Object.entries(K).map(([i,k])=>[i,[k[0],!!k[1],!!(k[5]||S.ch&&k[2]=='c:'+s.ch)]]))}};
+const tdNow=()=>({pg:s.pg,cal:s.cal,ed:s.ed,f:s.pg>1?KC_TD[s.pg].map(q=>[q[1],q[2],q[3],(tval(q[0])??q[4]+(q[6]=='c'||q[6]=='ip'?'\n'+(s.v[q[0]]??''):'')),q[0]==s.ed]):0,o:s.ed?(KC_OPT[s.ed]||[...'1234567890']):0});
+function draw(){const f=document.activeElement?.dataset?.a;drawTD();if(!small)drawPad();$('#s').innerHTML=msg;if(f){const e=[...document.querySelectorAll('[data-a]')].find(e=>e.dataset.a==f);e?.focus({preventScroll:true})}
+ try{parent.postMessage({sim:{h:document.documentElement.offsetHeight,state:{pad:small?null:padNow(),td:tdNow()}}},'*')}catch(e){}}
+/* go to a setting: pad.screen.place or td.id */
+function go(a){const [w,x,k]=a.split('.');s.cal=null;if(w=='td'){const f=find(x);s.ed=null;if(!f){s.pg=+x||1;say('The upper transition display.',202)}else{s.pg=f[0];const q=f[1];if(['c','n','p'].includes(q[6])||(q[6]=='ip'&&!['core','ext'].includes(x)))tdAct('o:'+x);say(q[7],q[8],{core:'Core',ext:'Ext. Core',discore:'Disconnect the core',disext:'Disconnect the second core',cal:'Fader calibration',restart:'Restart',reboot:'Reboot'}[x]||q[4])}}
+ else if(!small){s.mode={macro:'Macro',delay:'Macro',vtr:'VTR',tl:'TL'}[x]||'Menu';s.rec=0;open(x);const K=k!=null&&keys()[k];if(K){s.key=+k;say(K[3]||'',K[4]||pad().p,K[0])}else say('The numeric keypad shows this screen.',pad().p)}draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a)});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});addEventListener('resize',draw);
+say(small?'Touch the display to begin.':'Touch the display, or press a key on the keypad below.',[189,202]);draw();window.KC_SIM={act,go,s}})();

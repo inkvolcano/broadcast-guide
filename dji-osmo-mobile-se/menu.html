@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Osmo Mobile 8 practice panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#s{position:relative;max-width:560px;margin:0 auto;aspect-ratio:28.7/9.05;border-radius:24.5% / 50%;overflow:hidden;background:#0b0c0d}
+#s canvas{position:absolute;left:4.2%;top:11%;width:47.4%;height:78%;display:block}#mb{position:absolute;left:75.4%;top:16%;width:21.4%;aspect-ratio:1;border-radius:50%;border:2px solid #7d8488;background:#2a2c2f;font:600 26px/1 "Barlow Semi Condensed",Barlow,sans-serif}#mb:hover{background:#3a3e42}
+#v{position:relative;max-width:760px;margin:0 auto;aspect-ratio:1000/561}#v canvas{width:100%;height:100%;display:block}#v button{position:absolute;padding:0;border:0;border-radius:4px;background:none}#v button:hover{box-shadow:0 0 0 2px #86d3d1}#v button[aria-pressed=true]{box-shadow:0 0 0 3px #ff5a5f}[hidden]{display:none!important}
+#t{text-align:center;margin:8px 0 0;font-size:14px;color:#b9c5c5}.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600;text-align:left}.b button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0}#p small{color:#b9c5c5;font-size:14px}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+</style></head><body><div id="w">
+<div id="s"><canvas width="1088" height="560" role="img" aria-label="Lights on the status panel"></canvas><button id="mb" data-t="0" aria-label="Power/M button">M</button></div>
+<div id="v" hidden><canvas width="1500" height="842" role="img" aria-label="Camera view of the DJI Mimo app, as drawn in the manual"></canvas></div><p id="t"></p>
+<div class="b" id="c" role="group" aria-label="Choose a part"></div><div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),all=MENUS.tabs.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x]));
+/* battery level, connection and mode are unknown until you choose them: the manual gives no start value */
+const st={on:false,folded:false,sys:'',bat:'',mode:'',t:0};let tab=0,item=null,note='';
+const NAME={follow:'Follow',tilt:'Tilt Locked',fpv:'FPV',spin:'SpinShot'},BAT={low:'5% or less',red:'6 to 19%',yellow:'20 to 60%',green:'more than 60%'},SYS={nobt:['yellow',0],bt:['green',0],standby:['yellow',1],fw:['alt',0],error:['red',0]};
+const HOT=OMSE_UI.hot;$('#v').insertAdjacentHTML('beforeend',HOT.map(h=>`<button data-i="${h[0]}" aria-label="${esc(by[h[0]].n)}" title="${esc(by[h[0]].n)}" style="left:${h[1]}%;top:${h[2]}%;width:${h[3]}%;height:${h[4]}%"></button>`).join(''));
+function power(v){st.on=v;st.sys='';if(v)st.folded=false;else st.mode=''}
+function pick(id){const x=by[id];if(!x)return;tab=x.ti;item=id;note='';if(MENUS.tabs[tab].view)return;
+ if(x.need=='on'&&!st.on){power(true);note='The gimbal was off, so it is turned on first.'}
+ if(x.need=='off'&&st.on){power(false);note='The gimbal was on, so it is turned off first.'}
+ if(st.sys=='standby'&&id!='m-standby'){st.sys='';note='The gimbal wakes from standby.'}
+ if(x.pick&&!st.on&&x.pick!='bat')power(true);
+ const s=x.set||{};if('on' in s)power(s.on);if('folded' in s)st.folded=s.folded;if(s.mode)st.mode=s.mode;if(s.sys)st.sys=s.sys}
+function draw(){const T=MENUS.tabs[tab],lit=st.on||item=='m-bat'||item=='l-bat',q=SYS[st.sys]||['',0],s={on:st.on,sys:q[0],pulse:!!q[1],bat:lit?st.bat:'',mode:st.sys=='standby'?'':st.mode,t:st.t};
+ OMSE_UI.panel($('#s canvas').getContext('2d'),1088,560,s);$('#s').hidden=!!T.view;$('#v').hidden=!T.view;if(T.view)OMSE_UI.view($('#v canvas').getContext('2d'),1500,842);parent.postMessage({sim:{h:$('#w').offsetHeight,state:s}},'*')}
+const vals=(k,v)=>`<div class="b">${v.map(([i,n])=>`<button data-k="${k}" data-v="${i}" aria-pressed="${st[k]==i}">${esc(n)}</button>`).join('')}</div>`;
+function ui(){const x=by[item],T=MENUS.tabs[tab],h0=T.hot||item;
+ document.querySelectorAll('#v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==h0));
+ $('#t').textContent=T.view?'Camera view of the DJI Mimo app, redrawn from page 12. The picture behind it is left out.':st.sys=='standby'?'Standby.':st.on?`On. Mode: ${NAME[st.mode]||'not chosen'}. Battery: ${BAT[st.bat]||'not chosen'}.`:`Off, ${st.folded?'folded':'unfolded'}.`;
+ $('#c').innerHTML=MENUS.tabs.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==tab}">${esc(t.n)}</button>`).join('');
+ const L=`<h2>${esc(T.n)}</h2><div class="l b">${T.items.map(q=>`<button data-i="${q.id}" aria-pressed="${q.id==item}">${esc(q.n)}</button>`).join('')}</div>`,I=x?`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.</small>${note?`<p><b>${esc(note)}</b></p>`:''}<p>${esc(x.what)}</p>${x.opts?`<p>${T.hot?'Choices: ':''}${esc(x.opts)}.</p>`:''}${x.pick?vals(x.pick,x.vals):''}${x.ask?vals('mode',by['l-mode'].vals):''}${item=='m-bat'?vals('bat',by['l-bat'].vals):''}`:'';
+ $('#p').innerHTML=T.view?I+L:L+I;draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){tab=+b.dataset.t;item=null;note=''}else if(b.dataset.i)pick(b.dataset.i);else st[b.dataset.k]=b.dataset.v;ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;pick(g.go||g.act);ui()});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!calm)setInterval(()=>{if(st.on&&(SYS[st.sys]?.[1]||st.sys=='fw')||st.bat=='low'){st.t++;draw()}},600);
+new ResizeObserver(draw).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>

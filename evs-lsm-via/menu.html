@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LSM-VIA touchscreen, practice copy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0f1113;color:#eceded;font:15px/1.4 Barlow,Roboto,Arial,sans-serif;padding:12px}
+.s{position:relative;width:100%;aspect-ratio:736/445}.s canvas{width:100%;height:100%;display:block}.s button{position:absolute;background:none;border:0;padding:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:-3px}.s button:hover{background:#ffffff14}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.k button{min-height:44px;min-width:52px;padding:0 12px;border:1px solid #6a6d72;border-radius:6px;background:#e4e5e3;color:#17181b;font:600 14px Barlow,Arial,sans-serif;cursor:pointer}.k button[aria-pressed=true]{background:#0a9be8;color:#fff}
+p{margin:6px 0;color:#c9cccf}#m{min-height:42px;color:#fff}</style></head><body>
+<div class="s"><canvas id="c" width="1472" height="890"></canvas><div id="h"></div></div>
+<div class="k" role="group" aria-label="Keys on the panel"><button data-a="key:menu">MENU</button><button data-a="key:shift" id="sh" aria-pressed="false">SHIFT</button><button data-a="key:f1">F1</button><button data-a="key:f7">F7</button><button data-a="key:f8">F8</button><button data-a="key:ee">E/E</button><button data-a="key:pl">Playlist</button><button data-a="key:lock">CLEAR + MENU</button></div>
+<div id="m" aria-live="polite"></div>
+<p>Practice copy of the touchscreen, drawn from the pictures in the user manual, version 1.12. Names of clips, servers, keywords, targets and times are examples.</p>
+<script src="screens.js"></script><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),H=document.getElementById('h');let S=LSM.init();
+function ui(){g.setTransform(2,0,0,2,0,0);const hs=LSM.draw(g,S),f=document.activeElement?.dataset?.a,inH=H.contains(document.activeElement);
+ H.innerHTML='';for(const q of hs){const b=document.createElement('button');b.dataset.a=q.a;b.setAttribute('aria-label',q.n);b.style.cssText=`left:${q.x/7.36}%;top:${q.y/4.45}%;width:${q.w/7.36}%;height:${q.h/4.45}%`;H.append(b)}
+ if(inH&&f)[...H.children].find(b=>b.dataset.a==f)?.focus({preventScroll:true});
+ document.getElementById('m').textContent=S.msg;document.getElementById('sh').setAttribute('aria-pressed',!!S.shift);post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:Math.ceil(document.body.getBoundingClientRect().height),state:{lsm:JSON.parse(JSON.stringify(S))}}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){LSM.act(S,b.dataset.a);ui()}});
+addEventListener('message',e=>{const d=e.data?.guide;if(!d||e.source!=parent)return;if(d.go)LSM.act(S,'go:'+d.go);else if(d.act=='reset')S=LSM.init();else if(d.act)LSM.act(S,d.act);ui()});
+addEventListener('resize',post);if(location.hash.length>1)LSM.act(S,'go:'+location.hash.slice(1));ui();
+</script></body></html>

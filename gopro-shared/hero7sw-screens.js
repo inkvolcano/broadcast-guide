@@ -1,0 +1,14 @@
+/* Screens of the HERO7 Silver and HERO7 White (W = 'Silver' or 'White', set in model.js). Same drawings as the HERO7 Black, with the layouts
+   that differ measured from the pictures in the two manuals. */
+{const {I,rr,txt,ic,round,BL}=UI,{disc,pill,rule,status,bg}=SCR.H,{R,D7}=SCR,A=W=='Silver',X4=[.13,.374,.62,.866],X3=[.13,.497,.866],Y=.795;
+I.stackp=(g,s)=>{g.lineWidth=s*.08;g.beginPath();g.moveTo(s*.34,-s*.22);g.lineTo(s*.34,s*.32);g.lineTo(-s*.24,s*.32);g.moveTo(s*.5,-s*.08);g.lineTo(s*.5,s*.48);g.lineTo(-s*.08,s*.48);g.stroke();rr(g,-s*.46,-s*.42,s*.68,s*.6,s*.04);g.fill();g.save();g.fillStyle='#17191b';g.beginPath();g.moveTo(-s*.38,s*.1);g.lineTo(-s*.18,-s*.16);g.lineTo(-s*.06,-s*.02);g.lineTo(0,-s*.08);g.lineTo(s*.14,s*.1);g.fill();g.restore()};
+Object.assign(SCR,{A,TX:.496,B7:{video:A?[['4k',X4[0]],['clip',X4[1]],['snail',X4[2]],['zoom',X4[3]]]:[['clip',X3[0]],['snail',X3[1]],['zoom',X3[2]]],photo:[['stackp',X3[0]],['timer',X3[1]],['zoom',X3[2]]],lapse:A?[['4k',X3[0]],['zoom',X3[2]]]:[['zoom',X3[2]]]},BY:Y,DEF:{scr:'capture',fam:'video',rec:false,tm:0}});
+const but=(g,w,h,n,x,on)=>{if(n=='4k'){disc(g,w,h,x,Y,R,'rgba(16,18,20,.78)');txt(g,'4K',w*x,h*(Y+.003),h*.068,{b:1})}else round(g,n,w*x,h*Y,w*R,{z:.95})};
+D7.capture=(g,w,h,S)=>{bg(g,w,h);const i=SCR.FAM.indexOf(S.fam);status(g,w,h,{video:'1H:36',photo:'999+',lapse:'2H:11'}[S.fam],()=>SCR.FAM.forEach((n,k)=>k==i?ic(g,n,w*(.423+.0745*k),h*.153,h*.09):disc(g,w,h,.423+.0745*k,.153,.009,'#fff')));SCR.B7[S.fam].forEach(([n,x])=>but(g,w,h,n,x))};
+const cr=D7.clipr;D7.clipr=(g,w,h,S)=>{cr(g,w,h,S);but(g,w,h,'zoom',X4[3])};
+/* the slider button as the manual pictures it: a small block, a line and a larger block */
+I.scan=(g,s)=>{g.fillRect(-s*.46,-s*.24,s*.26,s*.48);g.fillRect(-s*.1,-s*.4,s*.09,s*.8);g.fillRect(s*.09,-s*.24,s*.4,s*.48)};
+const pl=D7.play;D7.play=(g,w,h,S)=>{bg(g,w,h);pill(g,w,h,.496,.045,.08,.014,'rgba(255,255,255,.7)');ic(g,'grid',w*.13,h*.143,h*.1);txt(g,'00:00 / 00:00',w*.496,h*.143,h*.07,{b:1});ic(g,'vol',w*.861,h*.143,h*.1);ic(g,'pause',w*.496,h*.465,h*.12);['bin','gauge','scan','tag'].forEach((n,i)=>round(g,n,w*SCR.PX[i],h*Y,w*R,{z:.95}))};
+D7.dash=(g,w,h)=>{const GR='rgba(145,149,152,.78)';bg(g,w,h,.86);txt(g,'07:00',w*.07,h*.14,h*.072,{a:'left',b:1});txt(g,'PM',w*.196,h*.146,h*.05,{a:'left'});(A?[['loc',.377],['phone',.498],['cloud',.62]]:[['phone',.438],['cloud',.557]]).forEach(([n,x])=>ic(g,n,w*x,h*.135,h*.08,{c:'#8d9193'}));txt(g,'10/07/18',w*.915,h*.14,h*.07,{a:'right',b:1});rule(g,w,h,.5,.25,.83);
+ SCR.TILES.forEach(([,,n],i)=>{disc(g,w,h,SCR.DX[i],.44,R,GR);ic(g,n,w*SCR.DX[i],h*.44,h*.115,{})});pill(g,w,h,.498,.742,.822,.195,'#fff');txt(g,'Preferences',w*.498,h*.745,h*.072,{b:1,c:'#111'});pill(g,w,h,.498,.95,.08,.014,'rgba(255,255,255,.6)')};
+SCR.rear=(g,w,h,S)=>{S=S.scr?S:{...SCR.DEF,...S};g.save();(D7[S.scr]||((g,w,h,S)=>UI.notice(g,w,h,S.note)))(g,w,h,S);g.restore()}}

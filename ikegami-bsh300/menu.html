@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BSH-300 display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>#w{padding:14px;background:#8b9094;border-radius:4px}#w canvas{display:block;width:100%;height:auto}#say b{display:block;font-size:19px}</style></head><body>
+<div id="w"><canvas id="c" width="752" height="188" role="img"></canvas></div>
+<div class="k" id="k"></div><p id="say" aria-live="polite"></p>
+<script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),T=new URLSearchParams(location.search).get('m')||'a',D=BSH_T[T],N=D.ch.length,A=T=='a',C=T=='c';
+$('#k').innerHTML=[['ccw','↺ Turn MENU'],['push','Press MENU'],['cw','Turn MENU ↻'],['hold','Hold MENU (3 s)'],['back','CANCEL'],['home','Hold CANCEL'],['power','Power switch']].map(([a,n])=>`<button data-a="${a}">${n}</button>`).join('');
+const pg=(...n)=>n.map(p=>`<a href="${BSH_MANUAL}#page=${p}" target="_blank" rel="noopener">Manual page ${p}</a>`).join(', '),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),p3=n=>String(n).padStart(3,'0'),p2=n=>String(n).padStart(2,'0'),MO=['Jan.','Feb.','Mar.','Apr.','May ','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+const seq=(b,n)=>Array.from({length:n},(_,i)=>[192,168,1,b+i]);
+const V={ip:seq(D.ip,N),sub:[[255,255,255,0]],as:seq(100,C?50:6),ao:seq(100,2),dt:[0,1,2014,0,0,0],rnd:0,end:50};
+/* pages: [line 1, line 2, page to open, explanation, manual pages] */
+const pad=(a,b)=>a+' '.repeat(Math.max(1,16-a.length-b.length))+b;
+const adr=(k,head,names,p)=>({k,head,names,p,pos:0,ed:0,ch:0,set:1});
+const IPp=A?[29]:C?[36]:[34];
+const MENU={wrap:C?0:1,menu:1,it:[
+ ['SETUP MENU','NETWORK',{it:[['NETWORK','IP ADDRESS',adr('ip','IP ADDR ',D.ch,IPp),'The addresses of this unit.',IPp],['NETWORK','SUBNET MASK',adr('sub','SUBNET MASK',[''],IPp),'The subnet mask of this unit.',IPp]]},'Addresses of the unit itself.',[D.pg]],
+ ...(A?[['SETUP MENU','ASSIGN(BS/CCU)',adr('as','ASSIGN ',D.ch,[30]),'The base station or CCU for each control panel.',[30]]]:C?[['SETUP MENU','ASSIGN(BS/CCU)',adr('as','ASSIGN ',Array.from({length:50},(_,i)=>'MCP CAM'+p2(i+1)),[36]),'The camera addresses for the MCP.',[36]],['SETUP MENU','ASSIGN(OCP)',adr('ao','ASSIGN ',['OCP CH1','OCP CH2'],[37]),'The base station or CCU for the two OCPs.',[37]]]:[]),
+ ['SETUP MENU','DATE/TIME',{k:'dt',pos:0,ed:0,p:[30,31]},'Sets the clock.',[30]],
+ ['SETUP MENU','OTHERS',{it:[['OTHERS','IP ADDR. SETTING',{k:'rnd',p:[A?31:C?37:34]},'In sequence, or every channel by itself.',[A?31:C?37:34]],...(C?[['OTHERS','MCP CAMSEL END',{k:'end',p:[37]},'The last channel that you can select on the MCP.',[37]],['OTHERS','MCP SERIAL CONT.',{k:'ser',p:[37]},'Must match CSU Serial Control on the MCP-200.',[37]]]:[])]},'Other settings.',[D.pg]],
+ ['SETUP MENU','PROGRAM UPDATE',{k:'up',s:0,p:[31,32]},'New firmware from a USB memory.',[31]]]};
+const INFO={wrap:1,it:[
+ ['ALARM INFO','',{it:[['TEMPERATURE   OK','POWER         OK',0,'NG means that the temperature is abnormal, or that a power failure was found.',[23,24]],['BATTERY       OK','',0,'NG means that the battery voltage is low.',[23,24]]]},'Condition of the unit.',[23]],
+ ['NETWORK INFO.','',{it:BSH_NET[T].map(([l,to])=>[...l,{it:to.map(x=>[...x,0,x[1]=='NOT CONNECT'?'No control panel is connected.':T=='b'?'The control panel at the other end. The last numbers count the panels.':'The base station or CCU at the other end.',[T=='b'?26:C?27:25]])},'The rear connector, the camera number and the address of this unit. Two stars mean that nothing is connected. Press MENU to see the other end.',[T=='b'?26:C?27:25]])},'What is connected.',[T=='b'?26:C?27:25]],
+ ['SYSTEM INFO.','',{it:[['STR-','****V**.**.**',0,'Number of the software. The stars stand for the numbers, as in the manual.',[24]],['CHECK-SUM','****',0,'Number of the software.',[24]],['CPLD VERSION','V**',0,'Number of the CPLD.',[24]],['WORKING TIME','**H',0,'Hours that the unit has run in total.',[24]],['COPYRIGHT©2014','IKEGAMI TSUSHINKI CO.,LTD.',0,'Copyright.',[24]],['DATE','TIME',0,'The date and the time now.',[24]]]},'Software, hours and clock.',[24]]]};
+/* stack of open pages; the first is the information list, where i = 0 is the initial screen */
+let S,off=0,note='',tm,bl=1;const tp=()=>S[S.length-1],home=()=>{clearTimeout(tm);S=[{n:INFO,i:0}];note=''};
+const cur=()=>{const t=tp();return t.n==INFO?t.i?INFO.it[t.i-1]:null:t.n.it?t.n.it[t.i]:null};
+const fmt=a=>a.map(p3).join('.');
+function scr(){if(off)return {};const t=tp(),n=t.n;if(n.it){if(n==INFO&&!t.i)return {l:['BSH-300 '+T.toUpperCase()+'-Type',fmt(V.ip[0])]};const c=cur();if(c[0]=='DATE')return {l:[`DATE  ${MO[V.dt[0]]}  ${V.dt[1]}`,`TIME  ${p2(V.dt[3])}:${p2(V.dt[4])}`]};return {l:[c[0],c[1]]}}
+ if(n.names){const l1=n.head+n.names[n.ch];return {l:[l1,fmt(V[n.k][n.ch])],c:n.pos?[1,n.pos*4-2,n.ed]:[0,l1.length-1,n.ed]}}
+ if(n.k=='dt'){const v=n.t;return {l:[`${MO[v[0]]}  ${p2(v[1])}  ${v[2]}`,`${p2(v[3])}:${p2(v[4])}:${p2(v[5])}     SET`],c:[[0,0],[0,7],[0,13],[1,1],[1,4],[1,7],[1,13]][n.pos].concat(n.ed)}}
+ if(n.k=='rnd')return {l:['IP ADDR  SETTING',n.t?'RANDOM':'SEQUENCE']};if(n.k=='end')return {l:['MCP CAMSEL END',String(n.t)]};if(n.k=='ser')return {l:['MCP SERIAL CONT.','OFF']};
+ return {l:['PROGRAM UPDATE',['CANCEL','START','BSH300.RDF','LOADING','WRITING: 20%','WRITING:100%','COMPLETED'][n.s]]}}
+function say(){if(off)return `<b>Power is off</b>Press Power switch to turn the unit on. ${pg(20)}`;if(note)return note;const t=tp(),n=t.n,U='Turn MENU to move the underline, and press MENU to change that part. CANCEL goes back.';
+ if(n.it){if(n==INFO&&!t.i)return `<b>Initial screen</b>Name, type and IP address. Turn MENU for information. Hold MENU for about 3 seconds for the setup menu. ${pg(23,28)}`;const c=cur();return `<b>${c[1]&&n.menu||n.it[0][0]==c[0]&&c[1]&&S[1]?.n==MENU?c[1]:c[0]}</b>${c[3]} ${c[2]?'Press MENU to open it. ':''}${pg(...c[4])}`}
+ if(n.names)return `<b>${n.k=='ip'?'IP address':n.k=='sub'?'Subnet mask':'Address of the other end'}</b>${n.ed?n.pos?'Turn MENU to change the value from 0 to 255, and press it to keep it. CANCEL puts the old value back.':'Turn MENU to another channel and press it.':U} ${pg(...n.p)}`;
+ if(n.k=='dt')return `<b>Date and time</b>${n.ed?'Turn MENU to change the value and press it to keep it. CANCEL puts the old value back.':n.pos==6?'Press MENU to set the clock and go back.':U+' Move to SET and press MENU when you are done.'} ${pg(30,31)}`;
+ if(n.k=='rnd')return `<b>${n.t?'RANDOM':'SEQUENCE'}</b>${n.t?'You set every channel by itself.':'The addresses follow each other from the first channel.'} Turn MENU to change it and press it to keep it. ${pg(...n.p)}`;
+ if(n.k=='end')return `<b>Last camera</b>Turn MENU to choose the last channel for the camera select of the MCP, and press it to keep it. ${pg(...n.p)}`;
+ if(n.k=='ser')return `<b>MCP serial control</b>Set this the same as CSU Serial Control in the panel configuration of the MCP-200. The manual pictures only OFF and does not list the other choices. ${pg(...n.p)}`;
+ return ['<b>Update: CANCEL</b>Turn MENU for START. Press it on CANCEL to go back.','<b>Update: START</b>Press MENU to see the file on the USB memory.','<b>Choose the file</b>Turning MENU switches between files. If no file is found, the display shows NO RDF FILE. Press MENU here to run the update.','<b>Loading</b>A wrong file gives FILE ERROR. Then choose the right one.','<b>Writing</b>If the power fails now, the unit starts with its old firmware.','<b>Writing</b>The update is almost done.','<b>Completed</b>Turn the power off and on again.'][n.s]+' '+pg(...n.p)}
+function paint(){const s=scr(),c=$('#c');BSH_LCD(c.getContext('2d'),c.width,c.height,s.c?{l:s.l,c:[s.c[0],s.c[1],s.c[2]&&bl]}:s);c.setAttribute('aria-label',s.l?'Display: '+s.l.join(' / '):'Display off');$('#say').innerHTML=say();post(s)}
+const post=s=>{if(parent!=window)parent.postMessage({sim:{h:document.body.offsetHeight+2,state:{...s,off}}},'*')};
+const locked=n=>n.names&&n.names.length>1&&n.ch>0&&!V.rnd;
+/* in sequence the other channels follow the first one */
+const follow=k=>{if(!V.rnd&&V[k].length>1)V[k]=V[k].map((_,i)=>[...V[k][0].slice(0,3),Math.min(255,V[k][0][3]+i)])};
+function turn(d){const t=tp(),n=t.n;if(n.it){const L=n.it.length+(n==INFO?1:0),i=t.i+d;if(n.menu&&C&&i>=L)return home();t.i=n.wrap?(i+L)%L:clamp(i,0,L-1);return}
+ if(n.names){if(!n.ed){n.pos=clamp(n.pos+d,n.names.length>1?0:1,4);return}if(!n.pos)n.ch=(n.ch+d+n.names.length)%n.names.length;else{const a=V[n.k][n.ch];a[n.pos-1]=clamp(a[n.pos-1]+d,0,255);follow(n.k)}return}
+ if(n.k=='dt'){if(!n.ed){n.pos=clamp(n.pos+d,0,6);return}const v=n.t,i=n.pos;if(i==2)v[2]+=d;else{const [a,b]=[[0,11],[1,31],0,[0,23],[0,59],[0,59]][i];v[i]=v[i]+d<a?b:v[i]+d>b?a:v[i]+d}return}
+ if(n.k=='rnd')n.t^=1;else if(n.k=='end')n.t=clamp(n.t+d,1,50);else if(n.k=='up'&&n.s<2)n.s^=1}
+function open(n){if(n.names)Object.assign(n,{pos:n.names.length>1?0:1,ed:0,ch:0});if(n.k=='dt')Object.assign(n,{pos:0,ed:0,t:[...V.dt]});if(n.k=='rnd'||n.k=='end')n.t=V[n.k];if(n.k=='up')n.s=0;S.push({n,i:0})}
+function push(){const n=tp().n;if(n.it){const c=cur();if(c&&c[2])open(c[2]);return}
+ if(n.names){if(!n.ed&&n.pos&&locked(n)){note=`<b>This channel follows the first one</b>You can change it only when IP ADDR. SETTING is on RANDOM. ${pg(...n.p)}`;return}if(!n.ed)n.old=n.pos?[...V[n.k][n.ch]]:n.ch;n.ed^=1;return}
+ if(n.k=='dt'){if(n.pos==6){V.dt=[...n.t];S.pop()}else{if(!n.ed)n.old=n.t[n.pos];n.ed^=1}return}
+ if(n.k=='rnd'||n.k=='end'){V[n.k]=n.t;if(n.k=='rnd')['ip','as','ao'].forEach(follow);S.pop();return}
+ if(n.k=='up'){if(!n.s)S.pop();else if(n.s==1)n.s=2;else if(n.s==2){const go=()=>{n.s++;paint();if(n.s<6)tm=setTimeout(go,1100)};n.s=3;tm=setTimeout(go,1100)}}}
+function back(){const n=tp().n;if(n.ed){n.ed=0;if(n.names){if(n.pos){V[n.k][n.ch]=n.old;follow(n.k)}else n.ch=n.old}else n.t[n.pos]=n.old;return}if(n.k=='up'&&n.s>2)return;if(n.menu)return home();if(S.length>1)S.pop();else tp().i=0}
+function act(a){note='';if(a=='power'){off^=1;home()}else if(!off){if(a=='cw'||a=='ccw')turn(a=='cw'?1:-1);else if(a=='push')push();else if(a=='back')back();else if(a=='home'){if(!(tp().n.k=='up'&&tp().n.s>2))home()}else if(a=='hold'&&!S.some(x=>x.n==MENU)){home();S=[{n:INFO,i:0},{n:MENU,i:0}]}}paint()}
+function go(g){off=0;home();const [m,...r]=g.split('.');if(m=='m')S.push({n:MENU,i:0});r.forEach((i,j)=>{tp().i=+i+(tp().n==INFO?1:0);if(m=='m'||j<r.length-1)push()});note='';paint()}
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});addEventListener('resize',()=>paint());document.fonts?.ready.then(()=>paint());home();paint();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const s=!off&&scr();if(s&&s.c&&s.c[2]){bl^=1;BSH_LCD($('#c').getContext('2d'),752,188,{l:s.l,c:[s.c[0],s.c[1],bl]})}else bl=1},500);
+window.__s={act,go,scr,V,d:()=>scr().l||['off','']};
+</script></body></html>

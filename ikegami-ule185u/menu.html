@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ULE-185U menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>canvas{display:block;width:100%;max-width:760px;margin:0 auto;cursor:pointer;background:#050607}#k{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}#say{min-height:7em}#say b{display:block;font-size:19px}</style></head><body>
+<canvas id="c" width="1280" height="720" role="img" aria-label="Menu on the monitor. The text below says what is selected."></canvas><div class="k" id="k"></div><p id="say" aria-live="polite"></p>
+<script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),cv=$('#c'),V={},S={on:1,pg:'',c:0,src:'HDMI',vol:20,lock:0,pop:null,note:''};let H=[];
+const row=()=>U185[S.pg].r[S.c],val=(pg,i)=>V[pg+i]??U185[pg].r[i][1];
+const link=(...p)=>[...new Set(p)].map(n=>`<a href="${U185_MANUAL}#page=${n}" target="_blank" rel="noopener">Manual page ${n}</a>`).join(', ');
+const user=()=>S.pop.v=='User',uv=()=>V['u'+S.c]??=[...row()[5].m.User];
+function view(){if(!S.on)return null;let P=S.pop;if(P?.k=='mode'){const o=row()[5];P={...P,t:o.t||row()[0],user:user(),r:o.names.map((n,i)=>n+' '+(user()?uv():o.m[P.v])[i])}}else if(P?.k=='scr'){V.scr??=row()[5].map(x=>x[1]);P={...P,r:row()[5].map((x,i)=>x[0]+(i?' '+V.scr[i]:''))}}else if(P?.k=='vol')P={k:'vol',v:S.vol};
+ return S.pg||P?{pg:S.pg,c:S.c,src:S.src,v:S.pg?U185[S.pg].r.map((r,i)=>val(S.pg,i)):[],pop:P}:null}
+function say(){if(S.note)return S.note;if(!S.on)return `<b>Monitor off</b>Press the power button. ${link(9)}`;const P=S.pop;
+ if(!P&&!S.pg)return `<b>No menu</b>MENU opens the menu, SOURCE/▼ the list of inputs, ◀ and ▶ the volume. ${link(9)}`;
+ if(!P){const r=row(),v=val(S.pg,S.c);return `<b>${r[0]}${v?': '+v:''}</b>${r[3]} ${r[0]=='Screen'&&S.src!='PC - RGB'?'Gray now, because the input is not PC-RGB.':r[2]=='none'?'':'Press ▶.'} ◀ goes to the other page. ${link(r[4],U185[S.pg].p)}`}
+ if(P.k=='vol')return `<b>Volume ${S.vol}</b>◀ softer, ▶ louder. ${link(17)}`;if(P.k=='src')return `<b>Input Source</b>Choose with ▲ and ▼, then press ▶. ${link(17)}`;
+ if(/^KEY/.test(P.k))return `<b>${P.k[0]+P.k.slice(1).toLowerCase()}</b>Hold ▲ and ◀ together for 10 seconds to lock or unlock. ${link(9,17)}`;
+ const r=row();if(P.k=='mode')return `<b>${r[0]}: ${P.v}</b>${P.c<0?'◀ and ▶ choose the mode.'+(user()?' ▼ goes to the values.':' The values of this mode are fixed.'):'◀ and ▶ change the value.'} MENU goes back. ${link(r[4])}`;
+ if(P.k=='list')return `<b>${r[0]}: ${r[5][P.c]}</b>Choose with ▲ and ▼. MENU goes back. ${link(r[4])}`;if(P.k=='scr')return `<b>${r[5][P.c][0]}</b>${P.c?'◀ and ▶ change it.':'Fits the picture by itself.'} MENU goes back. ${link(14)}`;
+ if(P.k=='ask')return `<b>${r[0]}</b>${r[3]} ◀ is Yes, ▶ is No. ${link(16)}`;if(P.k=='fw')return `<b>Firmware Update</b>The guide shows this screen during the update. MENU leaves this copy. ${link(16)}`;}
+function paint(){H=[];const c=cv.getContext('2d'),v=view();U185_DRAW(c,1280,720,v,(k,x,y,w,h)=>H.push([k,x,y,w,h]));if(!v){c.fillStyle='#aeb8ba';c.font='400 34px Barlow,Arial,sans-serif';c.textAlign='center';c.fillText(S.on?'No menu. Press MENU.':'Off',640,360)}$('#say').innerHTML=say();if(parent!=window)parent.postMessage({sim:{h:document.body.offsetHeight+2,state:{m:v}}},'*')}
+const step=(a,v,d)=>a[(a.indexOf(v)+d+a.length)%a.length],cl=v=>Math.max(0,Math.min(100,v));
+function open(){const r=row(),v=val(S.pg,S.c),k=r[2],id=S.pg+S.c;if(k=='mode')S.pop={k,v,c:-1};else if(k=='list')S.pop={k,t:r[0],r:r[5],c:Math.max(0,V['l'+id]??(r[0]=='Noise Reduction'?2:r[5].indexOf(v)))};else if(k=='scr'){if(S.src=='PC - RGB')S.pop={k,t:'Screen',c:0}}else if(k=='ask')S.pop={k};else if(k=='cyc')V[id]=v=='0%'?'Low':step(r[5],v,1);else if(k=='lock'){S.lock=1;V[id]='On';S.pg='';S.pop={k:'KEY LOCK ON'}}}
+function act(a){S.note='';const P=S.pop;
+ if(a=='lock'){S.lock=+!S.lock;V.o5=S.lock?'On':'Off';if(S.on){S.pg='';S.pop={k:S.lock?'KEY LOCK ON':'KEY LOCK OFF'}}return paint()}
+ if(S.lock){S.note=`<b>The buttons are locked</b>Hold ▲ and ◀ together for 10 seconds. ${link(9,19)}`;return paint()}
+ if(a=='power'){S.on=+!S.on;S.pg='';S.pop=null;return paint()}if(!S.on)return paint();
+ const d={left:-1,right:1}[a],u={up:-1,down:1}[a];
+ if(P&&/^KEY/.test(P.k)){S.pop=null;return paint()}
+ if(a=='menu'){if(P)S.pop=null;else if(S.pg)S.pg='';else{S.pg='p';S.c=0}}
+ else if(!P&&!S.pg){if(a=='down')S.pop={k:'src',t:'Input Source',r:U185_SRC,c:U185_SRC.indexOf(S.src)};else if(d)S.pop={k:'vol'};else S.note=S.src=='PC - RGB'?`<b>Auto</b>The monitor fits the VGA picture to the screen. ${link(9)}`:`<b>Auto</b>Works only with the VGA input (PC-RGB). ${link(9)}`}
+ else if(!P){if(u)S.c=(S.c+u+8)%8;else if(d>0)open();else{S.pg=S.pg=='p'?'o':'p';S.c=0}}
+ else if(P.k=='vol'){if(d)S.vol=cl(S.vol+d)}
+ else if(P.k=='src'){if(u)P.c=(P.c+u+5)%5;else if(d>0){S.src=U185_SRC[P.c];S.pop=null}}
+ else if(P.k=='list'){if(u){P.c=(P.c+u+P.r.length)%P.r.length;V['l'+S.pg+S.c]=P.c;V[S.pg+S.c]=row()[0]=='Noise Reduction'?(P.c?'On':'Off'):P.r[P.c]}}
+ else if(P.k=='mode'){const n=row()[5].names.length-(S.c?0:1);if(P.c<0&&d){P.v=step(Object.keys(row()[5].m),P.v,d);V[S.pg+S.c]=P.v}else if(u&&user())P.c=Math.max(-1,Math.min(n-1,P.c+u));else if(d)uv()[P.c]=cl(uv()[P.c]+d)}
+ else if(P.k=='scr'){if(u)P.c=(P.c+u+5)%5;else if(d&&P.c)V.scr[P.c]=cl(V.scr[P.c]+d)}
+ else if(P.k=='ask'){if(d>0)S.pop=null;else if(d<0){if(S.c==4)S.pop={k:'fw'};else{for(const k in V)delete V[k];S.pop=null;S.note=`<b>Factory settings are back</b>The values are as in the pictures of the guide. ${link(16)}`}}}
+ paint()}
+function go(g){const [k,i]=g.split(':');S.note='';S.on=1;S.lock=0;S.pop=null;if(V.o5)V.o5='Off';if(k=='src'){S.pg='';act('down');return}if(k=='vol'){S.pg='';S.pop={k:'vol'}}else{S.pg=k;S.c=+i||0;const t=U185[k].r[S.c][2];if(t=='mode'||t=='list'||t=='ask')open()}paint()}
+$('#k').innerHTML=[['menu','MENU'],['down','SOURCE/▼'],['up','AUTO/▲'],['left','◀ Volume'],['right','Volume ▶'],['power','Power'],['lock','▲+◀ 10 s']].map(([a,n])=>`<button data-a="${a}">${n}</button>`).join('');$('#k').onclick=e=>{const a=e.target.dataset?.a;if(a)act(a)};
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.x)*1280/b.width,y=(e.clientY-b.y)*720/b.height,h=H.findLast(([k,a,c,w,q])=>x>=a&&x<=a+w&&y>=c&&y<=c+q);if(!S.on)return act('power');if(!view())return act('menu');if(!h||S.lock)return h&&act('menu');const k=h[0],P=S.pop;if(/^(left|right|menu)$/.test(k))return act(k);S.note='';if(k[0]=='g'){S.pg=k[1];S.c=0;S.pop=null}else if(k[0]=='r'&&!P){S.c=+k.slice(1);open()}else if(k[0]=='i'&&P){const n=+k.slice(1);if(P.k=='mode'){if(user()&&!(S.c==0&&n==4))P.c=n}else if(P.k=='src'){P.c=n;return act('right')}else if(P.k=='list'){P.c=n-1;return act('down')}else P.c=n}paint()};
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});addEventListener('resize',paint);document.fonts?.ready.then(paint);paint();window.__s={S,V,act,go,d:()=>[S.on,S.pg,S.c,S.src,S.pop?.k||'-',S.pop?.v??S.pop?.c??'',S.note.slice(0,24)]};
+</script></body></html>

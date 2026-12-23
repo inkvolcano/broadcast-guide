@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X AIR EDIT, working copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#1d1e20;color:#eef2f2;font:16px/1.35 Barlow,Arial,sans-serif}main{padding:14px;display:grid;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}a{color:#7fdedb}
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.keys span{color:#a9b9b8;font-size:15px;flex:0 0 96px}.keys button{min-height:44px;border:2px solid #4a5055;border-radius:5px;background:#0f1113;font-weight:600;font-size:14px;padding:0 10px}
+.keys [aria-pressed=true]{border-color:#7fdedb;color:#7fdedb}#wrap{overflow-x:auto;background:#000;border-radius:6px}canvas{display:block;height:auto;margin:0 auto;touch-action:pan-x pan-y}h1{font:600 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}p{margin:0}.s{color:#a9b9b8;font-size:15px}
+@media(max-width:560px){.keys span{flex-basis:100%}}</style></head><body>
+<main><div id="nav"></div><div id="wrap"></div><div aria-live="polite"><h1 id="n"></h1><p id="w"></p></div><p class="s" id="c"></p></main>
+<script src="screens.js"></script><script src="app-ui.js"></script>
+<script>
+const $ = s => document.querySelector(s), ALL = AGROUPS.flatMap(g => g.s), by = id => ALL.find(s => s.id == id), st = { s: 'mixer', v: {} }, cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); $('#wrap').append(cv); let hits = [], K = 1, D = null;
+$('#nav').style.cssText = 'display:grid;gap:8px'; $('#nav').innerHTML = AGROUPS.map(g => `<div class="keys" role="group" aria-label="${g.n}"><span>${g.n}</span>${g.s.map(s => `<button data-go="${s.id}">${s.n}</button>`).join('')}</div>`).join('');
+const link = p => `<a href="${AMAN}#page=${p}" target="_blank" rel="noopener">manual, page ${p}</a>`;
+function paint() { hits = xairDraw(cv.getContext('2d'), cv.width, st); }
+function draw() {
+  const s = by(st.s), [w, h] = XAIR.size(st.s), big = w > 1200; document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.go == st.s));
+  cv.width = 1600; cv.height = Math.round(1600 * h / w); K = 1600 / w; cv.style.width = '100%'; cv.style.minWidth = big ? '640px' : Math.min(620, w) + 'px'; cv.style.maxWidth = big ? 'none' : Math.round(w * 1.35) + 'px'; cv.setAttribute('aria-label', 'The ' + s.n + ' window'); paint();
+  $('#n').textContent = s.n; $('#w').innerHTML = s.what + ' ' + link(s.p); $('#c').textContent = 'Redrawn from the picture on page ' + XAIR.page(st.s) + ', with the names and values of that picture. Buttons, boxes and faders work. In the Mixer, first select a DCA group or Auto Mix X or Y, then click the circles above the faders. Your changes are not sent anywhere.'; post();
+}
+const post = () => parent.postMessage({ sim: { h: $('main').offsetHeight + 2, state: { s: st.s } } }, '*');
+const go = id => { if (by(id)) { st.s = id; draw(); } };
+const at = e => { const r = cv.getBoundingClientRect(), q = XAIR.size(st.s)[0] / r.width; return [(e.clientX - r.left) * q, (e.clientY - r.top) * q]; }, find = ([x, y], f = () => 1) => hits.filter(h => f(h) && x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h).at(-1), lim = v => Math.min(1, Math.max(0, v));
+const slide = p => { st.v[D.drag || D.slide] = D.drag ? lim((p[1] - D.y0) / (D.y1 - D.y0)) : lim((p[0] - D.x0) / (D.x1 - D.x0)); paint(); };
+document.addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (d?.go) return go(d.go); });
+cv.addEventListener('pointerdown', e => { const p = at(e), h = find(p); if (h && (h.drag || h.slide)) { D = h; if (e.pointerType != 'touch' || 1) cv.setPointerCapture(e.pointerId); slide(p); e.preventDefault(); } });
+cv.addEventListener('pointermove', e => { const p = at(e); if (D) return slide(p); cv.style.cursor = find(p) ? 'pointer' : 'default'; });
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => setTimeout(() => D = null));
+cv.addEventListener('touchstart', e => { const t = e.touches[0], h = find(at(t)); if (h && (h.drag || h.slide)) e.preventDefault(); }, { passive: false });
+cv.addEventListener('click', e => { if (D) return; const h = find(at(e)); if (!h) return; if (h.go) return go(h.go); if (h.set) st.v[h.set] = h.to; if (h.many) h.many.forEach(id => st.v[id] = h.to); if (h.clr) for (const k in st.v) if (k.startsWith(h.clr)) st.v[k] = 0; paint(); });
+addEventListener('message', e => { if (e.source != parent) return; const g = e.data?.guide; if (g?.act) { const [k, v] = g.act.split(':'); if (k == 'go') go(v); } if (g?.go) go(g.go); });
+addEventListener('resize', post); new ResizeObserver(post).observe($('main')); document.fonts?.ready.then(draw); document.fonts?.load('600 16px "Barlow Semi Condensed"').then(draw); draw();
+</script></body></html>

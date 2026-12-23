@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FreeSpeak II splitter lights and DIP switches</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--ac:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}h2{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+#fp{background:#252c35;border-radius:6px;padding:8px;user-select:none;-webkit-user-select:none}svg{display:block;width:100%;max-width:440px;height:auto;margin:auto;touch-action:manipulation}text{font:600 13px Barlow,system-ui,sans-serif;fill:#f1f4f4;text-anchor:middle;pointer-events:none}
+.k{cursor:pointer}.k:focus{outline:none}.k:focus-visible .h{stroke:#ffb3b6;stroke-width:3}.h{fill:transparent}
+#say{background:var(--soft);border-radius:4px;padding:8px 12px;min-height:84px}
+.r button{font:500 15px/1.2 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;cursor:pointer;min-height:44px;padding:4px 12px}.r [aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+#dp{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}#dp button{font:500 15px/1.25 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;cursor:pointer;min-height:46px;padding:3px 10px;text-align:left;display:grid;grid-template-columns:18px 42px 1fr;gap:8px;align-items:center}#dp b{font-weight:600}#dp i{width:42px;height:22px;border-radius:4px;border:1px solid var(--mut);display:block;position:relative}#dp i:after{content:"";position:absolute;top:2px;left:2px;width:17px;height:16px;border-radius:2px;background:var(--mut)}#dp [aria-pressed=true] i:after{left:21px;background:var(--ac)}#dp small{display:block;font-size:14px;color:var(--mut)}#dp .n{border-color:var(--ac);border-style:dashed}
+section p{margin:0 0 8px;color:var(--mut)}.r{display:flex;flex-wrap:wrap;gap:6px}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><section><h2>Lights on the front</h2><div id="fp"></div></section><div id="say" aria-live="polite"></div>
+<section><h2>What is connected</h2><div class="r" id="r"></div></section>
+<section><h2>DIP switches</h2><p>A plain list, because no document shows how the switches look. Tap one to change it.</p><div id="dp"></div></section></div>
+<script>
+const $=q=>document.querySelector(q),YE='#ffd62e',GN='#35d95a',OFF='#4b5563',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const STD=[1,1,1,1,1,1,1,0],DT=[...[1,2,3,4,5].map(n=>['Antenna port '+n,'Active','Goes on over fiber']),['Sync','From the base station','Own sync (local)'],['System, only if 6 is OFF','FreeSpeak II','FreeSpeak I'],['Firmware','Update','Normal use']];
+let S={},msg='',on=1,n=0;const fresh=()=>({p:1,link:'c',sync:1,a:[1,1,1,1,1],dip:[...STD],act:[...STD]});S=fresh();
+const T=(t,x,y,b)=>`<text x="${x}" y="${y}"${b?` font-size="${b}"`:''}>${t}</text>`,L=(id,x)=>`<circle id="${id}" cx="${x}" cy="26" r="8.5" stroke="#10141c" stroke-width="2"/>`,X=[26,58,90,122,154];
+$('#fp').innerHTML='<svg viewBox="0 0 440 92" style="max-width:640px" role="img" aria-label="Lights of the splitter">'+X.map((x,i)=>L('a'+i,x)+T(i+1,x,54)).join('')+T('Antenna Connection',90,78)+L('c',220)+T('Copper',220,54)+L('f',284)+T('Fiber',284,54)+T('Base Connection',252,78)+L('p',384)+T('Power',384,54)+'</svg>';
+$('#r').innerHTML='<button data-t="p">Power supply</button><button data-t="c">Base over cable</button><button data-t="f">Base over fiber</button><button data-t="sync">Sync from the base</button>'+[1,2,3,4,5].map(i=>`<button data-t="a${i-1}">Transceiver ${i}</button>`).join('')+'<button data-t="std">Back to standard</button>';
+$('#dp').innerHTML=DT.map((d,i)=>`<button data-d="${i}"><b>${i+1}</b><i></i><span><span></span><small></small></span></button>`).join('');
+const mode=()=>!S.act[5]?'local':S.sync?'steady':'fault';
+function lights(){if(!S.p)return {a:[0,0,0,0,0],c:0,f:0,p:0};const b=mode()=='steady'?1:on;return {a:S.a.map((v,i)=>+(v&&S.act[i])),c:+(S.link=='c'&&b),f:+(S.link=='f'&&b),p:1}}
+function text(){if(!S.p)return 'No power: all lights are off. The splitter always needs its own power supply.';const t=[];const w=S.link=='c'?'Copper':'Fiber',o=mode();t.push(o=='steady'?`${w} is steady: the sync comes from the base station or matrix.`:o=='local'?`${w} gives a double flash: the splitter makes its own sync, because switch 6 is OFF. It is set for ${S.act[6]?'FreeSpeak II':'FreeSpeak I'} (switch 7).`:`${w} flashes rapidly: there is no sync. This is a fault.`);
+ const u=S.a.map((v,i)=>v&&S.act[i]?i+1:0).filter(Boolean),x=S.act.slice(0,5).map((v,i)=>v?0:i+1).filter(Boolean);t.push(u.length?`Data arrives from ${u.length>1?'transceivers':'transceiver'} ${u.join(', ')}.`:'No data from transceivers.');if(x.length)t.push(`${x.length>1?'Ports':'Port'} ${x.join(', ')} ${x.length>1?'go':'goes'} on over fiber. The manual does not say what ${x.length>1?'their lights do':'its light does'}, so here ${x.length>1?'they stay':'it stays'} dark.`);if(S.act[7])t.push('Switch 8 is ON: update mode. The manual does not say what the lights do then.');return t.join(' ')}
+const pend=()=>S.dip.some((v,i)=>v!=S.act[i]);
+function draw(){const l=lights();l.a.forEach((v,i)=>$('#a'+i).setAttribute('fill',v?YE:OFF));$('#c').setAttribute('fill',l.c?YE:OFF);$('#f').setAttribute('fill',l.f?YE:OFF);$('#p').setAttribute('fill',l.p?GN:OFF);
+ const P={p:S.p,c:S.link=='c',f:S.link=='f',sync:S.sync};document.querySelectorAll('[data-t]').forEach(b=>{const t=b.dataset.t;if(t=='std')return;b.setAttribute('aria-pressed',!!(t in P?P[t]:S.a[+t[1]]))});
+ document.querySelectorAll('[data-d]').forEach((b,i)=>{b.setAttribute('aria-pressed',!!S.dip[i]);b.className=S.dip[i]!=S.act[i]?'n':'';b.querySelector('span span').textContent=DT[i][0];b.querySelector('small').textContent=(S.dip[i]?'ON: '+DT[i][1]:'OFF: '+DT[i][2])+(S.dip[i]!=S.act[i]?' (after a restart)':'')});
+ const s=(msg?msg+' ':'')+(pend()&&S.p?'You changed a DIP switch. Turn the power supply off and on: only then it works. ':'')+text();if($('#say').textContent!=s)$('#say').textContent=s;post()}
+function post(){const l=lights();parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:l}},'*')}
+/* double flash: two short flashes and a pause; rapid flash: fast on and off */
+if(!calm)setInterval(()=>{if(!S.p||mode()=='steady')return;n++;const v=mode()=='local'?+[0,1,4,5].includes(n%16):+(n%2==0);if(v!=on){on=v;draw()}},125);
+function tog(t){msg='';on=1;n=0;if(t=='std')S=fresh();else if(t=='p'){S.p=+!S.p;if(S.p)S.act=[...S.dip]}else if(t=='c'||t=='f')S.link=t;else if(t=='sync')S.sync=+!S.sync;else S.a[+t[1]]=+!S.a[+t[1]];draw()}
+const GO={power:()=>{},ready:()=>{},fiber:()=>{S.link='f'},nosync:()=>{S.sync=0},local:()=>{S.dip[5]=S.act[5]=0},link:()=>{S.dip=[0,0,0,0,0,1,1,0];S.act=[...S.dip];S.a=[0,0,0,0,0];msg='Example from the manual: the first of two splitters.'},dips:()=>{setTimeout(()=>$('#dp').scrollIntoView({block:'nearest'}),50)}};
+function go(id){if(!GO[id])return;S=fresh();msg='';on=1;n=0;GO[id]();draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)tog(b.dataset.t);else if(b.dataset.d){msg='';const i=+b.dataset.d;S.dip[i]=+!S.dip[i];if(!S.p)S.act=[...S.act];draw()}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)go(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

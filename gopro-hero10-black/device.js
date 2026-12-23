@@ -1,0 +1,5 @@
+/* GoPro HERO10 Black. The parts and texts are in gopro-shared/hero10-guide.js, shared with the HERO9 Black. */
+Guide(HEROGUIDE({body:{n:'10',c:'#28b6f0',ring:1,bat:1},date:'revision B, © 2021',
+sources:[{n:'GoPro: HERO10 Black size and weight',url:'https://community.gopro.com/s/article/HERO10-Black-Camera-Size-and-Weight?language=en_US'},{n:'GoPro: HERO10 Black product page, with straight photos and sizes (shape of the model)',url:'https://gopro.com/en/gr/shop/cameras/hero10-black/CHDHX-101-master.html'}],
+modelNote:'The front, back, both sides and the bottom are measured from GoPro\'s own straight photos of this camera: 71.8 mm wide, 50.8 mm high without the folded-out fingers and 33.6 mm deep.',
+gaps:['The parts of the manual do not always agree. The preset texts say 4K30 for Standard, 4K60 for Activity and 5.3K30 for Cinematic, but its pictures show 1080 | 60, 2.7K | 60 and 4K | 30. The text gives -0.5 as the default of EV Comp, the pictures show 0. The copy of the screen follows the pictures.','GoPro shows the top at an angle only, so the places of the Shutter button and the microphone hole there are approximate.']}));

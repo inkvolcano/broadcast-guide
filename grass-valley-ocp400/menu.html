@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OCP 400 practice menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+button,select{min-height:44px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer;padding:4px 6px}
+button:focus-visible,select:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}button:disabled{opacity:.38;cursor:default}button[aria-pressed=true]{background:#1c6b3a;border-color:#6fd394}
+.p{background:#08090a;border-radius:6px;padding:12px;max-width:520px;margin:0 auto}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.p .k button{background:#e9ebe9;color:#111315;border-color:#fff}.p .k button:disabled{opacity:.28}
+#lcd{display:block;width:100%;aspect-ratio:62.4/25;border-radius:3px}#scr{margin:10px 0;min-height:212px;display:flex;flex-direction:column;justify-content:center}#li{background:#26292b;border-radius:4px;padding:10px;min-height:212px}#li h1{font:600 17px 'Barlow Semi Condensed',Arial;margin:0 0 6px;color:#8fe3ee}
+.r{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;margin-top:4px;min-height:38px;font-weight:400}.r span:last-child{text-align:right;overflow-wrap:anywhere}.r.on{background:#1c6b3a;border-color:#6fd394}.r i{font-style:normal;color:#c6cccb;font-size:13px}.e{color:#a9b0af;padding:8px 6px;margin-top:4px;min-height:38px;font-size:14px}
+[hidden]{display:none!important}h2{font:600 16px "Barlow Semi Condensed",Arial;margin:14px 0 6px;color:#8fe3ee}p{margin:10px 0 0;font-size:14px;color:#c6cccb}#msg{min-height:2.8em;color:#eef1f0}a{color:#8fe3ee}label{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 16px 8px 0;font-size:14px}.a{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+</style></head><body>
+<div class="p"><div class="k"><button data-a="exit">EXIT</button><button data-a="s0" aria-label="Arrow button, upper left">▼</button><button data-a="s1" aria-label="Arrow button, upper right">▼</button><button data-a="toggle">TOGGLE</button></div>
+<div id="scr"><canvas id="lcd" width="936" height="375" role="img"></canvas><div id="li"></div></div>
+<div class="k"><button data-a="prev">PREV.</button><button data-a="s2" aria-label="Arrow button, lower left">▲</button><button data-a="s3" aria-label="Arrow button, lower right">▲</button><button data-a="next">NEXT</button></div>
+<div class="k" style="margin-top:10px;grid-template-columns:1fr 1fr"><button data-a="rot-" id="rm">Rotary: turn left</button><button data-a="rot+" id="rp">Rotary: turn right</button></div></div>
+<p id="msg" aria-live="polite"></p><p id="cap"></p>
+<h2>Buttons that open a menu</h2><div class="a" id="bt"></div>
+<h2>Practice options (not on the panel)</h2>
+<label>Control level <select id="lv"><option value="0">Simple</option><option value="1" selected>Basic (factory default)</option><option value="2">Full</option></select></label>
+<label id="trl">Transmission <select id="tr"><option value="triax">3G Triax</option><option value="fiber">3G Fiber</option></select></label>
+<div class="a"><button id="kn">Knee menu of the other cameras</button><button id="bk">Back one menu</button></div>
+<script src="menus.js"></script><script>
+{const $=i=>document.getElementById(i),L='SBF',NM={S:'Simple',B:'Basic',F:'Full'},PDF='https://cdn-docs.av-iq.com/other/OCP%20400.pdf#page=';
+const BT=[['files','FILES'],['recall','RECALL'],['setup','SETUP'],['skin','SKIN'],['gamma','GAMMA'],['knee','KNEE'],['color','COLOR'],['black','BLACK'],['flare','FLARE'],['exp','EXP. TIME'],['gain','GAIN'],['filters','FILTERS'],['detail','DETAIL']];
+BT.forEach(([a,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.a=a;$('bt').append(b)});
+const val={},key=(m,p,i)=>m+'|'+p+'|'+i,GAIN=['-','0','+','++','+++'],ND=['CLR','ND 1/4','ND 1/16','ND 1/64'],FX=['CLEAR','4 Star','6 Star','Soft Focus'],SET=['abc','123','#!@','ABC'],CH={abc:'abcdefghijklmnopqrstuvwxyz','123':'0123456789','#!@':'#!@',ABC:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'};
+let k='st',st=0,m=null,p=0,sel=null,lev=1,tr='triax',msg='',step={g:1,nd:0,fx:0},f=0,cur=1,dst=2,fld=0,nm=null;
+const files=[{n:'SCam1',c:1},{n:'SCam2',c:1},{n:'SCam3',c:1},{n:'SCam4',c:1},{n:'CardScene1',rw:'R/W'}];
+const all=()=>[...files,{n:'<new file>',nw:1}],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const M=()=>OCPM[m],pg=()=>M().pages[p],hid=x=>x.l&&L.indexOf(x.l)>lev;
+/* pictured screens */
+const listRows=(c,x3,x4)=>{const A=all(),o=clamp(c-1,0,A.length-4),R=[];for(let i=0;i<4;i++){const q=A[o+i];R.push([[0,o+i==c?'>':q.c?'©':'®'],[2,q.n]])}if(x3)R[0].push([13,x3]);if(x4)R[3].push([13,x4]);return R};
+function rows(){if(nm)return [[[2,'CLEAR'],[17,nm.set]],[[1,'Filename: '+(nm.old||'')]],[[1,'['+nm.t.padEnd(10)+']']],[[1,'<='],[6,'OK'],[9,'Cancel'],[17,'=>']]].map((r,i)=>i==2&&nm.t.length<10&&nm.c>=nm.t.length?[[1,'['+(nm.t+'_').padEnd(10)+']']]:r);
+ if(k=='st'){const S=OCPS[st];if(S.tr)return OCPT[tr];if(S.f==1)return [[[1,'Gain +'],[12,'ND Up']],[[3,GAIN[step.g]],[12,step.nd?ND[step.nd]:'Clear']],[],[[1,'Gain -'],[11,'ND Down']]];return S.r}
+ if(f==0)return [[[1,'RECALL 1'],[11,'RECALL 2']],[[2,'SCam1'],[12,'SCam2']],[[2,'SCam3'],[12,'SCam4']],[[1,'RECALL 3'],[11,'RECALL 4']]];
+ if(f==1)return listRows(cur,'RECALL','STORE');if(f==2)return listRows(cur,'DELETE','RENAME');
+ if(f==3){const R=listRows(cur,'ATTRIB'),q=all()[cur];if(q.rw)R[1].push([14,q.rw]);return R}
+ if(f==4)return [[[0,(fld?' ':'>')+'Source:'],[10,all()[cur].n]],[[0,(fld?'>':' ')+'Dest:'],[10,all()[dst].n]],[],[[12,'COPY']]];
+ return [[[4,'OCP 400 CARD']],[[5,'ocp card #1']],[[1,'Files: '+files.filter(x=>!x.c).length]],[[3,'FORMAT'],[11,'RENAME']]]}
+function draw(){const pic=k!='m',R=pic?rows():null,c=$('lcd');c.hidden=!pic;$('li').hidden=pic;
+ if(pic){drawOCP(c.getContext('2d'),c.width,c.height,R);c.setAttribute('aria-label','Display: '+R.map(r=>r.map(x=>x[1].replace(/[©®]/,'')).join(' ')).join('. '))}
+ else{const h=document.createElement('h1');h.textContent=M().n+(M().pages.length>1?', '+pg().t:'');$('li').replaceChildren(h,...pg().it.map((x,i)=>{if(!x||hid(x)){const e=document.createElement('div');e.className='e';e.textContent=x?`${x.n}: only at the ${NM[x.l]} level`:'(empty)';return e}
+  const b=document.createElement('button'),q=key(m,p,i);b.className='r'+(sel==i?' on':'');b.onclick=()=>press(i);const v=val[q],a=document.createElement('span'),z=document.createElement('span');a.textContent=x.n;z.textContent=x.to?'menu ›':x.act?({'GAIN +':GAIN[step.g],'ND Up':ND[step.nd],'FX Up':FX[step.fx]}[x.n]||'press'):x.info!=null||x.txt!=null?(x.info??x.txt)||'not given':v!=null?v+(x.u||''):x.d!=null?x.d+(x.u||''):'---';b.append(a,z);return b}))}
+ $('msg').textContent=msg;
+ const P=k=='st'?OCPS[st].p:nm?37:k=='f'?OCPFL[f][1]:pg().p;$('cap').innerHTML=(pic?'Redrawn from the picture':'Plain list, in the order of the table: the guide has no picture of this screen. See the table')+` on <a target="_blank" rel="noopener" href="${PDF+P}">page ${P} of the guide</a>.`+(m&&M().note&&!pic?' '+M().note:'');
+ const on={exit:k!='st'||st||nm,toggle:nm||k=='f'&&f==4,prev:nm||(k=='st'?st>0:k=='f'?f>0:p>0||m=='sd'),next:nm||(k=='st'?st<5:k=='f'?f<5:p<M().pages.length-1||m=='detail')};
+ const s=nm?[1,0,1,1]:k=='st'?(st==3||st==4?[1,1,1,1]:[0,0,0,0]):k=='m'?[0,0,0,0]:[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,0],[1,0,1,1],[0,0,1,1]][f];s.forEach((v,i)=>on['s'+i]=v);
+ for(const a in on)document.querySelector(`[data-a="${a}"]`).disabled=!on[a];const ro=nm||k=='f'&&f>0&&f<5||k=='m'&&sel!=null;$('rm').disabled=$('rp').disabled=!ro;
+ const act=k=='f'?'files':k=='m'?M().key:'';document.querySelectorAll('#bt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==act));
+ $('trl').hidden=!(k=='st'&&st==5);$('kn').hidden=!(k=='m'&&M().key=='knee');$('kn').textContent=m=='kneec'?'Knee menu of LDX Première, Elite, WorldCam':'Knee menu of the LDX Flex and other cameras';$('bk').hidden=!(k=='m'&&M().up);
+ parent.postMessage({sim:{h:document.body.scrollHeight+4,state:{lcd:R}}},'*')}
+const open=(id,a=0,b=null)=>{k='m';m=id;p=a;sel=null;nm=null;if(b!=null){const x=pg().it[b];if(x.l)lev=Math.max(lev,L.indexOf(x.l));$('lv').value=lev;sel=x.r||x.o?b:null;msg=x.n+': '+x.w}};
+function turn(d){if(nm){const S=CH[nm.set],i=S.indexOf(nm.t[nm.c]||''),c=S[(i+d+S.length)%S.length]??S[0];nm.t=(nm.t.padEnd(nm.c).slice(0,nm.c)+c+nm.t.slice(nm.c+1)).slice(0,10);return}
+ if(k=='f'){const n=all().length-1;if(f==4&&fld)dst=clamp(dst+d,0,n);else cur=clamp(cur+d,0,f==4?n-1:n);return}
+ const x=pg().it[sel],q=key(m,p,sel);if(x.o){const i=x.o.indexOf(val[q]);val[q]=x.o[i<0?(d>0?0:x.o.length-1):clamp(i+d,0,x.o.length-1)]}
+ else{const [a,b]=x.r,h=x.u=='K'?100:1,v=val[q]??x.d;if(v==null){val[q]=d>0?a:b;msg=x.n+': the guide gives no start value, so the practice version starts at the end of the range.'}else val[q]=clamp(v+d*h,a,b)}
+ if(m=='ocp'&&x.n=='OCP Set'){lev=x.o.indexOf(val[q]);$('lv').value=lev}}
+function press(i){const x=pg().it[i],q=key(m,p,i);msg=x.n+': '+x.w;sel=null;if(x.to)open(x.to);else if(x.act){if(x.act!=1)msg+=' '+x.act;const g={'GAIN +':['g',1,4],'GAIN -':['g',-1,4],'ND Up':['nd',1,3],'ND Down':['nd',-1,3],'FX Up':['fx',1,3],'FX Down':['fx',-1,3]}[x.n];if(g)step[g[0]]=clamp(step[g[0]]+g[1],0,g[2])}
+ else if(x.o&&x.o.length==2)val[q]=val[q]==x.o[0]?x.o[1]:x.o[0];else if(x.o||x.r){sel=i;msg+=' It is now on the rotary.'}draw()}
+const name=(o,then)=>{nm={old:o.old||'',t:o.t||'OCPfile_'.slice(0,8),c:0,set:'abc',then};nm.c=Math.min(nm.t.length,9)};
+function files_(i){const A=all(),q=A[cur],del=t=>msg=t;
+ if(f==0)return msg=`Scene file ${i+1} is called up. The values only take effect if the camera is not On Air.`;
+ if(f==4&&i%2==0||f>0&&f<4&&i%2==0)return turn(i?1:-1);
+ if(f==1){if(i==1)msg=q.nw?'Choose a scene file first.':q.n+' is called up. The values only take effect if the camera is not On Air.';else if(q.nw){name({old:'OCPFile01'},n=>{files.push({n,rw:'R/W'});msg=n+' is added to the card with the current camera settings.'})}else msg='The current camera settings are stored in '+q.n+'.'}
+ else if(f==2){if(q.nw)return msg='Choose a scene file first.';if(i==1){if(q.c)return msg='Camera scene files can not be deleted.';files.splice(cur,1);cur=clamp(cur,0,all().length-1);msg=q.n+' is deleted from the card.'}else name({old:q.n,t:q.n.slice(0,10)},n=>{q.n=n;msg='The file is now called '+n+'.'})}
+ else if(f==3){if(q.c)msg='The attribute of a camera scene file can not be changed.';else if(q.rw){q.rw=q.rw=='R'?'R/W':'R';msg=q.n+(q.rw=='R'?' is now Read Only.':' is now Read/Write.')}}
+ else if(f==4){const d=A[dst];if(d.nw)name({old:'OCPFile01'},n=>{files.push({n,rw:'R/W'});msg=A[cur].n+' is copied to the new file '+n+'.'});else msg=A[cur].n+' is copied to '+d.n+'. The old contents of '+d.n+' are overwritten.'}
+ else if(f==5){if(i==2)msg='FORMAT prepares the card for scene files. Do not format the camera owner\'s card: that makes it unusable.';else msg='RENAME gives the card a new name, in the same way as a file.'}}
+function act(a){msg='';
+ if(nm&&!BT.some(b=>b[0]==a)){if(a=='exit'||a=='s0'){nm.t='';nm.c=0}else if(a=='toggle')nm.set=SET[(SET.indexOf(nm.set)+1)%4];else if(a=='prev')nm.c=Math.max(0,nm.c-1);else if(a=='next')nm.c=Math.min(9,nm.t.length,nm.c+1);else if(a=='s2'){const n=nm.t.trim();if(!n)msg='Enter a name first.';else{const t=nm.then;nm=null;t(n)}}else if(a=='s3'){nm=null;msg='Cancelled.'}else if(a[0]=='r')turn(a=='rot+'?1:-1);return draw()}
+ nm=null;
+ if(a=='exit'||a=='home'){k='st';st=0;m=null;sel=null}
+ else if(a[0]=='m'&&/^mon\d$/.test(a)){k='st';st=+a[3];m=null}
+ else if(BT.some(b=>b[0]==a)){const cur_=k=='f'?'files':k=='m'?M().key:'';if(cur_==a){k='st';st=0;m=null;msg='Pressing the active button again leaves that menu.'}else if(a=='files'){k='f';f=0;m=null}else{open(a);const x={black:'The lower three rotaries now set black.',flare:'The lower three rotaries now set flare.'}[a];if(x)msg=x}}
+ else if(a=='next'||a=='prev'){const d=a=='next'?1:-1;sel=null;if(k=='st')st=clamp(st+d,0,5);else if(k=='f'){f=clamp(f+d,0,5);if(f==4){fld=0;cur=Math.min(cur,all().length-2)}}else if(d>0&&m=='detail'&&p==M().pages.length-1)open('sd');else if(d<0&&m=='sd'&&p==0)open('detail',OCPM.detail.pages.length-1);else p=clamp(p+d,0,M().pages.length-1);if(k=='m'&&m=='gamma'&&p==1)msg='With variable gamma, the upper three rotaries now set gamma of red, green and blue.'}
+ else if(a=='toggle'){if(k=='f'&&f==4)fld=1-fld}
+ else if(/^s\d$/.test(a)){const i=+a[1];if(k=='f')files_(i);else if(k=='st'&&st==3){const [n,d,h]=[['g',1,4],['nd',1,3],['g',-1,4],['nd',-1,3]][i];step[n]=clamp(step[n]+d,0,h)}else if(k=='st'&&st==4)msg=['Var CTemp','Var Gain','Dtl Lvl','Knee'][i]+' is chosen. The picture only gives one value for it, so it does not change here.'}
+ else if(a=='rot+'||a=='rot-')turn(a=='rot+'?1:-1);
+ else if(a.startsWith('i|')){const [,x,y,z]=a.split('|');open(x,+y,z==null?null:+z)}
+ else if(a.startsWith('f|')){k='f';f=+a[2];m=null}
+ draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+$('lv').onchange=e=>{lev=+e.target.value;sel=null;draw()};$('tr').onchange=e=>{tr=e.target.value;draw()};$('kn').onclick=()=>{msg='';open(m=='kneec'?'knee':'kneec');draw()};$('bk').onclick=()=>{msg='';open(M().up);draw()};
+addEventListener('message',e=>{if(e.source!==parent||!e.data||!e.data.guide)return;const g=e.data.guide;act(g.act||g.go)});
+addEventListener('resize',draw);draw();document.fonts&&document.fonts.ready.then(draw)}
+</script></body></html>

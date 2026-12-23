@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X32 CORE display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#1b1f21;--fg:#eef2f2;--mut:#a9b3b5;--key:#2d3336;--on:#87d3d0;--ink:#101414}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 Barlow,Arial,sans-serif;padding:14px}
+.top{margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}h1{font-size:19px;margin:0}p{margin:6px 0 12px;color:var(--mut)}
+canvas{display:block;width:260px;max-width:100%;border-radius:4px;background:#1a0705}button{min-height:44px;min-width:44px;padding:8px 14px;border:0;border-radius:3px;background:var(--key);color:var(--fg);font:inherit;font-weight:600}
+button:focus-visible{outline:3px solid var(--on);outline-offset:2px}button[aria-pressed=true]{background:var(--on);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;border-top:1px solid #3a4245}th{font-weight:600}td b{color:var(--on);font-weight:600}thead th{color:var(--mut);border:0}
+.say{flex:1 1 260px;min-height:110px}h2{font-size:16px;margin:6px 0 4px}a{color:var(--on)}button small{display:block;font-weight:400;font-size:13px;opacity:.85}.knob{display:inline-flex;gap:3px}.knob button{font-size:18px}.knob button:not([aria-label]){font-size:16px}
+p b{color:var(--fg)}figure{margin:0}figcaption{font-size:14px;color:var(--mut);max-width:260px}ol,ul{margin:4px 0 10px;padding-left:24px}li{padding:2px 6px}li[aria-current]{color:var(--on);font-weight:600}
+</style></head><body><main id="m"></main>
+<script src="core.js"></script>
+<script>
+const URLC = 'https://cdn-media.empowertribe.com/8644a6909189458f864c7b62b3f9e62e/8850227920926.pdf', $ = s => document.querySelector(s); let s = coreStart();
+const ORD = ['first', 'second', 'third', 'fourth'], NOPIC = 'The guide has no picture of the display here, so we list what it shows.';
+function info() {
+  if (s.mode == 'channel') return ['Channel mode', 'Turn SELECT to choose a channel. Press it to switch solo on or off. Hold it to clear all solos.', CORE_SHOWS.channel];
+  if (s.mode == 'scene') return ['Scene mode', 'Turn SELECT to choose the next scene. Press it to load that scene.', CORE_SHOWS.scene];
+  if (s.mode == 'locked') return ['Locked', 'Nothing can be changed. Hold SCENE/SETUP for 5 seconds to unlock.', ['LOCKED, on a red display']];
+  const x = CORE_SETUP[s.page]; if (!s.open) return ['Setup: ' + x.n, 'Turn SELECT to choose a page. Press it to open the page. Press SCENE/SETUP to leave.', CORE_SETUP.map(c => c.n)];
+  return [x.n, x.what + (x.opts ? ` Choices: ${x.opts}.` : '') + (s.page > 4 && s.page < 8 ? ` You are at the ${ORD[s.field]} number.` : ''), s.page == 0 ? CORE_SHOWS.load : s.page == 8 ? ['Lock Cancel'] : null];
+}
+function draw() {
+  const [h, w, li] = info(), b = (a, t, sm) => `<button data-a="${a}">${t}${sm ? `<small>${sm}</small>` : ''}</button>`, f = document.activeElement?.dataset?.a, ph = s.mode == 'channel', ol = s.mode == 'setup' && !s.open;
+  $('#m').innerHTML = `<div class="top">${ph ? '<figure><canvas id="c" width="516" height="384" role="img" aria-label="Display with 07 and MixBus"></canvas><figcaption>Example, redrawn from Behringer’s product photo</figcaption></figure>' : ''}<div class="say" aria-live="polite"><h1>${h}</h1><p>${w} <a href="${URLC}#page=9" target="_blank" rel="noopener">Manual, page 9</a></p>${s.msg ? `<p><b>${s.msg}</b></p>` : ''}</div></div>
+  <div class="row">${b('btn', 'SCENE/SETUP', 'press')}${b('hold', 'SCENE/SETUP', 'hold')}<span class="knob" role="group" aria-label="SELECT knob">${b('turn:-1', '⟲').replace('>', ' aria-label="Turn left">')}${b('press', 'SELECT', 'press')}${b('long', 'SELECT', 'hold')}${b('turn:1', '⟳').replace('>', ' aria-label="Turn right">')}</span></div>
+  ${li ? `<h2>${ol ? 'The Setup pages' : 'What the display shows'}</h2><${ol ? 'ol' : 'ul'}>${li.map((t, i) => `<li${ol && i == s.page ? ' aria-current="true"' : ''}>${t}</li>`).join('')}</${ol ? 'ol' : 'ul'}>` : ''}${ph ? '' : `<p>${NOPIC}</p>`}`;
+  if (f) $(`[data-a="${f}"]`)?.focus({ preventScroll: true }); const c = $('#c'); if (c) coreScreen(c.getContext('2d'), 516, 384, s);
+  parent.postMessage({ sim: { h: $('#m').offsetHeight + 30, state: { core: { ...s } } } }, '*');
+}
+const act = a => { coreAct(s, a); draw(); };
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) act(a); });
+addEventListener('message', e => { if (e.source != parent) return; const g = e.data?.guide; if (g?.go) act('go:' + g.go); if (g?.act) act(g.act); });
+addEventListener('resize', () => parent.postMessage({ sim: { h: $('#m').offsetHeight + 30 } }, '*')); document.fonts?.load?.('600 20px "Barlow Semi Condensed"').then(draw); draw();
+</script></body></html>

@@ -1,0 +1,238 @@
+[
+ {
+  "id": "atem-television-studio",
+  "name": "Blackmagic ATEM Television Studio",
+  "maker": "Blackmagic Design",
+  "type": "switcher",
+  "pages": [
+   [
+    "tvs-hd8",
+    "ATEM Television Studio HD8"
+   ],
+   [
+    "tvs-hd8-iso",
+    "ATEM Television Studio HD8 ISO"
+   ],
+   [
+    "tvs-4k8",
+    "ATEM Television Studio 4K8"
+   ]
+  ]
+ },
+ {
+  "id": "atem-mini",
+  "name": "Blackmagic ATEM Mini",
+  "maker": "Blackmagic Design",
+  "type": "switcher",
+  "pages": [
+   [
+    "mini",
+    "ATEM Mini"
+   ],
+   [
+    "mini-pro",
+    "ATEM Mini Pro"
+   ],
+   [
+    "mini-pro-iso",
+    "ATEM Mini Pro ISO"
+   ],
+   [
+    "mini-extreme",
+    "ATEM Mini Extreme"
+   ],
+   [
+    "mini-extreme-iso",
+    "ATEM Mini Extreme ISO"
+   ],
+   [
+    "mini-extreme-iso-g2",
+    "ATEM Mini Extreme ISO G2"
+   ]
+  ]
+ },
+ {
+  "id": "atem-sdi",
+  "name": "Blackmagic ATEM SDI",
+  "maker": "Blackmagic Design",
+  "type": "switcher",
+  "pages": [
+   [
+    "sdi",
+    "ATEM SDI"
+   ],
+   [
+    "sdi-pro-iso",
+    "ATEM SDI Pro ISO"
+   ],
+   [
+    "sdi-extreme-iso",
+    "ATEM SDI Extreme ISO"
+   ]
+  ]
+ },
+ {
+  "id": "atem-constellation",
+  "name": "Blackmagic ATEM Constellation",
+  "maker": "Blackmagic Design",
+  "type": "switcher",
+  "pages": [
+   [
+    "con-1me-hd",
+    "ATEM 1 M/E Constellation HD"
+   ],
+   [
+    "con-2me-hd",
+    "ATEM 2 M/E Constellation HD"
+   ],
+   [
+    "con-4me-hd",
+    "ATEM 4 M/E Constellation HD"
+   ],
+   [
+    "con-1me-4k",
+    "ATEM 1 M/E Constellation 4K"
+   ],
+   [
+    "con-2me-4k",
+    "ATEM 2 M/E Constellation 4K"
+   ],
+   [
+    "con-4me-4k",
+    "ATEM 4 M/E Constellation 4K"
+   ],
+   [
+    "con-4me-4k-plus",
+    "ATEM 4 M/E Constellation 4K Plus"
+   ],
+   [
+    "con-8k",
+    "ATEM Constellation 8K"
+   ],
+   [
+    "con-ip",
+    "ATEM 4 M/E Constellation IP"
+   ],
+   [
+    "con-ip-plus",
+    "ATEM 4 M/E Constellation IP Plus"
+   ]
+  ]
+ },
+ {
+  "id": "atem-advanced-panels",
+  "name": "Blackmagic ATEM Advanced Panels",
+  "maker": "Blackmagic Design",
+  "type": "panel",
+  "pages": [
+   [
+    "panel-10",
+    "ATEM 1 M/E Advanced Panel 10"
+   ],
+   [
+    "panel-1me-20",
+    "ATEM 1 M/E Advanced Panel 20"
+   ],
+   [
+    "panel-1me-30",
+    "ATEM 1 M/E Advanced Panel 30"
+   ],
+   [
+    "panel-2me-20",
+    "ATEM 2 M/E Advanced Panel 20"
+   ],
+   [
+    "panel-2me-30",
+    "ATEM 2 M/E Advanced Panel 30"
+   ],
+   [
+    "panel-2me-40",
+    "ATEM 2 M/E Advanced Panel 40"
+   ],
+   [
+    "panel-4me-40",
+    "ATEM 4 M/E Advanced Panel 40"
+   ]
+  ]
+ },
+ {
+  "id": "atem-micro-panels",
+  "name": "Blackmagic ATEM Micro and Camera Control Panels",
+  "maker": "Blackmagic Design",
+  "type": "panel",
+  "pages": [
+   [
+    "panel-micro",
+    "ATEM Micro Panel"
+   ],
+   [
+    "panel-micro-camera",
+    "ATEM Micro Camera Panel"
+   ],
+   [
+    "panel-camera-control",
+    "ATEM Camera Control Panel"
+   ]
+  ]
+ },
+ {
+  "id": "atem-monitoring-panels",
+  "name": "Blackmagic ATEM Monitoring Rack Panels",
+  "maker": "Blackmagic Design",
+  "type": "panel",
+  "pages": [
+   [
+    "mon-20",
+    "ATEM Monitoring Rack Panel 20"
+   ],
+   [
+    "mon-40",
+    "ATEM Monitoring Rack Panel 40"
+   ]
+  ]
+ },
+ {
+  "id": "atem-television-studio-earlier",
+  "name": "Blackmagic ATEM Television Studio HD and Pro",
+  "maker": "Blackmagic Design",
+  "type": "switcher",
+  "pages": [
+   [
+    "tvs-hd",
+    "ATEM Television Studio HD"
+   ],
+   [
+    "tvs-pro-hd",
+    "ATEM Television Studio Pro HD"
+   ],
+   [
+    "tvs-pro-4k",
+    "ATEM Television Studio Pro 4K"
+   ]
+  ]
+ },
+ {
+  "id": "atem-production-studio",
+  "name": "Blackmagic ATEM Production and Broadcast Studio 4K",
+  "maker": "Blackmagic Design",
+  "type": "switcher",
+  "pages": [
+   [
+    "ps-4k",
+    "ATEM Production Studio 4K"
+   ],
+   [
+    "ps-1me-4k",
+    "ATEM 1 M/E Production Studio 4K"
+   ],
+   [
+    "ps-2me-4k",
+    "ATEM 2 M/E Production Studio 4K"
+   ],
+   [
+    "bs-4me-4k",
+    "ATEM 4 M/E Broadcast Studio 4K"
+   ]
+  ]
+ }
+]

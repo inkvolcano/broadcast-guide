@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice beltpack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}
+button{font:600 14px "Barlow Semi Condensed",Barlow,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}a{color:#8fe6e0}[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.bar button{min-height:40px;border:1px solid #59666a;border-radius:4px;background:none;padding:0 11px}.bar [aria-pressed=true],.hold[aria-pressed=true]{background:#eef2f2;color:#15191a}
+.p{background:#3a3c3f;border-radius:18px;padding:14px;display:grid;gap:12px;max-width:640px;border:8px solid #17181a}
+.up{display:grid;grid-template-columns:minmax(84px,1fr) minmax(150px,1.5fr) minmax(84px,1fr);gap:8px;align-items:center}
+.kn{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:3px}.kn button{height:52px;border:0;background:#17181a}.kn button:first-child{border-radius:26px 0 0 26px}.kn button:last-child{border-radius:0 26px 26px 0}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.b3 button{height:52px;border:0;border-radius:10px;background:#17181a;padding:0 2px;line-height:1.1}
+.mid{display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,260px) minmax(64px,1fr);gap:12px;align-items:center}.col{display:grid;gap:14px}.col button{height:88px;border:0;border-radius:12px;background:#17181a;font:700 34px Barlow,sans-serif;color:#fff}
+canvas{width:100%;display:block;background:#000;border-radius:4px}button:active{filter:brightness(1.35)}.hold{min-height:40px;border:1px solid #6b7679;border-radius:4px;background:none;justify-self:center;padding:0 12px}
+#lock{margin:0;text-align:center}.note{margin:8px 0 0;font-size:14px;color:#b9c4c4;max-width:70ch}.say{margin-top:12px;min-height:130px}.say h3{font:600 20px "Barlow Semi Condensed",sans-serif;margin:0 0 3px}.say p{margin:0 0 5px;max-width:64ch}.say small{font-size:14px;color:#b9c4c4}
+@media(max-width:520px){body{padding:8px}.p{padding:8px;border-width:5px}.up{grid-template-columns:1fr 1fr}.b3{grid-column:1/3;grid-row:2}.col button{height:70px}.mid{gap:8px;grid-template-columns:54px minmax(0,1fr) 54px}}
+</style></head><body>
+<div class="bar"><button data-a="menu">Open the menu</button><button data-a="home">Home screen</button><button data-a="mode"></button><button data-a="call">Simulate a caller</button><button data-a="phone">Simulate a phone call</button><button data-a="dongle">Bluetooth dongle</button></div>
+<div class="p"><div class="up"><div class="kn"><button data-r="ac-" aria-label="A/C knob, turn left">↺</button><button data-p="ac">A/C knob<br>press</button><button data-r="ac+" aria-label="A/C knob, turn right">↻</button></div><div class="b3"><button data-b="clr">CLR<br>BACK</button><button data-b="call">CALL</button><button data-b="sel">SEL<br>MENU</button></div><div class="kn"><button data-r="bd-" aria-label="B/D knob, turn left">↺</button><button data-p="bd">B/D knob<br>press</button><button data-r="bd+" aria-label="B/D knob, turn right">↻</button></div></div>
+<p id="lock" hidden>Locked</p><div class="mid"><div class="col"><button data-t="A" aria-label="Talk key A">A</button><button data-t="C" aria-label="Talk key C">C</button></div><canvas id="lcd" width="720" height="720" role="img" aria-label="Beltpack display"></canvas><div class="col"><button data-t="B" aria-label="Talk key B">B</button><button data-t="D" aria-label="Talk key D">D</button></div></div>
+<button class="hold" data-h="clr">Keep CLR/BACK held down</button></div>
+<p class="note">Seen from above, as you wear it. Names, numbers and starting values come from pictures in the manual, not from a real system.</p><div class="say" id="say" aria-live="polite"></div>
+<script src="lcd.js"></script><script src="menus.js"></script><script src="sim.js"></script></body></html>

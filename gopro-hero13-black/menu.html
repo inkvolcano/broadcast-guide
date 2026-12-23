@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HERO13 Black touch screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#14181a;--mut:#56605f;--bg:#fff;--soft:#e9efee;--acc:#00697f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eef2f1;--mut:#a9b4b3;--bg:#15191a;--soft:#242b2c;--acc:#62d3e6}}
+:root[data-theme=dark]{--ink:#eef2f1;--mut:#a9b4b3;--bg:#15191a;--soft:#242b2c;--acc:#62d3e6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+#s{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/2;touch-action:pan-y;user-select:none}
+canvas{width:100%;height:100%;display:block}
+#hz button{position:absolute;background:none;border:0;padding:0;border-radius:10px;cursor:pointer}#hz button:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px}
+@media(hover:hover){#hz button:hover{box-shadow:inset 0 0 0 2px #ffffff90}}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.k button{min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:6px;background:none;color:var(--ink);font:600 15px Barlow,Arial,sans-serif;cursor:pointer}
+.k.c button{background:var(--ink);color:var(--bg)}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h3{font-size:19px;margin:16px 0 4px}p{margin:0 0 8px;max-width:62ch}ul{margin:0 0 8px;padding-left:20px}a{color:var(--acc);font-weight:600}small{color:var(--mut);font-size:14px;display:block}
+</style></head><body>
+<div id="s"><canvas width="960" height="640" aria-hidden="true"></canvas><div id="hz"></div></div>
+<div class="k c" role="group" aria-label="Camera buttons"><button data-a="shutter">Shutter button</button><button data-a="mode">Mode button</button><button data-a="hold">Hold Mode 3 s</button></div>
+<div class="k" role="group" aria-label="Touch gestures" id="ge"></div>
+<div id="x" aria-live="polite"></div>
+<small>Practice copy of the screens that the manual shows. The numbers on it (9H:59, 100%, 4K, 30) are the ones in the manual's pictures. The background scene is our own drawing.</small>
+<script src="screens.js"></script><script>
+const S=structuredClone(HERO.DEF),C=document.querySelector('canvas'),$=s=>document.querySelector(s),B=location.hash=='#base';
+const url=p=>`https://www.adorama.com/col/productManuals/GPHERO13A.pdf#page=${p}`;
+/* text for each screen or button: [title, text, pages, list] */
+const T={
+capture:()=>S.mode!='video'?null:S.rec?['Recording','The red timer shows that the camera is recording. Press the Shutter button to stop. Press the Mode button to mark this moment with a HiLight Tag.',[10,11]]:S.pro?['Capture screen, Pro Controls','Shortcuts at the sides, the active preset in the middle. Tap any of them, or swipe.',[17,21]]:['Capture screen, Easy Controls','Shortcuts at the sides, the capture setting in the middle. Tap any of them, or swipe.',[12]],
+off:['Camera off','Press the Mode button to turn it on. Or press the Shutter button: with QuikCapture the camera turns on and records at once.',[8,10]],
+modes:()=>['Capture modes','Swipe left or right to choose '+({video:'another mode. Video is the default.',photo:'another mode. Photos are 27 megapixel in the 8:7 shape.',lapse:'another mode. Time Lapse makes a short video of a long event.'}[S.mode]),[9]],
+vmode:['Video mode','Standard is the default and suits most shots, in resolutions up to 5.3K. HDR keeps more detail in shadows and bright areas and works best in bright light.',[13]],
+lens:['Digital lens','The manual shows this slider at Wide only, so this copy stays there. The lenses are:',[15,60],['HyperView (16mm)','SuperView (16mm)','Wide (16–34mm)','Linear + Horizon Lock / Horizon Leveling (19–33mm)','Linear (19–39mm)']],
+set:()=>['Settings of '+({video:'Video',photo:'Photo',lapse:'TimeWarp'}[S.mode]),'Blue is the active choice. The manual\'s picture ends at the bottom of this screen. The settings further down are in the list on this page.',{video:[21,22],photo:[24],lapse:[27]}[S.mode]],
+dash:['Dashboard','Blue tiles are on. Swipe right for the SD card, left for devices and Preferences. Press the Mode button to go back.',[42]],
+sd:['SD card status','The bar shows media that is in the cloud (blue), media that is not yet in the cloud (white) and other data (gray).',[43]],
+dev:['Devices, controls and Preferences','Pair a device, switch between Easy and Pro Controls, or open Preferences.',[44]],
+exp:()=>S.lk?['Locked exposure','The lock in the brackets confirms it. Tap ✓ to keep it or ✕ to cancel.',[33]]:S.off?['Auto exposure','The exposure now follows the area in the brackets. Tap inside them to lock it.',[32,33]]:['Spot meter','You held the middle of the screen, so the exposure follows the middle. Drag the brackets to use another area. Tap inside them to lock.',[32]],
+evc:['EV Comp','Up is brighter, down is darker, up to 2 stops each way. This copy has three positions because the manual does not give the steps on this slider.',[32]],
+play:['Playback','Your last shot. Swipe left or right for other files. The buttons vary with the type of media.',[36,37]],
+media:['Media Gallery','All videos and photos on the card. Tap one to see it full screen.',[37]],
+speed:['Speed','Normal speed or slow motion.',[15],['1x','2x slo-mo','4x slo-mo','8x slo-mo']],
+framing:()=>['Framing','The shape of the picture.',S.pro?[21]:[15],S.pro?['16:9 widescreen','9:16 vertical','4:3 traditional','8:7 full frame']:['16:9 widescreen','9:16 vertical','8:7 full frame']],
+quality:['Video Quality','How much detail is recorded. Standard is the default.',[16,57],['Highest: 5.3K','Standard: 4K','Basic: 1080p']],
+smooth:['HyperSmooth','Video stabilization. What is available depends on the resolution and frame rate.',[21,63],['Off: no stabilization, no cropping','On: strong stabilization, little cropping','AutoBoost: the most stabilization, crop varies']],
+presets:['Video presets','The center button opens the list of presets.',[18,20],['Video (default)','Burst Slo-Mo','Create New Preset, at the bottom of the list']],
+fs:['Front screen options','What the front screen shows.',[8],['Full Screen: live picture, cropped to fill the screen','Actual Screen: live picture, not cropped','Status Only: camera status without a picture','Screen Off: saves the most battery']],
+pair:['Pair Device','The camera starts to look for Bluetooth devices. Put the other device in pairing mode, then tap it on the camera.',[35]],
+prefs:['Preferences','The manual describes these groups. Each setting is explained in the list on this page.',[44,45,46,47],['Setup Cloud Upload','Connections','General','Voice Control','Audio','Displays','Regional','Date / Time','About','Regulatory','Reset']],
+sdm:['Manage SD Card','The camera asks before it deletes anything.',[41],['Delete only media that is safe in the GoPro cloud','Delete all media','Delete other data']],
+cloud:['Setup Cloud Upload','Backs up your media with a GoPro subscription.',[43],['Setup Auto Upload: not set up yet','Start Upload: there is media to upload','Cloud Upload, in gray: nothing to upload or no network']],
+pcap:['Photo capture screen','Press the Shutter button for each photo.',[14,23],['SuperPhoto (default in Easy Controls)','Burst','Night Photo']],
+lcap:['Time Lapse capture screen','Press the Shutter button to start and again to stop.',[14,26],['TimeWarp (default)','Star Trails','Vehicle Lights (Vehicle Light Trails in Pro Controls)','Light Painting','Time Lapse (Pro Controls)','Night Lapse (Pro Controls)']]};
+const TT={voice:['Voice Control','Turns voice commands on or off.',[34,42]],beeps:['Camera Beeps','Turns the camera sounds on or off.',[42]],saver:['Screen Saver','Turns the screen saver on or off.',[42]],lock:['Screen Lock','Locks the touch screen.',[42]],orient:['Orientation Lock','Locks landscape or portrait. Turn the camera the way you want it first.',[11,42]],leds:['LEDs','Turns the status lights on or off.',[42]],mod:['Lens Mod Mode','For use with a lens mod.',[42]]};
+const PL={bin:['Delete','Removes the file from the SD card.',[36]],slow:['Playback speed','Plays in slow motion or at normal speed.',[36]],scan:['Slider','Scans through videos, bursts and time lapse photos.',[37]],vol:['Volume','Sets the playback volume.',[37]],info:['Info','Shows the modes and settings of this shot.',[36]],playb:['Play and pause','Resumes or pauses playback.',[36]]};
+let say=null;const go=(scr,o={})=>{Object.assign(S,{scr},o);say=null;draw()},none=(k,o={})=>{S.note=T[k] instanceof Function?T[k]()[0]:T[k][0];S.nk=k;Object.assign(S,o);S.scr='none';say=null;draw()};
+const cap=()=>{S.mode=='video'?go('capture'):none(S.mode=='photo'?'pcap':'lcap')},tell=(t)=>{say=t;draw()};
+/* touch areas per screen: [x,y,w,h,label,action] as fractions */
+const Z=()=>{const r=.073,c=(x,y,l,f,q=r)=>[x-q,y-q*1.5,q*2,q*3,l,f],s=S.scr;
+ if(s=='capture'){if(S.rec)return [];return [c(.131,.523,S.pro?'HyperSmooth':'Speed',()=>none(S.pro?'smooth':'speed')),c(.131,.805,'Digital lens',()=>go('lens')),c(.869,.523,'Framing',()=>none('framing')),c(.869,.805,S.pro?'Settings':'Video Quality',()=>S.pro?go('set'):none('quality')),[.246,.695,.508,.219,'Center button',()=>S.pro?none('presets'):go('vmode')],...(S.brk?[c(.51,.5,'Brackets, turn Exposure Control off',()=>{S.brk=0;S.ev=0;S.lk=0;tell(['Exposure Control off','The camera measures the full screen again and EV Comp returns to its default.',[33]])},.08)]:[])]}
+ if(s=='modes')return [c(.504,.495,'Use this mode',cap,.108),...(S.mode!='lapse'?[c(.279,.495,'Mode on the left',()=>swipe('right'))]:[]),...(S.mode!='photo'?[c(.728,.495,'Mode on the right',()=>swipe('left'))]:[])];
+ if(s=='vmode')return [[.797,.09,.146,.41,'HDR',()=>go('vmode',{vmode:'HDR'})],[.797,.5,.146,.42,'Standard',()=>go('vmode',{vmode:'Standard'})]];
+ if(s=='set'){const row=(y,a,k)=>a.map((t,i)=>[.043+i*(.914+.014)/a.length,y,(.914+.014)/a.length-.014,.132,t,()=>{S.sets[k]=t;tell(EX[t]||null)}]),m=S.mode,top=[[.04,.03,.12,.15,'Back, keep the changes',cap],[.84,.03,.12,.15,'Save as a new preset',()=>tell(['Save as a new preset','Saves these settings as a preset with its own icon and name.',[19,21]])]];
+  return m=='photo'?[...top,...row(.395,['Linear','Wide'],'plens'),...['Output','Interval','Duration'].map((t,i)=>[.05+i*.303,.84,.29,.16,t,()=>tell({Output:['Output','How the photo is processed and saved.',[24],['SuperPhoto','HDR','Standard','RAW']],Interval:['Interval','Takes a photo every so many seconds.',[24,65],['Off','0.5, 1, 2, 3, 5, 10, 30, 60 or 120 seconds']],Duration:['Duration','How long Interval Photo runs before it stops.',[24,31]]}[t])])]:[...top,...row(.392,m=='video'?['Standard','HDR','Log']:['Standard'],m=='video'?'profile':'x'),...row(.7,m=='video'?['16:9','9:16','4:3','8:7']:['16:9','9:16','8:7'],m=='video'?'framing':'tframing')]}
+ if(s=='dash')return HERO.TILES.map(([k,n],i)=>{const [x,y,w,h]=HERO.tile(i);return [x,y,w,h,n+(k=='front'?'':S.dash[k]?', on':', off'),()=>{if(k=='front')return none('fs');S.dash[k]=!S.dash[k];tell(TT[k])}]});
+ if(s=='sd')return [[.52,.283,.456,.262,'Manage SD Card',()=>none('sdm')],[.52,.588,.456,.262,'Setup Cloud Upload',()=>none('cloud')]];
+ if(s=='dev')return [[.031,.283,.456,.262,'Pair Device',()=>none('pair')],[.031,.588,.456,.262,'Controls, now '+(S.pro?'Pro':'Easy'),()=>{S.pro=!S.pro;tell(['Controls','Now '+(S.pro?'Pro Controls: full control of modes and settings.':'Easy Controls, the default: ready-made settings for most shots.')+' Press the Mode button to see the capture screen.',[17,44]])}],[.515,.283,.456,.567,'Preferences',()=>none('prefs')]];
+ if(s=='exp')return [[.04,.03,.12,.15,'Cancel',()=>{S.brk=S.lk=0;S.ev=0;cap()}],[.84,.03,.12,.15,'Confirm',()=>{S.brk=1;cap()}],c(.51,.5,S.lk?'Locked':'Lock the exposure',()=>go('exp',{lk:1}),.09),...(S.lk?[]:[c(.87,.805,'EV Comp',()=>go('evc'))])];
+ if(s=='evc')return [[.797,.09,.146,.3,'Brighter',()=>go('evc',{ev:Math.min(2,S.ev+2)})],[.797,.62,.146,.3,'Darker',()=>go('evc',{ev:Math.max(-2,S.ev-2)})],c(.51,.5,'Back to the brackets',()=>go('exp'),.09)];
+ if(s=='play')return [[.04,.04,.12,.16,'Media Gallery',()=>go('media')],[.85,.04,.12,.16,'Info',()=>tell(PL.info)],c(.5,.44,'Play or pause',()=>tell(PL.playb)),...[['bin',.13],['slow',.384],['scan',.62],['vol',.87]].map(([k,x])=>c(x,.805,PL[k][0],()=>tell(PL[k])))];
+ if(s=='media')return [[.04,.03,.12,.15,'Back to playback',()=>go('play')],[.84,.03,.14,.15,'Select files',()=>tell(['Select files','Choose files, for example to delete several at once.',[37,38]])],...[0,1,2,3,4].map(i=>[(i%3)/3,.22+(i/3|0)*.375,.33,.37,'File '+(i+1),()=>go('play')])];
+ return []};
+const EX={Standard:['Standard','The standard video format.',[57]],HDR:['HDR','High Dynamic Range, recorded in 5.3K and 4K. Best in bright scenes.',[57]],Log:['Log','Keeps the most detail for color grading with the GP-Log profile. Only available with 10-bit. The colors must be corrected afterwards.',[57]],'16:9':['16:9','Widescreen, the standard shape for TV and YouTube.',[58]],'9:16':['9:16','Vertical, for watching on a phone.',[58]],'4:3':['4:3','Shows more above and below than 16:9.',[58]],'8:7':['8:7','Full frame, the tallest and widest view. You can crop any shape from it later.',[58]],Linear:['Linear','A wide view without the fisheye effect.',[65]],Wide:['Wide','Takes in as much of the scene as possible.',[65]]};
+/* gestures from page 9 of the manual */
+const swipe=d=>{const s=S.scr,o=['lapse','video','photo'];if(s=='off'||S.rec)return;
+ const main=s=='capture'||s=='modes'||(s=='none'&&/cap$/.test(S.nk));
+ if(d=='left'||d=='right'){const q=d=='left'?1:-1;if(main){const i=o.indexOf(S.mode)+q;if(o[i])S.mode=o[i];else return tell(['No order given','The manual does not show what comes after this mode. Swipe the other way.',[9]]);go('modes')}
+  else if(s=='dash')go(q>0?'dev':'sd');else if(s=='sd'&&q>0||s=='dev'&&q<0)go('dash');else if(s=='play')tell(['Next file','Swiping left or right goes through the files on the card.',[36]])}
+ else if(d=='down'){if(main)go('dash')}else if(d=='up'){if(main)go('play')}
+ else if(d=='press'&&s=='capture')go('exp',{lk:0,off:0})};
+const act=a=>{if(a=='hold'){S.scr=='off'||Object.assign(S,{rec:false,brk:0});return go('off')}
+ if(a=='shutter'){if(S.scr=='off'){S.mode='video';return go('capture',{rec:true})}if(S.rec){S.rec=false;return cap()}if(S.mode=='photo'){cap();return tell(['Photo taken','Each press takes one photo.',[14]])}if(S.mode=='video')return go('capture',{rec:true});cap();return tell(['Time lapse','The first press starts recording, the second stops it.',[14]])}
+ if(a=='mode'){if(S.scr=='off')return cap();if(S.rec)return tell(['HiLight Tag added','The Mode button marks this moment, so you can find it again.',[11]]);if(S.scr=='capture'||S.scr=='modes'||(S.scr=='none'&&/cap$/.test(S.nk))){S.mode={video:'photo',photo:'lapse',lapse:'video'}[S.mode];go('modes');return tell(['Switch modes','The Mode button switches between Video, Photo and Time Lapse. The manual does not give the order.',[9]])}return cap()}
+ if(a.startsWith('do:'))return swipe(a.slice(3));goto(a)};
+const goto=a=>{const [k,m]=a.split('.');S.rec=false;if(m=='pro')S.pro=true;if(m=='easy')S.pro=false;if(['video','photo','lapse'].includes(m))S.mode=m;else if(['capture','exp','lens','vmode'].includes(k))S.mode='video';
+ if(k=='tile'){go('dash');return tell(TT[m])}if(k=='pl'){go('play');return tell(PL[m])}if(k=='ex'){S.mode='video';go('set');const v=a.slice(3);S.sets[/:/.test(v)?'framing':'profile']=v;return tell(EX[v])}
+ if(['capture','modes','vmode','lens','set','dash','sd','dev','exp','evc','play','media','off'].includes(k))go(k,k=='exp'?{lk:m=='lock'?1:0,off:0}:{});else if(T[k])none(k)};
+function draw(){HERO.rear(C.getContext('2d'),960,640,S);const z=Z();$('#hz').innerHTML=z.map((q,i)=>`<button data-z="${i}" aria-label="${q[4]}" title="${q[4]}" style="left:${q[0]*100}%;top:${q[1]*100}%;width:${q[2]*100}%;height:${q[3]*100}%"></button>`).join('');Z.now=z;
+ let t=say||(S.scr=='none'?T[S.nk]:T[S.scr]);if(typeof t=='function')t=t();$('#x').innerHTML=t?`<h3>${t[0]}</h3><p>${t[1]}</p>${t[3]?`<ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p>Manual: ${t[2].map(p=>`<a href="${url(p)}" target="_blank" rel="noopener">page ${p}</a>`).join(', ')}</p>`:'';
+ const s=S.scr,m=s=='capture'||s=='modes'||(s=='none'&&/cap$/.test(S.nk));const g=S.rec||s=='off'?[]:m?[['left','Swipe left'],['right','Swipe right'],['down','Swipe down'],['up','Swipe up'],...(s=='capture'?[['press','Press and hold']]:[])]:s=='dash'?[['left','Swipe left'],['right','Swipe right']]:s=='sd'?[['left','Swipe left']]:s=='dev'?[['right','Swipe right']]:[];
+ $('#ge').innerHTML=g.map(([k,n])=>`<button data-a="do:${k}">${n}</button>`).join('');post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:Math.ceil(document.body.getBoundingClientRect().height)+4,state:JSON.parse(JSON.stringify(S))}},'*');
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(moved){moved=0;return}const f=document.activeElement?.dataset?.a;if(b.dataset.a)act(b.dataset.a);else if(b.dataset.z)Z.now[b.dataset.z]?.[5]();if(f)$(`[data-a="${f}"]`)?.focus()});
+let p0=null,moved=0,hold=0;$('#s').addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY];moved=0;clearTimeout(hold);hold=setTimeout(()=>{if(p0&&S.scr=='capture'&&!S.rec){moved=1;swipe('press')}},650)});
+addEventListener('pointerup',e=>{clearTimeout(hold);if(!p0)return;const x=e.clientX-p0[0],y=e.clientY-p0[1];p0=null;if(Math.max(Math.abs(x),Math.abs(y))<30)return;moved=1;setTimeout(()=>moved=0,50);if(S.scr=='exp'&&!S.lk)return go('exp',{off:1});swipe(Math.abs(x)>Math.abs(y)?(x<0?'left':'right'):(y<0?'up':'down'))});
+addEventListener('pointermove',e=>{if(p0&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>12)clearTimeout(hold)});
+addEventListener('message',e=>{const g=e.data?.guide;if(!g)return;if(g.act)act(g.act);else if(g.go)goto(g.go)});
+/* follow the light or dark choice of the page around it */
+try{const r=parent.document.documentElement,f=()=>{r.dataset.theme?document.documentElement.dataset.theme=r.dataset.theme:delete document.documentElement.dataset.theme};if(parent!=window){f();new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}
+new ResizeObserver(post).observe(document.body);draw();document.fonts?.load?.('700 20px Barlow').then(draw);
+</script></body></html>

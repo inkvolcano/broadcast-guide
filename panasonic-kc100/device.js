@@ -1,0 +1,16 @@
+/* KAIROS main frames: page set-up. Parts and 3D model are in the other files. */
+{
+const pdf='https://pro-av.panasonic.net/manual/pdf/',en='https://pro-av.panasonic.net/en/',st='It does the work of a live video switcher in software and is set up with the Kairos Creator software and the control panels.';
+const G=[{id:'front',n:'Front',zoom:3.4},{id:'video',n:'Rear: picture',zoom:3},{id:'net',n:'Rear: network and computer',zoom:3},{id:'pow',n:'Rear: power',zoom:3.6}];
+const M={c100:{n:'AT-KC100',url:'AT-KC100E.P_simple(DVQX2137YA)_E.pdf',d:'DVQX2137YA',cad:'AT-KC100',w:'Main frame of the KAIROS live production system in a case of 1 rack unit. '},c1000:{n:'AT-KC1000',url:'AT-KC1000E.P_simple(DVQX2197YA)_E.pdf',d:'DVQX2197YA',cad:'AT-KC1000',w:'Main frame of the KAIROS live production system in a case of 2 rack units. '},
+ c200:{n:'AT-KC200',url:'AT-KC200_KC2000_simple(DVQX2373ZA)_E.pdf',d:'DVQX2373ZA',cad:'AT-KC2000_KC200',w:'Second generation main frame of the KAIROS live production system, the successor of the AT-KC100. '},c2000:{n:'AT-KC2000',url:'AT-KC200_KC2000_simple(DVQX2373ZA)_E.pdf',d:'DVQX2373ZA',cad:'AT-KC2000_KC200',w:'Second generation main frame of the KAIROS live production system, with more inputs and outputs and more effects than the AT-KC1000. '}};
+const over=id=>{const m=M[id];return {intro:m.w+st+' Every part is explained from the official manual.',views:KF_VIEWS(id),controls:KF[id].controls,tasks:KF[id].tasks,manual:{url:pdf+m.url,name:m.n+' Excerpt Operating Instructions, '+m.d,size:'PDF, 28 pages. English parts on pages 24 to 27'},
+ sources:[{n:'KAIROS Operating Guide, DVQP2366PB (system menu, SDI and HDMI boards)',url:pdf+'Kairos_guide(DVQP2366PB)_E.pdf'},{n:`Drawing of the ${m.n} (shape and front of the 3D model)`,url:en+'download/cad/cad_data/'+m.cad+'_cad.pdf'},{n:`Product page of the ${m.n} (photos: colours)`,url:en+'products/it_ip_platform/'+m.n.toLowerCase()+'.html'}]}};
+const base=over('c100');
+Guide({title:'Panasonic KAIROS main frames',maker:'Panasonic',example:'red light',...base,groups:G,dist:22,center:[0,0,0],floor:-1.9,
+ models:Object.keys(M).map(id=>({id,n:M[id].n,over:over(id)})),
+ modelNote:'The models are measured at real proportions: the case and the front in Panasonic’s drawings, the rear in the pictures of the manuals. The lit lights are an example of a unit that is on. The maker’s logo is left out on purpose, and the small print on the labels too.',
+ unsure:['The undersides.','How deep the sockets and slots lie. The pictures show the rear from straight behind.','What is behind the air openings, such as the fans.'],
+ gaps:['The main frames have no screen or menu of their own. The settings are in the Kairos Creator software, which has its own chapters in the Operating Guide.','The manual does not say which network goes on LAN1 and which on LAN2.','The sockets marked RESERVE and IPMI LAN are called unused, without a reason.','The manuals of the AT-KC200 and AT-KC2000 show the four expansion slots empty. Versions with other names, such as AT-KC200L1 and AT-KC2000S1, take fewer boards. They are not shown here.','The front of the AT-KC100 has a handle, a thumb screw and a socket at the left that the manual does not explain.'],
+ build:KF_BUILD});
+}

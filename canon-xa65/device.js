@@ -1,0 +1,45 @@
+/* Canon XA65 and XA60 guide. Controls: controls.js. Settings: menus.js, practice screen: menu.html and lcd.js. Model: model.js. */
+{const UM='https://gdlp01.c-wss.com/gds/3/0300044573/06/xa60-65-im9-n-en.pdf';
+const menus=frame=>({frame,title:'Practice screen and menus',intro:'This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons and switches around the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.',
+  tabs:window.XA65_MENUS.map(t=>({n:t.n,p:t.p,what:t.what,...(t.m?{m:t.m}:{}),items:t.items}))});
+Guide({title:'Canon XA65 and XA60',maker:'Canon',example:'set the sound level by hand',
+ intro:'Compact 4K camcorders with a fixed 20x zoom lens and a handle with two XLR inputs. The XA65 also has an SDI output. Turn the model, tap a button, lamp or connector to read what it does, and try its screen and menus.',
+ manual:{url:UM,name:'XA65 / XA60 Instruction Manual (PDF)',date:'firmware 1.0.1.0',page:p=>UM+'#page='+p},
+ sources:[{n:'XA65 product page with photos, used for the shape and colours',url:'https://asia.canon/en/business/xa65/main/product'},{n:'XA60 product page',url:'https://asia.canon/en/business/xa60/main/product'}],
+ models:[{id:'xa65',n:'XA65'},{id:'xa60',n:'XA60',over:{menus:menus('menu.html?xa60')}}],
+ dist:16.5,center:[0,.2,0],floor:-3.52,
+ views:{front:{n:'Front',az:32,el:12},left:{n:'Button side',az:90,el:3},rear:{n:'Rear',az:205,el:14},right:{n:'Grip side',az:-90,el:3},top:{n:'Top',az:180,el:84},under:{n:'Underside',az:0,el:-80}},
+ groups:[{id:'side',n:'Button side',zoom:7},{id:'lens',n:'Lens and front',zoom:9},{id:'view',n:'Screen, viewfinder and rear',zoom:9},{id:'grip',n:'Grip',zoom:7},{id:'top',n:'Handle and shoes',zoom:7},{id:'aud',n:'Sound on the handle',zoom:7},{id:'term',n:'Connectors',zoom:7},{id:'card',n:'Cards and battery',zoom:8},{id:'mount',n:'Body and underside',zoom:9}],
+ extras:[{id:'shut',n:'Closed screen'},{id:'open',n:'Open terminal covers'},{id:'cards',n:'Open card cover'},{id:'batt',n:'Without battery'},{id:'nohandle',n:'Without handle'},{id:'bare',n:'Without hood, eye cup, microphone holder and belt'}],
+ tasks:[
+  {n:"Lower or raise the gain by hand",say:"less gain, more gain, iso, brighter, darker, noise, gain omlaag, minder gain, meer gain",steps:["Set the camera mode switch to M.", "Set the shooting mode to M, Manual Exposure.", "Touch FUNC, then Gain.", "Drag along the dial to the value and touch X."],c:["mode", "lcd"],go:"func|Gain",p:[45]},
+  {n:"Open or close the aperture by hand",say:"iris, exposure, f-stop, diafragma, belichting",steps:["Set the camera mode switch to M.", "Choose shooting mode Av or M.", "Touch FUNC, then Aperture, and drag along the dial.", "Or press CUSTOM and turn the CUSTOM dial."],c:["mode", "custbtn", "custdial"],go:"func|Aperture",p:[45, 47, 87]},
+  {n:"Set the shutter speed",say:"shutter, flicker, motion blur, sluitertijd, flikkeren",steps:["Set the camera mode switch to M.", "Choose shooting mode Tv or M.", "Touch FUNC, then Shutter Speed, and drag along the dial."],c:["mode", "lcd"],go:"func|Shutter Speed",p:[45, 46]},
+  {n:"Set the white balance with a white or grey card",say:"white card, custom white balance, calibrate, witbalans",steps:["Touch FUNC, then White Balance, and choose Set 1 or Set 2.", "Fill the frame in the middle of the screen with a grey card or white object.", "Touch the white balance button and wait until its sign stops flashing.", "Touch X."],c:["lcd"],go:"func|White Balance",p:[52]},
+  {n:"Focus by hand",say:"manual focus, mf, sharp, scherpstellen, handmatig",steps:["Set the FOCUS/ZOOM switch to FOCUS.", "Press the AF/MF button. MF shows on the screen.", "Turn the ring until the subject is sharp."],c:["ringsw", "b1", "ring"],go:"func|Focus",p:[60]},
+  {n:"Check whether the picture is sharp",say:"focus, peaking, magnify, blurry, onscherp",steps:["Touch FUNC, then Magnification and OK, to enlarge the middle of the picture 2 times. Touch X to stop.", "Or touch FUNC, then Focus, and switch on peaking to mark the sharp edges.", "Neither is recorded."],c:["lcd"],go:"func|Magnification",p:[62]},
+  {n:"Zoom with the ring",say:"zoom ring not working, zoomen, zoomring",steps:["Set the FOCUS/ZOOM switch to ZOOM.", "Turn the ring slowly for a slow zoom and faster for a fast one."],c:["ringsw", "ring"],go:"camera|Focus/Zoom Ring Operation",p:[55]},
+  {n:"Connect a microphone with 48 V phantom power",say:"xlr, condenser mic, 48v, no sound, microfoon, fantoomvoeding",steps:["Connect the microphone to INPUT 1 or INPUT 2 on the handle.", "Set the INPUT ON/OFF switch to ON.", "Set the sensitivity switch of that input to MIC+48V."],c:["xlr1", "xlr2", "inp", "msrc1", "msrc2"],p:[73, 74]},
+  {n:"Set the sound level by hand",say:"audio level, volume, too loud, too soft, geluid, niveau",steps:["Set the level switch of the channel on the handle to M.", "Turn its dial. The larger mark in the middle is 0 dB.", "The meter should pass the -18 dB mark only now and then."],c:["sw1", "dial1", "sw2", "dial2"],p:[75]},
+  {n:"Start with a new SD card",say:"format card, initialize, sd, geheugenkaart, formatteren",steps:["Switch the camera off, open the LCD screen, slide the card cover up and push the card in all the way.", "Close the cover, switch the camera on and open Initialize in the Recording Setup menu.", "Choose the card, then Initialize and Yes. Everything on it is erased."],c:["cardcover", "slotA", "slotB"],go:"rec|Initialize",p:[31, 32]},
+  {n:"Film in the dark",say:"night vision, infrared, low light, nacht, donker",steps:["Set the INFRARED switch to ON.", "In the menu, set IR Light to On for the light on the handle.", "Choose white or green at IR Rec Color."],c:["irsw", "irlight"],go:"camera|IR Light",p:[82]},
+  {n:"Send the picture out over SDI",say:"sdi output, no picture, monitor, switcher, geen beeld, uitgang",steps:["Connect a BNC cable to SDI OUT.", "In the Display Setup menu, set Output Terminal to SDI.", "Choose the format at SDI Output."],c:["sdi"],go:"disp|Output Terminal",p:[108, 109],m:["xa65"]},
+  {n:"Make a backup while you record",say:"dual recording, relay, two cards, card full, reservekopie, twee kaarten",steps:["Put a card in both slots.", "Open Dual/Relay Recording in the Recording Setup menu.", "Choose Dual Recording for the same clip on both cards, or Relay Recording to go on with the other card when one is full."],c:["slotA", "slotB"],go:"rec|Dual/Relay Recording",p:[32]},
+  {n:"Change what a button does",say:"assign button, custom key, knop toewijzen, functieknop",steps:["Set the camera to CAMERA mode.", "Hold MENU and press the assignable button.", "Choose the function in the list and touch X."],c:["menu", "b1", "b2", "b3", "b4", "b5"],go:"sys|Assignable Button 1",p:[88]}],
+ controls:window.XA65_CONTROLS,
+ menus:menus('menu.html'),
+ gaps:[
+ "The manual has no dimension drawing. The model was measured from the maker's straight-on photos of the button side and the top, scaled to the length of 231 mm in the specifications. With the handle and microphone holder the height comes out about 3% lower than specified.",
+ "The grip side, rear and underside follow the part drawings on pages 11 to 15 and the maker's angled photos. Exact places there, and the depth behind the covers, the card slots and the battery bay, were judged by eye.",
+ "The maker's name is left off the model and the HDMI and SDXC marks are written as plain text. The battery shown is the BP-820.",
+ "The model does not show the ring turning, the lens barrier closing or the viewfinder being pulled out. The colour of the reflections in the glass is not a measured colour.",
+ "The manual pictures some screens only. Most pages with choices, the audio, looks and other FUNC pages, and the custom picture pages are not pictured. The practice screen shows those as a plain list.",
+ "The manual does not say where aperture, shutter speed and gain start, or what most custom picture and look values are. The practice screen has to start somewhere, so its first values there are only a starting point.",
+ "The recorded sound levels and the remaining minutes stay blank.",
+ "In AUTO mode the FUNC menu offers fewer functions. The manual does not list which ones.",
+ "The manual marks no factory setting for XF-AVC Resolution, Knee Activate and Assign CH2 Switch & Dial.",
+ "The grey steps in the practice screen are our own test picture. Effects on the picture, such as gain or infrared, are not imitated."
+],
+ modelNote:'The camera is measured from the maker\'s straight-on photos, scaled to the length in the specifications: 231 mm with the hood and handle. Buttons, labels and connectors were compared with the photos and with the part drawings in the manual.',
+ build:window.XA65_BUILD
+});}

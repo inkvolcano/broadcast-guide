@@ -1,0 +1,103 @@
+/* Insta360 X3: explanations. The official manual is a set of web pages, so p holds the short name of a page in pages.js. */
+(()=>{
+const C=(g,id,n,what,p,o={})=>({g,id,n,what,p,...o});
+const controls=[
+C('front','lens-front','Front lens','One of the two fisheye lenses. In 360 Mode the camera joins the pictures of both into one.',['parts','hardware','stitch'],{use:'Keep people and things at least 0.6 m away. Closer than that, the seam between the two pictures can show.',k:'stitch line 360 fisheye glass',spec:[['Sensor','1/2 inch'],['Aperture','F1.9'],['Closest focus','0.3 m'],['Smallest distance for a clean seam','0.6 m']]}),
+C('front','mic-front','Microphone, front','The small hole between the two buttons.',['parts'],{k:'mic sound audio recording'}),
+C('front','touchscreen','Touchscreen','Shows the picture and all settings. Tap and swipe to work with it.',['parts','basic','specs'],{pos:[['Swipe down from the top','Shortcut Menu'],['Swipe left or right in the middle','Next or previous shooting mode'],['Swipe right from the left edge','Album'],['Swipe left from the right edge','Settings such as ISO and white balance'],['Hold, in 360 Mode','360° preview. Swipe to turn the view']],try:[['Shooting screen','shoot'],['Swipe down','sc'],['Camera Info','info']],spec:[['Size','2.29 inch LCD, tempered glass'],['Resolution','344 x 476']],k:'display swipe menu'}),
+C('front','shutter-button','Shutter button','Takes a photo, or starts and stops a recording.',['basic','buttons','quick','press'],{pos:[['Press, camera on','Takes a photo or starts recording. Press again to stop'],['Press, camera off','Starts recording with QuickCapture, if you switched that on']],use:'Press briefly: shorter than 1 second to start and shorter than 0.3 seconds to stop. In the cold the buttons feel stiffer. That is normal.',k:'record rec start stop photo',go:'sc.quickcap'}),
+C('front','lens-button','Lens button','Changes the shooting mode, for example between Single-Lens Mode and 360 Mode.',['basic','buttons'],{k:'360 single flat switch'}),
+C('front','indicator-light','Indicator lights','Two lights, one on the front and one on the back. The manual calls the front one Status Indicator.',['parts','lights','light2','gyro'],{pos:[['Blue, steady','Switching on'],['Cyan, steady','On and ready, or in USB mode'],['Red, steady','Charging while off. The light goes out when the battery is full'],['Red, flashing','Recording a video'],['Blue, flashing','Updating firmware'],['Yellow, steady','Problem with the card, or no card'],['Blue and green, flashing','Calibrating the gyroscope']],use:'Switch them on or off with Indicator Light in the Shortcut Menu.',go:'sc.light',k:'led colour flashing blinking error tally'}),
+C('right','mic-right','Microphone, button side','High on the side with the buttons.',['parts','water'],{use:'A metal net in the slot keeps dust out.',k:'mic sound audio'}),
+C('right','speaker','Speaker','Plays the camera sounds.',['parts','sound'],{go:'sc.sound',k:'volume beep mute sound'}),
+C('right','power-button','Power button','Switches the camera and its screen on and off.',['basic','buttons'],{pos:[['Press, camera off','Switches the camera on'],['Press, camera on','Switches the touchscreen on or off'],['Hold 2 seconds','Switches the camera off']],k:'on off sleep'}),
+C('right','quick-button','Quick button','Calls up your presets: a shooting mode with its settings. It is marked Q.',['basic','buttons'],{use:'You can choose a preset or change one.',go:'shoot.preset',k:'mode switch q preset'}),
+C('left','mic-left','Microphone, battery side','High on the side with the battery.',['parts','water'],{k:'mic sound audio'}),
+C('left','usb-cover','USB port cover','Keeps water out of the USB-C port. You can take it off.',['hardware','water','reader'],{use:'Take it off or open it to fit an accessory such as the Quick Reader.',warn:'Close it until it clicks. The colored mark must not show. Otherwise water can get in.',k:'waterproof door flap'}),
+C('inside','usb-port','USB-C port','Charges the camera and connects it to a computer or an accessory.',['parts','specs','battery','computer'],{use:'To copy files, first choose Settings, USB Mode, U-Disk Mode.',spec:[['Type','USB-C 2.0'],['Charger','5 V / 3 A'],['Full after','About 90 minutes']],warn:'The camera has no HDMI output.',est:'The drawings show only the closed cover. The place and direction of the port follow Insta360’s photo of the X3 Quick Reader.',k:'charge cable computer transfer hdmi'}),
+C('left','battery','Battery','The battery and its cover are one piece. Slide the two latches towards the middle at the same time to take it out.',['parts','card','battery','specs'],{spec:[['Capacity','1800 mAh'],['Recording time','81 minutes at 5.7K 30 fps (measured by Insta360)'],['Camera works at','-20 to 40 °C']],use:'Put it back with the UP arrow towards the lens.',warn:'The orange marks at the latches must be covered. Otherwise water can get in.',k:'power latch cover waterproof'}),
+C('back','lens-rear','Rear lens','The second fisheye lens.',['parts','basic'],{go:'shoot.lens',use:'Tap Switch Lens on the screen to choose which lens you use.',k:'switch lens selfie'}),
+C('back','mic-rear','Microphone, back','The small hole under the rear lens.',['parts'],{k:'mic sound audio'}),
+C('back','rear-hole','Small hole, back','The drawing shows a small hole under the light. The manual does not name it.',['parts'],{}),
+C('bottom','tripod-mount','1/4" mounting point','Screw thread for a tripod or a selfie stick.',['parts'],{k:'tripod screw selfie stick mount'})];
+
+const I=(n,what,p,o={})=>({n,what,p,...o});
+const tabs=[
+{n:'Shortcut Menu',p:'basic',what:'Swipe down from the top of the screen.',items:[
+ I('Prompt Sound','Sets how loud the camera’s own sounds are.',['basic','sound'],{go:'sc.sound',opts:'High, Medium, Low, Mute',k:'volume beep quiet speaker'}),
+ I('Indicator Light','Switches the lights on the camera on or off.','basic',{go:'sc.light',opts:'On, Off',k:'led'}),
+ I('Audio Setting','Chooses the audio mode.',['basic','audio'],{go:'sc.audio',opts:'Direction Focus, Wind Noise Reduction, Stereo',k:'wind noise microphone voice sound'}),
+ I('Vibration','Switches vibration on or off.','basic',{go:'sc.vibration',opts:'On, Off',k:'haptic buzz'}),
+ I('QuickCapture','One press of the shutter button switches the camera on and starts a 5.7K video at 30 fps.',['basic','quick'],{go:'sc.quickcap',opts:'On, Off'}),
+ I('AirPods','Finds and connects AirPods.',['basic','airpods'],{go:'sc.airpods',warn:'Works with AirPods 1st and 2nd generation and AirPods Pro.',k:'pair wireless microphone earphones'}),
+ I('Dive Case Mode','Switches the touchscreen off for use in the Dive Case.','basic',{go:'sc.dive',opts:'On, Off',k:'underwater lock screen'}),
+ I('Brightness','Makes the screen brighter or darker.','basic',{go:'sc.brightness',k:'screen dark bright'}),
+ I('Bluetooth Remote','Finds and connects a remote.',['basic','gps'],{go:'sc.remote',k:'pair wireless gps'}),
+ I('Lens Guards','Tells the camera which lens guards are on, so it joins the two pictures well.',['basic','guards'],{go:'sc.guards',opts:'Auto, Sticky/Standard Removable, Premium Removable, No Lens Guards',k:'stitch seam protector'}),
+ I('Settings','Opens the camera settings.','basic',{go:'sc.settings'}),
+ I('Pre-recording (PRE)','Also saves the 15 or 30 seconds before you pressed the button.',['prerec','faqmodes'],{at:'Video, Active HDR',opts:'15 s, 30 s',warn:'It switches off after each recording. The manual’s picture of this menu does not show the icon.',k:'cache buffer missed moment'})]},
+{n:'Settings',p:'basic',what:'Opened with Settings in the Shortcut Menu. The manual does not list this menu. These are the items that its pages name.',items:[
+ I('Camera Info','Shows the serial number and the firmware version.',['serial','firmware'],{go:'info',k:'software version update serial'}),
+ I('Camera Storage','Format Storage erases the card.','format',{opts:'Format Storage',go:'settings',warn:'Copy your files first.',k:'format sd card erase memory'}),
+ I('USB Mode','What the camera does when you connect a cable or the Quick Reader.',['computer','reader'],{opts:'U-Disk Mode, Quick Reader',go:'settings',k:'computer files transfer'}),
+ I('Voice Control','Take a photo, start or stop a recording, mark a moment or switch the camera off with your voice. Stay within 1.2 m. It understands Chinese and English.',['voice','audio'],{opts:'On, Off',go:'settings',k:'hands free speak'}),
+ I('Auto Power Off','Switches the camera off when you do nothing. Not while it is connected by Bluetooth or Wi-Fi.','sleep',{opts:'3min, 5min, 15min, Never',go:'settings',k:'turn off by itself sleep'}),
+ I('Screen Auto Sleep','Switches the screen off after a while.','sleep',{opts:'5s, 10s, 30s, 1min, 3min, Never',go:'settings',k:'screen timeout'}),
+ I('Gyro Calibration','Helps to keep the picture steady and level. Stand the camera upright on a flat surface and follow the screen.',['gyro','gyro2'],{go:'settings',k:'horizon crooked tilted shaky'}),
+ I('Language','The camera has 11 languages.',['language','faqmodes'],{opts:'Simplified Chinese, Traditional Chinese, English, Japanese, German, Spanish, French, Russian, Portuguese, Korean, Italian',go:'settings',k:'taal english'}),
+ I('Reset Camera','Puts the settings back. Your photos and videos stay on the card.','reset',{go:'settings',k:'factory reset default'})]},
+{n:'360 modes',p:'modes',what:'These use both lenses. Tap the mode icon at the bottom left, or swipe left or right in the middle of the screen.',items:[
+ I('Video','360 video.',['modes','params'],{opts:'5.7K at 30, 25, 24 fps. 4K at 60, 30 fps',go:'modes',warn:'Insta360’s specifications also list 4K at 50, 25 and 24 fps.',k:'resolution fps'}),
+ I('Active HDR Video','Keeps more detail in light and dark parts, also while you move.',['modes','params'],{opts:'5.7K at 30, 25, 24 fps',go:'modes',k:'contrast dynamic range'}),
+ I('TimeShift','Sped-up video while you move.',['modes','params'],{opts:'5.7K at 30, 25, 24 fps',go:'modes',k:'hyperlapse'}),
+ I('Loop Recording','Keeps recording and saves only the last part.',['modes','params','loop'],{opts:'5.7K at 30, 25, 24 fps. 4K at 60, 30 fps. Duration 1, 3, 5, 10, 15, 20, 25 or 30 min',go:'modes',k:'overwrite'}),
+ I('Bullet Time','Slow motion that turns around you.',['modes','params','faqmodes'],{opts:'4K at 120 fps, 3K at 180 fps',go:'modes',warn:'Insta360’s pages differ. The FAQ and the specifications give 3K at 100 fps.',k:'slow motion'}),
+ I('Timelapse','Speeds up slow change. Keep the camera still.',['modes','params'],{opts:'8K or 5.7K at 30, 25, 24 fps. Interval 0.2, 0.5, 1, 2, 4, 10, 30, 60 or 120 s',go:'modes',k:'clouds fast 8k'}),
+ I('Photo','One 360 photo.',['modes','params'],{opts:'72MP, 18MP. Countdown Off, 3, 5, 10 or 15 s',go:'modes',k:'self timer raw dng'}),
+ I('HDR Photo','A photo with more detail in light and dark parts.',['modes','params'],{opts:'18MP. Countdown Off, 3, 5, 10 or 15 s',go:'modes'}),
+ I('Interval','Takes a photo again and again at a fixed time apart.',['modes','params'],{opts:'72MP, 18MP. Interval 3, 5, 10, 30, 60 or 120 s',go:'modes'}),
+ I('Starlapse','Makes a video with star trails.',['modes','params'],{opts:'18MP',go:'modes',k:'stars night'}),
+ I('Burst','Takes 9 photos in a short time.',['modes','params'],{opts:'18MP. Countdown Off, 3, 5, 10 or 15 s',go:'modes'})]},
+{n:'Single-lens modes',p:'modes',what:'These use one lens, like a normal camera. Press the lens button to change to them.',items:[
+ I('Video','Wide-angle video.',['modes','params','ratio'],{opts:'4K at 30, 25, 24 fps. 3.6K, 2.7K and 1080p at 60, 50, 30, 25, 24 fps. Ratio 16:9 or 9:16',go:'modes',k:'wide angle'}),
+ I('Me Mode','Keeps you in the picture and hides the selfie stick.',['modes','params'],{opts:'1080p at 60, 30 fps. Ratio 16:9 or 9:16',go:'modes',k:'selfie follow'}),
+ I('Loop Recording','Keeps recording and saves only the last part.',['modes','params','loop'],{opts:'As Video. Duration 1, 3, 5, 10, 15, 20, 25 or 30 min',go:'modes'}),
+ I('Photo','A normal photo.',['modes','params'],{opts:'36MP, 9MP. Ratio 16:9, 1:1 or 9:16. Countdown Off, 3, 5, 10 or 15 s',go:'modes',k:'self timer'})]},
+{n:'Picture settings',p:'params',what:'Most are found by swiping left from the right edge of the screen. What you see depends on the mode. Ranges come from the official specifications.',items:[
+ I('Shutter Speed','How long light reaches the sensor.',['params','video'],{at:'Video',opts:'Photo: 1/8000 to 120 s. Video: from 1/8000 s, limited by the frame rate',go:'params',k:'motion blur exposure'}),
+ I('ISO','How sensitive the camera is to light.',['params','video'],{at:'Video',opts:'100 to 3200',go:'params',k:'gain brighter dark'}),
+ I('White Balance','Makes colors look right in the light you are in.',['params','video'],{opts:'Auto, 2000K to 10000K',go:'params',k:'color temperature yellow blue kelvin'}),
+ I('Exposure (EV)','Makes the picture lighter or darker.',['params','video'],{opts:'-4 to +4',go:'params',k:'brighter darker overexposed gain'}),
+ I('Color mode','Gives the picture a color style.',['color','params'],{opts:'Standard, Vivid, LOG',go:'params',k:'look filter grading'}),
+ I('Field of view (FOV)','How wide the picture is. Tap the FOV icon at the right of the shooting screen.',['fov','params','faqmodes'],{at:'Single-Lens Mode',opts:'Default FOV: UltraWide, ActionView (16:9), Wide, Linear. FOV+: MaxView, UltraWide+, ActionView+, Wide+, Linear+',warn:'With FOV+ you add stabilization afterwards, in the app or in Studio. Insta360’s pages differ on whether Default FOV has ActionView.',k:'zoom wide angle lens'}),
+ I('Format','The file type of a photo.',['pureshot','faqmodes'],{at:'Photo',opts:'INSP, PureShot, with or without RAW',go:'specs',warn:'PureShot needs firmware v1.0.60 or later. The preview looks black and white until you process the photo.',k:'raw dng'})]}];
+
+const tasks=[
+{n:'Switch the camera on or off',say:'power, turn on, aanzetten, uitzetten',steps:['On: press the power button.','Off: hold the power button for 2 seconds.'],c:['power-button'],p:['basic']},
+{n:'Change between 360 and one lens',say:'single lens, flat video, 360 mode, een lens',steps:['Press the lens button, at the lower right of the screen.','Or tap Switch Lens at the lower right of the shooting screen.'],c:['lens-button'],go:'shoot.lens',p:['basic','buttons']},
+{n:'Change between video and photo',say:'mode, foto, stand kiezen',steps:['Tap the mode icon at the bottom left of the screen.','Or swipe left or right in the middle of the screen.'],c:['touchscreen'],go:'shoot.mode',p:['modes']},
+{n:'Make the picture lighter or darker',say:'exposure, gain, brighter, darker, ev, iso, helderheid',steps:['Swipe left from the right edge of the screen.','In video, set ISO and shutter. In photo, set exposure.'],c:['touchscreen'],go:'params',p:['params']},
+{n:'Correct the colors',say:'white balance, witbalans, color temperature, yellow, blue',steps:['Swipe left from the right edge of the screen.','Choose white balance and set it.'],c:['touchscreen'],go:'params',p:['params']},
+{n:'Choose resolution and frame rate',say:'5.7k, 4k, fps, resolutie',steps:['Tap the shooting parameters at the bottom of the screen.','Choose the resolution and the frame rate.'],c:['touchscreen'],go:'shoot.spec',p:['basic','params']},
+{n:'Take a photo with a self-timer',say:'countdown, timer, zelfontspanner, group photo',steps:['Choose the Photo mode.','Tap the shooting parameters at the bottom of the screen.','Choose a countdown of 3, 5, 10 or 15 seconds.','Press the shutter button.'],c:['touchscreen','shutter-button'],go:'specs',p:['params','timer']},
+{n:'Tell the camera that lens guards are on',say:'protect lens, lensbescherming, stitching',steps:['Swipe down from the top of the screen.','Tap Lens Guards and choose Auto or your type.'],c:['touchscreen'],go:'sc.guards',p:['basic','guards']},
+{n:'Reduce wind noise',say:'wind, audio, sound, windgeluid',steps:['Swipe down from the top of the screen.','Tap Audio Setting.','Choose Wind Noise Reduction.'],c:['touchscreen'],go:'sc.audio',p:['basic','audio']},
+{n:'Erase the memory card',say:'format, sd card, wissen, formatteren',steps:['Copy your files first. Formatting erases them.','Swipe down from the top of the screen and tap Settings.','Tap Camera Storage and then Format Storage.'],c:['touchscreen','battery'],go:'sc.settings',p:['format']},
+{n:'Turn the camera sounds down',say:'volume, beep, mute, quiet, geluid uit',steps:['Swipe down from the top of the screen.','Tap Prompt Sound and choose Low or Mute.'],c:['speaker','touchscreen'],go:'sc.sound',p:['sound']},
+{n:'Start recording while the camera is off',say:'quickcapture, fast start, snel starten',steps:['Switch QuickCapture on in the Shortcut Menu.','With the camera off, press the shutter button.','Press it again to stop. The camera switches off.'],c:['shutter-button'],go:'sc.quickcap',p:['quick']},
+{n:'Copy files to a computer',say:'transfer, download, usb, overzetten',steps:['Swipe down from the top of the screen and tap Settings.','Tap USB Mode and choose U-Disk Mode.','Connect the camera with the official cable.','Open the folder DCIM and copy your files.'],c:['usb-port'],go:'settings',p:['computer']},
+{n:'Take the battery out or put in a card',say:'replace battery, accu, batterij, sd card, geheugenkaart',steps:['Slide the two latches towards the middle at the same time and take the battery out.','Push the microSD card into its slot until it clicks. Push again to get it out.','Put the battery back with the UP arrow towards the lens.','The orange marks must be covered.'],c:['battery'],p:['card','parts']},
+{n:'Update the firmware',say:'software update, bijwerken, version',steps:['Make sure the battery is above 20%.','Connect the camera to the Insta360 app.','Follow the message about new firmware.'],c:['touchscreen'],go:'info.fw',p:['firmware']},
+{n:'Find the serial number',say:'serienummer, sn',steps:['Swipe down from the top of the screen and tap Settings.','Tap Camera Info.'],c:['touchscreen'],go:'info.serial',p:['serial']}];
+
+Guide({title:'Insta360 X3',maker:'Insta360',intro:'A 5.7K 360-degree camera with two lenses. Tap a part to read what it does.',example:'wind noise',
+ manual:{url:X3P.url('parts'),name:'Insta360 X3 online manual',date:'web pages, read 23 December 2026',offset:0,page:X3P.url,label:X3P.label,note:'Insta360 publishes this manual as web pages. We found no PDF of it on its site, so the links open the web page with that name.'},
+ sources:[{n:'Insta360 online manual: X series hardware specifications',url:X3P.url('specs')},{n:'Insta360 online manual: X series photo and video specifications',url:X3P.url('video')},{n:'Insta360 X3 product page (size and accessories)',url:'https://www.insta360.com/product/insta360-x3'}],
+ dist:27,center:[0,0,0],floor:-5.72,door:X3.door,
+ views:{front:{n:'Screen side',az:-22,el:9,d:27,open:0},right:{n:'Buttons',az:66,el:7,d:27,open:0},back:{n:'Back',az:200,el:9,d:27,open:0},left:{n:'Battery side',az:-66,el:5,d:27,open:0},bottom:{n:'Bottom',az:0,el:-80,d:16,open:0},opened:{n:'Battery out',az:-48,el:10,d:33,open:1}},
+ groups:[{id:'front',n:'Screen side',zoom:9,open:0},{id:'right',n:'Button side',zoom:9,open:0},{id:'left',n:'Battery side',zoom:9,open:0},{id:'inside',n:'Behind the cover',zoom:9,open:1},{id:'back',n:'Back',zoom:9,open:0},{id:'bottom',n:'Bottom',zoom:8,open:0}],
+ controls,tasks,menus:{title:'Touchscreen',intro:'Tap the three screens that Insta360 shows for the X3, and find every setting it names. Screens without a picture are listed, not drawn.',frame:'menu.html',tabs},
+ unsure:['The inside of the battery and USB spaces, the shape of the battery behind its cover, and the way the USB cover turns are not documented. What you see there is an approximation.','The drawings are black lines. The colors follow Insta360’s photo of the back, which shows the camera in dark grey.'],
+ gaps:['The microSD card slot is in the battery space. Insta360 does not show where, so it is not on the model. Cards: microSD UHS-I, V30, exFAT, up to 1 TB.','The manual does not name the small hole in the lower part of the back, or the small slot under the speaker.','The manual’s pictures of the X3 are grey drawings. We found no picture of the album, the shooting modes, the picture settings or the Settings menu for this model.','The manual does not give factory settings.'],
+ modelNote:'The model has the official outside size: 46 x 114 mm, 33.1 mm deep with lenses. The places of the parts were measured from the five drawings in the manual.',
+ build:X3.build})})();

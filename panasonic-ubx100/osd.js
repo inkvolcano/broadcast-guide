@@ -1,0 +1,33 @@
+/* Panasonic AK-UBX100: the information in the monitor picture (manual p. 22-24). [number, name, example from the manual, x, y, what, menu line that shows or hides it, page]
+   x and y are the places in the drawing on page 22, in percent of the picture. */
+window.UBX_OSD=[
+[1,'Sensor rate','59.94p',6.3,6.9,'How many pictures per second the sensor takes. With FPS SW on it shows the value of FPS.','SENSOR RATE',22],
+[2,'HDR or V-LOG','HDR',12.4,6.9,'Appears while HDR or V-LOG is on.','HDR',22],
+[3,'System format','1080/59.94p',20.8,6.9,'The picture size and frame rate of the system.','FORMAT',22],
+[4,'Preheating warning','▲!',35.2,6.9,'The camera is cold inside and warms itself up at the start.','',22],
+[5,'Device warning','WRN',41.3,6.9,'Something is wrong: the fan has stopped, the camera is too hot inside, or the supply voltage is wrong. You cannot hide this.','',22],
+[6,'Fan stopped','FAN OFF',49.6,6.9,'The fan is not running.','FAN OFF',22],
+[7,'Tally','R',72.1,6.9,'The tally as text: R, G and Y each appear by themselves.','TALLY CHAR',23],
+[8,'Low light mode','LOW LIGHT',79,6.9,'SHOOTING MODE is at LOW LIGHT.','SHOOTING MODE',23],
+[9,'Voltage','14.6V',88,6.9,'The voltage from the power supply.','VOLTAGE',23],
+[10,'Magnified picture','★',95.2,6.9,'The picture is magnified to help with focusing.','MAG',23],
+[11,'ND filter','1',4.2,94.8,'The chosen ND filter, 1 to 5.','FILTER',23],
+[12,'Colour temperature','15000K',13.3,94.8,'The value of the last automatic white balance or the value from the menu.','COLOR TEMP',23],
+[13,'Shutter','▸1/2000',23,94.8,'The shutter, as a time or as an angle. SHUTTER DISP in the menu chooses which. SH.OFF means that the shutter is off.','SHUTTER',23],
+[14,'Monitor dark gain','DG',29,88.6,'Dark gain for the monitor is on.','MONITOR DARK GAIN',23],
+[15,'Gain','18dB',30.2,94.8,'The gain, from −6 dB to 18 dB, when gain is shown in dB. In ISO mode the ISO value (17) stands in this place.','MASTER GAIN',23],
+[16,'Offset gain','+1.8dB',38,94.8,'The fine adjustment of the gain.','OFFSET GAIN',23],
+[18,'Dark corner correction','FVC',48.3,94.8,'The correction of F drop and dark corners is working.','FVC',24],
+[19,'Dynamic range stretcher','DRS',54.4,94.8,'The dynamic range stretcher is working.','DRS',24],
+[20,'Colour fringe correction','CAC',60,94.8,'The correction of colour fringes is working.','CAC',24],
+[21,'Digital extender','D.EX',66.4,94.8,'The digital extender is on.','DIGITAL EXTENDER',24],
+[22,'Lens extender','EX2.0',71.9,94.8,'The lens extender is in.','EXTENDER',24],
+[23,'F drop','FD',76.8,88.6,'The lens lets less light through at this zoom position. Some lenses do not support this.','F DROP ADJUST',24],
+[24,'Iris','F5.6',77.7,94.8,'The iris as an approximate F value, or OPEN or CLOSE. NC means that the lens cable is not connected.','F NUMBER',24],
+[25,'Focus offset','F-OFST( )00',85.6,88.6,'How far the focus lies from the position of the focus demand. N is towards near, F is towards far. At 0 it goes away after 3 seconds.','FOCUS OFFSET',24],
+[26,'Zoom position','Z99',89.9,94.8,'The zoom position, Z00 to Z99. The lens must send it.','ZOOM',24],
+[27,'Focus position','99',94,94.8,'The focus position, as a number, in feet or in metres. FOCUS DISP chooses which. The lens must send it.','FOCUS',24],
+[28,'Focus information','++',94,88.6,'Information from an autofocus lens. With autofocus on it shows the chosen AF PRESET.','FOCUS CONDITION',24],
+[29,'Optical level','PRI SEC',97.3,26,'The strength of the signal that the camera receives on SFP slot 1 (PRI) and slot 2 (SEC).','OPT LEVEL',24],
+[30,'Messages','',49.7,39.4,'Errors, settings, and the progress and result of automatic adjustments appear here for about three seconds.','',24]
+];

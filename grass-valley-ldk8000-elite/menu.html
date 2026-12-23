@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDK 8000 Elite system menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#vf{position:relative;max-width:560px;margin:0 auto;aspect-ratio:470/376;background:#fff;border:2px solid #000;outline:1px solid #596065;overflow:hidden;container-type:inline-size;font-family:Arial,Helvetica,sans-serif;color:#111}
+#l,#t{position:absolute;font-size:4.7cqw;line-height:5.35cqw}#l{left:9%;right:7%;top:6.4cqw}#t{left:5%;top:38.6cqw;white-space:pre}
+#l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7% 1fr 6% auto;width:100%;height:5.35cqw;align-items:center;white-space:nowrap}#l span{overflow:hidden;text-overflow:clip}#l span:last-child{text-align:right}
+#l button:focus-visible{outline:2px solid #0b62b5}.a{display:inline-block;width:0;height:0;border:1.9cqw solid transparent;border-left:2.7cqw solid #111;border-right:0;vertical-align:-.35cqw}
+#x{min-height:3em}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.k.u{grid-template-columns:repeat(5,1fr)}
+.k button{min-height:46px;padding:4px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k button[aria-pressed=true]{background:#1573c4;border-color:#5fb0f5}
+.k button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}p{margin:10px 0 0;font-size:14px;color:#c6cccb}#x{color:#eef1f0;font-size:16px}
+</style></head><body>
+<div id="vf" role="group" aria-label="System menu in the viewfinder"><div id="l"></div><div id="t"></div></div>
+<p id="x" aria-live="polite"></p>
+<div class="k"><button data-a="up">Rotary up</button><button data-a="press">Select</button><button data-a="down">Rotary down</button></div>
+<p>Show the lines of this user level (the camera owner sets it in the Security menu):</p>
+<div class="k u"><button data-u="0">User 0</button><button data-u="1">User 1</button><button data-u="2">User 2</button><button data-u="3">User 3</button><button data-u="S">Service</button></div>
+<p>Redrawn from the two menu pictures in the guide (page 72), which show the main menu and the Lens menu in black on white. The other menus use the same look, with the names and start values from the tables on pages 83 to 100. "- - -" stands where the guide gives no start value.</p>
+<script src="menus.js"></script><script>
+{const $=i=>document.getElementById(i),val={},LV=['0','1','2','3','S'],W=5,ver=LDKV[location.hash.slice(1)]?location.hash.slice(1):'wc';
+{const w=n=>(n.kids||[]).forEach(k=>{if(k.modes)k.v=LDKV[ver].join(', ');w(k)});w(LDKR)}
+let st='open',cur=LDKR,i=0,win=0,lv='3',pick=null,msg='';
+const ix=l=>LV.indexOf(l),ok=n=>ix(n.lv)<=ix(lv)||(n.kids||[]).some(ok),ro=x=>x.v[0]=='?';
+const kind=x=>{if(!x.v||ro(x))return {};if(x.v=='exec')return {x:1};const m=x.v.match(/^(-?[\d.]+?)\.\.(-?[\d.]+) \((-?[\d.]+)\)(?:\/([\d.]+))?$/);if(m)return {r:[+m[1],+m[2]],d:+m[3],s:+(m[4]||1)};const l=x.v.split(', '),d=l.find(o=>o[0]=='*');return {l:l.map(o=>o.replace(/^\*/,'')),d:d&&d.slice(1)}};
+const get=x=>val[x.id]??kind(x).d??(x.v=='exec'?'exec':'- - -');
+const rows=()=>[...(cur==LDKR?[{n:'Menu off',act:'off'}]:[{n:'TOP',act:'top'},{n:'PREVIOUS',act:'back'}]),...(cur.kids||[]).filter(ok)];
+const tri=()=>{const s=document.createElement('i');s.className='a';return s};
+function line(o,f){const e=document.createElement('button'),c=[0,1,2,3].map(()=>document.createElement('span'));if(o.on)c[0].append(tri());c[1].textContent=o.a||'';if(o.on2)c[2].append(tri());if(o.sub)c[3].append(tri(),tri());else c[3].textContent=o.b??'';e.append(...c);e.setAttribute('aria-label',[o.a,o.sub?'opens a submenu':o.b,o.on||o.on2?'cursor':''].filter(Boolean).join(', '));e.onclick=f;return e}
+const where=x=>x.p?' Page '+x.p.join(', ')+'.':'';
+function draw(){$('l').replaceChildren();$('t').textContent='';
+ if(st!='open'){if(st=='armed')$('l').append(line({a:'Menu off',on:1},()=>act('press')));$('x').textContent=st=='armed'?'Press Select again while this text shows, and the main menu appears.':'The menu is off. Press Select.'}
+ else{$('t').textContent='MENU:   '+cur.n.toUpperCase();
+  if(pick&&pick.k.l){const L=pick.k.l,s=Math.max(0,Math.min(pick.j-2,L.length-W));L.slice(s,s+W).forEach((o,j)=>$('l').append(line({a:j?'':pick.x.n,b:o,on2:s+j==pick.j},()=>{if(s+j==pick.j)act('press');else{pick.j=s+j;draw()}})))}
+  else{const R=rows();i=Math.min(i,R.length-1);R.slice(win,win+W).forEach((x,j)=>{const here=win+j==i;$('l').append(line({a:x.n,sub:x.kids||['top','back'].includes(x.act),b:x.act=='off'?'exec':x.kids||x.act?'':pick&&here?pick.j:get(x),on:here&&!pick,on2:here&&pick},()=>{if(here)act('press');else if(!pick){i=win+j;msg='';draw()}}))});
+   const x=R[i];if(!msg&&!pick)$('x').textContent=x.act=='off'?'Press Select to leave the menu.':x.act=='top'?'Goes to the main menu.':x.act?'Goes back to the menu you were in before.':x.what+(x.v&&ro(x)?' Can show: '+x.v.slice(1)+'.':'')+where(x)}
+  if(pick)$('x').textContent=pick.k.l?'Turn the rotary to a new value and press Select. The guide describes this list but has no picture of it.':'Turn the rotary to change the value, then press Select.';if(msg)$('x').textContent=msg}
+ document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u==lv));
+ parent.postMessage({sim:{h:document.body.scrollHeight+4}},'*')}
+const fit=()=>{if(i<win)win=i;if(i>win+W-1)win=i-W+1},enter=n=>{cur=n;i=win=n==LDKR?0:Math.min(2,rows().length-1)};
+const setLv=v=>{lv=v;while(cur.up&&!ok(cur))cur=cur.up};
+function act(a){msg='';
+ if(st!='open'){if(a=='press'){if(st=='armed'){st='open';enter(LDKR)}else st='armed'}return draw()}
+ if(pick){const k=pick.k;if(a=='up'||a=='down'){const d=a=='up'?-1:1;if(k.l)pick.j=Math.max(0,Math.min(k.l.length-1,pick.j+d));else pick.j=+Math.max(k.r[0],Math.min(k.r[1],pick.j-d*(k.s!=1?k.s:Math.max(1,Math.round((k.r[1]-k.r[0])/200))))).toFixed(1)}
+  else{val[pick.x.id]=k.l?k.l[pick.j]:pick.j;const x=pick.x;pick=null;if(x.n=='Installed level'){setLv(val[x.id].slice(-1));i=Math.max(0,rows().indexOf(x));win=0;fit()}}return draw()}
+ const R=rows(),x=R[i];
+ if(a=='up'||a=='down'){i=Math.max(0,Math.min(R.length-1,i+(a=='up'?-1:1)));fit()}
+ else if(x.act=='off')st='off';else if(x.act=='top')enter(LDKR);else if(x.act){const c=cur;enter(cur.up);i=rows().indexOf(c);fit()}
+ else if(x.kids)enter(x);else{const k=kind(x);
+  if(k.x)msg=x.n+': on the camera this carries out the action.';else if(k.l&&k.l.length==2&&k.d)val[x.id]=k.l[get(x)==k.l[0]?1:0];
+  else if(k.l||k.r){const v=get(x);pick={x,k,j:k.l?Math.max(0,k.l.indexOf(v)):+v}}else msg=ro(x)?'The camera fills this in. It can show: '+x.v.slice(1)+'.'+where(x):x.what+where(x)}
+ draw()}
+function go(g){let f=null;const w=n=>(n.kids||[]).forEach(k=>{if(k.id==g)f=k;w(k)});w(LDKR);if(!f)return;msg='';pick=null;st='open';if(ix(f.lv)>ix(lv))lv=f.lv;enter(f.kids?f:f.up);if(!f.kids){i=rows().indexOf(f);fit()}draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{pick=null;msg='';setLv(b.dataset.u);enter(cur);draw()});
+addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.go!=null)go(g.go);if(g.act)act(g.act=='menu'?'press':g.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);enter(LDKR);draw()}
+</script></body></html>

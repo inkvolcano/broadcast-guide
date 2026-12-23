@@ -1,0 +1,277 @@
+/* Panasonic AK-HC3900, 3D model. Two versions: v 'taj' (AK-HC3900G, Tajimi camera cable connector) and 'lemo' (AK-HC3900GS).
+   The camera uses the same housing as the AK-UC3300, so this file starts from that model; rear panels, handle, side plate and cable connector follow the maker's CAD drawing of the AK-HC3900 (1:1, five views).
+   Scale: 1 unit = 30 mm. Overall 369 x 267 x 151 mm.
+   Coordinates are pixels measured on square-on drawings, turned into units here:
+     L  left side (110.3 px per unit)      F  front (184.5)      R1/R2  right side, rear and front half (132.3)      B  rear (132.3)      P  top (132.3)
+     U1/U2  rear panels on the HC3900 drawing at 500 and 325 dpi      V  right side on the HC3900 drawing (150) */
+window.HC3900_BUILD=(k,ver)=>{
+ const T=k.T,X0=-6.23,Y0=-4.45;
+ const LX=x=>(x-20)/110.3+X0,LY=y=>(1037-y)/110.3+Y0,L=(x,y)=>[LX(x),LY(y)];
+ const F=(x,y)=>[(x-610)/184.5,(1728-y)/184.5+Y0],B=(x,y)=>[(x-327)/132.3,(1200-y)/132.3+Y0];
+ const R1=(x,y)=>[(x-1671)/132.3-X0,(1205-y)/132.3+Y0],R2=(x,y)=>[(x-846)/132.3-X0,(1207-y)/132.3+Y0];
+ const PX=x=>(x-22)/132.7+X0,PZ=y=>(y-414)/132.3;
+ const V=(x,y)=>[(x-1000)/150,(700-y)/150];
+ const map=(f,pts,u)=>pts.map(([x,y,r])=>[...f(x,y),(r||0)/u]);
+
+ /* ---- finishes ---- */
+ const grain=(()=>{const c=document.createElement('canvas'),n=c.width=c.height=256,g=c.getContext('2d');let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;g.fillStyle='#808080';g.fillRect(0,0,n,n);
+  for(let i=0;i<5200;i++){const v=90+rnd()*110|0,x=rnd()*n,y=rnd()*n,r=.7+rnd()*1.7;g.fillStyle=`rgb(${v},${v},${v})`;for(const a of [-n,0,n])for(const b of [-n,0,n]){if(x+a<-3||x+a>n+3||y+b<-3||y+b>n+3)continue;g.beginPath();g.arc(x+a,y+b,r,0,7);g.fill()}}
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1.5,1.5);t.anisotropy=8;return t})();
+ const mt=(c,o)=>k.mat(c,o),rough=(c,{bump,...o}={})=>{const m=mt(c,{roughness:.72,metalness:.08,name:'grain'+c,...o});m.bumpMap=grain;m.bumpScale=bump||.007;return m};
+ const BODY=rough('#161719'),BLK=mt('#0f1011',{roughness:.5}),DEEP='#050506',PANEL=mt('#191b1d',{roughness:.62}),COVER=rough('#22242b',{roughness:.5,metalness:.3,bump:.002}),RUB=rough('#0e0f10',{roughness:.9}),
+  NI=mt('#a9a499',{metalness:.85,roughness:.28}),CH=mt('#c3c5c7',{metalness:.95,roughness:.14}),SIL=mt('#6f7276',{metalness:.75,roughness:.4}),GOLD=mt('#d9b45a',{metalness:.85,roughness:.3}),OR=mt('#dd5f08',{roughness:.5}),WH=mt('#eef0ef',{roughness:.5}),LAMP=mt('#dfe5e4',{roughness:.35}),ON=mt('#59d07a',{roughness:.35});
+
+ /* ---- shape tools ---- */
+ /* round the corners; every corner gives the same number of points, so two outlines can be joined */
+ const rc=(pts,n=7)=>pts.flatMap((p,i)=>{const a=pts[(i+pts.length-1)%pts.length],b=pts[(i+1)%pts.length],r=p[2]||0,to=q=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]),d=Math.min(r,l*.49)/l;return [p[0]+(q[0]-p[0])*d,p[1]+(q[1]-p[1])*d]},u=to(a),v=to(b);
+  return Array.from({length:n+1},(_,j)=>{const t=j/n,w=1-t;return [0,1].map(c=>w*w*u[c]+2*w*t*p[c]+t*t*v[c])})});
+ const clean=p=>p.filter((a,i)=>{const b=p[(i+p.length-1)%p.length];return Math.hypot(a[0]-b[0],a[1]-b[1])>1e-4});
+ /* lay the surface grain flat on every side */
+ const lay=g=>{const {position:p,normal:n,uv}=g.attributes;for(let i=0;i<p.count;i++){const a=Math.abs(n.getX(i)),c=Math.abs(n.getY(i)),e=Math.abs(n.getZ(i));uv.setXY(i,a>c&&a>e?p.getZ(i):p.getX(i),c>=a&&c>e?p.getZ(i):p.getY(i))}};
+ const plate=(pts,d,m,b=.03)=>{const o=k.ext(k.shape(clean(rc(pts))),d,m,b);if(o.material.bumpMap)lay(o.geometry);return o};
+ const slab=(pts,z0,z1,m,b)=>k.put(k.scene,plate(map(L,pts,110.3),z1-z0,m,b),0,0,z0);
+ /* raised cover: outer outline at height a, flat top with the inner outline at height c */
+ const cover=(g,outer,inner,a,c,m)=>{let o=rc(outer,9),n=rc(inner,9);if(T.ShapeUtils.area(clean(n).map(p=>new T.Vector2(...p)))<0){o.reverse();n.reverse()}
+  const v=[],N=o.length,cap=clean(n).map(p=>new T.Vector2(...p));for(let i=0;i<N;i++){const j=(i+1)%N;v.push(...o[i],a,...o[j],a,...n[j],c,...o[i],a,...n[j],c,...n[i],c)}
+  for(const t of T.ShapeUtils.triangulateShape(cap,[]))for(const i of t)v.push(cap[i].x,cap[i].y,c);
+  const q=new T.BufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute(v,3));q.setAttribute('uv',new T.Float32BufferAttribute(v.filter((_,i)=>i%3<2),2));q.computeVertexNormals();
+  /* soften the rounded corners, keep the hard folds */
+  const pa=q.attributes.position,na=q.attributes.normal,h={};for(let i=0;i<pa.count;i++)(h[[pa.getX(i),pa.getY(i),pa.getZ(i)].map(x=>x.toFixed(3))]??=[]).push(i);
+  const src=na.array.slice(),at=i=>new T.Vector3(src[3*i],src[3*i+1],src[3*i+2]);for(const l of Object.values(h))for(const i of l){const me=at(i),s=new T.Vector3;for(const j of l){const e=at(j);if(e.dot(me)>.975)s.add(e)}s.normalize();na.setXYZ(i,s.x,s.y,s.z)}
+  lay(q);const w=k.mesh(q,m);g.add(w);return w};
+ const bend=(o,f)=>{const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,...f(p.getX(i),p.getY(i),p.getZ(i)));o.geometry.computeVertexNormals();return o};
+ const tube=(pts,r,m)=>k.mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),false,'catmullrom',.12),60,r,12),m);
+ const G=(...o)=>{const g=new T.Group;for(const [x,a=0,b=0,c=0] of o)k.put(g,x,a,b,c);return g};
+ /* height of the surface under a point of a side, so parts sit on the slopes */
+ let tilt=null;const ray=new T.Raycaster,down=(g,x,y)=>{k.scene.updateMatrixWorld(true);const a=g.localToWorld(new T.Vector3(x,y,9)),n=g.localToWorld(new T.Vector3(x,y,0)).sub(a).normalize();ray.set(a,n);const h=ray.intersectObjects(k.scene.children,true)[0];tilt=h?h.face.normal.clone().transformDirection(h.object.matrixWorld).transformDirection(g.matrixWorld.clone().invert()):null;return h?9-h.distance:0};
+ const on=(g,o,[x,y],lift=0)=>k.put(g,o,x,y,down(g,x,y)+lift);
+ const bolt=(g,p)=>{const o=on(g,screw(.115),p);o.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),tilt);return o};
+ const tx=(s,h=.065,o={})=>k.text(s,{h,...o});
+
+ /* ---- small parts ---- */
+ const screw=(r=.1,m=BLK)=>{const g=G([k.cyl(r*1.25,.012,DEEP)],[k.cyl(r,.035,m,{top:r*.86})]),c=m==BLK?'#4a4d50':'#5b5650';for(const a of [0,1]){const b=k.box(r*1.05,r*.2,.006,c);b.rotation.z=a*Math.PI/2+.4;k.put(g,b,0,0,.036)}return g};
+ const pan=()=>G([k.cyl(.2,.03,BLK)],[k.cyl(.15,.09,BLK,{top:.12}),0,0,.03],[k.box(.17,.035,.008,'#3d4043'),0,0,.12],[k.box(.035,.17,.008,'#3d4043'),0,0,.12]);
+ const btn=(r,o=r*1.36)=>{const c=k.cyl(r*.94,.1,RUB,{top:r*.88});return G([k.ring(o,r,.035,'#101112')],[k.cyl(o,.006,DEEP)],[c],[k.ring(r*.5,r*.42,.012,'#33363a'),0,0,.1],[k.ring(r*.2,r*.13,.02,'#33363a'),0,0,.1])};
+ const led=(r=.05,m=LAMP)=>G([k.cyl(r*1.25,.008,DEEP)],[k.cyl(r,.03,m,{top:r*.8})]);
+ /* toggle in a long slot. at: 1 up, 0 centre, -1 down */
+ const tog=(w=.17,h=.33,at=1,o={})=>{const g=G([k.rbox(w,h,.03,w/2,o.m||'#101112',.01)],[k.rbox(w*.62,h*.74,.034,w*.31,DEEP,0)]),l=o.l||.09,s=new T.Group,c=k.cyl(w*.2,l,o.c||BLK,{top:w*.26});s.add(c);const b=k.mesh(new T.SphereGeometry(w*.27,18,12),o.c||BLK);k.put(s,b,0,0,l);s.rotation.x=-at*.6;k.put(g,s,0,at*h*.05,.02);g.userData.lever=s;return g};
+ const bat=()=>{const s=G([k.cyl(.035,.2,CH,{top:.05})]);k.put(s,k.mesh(new T.SphereGeometry(.052,16,12),CH),0,0,.2);s.rotation.x=.25;const g=G([k.cyl(.085,.03,NI,{seg:6})],[k.cyl(.06,.06,NI)],[s,0,0,.03]);g.userData.lever=s;return g};
+ const pot=(r=.17,h=.34)=>{const g=G([k.cyl(r*1.2,.03,DEEP)],[k.cyl(r*1.08,.1,BLK,{top:r}),0,0,.02],[k.cyl(r*.97,h,BLK,{top:r*.86}),0,0,.05]);for(let i=0;i<32;i++){const a=i/32*Math.PI*2,q=k.box(.014,.03,h*.85,BLK);k.put(g,q,Math.cos(a)*r*.93,Math.sin(a)*r*.93,h*.5+.05);q.rotation.z=a+Math.PI/2}k.put(g,k.cyl(.022,.012,WH),0,r*.6,h+.05);return g};
+ const pointer=(r,a)=>{const g=G([k.cyl(r*1.12,.03,DEEP)],[k.cyl(r,.12,BLK)]),b=G([k.rbox(r*.5,r*1.84,.2,r*.18,BLK),0,0,.1],[k.box(.03,r*.8,.008,WH),0,r*.44,.301]);b.rotation.z=a;g.add(b);return g};
+ const pinset={4:[[-1,1],[1,1],[-1,-1],[1,-1]].map(p=>p.map(v=>v*.3)),6:[...Array(5)].map((_,i)=>{const a=(i/5+.05)*Math.PI*2;return [Math.cos(a)*.52,Math.sin(a)*.52]}).concat([[0,0]])};
+ const rows=(...n)=>n.flatMap((c,j)=>[...Array(c)].map((_,i)=>[(i-(c-1)/2)*1.24/Math.max(...n),((n.length-1)/2-j)*1.1/Math.max(3,n.length)]));pinset[10]=rows(3,4,3);pinset[12]=rows(4,4,4);pinset[20]=rows(4,6,6,4);
+ /* round push-pull connector, socket side */
+ const round=(r,n)=>{const i=r*.66,g=G([k.cyl(r,.05,NI,{top:r*.96})],[k.ring(r*.95,i,.1,NI),0,0,.05],[k.ring(r*.8,i,.05,NI),0,0,.15],[k.cyl(i,.06,'#1c1e20')]);for(let a=0;a<4;a++){const q=k.box(r*.14,r*.2,.02,'#4d4a45');q.position.set(Math.cos(a*Math.PI/2+.6)*i*1.06,Math.sin(a*Math.PI/2+.6)*i*1.06,.195);q.rotation.z=a*Math.PI/2+.6;g.add(q)}
+  for(const [x,y] of pinset[n])k.put(g,k.cyl(Math.min(.026,i*.085),.05,GOLD,{seg:10}),x*i,y*i,.05);return g};
+ const bnc=()=>{const s=.225,g=G([k.cyl(.27,.03,NI,{seg:6})],[k.cyl(s,.1,NI,{top:s*.95}),0,0,.02],[k.ring(s*.84,s*.68,.32,CH),0,0,.1],[k.cyl(s*.68,.3,WH),0,0,.04],[k.ring(s*.36,s*.2,.04,'#d8d4c8'),0,0,.34],[k.cyl(.022,.05,GOLD),0,0,.34]);for(const a of [-1,1]){const q=k.cyl(.035,.09,CH,{seg:14});q.rotation.y=a*Math.PI/2;k.put(g,q,a*s*.8,0,.3)}return g};
+ const ang=(n,a0,a1)=>[...Array(n)].map((_,i)=>(a0+(a1-a0)*i/(n-1))*Math.PI/180);
+ /* XLR sockets and plug; holes and pins at the true angles seen from outside */
+ const xlrF=(r,as,o={})=>{const g=G([k.ring(r,r*.86,.1,CH)],[k.ring(r*.88,r*.76,.16,NI)],[k.cyl(r*.78,.02,DEEP)],[k.cyl(r*.66,.12,'#26292b')]);for(const a of as)k.put(g,k.cyl(r*(o.h||.13),.006,'#000000'),Math.cos(a)*r*.36,Math.sin(a)*r*.36,.12);if(as.length==5)k.put(g,k.box(r*.2,r*.12,.01,'#000000'),0,r*.52,.12);return g};
+ const cable=(id,g,o,p,q)=>k.part(id,k.put(g,o,...p),q);
+
+ /* ================= body ================= */
+ const arch=[[930,1028,18],[858,908,40],[800,855,40],[740,828,60],[690,819,40],[470,819,60],[385,850,60],[330,905,60],[280,998,8]];
+ slab([[155,386],[850,337],[1024,333],[1024,409],[1284,409],[1328,590,6],[1322,634,4],[1216,694,10],[1182,716,8],[1182,1028],...arch,[155,1000]],-1.55,1.5,BODY,.03);
+ for(const s of [-1,1]){slab([[1020,334],[1262,332],[1272,350,10],[1286,414],[1020,414]],s>0?.82:-1.55,s>0?1.5:-.82,BODY,.05);
+  k.put(k.scene,k.box(1.0,.05,.1,BLK),4.2,1.98,s*.88)}
+ /* side frames: the lip that stands proud of the rear panels */
+ const rear=[[1290,330,32],[1320,352,30],[1378,592,28],[1368,625,16],[1226,706,12],[1217,726,8],[1217,1030,4]];
+ slab([[70,392,38],[850,335],...rear,...arch,[72,1000,8]],1.48,1.66,BODY,.035);
+ slab([[70,392,38],[850,335],...rear,...arch,[168,1000,8],[168,805],[119,750],[66,748]],-1.66,-1.48,BODY,.035);
+ /* nose with the notch for the lens connector and the front microphone */
+ const ft=k.face(null,'front',LX(66),0,0);
+ k.put(ft,plate(map(F,[[332,642,6],[888,642,6],[888,1668,4],[405,1668],[420,1500],[505,1410],[332,1252]],184.5),.86,PANEL,.03),0,0,-.86);
+ k.put(ft,bend(plate(map(F,[[505,1410,12],[362,1262,4],[885,1262,10],[885,1660,8],[408,1660,8],[422,1500,14]],184.5),.3,PANEL,.03),(x,y,z)=>{const t=Math.max(0,Math.min(1,(F(0,1262)[1]-y)/1.2));return [x,y,z>.1?z-.27+t*.2:z]}),0,0,0);
+ const nose=(x,y)=>{const t=Math.max(0,Math.min(1,(F(0,1262)[1]-F(0,y)[1])/1.2));return y<1262?0:.03+t*.2};
+ /* front foot, rear foot */
+ slab([[75,996],[250,996],[250,1018],[236,1036,4],[82,1036,8]],-1.08,1.08,BLK,.04);
+ slab([[858,905],[930,1010],[930,1014],[858,1014,6]],-1.05,1.05,BLK,.03);slab([[915,1012],[1258,1012,6],[1260,1022,4],[1212,1036,4],[915,1034]],-1.04,1.04,BLK,.03);
+ for(let i=0;i<7;i++)slab([[1130,1024],[1230,1024],[1212,1040,4],[1130,1040]],-.78+i*.25,-.7+i*.25,BLK,.01);
+
+ /* ---- left cover ---- */
+ const gl=k.face(null,'left'),cl=map(L,[[76,404,40],[888,352,45],[1076,664,50],[640,764,90],[430,812,120],[318,888,90],[248,992,14],[78,992,10]],110.3);
+ cover(gl,cl,map(L,[[92,462,30],[812,406,45],[922,622,38],[610,672,90],[420,738,120],[312,820,90],[240,984,8],[92,984,6]],110.3),1.66,2.03,COVER);
+ {const o=cl.map(([x,y,r])=>[x,y,r]);gl.add(k.put(gl,plate(o,.02,DEEP,0),0,0,1.655))}
+ /* lower left housing */
+ cover(gl,map(L,[[786,768,45],[1000,728,90],[1218,711],[1218,1030],[950,1030,24],[800,848,45]],110.3),map(L,[[884,802,24],[1010,777,90],[1218,757],[1218,1012],[996,1012,24],[890,846,26]],110.3),1.655,1.95,BODY);
+ /* USER 4 plate */
+ on(gl,plate(map(L,[[1030,411,9],[1249,411,9],[1291,580,12],[1165,655,10]],110.3),.035,PANEL,.01),[0,0]).position.z=1.655;
+ for(const [x,y] of [[1038,420],[1239,421],[1280,577],[1166,644]])on(gl,k.cyl(.055,.012,'#2c2f31',{top:.045}),L(x,y));
+ for(const [x,y] of [[199,419],[704,386],[387,803],[106,884],[843,831],[1143,998],[1232,360],[1298,607]])bolt(gl,L(x,y));
+ /* ---- right cover ---- */
+ const gr=k.face(null,'right'),co=[...map(R2,[[727,452,45]],132.3),...map(R1,[[505,384,45],[322,765,42]],132.3),...map(R2,[[150,888,90],[430,968,70],[552,1150,20],[667,1152,6],[668,925,6],[727,860,8]],132.3)],
+  ci=[...map(R2,[[690,525,34]],132.3),...map(R1,[[672,458,45],[543,696,42]],132.3),...map(R2,[[200,792,90],[468,868,70],[590,1112,24],[660,1130,8],[661,918,8],[686,868,10]],132.3)];
+ cover(gr,co,ci,1.66,2.5,COVER);
+ /* lower right housing with the network door, and the plate the video connectors sit in */
+ cover(gr,map(R1,[[275,800],[330,790,20],[700,878,50],[745,930,42],[560,1180,60],[275,1194]],132.3),map(R1,[[275,885],[330,885,20],[588,930,36],[626,988,36],[520,1132,50],[275,1150]],132.3),1.655,2.86,BODY);
+ /* louvred air outlet on the slope of the right cover */
+ {const a=new T.Vector3(co[1][0],co[1][1],1.66),b=new T.Vector3(co[2][0],co[2][1],1.66),c=new T.Vector3(ci[1][0],ci[1][1],2.5),q=G();gr.add(q);const u=b.clone().sub(a).normalize(),n=u.clone().cross(c.clone().sub(a)).normalize();if(n.z<0)n.negate();const v=n.clone().cross(u);q.matrixAutoUpdate=false;q.matrix.makeBasis(u,v,n).setPosition(a);
+  const loc=(x,y)=>{const p=R1(x,y),z=a.z-(n.x*(p[0]-a.x)+n.y*(p[1]-a.y))/n.z,d=new T.Vector3(p[0],p[1],z).sub(a);return [d.dot(u),d.dot(v)]};
+  const out=[[500,430,26],[632,487,14],[545,664,14],[360,721,18]],inn=[[506,442,12],[617,492,10],[532,654,10],[376,705,12]],s=k.shape(clean(rc(out.map(([x,y,r])=>[...loc(x,y),r/132.3]))));s.holes.push(k.shape(clean(rc(inn.map(([x,y,r])=>[...loc(x,y),r/132.3])))));
+  q.add(k.ext(s,.07,BLK,.02));k.put(q,k.plate(inn.map(p=>loc(...p)),.02,DEEP,0),0,0,.004);
+  for(let y=462;y<700;y+=17){const e=(p,r)=>p[0]+(r-p[1])*0,xl=y<705?506-(y-442)*.494:376,xr=y<492?506+(y-442)*2.2:y<654?617-(y-492)*.525:532-(y-654)*3.05,xa=loc(xl+3,y),xb=loc(xr-3,y),w=Math.hypot(xb[0]-xa[0],xb[1]-xa[1]);if(xr-xl<12)continue;const o=k.box(w,.075,.03,BLK);o.position.set((xa[0]+xb[0])/2,(xa[1]+xb[1])/2,.045);o.rotation.z=Math.atan2(xb[1]-xa[1],xb[0]-xa[0]);o.rotateX(-.55);q.add(o)}}
+ for(const [f,x,y] of [[R2,29,423],[R2,749,471],[R2,478,959],[R1,219,392],[R1,686,958],[R1,325,1160]])bolt(gr,f(x,y));
+
+ /* ================= left controls ================= */
+ const lt=(s,x,y,h,o,lift=.012)=>on(gl,tx(s,h,o),L(x,y),lift),lp=(id,o,x,y,q)=>k.part(id,on(gl,o,L(x,y)),q);
+ on(gl,k.rbox(1.18,1.32,.03,.07,'#0f1011',.01),L(191,550),0);
+ {const z=down(gl,...L(191,550)),h=k.put(gl,k.ext((()=>{const s=new T.Shape,w=.56,r=.06;s.moveTo(-w,-.085);s.lineTo(w,-.085);s.lineTo(w,.085-r);s.quadraticCurveTo(w,.085,w-r,.085);s.lineTo(-w+r,.085);s.quadraticCurveTo(-w,.085,-w,.085-r);return s})(),.012,'#dfe1e2',0),...L(191,489),z);k.put(h,tx('ND FILTER',.062,{color:'#55595c'}),0,0,.014);k.put(gl,k.rbox(1.12,1.09,.01,.06,'#34363a',0),...L(191,559),z)}
+ const nd=G();for(const [y,s,c] of [[535,1,510],[580,-1,607]]){k.put(nd,btn(.155,.18),...L(159,y),0);for(const e of [-1,1]){const b=k.box(.115,.018,.008,WH);b.rotation.z=-e*s*.62;k.put(nd,b,LX(159)+e*.043,LY(c),.004)}}k.part('nd',k.put(gl,nd,0,0,down(gl,...L(180,512))),{press:1});
+ {const q=G(),t=G();['CLEAR','1/4 ND','1/16 ND','1/64 ND'].forEach((s,i)=>{const y=524+22*i;k.put(q,led(.036,i?LAMP:ON),...L(193,y),0);k.put(q,tx(s,.066,{align:'left'}),...L(200,y),.012)});k.part('ndled',k.put(gl,q,0,0,down(gl,...L(180,512))))}
+ k.part('focal',on(gl,G([k.ring(.066,.046,.006,WH)],[k.box(.018,.2,.007,WH)]),L(224,651)));
+ /* silver switch strip that runs out into the bright line */
+ {const Z=2.03,o=k.put(gl,plate(map(L,[[101,769,3],[355,705],[500,672,40],[884,595,2],[888,607,2],[500,690,60],[420,722,50],[344,766,40],[310,775,20],[104,826,3]],110.3),.15,SIL,.03),0,0,Z-.05);bend(o,(x,y,z)=>{const t=Math.max(0,Math.min(1,(x-LX(355))/(LX(520)-LX(355))));return [x,y,z>.08?z*(1-t*.5):z]});
+  const a=.242,s=k.group(gl,...L(227,767),Z+.1);s.rotation.z=a;const D=(x,y)=>{const p=L(90+x/4,690+y/4),dx=p[0]-LX(227),dy=p[1]-LY(767);return [dx*Math.cos(a)+dy*Math.sin(a),-dx*Math.sin(a)+dy*Math.cos(a)]};
+  k.put(s,k.rbox(2.18,.5,.012,.04,'#7b7e82',0),...D(610,268),0);
+  for(const [x,y] of [[108,378],[1062,125]])k.put(s,k.rbox(.09,.4,.05,.04,SIL),...D(x,y),0);
+  for(const [id,x,y,at,l,tx1,ty,ti,wx,wy] of [['dispchk',235,347,0,'OFF\nON\nCHK',300,308,'DISP/\nMODE CHK',95,225],['gain',478,290,-1,'L\nM\nH',540,268,'GAIN',440,173],['output',662,245,-1,'CAM\nBARS\nTEST',725,205,'OUTPUT',632,128],['whitebal',880,190,-1,'B\nA\nPRST',945,158,'WHITE BAL',858,75]]){
+   const q=G([k.rbox(.23,.42,.03,.08,SIL)]);const g=tog(.15,.32,at,{l:.01});k.put(q,g,0,0,.008);q.userData.lever=g.userData.lever;k.part(id,k.put(s,q,...D(x,y),.0));
+   k.put(s,tx(l,.05,{color:'#17191b',align:'left'}),...D(tx1,ty+6),.02);const w=D(wx,wy),n=k.group(gl,LX(227)+w[0]*Math.cos(a)-w[1]*Math.sin(a),LY(767)+w[0]*Math.sin(a)+w[1]*Math.cos(a),Z+.012);n.rotation.z=a;n.add(tx(ti,.062,ti.includes('\n')?{align:'left'}:{}))}}
+ lp('menu',btn(.165,.225),163,865,{press:1});lt('MENU',163,832,.07);lp('user2',btn(.165,.235),231,849,{press:1});lt('USER 2',231,810,.07);
+ /* card door: opens when the slot or its lamp is selected */
+ {const z=down(gl,...L(166,940));k.put(gl,k.rbox(1.31,.62,.014,.05,DEEP,0),...L(166,938),z);
+  const slot=G([k.frame(.86,.15,.03,.02,.03,'#4a4d50')],[k.box(.8,.09,.01,'#000000')],[k.box(.7,.03,.02,'#2a5fa8')]);k.part('sd',k.put(gl,slot,...L(176,944),z+.014),{zoom:6});k.part('busy',k.put(gl,led(.035,mt('#e58a2a',{roughness:.4})),...L(114,944),z+.014),{zoom:6});
+  const h=k.group(gl,LX(166),LY(910),z+.02),d=G([k.rbox(1.26,.56,.05,.04,BLK),0,-.29,0]);for(const x of [-.3,.32])k.put(d,k.box(.14,.09,.02,'#0f1011'),x,-.055,.045);k.put(d,plate([[-.24,.08,.02],[.24,.08,.02],[.18,-.08,.05],[-.18,-.08,.05]],.04,'#3c3f42',.01),0,-.535,.03);k.put(d,tx('SD',.09,{color:'#7d8285'}),0,-.25,.052);k.part('sd',k.put(h,d,0,0,0));
+  k.scene.onBeforeRender=()=>{const o=/^#(sd|busy)$/.test(location.hash),r=o?-1.95:0;if(h.rotation.x!=r){h.rotation.x=r;h.updateMatrixWorld(true)}}}
+ const stud=(r=1)=>G([k.cyl(.27,.05,BLK)],[k.cyl(.2,.1,CH,{top:.16}),0,0,.03],[k.cyl(.1,.24,CH),0,0,.1],[k.cyl(.17,.09,CH,{top:.15}),0,0,.33],[k.cyl(.06,.012,'#5d6064',{seg:6}),0,0,.415]);
+ lp('strapl',stud(),1175,370);
+ {const z=down(gl,...L(1014,920)),q=k.group(gl,...L(1014,920),z);k.put(q,k.frame(.66,.52,.03,.02,.04,BLK));k.put(q,k.rbox(.62,.48,.012,.03,DEEP,0));k.part('pwrlamp',k.put(q,led(.035,ON),.0,.13,.012),{zoom:6});
+  const s=tog(.15,.32,0);s.rotation.z=Math.PI/2;k.part('power',k.put(q,s,0,-.08,.01),{zoom:6});k.put(q,k.rbox(.055,.46,.07,.02,BLK),-.28,0,.01);
+  const c=k.mesh(new T.PlaneGeometry(.56,.46),mt('#9fb0b8',{transparent:true,opacity:.14,roughness:.1,name:'flip'}));c.castShadow=false;c.raycast=()=>{};k.put(q,c,.03,0,.24);
+  lt('POWER',1014,884,.068);lt('CCU',988,957,.066);lt('EXT',1041,957,.066)}
+
+ /* ================= right controls ================= */
+ const rp=(id,o,p,q)=>k.part(id,on(gr,o,p),q);
+ {rp('number',G([k.rbox(1.02,1.02,.03,.03,DEEP,.01)],[tx('1',.62),0,0,.035]),R2(575,701))}
+ rp('user3',btn(.16,.225),R2(573,950),{press:1});on(gr,tx('USER 3',.066),V(1620,1038),.012);on(gr,tx('MIC',.066),V(1697,1208),.012);
+ /* network door with its three hinges */
+ {const q=G([plate([[297,907,4],[500,935,16],[513,952,12],[513,1108,12],[297,1108,4]].map(([x,y,r])=>[...R1(x,y),r/132.3]),.045,RUB,.015)]);const z=2.82;k.put(q,tx('LAN',.085,{color:'#a9adb0'}),...V(470,1153),.047);
+  k.part('lan',k.put(gr,q,0,0,z),{zoom:9});for(const y of [930,1013,1098]){const c=k.cyl(.05,.3,BLK);c.rotation.x=Math.PI/2;k.put(gr,c,R1(290,0)[0],R1(0,y)[1]+.15,z)}}
+ /* camera cable connector on its turning block: a dome that slopes away at the top */
+ {const b=k.group(gr,...R1(291,505),1.66),f=G([k.cyl(.77,.1,BLK)],[k.cyl(.64,.14,BLK),0,0,.02]),a=G(),t=-.434;a.rotation.z=t;f.add(a);
+  const arc=Array.from({length:25},(_,i)=>{const w=i/24*Math.PI;return [Math.cos(w)*.57,Math.sin(w)*.57]});
+  k.put(a,k.ext(k.shape([[.57,-.09],[.535,-1.13],[-.535,-1.13],[-.57,-.09]]),1.16,BODY,.02),0,0,.04);
+  {const o=k.ext(k.shape([[-.57,-.09],[.57,-.09],...arc]),1.16,BODY,0);k.put(a,bend(o,(x,y,z)=>[x,y,z>.5?z-Math.max(0,y+.09)*.72:z]),0,0,.04)}
+  k.put(a,tx('OPT FIBER',.085),0,-.93,1.245);
+  const e=k.group(a,0,-1.13,.62);e.rotation.x=Math.PI/2;const add=(o,x,y,z)=>k.put(e,o,x,y,z);
+  if(ver!='lemo'){add(k.rbox(1.02,1.1,.06,.05,NI),0,0,0);for(const x of [-1,1])for(const y of [-1,1])add(screw(.075,CH),x*.4,y*.44,.06);
+   add(k.cyl(.4,.08,NI),0,0,.05);add(k.ring(.36,.27,.5,NI),0,0,.1);add(k.ring(.385,.3,.08,NI),0,0,.42);add(k.cyl(.27,.38,'#2a2622'),0,0,.1);add(k.ring(.275,.25,.03,mt('#b5542a')),0,0,.56);
+   for(const [x,y,m,r] of [[0,.12,WH,.05],[0,-.12,WH,.05],[-.13,0,GOLD,.042],[.13,0,GOLD,.042],[-.12,.12,GOLD,.026],[.12,.12,GOLD,.026]])add(k.cyl(r,.05,m),x,y,.47)}
+  else{add(k.rbox(1.0,1.0,.12,.04,BLK),0,0,0);for(const x of [-1,1])for(const y of [-1,1])add(k.cyl(.09,.08,CH,{top:.07}),x*.4,y*.38,.12);
+   add(k.cyl(.385,.62,NI),0,0,.1);add(k.cyl(.03,.02,DEEP),0,0,.72);
+   add(k.cyl(.4,.17,BLK),0,0,.56);add(k.cyl(.37,.06,BLK),0,0,.73);add(k.cyl(.41,.04,BLK),0,0,.78);add(k.cyl(.38,.05,BLK),0,0,.82);add(k.cyl(.4,.18,BLK,{top:.36}),0,0,.86);add(k.cyl(.36,.1,BLK,{top:.19}),0,0,1.04);
+   add(k.cyl(.09,.1,BLK),0,0,1.13);add(k.cyl(.16,.05,BLK),0,0,1.22);
+   e.add(tube([[.44,0,.1],[.75,.0,.16],[1.02,0,.42],[1.12,0,.8],[.98,0,1.1],[.7,0,1.16],[.4,0,.98]],.028,BLK))}
+  k.part('fiber',k.put(b,f,0,0,0),{zoom:11,az:.55})}
+ /* printed names of the video connectors, on the rear edge of this side */
+ {const g=[['HD\nSDI 1',342,1098,1058,1041,1068],['HD\nSDI 2',342,1192,1152,1135,1165],['AUX',342,1299,1248,1250,1284]];for(const [n,x,y,ly,l0,l1] of g){on(gr,tx(n,.075,{align:'center'}),V(x,y),.014);const [lx,yy]=V(326,ly),[rx]=V(366,ly);on(gr,k.box(rx-lx,.014,.004,WH),[(lx+rx)/2,yy],.006);const d=V(326,(ly+(n=='AUX'?1286:ly+24))/2);on(gr,k.box(.014,(n=='AUX'?38:24)/150,.004,WH),d,.006)}}
+ /* lens connector on the slanted wall of the front notch */
+ {const n=new T.Vector3(0,.687,-.727),v=new T.Vector3(0,.727,.687),u=v.clone().cross(n),o=G();k.scene.add(o);o.matrixAutoUpdate=false;o.matrix.makeBasis(u,v,n).setPosition(LX(66)+.36,F(0,1455)[1],F(462,0)[0]);
+  o.add(k.rbox(.8,.62,.02,.04,PANEL,.005));for(const [x,y] of [[.27,.21],[-.24,-.22]])k.put(o,screw(.05),x,y,.02);
+  on(gr,tx('LENS\n▽',.062),V(1816,1033),.012);k.part('lens',k.put(o,round(.2,12),0,0,.02),{zoom:8,az:.5,el:.1})}
+ /* front microphone, set back beside the right cover */
+ {const q=k.face(null,'front',LX(155)-.02,0,0),z=(x,y)=>F(x,y);k.put(q,plate(map(F,[[250,1440,6],[330,1412,4],[415,1412],[415,1655],[270,1655,20],[250,1600,10]],184.5),.6,BODY,.03),0,0,-.6);
+  const m=xlrF(.36,[60,0,-60].map(a=>a*Math.PI/180));k.put(m,k.ring(.4,.35,.05,CH),0,0,0);k.put(m,k.rbox(.22,.34,.07,.04,NI),-.46,0,.02);const t=tx('PUSH',.07,{color:'#26292b'});t.rotation.z=Math.PI/2;k.put(m,t,-.46,0,.094);
+  k.part('micf',k.put(q,m,...z(348,1530),.0),{zoom:7,az:-.45});for(const [x,y] of [[413,1484],[281,1579]])k.put(q,screw(.055),...z(x,y),0)}
+ /* ================= front ================= */
+ {const g=ft,p=(id,o,x,y,q,z=nose(x,y))=>k.part(id,k.put(g,o,...F(x,y),z),q),t=(s,x,y,h=.068,o)=>k.put(g,tx(s,h,o),...F(x,y),nose(x,y)+.03);
+  /* mount: lobed base, toothed ring, bayonet flange, filter port and glass */
+  const m=G();{const s=[];for(let i=0;i<180;i++){const a=i/90*Math.PI,c=Math.cos(a),q=Math.sin(a);let r=1.24;for(const [x,y] of [[.905,.9],[-.905,.9],[.905,-.9],[-.905,-.9]]){const d=c*x+q*y,e=Math.abs(-q*x+c*y);if(d>0&&e<.2)r=Math.max(r,d+Math.sqrt(.04-e*e))}s.push([c*r,q*r])}m.add(k.plate(s,.08,BLK,.02))}
+  for(const x of [-1,1])for(const y of [-1,1])k.put(m,screw(.085),x*.905,y*.9,.08);
+  k.put(m,k.ring(1.03,.9,.4,BLK),0,0,.02);for(let i=0;i<96;i++){const a=i/96*Math.PI*2,q=k.box(.035,.034,.36,BLK);q.position.set(Math.cos(a)*1.04,Math.sin(a)*1.04,.22);q.rotation.z=a;m.add(q)}
+  k.put(m,k.ring(.9,.72,.3,SIL),0,0,.05);for(const [a,b] of [[22,68],[112,158],[-68,-22],[-158,-112]]){const s=new T.Shape,c=Math.PI/180;s.absarc(0,0,.87,a*c,b*c);s.absarc(0,0,.76,b*c,a*c,true);k.put(m,k.ext(s,.012,'#33363a',0),0,0,.348)}
+  for(const x of [-.135,.135])k.put(m,k.cyl(.045,.02,DEEP),x,.8,.345);k.put(m,k.cyl(.05,.05,CH),-.84,-.49,.34);
+  k.put(m,k.cyl(.73,.1,DEEP),0,0,0);k.put(m,k.ring(.7,.5,.03,'#1d1f21'),0,0,.1);for(const a of [30,150,270])k.put(m,screw(.045),Math.cos(a*Math.PI/180)*.61,Math.sin(a*Math.PI/180)*.61,.13);
+  {const s=[];for(let i=0;i<64;i++){const a=i/32*Math.PI;s.push([Math.cos(a)*.49,Math.max(-.415,Math.min(.415,Math.sin(a)*.49))])}k.put(m,k.plate(s,.02,mt('#1c3442',{metalness:.7,roughness:.08}),0),0,0,.105)}
+  p('mount',m,610,1085,{zoom:10},0);
+  p('lever',plate([[195,-40,8],[272,-118,16],[262,-168,14],[215,-160,14],[132,-148,8],[165,-110,8]].map(([x,y,r])=>[x/184.5,y/184.5,r/184.5]),.3,BLK,.04),610,1085,{},.08);
+  p('clamp',G([k.rbox(.44,.44,.08,.03,BLK)],[k.box(.12,.44,.3,BLK),-.14,0,0],[k.box(.12,.44,.3,BLK),.14,0,0],[k.box(.44,.44,.05,BLK),0,0,.26],[screw(.06),0,0,.31]),364,748,{},0);
+  k.put(g,G([k.ring(.33,.25,.04,BLK)],[k.ring(.25,.18,.02,'#101112')],[k.cyl(.18,.05,RUB)]),...F(806,778),0);k.put(g,k.box(3.0,.015,.006,DEEP),...F(610,707),0);
+  /* plate that closes the handle post */
+  {const q=k.group(g,0,0,-.26);k.put(q,plate(map(F,[[380,655,4],[424,572,12],[796,572,12],[840,655,4]],184.5),.14,BODY,.03),0,0,-.08);for(const x of [463,755])k.put(q,screw(.115),...F(x,621),.06)}
+  const sh=G([k.frame(.52,.88,.05,.05,.06,BLK)],[k.rbox(.44,.8,.01,.04,DEEP,0)]),rk=G([k.rbox(.4,.6,.13,.03,'#1f2123'),0,.06,0],[k.box(.34,.02,.01,'#4a4d50'),0,-.18,.13]);rk.rotation.x=.12;sh.add(rk);sh.userData.lever=rk;
+  p('shutter',sh,610,1464);t('SHUTTER',610,1372);t('OFF',673,1459,.064,{align:'left'});t('ON',673,1482,.064,{align:'left'});t('SEL',673,1503,.064,{align:'left'});
+  p('user1',btn(.2,.255),503,1554,{press:1});t('USER 1',503,1487);
+  {const w=G([k.cyl(.23,.1,BLK)]);for(let i=0;i<40;i++){const a=i/40*Math.PI*2,q=k.box(.02,.02,.1,'#3a3d40');k.put(w,q,Math.cos(a)*.23,Math.sin(a)*.23,.05)}k.put(w,k.box(.02,.1,.01,WH),0,-.15,.1);p('incomf',w,691,1588,{turn:1});k.put(g,k.rbox(.66,.37,.14,.03,PANEL,.02),...F(690,1562),nose(690,1578));k.put(g,tx('INCOM LEVEL',.066),...F(687,1578),nose(687,1578)+.145);t('0',691,1642,.05)}
+  p('wbbal',(()=>{const q=G([k.rbox(.6,.68,.03,.22,BLK)],[k.rbox(.46,.54,.034,.17,DEEP,0)]),l=tog(.17,.32,0);k.put(q,l,0,0,.02);q.userData.lever=l.userData.lever;return q})(),812,1414);
+  t('AUTO\nW/B BAL',812,1330,.064);t('AWB ↑',726,1393,.06);t('ABB ↓',728,1436,.06);
+  {const q=G([k.cyl(.31,.03,DEEP)],[k.cyl(.24,.24,BLK)],[k.cyl(.17,.012,RUB),0,0,.24]);for(let i=0;i<30;i++){const a=i/30*Math.PI*2,b=k.box(.05,.028,.22,BLK);b.rotation.z=a;k.put(q,b,Math.cos(a)*.25,Math.sin(a)*.25,.12)}p('select',q,812,1554,{turn:1},nose(812,1554)-.16);k.put(g,k.ring(.33,.29,.02,BLK),...F(812,1554),nose(812,1554)+.02)}t('SELECT',812,1487);
+  for(const x of [555,770])k.put(g,screw(.1),...F(x,1634),nose(x,1634)+.02);
+  /* tripod shoe under the nose */
+  const f=k.face(null,'bottom',LX(160),LY(1034),0);k.part('tripod',k.put(f,G([k.rbox(1.5,1.1,.05,.06,NI)],[plate([[-.76,-.3,.03],[.5,-.16,.03],[.5,.16,.03],[-.76,.3,.03]],.08,NI,.02)],[k.cyl(.09,.09,DEEP),.62,0,0]),0,0,-.03),{el:0})}
+
+ /* ================= handle and viewfinder slide ================= */
+ slab([[93,84,3],[186,83],[190,87],[482,61],[484,56],[568,56],[625,66,20],[664,84,15],[690,96,8],[740,200],[788,300,12],[812,318,8],[832,340,3],[662,346,2],[664,330,8],[675,318,10],[672,303,10],[627,224,22],[640,180,30],[628,145,30],[596,138,15],[345,157],[322,167,8],[296,156,10],[270,133,20],[243,128,20],[214,150,30],[213,185,20],[272,283,6],[200,300],[149,300],[149,150],[140,122,20],[93,112,8]],-.5,.5,BLK,.1);
+ for(const s of [-1,1])slab([[345,141],[590,126],[590,131],[345,146]],s>0?.49:-.51,s>0?.51:-.49,DEEP,0);
+ bend(slab([[125,390],[125,312,4],[149,284,8],[292,283,8],[312,312,6],[340,352,6],[372,366,4]],-1.24,1.24,BODY,.05),(x,y,z)=>{const t=(y-LY(390))/(LY(283)-LY(390));return [x,y,z*(1-t*.17)]});
+ {const r=k.group(null,PX(900),2.0,0);r.rotation.z=.07;const f=k.face(r,'top');k.put(f,k.rbox(1.48,1.9,.12,.12,BLK),0,0,-.05);for(const y of [-.7,.7])k.put(f,pan(),0,y,.06)}
+ {const f=k.face(null,'left',0,0,0),z=down(f,...L(214,319));k.part('filterlocal',k.put(f,btn(.155,.21),...L(214,319),z),{press:1});k.part('local',k.put(f,k.rbox(.15,.055,.02,.027,ON,.005),...L(213,291),z-.0));k.put(f,tx('FILTER\nLOCAL',.066,{align:'right'}),...L(188,322),z+.03)}
+ on(gr,tx('VF',.1),V(1597,407),.012);k.part('strapr',on(gr,stud(),R2(666,112)));
+ {const p=R2(619,352);k.part('vf',on(gr,(()=>{const g=round(.3,20);k.put(g,k.ring(.36,.3,.06,BLK),0,0,0);return g})(),p));}
+ on(gr,G([k.cyl(.17,.04,BLK)],[k.box(.03,.26,.008,DEEP),0,0,.04]),R2(57,206));
+ /* rods, clamps, knurled ring and dovetail */
+ {const cy=LY(243),f=k.face(null,'front',LX(100),cy,0),kn=G([k.cyl(.58,.5,BLK)]);for(let i=0;i<36;i++){const a=i/36*Math.PI*2,q=k.box(.045,.062,.46,BLK);q.rotation.z=a;k.put(kn,q,Math.cos(a)*.6,Math.sin(a)*.6,.25)}
+  k.put(kn,k.cyl(.55,.08,BLK),0,0,.5);k.part('vflr',k.put(f,kn,0,0,0),{turn:1});
+  const dv=k.group(f,0,LY(245)-cy,.56);k.put(dv,k.box(.98,.72,.08,BLK),0,0,.04);for(const s of [-1,1])k.put(dv,k.box(.98,.1,.17,BLK),0,s*.41,.085);for(const [x,y,r] of [[0,.17,.13],[0,-.16,.13],[-.3,0,.06],[.3,0,.06]])k.put(dv,G([k.ring(r,r*.8,.01,'#3a3d40')],[k.cyl(r*.8,.006,DEEP)]),x,y,.08);
+  /* cross arm */
+  k.put(f,plate([[-1.27,.31,.3],[1.27,.31,.3],[1.27,-.3,.3],[-1.27,-.3,.3]],.42,BLK,.05),0,.0,-.55);k.put(f,k.cyl(.5,.35,BLK),0,0,-.32);
+  for(const s of [-1,1]){slab([[140,205,6],[203,205,6],[203,286,6],[140,286,10]],s*1.0-.26,s*1.0+.26,BLK,.05);const r=k.cyl(.155,1.1,BLK);r.rotation.y=Math.PI/2;k.put(k.scene,r,LX(200),LY(254),s*1.0);const c=k.cyl(.19,.05,BLK);c.rotation.y=Math.PI/2;k.put(k.scene,c,LX(314),LY(254),s*1.0);k.put(f,screw(.14),s*1.0,-.12,-.12);
+   const h=k.face(null,'top',PX(211),LY(205),s*1.0),lv=G([k.cyl(.2,.1,BLK)],[plate([[-.62,-.05,.05],[-.62,.1,.05],[0,.16,.08],[.16,0,.1],[0,-.16,.08]],.12,BLK,.03),0,0,.06],[k.cyl(.07,.02,DEEP),0,0,.18]);k.part('vffb',k.put(h,lv,0,0,0),{turn:1})}}
+ /* top of the handle follows its slope */
+ {const r=k.group(null,...L(190,87),0);r.rotation.z=.0877;const f=k.face(r,'top'),q=(x,y)=>[(PX(x)-LX(190))/Math.cos(.0877),-PZ(y)],p=(id,o,x,y,e)=>k.part(id,k.put(f,o,...q(x,y),0),e);
+  p('ptt',btn(.17,.225),276,414,{press:1});p('ret',btn(.17,.225),365,414,{press:1});for(const [s,x] of [['PTT',322],['RET',410]]){const t=tx(s,.075);t.rotation.z=Math.PI/2;k.put(f,t,...q(x,414),.012)}
+  k.put(f,screw(.07),...q(510,414),0);{const u=k.face(null,'top',LX(591),LY(60),0);k.put(u,screw(.07),0,0,-.02)}for(const y of [370,458])k.put(f,screw(.07),...q(237,y),0);
+  const a=k.face(null,'top',PX(631),LY(56),0);k.part('acc',k.put(a,G([plate([[-.3,.27,.1],[.3,.27,.1],[.39,0,.05],[.3,-.27,.1],[-.3,-.27,.1],[-.39,0,.05]],.02,'#303336',.005)],[k.ring(.13,.085,.03,NI)],[k.cyl(.085,.022,'#000000')]),0,0,-.03));
+  const s=k.face(null,'top',PX(168),LY(83),0),h=G([k.rbox(.8,.78,.02,.04,BLK,.005)],[k.ring(.12,.08,.035,NI)],[k.cyl(.08,.025,'#000000')]);for(const y of [-1,1])k.put(h,k.box(.66,.06,.05,BLK),-.06,y*.32,.0);for(const x of [-.26,.25])for(const y of [-.12,.12])k.put(h,k.cyl(.035,.026,DEEP),x,y,0);k.part('shoe',k.put(s,h,0,0,0))}
+ /* back of the handle: tally window above a recessed switch */
+ {const r=k.group(null,LX(693),LY(121),0);const f=k.face(r,'rear');f.rotation.order='YXZ';f.rotation.x=-.434;k.put(f,k.rbox(.72,1.32,.03,.06,BLK),0,-.33,-.005);
+  k.part('tally',k.put(f,G([k.rbox(.5,.24,.02,.03,DEEP,0)],[k.rbox(.46,.2,.05,.03,LAMP)]),0,.02,.025),{el:.1});
+  k.put(f,k.rbox(.66,.5,.012,.05,'#101112',0),0,-.44,.026);for(const [y,h] of [[-.21,.1],[-.8,.16]])k.put(f,k.rbox(.66,h,.12,.05,'#303235',.03),0,y,.02);
+  const s=tog(.17,.3,0,{c:CH});s.rotation.z=Math.PI/2;k.part('tallysw',k.put(f,s,0,-.55,.036),{el:.1});k.put(f,tx('OFF    ON',.085,{color:'#77797b'}),0,-.31,.042)}
+
+ /* ================= shoulder pad, body top ================= */
+ {const o=[[305,990,8],[372,852,20],[440,834,40],[560,830,40],[700,834,40],[782,852,30],[840,958,16],[828,978,8],[796,978,8],[742,970,20],[690,938,40],[625,918,50],[560,913,40],[500,920,50],[440,945,40],[385,984,30],[355,996,8]];k.part('pad',k.put(k.scene,plate(map(L,o,110.3),2.7,RUB,.12),0,0,-1.3),{n:[0,0,-1]});slab([[430,820],[715,820],[770,850],[410,852]],-1.1,1.15,BLK,.02);
+  k.part('slide',k.put(gr,G([k.rbox(.46,.4,.16,.05,BLK)],[k.rbox(.34,.16,.14,.05,NI),0,-.07,.1],[k.cyl(.06,.1,NI),0,.1,.12]),...R2(188,992),1.32),{press:1})}
+ {const r=k.group(null,LX(155),LY(386),0);r.rotation.z=.0704;const f=k.face(r,'top'),q=(x,y)=>[(PX(x)-LX(155))/Math.cos(.0704),-PZ(y)];
+  k.put(f,k.rbox(1.49,.74,.03,.05,BLK),...q(604,281),-.005);k.put(f,k.rbox(1.49,1.8,.02,.03,BLK),...q(604,454),-.008);const m=G();for(const x of [541,666])k.put(m,pan(),...q(x,303),0);k.part('michole',k.put(f,m,0,0,.02),{n:[0,0,1]});for(const [x,y] of [[847,241],[541,587],[847,587]])k.put(f,screw(.07),...q(x,y),-.0);
+  const t=k.face(null,'top',0,LY(332),0),u=(x,y)=>[PX(x),-PZ(y)];for(const x of [1233,1491])for(const y of [241,587])k.put(t,pan(),...u(x,y),-.01);
+  /* rear viewfinder seat: V shaped channel between two rails, with its release catch */
+  const v=k.face(null,'top',0,LY(409),0),pl=(a,d,m,b)=>plate(a.map(([x,y,r])=>[...u(x,y),(r||0)/132.3]),d,m,b);
+  k.part('vgroove',k.put(v,G([pl([[1236,318,6],[1374,318,6],[1374,508,6],[1236,508,6]],.1,BLK,.02)],[pl([[1236,320,4],[1374,320,4],[1374,360],[1236,398]],.42,BLK,.03)],[pl([[1236,430],[1374,466],[1374,508,4],[1236,508,4]],.42,BLK,.03)],[pl([[1378,319,6],[1424,319,6],[1424,510,6],[1378,510,6]],.36,BLK,.03)]),0,0,-.02),{n:[0,0,1]});
+  for(const y of [337,492])k.put(v,screw(.09),...u(1254,y),.4);
+  k.part('vrel',k.put(v,G([pl([[1262,535,3],[1350,535,3],[1350,612,3],[1262,612,3]],.62,BLK,.03)],[pl([[1268,592,8],[1342,592,8],[1342,614,8],[1268,614,8]],.04,'#3a3d40',.01),0,0,.62],[pl([[1305,597],[1311,608],[1299,608]],.006,WH,0),0,0,.665]),0,0,-.02),{press:1})}
+
+ /* ================= rear ================= */
+ const gb=k.face(null,'rear',0,0,0);
+ /* socket for the rear viewfinder, in the recess above the panel */
+ {const g=k.group(gb,...B(327,410),PX(1440));k.put(g,k.rbox(1.42,.6,.1,.03,BLK),0,0,-.06);
+  const D=(w,h,t)=>[[-w,h,.07],[w,h,.07],[w-t,-h,.07],[-w+t,-h,.07]],q=G([k.rbox(1.26,.3,.03,.07,NI)],[plate(D(.54,.17,.06),.12,NI,.02)],[plate(D(.49,.13,.05),.125,'#0f1011',0)]);[9,8,9].forEach((n,r)=>{for(let i=0;i<n;i++)k.put(q,k.cyl(.02,.006,'#000000',{seg:12}),(i-(n-1)/2)*.098,.075-r*.075,.125);for(let i=0;i<n;i++)k.put(q,k.ring(.026,.02,.006,'#5d6064'),(i-(n-1)/2)*.098,.075-r*.075,.124)});for(const x of [-.58,.58])k.put(q,screw(.07),x,0,.03);k.part('vfrear',k.put(g,q,0,0,.04),{zoom:7})}
+ /* upper panel, tilted with the side frames */
+ {const A=.2385,yT=409,g=k.group(gb,0,LY(yT),LX(1284));g.rotation.x=-A;const U1=(x,y)=>[(x-911)/590.6,((45.7-y/19.685)/30-LY(yT))/Math.cos(A)],y0=U1(0,205)[1],y1=U1(0,1322)[1],p=(id,o,x,y,q)=>k.part(id,k.put(g,o,...U1(x,y),.045),q),t=(s,x,y,h=.066,o)=>k.put(g,tx(s,h,o),...U1(x,y),.05);
+  k.put(g,k.rbox(2.83,y0-y1,.05,.05,PANEL,.01),0,(y0+y1)/2,-.005);for(const x of [120,1702])for(const y of [269,1272])k.put(g,screw(.055),...U1(x,y),.045);
+  {const q=plate([[-1.4,.06,.02],[1.4,.06,.02],[1.4,-.03,.02],[1.27,-.05,.04],[.18,-.05,.03],[.1,-.1,.04],[-.1,-.1,.04],[-.18,-.05,.03],[-1.27,-.05,.04],[-1.4,-.03,.02]],.03,BLK,.006);k.put(g,q,0,U1(0,212)[1],.045)}
+  p('calllamp',led(.05),376,401);k.put(g,k.box(.012,.19,.003,WH),...U1(376,505),.046);t('CALL',376,599);p('call',btn(.155,.195),376,745,{press:1});
+  p('opt',led(.05),698,401);t('OPT',698,335);t('PGM',698,599);t('LEVEL',698,1008);t('TALK',376,1008);
+  p('pgm',pot(.147,.3),698,745,{turn:1});p('level',pot(.147,.3),698,1145,{turn:1});p('talk',bat(),376,1145);
+  for(const [s,y] of [['ON',1099],['OFF',1146],['PTT',1192]])t(s,474,y,.06,{align:'left'});k.put(g,k.box(.032,.012,.003,WH),...U1(453,1107),.046);k.put(g,k.box(.032,.012,.003,WH),...U1(453,1147),.046);k.put(g,k.box(.012,.06,.003,WH),...U1(453,1164),.046);
+  k.put(g,k.plate([[-.016,.02],[.016,.02],[0,-.024]],.003,WH,0),...U1(453,1192),.046);t('INTERCOM',498,1286)}
+ /* headset socket on the slope below */
+ {const a=Math.atan2(1362-1216,694-610),g=k.group(gb,0,LY(655),LX(1286));g.rotation.x=a;k.put(g,k.rbox(2.8,1.34,.01,.02,PANEL,0),0,0,0);
+  const q=G([k.rbox(1.0,1.0,.05,.04,NI)],[xlrF(.38,ang(5,-215,35)),0,.02,.05]);for(const [u,v] of [[.4,.4],[-.4,-.4]])k.put(q,screw(.06,CH),u,v,.05);const l=k.rbox(.2,.3,.1,.04,NI);l.rotation.z=.12;k.put(q,l,-.56,-.3,.03);k.put(q,k.box(.2,.08,.04,NI),-.4,-.12,.05);
+  k.part('intercom',k.put(g,q,(498-911)/590.6,-.2,0),{zoom:8,el:-.3});for(const x of [120,1702])k.put(g,screw(.055),(x-911)/590.6,-.55,.012)}
+ /* lower connector panel */
+ {const g=k.group(gb,0,0,LX(1217)),D=(x,y)=>[(x-784)/383.9,(-39.3-y/12.795)/30],c=(id,o,x,y,q)=>k.part(id,k.put(g,o,...D(x,y),.05),q),t=(s,x,y,h=.066,o)=>k.put(g,tx(s,h,o),...D(x,y),.056);
+  k.put(g,plate([[235,62],[1335,62],[1430,325,60],[1430,1085,20],[1365,1118,10],[205,1118,10],[112,1085,20],[112,325,60]].map(([x,y,r])=>[...D(x,y),(r||0)/384]),.35,PANEL,.012),0,0,-.3);
+  for(const [x,y] of [[407,113],[1161,113],[166,548],[1373,548],[169,1042],[1373,1042],[853,1086]])k.put(g,G([k.cyl(.085,.004,DEEP)],[screw(.056),0,0,.002]),...D(x,y),.05);for(const x of [349,1219])k.put(g,k.cyl(.032,.012,SIL),...D(x,100),.05);
+  const sl=()=>{const n=G([k.rbox(.11,.14,.07,.015,DEEP)],[k.rbox(.04,.1,.012,.01,WH,0),0,0,.07]),q=G([k.rbox(.33,.19,.03,.012,OR,.005)],[k.rbox(.2,.16,.034,.01,DEEP,0)]);k.put(q,n,0,0,.02);q.userData.nub=n;q.userData.h=.06;return q};
+  for(const [id,x] of [['mic2sel',684],['micfsel',986]]){c(id,sl(),x,548);t('MIC',x,467);t('LINE',x-40,493,.066,{align:'right'});t('+48V',x+40,493,.066,{align:'left'});for(const u of [-26,0,26])k.put(g,k.box(.018,.03,.004,WH),...D(x+u,498),.051)}
+  t('FRONT',986,630);k.put(g,k.box(.012,.13,.003,WH),...D(684,617),.051);
+  {const q=G([k.rbox(.755,.81,.05,.02,NI,.01)],[k.ring(.3,.27,.02,NI),0,0,.05],[k.cyl(.272,.052,DEEP)]);for(const [x,y] of [[331-280,868-865],[331-382,841-865],[331-357,893-865],[331-305,918-865]])k.put(q,k.cyl(.034,.14,CH),-x/383.9,-y/383.9,.05);k.put(q,k.box(.1,.025,.012,'#6d6a64'),0,.21,.05);for(const [x,y] of [[102,112],[-102,-118]])k.put(q,screw(.07,CH),x/383.9,y/383.9,.05);c('dcin',q,331,865);t('DC IN',331,670)}
+  k.put(g,screw(.07),...D(505,1029),.05);for(const [x,y] of [[585,730],[785,1006]])k.put(g,screw(.07),...D(x,y),.05);
+  {const q=xlrF(.37,[180,0,270].map(a=>a*Math.PI/180),{h:.16});k.put(q,k.rbox(.33,.2,.09,.04,NI),0,.485,.03);k.put(q,k.box(.17,.08,.05,NI),0,.36,.05);c('mic2',q,684,868);t('MIC 2',684,1055)}
+  /* three video connectors, sunk into the side housing */
+  const s=k.shape(clean(rc(map(B,[[548,806],[590,812],[705,882,8],[705,1165,8],[590,1194,6],[548,1194]],132.3))));for(const y of [926,1010,1095]){const h=new T.Path;h.absarc(...B(608,y),.28,0,Math.PI*2);s.holes.push(h)}
+  const X=R1(275,0)[0],w=k.group(gb,0,0,-X);k.put(w,k.ext(s,.28,BODY,.02),0,0,0);
+  ['sdi1','sdi2','aux'].forEach((id,i)=>{const y=[926,1010,1095][i];k.put(w,k.cyl(.28,.01,DEEP),...B(608,y),.0);k.part(id,k.put(w,bnc(),...B(608,y),.012));k.put(w,k.rbox(.14,.17,.12,.03,BLK),...B(662,y),.27)});
+  k.put(w,k.rbox(.24,1.5,.03,.05,BLK),...B(686,1010),.27)}
+};

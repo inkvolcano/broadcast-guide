@@ -1,0 +1,26 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+Quirks({checked:'23 Dec 2026',items:[
+{id:"1g-network",
+ n:"No IP video on a 1G network",
+ m:["bidirect"],
+ who:"maker",
+ now:"design",
+ what:"One user on a 1G connection saw no video, audio or ancillary data from the converter. Blackmagic staff replied that 10G Ethernet is required.",
+ fix:"Use a 10G Ethernet connection.",
+ src:[["Blackmagic Forum, November 2024","https://forum.blackmagicdesign.com/viewtopic.php?p=1098312"]]},
+{id:"low-formats",
+ n:"Does not lock to SD and some 720p formats",
+ m:["bidirect"],
+ who:"maker",
+ now:"design",
+ what:"Blackmagic staff said that 720p50 is the lowest supported format, and that standard definition is not supported.",
+ fix:"Feed it 720p50 or higher.",
+ src:[["Blackmagic Forum, November 2024","https://forum.blackmagicdesign.com/viewtopic.php?p=1098312"]]},
+{id:"no-multicast",
+ n:"Sends no stream to a test computer",
+ m:["bidirect"],
+ who:"several",
+ now:"open",
+ what:"Two users in one thread could not get an IP stream out of the converter. The thread gives no cause.",
+ src:[["Blackmagic Forum, April to May 2025","https://forum.blackmagicdesign.com/viewtopic.php?p=1143766"]]}
+]});

@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice setup window</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:18px}button,select{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}@media(max-width:480px){body{padding:10px}}</style></head><body><main id="a"></main>
+<script src="../blackmagic-shared/setupwin.js"></script><script src="models.js"></script><script src="windows.js"></script>
+<script>{const m=MICRO.find(x=>x.id==decodeURIComponent(location.hash.slice(1)))||MICRO[0],post=()=>parent.postMessage({sim:{h:Math.ceil(document.querySelector('main').getBoundingClientRect().height)+36,state:{}}},'*'),S=SETUP_WIN(document.querySelector('#a'),MICRO_WIN(m),post),go=g=>S.go(g.replace('setup:',''));
+addEventListener('message',e=>{const g=e.data?.guide;if(g?.go)go(g.go)});addEventListener('resize',post);document.fonts?.ready.then(post);window.__sim={go,S}}</script></body></html>

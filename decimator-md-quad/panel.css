@@ -1,0 +1,11 @@
+/* Menu dial, button and lights of the MD-QUAD, used in menu.html with sim.css */
+#dev{background:#a3101b;padding:8px}#panel{display:block;width:100%;height:auto}
+#panel [data-r],#panel [data-a]{cursor:pointer}#panel text{font:600 8px Barlow,system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;user-select:none;-webkit-user-select:none}#panel .on{font-weight:700;font-size:10px}
+.turn{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.turn button,.fmt button{min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:var(--ink);font:600 15px/1.1 Barlow,system-ui,sans-serif;cursor:pointer;padding:6px}
+.turn .b{background:#b8121c;color:#fff;border-color:#b8121c}
+#say{min-height:0}#say b{display:block;font-size:18px}
+#list{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:4px;position:relative}#list:empty{display:none}
+#list div{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:7px 10px;border-top:1px solid var(--line);align-items:center}#list div:first-child{border-top:0}#list .cur{background:var(--soft);font-weight:600}#list small{color:var(--mut);font-size:14px;font-weight:400}
+.l{display:flex;gap:6px}.l i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mut)}.l .c1{background:#1fae49;border-color:#1fae49}.l .c2{background:#e0281e;border-color:#e0281e}.l .c3{background:#f59a1c;border-color:#f59a1c}
+.fmt{display:grid;grid-template-columns:58px repeat(4,1fr);gap:6px;align-items:center;margin-top:8px}.fmt [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#pic{font-weight:400;font-size:14px;color:var(--mut)}

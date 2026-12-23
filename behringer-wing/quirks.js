@@ -1,0 +1,30 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+(()=>{const src=[['Behringer, WING firmware change log','https://ideas.behringer.com/rss/changelog.xml']];
+Quirks({checked:'23 Dec 2026',items:[
+{id:'dante-clicks',n:'Clicks and short dropouts with Dante',who:'maker',now:'fixed',ver:'Before firmware 3.0.6 (September 2025)',
+ what:'Behringer lists occasional audio clicks when Dante was used. With BRK2 modules, the sent audio also had short gaps of digital silence when the WING was the clock leader.',fix:'Update to 3.0.6 or later.',src},
+{id:'sd-long',n:'Session and marker lists went wrong on long recordings',who:'maker',now:'fixed',ver:'Before firmware 3.0.6 (September 2025)',
+ what:'A custom control assigned to the session list or marker list of the SD recorder did not work correctly on long sessions.',fix:'Update to 3.0.6 or later.',src},
+{id:'snippet-width',n:'Tap width was not saved in snippets',who:'maker',now:'fixed',ver:'Before firmware 3.0.6 (September 2025)',
+ what:'Snippets did not store the TAP WIDTH setting.',fix:'Update to 3.0.6 or later.',src},
+{id:'old-snapshots',n:'Send width at 150% after loading old snapshots',who:'maker',now:'fixed',ver:'Before firmware 3.0.5 (December 2024)',
+ what:'When you restored a snapshot made on firmware older than 3.0, SEND WIDTH was set to 150%. The panning link of the sends was also not switched on correctly.',fix:'Update to 3.0.5 or later.',src},
+{id:'sends-meters',n:'Sends page showed the wrong level',who:'maker',now:'fixed',ver:'Before firmware 3.0.5 (December 2024)',
+ what:'The meters on the SENDS page showed the level of the bus instead of the level of each channel.',fix:'Update to 3.0.5 or later.',src},
+{id:'strip-leds',n:'Channel strip lights did not work correctly',m:['wing'],who:'maker',now:'fixed',ver:'Before firmware 3.0.4 (October 2024)',
+ what:'On the full-size WING, the MAIN, DCA and MUTE GROUP lights of the channel strips did not work correctly.',fix:'Update to 3.0.4 or later.',src},
+{id:'matrix-direct',n:'Matrix direct inputs and monitor delays did not work',who:'maker',now:'fixed',ver:'Before firmware 3.0.3 (October 2024)',
+ what:'Behringer lists both the direct inputs of the matrixes and the delays in the MONITORING section as not working.',fix:'Update to 3.0.3 or later.',src},
+{id:'crash-301',n:'Crashes when changing sends or the matrix mode',who:'maker',now:'fixed',ver:'Before firmware 3.0.1 (October 2024)',
+ what:'The console could crash when you used the custom control knobs for the sends of the selected channel, or when you changed the default Matrix mode.',fix:'Update to 3.0.1 or later.',src},
+{id:'compact-main',n:'Main fader assignment to matrixes was wrong',m:['compact'],who:'maker',now:'fixed',ver:'Before firmware 3.0.5 (December 2024)',
+ what:'Behringer lists a fix for the assignment of the main fader when it was set to MATRICES.',fix:'Update to 3.0.5 or later.',src},
+{id:'rack-usb-led',n:'USB ACCESS light did not work correctly',m:['rack'],who:'maker',now:'fixed',ver:'Before firmware 3.0.5 (December 2024)',
+ what:'Behringer lists a fix for the USB ACCESS light, without details.',fix:'Update to 3.0.5 or later.',src},
+{id:'compact-noise',n:'Power supply noise on the analog outputs',m:['compact'],who:'single',now:'open',
+ what:'One user hears a continuous noise on all analog outputs, which changes with the brightness of the screen and the lamps. The report is marked "In Review" on Behringer\'s idea site.',
+ src:[['Behringer Ideas, WING Compact noise report','https://ideas.behringer.com/p/wing-compact-power-supply-noise-on-all-analog-out-unusable-mixer']]},
+{id:'rack-whine',n:'High-pitched noise from the power supply',m:['rack'],who:'single',now:'open',
+ what:'One user hears a high whine from the console in a quiet studio. It stopped when a DN4816-O stage box was connected. The report is marked "Closed", but no answer from Behringer could be read on the page.',
+ src:[['Behringer Ideas, WING Rack noise report','https://ideas.behringer.com/p/high-pitched-noise-from-wing-rack-power-supply-in-quiet-studio-environment']]}
+]})})();

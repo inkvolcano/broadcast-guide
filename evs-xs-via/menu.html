@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XS-VIA setup screen, practice copy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0f1113;color:#eceded;font:15px/1.4 Barlow,Roboto,Arial,sans-serif;padding:12px}
+.s{position:relative;width:100%;aspect-ratio:8/5}.s canvas{width:100%;height:100%;display:block}.s button{position:absolute;background:none;border:0;padding:0;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:-3px}.s button:hover{background:#ffffff24}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.k button,select{min-height:44px;min-width:48px;padding:0 12px;border:1px solid #6a6d72;border-radius:6px;background:#e4e5e3;color:#17181b;font:600 14px Barlow,Arial,sans-serif;cursor:pointer}select{width:100%;margin-top:10px}
+p{margin:6px 0;color:#c9cccf}#m{min-height:42px;color:#fff}</style></head><body>
+<div class="s"><canvas id="c" width="1600" height="1000"></canvas><div id="h"></div></div>
+<select id="pg" aria-label="Go to a screen"></select>
+<div class="k" role="group" aria-label="Keyboard"></div>
+<div id="m" aria-live="polite"></div>
+<p>Practice copy of the screen you see with a monitor and keyboard on the server. Drawn from the pictures in the configuration manual, version 21.3. Names, addresses, numbers and licenses are the examples in those pictures.</p>
+<script src="console.js"></script><script>
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),H=$('h'),K=document.querySelector('.k');let S=XTC.init();
+const mon=p=>/^(m\d|x\d|run)$/.test(p);
+$('pg').innerHTML=Object.keys(XTC.D).map(p=>`<option value="${p}">${XTC.PAGES[p][0]}</option>`).join('');$('pg').onchange=e=>{XTC.act(S,'go:'+e.target.value);ui()};
+const KEYS=S=>{const p=S.p,b=[];if(p=='setup')b.push(['Up','key:up'],['Down','key:down'],['ENTER','key:enter'],['F8','key:f8'],['F9','key:f9'],['F7','key:f7'],['CTRL+DEL','key:del']);
+ else if(mon(p)){if(p[0]=='m')b.push(['PgUp','key:pgup'],['PgDn','key:pgdn']);if(p=='m1')b.push(['TAB','key:tab'],['ENTER','key:enter']);if(p=='m2')b.push(['SPACE','key:space']);if(p=='m5')b.push(['Show IP inputs','sdi:0'],['Show SDI inputs','sdi:1']);if(p[0]=='x')b.push(['Right','key:right'],['Show XNet-VIA','sdti:0'],['Show XNet 3G-SDTI','sdti:1']);b.push(['SHIFT+F5','key:mon5'],['SHIFT+F4','key:mon4'],['ALT+Q','key:altq'])}
+ else{b.push(['ESC','key:esc']);if(/cfg|lan|key/.test(p))b.push(['TAB','key:tab']);if(/cfg|lan|web|exp/.test(p))b.push(['SPACE','key:space']);if(p=='cfg')b.push(['F3','key:f3'],['PgDn','key:pgdn']);if(/exp|imp|lan|name|date|web|^key/.test(p))b.push([p=='lan'&&S.lan?'ALT+A':'ENTER','key:enter'])}return b};
+function ui(){g.setTransform(2,0,0,2,0,0);const hs=XTC.draw(g,S),A=document.activeElement,f=A?.dataset?.a,where=H.contains(A)?H:K.contains(A)?K:null;H.innerHTML='';
+ for(const q of hs){const b=document.createElement('button');b.dataset.a=q.a;b.setAttribute('aria-label',q.n);b.style.cssText=`left:${q.x/8}%;top:${q.y/5}%;width:${q.w/8}%;height:${q.h/5}%`;H.append(b)}
+ K.innerHTML=KEYS(S).map(([n,a])=>`<button data-a="${a}">${n}</button>`).join('');if(where)[...where.children].find(b=>b.dataset.a==f)?.focus({preventScroll:true});
+ $('m').textContent=S.msg;$('pg').value=S.p;post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:Math.ceil(document.body.getBoundingClientRect().height),state:{}}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){XTC.act(S,b.dataset.a);ui()}});
+addEventListener('message',e=>{const d=e.data?.guide;if(!d||e.source!=parent)return;if(d.go)XTC.act(S,'go:'+d.go);else if(d.act=='reset')S=XTC.init();else if(d.act)XTC.act(S,d.act);ui()});
+addEventListener('resize',post);if(location.hash.length>1)XTC.act(S,'go:'+location.hash.slice(1));ui();
+</script></body></html>

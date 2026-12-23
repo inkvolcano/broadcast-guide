@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AK-PLV100 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2;padding-bottom:10px}
+#vf{background:#626062;color:#fff;padding:16px 14px 14px;font:500 15px/1.6 Arial,Helvetica,sans-serif;min-height:352px}
+#vf h1{font:inherit;margin:0 0 12px 1.75em}#vf ol{list-style:none;margin:0;padding:0}
+#vf li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:4px;cursor:pointer;min-height:1.6em}#vf li.h{cursor:default}#vf li span:last-child{text-align:right;overflow-wrap:anywhere;max-width:min(210px,52vw)}
+#vf li.i span:nth-child(2){padding-left:.6em}
+#vf .fl{animation:f 1s steps(2) infinite}@keyframes f{50%{opacity:.2}}@media(prefers-reduced-motion:reduce){#vf .fl{animation:none;text-decoration:underline}}
+#off{color:#fff}#back{border-style:dashed}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;padding:0 10px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#33373a;color:#eef2f2;cursor:pointer}
+.k button:hover{background:#3f4447}.k button:focus-visible,#vf:focus-visible{outline:3px solid #6fc7cb;outline-offset:2px}#say{margin:0;min-height:2.8em;padding:0 12px}
+</style></head><body>
+<div id="vf" tabindex="0" role="group" aria-label="Camera menu. Use the arrow keys, Enter and Escape."></div>
+<div class="k"><button data-a="menu">MENU</button><button data-a="up">Turn SELECT up</button><button data-a="down">Turn SELECT down</button><button data-a="press">Press SELECT</button><button data-a="back" id="back">Back (practice only)</button></div>
+<p id="say" aria-live="polite"></p>
+<script src="menus1.js"></script><script src="menus2.js"></script>
+<script>
+/* Simulator of the camera menu: MENU opens and closes it, SELECT turns and presses (manual p. 35-36). Grey screen, arrow and "(1/4)" as in the pictures there.
+   The manual does not say how you go back one level, so that button stands outside the screen. */
+const M=window.PLV_MENUS,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),ROWS=11;
+let on=false,m=null,s=null,cur=[0],edit=null;const val=new Map;
+const num=x=>parseFloat(x.replace('−','-').replace('+',''));
+/* options: "A, B, C", or "a…b" with an optional "(x step)", also after a fixed choice ("OFF, −36dB…0dB(3 step)") */
+function opts(it){if(it.vals)return it.vals;return it.vals=(it.opts||'').split(/, (?![^(]*\))/).filter(Boolean).flatMap(o=>{
+ const r=o.match(/^([^…]+)…([^(]+)(?:\((\d*\.?\d+)[^)]*step\))?$/);if(!r)return [o];
+ const a=num(r[1]),b=num(r[2]);if(isNaN(a)||isNaN(b))return [];const dec=Math.max(...[r[1],r[2],r[3]||''].map(x=>(x.match(/\.(\d+)/)||['',''])[1].length)),unit=r[2].trim().replace(/^[−+-]?[\d.]+/,''),st=+r[3]||(dec?10**-dec:1),pad=/^0\d+$/.test(r[1])?r[1].length:0,plus=/\+/.test(r[2]);
+ return Array.from({length:Math.min(70001,Math.round((b-a)/st)+1)},(_,i)=>{const v=a+i*st;return (v<-1e-9?'−':plus&&v>1e-9?'+':'')+Math.abs(v).toFixed(dec).padStart(pad,'0')+unit})})}
+const get=it=>val.get(it)??it.def??'',same=(a,b)=>num(a)===num(b)&&a.replace(/^[−+]?[\d.]+/,'')==b.replace(/^[−+]?[\d.]+/,'');
+const vlog=()=>get(M.find(x=>x.n=='SYSTEM MODE').scr[0].items.find(i=>i.n=='COLOR SETTING'))=='V-LOG';
+/* the picture of the main menu has no PAINT(V-LOG); the manual says that menu is for COLOR SETTING = V-LOG */
+function rows(){if(!m)return M.filter(x=>x.n!='PAINT(V-LOG)'||vlog()).map(x=>({n:x.n,m:x}));let sub=0;const L=q=>q.items.map(it=>it.h!=null?(sub=!!it.h,{n:it.h,h:1}):{n:it.n,it,i:it.sub||sub});
+ return (s?L(s):m.scr.flatMap(q=>q.n?[{n:q.n,s:q}]:L(q))).filter(r=>!r.h||r.n)}
+const title=()=>!m?'MAIN MENU':!s?m.n:`${m.n=='DISPLAY SETUP'?'DSP SETUP':m.n} > ${s.n}`;
+const step=(R,c,d)=>{let i=c+d;while(R[i]?.h)i+=d;return R[i]?i:c};
+function draw(){const R=rows();if(R[cur.at(-1)]?.h)cur[cur.length-1]=step(R,cur.at(-1),1);const c=cur.at(-1),a=Math.floor(c/ROWS)*ROWS,V=R.slice(a,a+ROWS);let say='';const v=(r,i)=>r.it?(edit!=null&&a+i==c?opts(r.it)[edit]:get(r.it)):'';
+ if(!on)$('#vf').innerHTML='<p id="off">Normal picture. Press MENU to open the menu.</p>';
+ else{$('#vf').innerHTML=`<h1>${esc(title()+(R.length>ROWS?` (${a/ROWS+1}/${Math.ceil(R.length/ROWS)})`:''))}</h1><ol>${V.map((r,i)=>`<li data-i="${a+i}" class="${r.h?'h':''}${r.i?' i':''}"><span>${a+i==c?'→':''}</span><span>${esc(r.n)}</span><span class="${edit!=null&&a+i==c?'fl':''}">${esc(v(r,i))}</span></li>`).join('')}</ol>`;
+  const r=R[c];say=r.it?r.it.what+(r.it.warn?' '+r.it.warn:''):r.m?r.m.what:r.s?r.s.what:'';if(edit!=null)say='The value flashes. Turn SELECT to change it, press to confirm.'}
+ if(on&&R.length>ROWS&&edit==null)say+=' The manual shows the pages of only a few menus (35 and 36). For other menus, how the lines are divided into pages is not documented.';if(on&&!m)say+=' The line PAINT(V-LOG) is here only while COLOR SETTING is V-LOG. The manual (page 60) says what that menu is for, not when the line is shown.';
+ $('#say').textContent=say;
+ parent.postMessage({sim:{h:document.documentElement.offsetHeight+4,state:{on,title:title(),lines:V.map((r,i)=>[a+i==c,r.n,r.it?get(r.it):''])}}},'*')}
+function press(){const r=rows()[cur.at(-1)];if(!r)return;if(r.m){m=r.m;cur.push(0)}else if(r.s){s=r.s;cur.push(0)}
+ else if(r.it){const o=opts(r.it);if(o.length<2)return;if(edit==null){edit=o.findIndex(x=>x==get(r.it)||same(x,get(r.it)));if(edit<0)edit=0}else{val.set(r.it,o[edit]);edit=null}}}
+function act(a){
+ if(a=='menu'){if(on&&edit!=null)press();on=!on;if(on){m=s=null;cur=[0]}edit=null}
+ else if(on&&a=='back'){if(edit!=null)edit=null;else if(m){s?s=null:m=null;cur.pop()}}
+ else if(on){if(a=='press')press();else{const d=a=='up'?-1:1,R=rows(),c=cur.at(-1);if(edit!=null)edit=Math.max(0,Math.min(opts(R[c].it).length-1,edit+d));else cur[cur.length-1]=step(R,c,d)}}
+ draw()}
+function go(x){const [t,b,i]=x.split('.').map(Number),q=M[t]?.scr[b],it=q?.items[i];if(!it)return;on=true;edit=null;m=M[t];s=null;const R=rows();
+ const top=Math.max(0,M.filter(x=>x.n!='PAINT(V-LOG)'||vlog()).indexOf(m));if(q.n){cur=[top,R.findIndex(r=>r.s==q)];s=q;cur.push(rows().findIndex(r=>r.it==it))}else cur=[top,R.findIndex(r=>r.it==it)];draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),l=e.target.closest('li');if(b)act(b.dataset.a);else if(l&&!l.classList.contains('h')&&(edit==null||+l.dataset.i==cur.at(-1))){cur[cur.length-1]=+l.dataset.i;act('press')}});
+$('#vf').addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',Enter:'press',Escape:'menu',ArrowLeft:'back'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);act('menu');
+</script></body></html>

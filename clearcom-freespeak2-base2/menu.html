@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FreeSpeak II Base II menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}#dev{background:#46586b;border-radius:8px;padding:12px;display:grid;gap:10px}
+#ks{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.k{display:grid;gap:6px;align-content:start}.s{position:relative}
+canvas{display:block;width:100%;height:auto;background:#050608;border-radius:6px;border:4px solid #050608}
+.nd{position:absolute;inset:4px;display:grid;place-content:center;text-align:center;color:#e6ecee;font-size:14px;line-height:1.25;padding:4px}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:6px;color:#eef1f2;background:#1d2329;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+.n{display:grid;grid-template-columns:44px 1fr 44px;gap:4px}.n button:not(.p){font-size:21px}.c,.f{display:grid;grid-template-columns:1fr 1fr;gap:6px}.c button,.f button{background:#a9b7c3;color:#141a20}.f{grid-template-columns:repeat(6,1fr)}
+.c .on[data-a^=c]{background:#f2dc5a}.on[data-a^=t],.on[data-a=sa],.on[data-a=all]{background:#ff7a7c}.on[data-a=hdst]{box-shadow:inset 0 0 0 3px #141a20}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px}
+#pl{display:grid;gap:6px}#pl h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0}#pl p{margin:0;font-size:14px;color:var(--mut)}
+#pl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}#pl li{display:grid}
+#pl li button{background:none;color:inherit;border:2px solid var(--mut);text-align:left;padding:6px 10px;font-weight:500}#pl li button[aria-current=true]{border-color:var(--ink);background:var(--soft);font-weight:600}#pl li.t{border-left:3px solid var(--mut);padding:4px 10px}
+#src{font-size:13px;color:var(--mut)}
+@media(min-width:900px){#ks{grid-template-columns:repeat(4,1fr)}}@media(max-width:420px){body{padding:8px}#dev{padding:8px}.f{grid-template-columns:repeat(3,1fr)}.n{grid-template-columns:40px 1fr 40px}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev"><div id="ks"></div>
+<div class="f"><button data-a="hdst">HDST</button><button data-a="mode">MODE</button><button data-a="menu">MENU</button><button data-a="sa">SA</button><button data-a="all">ALL TALK</button><button data-a="rmk">RMK</button></div></div>
+<div id="say" aria-live="polite"></div><small id="src"></small><div id="pl"></div></div>
+<script src="screen.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+$('#ks').innerHTML=[0,1,2,3].map(i=>`<div class="k"><div class="s"><canvas id="c${i}" width="512" height="256" role="img"></canvas><div class="nd" id="n${i}"></div></div><div class="n"><button data-a="k${i}-" aria-label="Knob ${i+1}, turn left">&#8630;</button><button class="p" data-a="p${i}">Push</button><button data-a="k${i}+" aria-label="Knob ${i+1}, turn right">&#8631;</button></div><div class="c"><button data-a="c${i}">Call</button><button data-a="t${i}">Talk</button></div></div>`).join('');
+const st={v:[.55,.55,.55,.55],talk:[],call:[],listen:[],mic:0,sa:0,all:0};
+/* view: key, mode or menu. top = line in the main menu, f = picture in the guide or null, row = line picked on the last display, set = line that was selected */
+let view='key',top_=-1,f=null,row=0,set=null,dhcp=1,msg='';
+const topOf=x=>{const n=b2top(x);return B2M.findIndex(m=>m.n==n)},last=x=>x.last??3,pics=i=>B2F.filter(x=>topOf(x)==i);
+const val=(x,c)=>x.s[c].r[x.s[c].h];
+function show(x){f=x;top_=topOf(x);row=x.s[last(x)].h;set=null;view='menu'}
+function pic(){const o={...st,mode:view};if(view=='mode')return {...o,none:1};if(view!='menu')return o;if(!f)return {...o,menu:[null,null,null,null]};
+ return {...o,menu:f.s.map((c,i)=>i==last(f)?{...c,h:row,pick:set}:c)}}
+function draw(){const s=pic();for(let i=0;i<4;i++){const c=$('#c'+i);b2Screen(c.getContext('2d'),512,256,s,i);const off=s.none||s.menu&&!s.menu[i];$('#n'+i).textContent=off?(i==0||s.none?'Not shown in the guide':''):'';
+  c.setAttribute('aria-label','Display '+(i+1)+': '+(off?'not shown in the guide':s.menu?s.menu[i].r.filter(Boolean).join(', ')+(s.menu[i].r[s.menu[i].h]?'. Highlighted: '+s.menu[i].r[s.menu[i].h]:''):'channel, level, Call and Talk'));
+  $(`[data-a="t${i}"]`).classList.toggle('on',!!st.talk[i]);$(`[data-a="c${i}"]`).classList.toggle('on',!!st.call[i])}
+ for(const [a,k] of [['sa','sa'],['all','all'],['hdst','mic']])$(`[data-a="${a}"]`).classList.toggle('on',!!st[k]);
+ $('#say').textContent=msg||hint();$('#src').textContent=view=='mode'?'':view=='key'?'Screens as in the picture on page 14 of the user guide.':f?'Screens as in the picture on page '+f.p+' of the user guide.':'';
+ let h='';if(view=='menu'){const m=B2M[top_];if(m)h+=`<h2>${H(m.n)}</h2><ul>${m.l.map(t=>`<li class="t">${H(t)}</li>`).join('')}</ul>`+(pics(top_).length?`<p>Screens shown in the guide:</p><ul>${pics(top_).map(x=>`<li><button data-f="${x.id}" aria-current="${x==f}">${H(x.n)}</button></li>`).join('')}</ul>`:'');
+  h+=`<h2>Main menu</h2><ul>${B2M.map((x,i)=>`<li><button data-m="${i}" aria-current="${i==top_}">${H(x.n)}</button></li>`).join('')}</ul>`}
+ if($('#pl').innerHTML!=h)$('#pl').innerHTML=h;
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:s}},'*')}
+function hint(){if(view=='key')return 'Normal view. Tap Call or Talk, turn a knob for volume, push it to listen, or press MENU.';if(view=='mode')return 'MODE shows how the transceivers and beltpacks are doing. The guide has no picture of these screens. Press MODE again to go back.';
+ if(top_<0)return 'Turn knob 1 to go through the main menu, or tap a line below.';const m=B2M[top_];if(!f)return m.n+': the guide has no picture of these screens. It only lists what they hold.';return f.n+'. '+f.what+(f.use?' '+f.use:'')}
+function knob(i,d){if(view=='mode')return;if(view=='key'){st.v[i]=lim(st.v[i]+.08*d,0,1);msg='Volume of keyset '+(i+1)+(d>0?' up.':' down.');return}
+ if(i==0){top_=top_<0?0:lim(top_+d,0,12);const l=pics(top_);f=null;if(l.length)show(l[0]);return}
+ if(!f)return;if(i==last(f)){const rows=f.s[i].r.filter(Boolean).length;if(f.s[i].h>=0){row=lim(row+d,0,rows-1)}return}if(i>last(f))return;
+ const same=pics(top_).filter(x=>f.s.slice(0,i).every((c,j)=>val(f,j)==val(x,j))),seen=[];for(const x of same)if(!seen.some(y=>val(y,i)==val(x,i)))seen.push(x);
+ const at=seen.findIndex(x=>val(x,i)==val(f,i)),to=seen[lim(at+d,0,seen.length-1)];if(to&&val(to,i)!=val(f,i))show(to);else msg='The guide shows no other line picked on this display here.'}
+function push(i){if(view=='mode')return;if(view=='key'){st.listen[i]=!st.listen[i];msg='Listen on keyset '+(i+1)+(st.listen[i]?' is on. The knob lights bright green.':' is off.');return}
+ if(!f)return;if(i!=last(f)){msg='Turn the next knob to go on.';return}const v=f.s[i].r[row];
+ const M={ota:'Registration is open. It closes after two minutes without activity.',unregister:'The beltpack is unregistered.',clone:'The role is copied.',update:'The station installs the update and restarts when it is done.',ipset:'You can now edit the address.',ipread:'This line only shows the address.'};
+ if(f.id=='save'){msg=row?'Restore loads saved settings again.':'The settings are saved to the USB stick.';set=null;return}if(M[f.id]){msg=M[f.id];return}
+ set=row;msg='Selected: '+v+'. The selected line has a dotted line round it.';if(f.id=='dhcp')dhcp=row?0:1}
+function act(a){msg='';const i=+a[1];
+ if(a=='menu'){view=view=='menu'?'key':'menu';top_=-1;f=null}else if(a=='mode')view=view=='mode'?'key':'mode';
+ else if(a=='hdst'){st.mic^=1;msg='Headset microphone '+(st.mic?'on.':'off.')}
+ else if(a=='sa'||a=='all'){st[a]^=1;msg=(a=='sa'?'Stage Announce':'All Talk')+(st[a]?' on. On the station you hold this key while you talk.':' off.')}
+ else if(a=='rmk')msg='Remote mic kill: all beltpack talk keys are unlatched, wired and wireless.';
+ else if(a=='main'||a=='prog'){st[a]=st[a]?0:1;msg=(a=='main'?'Headset sound ':'Program sound in the headset ')+(st[a]?'on.':'off.')}
+ else if(a[0]=='k')knob(i,a[2]=='+'?1:-1);else if(a[0]=='p')push(i);
+ else if(a[0]=='t'||a[0]=='c'){const k=a[0]=='t'?'talk':'call';if(view!='key'){msg='The guide does not say what this key does while the menu is open.'}else{st[k][i]=!st[k][i];msg=(k=='talk'?'Talk':'Call')+' on keyset '+(i+1)+(st[k][i]?' on. The key lights '+(k=='talk'?'red.':'yellow.'):' off.')}}
+ draw()}
+function go(id){msg='';const x=B2F.find(x=>x.id==id);if(x)show(x);else{view='menu';top_=+id.slice(1);f=null;const l=pics(top_);if(l.length)show(l[0])}draw()}
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.a)act(d.a);else if(d.f)go(d.f);else if(d.m)go('m'+d.m)});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

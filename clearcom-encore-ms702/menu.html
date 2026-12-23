@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MS-702 front panel and option switches</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--ac:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:10px}h2{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+#fp{display:grid;gap:4px;background:#2f3f57;border-radius:6px;padding:6px;user-select:none;-webkit-user-select:none}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}text{font:600 12px Barlow,system-ui,sans-serif;fill:#f1f4f4;text-anchor:middle;pointer-events:none}
+.k{cursor:pointer}.k:focus{outline:none}.k:focus-visible .h{stroke:#ffb3b6;stroke-width:3}.h{fill:transparent}
+#say{background:var(--soft);border-radius:4px;padding:8px 12px;min-height:62px}
+.r{display:flex;flex-wrap:wrap;gap:6px}.r button,#ls button{font:500 15px/1.2 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;cursor:pointer;min-height:44px;padding:4px 10px}
+#ls{list-style:none;margin:0;padding:0;display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+#ls button{width:100%;display:grid;grid-template-columns:16px 1fr 44px;gap:8px;align-items:center;text-align:left}#ls b{font-weight:600}#ls small{display:block;color:var(--mut);font-size:13px}#ls i{font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:3px 0;background:var(--soft)}#ls [aria-pressed=true] i{background:var(--ac);color:light-dark(#fff,#0b1a1a)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@keyframes f{50%{fill:#8a2a22}}.fl{animation:f .5s steps(1) infinite}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+@media(min-width:900px){#fp{grid-template-columns:721fr 535fr;align-items:end}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<section><h2>Front panel</h2><div id="fp"></div></section><div id="say" aria-live="polite"></div>
+<div class="r"><button data-a="incA">Call from a beltpack on A</button><button data-a="incB">Call from a beltpack on B</button><button data-a="pwr">Power switch</button></div>
+<section><h2>Switches on the rear</h2><ul id="ls"></ul></section></div>
+<script src="options.js"></script>
+<script>
+const $=s=>document.querySelector(s),s={pwr:1,talk:{A:0,B:0},call:{},inc:{},tone:0,link:0,mic:'headset',spk:0,ann:0,prog:{A:'off',B:'off'},dip:[0,0,0,0,0,0,0,0],term:{A:1,B:1}};let msg='';
+/* both halves use the positions of Clear-Com's line drawing */
+const K=(a,n,x,y,w,h,body)=>`<g class="k" data-a="${a}" tabindex="0" role="button" aria-label="${n}">${body}<rect class="h" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="6"/></g>`,T=(t,x,y,z='')=>`<text x="${x}" y="${y+4}" ${z}>${t}</text>`,B=(id,x,y,r)=>`<circle id="${id}" cx="${x}" cy="${y}" r="${r}" fill="#c3c9cc" stroke="#15191d" stroke-width="2"/>`,
+ SL=(id,x,y,w,h)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${w/2}" fill="#0a0c0e"/><circle id="${id}" cx="${x}" cy="${y}" r="${w/2-1.5}" fill="#dcdfe0"/>`,
+ KN=(x,y)=>`<circle cx="${x}" cy="${y}" r="32" fill="#17191b"/><circle cx="${x}" cy="${y}" r="22" fill="#e9e9e2"/><path d="M${x} ${y-3}v-17" stroke="#111" stroke-width="3"/>`,TR=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#101214"/><path d="M${x} ${y-8}v16" stroke="#3b4248" stroke-width="3"/>`,
+ BR=(a,b,c,d)=>`<path d="M${a} 647V634H${c}M${d} 634H${b}V647" fill="none" stroke="#f1f4f4" stroke-width="2"/>`,
+ CH=(c,o)=>K('talk'+c,'Talk '+c,o.t,682,66,66,`<rect x="${o.t-34}" y="648" width="68" height="68" rx="5" fill="#101418"/><rect id="t${c}" x="${o.t-29}" y="653" width="58" height="58" rx="5" fill="#dfe5ee"/>`)+K('call'+c,'Call '+c,o.t,750,44,44,B('c'+c,o.t,750,18))+K('prog'+c,'Program switch '+c,o.p,728,34,50,SL('p'+c,o.p,728,13,38))+KN(o.k,675)+TR(o.l,724)+TR(o.s,724)+T('Volume',o.v,675)+T('Level',o.l,746)+T('Sidetone',o.s,746)+T('Null',o.s,760)+T('Program',o.l-14*o.d,762)+['On','Off','Intrpt'].map((t,i)=>T(t,o.p-11*o.d,713+i*15,`style="text-anchor:${o.d>0?'end':'start'}"`)).join('');
+$('#fp').innerHTML=`<svg viewBox="470 622 480 168" role="group" aria-label="Front panel, left part">${T('Panel Mic',519,644)}${T('Headset',524,704)}${K('mic','Microphone switch',554,673,40,48,SL('mi',554,673,22,40))}${K('ann','Announce',609,668,44,44,B('an',609,668,14.5))}${T('Announce',609,693)}${K('link','Party line link',609,737,44,40,B('li',609,737,14.5))}${T('Party Line',609,763)}${T('Link (A + B)',609,777)}${BR(675,933,762,847)}${T('Channel A',804,634)}${CH('A',{t:883,p:697,k:783,l:735,s:826,v:718,d:1})}${T('Talk',935,682)}${T('Call',935,750)}</svg>
+<svg viewBox="960 622 510 168" role="group" aria-label="Front panel, right part">${BR(964,1222,1051,1136)}${T('Channel B',1093,634)}${CH('B',{t:1008,p:1192,k:1112,l:1156,s:1065,v:1174,d:-1})}${T('Program',1291,634)}${KN(1291,675)}${T('Level',1291,718)}${K('tone','Tone alert',1291,745,44,36,B('to',1291,745,14.5))}${T('Tone Alert',1291,773)}<circle id="sA" cx="1347" cy="666" r="6" fill="#7a1218"/><circle cx="1347" cy="688" r="6" fill="#7a1218"/>${T('Ch. A',1374,666)}${T('Ch. B',1374,688)}${T('Short',1349,706)}${K('spk','Speaker switch',1412,673,40,48,SL('sp',1412,673,22,40))}${T('On',1440,664)}${T('Off',1440,682)}${T('Speaker',1414,706)}${K('rmk','Remote mic kill',1413,745,44,36,B('rm',1413,745,14.5))}${T('Remote Mic Kill',1414,773)}</svg>`;
+$('#ls').innerHTML=MSOPT.map((q,i)=>`<li><button data-a="sw${i+1}"><b>${i+1}</b><span>${q.n}<small></small></span><i></i></button></li>`).join('')+['A','B'].map(c=>`<li><button data-a="term${c}"><b></b><span>Term ${c}<small></small></span><i></i></button></li>`).join('');
+const micN=()=>s.mic=='panel'?'panel microphone':'headset microphone',ch=c=>s.link?'both channels':'channel '+c;
+function draw(){const v={};for(const c of ['A','B']){const dead=c=='B'&&s.link;v[c]=!!(s.pwr&&!dead&&(s.call[c]||s.inc[c]||(s.talk[c]&&s.dip[c=='A'?2:3])));$('#t'+c).setAttribute('fill',!s.pwr?'#dfe5ee':s.talk[c]?'#ffd21c':'#4b86ff');$('#c'+c).setAttribute('fill',v[c]?'#ff3426':'#c3c9cc');$('#c'+c).classList.toggle('fl',v[c]);$('#p'+c).setAttribute('cy',728+({on:-13,off:0,int:13})[s.prog[c]]);document.querySelector(`[data-a=talk${c}]`).setAttribute('aria-pressed',!!s.talk[c]);const b=document.querySelector(`[data-a=term${c}]`);b.setAttribute('aria-pressed',!!s.term[c]);b.querySelector('i').textContent=s.term[c]?'ON':'OFF';b.querySelector('small').textContent=s.term[c]?'Channel is terminated here, standard':'Terminated at another station'}
+ $('#li').setAttribute('fill',s.pwr&&s.link?'#ffa526':'#c3c9cc');$('#to').setAttribute('fill',s.pwr&&s.tone?'#4b86ff':'#c3c9cc');$('#mi').setAttribute('cy',s.mic=='panel'?664:682);$('#sp').setAttribute('cy',s.spk?664:682);
+ MSOPT.forEach((q,i)=>{const b=document.querySelector(`[data-a=sw${i+1}]`),o=s.dip[i];b.setAttribute('aria-pressed',!!o);b.querySelector('i').textContent=o?'ON':'OFF';b.querySelector('small').textContent=q[o?'on':'off']+(o?'':', standard')});
+ $('#say').textContent=msg||'Hold a Talk button, or press it quickly to latch it. The knobs and screwdriver controls are drawn without a value, because the manual gives none.';
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:{pwr:s.pwr,talk:{...s.talk},call:v,tone:s.pwr&&s.tone,link:s.pwr&&s.link,mic:s.mic,spk:s.spk,prog:{...s.prog},dip:[...s.dip],term:{...s.term}}}},'*')}
+const lat=c=>!s.dip[c=='A'?0:1],off=()=>{msg='The station has no power. Use the power switch.'},dead=c=>{if(!s.pwr){off();return 1}if(c=='B'&&s.link){msg='Party Line Link is on, so the channel B controls do not work. Use channel A.';return 1}};
+function talkMsg(c,latched){return `Talk ${c} is ${latched?'latched':'on'} and lights yellow. The ${micN()} goes to ${ch(c)}.`+(s.dip[c=='A'?2:3]?' It also sends a call.':'')+(s.prog[c]=='int'?' The program sound on this channel is interrupted.':'')+(s.spk?' The speaker gets quieter to avoid feedback.':'')}
+let dn=null;
+function talkOn(c){if(dead(c)){draw();return}dn={c,t:performance.now(),was:s.talk[c]};s.talk[c]=1;msg=talkMsg(c);draw()}
+function up(){if(dn){const {c,t,was}=dn,tap=performance.now()-t<350;dn=null;if(tap&&!was&&lat(c))msg=talkMsg(c,1);else{s.talk[c]=0;msg='Talk '+c+' is off and lights blue again.'+(tap&&!lat(c)?' Mom Talk '+c+' is ON, so a quick press does not latch it.':'')}draw()}
+ let q=0;for(const c of ['A','B'])if(s.call[c]){s.call[c]=0;q=1}if(s.ann){s.ann=0;q=1}if(q)draw()}
+function callOn(c){if(!dead(c)){s.call[c]=1;msg='Call '+c+' sends a call signal on '+ch(c)+'. All call lights there flash. The Tone Alert of this station stays silent for its own calls.'}draw()}
+function annOn(){if(!s.pwr)off();else{s.ann=1;msg='Announce sends the '+micN()+' to Annc Out and switches the relay. '+(s.dip[4]?'Your microphone is off the intercom lines meanwhile.':'The intercom can still hear you if a Talk button is on.')}draw()}
+let tm={};
+function act(a){let q;msg='';
+ if(q=/^(talk|call)([AB])$/.exec(a)){q[1]=='talk'?(talkOn(q[2]),up()):(callOn(q[2]),setTimeout(up,1200));return}
+ if(a=='ann'){annOn();setTimeout(up,1200);return}
+ if(q=/^sw([1-8])$/.exec(a)){const i=q[1]-1,o=MSOPT[i];s.dip[i]^=1;msg='Switch '+q[1]+', '+o.n+': '+(s.dip[i]?'ON. ':'OFF. ')+o[s.dip[i]?'on':'off']+'.';if(i<2&&s.dip[i])s.talk['AB'[i]]=0}
+ else if(q=/^term([AB])$/.exec(a)){s.term[q[1]]^=1;msg=s.term[q[1]]?'Channel '+q[1]+' is terminated at this station. That is the standard.':'Channel '+q[1]+' is not terminated here. Do this only if another station or power supply terminates it.'}
+ else if(a=='pwr'){s.pwr^=1;if(!s.pwr){s.talk={A:0,B:0};s.inc={}}msg=s.pwr?'Power is on. The Talk buttons light blue.':'Power is off.'}
+ else if(a=='mic'){s.mic=s.mic=='panel'?'headset':'panel';msg='The '+micN()+' is now in use.'}
+ else if(a=='spk'){s.spk^=1;msg=s.spk?'The speaker is on.':'The speaker is off. You still hear the Tone Alert through it.'}
+ else if(q=/^prog([AB])$/.exec(a)){const c=q[1];if(c=='B'&&s.link)dead(c);else{const o=['off','on','int'];s.prog[c]=o[(o.indexOf(s.prog[c])+1)%3];msg='Program on channel '+c+': '+({off:'off.',on:'on. The channel hears the program sound.',int:'interrupt. The channel hears the program sound, and Talk interrupts it.'})[s.prog[c]]}}
+ else if(!s.pwr)off();
+ else if(a=='link'){s.link^=1;if(s.link){s.talk.B=0;s.inc.B=0}msg=s.link?'Party Line Link is on and lights amber. Everyone on B moves to the A line, and the channel B controls do not work. You may have to set the sidetone null of A again.':'Party Line Link is off. The channels are separate again.'}
+ else if(a=='tone'){s.tone^=1;msg=s.tone?'Tone Alert is on and lights blue. You hear a tone when a beltpack or station calls.':'Tone Alert is off.'}
+ else if(a=='rmk')msg='Remote Mic Kill switches Talk off on every beltpack on channels A and B. It does so by briefly cutting the power to them, so it only works if this station powers the whole system.';
+ else if(q=/^inc([AB])$/.exec(a)){const c=s.link?'A':q[1];s.inc[c]=1;msg='A beltpack calls on channel '+c+'. The Call button flashes red'+(s.tone?' and you hear the alert tone.':'. Tone Alert is off, so you hear no tone.');clearTimeout(tm[c]);tm[c]=setTimeout(()=>{s.inc[c]=0;draw()},2500)}
+ draw()}
+addEventListener('pointerdown',e=>{const a=e.target.closest('.k')?.dataset.a;if(!a)return;if(/^talk/.test(a)){e.preventDefault();talkOn(a[4])}else if(/^call/.test(a)){e.preventDefault();callOn(a[4])}else if(a=='ann'){e.preventDefault();annOn()}});
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const held=a=>/^(talk|call|ann)/.test(a);
+addEventListener('keydown',e=>{const a=e.target.closest?.('.k')?.dataset.a;if(!a||!/^( |Enter)$/.test(e.key))return;e.preventDefault();if(e.repeat)return;if(/^talk/.test(a))talkOn(a[4]);else if(/^call/.test(a))callOn(a[4]);else if(a=='ann')annOn();else act(a)});
+addEventListener('keyup',e=>{if(/^( |Enter)$/.test(e.key))up()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a&&!held(a))act(a)});
+function go(g){const q=/^(sw[1-8]|term[AB])$/.exec(g);if(q){const o=/^sw/.test(g)?MSOPT[g[2]-1]:null;msg=o?`Switch ${g[2]}, ${o.n}. ${o.what} It is now ${s.dip[g[2]-1]?'ON':'OFF'}.`:'Termination of channel '+g[4]+'. It is now '+(s.term[g[4]]?'ON.':'OFF.')}draw();document.querySelector(`[data-a="${g}"]`)?.focus({preventScroll:true})}
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

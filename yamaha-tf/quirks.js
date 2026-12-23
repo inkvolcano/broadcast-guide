@@ -1,0 +1,31 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+(()=>{const src=[['Yamaha, TF firmware V4.56','https://usa.yamaha.com/support/updates/tf531-tf-rack-firm.html']];
+Quirks({checked:'23 Dec 2026',items:[
+{id:'network-freeze',n:'Screen can freeze when Dante is on the NETWORK connector',who:'maker',now:'open',ver:'Still listed with firmware V4.56',
+ what:'If the NETWORK connector is on a Dante network with many flows, the screen may freeze when you change the network settings or press Refresh.',
+ fix:'Do not connect a Dante network to the NETWORK connector. Restarting the mixer brings it back to normal.',src},
+{id:'word-clock',n:'"Wrong Word Clock Error" at start-up',who:'maker',now:'open',ver:'Still listed with firmware V4.56',
+ what:'With several Dante devices on one network, the message "Wrong Word Clock Error (Dante Device)" may sometimes appear when the mixer starts.',
+ fix:'Restart the mixer or the whole system before use.',src},
+{id:'start-noise',n:'Short noise on the Dante network at power-on',who:'maker',now:'open',ver:'Still listed with firmware V4.56',
+ what:'When you turn the mixer on or update its firmware, there may be a short noise on the Dante network.',
+ fix:'Turn the mixer on first, and the power amplifiers or powered speakers after it.',src},
+{id:'devices-missing',n:'Dante devices are not found after switching everything on',who:'maker',now:'open',ver:'Still listed with firmware V4.56',
+ what:'If the Dante network has many devices and all are turned on at the same time, the mixer may not find them.',fix:'Restart the mixer.',src},
+{id:'speaker-id',n:'DZR-D or DXS-XLF-D speakers disappear from the screen',who:'maker',now:'open',ver:'Still listed with firmware V4.56',
+ what:'These Yamaha speakers may not be shown on the mixer after their unit ID has been changed some times.',fix:'Restart the speakers or the mixer.',src},
+{id:'dante-label',n:'"Dante Setting Error" with named channels',who:'maker',now:'open',ver:'Still listed with firmware V4.56, NY64-D card',
+ what:'If a transmit channel of the NY64-D card has a label, the message "Dante Setting Error! Please Restart the Console" may appear when you connect to a Dante Domain Manager server or change the sample rate. The mixer may also fail to recognize the device after it joins and leaves the domain repeatedly.',fix:'Restart the mixer.',src},
+{id:'ny64-start',n:'NY64-D Dante card did not start properly',who:'maker',now:'fixed',ver:'Before firmware V4.56',
+ what:'In rare cases the card did not start properly after the mixer was turned on.',fix:'Update to V4.56 or later.',src},
+{id:'fast-knob',n:'TOUCH AND TURN knob acted as if pressed',who:'maker',now:'fixed',ver:'Before firmware V4.50',
+ what:'When you turned the knob fast, it might behave as if you pressed and turned it.',fix:'Update to V4.50 or later.',src},
+{id:'recall-safe',n:'Recall safe status not updated from a settings file',who:'maker',now:'fixed',ver:'Firmware V4.00 and V4.01',
+ what:'After you loaded a settings file (.TFF), the recall safe status was not updated.',fix:'Update to V4.02 or later.',src},
+{id:'tap-key',n:'TAP key did not set the delay time',m:['tfrack'],who:'maker',now:'fixed',ver:'Before firmware V4.01',
+ what:'Tapping the TAP key did not set a delay time for any effect.',fix:'Update to V4.01 or later.',src},
+{id:'time-lock',n:'Mixer locks up when the time is changed',who:'single',now:'fixed',ver:'Before firmware V3.11',
+ what:'Daktronics, another company that supports these mixers, reports that a firmware bug locks up the mixer when the time settings are changed. Recent changes may be lost.',
+ fix:'Update to V3.11 or later. Until then, do not change any time setting, and turn the mixer off and on if it locks up.',
+ src:[['Daktronics support, DD3786261','https://www.daktronics.com/en-us/support/kb/DD3786261']]}
+]})})();

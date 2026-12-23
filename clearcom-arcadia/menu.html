@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Arcadia Central Station menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}#dev{background:#4b5a72;border-radius:8px;padding:12px;display:grid;gap:10px}
+#ks{display:grid;gap:14px 12px}.k{display:grid;gap:6px}.s{position:relative;background:#040506;border-radius:4px;padding:5px 5px 14px}
+canvas{display:block;width:100%;height:auto;background:#000}
+.nd{position:absolute;inset:5px;display:grid;place-content:center;text-align:center;color:#e6ecee;font-size:14px;line-height:1.25;padding:4px;pointer-events:none}
+.hs{position:absolute;inset:5px 5px 14px}.hs button{position:absolute;background:none;padding:0;min-height:0;border-radius:6px}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:6px;color:#eef1f2;background:#262f3d;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+.kn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.n{display:grid;grid-template-columns:44px 1fr 44px;gap:4px}.n button:not(.p){font-size:21px}
+.f{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.4fr)}.f>button{background:#ccd8de;color:#1b222b}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px}
+#pl{display:grid;gap:6px}#pl h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0}#pl p{margin:0;font-size:14px;color:var(--mut)}
+#pl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}#pl li{display:grid}
+#pl li button{background:none;color:inherit;border:2px solid var(--mut);text-align:left;padding:6px 10px;font-weight:500}#pl li button[aria-current=true]{border-color:var(--ink);background:var(--soft);font-weight:600}#pl li.t{border-left:3px solid var(--mut);padding:4px 10px}
+#src{font-size:13px;color:var(--mut)}
+#cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#cols ul{grid-template-columns:1fr}#cols h3{font:600 14px/1.2 Barlow,sans-serif;margin:0 0 6px;color:var(--mut)}#cols li button{overflow-wrap:anywhere}
+@media(min-width:900px){#ks{grid-template-columns:1fr 1fr}}@media(max-width:899px){#cols ul{max-height:174px;overflow:auto;scrollbar-width:thin}}@media(max-width:700px){#cols{grid-template-columns:1fr 1fr}}@media(max-width:420px){body{padding:8px}#dev{padding:8px}.n{grid-template-columns:38px 1fr 38px}.f{grid-template-columns:repeat(4,minmax(0,1fr))}.f .n{grid-column:1/-1}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev"><div id="ks"></div>
+<div class="f"><button data-a="mic">MIC</button><button data-a="hdst">HDST</button><button data-a="menu">MENU</button><button data-a="fn">Fn</button><div class="n"><button data-a="m-" aria-label="Main volume down">&#8630;</button><button class="p" data-a="main">Push main volume</button><button data-a="m+" aria-label="Main volume up">&#8631;</button></div></div></div>
+<div id="say" aria-live="polite"></div><small id="src"></small><div id="pl"></div></div>
+<script src="screen.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* touch areas on the 480 x 128 picture: x, y, w, h */
+const HS=[[['talk1','Talk, Director',16,68,124,41],['call1','Call, Director',151,68,40,43],['more','Menu button',206,49,68,49],['call2','Call, Producer',289,68,40,43],['talk2','Talk, Producer',339,68,124,41]],[['talk3','Talk, Lighting',16,68,124,41],['call3','Call, Lighting',151,68,40,43],['reply','Reply, Grip',200,32,79,61],['clear','Clear',200,95,79,21],['call4','Call, Sound',289,68,40,43],['talk4','Talk, Sound',339,68,124,41]]];
+$('#ks').innerHTML=[0,1].map(i=>`<div class="k"><div class="s"><canvas id="c${i}" width="960" height="256" role="img"></canvas><div class="hs" id="h${i}">${HS[i].map(([a,n,x,y,w,h])=>`<button data-a="${a}" aria-label="${n}" style="left:${x/4.8}%;top:${y/1.28}%;width:${w/4.8}%;height:${h/1.28}%"></button>`).join('')}</div><div class="nd" id="n${i}"></div></div><div class="kn">${[1,2].map(j=>{const n=i*2+j;return `<div class="n"><button data-a="k${n}-" aria-label="Knob ${n}, turn left">&#8630;</button><button class="p" data-a="p${n}">Push ${n}</button><button data-a="k${n}+" aria-label="Knob ${n}, turn right">&#8631;</button></div>`}).join('')}</div></div>`).join('');
+const st={mode:'key',v:[.19,.33,.67,.92],spk:1,reg:0},N=['Director','Producer','Lighting','Sound'];let P=[0,0,0],v4=0,msg='';const set={};
+const col=i=>i==0?ARM:i==1?ARM[P[0]].l:ARM[P[0]].l[P[1]].l,leaf=()=>col(2)[P[2]],key=()=>P.join('.'),now=()=>set[key()]??leaf().d,pic=()=>ARF.find(f=>f.path.join()==P.join());
+const to=()=>{v4=leaf().o?(now()??-1):0};
+function draw(){const s={...st,pic:st.mode=='menu'?pic()?.id||null:null},non=st.mode=='menu'&&!s.pic;for(const i of [0,1]){arcScreen($('#c'+i).getContext('2d'),960,256,s,i);$('#h'+i).hidden=st.mode=='menu';$('#n'+i).textContent=non?'The guide has no picture of this screen. See the list below.':'';$('#c'+i).setAttribute('aria-label',(i?'Right':'Left')+' touchscreen: '+(non?'not pictured in the guide':s.pic?pic().n:i?'Lighting, Reply Grip, Sound':'Director, Menu button, Producer'))}
+ $('#src').textContent=st.mode=='key'?'Screens as pictured on pages 29 and 30 of the user guide.'+(st.reg?' The message text is from page 132.':''):s.pic?'Screens as drawn on page '+pic().p+' of the user guide.':'';
+ let h='';if(st.mode=='menu'){const x=leaf(),C=[0,1,2].map(i=>`<div><h3>Knob ${i+1}</h3><ul>${col(i).map((q,j)=>`<li><button data-c="${i}" data-i="${j}" aria-current="${j==P[i]}">${H(q.n)}</button></li>`).join('')}</ul></div>`);
+  C.push(`<div><h3>Knob 4</h3><ul>${x.o?x.o.map((o,j)=>`<li><button data-c="3" data-i="${j}" aria-current="${j==v4}">${H(o)}${j==x.d?' (standard)':''}${j===now()?' &#10003;':''}</button></li>`).join(''):x.a?`<li><button data-c="3" data-i="0" aria-current="true">${H(x.t[0])}</button></li>`:x.t.map(t=>`<li class="t">${H(t)}</li>`).join('')}</ul></div>`);h='<h2>The menu as listed in the guide</h2><div id="cols">'+C.join('')+'</div>'}
+ if($('#pl').innerHTML!=h){const f=document.activeElement?.dataset;$('#pl').innerHTML=h;document.querySelectorAll('#cols ul').forEach(u=>{const c=u.querySelector('[aria-current=true]');if(c)u.scrollTop=c.offsetTop-u.offsetTop-u.clientHeight/2+c.offsetHeight/2});if(f?.c)$(`#pl [data-c="${f.c}"][data-i="${f.i}"]`)?.focus({preventScroll:true})}
+ $('#say').textContent=msg||hint();parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:s}},'*')}
+function hint(){if(st.mode=='key')return 'Intercom view. Tap a button on the screens, turn a knob for volume, or press MENU.';const x=leaf();return [col(0)[P[0]].n,col(1)[P[1]].n,x.n].join(' > ')+'. '+x.what+(x.use?' '+x.use:'')+(x.warn?' '+x.warn:'')+(x.o?' Turn knob 4 to choose, push it to set.':x.a?' Push knob 4.':'')}
+function pickc(c,i){P[c]=i;for(let j=c+1;j<3;j++)P[j]=0;to()}
+function turn(n,d){if(st.mode=='key'){st.v[n-1]=lim(st.v[n-1]+.08*d,0,1);msg='Volume of '+N[n-1]+(d>0?' up.':' down.')+' The guide does not give the size of a step.';return}
+ if(n<4)pickc(n-1,lim(P[n-1]+d,0,col(n-1).length-1));else if(leaf().o)v4=lim(v4+d,0,leaf().o.length-1)}
+function push(n){if(st.mode=='key'){msg='The guide does not say what a push does outside the menu.';return}if(n<4){msg='Selected. Go on with knob '+(n+1)+'.';return}const x=leaf();if(x.o){if(v4<0)return;set[key()]=v4;msg='Set: '+x.n+' is now '+x.o[v4]+'.'}else msg=x.a||'This line only shows information, or the guide does not describe the steps.'}
+function act(a){msg='';let q;
+ if(a=='menu'){st.mode=st.mode=='menu'?'key':'menu';P=[0,0,0];to()}
+ else if(a=='mic')msg='MIC switches the microphone on or off for all keys on the station. It overrides a latched Talk button.';
+ else if(a=='hdst')msg='HDST switches between the headset microphone and the gooseneck microphone, if a headset is connected.';
+ else if(a=='fn')msg='Fn has no function yet. The guide keeps it for future use.';
+ else if(a=='main'){st.spk^=1;msg=st.spk?'The speaker is on again. Its light is green.':'The speaker is muted.'}
+ else if(a=='m+'||a=='m-')msg='Speaker and headset '+(a=='m+'?'louder.':'quieter.');
+ else if(q=/^k(\d)([+-])$/.exec(a))turn(+q[1],q[2]=='+'?1:-1);else if(q=/^p(\d)$/.exec(a))push(+q[1]);
+ else if(a=='reg'){st.mode='key';st.reg^=1;msg=st.reg?'The bar at the top of the right screen reports that the beltpack is registered.':''}
+ else if(st.mode=='key'){if(a.startsWith('talk'))msg='Talk button of '+N[a[4]-1]+'. The guide shows it bright red, dull red and grey, but does not explain the colours, so this copy does not change it.';
+  else if(a.startsWith('call'))msg='Sends a call signal to '+N[a[4]-1]+'.';else if(a=='more')msg='Opens Stage Announce, All Talk and Remote Mic Kill (RMK). The guide has no picture of these buttons.';else if(a=='reply')msg='Reply button. It shows who called you. In the picture that is Grip.';else if(a=='clear')msg='Clears the name you see now, not the whole list.'}
+ draw()}
+function go(id){msg='';const f=ARF.find(x=>x.id==id);if(id=='key')st.mode='key';else{st.mode='menu';P=f?[...f.path]:String(id).split('.').map(Number);while(P.length<3)P.push(0);to()}draw()}
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.a)act(d.a);else if(d.c){msg='';if(+d.c<3)pickc(+d.c,+d.i);else{v4=+d.i;push(4)}draw()}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

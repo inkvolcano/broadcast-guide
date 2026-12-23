@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FreeSpeak II beltpack menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#43566f;border:8px solid #24282b;border-radius:30px;padding:14px;display:grid;gap:12px}
+#row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+canvas{display:block;width:100%;height:auto;border:8px solid #0b0d10;border-radius:6px;background:#05060a}
+.tk{display:grid;gap:10px}
+button{font:600 16px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;padding:6px 8px;color:#eef1f2;background:#1d2022;user-select:none;-webkit-user-select:none}
+.tk button{width:52px;height:52px;border-radius:50%;font-size:20px;padding:0}
+button:active{transform:translateY(1px)}button.on{background:#e8edf0;color:#111}
+:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+.kn,.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kn>div{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;background:#24282b;border-radius:8px;color:#dfe6e8;text-align:center;font-size:14px;font-weight:600;line-height:1.15}.kn button{font-size:24px;background:#3a4145}
+small{display:block;font-size:13px;font-weight:500;color:#c3cdd0}#src{color:var(--mut)}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px}
+#lw{position:relative}#nd{position:absolute;inset:8px;display:grid;place-content:center;text-align:center;color:#e6ecee;font-size:15px;line-height:1.3;padding:6px}
+#pl{display:grid;gap:6px}#pl h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0}#pl p{margin:0;font-size:14px;color:var(--mut)}
+#pl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}#pl li{display:grid}
+#pl li button{background:none;color:inherit;border:2px solid var(--mut);text-align:left;min-height:44px;padding:6px 10px;font-weight:500}#pl li button[aria-current=true]{border-color:var(--ink);background:var(--soft);font-weight:600}
+#pl li.t{border-left:3px solid var(--mut);padding:4px 10px}
+#pl label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#pl input[type=range]{flex:1;min-width:160px;min-height:44px}#pl input[type=text]{font:inherit;width:7em;min-height:44px;padding:4px 10px;background:var(--bg);color:inherit;border:2px solid var(--mut);border-radius:4px}#pl .ok{background:var(--ink);color:var(--bg);justify-self:start;padding:6px 16px}
+@media(max-width:420px){body{padding:8px}#dev{padding:10px}.tk button{width:46px;height:46px}.fr{grid-template-columns:1fr 1fr}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<div id="dev"><div id="row"><div class="tk"><button data-a="A" aria-label="Talk key A">A</button><button data-a="C" aria-label="Key C, cancel">C</button></div><div id="lw"><canvas id="c" width="768" height="384" role="img" aria-label="Beltpack display"></canvas><div id="nd"></div></div><div class="tk"><button data-a="B" aria-label="Talk key B">B</button><button data-a="D" aria-label="Key D, select">D</button></div></div>
+<div class="kn"><div><button data-a="L-" aria-label="Left knob, counter-clockwise">&#8630;</button><span>Left knob</span><button data-a="L+" aria-label="Left knob, clockwise">&#8631;</button></div><div><button data-a="R-" aria-label="Right knob, counter-clockwise">&#8630;</button><span>Right knob</span><button data-a="R+" aria-label="Right knob, clockwise">&#8631;</button></div></div>
+<div class="fr"><button data-a="menuhold">MENU<small>hold</small></button><button data-a="menu">MENU<small>tap</small></button><button data-a="reply">REPLY</button><button data-a="power">Power<small>hold</small></button></div></div>
+<div id="say" aria-live="polite"></div><div id="pl"></div><small id="src"></small></div>
+<script src="lcd.js"></script><script src="menus.js"></script>
+<script>
+const MD=location.hash=='#bp24'?'bp24':'bp19',FS2=fs2Menu(MD),$=s=>document.querySelector(s),cv=$('#c'),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),
+ st={on:true,mode:'intercom',torch:false,bt:0},talk={},val={},v={A:.5,B:.5};
+/* scr: empty = main screen, otherwise a stack of {x:item, l:lines, i:picked line or -1, tmp:value} */
+let scr=[],code=0,msg='',done=null,cd=0,tm=0;
+const cur=()=>scr[scr.length-1],names=()=>scr.slice(1).map(p=>p.x.n),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+const has=x=>(val[x.path]??x.d)!=null,get=x=>val[x.path]??x.d,say=(x,q)=>q==null?'not set':x.kind=='list'?x.o[q]:x.off&&q==0?'Off':q+x.u,show=x=>say(x,get(x));
+const line=p=>p.l?p.l[p.i]?.n:p.x.kind=='list'?p.x.o[p.tmp]:null;
+function open(x){msg='';if(x.kind=='menu'||x.kind=='code'&&code)scr.push({x,l:x.sub,i:x.sub.length==1||fs2Pic(MD,names().concat(x.n),x.sub[0].n)?0:-1});else if(x.kind=='act')run(x);else scr.push({x,tmp:get(x)??null})}
+function run(x){if(x.do=='pair'){st.bt=2;done=1}else if(x.do=='disc'){st.bt=1;msg='The headset is disconnected. It stays in the list of paired devices.'}else{st.bt=1;msg='The headset is removed from the list of paired devices.'}}
+/* what the display shows. Only pictures from the documents are drawn */
+function pic(){const o={on:st.on,mode:st.mode,torch:st.torch,bt:st.bt,v:{...v}},p=cur();if(!st.on||!p)return {...o,w:st.mode=='party'?28:st.bt?'2 (Bluetooth guide)':27};if(done)return {...o,menu:{big:['Pairing','successful']},w:'2 (Bluetooth guide)'};
+ if(p.x?.kind=='vol')return {...o,vol:1,w:44};const n=line(p),q=n&&fs2Pic(MD,names(),n);if(!q)return {...o,none:1};
+ /* the footer is the current value of the picked line (user guide, page 43); without a value here, it is the one in the picture */
+ const x=p.l?.[p.i],f=q.foot!=null?'':x&&x.kind=='list'?(has(x)?show(x):x.n=='Type'?'Wired':'Tracking'):n;
+ return {...o,menu:{t:p.x?p.x.t??p.x.n:'Master Menu',rows:q.rows,i:q.rows.indexOf(n),f,mid:q.mid},w:q.w}}
+const pg=w=>typeof w=='number'?'page '+w+' of the user guide':'page '+parseInt(w)+' of the Bluetooth guide';
+function panel(){const p=cur();if(!st.on)return '';if(!p)return '';const x=p.x,h=t=>`<h2>${H(t)}</h2>`;if(done)return h('Pairing successful')+'<p>Press C to go back.</p>';
+ if(p.l)return h(x?x.n:'Master Menu')+`<ul>${p.l.map((a,i)=>`<li><button data-i="${i}" aria-current="${i==p.i}">${H(a.n)}</button></li>`).join('')}</ul><p>${x?'The order on the beltpack may differ. ':''}Which lines appear depends on the menu access of the role.</p>`;
+ if(x.kind=='list')return h(x.n)+`<ul>${x.o.map((a,i)=>`<li><button data-i="${i}" aria-current="${i===p.tmp}">${H(a)}${x.d===i?' (standard)':''}</button></li>`).join('')}</ul><p>${has(x)?'Now: '+H(show(x)):'The guides give no standard value.'}</p>`;
+ if(x.kind=='num')return h(x.n)+`<label><span>${x.off?'Off':x.min+x.u} to ${x.max+x.u}</span><input type="range" id="rg" min="${x.min}" max="${x.max}" value="${p.tmp??x.min}" aria-label="${H(x.n)}"><b id="rv">${H(say(x,p.tmp))}</b></label><p>${x.d!=null?'Standard: '+say(x,x.d)+'.':'The guide gives no standard value.'} It does not give the size of one knob step; this copy uses 1.</p>`;
+ if(x.kind=='code')return h('Four-digit code')+'<label><span>Code</span><input type="text" id="pin" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="ok" data-a="D">Enter</button><p>On the beltpack you set the code with the two knobs. The guide does not say which knob sets which digits, so type it here.</p>';
+ if(x.kind=='info')return h(x.n)+`<ul>${x.rows.map(r=>`<li class="t">${H(r)}</li>`).join('')}</ul>`;
+ if(x.kind=='vol')return h(x.full)+'<p>The picture in the guide has channel C picked at -35 dB. Channels start at 0 dB and the master volume at -9.6 dB. The guide does not give the range.</p>';
+ return h(x.n)}
+let shown='';
+function draw(){const s=pic();fs2Lcd(cv.getContext('2d'),cv.width,cv.height,s);for(const k of 'ABCD')$(`[data-a="${k}"]`).classList.toggle('on',st.on&&!!talk[k]);
+ $('#nd').textContent=s.none?"Clear-Com's documents do not show this screen. See the list below.":'';
+ const h=panel();if(h!=shown){const f=document.activeElement?.dataset?.i;$('#pl').innerHTML=shown=h;if(f!=null)$(`#pl [data-i="${f}"]`)?.focus()}
+ $('#say').textContent=msg||hint();$('#src').textContent=!st.on||s.none?'':'Screen as shown on '+pg(s.w)+'.';
+ cv.setAttribute('aria-label','Beltpack display. '+(!st.on?'Off':s.none?'Not shown in the documents':s.menu?(s.menu.t||'')+' '+(s.menu.big||[s.menu.rows[s.menu.i]]).join(' '):s.vol?'Volume Settings':'Main screen'));
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:s}},'*')}
+function hint(){if(!st.on)return 'The beltpack is off. Hold the power button for about three seconds to switch it on.';const p=cur();if(!p)return 'Main screen. Tap A or B to talk, turn the knobs for volume, or hold MENU to open the menu.';if(done)return 'The headset is paired. The circle on the main screen is now solid.';
+ if(p.l&&p.i<0)return 'Turn a knob clockwise to go down the list, or tap a line.';const x=p.l?p.l[p.i]:p.x;
+ return x.n+': '+x.what+(p.l?x.kind=='seen'?'':' Press D to select it.':x.kind=='list'||x.kind=='num'?' Turn a knob, then press D to confirm.':x.how?' '+x.how:'')}
+const back=()=>{if(done){done=null;return}scr.pop();if(!scr.length)code=0};
+function turn(k,d){const p=cur(),up=d>0?'louder':'quieter';
+ if(!p){if(cd){arm();msg='Key '+(k=='L'?'C':'D')+' is '+up+'.';return}if(val['1']==1){msg='The master volume is '+up+'. Vol Operation is set to Master.';return}const c=k=='L'?'A':'B';v[c]=lim(v[c]+.1*d,.05,.95);msg='Channel '+c+' is '+up+'. Its bar on the display follows. The guide does not give the size of a step.';return}
+ if(done)return;msg='';const x=p.x;if(p.l)p.i=lim(p.i+d,0,p.l.length-1);else if(x.kind=='vol')msg=k=='L'?'The left knob picks channel A, B, C, D or M (master).':'The right knob makes the picked channel '+up+'. The level appears in the footer.';
+ else if(x.kind=='num')p.tmp=p.tmp==null?(d>0?x.min:x.max):lim(p.tmp+d,x.min,x.max);else if(x.kind=='list')p.tmp=p.tmp==null?0:lim(p.tmp+d,0,x.o.length-1)}
+const arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{cd=0;msg='5 seconds without use: the knobs control A and B again.';draw()},5000)};
+function act(a){msg='';if(a=='power'){st.on=!st.on;scr=[];done=null;code=0;for(const k in talk)delete talk[k];return draw()}if(a=='torch'){st.torch=!st.torch;msg='Torch '+(st.torch?'on':'off')+'.';return draw()}
+ if(!st.on)return draw();if(a=='mode0'||a=='mode1'){val['5']=+a[4];st.mode=+a[4]?'party':'intercom';scr=[];done=null;return draw()}
+ const p=cur();
+ if(a[1]=='+'||a[1]=='-')turn(a[0],a[1]=='+'?1:-1);
+ else if(a=='menuhold'&&!p)scr=[{x:null,l:FS2,i:-1}];
+ else if(p&&(a=='menu'||a=='menuhold'||a=='C'))back();
+ else if(a=='menu'){const mk=FS2[3].sub.find(x=>x.n=='Menu key oper');if(get(mk)==1){cd=cd?0:1;if(cd)arm();else clearTimeout(tm);msg=cd?'The knobs now control C and D. They return to A and B after 5 seconds without use.':'The knobs control A and B again.'}else msg='Listen Again: the last message you received is played back.'}
+ else if(a=='reply')msg='The Reply key can be set up as an extra fifth channel in the EHX software.';
+ else if(!p){if(a=='C'||a=='D')msg='Key '+a+' has no channel on this screen, so it is the CALL key for key '+(a=='C'?'A':'B')+'.';else{talk[a]=!talk[a];msg=talk[a]?'Key '+a+' is latched on: you talk hands-free. Tap again to release it.':'Key '+a+' is off.'}}
+ else if(a=='D'&&!done){const x=p.x;if(p.l){const y=p.l[p.i];if(y&&y.kind!='seen')open(y)}else if(x.kind=='code'){const c=$('#pin')?.value;if(c=='4632'||c=='1111'){code=1;scr.pop();open(x)}else msg=c?'That is not a standard code. It is 4632 on Eclipse HX and 1111 on a Base II station.':'Type the code first: 4632 on Eclipse HX, 1111 on a Base II station.'}
+  else if(x.kind=='list'||x.kind=='num'){if(p.tmp==null)msg='Turn a knob or tap a value first.';else{val[x.path]=p.tmp;if(x.path=='5')st.mode=p.tmp?'party':'intercom';if(x.n=='Type')st.bt=p.tmp?st.bt||1:0;scr.pop();msg='Saved: '+x.n+' is now '+show(x)+'.'}}else if(x.kind=='vol')back()}
+ else if(p&&(a=='A'||a=='B'))msg='In the menu, C goes back and D selects.';
+ draw()}
+function go(path){st.on=true;done=null;code=0;scr=[{x:null,l:FS2,i:-1}];const q=path.split('.').map(Number);q.forEach((i,n)=>{const p=cur();p.i=i;const x=p.l[i];if(n<q.length-1||x.kind!='act'&&x.kind!='seen'){if(x.kind=='code'&&n<q.length-1)code=1;open(x)}});msg='';draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)return act(b.dataset.a);const p=cur(),i=+b.dataset.i;msg='';if(p.l){if(p.i==i)return act('D');p.i=i}else{if(p.tmp===i)return act('D');p.tmp=i}draw()});
+document.addEventListener('input',e=>{if(e.target.id=='rg'){cur().tmp=+e.target.value;msg='';$('#rv').textContent=say(cur().x,cur().tmp);shown=panel();$('#say').textContent=hint()}});
+document.addEventListener('keydown',e=>{if(e.target.id=='pin'&&e.key=='Enter')act('D')});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

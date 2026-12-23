@@ -1,0 +1,81 @@
+/* JVC RM-LP250S and RM-LP250M guide. Every explanation comes from JVC's user guide of March 2020 (printed page = PDF page). */
+{
+const PDF='https://www.adorama.com/col/productManuals/JVRMLP250S.pdf',PH='https://www.adorama.com/images/Large/';
+const pg=[12,14];
+const controls=[
+{id:'main',n:'Main display',g:'top',what:'Eight tiles, one for each knob below. They show the setting and its value.',use:'Button M1 shows white balance, gain and shutter. Button M2 shows focus, iris and detail.',p:[5,6,...pg],k:'screen tiles menu',go:'0|0|main'},
+{id:'cbtn',n:'User buttons 1 to 8',g:'top',what:'Work as User Switch 1 to 8 of the camera.',use:'Hold the upper edge of the preview button to see on the main display what they do.',p:[5,6,...pg],k:'user switch assign c1',go:'0|0|C1'},
+{id:'knobs',n:'Setting knobs 1 to 8',g:'top',what:'Each knob changes the setting in its tile on the main display.',pos:[['Menu WB/Sh','WB red, WB blue, WB mode, WB one push, full auto, gain mode, shutter mode, shutter speed'],['Menu Lens','Focus, focus one push, focus mode, detail, iris mode, iris, iris one push, AE level']],use:'For WB One Push you press and hold knob 4.',p:pg,k:'white balance gain shutter focus detail iris encoder',go:'0|0|K1'},
+{id:'pad',n:'Rubber pad',g:'top',what:'Zooms the lens. Press the upper edge to zoom in and the lower edge to zoom out.',use:'The lens must support it.',p:pg,k:'joypad zoom',go:'0|0|pad'},
+{id:'m12',n:'Menu buttons M1 and M2',g:'top',what:'Choose what the main display and its knobs control.',pos:[['M1','White balance, gain and shutter (WB/Sh)'],['M2','Lens settings']],p:pg,k:'switch page lens wb',go:'1|0|M2',try:[['Lens','M2'],['WB/Sh','M1']]},
+{id:'m3',n:'Full Auto button M3',g:'top',what:'Switches full automatic on the camera on or off.',p:pg,k:'auto exposure',go:'0|0|M3',try:[['Press','M3']]},
+{id:'m46',n:'Buttons M4 to M6',g:'top',what:'Press USER 1 to 3 on the camera.',pos:[['With Shift: M4','Camera text on the SDI 2 output on or off'],['With Shift: M5','Up: menu. Down: status. Left: cancel. Right: set'],['With Shift: M6','Move up, down, left or right in the camera menu']],p:12,k:'menu navigation user switch',go:'0|1|M5',m:['s'],try:[['Shift','M7']]},
+{id:'m46',n:'Camera buttons M4 to M6',g:'top',what:'Choose camera 1, 2 or 3.',pos:[['With Shift: M4','Camera text on the SDI 2 output on or off'],['With Shift: M5','Up: menu. Down: status. Left: cancel. Right: set'],['With Shift: M6','Move up, down, left or right in the camera menu']],p:14,k:'select camera menu navigation',go:'0|1|M5',m:['m'],try:[['Camera 2','M5'],['Camera 1','M4'],['Shift','M7']]},
+{id:'dm',n:'Button displays',g:'top',what:'Six small displays. Each one shows the function of the button below it.',p:[4,5,6],k:'oled label'},
+{id:'rec',n:'Record button and display',g:'top',what:'Starts recording on the camera. The display shows the state.',p:[5,6,...pg],k:'record start',go:'0|0|B7'},
+{id:'stream',n:'Streaming button',g:'top',what:'Starts streaming on the camera.',p:[5,6,...pg],k:'live stream',go:'0|0|B8'},
+{id:'camid',n:'Camera display',g:'top',what:'Shows CAMERA and the number that you set with the selector on the back.',p:[7,12],k:'id number',m:['s']},
+{id:'camid',n:'Camera display',g:'top',what:'Shows which of the three cameras you control.',p:14,k:'id number',m:['m']},
+{id:'black',n:'Master Black knob and display',g:'top',what:'Sets the master black of the camera. The display above it shows the value.',p:[5,6,...pg],k:'pedestal black level shadows',go:'0|0|BLK'},
+{id:'tally',n:'Tally bar',g:'top',what:'White by default. It turns red when the camera has tally: from the EXT I/O connector, from the preview button with Shift, or from another system.',p:[10,12],k:'red light on air',go:'0|1|B13',m:['s']},
+{id:'tally',n:'Tally bar',g:'top',what:'White by default. It turns red when another system or the preview button with Shift sets tally on the camera.',p:[10,14],k:'red light on air',go:'0|1|B13',m:['m']},
+{id:'shift',n:'Shift button M7',g:'iris',what:'Gives several buttons their second function. Press it again to go back.',p:[13,15],k:'second function layer',go:'0|1|M7',try:[['Press','M7']]},
+{id:'status',n:'Connection status M8',g:'iris',what:'Shows if the camera is connected. The button does nothing.',p:[13,15],k:'online offline',go:'0|0|M8'},
+{id:'irisd',n:'Iris displays',g:'iris',what:'Show the iris value and the functions of the three buttons beside them.',p:[13,15],k:'f number aperture',go:'0|0|iris'},
+{id:'active',n:'Active Panel button',g:'iris',what:'When this is on, the controls on the panel do not respond.',use:'With Shift it is the first step to match the joystick to the lens: Reset Points.',p:13,k:'lock panel disable calibrate',go:'0|0|B9',m:['s']},
+{id:'active',n:'Active Panel button',g:'iris',what:'When this is on, the controls on the panel do not respond.',p:15,k:'lock panel disable',go:'0|0|B9',m:['m']},
+{id:'irispush',n:'Iris One Push button',g:'iris',what:'Starts one automatic iris.',use:'With Shift you press it when the joystick is fully open, to match the joystick to the lens.',p:13,k:'auto iris momentary calibrate',go:'0|0|B10',m:['s']},
+{id:'irispush',n:'Iris One Push button',g:'iris',what:'Starts one automatic iris.',p:15,k:'auto iris momentary',go:'0|0|B10',m:['m']},
+{id:'irismode',n:'Iris Mode button',g:'iris',what:'Switches between automatic and manual iris.',pos:[['Red','Automatic'],['Green','Manual']],use:'With Shift you press it when the joystick is fully closed, to match the joystick to the lens.',p:13,k:'auto manual aperture calibrate',go:'0|0|B11',m:['s'],try:[['Press','B11']]},
+{id:'irismode',n:'Iris Mode button',g:'iris',what:'Switches between automatic and manual iris.',pos:[['Red','Automatic'],['Green','Manual']],p:15,k:'auto manual aperture',go:'0|0|B11',m:['m'],try:[['Press','B11']]},
+{id:'led',n:'LED bar',g:'iris',what:'Shows the iris value.',p:[13,15],k:'level lights'},
+{id:'joystick',n:'Iris joystick',g:'iris',what:'Sets the iris. The button on top switches the preview contact on the EXT I/O connector.',use:'The ring has no function, because the camera does not accept a direct value for master black.',p:[10,12,13],k:'open close aperture lever',m:['s'],try:[['Move up','up'],['Move down','down']]},
+{id:'wheel',n:'Iris wheel',g:'iris',what:'Sets the iris.',use:'If the LED bar shows no iris value, follow the troubleshooting steps in the guide.',p:[15,20],k:'open close aperture',m:['m'],try:[['Turn up','up'],['Turn down','down']]},
+{id:'preview',n:'Preview button',g:'iris',what:'A button with an upper and a lower edge.',pos:[['Hold the lower edge','Switches the preview contact on the EXT I/O connector'],['Hold the upper edge','The main display shows what user buttons 1 to 8 do'],['With Shift','Tally on the camera on or off']],p:[10,13,15],k:'gpi relay router',go:'0|0|B13',try:[['Hold the upper edge','user'],['Start again','home']]},
+{id:'plate',n:'Front plate',g:'body',what:'Industry standard width for control panels. The panel stands on a table or goes into a rack in an OB van.',spec:[['Size','10.2 x 35.5 cm'],['Thickness','0.3 cm']],p:[4,16],k:'mount rack size'},
+{id:'housing',n:'Housing',g:'body',what:'Holds the electronics. The connectors are on the raised back.',spec:[['Height','7.2 cm at the back, 4.7 cm at the front'],['Height with joystick','11.9 cm'],['Power use','6 W']],warn:'Never open the controller yourself.',p:[3,8,16],k:'size dimensions'},
+{id:'db9',n:'EXT I/O connector (DB9)',g:'rear',what:'Connects the panel to a router or tally system.',spec:[['Pins 1 to 5','Open contact, common, closed contact, not used, ground'],['Pins 6 to 9','Not used, not used, tally input, ground']],use:'The joystick button or the preview button connects pins 1 and 2. Connect pin 8 to ground (pin 5 or 9) for red tally. Tally System must be Studio on the camera.',p:[7,10],k:'gpi relay tally pinout router',m:['s']},
+{id:'db9',n:'EXT I/O connector (DB9)',g:'rear',what:'Connects the panel to a router.',spec:[['Pins 1 to 5','Open contact, common, closed contact, not used, ground'],['Pins 6 to 9','Not used, not used, tally input, ground']],use:'The preview button connects pins 1 and 2. This model does not send tally from this connector to the cameras, because there is only one input.',p:[7,10],k:'gpi relay tally pinout router',m:['m']},
+{id:'selector',n:'Camera selector',g:'rear',what:'Sets the camera number that the camera display shows.',spec:[['Positions','0 to 9 and A to F']],p:7,k:'camera number id dial',m:['s']},
+{id:'selector',n:'Camera selector',g:'rear',what:'Used on the RM-LP250S only. On the RM-LP250M you choose the camera with buttons M4 to M6.',p:[7,14],k:'camera number id dial',m:['m']},
+{id:'usb',n:'USB 2.0 port',g:'rear',what:'For firmware updates and IP settings only. Use the supplied USB cable to a computer.',p:[4,7,10],k:'firmware update ip address micro',go:null},
+{id:'lan',n:'Network connector',g:'rear',what:'Controls the camera over the network. It can also power the panel.',spec:[['Speed','100 Mbps'],['Power','PoE, 48 V, IEEE 802.3af']],warn:'Do not use 24 V PoE switches. They do not follow this standard.',p:[7,8,11],k:'ethernet rj45 poe ip'},
+{id:'dc',n:'12 V DC input',g:'rear',what:'Connect the supplied power adapter here.',warn:'Do not use another adapter.',p:[7,8],k:'power supply'},
+{id:'led6',n:'Status LED',g:'rear',what:'For checking and finding faults.',p:7,k:'light'},
+{id:'reset',n:'Reset button',g:'rear',what:'Restarts the controller. It is the same as unplugging the power.',p:7,k:'restart reboot'},
+{id:'prog',n:'Programming mode reset',g:'rear',what:'Only for use when support asks for it.',p:7,k:'firmware recovery'}
+].map(c=>{if(c.go==null)delete c.go;return c});
+const menus=id=>({frame:'menu.html?'+id,title:'Working panel',intro:'The panel has no menu of its own. Two pages of settings and a Shift button change what the controls do. Tap the panel or pick a function in the list.',tabs:lpTabs(id)});
+const iS='Control panel with an iris joystick for one JVC camera, over the network.',iM='Control panel with an iris wheel for up to three JVC cameras, over the network.';
+Guide({
+ title:'JVC RM-LP250S and RM-LP250M',maker:'JVC',intro:iS,example:'set white balance',
+ manual:{url:PDF,name:'JVC RM-LP250S and RM-LP250M user guide (PDF)',date:'March 2020, 21 pages',page:p=>PDF+'#page='+p,note:'JVC\'s own guide, from the website of the dealer Adorama. JVC\'s manual website does not list it. It covers both models.'},
+ sources:[{n:'Product photo, RM-LP250S (screens, lights and colours)',url:PH+'jvrmlp250s.jpg'},{n:'Product photo, RM-LP250M (screens, lights and colours)',url:PH+'jvrmlp250m.jpg'}],
+ modelNote:'The front follows the drawings on pages 5 and 6 of the guide, the back page 7 and the side page 16 (102 x 355 mm). The screens and lights follow JVC\'s product photo.',
+ dist:18,center:[0,0,0],floor:-60/36,
+ views:{start:{n:'Three-quarter',az:-32,el:42,d:16,t:[0,-.3,0]},top:{n:'Front panel',az:0,el:85,d:17.5,t:[0,0,0]},upper:{n:'Upper half',az:0,el:80,d:8.5,t:[0,0,-2.5]},lower:{n:'Iris controls',az:0,el:70,d:7,t:[0,0,2.4]},side:{n:'Side',az:-90,el:3,d:14.5,t:[0,.2,0]},rear:{n:'Connectors',az:180,el:8,d:6,t:[0,-.2,-4]}},
+ groups:[{id:'top',n:'Settings and cameras',zoom:7},{id:'iris',n:'Iris, shift and preview',zoom:7},{id:'rear',n:'Connectors',zoom:5},{id:'body',n:'Housing',zoom:12}],
+ controls,menus:menus('s'),
+ models:[{id:'s',n:'RM-LP250S (joystick, one camera)',over:{title:'JVC RM-LP250S',intro:iS,menus:menus('s')}},{id:'m',n:'RM-LP250M (wheel, three cameras)',over:{title:'JVC RM-LP250M',intro:iM,menus:menus('m')}}],
+ tasks:[
+  {n:'Measure the white balance',say:'awb, one push, witbalans, wrong colour',steps:['Press M1 to show Menu WB/Sh.','Point the camera at a white object.','Press and hold knob 4.'],c:['m12','knobs'],go:'0|0|K4',p:[12,14]},
+  {n:'Correct red or blue in the picture',say:'paint, colour, wb paint, kleur aanpassen',steps:['Press M1 to show Menu WB/Sh.','Turn knob 1 for red or knob 2 for blue.'],c:['m12','knobs'],go:'0|0|K1',p:[12,14]},
+  {n:'Change the shutter speed',say:'shutter, sluitertijd, flicker',steps:['Press M1 to show Menu WB/Sh.','Set the shutter mode with knob 7 and the speed with knob 8.'],c:['m12','knobs'],go:'0|0|K8',p:[12,14]},
+  {n:'Change the gain',say:'lower gain, raise gain, gain verlagen',steps:['Press M1 to show Menu WB/Sh.','Turn knob 6, Gain Mode.'],c:['m12','knobs'],go:'0|0|K6',p:[12,14]},
+  {n:'Set the iris by hand',say:'open iris, close iris, aperture, diafragma',steps:['Check that the Iris Mode button is green. If it is red, press it.','Move the joystick or turn the wheel. The LED bar shows the iris.'],c:['irismode'],p:[13,15]},
+  {n:'Use the menu of the camera',say:'camera menu, navigate, menu openen',steps:['Press Shift (M7).','Press the upper edge of M5 to open the menu.','Move with the edges of M6. Press the right edge of M5 to confirm, the left edge to cancel.'],c:['shift','m46'],go:'0|1|M5',p:[12,14]},
+  {n:'Focus the lens',say:'sharp, scherpstellen, autofocus',steps:['Press M2 to show Menu Lens.','Turn knob 1, or use Focus One Push on knob 2. The lens must support it.'],c:['m12','knobs'],go:'1|0|K1',p:[12,14]},
+  {n:'Switch tally on from the panel',say:'red light, tally aan',steps:['Press Shift (M7).','Press the preview button.'],c:['shift','preview'],go:'0|1|B13',p:[13,15]},
+  {n:'Give the panel its IP address',say:'ip address, network, ip adres instellen',steps:['Connect the USB cable to the panel and to a computer, and connect the power.','Open the Firmware Updater program and press IP Configuration.','Change the address and press Save Settings. The panel restarts.'],c:['usb'],p:[10]},
+  {n:'Match the joystick to the lens',say:'calibrate iris, iris range, kalibreren',steps:['Only on the RM-LP250S. Press Shift (M7), then the Active Panel button to reset the points.','Move the joystick to fully open and press Iris One Push.','Move the joystick to fully closed and press Iris Mode.'],c:['shift','active','irispush','irismode'],p:[13]}],
+ start:{n:'Pick a part',what:'Drag to turn the panel. Tap a knob, button, display or connector to read what it does.'},
+ unsure:['The two round shapes on the back. The guide draws them without a name, so they are only outlined.','The small screw between the camera selector and the USB port on the back.','The exact height of the back. The side drawing in the guide is not to scale.','The width of the ring on the joystick. The drawing and the photo differ; the model follows the photo.','Screws and holes on the sides and the underside. The guide does not show them clearly, so they are left out.','The parts inside the connectors.'],
+ gaps:[
+  'JVC pictures the screens in one state only: Menu WB/Sh without Shift. For the other states the tiles show names from the table in the guide. The device may word them differently.',
+  'On the RM-LP250S the photo is too small to read the names above buttons M4 to M6. The model shows the function from the guide.',
+  'Values come from the camera. The panel copy shows the values in the photo and leaves others empty.',
+  'The guide does not list the choices or limits of each setting. They depend on the camera.',
+  'What the panel shows while a setting is sent to the camera is a small round arrow (page 15). It is not acted out.'],
+ build:(k,id)=>buildLp(k,id||'s')
+});
+}

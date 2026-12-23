@@ -1,0 +1,6 @@
+/* AJA FS-Mini: the same case, switches and software as the UDC, so everything comes from aja-udc/config.js. Here is what the FS-Mini manual v1.6 says differently: names, page numbers and start values. */
+window.FSM_X=()=>{const X=UDC_X(),PG={fmt:18,pd:[18,19],gen:19,up:[7,8,19],dn:[8,9,19],ar:[10,20],loi:20,mdl:20,prt:21,csp:21,rgr:22,hau:22,aau:23,avo:23,upd:24,nam:24,ser:25},TP={Video:[18,19,20],HDMI:[21,22],Audio:[22,23],Update:[23,24],Info:[24,25]};
+ Object.assign(X.C,{t:'FS-Mini',type:'FS-MINI',sub:'FRAME SYNC',ver:'1.6',sn:'K0478410',asm:'108793-00',port:2});
+ X.tabs=X.tabs.map(t=>({...t,p:TP[t.t],...(t.f?{f:t.f.map(f=>({...f,p:PG[f.k],w:f.w.replace(/The UDC/g,'The unit'),...(f.k=='hau'?{d:'Auto'}:{})}))}:{}),...(t.x?{x:t.x.map(f=>({...f,p:PG[f.k]}))}:{})}));
+ X.dip=X.dip.map(d=>({...d,p:12}));Object.assign(X,{dipp:[11,12],winp:[16,17],filep:16});
+ X.tasks=[{n:'Check that the frame sync works',i:S=>{S.sig('src','none')},s:[['Connect a reference: choose 1080i 59.94 on REF IN, below the window.',S=>S.ref=='59'],['Connect 1080p 59.94 (Level A) to SDI IN.',S=>S.ref=='59'&&S.src=='a59'],['Put switch 1 on REMOTE.',S=>S.ref=='59'&&S.src=='a59'&&S.remote],['Set Output Format to 1080p (high). SDI OUT then shows 1080p59.94.',S=>S.ref=='59'&&S.remote&&S.v.fmt=='1080p (high)'&&S.R.name=='1080p59.94']]},...X.tasks];return X};

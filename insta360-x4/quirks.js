@@ -1,0 +1,40 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+(function(){
+var B='https://onlinemanual.insta360.com/',
+C=['Insta360 support, camera crashing',B+'x5/en-us/troubleshooting/freezing/camera'],
+S=['Insta360 support, camera stops recording',B+'x5/en-us/troubleshooting/recording-issue/stop-recording'],
+T=['Insta360 support, heating and overheating',B+'x5/en-us/troubleshooting/heating/over-heating'],
+J=['Insta360 support, stitching issues',B+'x5/en-us/troubleshooting/image/stitching'],
+L=['Insta360 support, fogging on lens guard',B+'x5/en-us/troubleshooting/accessories-issue/lens-guard/fogging'],
+A=['Insta360 support, automatic power on and off',B+'x4/en-us/troubleshooting/cannot-turn-on/auto-power-on'],
+P=['Insta360 support, buttons',B+'x4/en-us/troubleshooting/button-screen/failure'];
+Quirks({checked:'23 Dec 2026',items:[
+{id:'charge-record',n:'Turns on or records by itself on a charger',who:'maker',now:'design',ver:'Firmware not given',
+ what:'This happens when Power-off Charging is set to do so. A cable for high-power fast charging can also start a recording.',
+ fix:'Set Power-off Charging to Charge only, also in Dashcam Mode. Use the official cable or a standard USB-A to Type-C cable.',src:[A]},
+{id:'self-record',n:'Takes pictures or records without a press',who:'maker',now:'design',ver:'Firmware not given',
+ what:'Gesture Control or Timed Capture may be on.',fix:'Turn both off and check again.',src:[A]},
+{id:'album-crash',n:'Crashes while playing back files',who:'maker',now:'part',ver:'X4 only, older firmware',
+ what:'The camera can crash, stop responding, lag or show disk errors when you play back files on the album page or on the camera.',
+ fix:'Insta360 says to update to the latest firmware and check again.',src:[C]},
+{id:'usb-dust',n:'Starts and stops recording by itself',who:'maker',now:'open',ver:'Firmware not given',
+ what:'Dust or dirt in the USB port can make the camera think that a device is connected.',fix:'Check that the USB port is clean.',src:[S]},
+{id:'voice-gesture',n:'Recording stops unexpectedly',who:'maker',now:'open',ver:'Firmware not given',
+ what:'Insta360 lists heat and a memory card that is too slow as causes to check first.',
+ fix:'If those are fine, update the firmware and turn off Voice Control and Gesture Control. The last step is a factory reset.',src:[S]},
+{id:'heat',n:'Can stop recording when hot',who:'maker',now:'design',ver:'Long 8K recordings, hot places',
+ what:'Insta360 says that long 8K recordings make an overheating warning more likely. Using the camera while it charges adds heat.',
+ fix:'Record in moving air. Insta360 suggests 5.7K at 30 frames per second to reduce the heat.',src:[T]},
+{id:'guard-mode',n:'Visible seam in the camera preview',who:'maker',now:'design',ver:'With or without lens guards',
+ what:'The two halves of the picture may not join well on the camera screen when the Lens Guards Mode does not match what is on the camera.',
+ fix:'Check Lens Guards Mode in the shortcut menu. The app and Insta360 Studio join the picture better than the camera does.',src:[J]},
+{id:'guard-fog',n:'Fog inside the lens guard',who:'maker',now:'design',ver:'Standard and Premium lens guards',
+ what:'The lens guard is not sealed, so water, snow or damp air can get in and fog it up. Insta360 says that this does not damage the camera.',
+ fix:'Unscrew the guard, wipe its inside and the edge of the lens with a clean, dry cloth, and put it back only when both are dry.',src:[L]},
+{id:'stiff',n:'Buttons are harder to press in the cold',who:'maker',now:'design',ver:'Cold weather',
+ what:'The waterproof material behind the buttons gets a little stiffer at low temperatures. It goes away when the camera is warm again.',
+ fix:'Press on the icon, or a little downward.',src:[P]},
+{id:'no-stop',n:'Sometimes does not stop recording',who:'single',now:'open',ver:'Firmware not given',
+ what:'One buyer writes that the camera sometimes will not stop recording.',src:[['Best Buy, buyer reviews of the Insta360 X4','https://www.bestbuy.com/site/reviews/insta360-x4-8k-360-degree-action-camera-black/6578876?page=31']]}
+]});
+})();

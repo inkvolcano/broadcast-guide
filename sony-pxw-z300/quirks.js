@@ -1,0 +1,27 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+Quirks({checked:'23 Dec 2026',items:[
+{id:"dual-slot",
+ n:"An error on one card also stops the recording on the other",
+ who:"maker",
+ now:"fixed",
+ ver:"Version 1.08 and earlier",
+ what:"In rare cases, an error on one card during simultaneous recording to two slots stopped the recording on the other card too.",
+ fix:"Update to 1.09 or later.",
+ src:[["Sony Japan, PXW-Z300 firmware 1.09 (in Japanese)","https://www.sony.jp/xdcam/update/pxw-z300.html"]]},
+{id:"no-error",
+ n:"No message when recording fails",
+ who:"maker",
+ now:"fixed",
+ ver:"Listed as improved on the page for firmware 1.03",
+ what:"When recording failed because of the card, the error message sometimes did not appear.",
+ fix:"Update to the latest firmware.",
+ src:[["Sony support, PXW-Z300 firmware 1.03","https://www.sony.ca/en/electronics/support/professional-camcorders-handheld-camcorders/pxw-z300/software/00384365"]]},
+{id:"playback-noise",
+ n:"Noise in the sound during long playback",
+ who:"maker",
+ now:"fixed",
+ ver:"Listed as improved on the page for firmware 1.03",
+ what:"After a long time of playing clips one after another, recorded at 59.94P or 23.98P, noise could appear in the sound. The recordings themselves are not affected.",
+ fix:"Update to the latest firmware.",
+ src:[["Sony support, PXW-Z300 firmware 1.03","https://www.sony.ca/en/electronics/support/professional-camcorders-handheld-camcorders/pxw-z300/software/00384365"]]}
+]});

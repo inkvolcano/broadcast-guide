@@ -1,0 +1,9 @@
+/* The twelve option switches on the rear of the RM-702. User guide 399G260A, pages 19 to 21. All are OFF (up) from the factory. n = text on the station. */
+const RMOPT=[
+ ...['A','B'].map(c=>({n:'Prog Feed '+c,on:`Program sound goes to channel ${c}`,off:`No constant program sound on channel ${c}`,what:`Puts the program sound on channel ${c}. The guide calls this switch Program Enable ${c}.`,p:[19,27,28]})),
+ ...['A','B'].map(c=>({n:'Mom Talk '+c,on:`Talk ${c} works only while you hold it`,off:`A quick press keeps Talk ${c} on`,what:`Turns the latch of Talk button ${c} off.`,p:[19,20]})),
+ ...['A','B'].map(c=>({n:'Call On Talk '+c,on:`Talk ${c} also sends a call`,off:`Talk ${c} sends no call`,what:`Puts a call signal on channel ${c} when you talk. It can start functions on other stations that react to a call.`,p:20})),
+ {n:'Intrpt Annc',on:'Announcements are not heard on the intercom',off:'The microphone stays on the intercom',what:'Takes your microphone off the intercom lines while you press Announce.',p:20},
+ {n:'Intrpt Ext IFB',on:'IFB keys take the microphone off the intercom',off:'The microphone stays on the intercom',what:'For use with a Clear-Com IFB system on the Hot Mic output. You can then cue talent without being heard on the intercom.',p:20},
+ ...['A','B'].map(c=>({n:'Long Line '+c,on:`For a long cable on channel ${c}`,off:'Normal cable length',what:`Set it ON if the cable of channel ${c} gets close to 305 m (1,000 ft) or longer. The sidetone null depends on it.`,p:[20,23]})),
+ ...['A','B'].map((c,i)=>({n:'Prog Int '+c,on:`A call on ${c} interrupts the program sound`,off:`Calls on ${c} do not interrupt it`,what:`Sends the program sound to channel ${c} and stops it while a call signal is on that channel. Leave Prog Feed ${c} on OFF for this. A jumper inside can make Talk interrupt it instead.`,p:[i?21:20,28]}))];

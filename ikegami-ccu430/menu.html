@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCU-430 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>
+/* the screens as printed in the manual: black text on white */
+#vf{aspect-ratio:16/10;background:#fff;color:#111}#vf>*,#vf>button[data-i]{position:absolute;margin:0;font:3.4cqw/1.1 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.t{left:0;right:0;text-align:center}#vf>button.x[data-i]{left:3%;top:4%;font-size:5cqw;line-height:1}
+#vf .cur{background:#c9c9c9}#vf .cur:not(.x)::before{content:"\25B6";position:absolute;right:100%;margin-right:.3em;font-size:.8em}
+#vf>pre{white-space:pre;left:3%;right:3%;top:3%;font:2.4cqw/1.33 ui-monospace,Menlo,Consolas,monospace}
+</style></head><body>
+<div id="vf" tabindex="0" aria-label="Picture monitor. Arrow keys turn the menu knob, Enter presses it, Escape leaves the menu."></div><div id="list" hidden></div>
+<div class="k"></div><p id="say" aria-live="polite"></p>
+<script src="../ikegami-shared/tree-menu.js"></script><script src="menus.js"></script>
+<script>CCU_SIM()</script></body></html>

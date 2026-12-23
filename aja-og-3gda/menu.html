@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AJA OG-3GDA working copy</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Barlow:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="../aja-shared/ogui.css"></head>
+<body><div id="w"><div id="sw" style="display:grid;gap:14px"><h3>Switch on the card</h3><div id="dips"></div></div><h3>What is connected</h3><div id="sig"></div><div id="say" aria-live="polite"></div><h3>DashBoard</h3><div id="db"></div><p class="note" id="note"></p>
+<h3><label for="task">Practice</label></h3><select id="task" class="pick"></select><ol id="steps"></ol></div>
+<script src="../aja-shared/ogda.js"></script><script src="../aja-shared/ogui.js"></script><script>const M=location.hash.slice(1)||'d19';if(M!='d24')document.getElementById('sw').style.display='none';OGUI(OGDASH(M))</script></body></html>

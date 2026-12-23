@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rio-D2 display</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#232628}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#e8ecee}
+main{max-width:900px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.p{background:#1b1d1f;border:1px solid #3c4347;border-radius:10px;padding:16px;display:grid;gap:14px}
+.k{display:grid;gap:12px;justify-items:center}.k small{display:block;font-size:12.5px;color:#dfe5e7;text-align:center;margin-bottom:4px;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #6fb1ff;outline-offset:2px}
+.sq{width:74px;height:52px;border-radius:6px;border:2px solid #cfd5d8;background:#2a2d30;display:grid;place-items:center}.sq:hover,.hold:hover{background:#3a3f43}.sq{font-size:20px}.scr{overflow-x:auto;border-radius:4px}
+.lcd{min-width:0}canvas{width:100%;aspect-ratio:591/49;border-radius:4px;border:3px solid #0b0c0d;display:block}.keys{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:center}
+.enc{display:grid;grid-template-columns:48px 84px 48px;gap:6px;align-items:center;justify-content:center}.enc button{height:48px;border-radius:8px;border:1px solid #58626a;background:#2a2d30;font-size:20px}.enc .c{height:84px;border-radius:50%;font-size:14px;border:2px solid #cfd5d8}
+.row{display:flex;flex-wrap:wrap;gap:8px}.hold{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #58626a;background:#24282b;font-size:14px}.t{font-size:13px;color:#bcc6ca;width:100%;margin:0}
+.txt{width:100%;min-height:92px;border-radius:6px;border:2px dashed #7d898f;background:#121415;padding:12px;display:grid;align-content:center;gap:5px;text-align:center;overflow:auto}.txt b{font-size:17px}.txt span{font-size:16px;overflow-wrap:anywhere}.txt em{font-style:normal;font-size:12.5px;color:#bcc6ca}.txt u{text-decoration:none;padding:2px 10px;border-radius:4px}.txt u.on{background:#e8ecee;color:#111}
+.m{min-height:44px;margin:0;padding:10px 12px;border-radius:8px;background:#24282b;border:1px solid #3c4347}.m b{font-weight:600}
+@media(max-width:640px){.p{padding:12px}canvas{min-width:720px}.keys{gap:12px}}
+</style></head><body><main>
+<div class="p" role="group" aria-label="Front panel">
+<div class="lcd"><div class="scr" id="w" tabindex="0" aria-label="Display, scroll sideways on a narrow screen"><canvas id="c" width="1773" height="147" role="img"></canvas></div><div id="x" class="txt" hidden></div></div>
+<div class="keys"><div class="k" style="grid-template-columns:auto auto"><button class="sq" data-k="dec" data-h="dechold" aria-label="Left key, DEC">◄</button><button class="sq" data-k="inc" data-h="inchold" aria-label="Right key, INC">►</button></div><button class="hold" data-k="both">Both keys: next menu</button><div class="enc"><button data-k="enc-" aria-label="Turn the encoder left">↺</button><button class="c" data-k="enc" aria-label="Press the encoder">Press</button><button data-k="enc+" aria-label="Turn the encoder right">↻</button></div></div>
+</div>
+<p class="m" id="m" aria-live="polite"></p>
+<div class="row"><p class="t">Keys that you hold down</p><button class="hold" data-k="dechold">◄ long</button><button class="hold" data-k="inchold">► long</button><button class="hold" data-k="bothhold">Hold both: previous menu</button><button class="hold" data-k="bri-">Hold both and turn left</button><button class="hold" data-k="bri+">Hold both and turn right</button><button class="hold" data-k="lock">Hold both and the encoder: lock</button></div>
+<div class="row"><p class="t">Other things that happen</p><button class="hold" data-k="time">Wait 10 seconds</button><button class="hold" data-k="mute">Mute on or off</button><button class="hold" data-k="ro">HA READ ONLY on or off</button><button class="hold" data-k="error">Error message</button><button class="hold" data-k="ddm">Dante domain</button><button class="hold" data-k="start2">Start with both keys held (erases everything)</button></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let s=RIO.fresh('r32');s.show=1;let ph=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HINT={meter:'◄ and ► choose a channel. Turn the encoder to change the gain of an input, press it to clear the held peaks.',gain:'◄ and ► choose an input, the encoder changes its gain.',p48:'◄ and ► choose an input. Turn the encoder to ON or OFF, and press it to confirm.',hpf:'◄ and ► choose an input. Turn the encoder to ON or OFF, and press it to confirm.',hpff:'◄ and ► choose an input, the encoder changes the frequency.',gc:'◄ and ► choose an input. Turn the encoder to ON or OFF, and press it to confirm.',info:'◄ and ► choose an item, press the encoder to open it.'};
+function draw(){const P=s.pop,S=RIO.KEYS[s.menu],q=S=='setup'&&!s.page?RIO.SETUP[s.si]:null;$('w').hidden=!!P;$('x').hidden=!P;$('w').style.display=P?'none':'';$('x').style.display=P?'':'none';
+ if(P)$('x').innerHTML=`<b>${P.l.map(esc).join('<br>')}</b><span>${P.o.map(o=>`<u class="on">${o}</u>`).join(' ')}</span><em>Plain text here, not a copy of the picture.</em>`;else RIO.lcd($('c').getContext('2d'),1773,147,s,{ph});
+ const h=P?P.o.length?'Press the encoder for OK.':'Press any key to close this message.':s.page?'Press the encoder to go back.'+(s.page=='report'?' Turn it to see the Dante domain part of the report.':''):s.pend!=null?'The value flashes. Press the encoder to confirm it. Moving away drops the change.':q?q.what+(s.show?' Turn the encoder to change it.':''):HINT[S];
+ $('m').textContent=(s.msg?s.msg+' ':'')+(s.msg&&!P&&s.pend==null?'':h);$('c').setAttribute('aria-label','Display: '+RIO.MENUS[s.menu]+(q?', '+q.n+' '+RIO.value(s,q):s.page?', '+s.page:''));parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+if(!calm)setInterval(()=>{if(s.pend!=null){ph^=1;RIO.lcd($('c').getContext('2d'),1773,147,s,{ph})}else ph=0},400);
+function key(a){if(a=='to-meter')RIO.go(s,'meter');else RIO.key(s,a);ph=0;draw()}
+let T=0,held=0;document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-h]');held=0;clearTimeout(T);if(b)T=setTimeout(()=>{held=1;key(b.dataset.h)},700)});for(const v of['pointerup','pointercancel'])document.addEventListener(v,()=>clearTimeout(T));document.addEventListener('contextmenu',e=>e.target.closest('[data-h]')&&e.preventDefault());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(held){held=0;return}key(b.dataset.k)});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){RIO.go(s,g.go);draw()}});
+addEventListener('resize',draw);draw();
+</script></body></html>

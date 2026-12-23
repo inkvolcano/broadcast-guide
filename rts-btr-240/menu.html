@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice base station</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}a{color:#8fe6e0}
+.unit{background:#131516;border-radius:8px;padding:14px;display:grid;gap:14px}.lab{color:#ddd3ac;font:600 14px "Barlow Semi Condensed",sans-serif}
+.side{display:grid;grid-template-columns:minmax(62px,96px) minmax(0,460px) minmax(62px,96px);gap:12px;align-items:center;justify-content:center}.k{display:grid;gap:12px}.k button{border-color:#4aa3ff!important}.k button,.g button{min-height:46px;border:1px solid #4b5254;border-radius:6px;background:#2b2f31;color:#eee}.k button:active,.g button:active{background:#4b5254}
+canvas{width:100%;display:block;border-radius:3px}
+.g{display:flex;flex-wrap:wrap;gap:14px 20px;border-top:1px solid #34393b;padding-top:12px}.g>div{display:grid;gap:5px;align-content:end}.g .r{display:flex;gap:6px}.g button{min-width:46px;padding:0 12px}.g .t{background:#1f86d8;color:#fff}.ll{display:flex;gap:10px;min-height:21px}
+.l{display:inline-block;width:12px;height:12px;border-radius:50%;background:#5e6265;vertical-align:-1px}.l.on{background:#3fe06a;box-shadow:0 0 9px #3fe06a}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;align-items:center}.bar button{min-height:44px;border:1px solid #59666a;border-radius:4px;background:#23282a;padding:0 11px}.bar span{flex-basis:100%;font-size:14px;color:#b9c4c4}
+.say{min-height:150px;margin-top:12px}.say h3{font:600 20px "Barlow Semi Condensed",sans-serif;margin:0 0 3px}.say p{margin:0 0 5px;max-width:64ch}small{font-size:14px;color:#b9c4c4}
+@media(max-width:520px){.side{grid-template-columns:1fr 1fr}.side canvas{grid-column:1/-1;order:-1}body{padding:8px}.unit{padding:10px}.side{gap:8px}.g{gap:12px 14px}}
+</style></head><body><div id="a"></div><script src="lcd.js"></script><script src="menus.js"></script><script src="sim.js"></script></body></html>

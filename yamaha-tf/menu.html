@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TF screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#2a2c2f;color:#eef2f2;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px;display:grid;gap:10px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:5px;background:#4a5257;min-height:44px;padding:6px 10px;font-weight:600;font-size:15px}
+:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}h1{font:600 20px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}p{margin:0}a{color:#8fe3e0}
+label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}select{width:100%;min-height:44px;background:#12181b;border:1px solid #6d777c;border-radius:5px;padding:0 8px}
+#pic{position:relative;background:#000;border:6px solid #17191b;border-radius:6px;line-height:0;overflow-x:auto}#pic svg{width:100%;min-width:540px;display:block;font-family:Barlow,Arial,sans-serif;font-weight:600}
+#pic [data-l]{cursor:pointer;touch-action:manipulation}#pic [data-l]:hover>rect:first-child{stroke:#fff}#pic [data-l]:focus{outline:none}#pic [data-l]:focus-visible>rect:first-child,#pic .pick>rect:first-child{stroke:#7fdedb;stroke-width:3}
+.keys{display:grid;gap:4px;font-size:13px}.keys div{display:flex;gap:4px;flex-wrap:wrap}.keys button{flex:1 1 60px;font-size:13px;padding:4px;line-height:1.1}.keys .f{display:grid;grid-template-columns:44px repeat(9,1fr);gap:3px}.keys button:disabled{opacity:.35;cursor:default}.keys .f span{align-self:center;color:#c4ced0}.keys .f button{padding:0 1px;overflow-wrap:anywhere;font-size:12px;min-height:40px}
+.keys [aria-pressed=true]{background:#19c98d;color:#08160f}.keys .on[aria-pressed=true],.keys .cue[aria-pressed=true]{background:#f0a630;color:#1b1100}
+@media(max-width:560px){.keys .f{grid-template-columns:repeat(9,1fr)}.keys .f span{grid-column:1/10}.keys .f button{font-size:11px;min-height:44px}}
+#info{background:#33393c;border-radius:5px;padding:12px;display:grid;gap:8px}#info .w{color:#ffd58a}#info small{color:#b7c2c5}.op{display:flex;flex-wrap:wrap;gap:4px}.op [aria-pressed=true]{background:#dff3ff;color:#0b1b24}
+.val{display:grid;grid-template-columns:48px 1fr 48px;gap:6px;align-items:center;text-align:center}.val button{background:#12181b;font-size:20px;padding:0}.val b{font-size:18px}.val input{grid-column:1/4;width:100%;height:28px;accent-color:#7fdedb}
+.pre{white-space:pre-line}details{background:#22282b;border-radius:5px;padding:4px 12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.li{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:10px}.li button{font-size:14px;font-weight:500;background:#3b4346}
+</style></head><body><main>
+<label><b>Screen</b><select id="pick"></select></label>
+<div id="pic"></div>
+<div class="keys" id="keys" role="group" aria-label="Keys on the console"></div>
+<section id="info" aria-live="polite"></section>
+<details id="more"><summary>Everything on this screen</summary><div class="li"></div></details>
+</main>
+<script src="screens.js"></script>
+<script>
+{
+/* Working TF screens. screens.js draws them; this page handles the taps. */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),{SCR,CHS,BUS}=SCREEN,PDF='https://usa.yamaha.com/files/download/other_assets/8/392718/tf5_en_rm_v45_j0.pdf';
+const fresh=m=>{const s=SCREEN.start(m);if(m=='tfrack'){s.val['pref/h1']=true;s.val['pref/h2']=false}return s};
+let st=fresh('tf5'),pick=null,hot='',msg='';try{const m=localStorage.getItem('guide-model-Yamaha TF');if(['tf3','tf1','tfrack'].includes(m))st=fresh(m)}catch{}
+const rack=()=>st.model=='tfrack',fits=m=>!m||(m=='con'?!rack():m==st.model),ok=id=>SCR[id]&&fits(SCR[id].m),item=(id,k)=>{const t=SCR[id].it[k];return t&&fits(t[3]&&t[3].m)?t:null},GR={home:'Overview',lib:'Library',ch:'Channel screens',scenes:'Scenes',meter:'Meters',recorder:'Recorder',monitor:'Monitor and oscillator',setup:'Setup',login:'Login',maint:'Maintenance'};
+const pages=p=>'Manual: '+[].concat(p).map(t=>`<a href="${PDF}#page=${t}" target="_blank" rel="noopener">page ${t}</a>`).join(', ');
+const parse=r=>{const i=r.indexOf('='),a=i<0?r:r.slice(0,i),o=i<0?null:r.slice(i+1),j=a.indexOf('#');return{a,k:j<0?a:a.slice(0,j),s:j<0?null:a.slice(j+1),o}};
+const val=(a,k,s)=>SCREEN.get(st,st.scr,k,s),K=a=>SCREEN.key(st,st.scr,a),put=(a,v)=>{st.val[K(a)]=v};
+const optsOf=t=>Array.isArray(t[2])?t[2].map(o=>o.replace(/^\*/,'')):null,num=(q,v)=>v==null?'not set':typeof v!='number'?v:(q.inf&&v<=q.r[0]?'-∞':v.toFixed((String(q.r?q.r[2]:1).split('.')[1]||'').length))+(q.u||'');
+/* a screen that the selected channel does not have: select one that has it */
+const NEED={input:[['ch','ch2','stin'],'CH 1'],gate:[['ch'],'CH 1'],comp:[['ch','aux','auxs','sub','st'],'CH 1'],eq:[['ch','ch2','stin','fx','aux','auxs','sub','st','mtrx'],'CH 1'],fx:[['ch','ch2','stin','fx','auxs'],'CH 1'],fx2:[['ch','ch2','stin','fx'],'CH 1'],sendto:[['ch','ch2','stin','fx'],'CH 1'],assign:[['ch','ch2','stin','fx'],'CH 1'],sendfrom:[['aux','auxs','fx','mtrx','sub'],'AUX 1'],output:[['aux','auxs','sub','st','mtrx'],'AUX 1'],geq:[['aux','st'],'AUX 1'],delay:[['mtrx','stin'],'MTRX 1'],dca:[['dca'],'DCA 1']};
+function suit(id){const n=NEED[id];if(n&&!n[0].includes(SCREEN.kind(st))){st.ch=n[1];st.bank=/^CH/.test(n[1])?0:/^DCA/.test(n[1])?3:2;st.page=Math.max(0,SCREEN.pages(st).findIndex(p=>p.includes(st.ch)));msg=`${CHS[st.ch].name} is selected now, because this screen belongs to it.`}}
+function open(id,keep){suit(id);if(!ok(id)){msg=SCR[id]?'The TF-RACK does not have this screen.':'';return}if(!keep&&st.scr!=id)st.hist=[...st.hist.slice(-20),st.scr];st.scr=id;st.foc='';pick=null;hot=''}
+function home(){if(st.scr!='home'){st.scr='home';st.hist=[];pick=null;hot='';return}const on=[0,1,2].filter(i=>SCREEN.get(st,'pref','h'+i));if(on.length>1)st.view=on[(on.indexOf(st.view)+1)%on.length];else if(on.length)st.view=on[0];if(on.length<2)msg='Only one view is on. Choose more under SETUP, PREFERENCE, Key Function.';pick=null;hot=''}
+function sel(id){if(CHS[id])st.ch=id}
+function step(n){const L=SCREEN.order(st);if(!L.length)return;const i=L.indexOf(st.ch);st.ch=L[(i<0?0:i+n+L.length)%L.length];const p=SCREEN.pages(st).findIndex(q=>q.includes(st.ch));if(p>=0)st.page=p}
+const busName=()=>(BUS.find(b=>b[0]==st.sof)||[])[1]||st.sof;
+function chan(a,id){const n=CHS[id].name;
+ if(a=='on'){if(st.sof&&id!='STEREO'){if(/^AUX/.test(st.sof)&&['ch','ch2','stin','fx'].includes(CHS[id].kind)){const k=SCREEN.key(st,'sendto','on#'+st.sof,id),v=!SCREEN.get(st,'sendto','on',st.sof,id);st.val[k]=v;msg=`SENDS ON FADER: the send of ${n} to ${busName()} is ${v?'on':'off'}.`}else msg=`SENDS ON FADER: the ON key switches the send of ${n} to ${busName()}.`;return}st.off[id]=!st.off[id];msg=`${n}: channel ${st.off[id]?'off':'on'}.`}
+ else{st.cue[id]=!st.cue[id];if(st.cue[id]&&SCREEN.get(st,'monitor','mode')=='Last CUE')for(const k in st.cue)if(k!=id)st.cue[k]=false;msg=`${n}: CUE ${st.cue[id]?'on. You hear it in the headphones':'off'}.`;if(st.cue[id]&&SCREEN.get(st,'pref','cs'))sel(id)}}
+function nav(r){const[a,x]=r.slice(1).split(/:(.*)/);
+ if(a=='close')open('home',1);else if(a=='back'){const p=st.hist.pop();if(p&&ok(p)){st.scr=p;pick=null;st.foc=''}else open(SCR[st.scr].g=='login'?'login':SCR[st.scr].g=='scenes'?'scenes':'setup',1)}
+ else if(a=='on'||a=='cue')chan(a,x);else if(a=='prevch')step(-1);else if(a=='nextch')step(1);
+ else if(a=='tog'){const[s,k]=x.split('.'),q=SCREEN.key(st,s,k),v=!SCREEN.get(st,s,k);st.val[q]=v;msg=`${SCR[s].n} is ${v?'on':'off'}.`}
+ else if(a=='gprev'||a=='gnext'){const L=['MUTE3','MUTE4','MUTE5','MUTE6'],i=L.indexOf(val('gr','gr'));put('gr',L[(i+(a=='gnext'?1:3))%4]);msg='On the mixer the arrows also show Mute Safe. The manual does not picture that list.'}
+ else if(a=='udok'){const to=SCREEN.get(st,'udset','to');st.val['udc/'+to]=st.udpick;st.hist.pop();open('udc',1);msg='Set: '+st.udpick.replaceAll('|',', ')+'.'}
+ else if(SCR[a]){if(st.scr=='home'&&st.view!=2&&x&&hot!=r){hot=r;pick=null;st.foc='';sel(x);msg=`${SCR[a].n} of ${CHS[x].name} is highlighted. Touch it again to open its screen.`;return}
+  if(st.scr==a&&['recorder','titles','monitor','osc','scenes','meter','setup','login'].includes(a)&&!x){open('home',1);return}if(x)sel(x);open(a)}}
+function tap(r){msg='';const el=$(`#pic [data-l="${CSS.escape(r)}"]`);if(r[0]=='@'){nav(r);return draw(r)}hot='';const p=parse(r),t=item(st.scr,p.k);if(!t)return;
+ if(st.scr=='udc'&&'knf'.includes(p.k)&&p.s!=null){for(const k of['fn','p1','p2'])delete st.val['udset/'+k];st.val['udset/to']=p.a;open('udset');return draw(r)}
+ if(st.scr=='home'&&p.s)sel(p.s);pick={r,...p};const v=t[2];
+ if(p.o!=null){put(p.a,p.o);if(st.scr=='udset'){if(p.k=='fn')delete st.val['udset/p1'];if(p.k!='p2')delete st.val['udset/p2']}if(st.scr=='cfb'&&p.k=='o'||st.scr=='omniout'&&p.k=='o')pick=null}
+ else if(typeof v=='string'&&v.startsWith('sw')){const c=val(p.a,p.k,p.s),q=v=='swx'&&st.val[K(p.a)]===undefined?el?.getAttribute('aria-pressed')=='true':!!c;put(p.a,!q)}
+ else if(typeof v=='string'&&v.startsWith('go:')){open(v.slice(3));return draw(r)}else st.foc=st.scr+'/'+r;draw(r)}
+const full=()=>st.scr=='geq'&&pick&&pick.k=='b'&&!val('','b',pick.s)&&Object.keys(st.val).filter(k=>k.startsWith(`geq@${st.ch}/b#`)&&st.val[k]).length>=12;
+function set(v){if(full())return msg='You already use 12 bands. First put another band back to 0 dB.';put(pick.a,v)}
+function turn(n){if(!pick)return msg='First touch a value on the screen. Then this knob changes it.';const t=item(st.scr,pick.k),q=t&&t[2];if(q&&q.r){const v=val(pick.a,pick.k,pick.s)??q.r[0];set(Math.max(q.r[0],Math.min(q.r[1],+(v+n*q.r[2]).toFixed(3))))}else msg=`The manual gives no range for ${t?t[0]:'this'}, so it does not change here.`}
+function swipe(x,y){const s=SCR[st.scr];if(st.scr=='home'&&st.view!=2){if(x){const n=SCREEN.pages(st).length;st.page=Math.max(0,Math.min(n-1,st.page+x));msg=`Part ${st.page+1} of ${n}.`}else if(st.view==0)st.sc=Math.max(0,Math.min(2,st.sc+y));hot=''}else if(st.scr=='home'){step(x||y)}else if(x&&s.swipe){const o=optsOf(s.it[s.swipe]),i=o.indexOf(val('',s.swipe));put(s.swipe,o[Math.max(0,Math.min(o.length-1,i+x))]);msg=s.it[s.swipe][0]+': '+val('',s.swipe)}else msg='There is nothing to swipe on this screen here.'}
+const FM=[['-∞',-138],['-60',-60],['-40',-40],['-20',-20],['-10',-10],['0',0],['+10',10]];
+function info(){const s=SCR[st.scr];let h='';if(msg)h+=`<p role="status"><b>${esc(msg)}</b></p>`;
+ if(pick){const t=item(st.scr,pick.k),q=t[2],v=val(pick.a,pick.k,pick.s),o=st.scr=='udset'?null:optsOf(t),sub=pick.s!=null&&!(st.scr=='cfb'||st.scr=='omniout')?' '+(CHS[pick.s]?CHS[pick.s].name:pick.s):'';h+=`<h1>${esc(t[0])}${esc(sub)}</h1><p class="pre">${esc(t[1])}</p>`;
+  if(o)h+=`<div class="op">${o.map(x=>`<button data-l="${esc(pick.a+'='+x)}" aria-pressed="${v==x}">${esc(x)}</button>`).join('')}</div>`;
+  else if(q=='sw'||q=='sw!')h+=`<div class="op"><button data-l="${esc(pick.a)}" role="switch" aria-checked="${!!v}" aria-pressed="${!!v}">${v?'On':'Off'}</button></div>`;
+  else if(q&&q.inf)h+=`<div class="op">${FM.map(([l,x])=>`<button data-f="${x}" aria-pressed="${v==x}">${l}</button>`).join('')}</div><small>In dB, with the marks of the fader.</small>`;
+  else if(q&&q.r)h+=`<div class="val"><button data-t="-1" aria-label="Lower">−</button><b>${num(q,v)}</b><button data-t="1" aria-label="Higher">+</button><input type="range" min="${q.r[0]}" max="${q.r[1]}" step="${q.r[2]}" value="${v}" aria-label="${esc(t[0])}"></div>`;
+  else if(q&&typeof q=='object')h+=`<p>In Yamaha’s picture: <b>${num(q,v)}</b></p><small>The manual gives no range, so the value cannot be changed here.</small>`}
+ else h+=`<h1>${esc(s.n)}</h1><p>${esc(s.what)}</p>${s.warn?`<p class="w"><b>Watch out.</b> ${esc(s.warn)}</p>`:''}<p><b>To open it:</b> ${esc(s.at)}.</p>`;
+ h+=`<small>${pages(s.p)}</small>`;$('#info').innerHTML=h}
+function keys(){const b=(a,l,p,c='',n,dis)=>`<button data-l="key:${a}" class="${c}"${dis?' disabled':''}${p==null?'':` aria-pressed="${!!p}"`}${n?` aria-label="${esc(n)}"`:''}>${l}</button>`,P=[...SCREEN.page(st).filter((_,i)=>i<8)];if(P[7]!='STEREO')P.push('STEREO');const row=(l,a,f,c)=>`<div class="f"><span>${l}</span>${P.map(id=>CHS[id]?b(a+id,esc(CHS[id].lab.replace(/L$/,'')),f(id),c,`${l} of ${CHS[id].name}`):b(a,'–',null,c,`${l}: no channel`,1)).join('')}</div>`;
+ const banks=rack()?[[0,'INPUT'],[3,'GROUP'],[2,'OUTPUT'],[4,'CUSTOM']]:[[0,'INPUT1'],[1,'INPUT2'],[2,'OUTPUT'],[3,'INPUT1 + INPUT2: group'],[4,'INPUT2 + OUTPUT: custom']],mn=!!SCR[st.scr].mn;
+ $('#keys').innerHTML=`<div>${b('library','Library')}${b('home','Home')}${b('menu',mn?'Menu (lit)':'Menu',mn)}${b('shift','SHIFT')}${b('turn-1','TOUCH AND TURN: left')}${b('turn1','TOUCH AND TURN: right')}</div><div>${b('sw:-1:0','◀ swipe',null,'','Earlier part')}${b('sw:1:0','swipe ▶',null,'','Next part')}${b('sw:0:-1','▲ swipe',null,'','Up')}${b('sw:0:1','swipe ▼',null,'','Down')}</div><div>${banks.map(([i,t])=>b('bank'+i,t,st.bank==i)).join('')}</div>${rack()?'':row('SEL','sel:',i=>st.ch==i,'')+row('CUE','cue:',i=>st.cue[i],'cue')+row('ON','on:',i=>!st.off[i],'on')+`<label><span>SENDS ON FADER</span><select id="sof"><option value="">Off</option>${BUS.map(([i,n])=>`<option value="${i}"${st.sof==i?' selected':''}>${n}</option>`).join('')}</select></label>`}<div>${b('mute0','MUTE INPUT',st.mute[0],'cue')}${b('mute1','MUTE FX',st.mute[1],'cue')}${b('clearcue','CLEAR CUE',Object.values(st.cue).some(Boolean))}${b('tap','TAP')}</div>`}
+function sof(x){st.sof=x;msg=x?`SENDS ON FADER is on for ${busName()}. The faders now set how much of each channel goes to this bus, and the ON keys switch the send. The STEREO fader sets the level of the bus itself. Press the key again to stop.`:'SENDS ON FADER is off.'}
+function key(a){msg='';let m;if(a=='home')home();else if(a=='library')open('library');else if(a=='menu'){const M=SCR[st.scr].mn;if(M){$('#more').open=true;msg='Menu of this screen: '+M.map(x=>x[0]).join(', ')+'. Each one is explained below.'}else msg='The key is dark: this screen has no menu.'}
+ else if(a=='shift')msg='SHIFT switches the knob between F (frequency) and G (gain) of an EQ band. Hold it to put the gain back to 0 (V4.0 and later).';else if(a=='tap')msg='Tap the key in the rhythm of the music. Effects with Sync on follow it.';
+ else if(m=/^sw:(-?\d):(-?\d)$/.exec(a))swipe(+m[1],+m[2]);else if(m=/^turn(-?1)$/.exec(a))turn(+m[1]);
+ else if(m=/^bank(\d)$/.exec(a)){st.bank=+m[1];st.page=0;hot='';if(st.bank==4)msg='The custom bank holds the channels that you choose under SETUP, Custom Fader Bank.';else if(st.bank==1)msg='The manual does not say which fader gets which channel in this bank, so the names on the 3D faders stay blank.'}
+ else if(m=/^(sel|cue|on):(.+)$/.exec(a)){if(!CHS[m[2]])return;if(m[1]=='sel'){sel(m[2]);pick=null;msg=CHS[m[2]].name+' is selected.'}else chan(m[1],m[2])}
+ else if(m=/^mute([01])$/.exec(a)){const i=+m[1];st.mute[i]=!st.mute[i];msg=(i?'FX: the effects':'INPUT: all input channels')+(st.mute[i]?' are muted. Channels with Mute Safe stay on.':' are no longer muted.')}
+ else if(a=='clearcue'){st.cue={};msg='Every CUE is off.'}else if(m=/^sof:(.*)$/.exec(a))sof(st.sof==m[1]?'':m[1]);else if(m=/^fx([12])$/.exec(a))open(m[1]=='1'?'fx':'fx2');
+ else if(m=/^model-(\w+)$/.exec(a)){if(st.model==m[1])return;const s=st.scr;st=fresh(m[1]);pick=null;hot='';if(ok(s))st.scr=s;list()}draw()}
+function list(){$('#pick').innerHTML=Object.entries(GR).map(([g,n])=>`<optgroup label="${n}">${Object.keys(SCR).filter(i=>SCR[i].g==g&&ok(i)).map(i=>`<option value="${i}">${esc(SCR[i].n)}</option>`).join('')}</optgroup>`).join('')}
+function draw(focus){const p=$('#pic'),x=p.scrollLeft;p.innerHTML=`<svg viewBox="0 0 800 480" role="group" aria-label="${esc(SCR[st.scr].n)} screen">${SCREEN.svg(SCREEN.list(st))}</svg>`;p.scrollLeft=x;const pk=pick?pick.r:hot;if(pk)p.querySelector(`[data-l="${CSS.escape(pk)}"]`)?.classList.add('pick');if(focus&&document.activeElement==document.body)p.querySelector(`[data-l="${CSS.escape(focus)}"]`)?.focus({preventScroll:true});
+ $('#pick').value=st.scr;info();const f=document.activeElement?.closest?.('#keys [data-l]')?.dataset.l;keys();if(f)$(`#keys [data-l="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
+ const s=SCR[st.scr],M=s.mn||[];$('#more .li').innerHTML=Object.keys(s.it).filter(k=>item(st.scr,k)).map(k=>`<button data-i="${k}">${esc(s.it[k][0])}</button>`).join('')+(M.length?`<div style="width:100%;padding-top:6px"><b>Menu key</b></div><ul style="margin:0;padding-left:20px;width:100%">${M.map(([a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`:'');post()}
+function post(){parent.postMessage({sim:{h:$('main').offsetHeight+2,state:JSON.parse(JSON.stringify(st))}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-t],[data-f],[data-i]');if(!b)return;const d=b.dataset;if(d.t){msg='';turn(+d.t);draw();$(`[data-t="${d.t}"]`)?.focus({preventScroll:true})}else if(d.f!=null){msg='';set(+d.f);draw();$(`[data-f="${d.f}"]`)?.focus({preventScroll:true})}else if(d.i){msg='';hot='';pick={r:d.i,a:d.i,k:d.i,s:null,o:null};draw();$('#info').scrollIntoView({block:'nearest'})}else if(d.l.startsWith('key:'))key(d.l.slice(4));else{const inf=b.closest('#info');tap(d.l);if(inf)$(`#info [data-l="${CSS.escape(d.l)}"]`)?.focus({preventScroll:true})}});
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('#pic [data-l]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const l=g.dataset.l;e.target.blur();tap(l)}});
+document.addEventListener('input',e=>{if(e.target.type=='range'&&pick){set(+e.target.value);const t=item(st.scr,pick.k);$('.val b').textContent=num(t[2],val(pick.a,pick.k,pick.s));$('#pic svg').innerHTML=SCREEN.svg(SCREEN.list(st));post()}});
+document.addEventListener('change',e=>{if(e.target.id=='pick'){msg='';open(e.target.value);draw()}else if(e.target.id=='sof'){sof(e.target.value);draw();$('#sof')?.focus({preventScroll:true})}});$('#more').addEventListener('toggle',post);
+/* swipe with a finger or the mouse */
+let sx;$('#pic').addEventListener('pointerdown',e=>sx=[e.clientX,e.clientY]);$('#pic').addEventListener('pointerup',e=>{if(!sx||$('#pic').scrollWidth>$('#pic').clientWidth+2&&e.pointerType=='touch')return;const x=e.clientX-sx[0],y=e.clientY-sx[1];sx=null;if(Math.max(Math.abs(x),Math.abs(y))<60)return;msg='';Math.abs(x)>Math.abs(y)?swipe(x<0?1:-1,0):swipe(0,y<0?1:-1);const stop=c=>c.stopPropagation();$('#pic').addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>$('#pic').removeEventListener('click',stop,{capture:true}),50);draw()});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){const[a,k]=g.go.split('/');if(SCR[a]){msg='';open(a);if(st.scr==a&&k&&item(a,k))pick={r:k,a:k,k,s:null,o:null};draw()}}});
+addEventListener('resize',post);list();draw();document.fonts?.ready.then(()=>draw());
+}
+</script></body></html>

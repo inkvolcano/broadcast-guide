@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CGP 500 practice menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&family=Roboto+Condensed&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#c{background:#26292b;border-radius:4px;padding:10px;min-height:330px}#c h1{font:600 18px 'Barlow Semi Condensed',Arial;margin:0 0 8px;color:#8fe3ee}#c .t{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#c .t button{min-height:36px;font-size:14px}#c .r{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;margin-top:4px;min-height:36px;font-weight:400}#c .r.on{background:#eef1f0;color:#101214}#c .r.ed span:last-child{background:#0c6f7e;color:#fff;padding:0 6px}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.k.a{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+button{min-height:44px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer;padding:4px 6px}
+button[aria-pressed=true]{background:#1573c4;border-color:#5fb0f5}button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}
+h2{font:600 16px "Barlow Semi Condensed",Arial;margin:14px 0 0;color:#8fe3ee}p{margin:10px 0 0;font-size:14px;color:#c6cccb}
+#app{margin-top:10px;background:#26292b;border-radius:4px;padding:10px}#app[hidden]{display:none}#sub{display:flex;flex-wrap:wrap;gap:6px}#sub button{min-height:36px;font-size:14px}
+#fn{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:10px 0 0;padding:0;list-style:none}#fn li{border:1px solid #596065;border-radius:4px;padding:8px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#scr{position:relative;max-width:520px;margin:0 auto;border:6px solid #050606;border-radius:4px;aspect-ratio:4/3}#scr canvas{width:100%;height:100%;display:block}#scr button{position:absolute;background:none;border:0;min-height:0;padding:0;border-radius:0}#scr button:hover{outline:2px solid #8fe3ee}#scr[hidden]{display:none}
+#msg{min-height:2.8em;margin:8px 0 0;color:#eef1f0}#cap a{color:#8fe3ee}#c[hidden]{display:none}
+</style></head><body>
+<div id="scr" role="group" aria-label="Local display"><canvas width="960" height="720" aria-hidden="true"></canvas><div id="hit"></div></div><div id="c" hidden></div>
+<p id="msg" aria-live="polite"></p><p id="cap"></p>
+<div class="k"><button data-a="b1">Left button</button><button data-a="b2">Right button</button><button data-a="prev">Prev</button><button data-a="next">Next</button>
+<button data-a="settings">Settings (hold)</button><button data-a="up">Turn left</button><button data-a="press">Push rotary</button><button data-a="down">Turn right</button>
+<button data-a="test">Test signal (hold)</button><button data-a="std">Std (hold)</button><button data-a="free">Free</button><button data-a="lock">Lock</button></div>
+<h2>Menu buttons</h2><div class="k a" id="apps"></div>
+<div class="k a"><button id="rs">Back to the operating screen (practice only)</button></div>
+<div id="app" hidden><h2 id="an" style="margin:0 0 8px"></h2><div id="sub"></div><ul id="fn"></ul></div>
+<p>The screens are redrawn from the maker's pictures, with the values in those pictures. They are not the start values of a new panel. Sections without an official picture are shown as a plain list.</p>
+<script src="screen.js"></script><script src="screens-draw.js"></script><script>
+{const $=i=>document.getElementById(i),key=x=>x.n+(x.k?' '+x.k:''),NOTE={'of note AN-001':['application note AN-001','069Po00000ODStXIAX'],'of release notes 09':['release notes version 09','069Po00000J2iAeIAJ']};
+const s={k:'op',mode:'a',men:'Home',p:0,tab:1,i:0,ed:false,vals:CGPS.map(t=>t.items.map(x=>x?.v)),on:{},dim:'',test:'',lock:0,call:false,cmOn:false,cmI:0,cam:23};
+let ap=null,si=0,set0='Choose',popk=null,timer,last=['',0],msg='';
+const V=(t,n)=>{const a=CGPS.findIndex(x=>x.n==t);return [a,CGPS[a].items.findIndex(x=>x&&(key(x)==n||x.n==n))]},val=(t,n)=>{const [a,b]=V(t,n);return s.vals[a][b]};
+const el=(t,x,f)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(f)e.onclick=f;return e};
+const src=p=>{const [n,...r]=p.split(' '),d=NOTE[r.join(' ')];return 'Drawn from the picture on page '+n+' of Grass Valley\'s <a target="_blank" rel="noopener" href="https://community.grassvalley.com/support/sfc/servlet.shepherd/document/download/'+d[1]+'#page='+(+n+1)+'">'+d[0]+'</a>.'};
+const plainPop=()=>popk=='free'?['Free / Info',['Iris Range: '+val('Stick','Iris Range'),'Iris Center: '+val('Stick','Iris Center'),'The stick moves without changing the iris.']]:popk=='std'?['Recall Standard',['Left button: carry out the recall.','Right button: choose the set. Now: '+set0+'.']]:popk=='fact'?['Factory reset',['Clears all settings except the camera selection and the network address.']]:null;
+function plain(){const c=$('c'),q=plainPop();c.replaceChildren();if(q){c.append(el('h1',q[0]));q[1].forEach(l=>c.append(el('p',l)));const d=el('div');d.className='t';d.style.marginTop='12px';
+  if(popk=='free')[['upper ring','Iris Range'],['lower ring','Iris Center']].forEach(([r,n])=>d.append(el('button','Left rotary, '+r+': -',()=>act('lr:'+n+':-1')),el('button','Left rotary, '+r+': +',()=>act('lr:'+n+':1'))));
+  else (popk=='std'?['Recall','Choose set']:['Confirm','Cancel']).forEach((b,i)=>d.append(el('button',b,()=>act(i?'b2':'b1'))));c.append(d);return}
+ c.append(el('h1','CGP Settings: '+CGPS[s.tab].n));CGPS[s.tab].items.forEach((x,i)=>{const b=el('button',null,()=>act('item:'+i));b.className='r'+(i==s.i?' on':'')+(i==s.i&&s.ed?' ed':'');b.append(el('span',x.n),el('span',s.vals[s.tab][i]));c.append(b)})}
+function page(){if(s.mode=='f'){const L=CGPF[s.men];s.p=Math.min(s.p,L.length-1);s.pg=L[s.p];s.name=s.men;s.of=L.length}else{s.p=Math.min(s.p,2);s.pg=CGPA[s.p];s.name='';s.of=3}const id=(s.name||'a')+s.p;if(s.id!=id){s.id=id;s.on={}}}
+function draw(){s.ui=val('Panel','UI Mode');s.mode=s.ui=='Fixed'?'f':'a';s.cam=val('Camera','Camera Sel');page();const list=plainPop()||(s.k=='set'&&!CGPS[s.tab].pic);
+ $('scr').hidden=!!list;$('c').hidden=!list;if(list)plain();else{const g=$('scr').firstChild.getContext('2d');g.setTransform(3,0,0,3,0,0);const A=drawPanel(g,s),f=document.activeElement?.dataset?.h;$('hit').replaceChildren(...A.map(([x,y,w,h,a,l])=>{const b=el('button',null,()=>act(a));b.dataset.h=a;b.setAttribute('aria-label',l);b.style.cssText=`left:${x/3.2}%;top:${y/2.4}%;width:${w/3.2}%;height:${h/2.4}%`;return b}));if(f)[...$('hit').children].find(b=>b.dataset.h==f)?.focus()}
+ $('msg').textContent=msg;$('cap').innerHTML=list?'Plain list: no official picture of this page was found.':src(s.dim?'13 '+RN:s.k=='set'?CGPS[s.tab].pic:s.k=='cam'?'10 '+AN:s.pg.h.a);
+ for(const [a,v] of [['settings',s.k!='op'],['test',!!s.test],['std',popk=='std'],['free',popk=='free'],['lock',!!s.lock]])document.querySelector(`[data-a="${a}"]`).setAttribute('aria-pressed',v);document.querySelector('[data-a=lock]').textContent=s.lock==1?'Lock (red)':s.lock==2?'Lock (yellow)':'Lock';
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',s.mode=='f'?s.k=='op'&&b.dataset.m==s.men:b.dataset.m==ap));
+ $('app').hidden=!ap;if(ap){$('an').textContent='Creative Grading App: '+ap;$('sub').replaceChildren(...CGAM[ap].map((x,i)=>{const b=el('button',x.n,()=>{si=i;draw()});b.setAttribute('aria-pressed',i==si);return b}));$('fn').replaceChildren(...CGAM[ap][si].f.map(f=>el('li',f)))}
+ parent.postMessage({sim:{h:document.body.scrollHeight+4}},'*')}
+const OPEN={settings:()=>{s.k='set'},test:()=>{s.k='op';s.dim='test';msg='Color bar is on the left button, Sawtooth on the right button.'},std:()=>{popk='std';set0='Choose'}},POP={settings:'Hold to enter CGP Settings menu',test:'Hold to enter Test Signals menu',std:'Hold to enter Recall Std. menu'};
+const clear=()=>{s.dim='';popk=null;s.ed=false},WHO={L:['push of the left rotary','upper ring of the left rotary','lower ring of the left rotary'],R:['push of the right rotary','upper ring of the right rotary','lower ring of the right rotary'],B:['left button','right button'],C:['upper stick ring','middle stick ring','lower stick ring']};
+function act(a){msg='';
+ if(a=='home'){clear();s.k='op';s.men='Home';s.p=0;ap=null;return draw()}
+ if(a=='lock'){s.lock=s.lock?0:1;msg=s.lock?'Panel locked: the button is red and nothing else works. Press Free to keep iris, master black and painting available.':'Panel unlocked.';clear();return draw()}
+ if(s.lock){if(a=='free'){s.lock=3-s.lock;msg=s.lock==2?'Partly locked: the lock button is yellow. Iris, master black and painting work.':'Fully locked: the lock button is red.'}else msg='The panel is locked. Press Lock to unlock it.';return draw()}
+ if(a.startsWith('app:')){const m=a.slice(4);if(s.mode=='f'&&CGPF[m]){clear();s.k='op';const now=Date.now();s.p=last[0]==m&&now-last[1]<700?Math.min(s.p+1,CGPF[m].length-1):0;s.men=m;last=[m,now];ap=null}
+  else if(!CGAM[m]){ap=null;msg=m=='Files'?'In Assignable mode this button slides out the File management menu on the app.':''}
+  else if(s.mode=='f')msg='The application note does not list '+m+' among the seven menu pages of Fixed mode.';else if(ap==m)si=(si+1)%CGAM[m].length;else{ap=m;si=0}return draw()}
+ if(popk=='fact'){if(a=='b1'){const keep=[val('Network','IP Address'),val('Camera','Camera Sel')];s.vals=CGPS.map(t=>t.items.map(x=>x?.v));for(const [t,n,v] of [['Network','IP Address',keep[0]],['Camera','Camera Sel',keep[1]]]){const [x,y]=V(t,n);s.vals[x][y]=v}popk=null;msg='Reset confirmed. This practice copy goes back to the values of the maker\'s pictures; the manual does not list the factory values.'}else if(a=='b2')popk=null;return draw()}
+ if(popk=='std'){if(a=='b2')set0=set0=='Factory'?'Customer':'Factory';else if(a=='b1'){if(set0=='Choose')msg='First choose Factory or Customer with the right button.';else{popk=null;msg=set0+' values recalled.'}}else if(a=='std')popk=null;return draw()}
+ if(a=='free'||a=='free0'){popk=a=='free'&&popk!='free'?'free':null;return draw()}
+ if(popk=='free'){if(a.startsWith('lr:')){const [,n,d]=a.split(':'),[x,y]=V('Stick',n);s.vals[x][y]=Math.max(0,Math.min(99,s.vals[x][y]+ +d))}return draw()}
+ if(s.dim=='test'){if(a=='b1'||a=='b2'){const n=a=='b1'?'Color bar':'Sawtooth';s.test=s.test==n?'':n;msg=s.test?s.test+' is on. The Test Signal button is lit.':'Test signal off.'}else if(OPEN[a]){clear();OPEN[a]()}return draw()}
+ if(OPEN[a]){clear();OPEN[a]();return draw()}
+ if(a=='menu')return act('settings');
+ if(a=='call'){s.call=!s.call;msg=s.call?'Call sent to the camera.':'Call stopped.';return draw()}
+ if(s.k=='cam'){const lit=s.cmOn;if(a=='press'){if(!lit){s.cmOn=true;s.cmI=0}else if(s.cmI==0)s.cmOn=false;else msg='The source shows only this first list, not what is inside. Its picture shows an older camera (LDX 80/90 series); your camera has its own menu.'}
+  else if(a=='up'||a=='down'){if(lit)s.cmI=Math.max(0,Math.min(4,s.cmI+(a=='up'?-1:1)));else msg='Push the large rotary once to switch the menu on.'}
+  else if(a.startsWith('cm:')){const i=+a.slice(3);if(i==s.cmI)return act('press');s.cmI=i}
+  else if(a=='cmback')msg='Back goes one level up. This is already the first list (Root).';else if(a=='cmexit'||a=='b1'){s.k='set';s.tab=2;s.i=4}else if(a=='cmon'||a=='cmoff'||a=='b2'){s.cmOn=!lit;s.cmI=0}return draw()}
+ if(s.k=='set'){const T=CGPS[s.tab],n=T.items.length,x=T.items[s.i],v=s.vals[s.tab],off=q=>q?.off&&q.off==s.ui;
+  if(a=='prev'||a=='next'){s.tab=Math.max(0,Math.min(CGPS.length-1,s.tab+(a=='prev'?-1:1)));s.i=0;s.ed=false}
+  else if(a.startsWith('tab:')){s.tab=+a.slice(4);s.i=0;s.ed=false}
+  else if(a.startsWith('item:')){const i=+a.slice(5);if(i==s.i)return act('press');s.i=i;s.ed=false;msg=T.items[i].what}
+  else if(a=='up'||a=='down'){const d=a=='up'?-1:1;if(!s.ed){let i=s.i;do i+=d;while(i>=0&&i<n&&!T.items[i]);if(i>=0&&i<n)s.i=i;msg=T.items[s.i].what}
+   else if(x.r)v[s.i]=v[s.i]=='not given'?x.r[0]:Math.max(x.r[0],Math.min(x.r[1],+v[s.i]+d));else v[s.i]=v[s.i]=='not given'?x.o[0]:x.o[(x.o.indexOf(v[s.i])+d+x.o.length)%x.o.length]}
+  else if(a=='press'){if(s.ed)s.ed=false;else if(off(x))msg='Not available while UI Mode is '+s.ui+'.';else if(x.ro)msg=x.grey?'Greyed in the maker\'s picture.':'Read only.';else if(x.cm){s.k='cam';s.cmOn=false}else if(x.k)msg=x.what;else if(x.x)popk='fact';else if(x.pt)msg=x.what+' The sources do not show how the other choices are written on the screen, so it stays as in the picture.';else if(x.t)msg=(val('Network','IP Mode')=='Manual'?'Here you would set the address. The sources do not show how.':'Set IP Mode to Manual first.');else{s.ed=true;msg='Turn the large rotary to change '+x.n+', then push it.'}}
+  return draw()}
+ if(a=='prev'||a=='next')s.p=Math.max(0,Math.min(s.of-1,s.p+(a=='prev'?-1:1)));
+ else if(a=='b1'||a=='b2')return act('fn:B:'+(a=='b1'?0:1));
+ else if(a.startsWith('fn:')){const [,k,i]=a.split(':'),z=s.pg[k][i];if(!z)msg='Nothing is assigned to this button on this page.';else{const g=/[~^]/.test(z[0]),[n,v]=(g?z.slice(1):z).split('|'),id=k+i,cur=s.on[id]??v;msg=n+' is on the '+WHO[k][i]+'.';if(g)msg+=' It is greyed in the maker\'s picture.';else if(k=='B'||(k!='C'&&i==0)){if(cur=='On'||cur=='Off')s.on[id]=cur=='On'?'Off':'On';if(n.startsWith('Store'))msg+=' Hold it for 2 seconds to store.'}}}
+ draw()}
+function go(g){const [k,a,b]=g.split('|');s.lock=0;clear();msg='';if(k=='s'){const [x,y]=V(a,b);s.k='set';s.tab=x;s.i=y;ap=null;msg=CGPS[x].items[y].what}else if(k=='f'){const [x,y]=V('Panel','UI Mode');s.vals[x][y]='Fixed';s.k='op';s.men=a;s.p=+b;ap=null}else if(k=='a'){const [x,y]=V('Panel','UI Mode');s.vals[x][y]='Assignable';s.k='op';s.p=+a;ap=null}else{ap=a;si=+b}draw()}
+for(const m of ['Light','Contrast','Color','Enhance','Automatics','Home','Diagnostics','Files','Setup']){const b=el('button',m=='Setup'?'Setup (app only)':m,()=>act('app:'+m));b.dataset.m=m;$('apps').append(b)}
+$('rs').onclick=()=>act('home');
+document.querySelectorAll('[data-a]').forEach(b=>{const a=b.dataset.a;if(!POP[a]){b.onclick=()=>act(a);return}
+ let t,done;b.onpointerdown=()=>{done=false;if(s.lock||popk||s.k!='op'||s.dim)return;s.dim=POP[a];msg='';draw();t=setTimeout(()=>{t=0;done=true;act(a)},2000)};
+ const up=()=>{if(t){clearTimeout(t);t=0;s.dim='';msg='Keep the button down for 2 seconds to open this menu.';done=true;draw()}};b.onpointerup=up;b.onpointerleave=up;b.onpointercancel=up;b.onclick=()=>{if(done){done=false;return}act(a)}});
+addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'prev',ArrowRight:'next'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.go)go(g.go);if(g.act)act(g.act)});
+addEventListener('resize',draw);document.fonts?.load('12px "Roboto Condensed"').then(draw,()=>{});draw()}
+</script></body></html>

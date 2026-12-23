@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FreeSpeak II base station menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--ac:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:10px}#dev{background:#10141b;border:6px solid #34465c;border-radius:8px;padding:10px;display:grid;gap:10px;color:#eef1f4}
+canvas{display:block;width:100%;height:auto;border-radius:3px;cursor:pointer;touch-action:manipulation}
+button{font:500 15px/1.15 Barlow,system-ui,sans-serif;min-height:44px;border-radius:6px;cursor:pointer;padding:4px 10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#dev button{color:#eef1f4;background:#2b3a4d;border:1px solid #60738a}#dev button.b{background:#3fa9ee;color:#071018;border-color:#3fa9ee;font-weight:600}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.e button{flex:1 1 84px}.e button:not([data-a=push]):not([data-a=hold]){font-size:21px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}.c{display:grid;gap:4px;justify-items:center;align-content:end;font-size:13px;text-align:center}.c button{width:100%}.l{width:15px;height:15px;border-radius:50%;background:#33383c;border:1px solid #767c82}.l.on{background:#ff3b30;border-color:#ffb3ad;box-shadow:0 0 7px #ff3b30}.v{width:80%;height:6px;border-radius:3px;margin:4px 0;background:linear-gradient(90deg,#3fa9ee var(--v),#33383c var(--v))}.n{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
+#say{background:var(--soft);border-radius:4px;padding:9px 12px;min-height:76px}#src{font-size:13px;color:var(--mut)}
+:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}@media(max-width:420px){body{padding:6px}#dev{padding:7px;border-width:4px}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<div id="dev"><canvas id="cv" width="1524" height="192" role="img"></canvas>
+<div class="r e"><button data-a="left" aria-label="Turn Set up / Enter left">&#8630;</button><button class="b" data-a="push">Push Set up / Enter</button><button data-a="right" aria-label="Turn Set up / Enter right">&#8631;</button><button data-a="hold">Hold for 3 seconds</button></div>
+<div class="f"><div class="c"><span>Channel A</span><i class="l" id="LA"></i><button class="b" data-a="talkA">Talk</button></div><div class="c"><span>Listen</span><i class="v" id="vA"></i><div class="n"><button data-a="volA-" aria-label="Listen A down">&#8630;</button><button data-a="volA+" aria-label="Listen A up">&#8631;</button></div></div><div class="c"><button class="b" data-a="call">Call/Reply</button></div><div class="c"><span>Channel B</span><i class="l" id="LB"></i><button class="b" data-a="talkB">Talk</button></div><div class="c"><span>Listen</span><i class="v" id="vB"></i><div class="n"><button data-a="volB-" aria-label="Listen B down">&#8630;</button><button data-a="volB+" aria-label="Listen B up">&#8631;</button></div></div></div>
+<div class="f"><div class="c"><span>Ch. A</span><i class="l" id="EA"></i><button class="b" data-a="enA">Enable</button></div><div class="c"><span>Ch. B</span><i class="l" id="EB"></i><button class="b" data-a="enB">Enable</button></div><div class="c"><span>PRGM</span><i class="l" id="EP"></i><button class="b" data-a="enP">Enable</button></div><div class="c"><button data-a="nullA">Hold Ch. A for 8 seconds</button></div><div class="c"><button data-a="pwr">Power switch</button></div></div></div>
+<div id="say" aria-live="polite"></div><small id="src"></small></div>
+<script src="screen.js"></script><script src="menu.js"></script></body></html>

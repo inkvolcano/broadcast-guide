@@ -1,0 +1,27 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+Quirks({checked:'23 Dec 2026',items:[
+{id:"sluggish-panel",
+ n:"Front panel and web page become slow or stop",
+ who:"maker",
+ now:"fixed",
+ ver:"Before version 1.1.0.33",
+ what:"This could happen when the input signals change often, or when the equipment before it puts out noise. The video itself carries on.",
+ fix:"Switching the unit off and on clears it. Version 1.1.0.33 solves the cause.",
+ src:[["AJA release notes, version 1.1.2","https://www.aja.com/pdf/2019/AJA_FS1-X_ReleaseNotes_v1.1.2.pdf"]]},
+{id:"network-discovery",
+ n:"Not found on the network and no automatic IP address",
+ who:"maker",
+ now:"fixed",
+ ver:"Before version 1.1.0.26",
+ what:"A problem with Network Discovery kept the unit from identifying itself correctly on the local network, and from getting an address from a DHCP server.",
+ fix:"Update to 1.1.0.26 or later.",
+ src:[["AJA release notes, version 1.1.2","https://www.aja.com/pdf/2019/AJA_FS1-X_ReleaseNotes_v1.1.2.pdf"]]},
+{id:"downscale",
+ n:"Possible picture faults when scaling down",
+ who:"maker",
+ now:"fixed",
+ ver:"Before version 1.1.2",
+ what:"AJA lists possible artifacts in the picture when it is scaled down.",
+ fix:"Update to 1.1.2 or later.",
+ src:[["AJA release notes, version 1.1.2","https://www.aja.com/pdf/2019/AJA_FS1-X_ReleaseNotes_v1.1.2.pdf"]]}
+]});

@@ -1,0 +1,11 @@
+/* Option switches behind the panel. d = position from the factory (1 = ON). Pages: KB-701 manual 810350Z PDF page 10, KB-702 guide 399G259A page 15, HB-702/704 manual 810351Z PDF pages 10 and 11. */
+const WLAT={n:'Latch disable',on:'Talk works only while you hold it',off:'A quick press keeps Talk on',d:0,what:'Turns the latch of the Talk button off.'};
+const WALLSW=id=>id=='kb701'?[
+  {n:'Microphone gain (S-1)',on:'Talk within 0.61 m (2 ft) of the panel',off:'Talk from further away',d:1,p:10,what:'Sets how sensitive the built-in microphone is.'},
+  {n:'Operating mode (S-2)',on:'Remote listen, or remote listen-page with S-3',off:'Normal, or remote page with S-3',d:0,p:10,what:'Works together with S-3. In every mode but normal, a call signal from another station controls this station.'},
+  {n:'Operating mode (S-3)',on:'Remote page, or remote listen-page with S-2',off:'Normal, or remote listen with S-2',d:0,p:10,what:'Works together with S-2. In every mode but normal, a call signal from another station controls this station.'}]
+ :id[0]=='h'?[{...WLAT,p:11},{n:'Long line',on:'For a long cable',off:'Normal cable length',d:0,p:11,what:'Set it ON if the cable gets close to 305 m (1,000 ft) or longer. The sidetone null depends on it.'}]
+ :[{n:'Single channel',on:'One intercom line for both positions of the channel switch',off:'Two intercom lines, A and B',d:0,p:15,what:'Set it ON if only one intercom channel is connected. The channel switch on the front then has no effect.',warn:'With two channels connected this switch must be OFF.'},
+  {n:'Long line',on:'For a long cable',off:'Normal cable length',d:0,p:15,what:'Set it ON if the cable gets close to 213.5 m (700 ft) or longer. The sidetone null depends on it.'},{...WLAT,p:15}];
+/* KB-701 modes, table 1 on PDF page 10. key = S-2 S-3 */
+const WMODE={'00':{n:'Normal',s:'Speaker on. Talk switches the microphone on.'},'01':{n:'Remote page',s:'A remote call signal switches the speaker on. Talk switches the microphone on.'},'10':{n:'Remote listen',s:'Speaker on. A remote call signal or Talk switches the microphone on.'},'11':{n:'Remote listen-page',s:'A remote call signal or Talk switches the speaker on. The microphone is normally on.'}};

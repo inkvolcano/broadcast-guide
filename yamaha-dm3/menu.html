@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DM3 screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#2a2c2f;color:#eef2f2;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px;display:grid;gap:10px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:5px;background:#4a5257;min-height:44px;padding:6px 10px;font-weight:600;font-size:15px}
+:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}h1{font:600 20px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}p{margin:0}a{color:#8fe3e0}
+label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}select{width:100%;min-height:44px;background:#12181b;border:1px solid #6d777c;border-radius:5px;padding:0 8px}
+#pic{position:relative;background:#000;border:6px solid #17191b;border-radius:6px;line-height:0;overflow-x:auto}#pic svg{width:100%;min-width:760px;display:block;font-family:Barlow,Arial,sans-serif;font-weight:600}
+#pic [data-l]{cursor:pointer;touch-action:manipulation}#pic [data-l]:hover>rect:first-child{stroke:#fff}#pic [data-l]:focus{outline:none}#pic [data-l]:focus-visible>rect:first-child,#pic .pick>rect:first-child{stroke:#7fdedb;stroke-width:3}
+.keys{display:grid;gap:4px;font-size:13px}.keys div{display:flex;gap:4px;flex-wrap:wrap}.keys button{flex:1 1 60px;font-size:13px;padding:4px;line-height:1.1}.keys .f{display:grid;grid-template-columns:44px repeat(8,1fr) 1.2fr;gap:3px}.keys .f span{align-self:center;color:#c4ced0}.keys .f button{padding:0;min-height:40px}
+.keys [aria-pressed=true]{background:#19c98d;color:#08160f}.keys .on[aria-pressed=true],.keys .cue[aria-pressed=true]{background:#f0a630;color:#1b1100}
+@media(max-width:560px){.keys .f{grid-template-columns:repeat(9,1fr)}.keys .f span{grid-column:1/10}.keys .f button{font-size:11px;min-height:44px}}
+#info{background:#33393c;border-radius:5px;padding:12px;display:grid;gap:8px}#info .w{color:#ffd58a}#info small{color:#b7c2c5}.op{display:flex;flex-wrap:wrap;gap:4px}.op [aria-pressed=true]{background:#dff3ff;color:#0b1b24}
+.val{display:grid;grid-template-columns:48px 1fr 48px;gap:6px;align-items:center;text-align:center}.val button{background:#12181b;font-size:20px;padding:0}.val b{font-size:18px}.val input{grid-column:1/4;width:100%;height:28px;accent-color:#7fdedb}
+.pre{white-space:pre-line}details{background:#22282b;border-radius:5px;padding:4px 12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.li{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:10px}.li button{font-size:14px;font-weight:500;background:#3b4346}
+</style></head><body><main>
+<label><b>Screen</b><select id="pick"></select></label>
+<div id="pic"></div>
+<div class="keys" id="keys" role="group" aria-label="Keys on the console"></div>
+<section id="info" aria-live="polite"></section>
+<details id="more"><summary>Everything on this screen</summary><div class="li"></div></details>
+</main>
+<script src="manual.js"></script><script src="screens.js"></script>
+<script>
+{
+/* Working DM3 screens. screens.js draws them; this page handles the taps. */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),{SCR}=SCREEN;
+const st=SCREEN.start();st.model='dm3';st.fad={};st.offB={};st.cueB={};try{if(localStorage.getItem('guide-model-Yamaha DM3')=='standard')st.model='standard'}catch{}
+let pick=null,msg='';
+const ok=id=>{const s=SCR[id];return s&&(!s.m||s.m==st.model)},item=(id,k)=>{const t=SCR[id].it[k];return t&&(!t[3]||t[3].m==st.model)?t:null},GR={home:'Home',top:'Tool bar',setup:'Setup',login:'Login',ch:'Channel screens',maint:'Maintenance'};
+const slot=i=>i==8?'main':st.bank+':'+i,chName=i=>(SCREEN.strip(st,i)||[,`fader ${i+1}`])[1];
+const pages=p=>'Manual: '+[].concat(p).map(t=>`<a href="${topicUrl(t)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(', ');
+const parse=r=>{const i=r.indexOf('='),a=i<0?r:r.slice(0,i),o=i<0?null:r.slice(i+1),j=a.indexOf('#');return{a,k:j<0?a:a.slice(0,j),s:j<0?null:a.slice(j+1),o}};
+const base=k=>k.split('@')[0],val=(a,k,s)=>SCREEN.get(st,st.scr,k,s),put=(a,v)=>{st.val[st.scr+'/'+a]=v};
+const optsOf=t=>Array.isArray(t[2])?t[2].map(o=>o.replace(/^\*/,'')):null,num=(q,v)=>v==null?'not set':typeof v!='number'?v:(v<=-138?'-∞':v.toFixed((String(q.r?q.r[2]:1).split('.')[1]||'').length))+(q.u||'');
+function open(id,keep){if(!ok(id)){msg=SCR[id]?'Only the DM3 has this screen. The DM3 Standard has no Dante.':'';return}if(!keep&&st.scr!=id)st.hist=[...st.hist.slice(-20),st.scr];st.scr=id;st.foc='';pick=null}
+function home(){if(st.scr!='home'){st.scr='home';st.hist=[];pick=null;msg='';return}const v=['hs','hc','hf'].map(k=>SCREEN.get(st,'pref',k)),on=[0,1,2].filter(i=>v[i]);if(on.length>1)st.view=on[(on.indexOf(st.view)+1)%on.length];else if(on.length)st.view=on[0];if(on.length<2)msg='Only one view is on. Choose more under SETUP, PREFERENCE, Key Function.';pick=null}
+function sel(i){if(st.sof)msg='';st.sel=i;pick=null}
+function step(n){if(SCREEN.kind(st)=='st'||!SCREEN.strip(st,st.sel))return;const L=st.bank==3?8:16,b=st.bank==3?0:st.bank*8,x=(b+st.sel+n+L)%L;if(st.bank!=3)st.bank=x>>3;st.sel=x%8}
+function nav(r){const[a,x]=r.slice(1).split(/:(.*)/);
+ if(a=='close')open('home',1);else if(a=='back'){const p=st.hist.pop();if(p&&ok(p)){st.scr=p;pick=null}else open(SCR[st.scr].g=='login'?'login':'setup',1)}
+ else if(a=='home')home();else if(a=='view')open('chview');else if(a=='prev')step(-1);else if(a=='nextch')step(1);else if(a=='sel')sel(+x);
+ else if(a=='on'||a=='cue'){const m=a=='on'?st.offB:st.cueB,k=slot(+x);m[k]=!m[k];msg=a=='on'?`${chName(+x)}: channel ${m[k]?'off':'on'}.`:`${chName(+x)}: cue ${m[k]?'on. You hear it in the headphones':'off'}.`}
+ else if(a=='sof'){st.sof=x||'';pick=null;msg=x?'SENDS ON FADER is on. The faders now set how much each channel sends to this bus, and the ON keys switch the send. Touch Exit to stop.':'SENDS ON FADER is off.'}
+ else if(a=='sofinfo'){msg='SENDS ON FADER area. Touch a bus above. The faders then set the send levels to that bus.'}
+ else if(a=='admin'){pick=null;msg='ADMIN area. FX 1 and FX 2 open the effect. Touch the Moni slider and turn TOUCH AND TURN for the monitor level. Below are the STEREO meters.';}
+ else{if(x!=null)st.sel=+x;if(ok(a)||SCR[a])open(a)}}
+function tap(r){msg='';if(r[0]=='@'){nav(r);return draw(r)}const p=parse(r),t=item(st.scr,base(p.k));if(!t)return;pick={r,...p};const v=t[2];
+ if(p.o!=null)put(p.a,p.o);else if(v=='sw'||v=='sw!')put(p.a,!val(p.a,p.k,p.s));else if(typeof v=='string'&&v.startsWith('go:')){open(v.slice(3));return draw(r)}else if(v&&(v.r||'d' in Object(v))||v===undefined)st.foc=st.scr+'/'+r;draw(r)}
+function turn(n){if(!pick)return msg='First touch a value on the screen. Then this knob changes it.';const t=item(st.scr,base(pick.k)),q=t&&t[2];if(q&&q.r){const v=val(pick.a,pick.k,pick.s)??q.r[0];put(pick.a,Math.max(q.r[0],Math.min(q.r[1],+(v+n*q.r[2]).toFixed(3))))}else msg=`The manual gives no range for ${t?t[0]:'this'}, so it does not change here.`}
+const FM=[['-∞',-138],['-60',-60],['-40',-40],['-20',-20],['-10',-10],['0',0],['+10',10]];
+function info(){const s=SCR[st.scr];let h='';if(msg)h+=`<p role="status"><b>${esc(msg)}</b></p>`;
+ if(pick){const t=item(st.scr,base(pick.k)),q=t[2],v=val(pick.a,pick.k,pick.s),o=optsOf(t),sub=pick.s!=null?' '+pick.s:'';h+=`<h1>${esc(t[0])}${esc(sub)}</h1><p class="pre">${esc(t[1])}</p>`;
+  if(pick.k=='fad'&&st.scr=='home'){const i=+pick.s,c=st.fad[slot(i)];h+=`<div class="op">${FM.map(([l,x])=>`<button data-f="${x}" aria-pressed="${(c??-138)==x}">${l}</button>`).join('')}</div><small>These are the marks printed beside the fader, in dB.</small>`}
+  else if(o)h+=`<div class="op">${o.map(x=>`<button data-l="${esc(pick.a+'='+x)}" aria-pressed="${v==x}">${esc(x)}</button>`).join('')}</div>`;
+  else if(q=='sw'||q=='sw!')h+=`<div class="op"><button data-l="${esc(pick.a)}" role="switch" aria-checked="${!!v}" aria-pressed="${!!v}">${v?'On':'Off'}</button></div>`;
+  else if(q&&q.r)h+=`<div class="val"><button data-t="-1" aria-label="Lower">−</button><b>${num(q,v)}</b><button data-t="1" aria-label="Higher">+</button><input type="range" min="${q.r[0]}" max="${q.r[1]}" step="${q.r[2]}" value="${v}" aria-label="${esc(t[0])}"></div>`;
+  else if(q=='!')h+='<small>This button does nothing here.</small>';else if(q&&typeof q=='object')h+=`<p>In Yamaha’s picture: <b>${num(q,v)}</b></p><small>The manual gives no range, so the value cannot be changed here.</small>`}
+ else h+=`<h1>${esc(s.n)}</h1><p>${esc(s.what)}</p>${s.warn?`<p class="w"><b>Watch out.</b> ${esc(s.warn)}</p>`:''}<p><b>To open it:</b> ${esc(s.at)}.</p>`;
+ h+=`<small>${pages(s.p)}</small>`;$('#info').innerHTML=h}
+function keys(){const b=(a,l,p,c='',n)=>`<button data-l="${a}" class="${c}"${p==null?'':` aria-pressed="${!!p}"`}${n?` aria-label="${esc(n)}"`:''}>${l}</button>`,I=[0,1,2,3,4,5,6,7,8],row=(l,a,f,c)=>`<div class="f"><span>${l}</span>${I.map(i=>b(a+i,i==8?'MAIN':i+1,f(i),c,`${l} ${i==8?'of the main fader':'of fader '+(i+1)}`)).join('')}</div>`;
+ $('#keys').innerHTML=`<div>${b('key:home','HOME')}${['INPUT 1-8','INPUT 9-16','FX/MON','OUTPUT','CUSTOM 1','CUSTOM 2'].map((t,i)=>b('key:bank'+i,t,st.scr!='daw'&&st.bank==i)).join('')}${b('key:daw','CUSTOM 1 + 2',st.scr=='daw')}</div>${row('SEL','key:sel',i=>st.sel==i,'')}${row('CUE','key:cue',i=>st.cue[i],'cue')}${row('ON','key:on',i=>!st.off[i],'on')}<div>${b('key:turn-1','TOUCH AND TURN: left')}${b('key:turn1','TOUCH AND TURN: right')}</div>`}
+function key(a){msg='';let m;if(a=='home')home();else if(a=='daw'){if(st.scr=='daw')open('home',1);else open('daw')}else if(m=/^bank(\d)$/.exec(a)){st.bank=+m[1];if(st.scr=='daw')open('home',1);pick=null;if(st.bank==2)msg='FX/MON puts ST IN, FX RTN 1 and 2, FX 1 and 2, MONITOR and STEREO on the faders. The manual does not say which fader gets which channel, so the names stay empty here.';if(st.bank>3)msg=`CUSTOM ${st.bank-3} is your own fader bank. Set it under SETUP, Custom Fader Bank.`}else if(m=/^sel(\d)$/.exec(a))sel(+m[1]);else if(m=/^(cue|on)(\d)$/.exec(a))nav('@'+m[1]+':'+m[2]);else if(m=/^turn(-?1)$/.exec(a))turn(+m[1]);else if(m=/^model-(\w+)$/.exec(a)){if(st.model==m[1])return;st.model=m[1];if(!ok(st.scr))open('home',1);list()}else if(a=='clearcue')st.cueB={};draw()}
+function list(){$('#pick').innerHTML=Object.entries(GR).map(([g,n])=>`<optgroup label="${n}">${Object.keys(SCR).filter(i=>SCR[i].g==g&&ok(i)).map(i=>`<option value="${i}">${esc(SCR[i].n)}</option>`).join('')}</optgroup>`).join('')}
+function draw(focus){st.off={};st.cue={};for(let i=0;i<9;i++){if(st.offB[slot(i)])st.off[i]=1;if(st.cueB[slot(i)])st.cue[i]=1}
+ const p=$('#pic'),x=p.scrollLeft;p.innerHTML=`<svg viewBox="0 0 1032 619" role="group" aria-label="${esc(SCR[st.scr].n)} screen">${SCREEN.svg(SCREEN.list(st))}</svg>`;p.scrollLeft=x;if(pick)p.querySelector(`[data-l="${CSS.escape(pick.r)}"]`)?.classList.add('pick');if(focus&&document.activeElement==document.body)p.querySelector(`[data-l="${CSS.escape(focus)}"]`)?.focus({preventScroll:true});
+ $('#pick').value=st.scr;info();const f=document.activeElement?.closest?.('#keys [data-l]')?.dataset.l;keys();if(f)$(`#keys [data-l="${f}"]`)?.focus({preventScroll:true});
+ const s=SCR[st.scr],M=s.mn||[];$('#more .li').innerHTML=Object.keys(s.it).filter(k=>item(st.scr,k)).map(k=>`<button data-i="${k}">${esc(s.it[k][0])}</button>`).join('')+(M.length?`<div style="width:100%;padding-top:6px"><b>Menu at the right edge</b> (swipe left from the edge)</div><ul style="margin:0;padding-left:20px;width:100%">${M.map(([a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`:'');post()}
+function post(){parent.postMessage({sim:{h:$('main').offsetHeight+2,state:JSON.parse(JSON.stringify(st))}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-t],[data-f],[data-i]');if(!b)return;const d=b.dataset;if(d.t){msg='';turn(+d.t);draw();$(`[data-t="${d.t}"]`)?.focus({preventScroll:true})}else if(d.f!=null){st.fad[slot(+pick.s)]=+d.f;draw();$(`[data-f="${d.f}"]`)?.focus({preventScroll:true})}else if(d.i){msg='';pick={r:d.i,a:d.i,k:d.i,s:null,o:null};draw();$('#info').scrollIntoView({block:'nearest'})}else if(d.l.startsWith('key:'))key(d.l.slice(4));else{const inf=b.closest('#info');tap(d.l);if(inf)$(`#info [data-l="${CSS.escape(d.l)}"]`)?.focus({preventScroll:true})}});
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('#pic [data-l]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const l=g.dataset.l;e.target.blur();tap(l)}});
+document.addEventListener('input',e=>{if(e.target.type=='range'&&pick){put(pick.a,+e.target.value);const t=item(st.scr,base(pick.k));$('.val b').textContent=num(t[2],+e.target.value);const p=$('#pic');p.querySelector('svg').innerHTML=SCREEN.svg(SCREEN.list(st));post()}});
+$('#pick').addEventListener('change',e=>{msg='';open(e.target.value);draw()});$('#more').addEventListener('toggle',post);
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){const[a,k]=g.go.split('/');if(SCR[a]){msg='';open(a);if(st.scr==a&&k&&item(a,k))pick={r:k,a:k,k,s:null,o:null};draw()}}});
+addEventListener('resize',post);list();draw();document.fonts?.ready.then(()=>draw());
+}
+</script></body></html>

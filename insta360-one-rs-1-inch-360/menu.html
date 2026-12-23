@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONE RS 1-Inch 360 Edition touchscreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=Roboto+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:16px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;color:inherit}:focus-visible{outline:3px solid #7fdcf2;outline-offset:2px}
+.w{display:grid;grid-template-columns:minmax(0,400px) minmax(230px,1fr);gap:18px;align-items:start}@media(max-width:720px){.w{grid-template-columns:minmax(0,460px)}}
+.s{position:relative;background:#0a0b0c;border-radius:12px;padding:12px;touch-action:none;user-select:none}canvas{display:block;width:100%;height:auto;border-radius:6px}
+.s button{position:absolute;background:none;border:0;border-radius:10px;padding:0}.s button:hover{background:#ffffff1f}
+.g{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.g button,.pg button{min-height:44px;padding:6px 12px;background:#343b3e;border:1px solid #566065;border-radius:8px}.g button[aria-pressed=true],.pg button[aria-pressed=true]{background:#eef2f2;color:#1b1f20}.pg{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+h2{font:600 21px "Barlow Semi Condensed",sans-serif;margin:0 0 6px}p{margin:0 0 10px}ul{margin:0 0 10px;padding-left:20px}a{color:#7fdcf2}.no{border-left:3px solid #e9b949;padding-left:10px}
+</style></head><body>
+<div class="g" id="g"></div><div class="w"><div class="s" id="s"><canvas id="c" width="960" height="960" aria-hidden="true"></canvas></div><div id="x" aria-live="polite"></div></div>
+<script src="screens.js"></script><script src="pages.js"></script><script>
+const $=i=>document.getElementById(i);
+/* the page with the official picture behind each drawn screen */
+const PIC={quick:'productrs',cut2:'remote',set:'remote'},NOP=' Insta360 shows no picture of this page for the ONE RS, so it is described here and not drawn.';
+const P={
+ quick:['Quick Menu','Quick Menu','Tap the edge of the screen next to the Q to open it. The picture comes from the general ONE RS page, so its values belong to another lens.',['use','trouble']],
+ shoot:['Shooting screen','Shooting screen','The screen you start on, with the values of the shooting mode at the bottom.'+NOP,['use'],['Swipe down: Shortcut menu','Swipe up: gallery','Swipe left or right from the center: shooting modes','Swipe left: settings such as white balance and ISO','Tap the values at the bottom: resolution and timer for photos, or resolution and frame rate for video','Double-tap: panorama preview']],
+ cut1:['Swipe down','Shortcut menu, first page','Swipe down from the top to open it.'+NOP,['use'],['Brightness: how light the screen is','Lock touch screen: the screen no longer reacts to touch. The power button then changes the mode','Stabilization Level: how strongly the picture is steadied','LED: the indicator light on or off','Grid: lines over the picture']],
+ cut2:['','Shortcut menu, last page','Swipe sideways for the other page. Insta360 uses this picture for the ONE R too.',['use','remote'],0,'cut1'],
+ set:['Settings','Set, top of the list','Opened with the settings icon in the Shortcut menu. Insta360 does not show the whole list.',['remote']],
+ setmore:['','Settings, other parts','The manual names these parts of the settings too.'+NOP,['airpods','computer','gyro','language','serial'],['AirPods: tap Start search to find them','General, USB Mode: choose U-Disk Mode for copying files','General, Language: seven languages','General, Gyro Calibration: put the camera upright on a flat surface, lens at the bottom','Camera Info: serial number and firmware version'],'set'],
+ modes:['Modes','Shooting modes','Swipe left or right from the center of the screen.'+NOP,['modes','resolution','loop'],['Photo: Standard, HDR (AEB), Burst, Starlapse, Interval','Video: Standard, Timelapse, TimeShift (automatic), Loop Recording','Loop Recording keeps the last 1, 3, 5, 10, 15, 20, 25 or 30 minutes']],
+ params:['Swipe left','Shooting settings','Swipe left for settings such as white balance and ISO. Tap the values at the bottom of the shooting screen for the rest.'+NOP,['use','resolution'],['Photo: resolution and timer','Video: resolution and frame rate']],
+ zoom:['Field of view','Field of view','Tap the edge of the screen just above the magnifying glass to see the picture with a different field of view. Instant Zoom itself does not work with this lens.'+NOP,['features']],
+ gallery:['Swipe up','Gallery','Swipe up on the shooting screen to see your photos and videos.'+NOP,['use']]};
+const SW='A round arrow button. Insta360 shows it but does not explain it.';
+const D={
+ quick:{c1:['C1 Video','A saved video setting. In the picture: 4K, 16:9, 60 frames per second.',['use']],c2:['C2 Photo','A saved photo setting. In the picture: 12MP, 4:3, timer off. The picture also says 4K there, which Insta360 does not explain.',['use']],c3:['C3 Active HDR','A saved setting for Active HDR video. Only half visible in the picture. Active HDR does not work with the 1-Inch 360 Lens.',['modes']],close:['Close','Closes the Quick Menu.',['use'],'shoot']},
+ cut2:{rotate:['Screen Rotation','Turns the picture when you turn the camera. Auto in the picture.',['use']],quickcap:['QuickCapture','On in the picture. The manual names it but does not explain it.',['use']],voice:['Voice Control','Works the camera with your voice, also through AirPods. On in the picture.',['use','airpods']],settings:['Settings','Opens the settings.',['use'],'set']},
+ set:{back:['Back','Goes back to the Shortcut menu.',['remote'],'cut2'],close:['Close','Closes the settings.',['remote'],'shoot'],general:['General','Holds USB Mode, Language and Gyro Calibration.',['computer','language','gyro'],'setmore'],remote:['Bluetooth Remote','Choose Insta360 Remote to connect the GPS remote.',['remote']],sleep:['Screen Auto Sleep','Shown in the picture, not explained in the manual.',['remote']]}};
+const GRP=[['cut1','cut2'],['set','setmore']],GN={cut1:'First page',cut2:'Last page',set:'Top of the list',setmore:'Other parts'};
+const START='cut2',SWIPE={shoot:{d:'cut1',u:'gallery',l:'params',r:'modes'},cut1:{l:'cut2',u:'shoot'},cut2:{r:'cut1',u:'shoot'}};
+
+let S=START,pick=null;const e=s=>s.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'),A=n=>`<a href="${ONEP.url(n)}" target="_blank" rel="noopener">${ONEP.label(n)}</a>`,src=p=>{const a=[...new Map([].concat(p||[]).map(n=>[ONEP.url(n),n])).values()],q=PIC[S];return '<p>'+(a.length?'Manual: '+a.map(A).join(', ')+'. ':'')+(q&&!a.some(n=>ONEP.url(n)==ONEP.url(q))?'Picture: '+A(q)+'.':'')+'</p>'};
+$('g').innerHTML=Object.entries(P).filter(([,p])=>p[0]).map(([i,p])=>`<button data-s="${i}">${p[0]}</button>`).join('');
+function ui(){const drawn=!!D[S],g=$('c').getContext('2d'),p=P[S],d=pick&&D[S]?.[pick];if(drawn)ONES.draw(g,960,960,{screen:S,pick});
+ $('s').hidden=!drawn;$('s').querySelectorAll('button').forEach(b=>b.remove());if(drawn)for(const [i,x,y,w,h] of ONES.spots[S]){const b=document.createElement('button');b.dataset.p=i;b.setAttribute('aria-label',D[S][i][0]);b.style.cssText=`left:calc(12px + (100% - 24px)*${x/480});top:calc(12px + (100% - 24px)*${y/480});width:calc((100% - 24px)*${w/480});height:calc((100% - 24px)*${Math.min(h,480-y)/480})`;$('s').append(b)}
+ $('g').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==(p[5]||S)));
+ const G=GRP.find(q=>q.includes(S)),n=G?'<div class="pg">'+G.map(i=>`<button data-s="${i}" aria-pressed="${S==i}">${GN[i]}</button>`).join('')+'</div>':'';
+ $('x').innerHTML=n+(d?`<h2>${e(d[0])}</h2><p>${e(d[1])}</p>${src(d[2])}`:`<h2>${e(p[1])}</h2><p class="${drawn?'':'no'}">${e(p[2])}</p>${p[4]?'<ul>'+p[4].map(t=>`<li>${e(t)}</li>`).join('')+'</ul>':''}${src(p[3])}`);post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:document.body.scrollHeight,state:{screen:D[S]?S:'none',pick}}},'*');
+const to=(s,p=null)=>{if(!P[s])return;S=s;pick=p&&D[s]?.[p]?p:null;ui()};
+document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.s)to(b.dataset.s);else if(b.dataset.p){const q=D[S][b.dataset.p];if(q[3]&&q[3]!=S)to(q[3]);else{pick=b.dataset.p;ui();document.querySelector(`[data-p="${pick}"]`)?.focus({preventScroll:true})}}});
+/* swipes on the drawn screen */
+let a=null,sw=0;$('s').addEventListener('pointerdown',v=>{a=[v.clientX,v.clientY];sw=0});addEventListener('pointerup',v=>{if(!a)return;const x=v.clientX-a[0],y=v.clientY-a[1],H=Math.abs(x)>Math.abs(y);a=null;if(Math.max(Math.abs(x),Math.abs(y))<40)return;sw=1;setTimeout(()=>sw=0,50);const n=SWIPE[S]?.[H?(x<0?'l':'r'):(y<0?'u':'d')];n&&to(n)});
+document.addEventListener('click',v=>{if(sw){v.stopPropagation();v.preventDefault()}},true);
+addEventListener('message',v=>{const m=v.data?.guide;if(!m)return;const [s,p]=String(m.go||m.act||'').split('.');to(s,p)});
+new ResizeObserver(post).observe(document.body);document.fonts?.ready.then(ui);ui();
+</script></body></html>

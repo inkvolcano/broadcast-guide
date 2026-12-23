@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camera menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>
+/* the screens as printed in the manual: white, black outline, round corners */
+#vf{max-width:560px;margin:auto;aspect-ratio:150/115;background:#fff;color:#111;border:2px solid #111;border-radius:22px}
+#vf>*{position:absolute;margin:0;font-size:3.7cqw;line-height:1.48}.t{left:0;right:0;top:4.5%;text-align:center;white-space:pre}.r{left:1.5%;right:7%;top:20%}.s .r{top:18%}
+.r button{width:100%}.r .c{display:inline-block;width:1.6em}.r .v{position:absolute;left:69%}.ar{left:50%;font-size:2.7cqw!important}
+.ic{right:3.5%;top:4%;border:1px solid #111;width:3%;aspect-ratio:3/4;clip-path:polygon(0 0,60% 0,100% 30%,100% 100%,0 100%);background:#111}.f{left:0;right:0;text-align:center}.b{left:4%;top:3.5%}.b button{font-size:1.5em;line-height:1!important;padding:0 .15em}.cur .c::before{content:'▸'}.b .cur{outline:2px solid #111}
+.g{right:2.2%;top:18.5%;bottom:7%;width:2.8%;display:grid;gap:2px}.g i{border:1px solid #111}.g .f1{background:#111}
+</style></head><body>
+<div id="vf" tabindex="0" aria-label="Viewfinder menu. Arrow keys turn the rotary switch, Enter is SET, Escape is VF CHAR."></div><div id="list" hidden></div>
+<div class="k"></div><p id="say" aria-live="polite"></p>
+<script src="../ikegami-shared/tree-menu.js"></script><script src="menus.js"></script>
+<script>{
+const PIC={'VF DISPLAY':'sub','LENS SELECT':'lens','PRESET FILE LOAD':'preset','MEMORY CARD':'card'},P0=CAM_MENU_PAGE,G=CAM_MENUS[0].groups,line=(i,t,v='')=>`<button tabindex="-1" data-i="${i}"><span class="c"></span>${t}<span class="v">${v}</span></button>`;
+/* line for line as in the manual's pictures */
+const SUB=['DISPLAY MODE|2','MARKER/CHAR LVL|100','FRAME MARKER|OFF','VF ASPECT|16:9','SIDE MASK|OFF',' CONTRAST|50',' BRIGHT|60','SAFETY AREA|ACTION','SAFETY MARKER|ON-16:9','CENTER MARKER|ON','FOCUS INDICATE|OFF','ZOOM INDICATE|OFF','AUTO VF ASPECT|OFF','ZEBRA INDICATOR|'].map(s=>s.split('|'));
+const find1=names=>names.map(n=>{for(const w of [n,'COLOR '+n])for(let i=0;i<4;i++){const j=CAM_MENUS[i].groups.findIndex(g=>g.n==w);if(j>=0)return {n,to:PIC[n]?'screen:'+PIC[n]:`list:${i}-${j}`,at:i+'-'+j,g:CAM_MENUS[i].groups[j]}}});
+const V9=CAM_MENU_PAGE==82,PG=V9?{m3:115,lens:100,card:106,load:108,pre:115,edit:103}:{m3:95,lens:95,card:101,load:103,pre:109,edit:98};
+const TOP=find1(['VF DISPLAY','VF DTL','VF MODE','FOCUS ASSIST','MIC GAIN CONTROL','RETURN SELECT MODE','FILTER SERVO MODE','SW FUNCTION','INFORMATION']);
+const TOP3=find1(V9?['SCAN FORMAT SELECT','CPU SYSTEM CONTROL','AUTO IRIS SET','AUTO SETUP MODE','LENS SELECT','LEVEL ADJUST','PROCESS MODE','PRESET FILE LOAD']:['SCAN FORMAT SELECT','CPU SYSTEM CONTROL','AUTO IRIS SET','AWB/ABB MODE','LENS SELECT','LEVEL ADJUST','PROCESS MODE','PRESET FILE LOAD','MENU MODE']);
+const main=(t,page,L,nav)=>({page,rows:L.map(x=>({say:x.g.what,to:x.to})),say:'Press SET to open it.',
+ html:()=>`<p class="t">*** ${t} ***</p>${nav?'<p class="ar" style="top:14%">▲</p><p class="ar" style="top:90%">▼</p>':''}<div class="r">${L.map((x,i)=>line(i,x.n)).join('')}</div>`,...nav});
+/* a submenu picture: return arrow, title, lines, card mark, message at the bottom */
+const back=`<div class="b"><button tabindex="-1" data-i="0" aria-label="Go back">⮬</button></div>`;
+const shot=(t,page,up,rows,o={})=>({page,first:o.first??1,say:o.say||'',rows:[{say:'Press SET here to go back.',to:up},...rows.map(r=>({say:r[2],to:r[3]}))],
+ html:()=>`${back}<p class="t">${t}</p>${o.card?'<i class="ic" title="Memory card recognised"></i>':''}<div class="r">${rows.map((r,i)=>line(i+1,r[0],r[1])).join('')}</div>${o.foot?`<p class="f" style="top:82%">${o.foot}</p>`:''}`});
+const find=n=>G[0].items.find(x=>x[0].trim()==n),L=n=>'list:'+find1([n])[0].at,WHAT={'ALL DATA':'All settings.','SNAP SHOT':'Function settings, scene files and reference files.','SCENE':'Scene files.','REFERENCE':'Reference files from the automatic white and black balance.','LENS':'Lens files.','MENU DATA':'Menu settings.'};
+const EX=' The names and values are the example in the manual.';
+TreeMenu({root:CAM_MENUS.map(p=>({n:p.n,k:p.groups.map(g=>({...g,k:g.items})),p:p.p||p.groups[0].p,what:p.eng?'The manual lists these pages separately and does not say where they come in the menu. They are hidden until you turn on ENGINEER MENU in MENU (4/4).':''})),listName:'All menu pages',depth:2,url:CAM_MENU_URL,offset:16,start:'main',
+ listSay:'The manual lists these items in a table. It does not show this screen, so there is no picture of it here.',screenOf:p=>({'0':'main','2':'main3','0-0':'sub',[L('LENS SELECT').slice(5)]:'lens',[L('MEMORY CARD').slice(5)]:'card',[L('PRESET FILE LOAD').slice(5)]:'preset'})[p],
+ acts:{main:'screen:main',simple:'screen:simple'},
+ keys:[['simple','VF CHAR + press SET'],['main','VF CHAR + hold SET'],['up','Rotary: up'],['down','Rotary: down'],['set','Press SET'],['char','Press VF CHAR'],['list','All settings as a list']],
+ offSay:'The menu is closed. Hold VF CHAR and press SET for the simple menu, or hold SET down for the main menu.',
+ screens:{simple:main('MENU',P0,TOP),main:main('MENU (1/4)',P0+1,TOP,{up:'list:3',down:'list:1'}),main3:main('MENU (3/4)',PG.m3,TOP3,{up:'list:1',down:'list:3'}),
+  card:shot('MEMORY CARD',PG.card,'list:1',[['SAVE FILE','','Saves camera settings on the card. Check first that the card is not write protected.','screen:save'],['LOAD FILE','','Reads camera settings from the card.','screen:load']],{card:1}),
+  save:shot('SAVE FILE',PG.card,'screen:card',Object.keys(WHAT).map(n=>[n,'',WHAT[n]+' Press SET, then enter a name of eight characters.',n=='ALL DATA'?'screen:save2':L('MEMORY CARD')]),{card:1}),
+  save2:shot('SAVE FILE',PG.card,'screen:save',Object.keys(WHAT).map((n,i)=>[n,i?'':'ABCDEFGH.CDF',i?WHAT[n]:'With the name set, press SET to start. Turn the rotary switch to cancel. Do not take the card out while the camera shows SAVING FILE.',L('MEMORY CARD')]),{card:1,foot:'PUSH SET→START',say:EX}),
+  load:shot('LOAD FILE',PG.load,'screen:card',Object.keys(WHAT).map(n=>[n,/SCENE|LENS|MENU/.test(n)?'ALL':'',WHAT[n]+(/SCENE|LENS/.test(n)?' All of them, or one from NO.1 to NO.8.':n=='MENU DATA'?' ALL or VF.':'')+' Press SET, then choose a file on the card.',L('MEMORY CARD')]),{card:1,first:3}),
+  lens:shot('LENS SELECT',PG.lens,'screen:main3',[['NUMBER','NO.1'],['NAME   (','       )'],['(AB40X10 ABCD','       )'],['EXTENDER','OFF'],['AUTO SEL','OFF'],['FILE SET','OFF'],['LENS TYPE','***'],['AUTO X0.8 CONV','OFF'],['LENS SERIAL I/F','OFF']].map(([n,v],i)=>[n,v,i==5?'Makes a lens file. MANUAL stores the settings as they are; AUTO starts an automatic setup.':i==2?'Lens model name, read from the lens.':'Press SET to read about this setting.',L('LENS SELECT')]),{first:6,say:EX}),
+  preset:shot('PRESET FILE LOAD',PG.pre,'screen:main3',[['FILE SELECT','ENGINEER','ENGINEER goes back to the state saved by your engineer, FACTORY to the factory state.',L('PRESET FILE LOAD')],['LOAD START','READY','START loads the file, CANCEL stops. The camera restarts by itself afterwards.',L('PRESET FILE LOAD')]]),
+  sub:{page:P0+1,first:1,rows:[{say:'Press SET here to return to the main menu.',to:'screen:main'},...SUB.map(([n])=>{const x=find(n.trim());return {say:x?x[3]:'Opens the zebra settings.',to:'list:0-0'}})],
+   say:'The values are the ones in the manual\'s picture. Press SET to read the options.',
+   view:(c,v)=>c>10?4:c<5?0:v,
+   html:(c,v)=>`${back}<p class="t">VF DISPLAY</p><div class="r">${SUB.slice(v,v+10).map(([n,x],i)=>line(i+v+1,n,x)).join('')}</div><div class="g" title="Scroll guide">${Array.from({length:10},(_,i)=>`<i class="${(v?i>1:i<8)?'f1':''}"></i>`).join('')}</div>`}}});
+document.getElementById('vf').classList.add('s');
+}</script></body></html>

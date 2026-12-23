@@ -1,0 +1,66 @@
+/* Ikegami ULE-217A monitor. p = printed page; PDF page = p + 2. */
+{
+const M=['mon'],RC=['rc'],c=(id,g,n,p,what,o={})=>({id,g,n,p:[].concat(p),what,m:g[0]=='r'?RC:M,...o});
+const C=[
+c('screen','front','Screen',[17,19],'21.5-inch screen. The menu that you open below also shows here.',{spec:[['Pixels','1920 × 1080'],['Brightness','250 cd/m² (typical)'],['Contrast','1000:1'],['Shape','16:9']],go:'pic:0'}),
+c('power','front','Power button',[6,9],'Turns the monitor on and off.',{label:'Power sign, number 1 in the manual'}),
+c('auto','front','Auto button',[6,10],'Places a VGA picture by itself.',{label:'Number 2 in the manual',use:'It does the same as Auto Adjustment in the Advanced menu.',go:'adv:0',warn:'In the photo this button has the ▶ sign of the volume.'}),
+c('enter','front','Enter button',[6,8],'Opens a menu page and stores a value.',{label:'Number 3 in the manual',try:[['Press','enter']],warn:'In the photo this button has the ◀ sign of the volume.'}),
+c('up','front','Up button',[6,8],'Moves up in the menu.',{label:'▲, number 4 in the manual',try:[['Press','up']]}),
+c('down','front','Down button',[6,8],'Moves down in the menu.',{label:'▼, number 5 in the manual',try:[['Press','down']],warn:'In the photo the print above this button reads AUTO/▼.'}),
+c('menu','front','Menu button',[6,8],'Opens the menu, and goes back one step.',{label:'MENU, number 6 in the manual',try:[['Press','menu']]}),
+c('source','front','Source button',[6,9],'Opens the list of inputs.',{label:'SOURCE, number 7 in the manual',use:'Choose with Up and Down, then press Enter.'}),
+c('led','front','Power light',16,'Shows the state of the monitor.',{pos:[['Red','Off'],['Green','On'],['Orange, blinking','No input'],['Orange','Asleep (DPMS)']]}),
+c('sensor','front','Round window',19,'Drawn in the front corner. The manual does not say what it is. The remote control needs a receiver, and no other window is drawn.'),
+c('dc','conn','DC 12V In',[6,18],'Power from the 12 V adapter.',{label:'DC 12V In, number 1',spec:[['Power','12 V, 3.33 A']]}),
+c('sdi','conn','SDI In and SDI Out',[6,17],'Input for an SDI signal, and an output.',{label:'SDI In / SDI Out, number 2',conn:'BNC',spec:[['Signals','SD, HD and 3G (level A)'],['Largest picture','1080p at 60, 59.94 or 50']]}),
+c('hdmi','conn','HDMI In',[6,17],'Input for an HDMI signal.',{label:'HDMI In, number 3',conn:'HDMI',spec:[['Signals','480i, 480p, 576i, 576p, 1080i, 1080p']]}),
+c('dvi','conn','DVI input',[6,17],'Input for a computer.',{label:'DVI, number 4',conn:'DVI'}),
+c('vga','conn','VGA input',[6,17],'Input for a computer.',{label:'VGA, number 5',conn:'VGA',use:'Press Auto when the picture does not sit right.'}),
+c('cvbs','conn','CVBS In and Out',[6,17],'Input for an analog video signal, and an output.',{label:'CVBS In / Out, number 6',conn:'BNC',spec:[['Signals','NTSC and PAL']]}),
+c('audio','conn','Audio In',[6,12,17],'Input for analog stereo sound.',{label:'Audio In, number 7',conn:'Phone jack',use:'Set Source Select in the audio menu to External.',go:'aud:1'}),
+c('pgm','conn','PGM port',[6,17],'For loading software into the monitor. It is not a picture input.',{label:'PGM, number 8',conn:'HDMI type',warn:'It has the same shape as HDMI In.'}),
+c('rs422','conn','RS422 In',[6,17],'Remote control of the monitor by another device.',{label:'RS422 In, number 9',conn:'RJ45'}),
+c('lockslot','body','Slot in the back',19,'Drawn on the back. The manual does not name it.'),
+c('stand','body','Stand',[18,19],'Foot with a neck. It is screwed to four holes, 100 mm apart in both directions.',{spec:[['Size with stand','515 × 390 mm, foot 252 × 182 mm'],['Weight','3.2 kg']],x:'stand'}),
+c('rpower','rtop','POWER',7,'Turns the monitor on or off. The picture comes after a few seconds.',{label:'POWER'}),c('rsource','rtop','SOURCE',7,'Chooses the input.',{label:'SOURCE'}),c('rauto','rtop','AUTO',7,'Places a picture from a computer (RGB-PC) by itself.',{label:'AUTO'}),c('rmute','rtop','MUTE',7,'Turns the sound off.',{label:'MUTE'}),
+c('rmenu','rmenu','MENU',7,'Opens and closes the menu.',{label:'MENU',try:[['Press','menu']]}),c('rexit','rmenu','EXIT',7,'Closes the menu.',{label:'EXIT'}),c('rup','rmenu','UP',7,'Moves up in the menu.',{label:'UP',try:[['Press','up']]}),c('rdown','rmenu','DOWN',7,'Moves down in the menu.',{label:'DOWN',try:[['Press','down']]}),c('renter','rmenu','ENTER',7,'Opens a menu page or accepts your choice.',{label:'ENTER',try:[['Press','enter']]}),c('rvol','rmenu','VOL left and right',7,'Change the volume.',{label:'◀ VOL, VOL ▶'}),c('rinfo','rmenu','INFO',7,'Shows information about the input.',{label:'INFO'}),
+c('rnone','rx','Buttons without a function',7,'The manual lists these as unavailable on this monitor.',{label:'HOLD, STILL, PIP, P.INPUT, P.POS, P.SIZE, SWAP, ARC, APC, ACC, S.SET, PC, AV, COMP'}),c('rblank','rx','Buttons without a name',7,'Nine buttons without a name in the photo. The manual does not mention them.')
+];
+const t=(n,say,steps,c,p,o={})=>({n,say,steps,c:[].concat(c),p:[].concat(p),...o}),D=['menu','up','down','enter'],S=(page,row,...m)=>['Press Menu.',`Go to the ${page} page with Up or Down and press Enter.`,`Go to ${row} and press Enter.`,...m],V='Change it with Up or Down and press Enter.';
+Guide({
+title:'Ikegami ULE-217A',maker:'Ikegami',example:'sharper',
+intro:'21.5-inch full HD monitor with 3G-SDI, HDMI, DVI, VGA and analog video inputs, and a remote control as an option.',
+manual:{url:U217_MANUAL,name:'ULE-217A instruction manual, Rev. 1',size:'28 pages',offset:2,note:'Page numbers are the ones printed on the pages.'},sources:[],
+models:[{id:'mon',n:'Monitor'},{id:'rc',n:'Remote control',over:{views:{rfront:{n:'Front',az:0,el:4,d:32,t:[0,0,0]},rangle:{n:'Angle',az:-28,el:14,d:32,t:[0,0,0]},rmid:{n:'Menu keys',az:0,el:4,d:15,t:[0,.4,0]},rlow:{n:'Lower keys',az:0,el:4,d:13,t:[0,-3,0]}},floor:-6.8,extras:null}}],
+views:{start:{n:'Overview',az:-26,el:12,d:25,t:[0,-.2,0]},front:{n:'Front',az:0,el:2,d:24,t:[0,-.2,0]},btn:{n:'Buttons',az:0,el:3,d:6.5,t:[4.6,-2.7,0]},side:{n:'Side',az:-88,el:4,d:24,t:[0,0,-1]},rear:{n:'Rear',az:180,el:3,d:24,t:[0,-.2,0]},angle:{n:'Rear angle',az:148,el:14,d:25,t:[0,-.2,0]},conn:{n:'Connectors',az:180,el:-40,d:13,t:[0,-.6,-1]}},
+extras:[{id:'stand',n:'Stand',on:true,floor:-4.9}],floor:-2.98,
+groups:[{id:'front',n:'Front',zoom:5,m:M},{id:'conn',n:'Connectors, facing down',zoom:5,off:'stand',m:M},{id:'body',n:'Back and stand',zoom:13,m:M},{id:'rtop',n:'Remote: power and sound',zoom:8,m:RC},{id:'rmenu',n:'Remote: menu',zoom:8,m:RC},{id:'rx',n:'Remote: not used',zoom:10,m:RC}],
+controls:C,
+menus:{frame:'menu.html',title:'Menu',intro:'The manual pictures all five menu pages and the VGA page, and they work here.',tabs:U217_TABS},
+tasks:[
+t('Choose the input','switch source, sdi, hdmi, dvi, vga, cvbs, ingang kiezen',['Press Source.','Choose the input with Up or Down.','Press Enter.'],['source','up','down','enter'],9),
+t('Make the picture brighter or darker','brightness, black level, helderheid, lower brightness',S('picture','Brightness',V),D,10,{go:'pic:0'}),
+t('Change the contrast','white level, gain',S('picture','Contrast',V),D,10,{go:'pic:1'}),
+t('Change the color strength','chroma, saturation, colors too strong, kleur',S('picture','Chroma',V),D,10,{go:'pic:2'}),
+t('Make the picture sharper','aperture, sharpness, edges, scherpte',S('picture','Aperture','Choose 0 (smooth) to 24 (hard edges) and press Enter.'),D,10,{go:'pic:3'}),
+t('Fix the place of a VGA picture','auto adjust, picture is shifted, computer',['Press Auto.'],'auto',[6,10],{go:'adv:0'}),
+t('Choose the color temperature','white balance, 3200, 6500, 9300, picture too blue',S('color','Color Temp',V),D,11,{go:'col:0'}),
+t('Adjust red, green and blue','gain, bias, rgb, calibrate',S('color','Color Temp','Choose User 1, 2 or 3 and press Enter.','Go to a Gain or Bias line and change it in the same way.'),D,11,{go:'col:1'}),
+t('Change the volume','louder, softer, geluid',S('audio','Volume',V),D,12,{go:'aud:0'}),
+t('Turn the sound off','mute, silent, stil',S('audio','Mute','Choose On and press Enter.'),D,12,{go:'aud:2'}),
+t('Show the audio level meter','sound meter, 16 channels, vu',S('audio','Level Meter (SDI)','Choose 16 CH Horizontal or 16 CH Vertical and press Enter.'),D,12,{go:'aud:3'}),
+t('Choose the SDI sound channel','embedded audio, no sound, channel',S('audio','Sound Channel (SDI)',V),D,13,{go:'aud:7'}),
+t('Show markers or the safe area','marker, safety, 4:3, center',S('marker','Marker On/Off','Choose On and press Enter.','Set Line Marker, Center Marker or Safety Area in the same way.'),D,14,{go:'mar:0'}),
+t('Show the picture pixel for pixel','scan, overscan, underscan, zoom, 1:1',S('system','Scan','Choose Pixel to Pixel and press Enter.'),D,15,{go:'sys:0'}),
+t('See blue only or black and white','blue only, mono, zwart-wit',S('system','Blue/Mono',V),D,15,{go:'sys:2'}),
+t('Show color bars','test pattern, white, testbeeld',S('system','Internal Pattern','Choose Color Bar and press Enter.'),D,15,{go:'sys:4'}),
+t('Change the backlight','dim, screen brighter',S('system','Backlight',V),D,15,{go:'sys:5'}),
+t('Let the monitor sleep without a signal','power saving, dpms, energy',S('system','Power Saving','Choose DPMS and press Enter.'),D,16,{go:'sys:6'}),
+t('Go back to the factory settings','reset, default, fabrieksinstellingen',S('system','Factory Reset','Choose Yes and press Enter.'),D,16,{go:'sys:7'}),
+],
+unsure:[{t:'The exact places of the sockets. The manual shows their order in a row of pictures. Its small drawing of the underside shows another set of sockets than the list, so the model follows the row and the list.',m:M},{t:'The tray in the foot. The photo shows it only from the front.',m:M},{t:'The width of the round part low on the back, behind the opening in the neck. It is drawn only from the side.',m:M},{t:'The size of the remote control, and its thickness and back. The manual has only a photo of the front.',m:RC}],
+gaps:['The drawing gives 24 and 50 mm as depths, but draws them smaller (about 18 and 44 mm). The model uses the numbers.','The print above two buttons does not fit the names in the manual: the button that the manual calls Down reads AUTO/▼, and Enter and Auto have the ◀ and ▶ of the volume. The page uses the names in the manual.','In the photo, SOURCE has a second line that is too small to read. It is left out.','The manual pictures the menu with every bar at two thirds and the number 0. The copy shows that until you change a value. The real start values are not in the manual.','The manual does not picture the list of inputs, so it is not drawn. It does not list the choices for NTSC Setup, and it only says that Image Position moves the picture.','The text says that gray items can be set with front knobs. The monitor in the manual has no knobs.','The model is built in millimeters from the drawing on page 19. The colors come from the photo on page 6.'],
+build(k,m){U217_BODY(k,m)}
+});
+}

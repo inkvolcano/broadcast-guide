@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Intinor Direkt menus</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--ok:light-dark(#00605f,#7fdedb);--red:light-dark(#d3121f,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+[hidden]{display:none!important}#w,#web,#disp{display:grid;gap:12px}p{margin:0}a{color:var(--ok)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button,.b{min-height:44px;border:2px solid var(--ink);border-radius:4px;background:none;padding:4px 14px;font-weight:600}.seg [aria-pressed=true],.seg [aria-selected=true]{background:var(--ink);color:var(--bg)}
+#dev{border-radius:8px;padding:14px;display:grid;grid-template-columns:18px minmax(0,1fr) 150px;gap:14px;align-items:center}
+@media(max-width:520px){#dev{grid-template-columns:18px minmax(0,1fr)}#pad{grid-column:1/-1;justify-self:center}}
+#led{display:grid;gap:9px;justify-items:center}#led i{width:14px;height:14px;border-radius:50%;background:#4c5a63;box-shadow:0 0 0 2px #0005}#led .g{background:#c8ec3a}#led .o{background:#ff9c1a}#led .r{background:#ff2a22}
+#lcd{display:block;width:100%;height:auto;border:2px solid #0008;border-radius:3px}
+#plain{background:#fff;color:#10181a;border:2px dashed #10181a;border-radius:3px;padding:8px 10px;max-height:190px;overflow:auto;font-size:15px}#plain b{display:block}#plain span{display:block;padding:1px 6px}#plain .on{background:#10181a;color:#fff}
+#pad{display:grid;grid-template-columns:repeat(3,48px);grid-auto-rows:48px;gap:3px}#pad button{border:2px solid #8a93b4;border-radius:8px;background:#c6cbdd;color:#0b0c10;font-size:19px;padding:0}#pad button:active{transform:translateY(1px)}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;display:grid;gap:4px;min-height:84px;align-content:start}#say b.w{font-weight:600;color:var(--red)}
+label.r{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}input[type=range]{flex:1 1 160px;accent-color:var(--ok);min-height:32px}
+h3,h4{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}h4{font-size:18px}
+select,input[type=text],input[type=password],input[type=datetime-local]{min-height:42px;border:1px solid var(--mut);border-radius:4px;background:var(--bg);padding:0 8px;font-size:16px;width:100%}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--ok);margin:0}
+ol{margin:0;padding:0;list-style:none}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+#br{border:1px solid var(--line);border-radius:6px;overflow:clip}#url{background:var(--soft);padding:8px 12px;font-size:14px;overflow-wrap:anywhere}#pg{padding:14px;display:grid;gap:14px}
+.s{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px;scroll-margin-top:12px}.s:first-child{border:0;padding-top:0}.s.on h4{color:var(--red)}
+.f{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px;align-items:center}.f>span{color:var(--mut)}.c{display:flex;gap:10px;align-items:center;min-height:32px}
+@media(max-width:460px){.f{grid-template-columns:1fr;gap:2px}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
+.b{border-width:1px}.msg{color:var(--ok);font-weight:600}.er{color:var(--red);font-weight:600}
+.bars{aspect-ratio:16/9;max-width:240px;background:linear-gradient(90deg,#c0c0c0 14.3%,#c0c000 0 28.6%,#00c0c0 0 42.9%,#00c000 0 57.1%,#c000c0 0 71.4%,#c00000 0 85.7%,#0000c0 0);position:relative}.bars span{position:absolute;inset:auto 0 10%;text-align:center;background:#000a;color:#fff;font-weight:600}
+</style></head><body><div id="w">
+<div class="seg" role="group" aria-label="Which menu"><button id="m-d" aria-pressed="true">Display and keypad</button><button id="m-i" aria-pressed="false">IDM</button></div>
+<div id="disp"><div id="dev"><div id="led" role="img" aria-label="Audio level lights"><i></i><i></i><i></i><i></i></div><canvas id="lcd" width="960" height="303" role="img"></canvas><div id="plain" hidden></div>
+<div id="pad"><span></span><button data-k="up" aria-label="Up">▲</button><span></span><button data-k="left" aria-label="Left">◀</button><button data-k="ok" aria-label="OK, green key" style="color:#0f8a30">✔</button><button data-k="right" aria-label="Right">▶</button><button data-k="back" aria-label="Cancel or back, red cross" style="color:#c8141f">✖</button><button data-k="down" aria-label="Down">▼</button></div></div>
+<p id="sel" style="min-height:24px"></p>
+<label class="r" id="lv"><span>Try the audio lights: <b id="lvt"></b></span><input type="range" id="level" min="-60" max="0" value="-18"></label>
+<label class="c" id="usbl"><input type="checkbox" id="usb"> USB storage connected</label></div>
+<div id="idm" hidden></div>
+<div id="say" aria-live="polite"></div>
+<div id="prac"><h3><label for="task">Practice</label></h3><select id="task" style="margin:8px 0"></select><ol id="steps"></ol></div>
+</div>
+<script src="content.js"></script><script src="model.js"></script><script src="sim.js"></script><script src="idm.js"></script>
+<script>{
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const raw=ID_DOC[location.hash.slice(1)]?location.hash.slice(1):'link',compact=!!ID_DOC[raw].base,id=ID_DOC[raw].base||raw,S=new DirektSim(id),$=i=>document.getElementById(i),U=ID_DOC[raw].unit,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ITEMS=ID_TABS(raw).flatMap(t=>t.items).filter(x=>x.go),find=g=>{while(g){const x=ITEMS.find(i=>i.go==g);if(x)return x;if(!g.includes('.'))return;g=g.replace(/\.[^.]*$/,'')}};
+const page=ID_PAGE(raw);let mode=compact?'i':'d',isect='i:nets',imsg='';
+$('dev').style.background=ID_LOOK[id].body;
+if(id=='receiver')$('usbl').remove();if(compact)$('m-d').remove();
+const TABS=ID_TABS(raw),explain=(g,note)=>{const x=g&&(find(g)||TABS.find(t=>t.items.some(i=>i.go?.startsWith(g+'.'))));$('say').innerHTML=(note?`<b class="w">${esc(note)}</b>`:'')+(x?`<b>${esc(x.n)}</b><span>${esc(x.what)}</span>${x.warn?`<span><b class="w">Watch out.</b> ${esc(x.warn)}</span>`:''}<span>Manual: ${[].concat(x.p).map(p=>`<a target="_blank" rel="noopener" href="${esc(page(p))}">page ${esc(p)}</a>`).join(', ')}</span>`:mode=='d'&&S.stack.length?'<span>A line of the main menu.</span>':`<span>This is the status screen. The values are the ones in Intinor\u2019s picture. Press the green key to open the main menu.</span>`)};
+/* where the documents show each display screen: [page] = pictured, [page,1] = only its lines are printed in a table */
+const q2='2 of the quick start',PG={link:{Status:[30],Network:[32],'Dynamic IP':[32],'Static IP':[32],'New UDP stream':[33],Audio:[34],'Encoder:Streams':[32,1],Profiles:[33,1]},router:{Status:[19],Network:[21],'Dynamic IP':[21],'Static IP':[21],'New UDP stream':[22],'Output streams':[22,1],Profiles:[23,1],'IP stream in':[21]},receiver:{Status:[16],'Main menu':[16,1],Network:[18],'Dynamic IP':[18],'Static IP':[18],Audio:[19],'IP stream in':[18]}}[id],PIC=t=>PG[t]||(/^IP stream in/.test(t)&&PG['IP stream in'])||(t=='Main menu'&&id=='link'?[30,1]:[q2]);
+/* ---------- practice ---------- */
+const T=[{n:'Check for an Internet address by DHCP',p:'2 of the quick start',s:[['Press the green key',()=>S.ev.main],['Open Network, Dynamic IP and activate it',()=>S.ev.dyn],['Read the address under Network, Current IP',()=>S.ev.curip]]},
+ {n:'Give the unit a fixed address',p:'2 of the quick start',s:[['Open Network, Static IP',()=>S.top()?.title=='Static IP'||S.ev.static],['Pick Activate static IP',()=>S.ev.static],['Run Network, Test Internet conn.',()=>S.ev.nettest]]},
+ ...(id=='receiver'?[]:[{n:id=='link'?'Add a UDP stream to send':'Send input 1 on as a UDP stream',p:id=='link'?33:22,s:[[id=='link'?'Open Encoder:Streams, New UDP stream':'Open IP stream in 1, Output streams, New UDP stream',()=>S.top()?.title=='New UDP stream'||S.ev.newUDP],['Pick Activate stream and see the count on the status screen',()=>S.ev.newUDP]]}]),
+ ...(id=='router'?[]:[{n:'Read the audio levels three ways',p:id=='link'?34:19,s:[['Open View audio levels',()=>S.top()?.audio!=null||S.ev.audview],['Press the green key to change the view',()=>S.ev.audview]]}])];
+let task=T[0],done=0;$('task').innerHTML=T.map((t,i)=>`<option value="${i}">${esc(t.n)} (page ${esc(t.p)})</option>`).join('');
+const steps=()=>{while(done<task.s.length&&task.s[done][1]())done++;$('steps').innerHTML=task.s.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${esc(s[0])}</li>`).join('')+(done==task.s.length?'<li class="done">Done. Pick another task above.</li>':'')};
+$('task').onchange=e=>{task=T[e.target.value];done=0;S.ev={};S.stack=[];up()};
+/* ---------- drawing and messages ---------- */
+function up(){const v=S.view(),d=mode=='d';$('disp').hidden=!d;$('idm').hidden=mode!='i';$('prac').hidden=!d;$('m-d')?.setAttribute('aria-pressed',d);$('m-i').setAttribute('aria-pressed',mode=='i');
+ const c=$('lcd');ID_LCD(c.getContext('2d'),c.width,c.height,v,id);c.setAttribute('aria-label','Display: '+v.lcd.map(t=>t.replace(/[_\u2191\u2193]/g,' ').trim()).filter(Boolean).join('; '));[...$('led').children].forEach((x,i)=>x.className=v.ppm[i]);$('lvt').textContent=S.level<=-60?'silent':S.level>=0?'0 dBFS, distorted':S.level+' dBFS';
+ const [p,t]=PIC(v.title);c.hidden=!!t;$('plain').hidden=!t;if(t){$('plain').innerHTML=`<b>${esc(v.title)}</b>`+S.top().items().map((x,i)=>`<span class="${i==S.top().i?'on':''}">${(x.star?.()?'*':'')+esc(x.t)}</span>`).join('');$('plain').querySelector('.on')?.scrollIntoView?.({block:'nearest'})}if(d){$('sel').innerHTML=(v.sel?'Selected line: '+esc(v.sel)+'. ':'')+(t?'Lines from the table on ':'Screen pictured on ')+`<a target="_blank" rel="noopener" href="${esc(page(p))}">page ${esc(p)}</a>`+(t?'. This is a plain list, not a picture of the screen.':'.')};if(d)explain(v.key?'d:'+v.key:null,v.hid?'The guide does not picture the screen behind this line, so the copy stops here.':'');else explain(isect,imsg);steps();
+ parent.postMessage({sim:{h:document.documentElement.scrollHeight,state:{lcd:t?['','','','']:v.lcd,cur:t?null:v.cur,ppm:v.ppm}}},'*')}
+const key=k=>{S.key(k);up()};
+$('pad').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k)key(k)};
+$('dev').onkeydown=e=>{const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'back'}[e.key];if(k){e.preventDefault();key(k)}};
+$('level').oninput=e=>{S.level=+e.target.value;up()};if($('usb'))$('usb').onchange=e=>{S.usb=e.target.checked;if(!S.usb)S.rec=false;S.stack=[];up()};
+if($('m-d'))$('m-d').onclick=()=>{mode='d';up()};const IDM=new IDMView($('idm'),(g,m)=>{isect=g;imsg=m;up()});$('m-i').onclick=()=>{mode='i';up();IDM.draw()};
+function go(g){const k=g.slice(2);if(g[0]=='i'){mode='i';isect=g;imsg='';up();IDM.go(g);return}if(g[0]=='d'){mode='d';if(/^(rec|upg)/.test(k)){S.usb=true;$('usb').checked=true}S.go(k)}up()}
+addEventListener('message',e=>{const m=e.data?.guide;if(!m)return;if(m.go)go(m.go);if(m.act){if(m.act.startsWith('level:')){mode='d';S.level=+m.act.slice(6);$('level').value=S.level}else{mode='d';if(m.act=='menu'){S.stack=[];S.key('ok')}else S.key(m.act)}up()}});
+new ResizeObserver(()=>parent.postMessage({sim:{h:$('w').offsetHeight+30}},'*')).observe($('w'));
+document.fonts?.ready.then(()=>up());up();
+}</script></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOMODO-X practice touchscreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+#cam{max-width:640px;margin:0 auto;padding:18px;background:#202223;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px}
+#lcd{display:block;width:100%;aspect-ratio:1;background:#000;cursor:pointer;touch-action:none}
+.side{display:grid;grid-template-rows:1fr 1.1fr .7fr 1.1fr 1fr 1fr;gap:9px}.side button{border:1px solid #050606;border-radius:5px;background:#17191a;font-weight:600;padding:0;line-height:1.15;white-space:pre-line}.side button:active{background:#3a3f41}.side .lk{border:1px dashed #6b7173;background:none;font-size:13px}
+#say{min-height:4.4em;margin:0 auto;padding:10px 16px;max-width:640px;background:#1b1e1f;font-size:15px}#say small{color:#a9b0b1}
+.bt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:640px;margin:0 auto;padding:12px 16px}.bt button{min-height:38px;padding:3px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.bt .rec{border-color:#d1452c}.bt .rec[aria-pressed=true]{background:#b93820}
+.bt label{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:#c9cfd0;min-height:34px}.bt input{width:18px;height:18px;accent-color:#86d3d1}.bt p{flex-basis:100%;margin:0;font-size:13.5px;color:#a9b0b1}
+@media(max-width:480px){#cam{padding:8px;grid-template-columns:minmax(0,1fr) 58px;gap:8px}.side{gap:6px}.side button{font-size:13px}#say{font-size:14px;padding:8px 10px}.bt{padding:10px}}
+</style></head><body>
+<div id="cam"><canvas id="lcd" role="img" aria-label="Copy of the touchscreen on top of the camera"></canvas>
+<div class="side"><button data-k="MENU">MENU
+BACK</button><button data-k="UP" aria-label="Up">▲</button><button data-k="LOCK" class="lk" aria-label="Lock: up and down together">▲+▼
+LOCK</button><button data-k="DOWN" aria-label="Down">▼</button><button data-k="SEL">SEL
+FN</button><button data-k="PLAY" aria-label="Playback">▶</button></div></div>
+<p id="say" aria-live="polite"></p>
+<div class="bt"><button data-k="FRONT" class="rec" aria-pressed="false">REC, front</button><button data-k="FRONT-">Half press, front</button><button data-k="SIDE" class="rec" aria-pressed="false">REC, side</button><button data-k="SIDE-">Half press, side</button><label><input type="checkbox" id="nd">PL adapter with ND filter</label><label id="cardl"><input type="checkbox" id="card">Card in the camera</label>
+<p>Tap and swipe on the screen like on the camera. Hold SHUTTER, WB or the red button for a second function. The camera picture is a drawing.</p></div>
+<script src="menus.js"></script><script src="touch.js"></script>
+<script>
+{const $=q=>document.querySelector(q),L=RedTouch(KX),S=L.start(),cv=$('#lcd');let sent='',w0=0,last=performance.now(),hold=0,dn=null;
+const post=f=>{if(parent==window)return;const m=JSON.stringify(S);if(m==sent&&!f)return;sent=m;const s=S.v['Audio / TC/Audio Source'];parent.postMessage({sim:{h:document.documentElement.offsetHeight,state:{lcd:m,rec:S.rec,pre:S.pre,med:S.med,tally:S.v['System Settings/Indicators/Tally Light']?1:0,ph:/External/.test(s)&&[3,4].some(c=>S.v[`Audio / TC/External (Ch 3/4)/Ch ${c} Source`]=='+48V')?1:0}}},'*')};
+const paint=()=>L.draw(cv.getContext('2d'),cv.width,cv.height,S);
+const show=()=>{paint();const s=$('#say');s.textContent=S.msg+' ';if(S.mp){const m=document.createElement('small');m.textContent='Guide p. '+S.mp;s.append(m)}for(const b of document.querySelectorAll('.rec'))b.setAttribute('aria-pressed',!!S.rec);$('#nd').checked=!!S.o.nd;$('#card').checked=!!S.med;post()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){L.press(S,b.dataset.k);show()}});
+const at=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*480/r.width,(e.clientY-r.top)*480/r.height]};
+cv.addEventListener('pointerdown',e=>{const [x,y]=at(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}dn={x,y,lx:x,ly:y,mode:L.slide(S,x,y)?'slide':'tap'};if(dn.mode=='slide')show();clearTimeout(hold);if(L.canHold(S,x,y))hold=setTimeout(()=>{if(dn&&dn.mode=='tap'){dn.mode='done';L.hit(S,x,y,true);show()}},600)});
+cv.addEventListener('pointermove',e=>{if(!dn)return;const [x,y]=at(e);if(dn.mode=='slide'){L.slide(S,x,y);return show()}if(dn.mode=='done')return;const dx=x-dn.lx,dy=y-dn.ly;const sx=Math.trunc(dx/60),sy=Math.trunc(dy/44);if(sx||sy){dn.mode='swipe';clearTimeout(hold);L.swipe(S,sx,sx?0:sy);if(sx)dn.lx+=sx*60;if(sy)dn.ly+=sy*44;show()}});
+for(const q of ['pointerup','pointercancel'])cv.addEventListener(q,e=>{clearTimeout(hold);if(dn&&dn.mode=='tap'&&q=='pointerup'){L.hit(S,dn.x,dn.y);show()}dn=null});
+$('#nd').onchange=e=>{S.o.nd=e.target.checked;S.st=[];show()};$('#card').onchange=e=>{if(!e.target.checked&&S.rec)S.rec=0;S.med=e.target.checked?1:0;S.st=[];S.msg=S.med?'The card is in the camera.':'There is no card in the camera. On the real camera, always eject it in the Media menu first.';S.mp=220;show()};
+addEventListener('keydown',e=>{const t=L.top(S);if(t?.t=='key'&&/^[\w.,:\- ]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!/BUTTON|INPUT/.test(e.target.tagName)){t.s=t.fresh?e.key:t.s+e.key;t.fresh=0;e.preventDefault();show()}});
+addEventListener('message',e=>{const m=e.data?.guide;if(e.source!=parent||!m)return;if(m.go)L.go(S,m.go);if(m.act)for(const k of m.act.split('>')){if(k.startsWith('go:'))L.go(S,k.slice(3));else if(k.startsWith('at:')){const [x,y,h]=k.slice(3).split(',');L.slide(S,+x,+y)||L.hit(S,+x,+y,!!h)}else L.press(S,k)}show()});
+setInterval(()=>{const n=performance.now(),dt=Math.min(2,(n-last)/1000);last=n;if(document.hidden)return;const m=L.tick(S,dt);if(m||S.pg=='home'&&!S.st.length)paint();if(m)post()},250);
+const fit=()=>{if(innerWidth==w0)return;w0=innerWidth;cv.width=cv.height=Math.min(1200,Math.round(cv.clientWidth*Math.min(2.5,devicePixelRatio||1)));show();post(1)};new ResizeObserver(fit).observe(document.documentElement);document.fonts?.ready.then(()=>{show();post(1)});Promise.all([400,700,900].map(w=>document.fonts?.load(w+' 20px Roboto'))).then(paint);fit();
+window.__sim={L,S,show}}
+</script></body></html>

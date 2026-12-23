@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HyperDeck Extreme controls</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--red:light-dark(#d3121f,#ff5a5f);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#1b1d20;border-radius:8px;padding:14px;display:grid;gap:12px}
+canvas{display:block;width:100%;height:auto;border-radius:5px;background:#000}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:5px;cursor:pointer;touch-action:manipulation;padding:4px;color:#eef1f2;background:#34393d;user-select:none;-webkit-user-select:none}
+button.g{background:#c9cdcf;color:#16191b}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#k-rec{background:#8f1d1d;color:#fff}#k-rec.on{background:#ff2a1f}#k-play.on{background:#fffbe6;color:#000}#k-stop{background:#123a63;color:#fff}#k-stop.on{background:#1c86ff}.on:not(#k-rec):not(#k-play):not(#k-stop){background:#3c6fb8;color:#fff}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:66px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{background:none;border:2px solid var(--ink);color:var(--ink);padding:0 12px}.row button.sel{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+.g.on:not(#k-rec):not(#k-play):not(#k-stop){background:#fff!important;color:#000!important;box-shadow:0 0 0 3px #3c6fb8}
+#tp{position:relative;line-height:0}#hits button,#hits input{position:absolute;margin:0;padding:0;min-height:0;background:none;border-radius:3px;font-size:0;color:transparent}
+#hits button:active{background:rgba(255,255,255,.12);transform:none}#hits input{appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
+#hits input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:30px;height:30px;background:none}#hits input::-moz-range-thumb{width:30px;height:30px;background:none;border:0}
+.ld{display:flex;gap:18px;color:#d7dde0;font-size:14px;font-weight:600}.ld i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#33373a;margin-right:7px}.ld .c1 i{background:#27e06a}.ld .c2 i{background:#ff1e14}
+.ctl .keys{grid-template-columns:repeat(18,minmax(0,1fr));gap:6px}.ctl .keys b{grid-column:1/-1;color:#d7dde0;font:600 14px/1 Barlow,sans-serif;padding-top:6px}.ctl button{font-size:13px;padding:2px}
+#dev.ctl button.pb.on{background:#0f9f52!important;color:#fff!important;box-shadow:none}#dev.ctl button.rc.on{background:#d3241c!important;color:#fff!important;box-shadow:none}#k-rem.on,#k-lut.on{background:#eef1f2!important;color:#16191b!important}#dev.ctl #k-play,#dev.ctl #k-ffwd{}
+#k-eject{background:#123a63;color:#fff}#k-eject.on{background:#1c86ff!important}
+@media(max-width:460px){.ctl .keys{gap:4px}.ctl button{font-size:11.5px}.ctl .keys b{font-size:13px}}
+</style></head><body><div id="w">
+<div id="dev"><div id="tp"><canvas id="lcd" role="img"></canvas><div id="hits"></div></div><div class="ld" id="ld"></div><div class="keys" id="keys"></div></div>
+<div id="say" aria-live="polite"></div>
+<div class="row" id="med" role="group" aria-label="Cards and drives"></div>
+<h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
+</div>
+<script src="models.js"></script><script src="menus.js"></script><script src="../hyperdeck-studio/sim.js"></script><script src="../hyperdeck-shuttle/shuttle.js"></script><script src="../hyperdeck-shuttle/touch.js"></script><script src="build.js"></script><script src="ctl.js"></script><script src="tasks.js"></script>
+<script>{
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const M=HD_MODELS[location.hash.slice(1)]||HD_MODELS.x8k,S=M.touch?touchSim(M):ctlSim(M),$=i=>document.getElementById(i),cv=$('lcd');cv.width=M.touch?1280:1000;cv.height=M.touch?800:420;if(M.ctl)$('dev').className='ctl';cv.setAttribute('aria-label',M.touch?'Touchscreen':'Time display, dial lights and the state of three sample decks');const g=cv.getContext('2d');
+const N=[1,2,3,4,5,6,7,8],K=M.touch?[['rem','REM'],['lut','3D LUT'],['rew','◀◀ REW','g'],['ffwd','F FWD ▶▶','g'],['rec','REC'],['stop','STOP'],['play','PLAY','g',2]]:[
+ 'PLAYBACK',...N.map(n=>['pb'+n,''+n,'pb',2]),['pbM','M','',2],'RECORD',...N.map(n=>['rc'+n,''+n,'rc',2]),['rcM','M','',2],
+ 'IN and OUT points, trim, and who you control',['in','IN','',3],['out','OUT','',3],['entry','ENTRY','',3],['del','DELETE','',3],['trim-','TRIM −','',3],['trim+','TRIM +','',3],['player','PLAYER','g',9],['recorder','RECORDER','g',9],
+ 'Search dial',['shuttle','SHUTTLE','g',6],['jog','JOG','g',6],['position','POSITION','g',6],['dial:-1','◀ Dial','',9],['dial:1','Dial ▶','',9],
+ 'Transport',['input','INPUT','g',6],['preroll','PREROLL','g',6],['edit','EDIT','g',6],['skipb','SKIP ◀','g',6],['rec','REC','',6],['skipf','SKIP ▶','g',6],['eject','EJECT','',3],['rew','REW','g',3],['play','PLAY','g',4],['ffwd','F FWD','g',4],['stop','STOP','',4]];
+const kid=k=>'k-'+k.replace(':','').replace('+','p').replace('-1','m1');
+$('keys').innerHTML=K.map(k=>k.big?`<b>${k}</b>`:`<button id="${kid(k[0])}" data-k="${k[0]}" class="${k[2]||''}"${k[3]?` style="grid-column:span ${k[3]}"`:''}>${k[1]}</button>`).join('');
+const TK=TASKS[M.id],T=$('task');T.innerHTML=TK.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
+let task,done=0,last='',sent=0,seen='',sig='';
+function start(i){task=TK[i];done=0;S.ev={};S.t0={count:S.count,codec:S.val['rec.codec']};steps()}
+const steps=()=>{$('steps').innerHTML=task.steps.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.steps.length?'<li class="done">Done. Pick another task above.</li>':'')};
+function act(a){const [k,v]=a.split(':');if(k=='dial')S.dial(+v);else if(v&&k=='in')S.insert(v);else if(v&&k=='out')S.eject(v);else S.press(a);update(1)}
+const names=M.ctl?{tape1:'Deck 1: tape inserted',rem1:'Deck 1: remote',rem2:'Deck 2: remote',rem3:'Deck 3: remote'}:{cf1:'CFast card 1',cf2:'CFast card 2',usb:'USB disk',m2:'M.2 SSD'},isOn=k=>M.ctl?(k=='tape1'?S.dk[0].on:S.dk[k.slice(-1)-1].rem):S.slots[k].on;
+function media(){const h=Object.keys(names).map(k=>`<button data-m="${k}" class="${isOn(k)?'sel':''}" aria-pressed="${!!isOn(k)}">${names[k]}</button>`).join('');if(h!=seen){const f=document.activeElement?.dataset?.m;$('med').innerHTML=h;seen=h;if(f)$('med').querySelector(`[data-m=${f}]`)?.focus()}}
+function post(){const c={};for(const k in S)if(!['M','menus','items','t0','ev','hits'].includes(k)&&typeof S[k]!='function')c[k]=S[k];parent.postMessage({sim:{state:JSON.parse(JSON.stringify(c)),h:$('w').offsetHeight+30}},'*')}
+// every spot you can tap on the screen is a real button or slider on top of the picture
+function hits(){if(!S.hits)return;const s=S.hits.map(h=>[h.x|0,h.y|0,h.w|0,h.label,h.range?'r':''].join()).join(';');if(s!=sig){const a=document.activeElement,fl=a?.parentElement==$('hits')?a.getAttribute('aria-label'):null;sig=s;$('hits').innerHTML=S.hits.map((h,i)=>{const st=`style="left:${h.x/12.8}%;top:${h.y/8}%;width:${h.w/12.8}%;height:${h.h/8}%"`,l=h.label.replace(/[&"<]/g,c=>'&#'+c.charCodeAt()+';');return h.range?`<input type="range" ${st} data-i="${i}" aria-label="${l}" min="${h.range.min}" max="${h.range.max}" step="${h.range.step}">`:`<button ${st} data-i="${i}" aria-label="${l}"></button>`}).join('');if(fl)[...$('hits').children].find(e=>e.getAttribute('aria-label')==fl)?.focus()}
+ S.hits.forEach((h,i)=>{if(h.range){const e=$('hits').children[i];if(e&&e!=drag)e.value=h.range.v}})}
+let drag=null,longI=-1,hold=0,held=0;
+$('hits').addEventListener('input',e=>{drag=e.target;S.hits[e.target.dataset.i]?.range?.set(+e.target.value);update(1);drag=null});
+$('hits').addEventListener('click',e=>{const h=S.hits[e.target.dataset?.i];if(held){held=0;return}if(h?.fn){h.fn();update(1)}});
+const down=e=>{const h=S.hits?.[e.target.dataset?.i];held=0;if(h?.long)longI=+e.target.dataset.i;else if(h?.hold)hold=setTimeout(()=>{held=1;h.hold();update(1)},500)},up=()=>{clearTimeout(hold);if(longI>=0){S.hits[longI]?.rel?.();longI=-1}};
+$('hits').addEventListener('pointerdown',down);for(const n of ['pointerup','pointercancel','pointerleave'])$('hits').addEventListener(n,up);$('hits').addEventListener('contextmenu',e=>e.preventDefault());
+$('hits').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.repeat&&S.hits[e.target.dataset?.i]?.long)longI=+e.target.dataset.i});$('hits').addEventListener('keyup',up);
+function update(force){S.draw(g);hits();const L=S.lights();for(const k of K)if(!k.big)$(kid(k[0])).classList.toggle('on',!!L[k[0]]||S.arm==k[0]);$('ld').innerHTML=M.ctl?['REF','SERVO','REMOTE'].map(k=>`<span class="c${L[k]?1:0}"><i></i>${k}</span>`).join(''):`<span class="c${L.slot.cf1.c}"><i></i>CFAST 1</span><span class="c${L.slot.cf2.c}"><i></i>CFAST 2</span>`;if(S.say!=last){last=S.say;$('say').textContent=last}media();
+ while(done<task.steps.length&&task.steps[done][1](S)){done++;steps()}post()}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b.dataset.k)});
+$('med').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m)act((isOn(m)?'out:':'in:')+m)});
+addEventListener('keydown',e=>{if(e.target==T||e.target.type=='range')return;const k={ArrowLeft:'dial:-1',ArrowRight:'dial:1',}[e.key];if(k&&M.ctl){e.preventDefault();act(k)}});
+T.onchange=()=>{start(+T.value);update(1)};
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update(1)}if(m.act)act(m.act)});
+start(0);update(1);document.fonts?.ready.then(()=>update(1));
+let p=performance.now(),still=0;setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const live=S.moving()||M.touch&&(Object.keys(S.check).length||S.view=='input'||S.ui.win);S.tick(dt);if(longI>=0)S.hits[longI]?.long?.(dt);if(document.hidden)return;if(live||still<2){still=live?0:still+1;update()}},M.touch?130:90);
+new ResizeObserver(post).observe($('w'));
+}</script></body></html>

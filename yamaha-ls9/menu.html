@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LS9 display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:#2a2c2f}body{color:#eef2f2;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px;display:grid;gap:10px;max-width:1000px;margin:0 auto}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:6px;background:#4a5257;min-height:44px;padding:4px 8px;font-weight:600;font-size:14px;line-height:1.15}
+:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}a{color:#8fe3e0}p{margin:0}
+label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}select{width:100%;min-height:44px;background:#12181b;border:1px solid #6d777c;border-radius:6px;padding:0 8px}
+.top{display:grid;grid-template-columns:1fr 210px;gap:10px;align-items:start}
+.lcd{background:#000;border:8px solid #17191b;border-radius:8px;overflow-x:auto}canvas{display:block;width:100%;aspect-ratio:4/3;cursor:pointer}
+.side{display:grid;gap:10px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.pad button{padding:0;font-size:18px}.pad .e{font-size:13px}.dial{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.keys{display:grid;gap:8px;font-size:13px}.g{display:grid;gap:4px}.g span{color:#c4ced0}.g div{display:grid;gap:4px;grid-template-columns:repeat(8,1fr)}.g .m{grid-template-columns:repeat(8,1fr)}.g .u{grid-template-columns:repeat(4,1fr)}.g button{font-size:12.5px;padding:2px}
+[aria-pressed=true]{background:#19c98d;color:#08160f}
+#info{background:#33393c;border-radius:6px;padding:12px;display:grid;gap:6px;min-height:118px}#info small{color:#b7c2c5}#info .w{color:#ffd58a}
+details{background:#22282b;border-radius:6px;padding:2px 12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.li{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:10px}.li button{font-weight:500;background:#3b4346}
+@media(max-width:640px){.top{grid-template-columns:1fr}canvas{min-width:560px}.side{grid-template-columns:1fr 1fr}.g div,.g .m{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main>
+<label><b>Screen</b><select id="pick"></select></label>
+<div class="top"><div class="lcd" id="w" tabindex="0" aria-label="Display. Scroll sideways on a narrow screen"><canvas id="c" width="1280" height="960" role="img"></canvas></div>
+<div class="side"><div class="pad" role="group" aria-label="Cursor keys"><i></i><button data-k="up" aria-label="Cursor up">▲</button><i></i><button data-k="left" aria-label="Cursor left">◀</button><button class="e" data-k="enter">ENTER</button><button data-k="right" aria-label="Cursor right">▶</button><i></i><button data-k="down" aria-label="Cursor down">▼</button><i></i></div>
+<div class="dial"><button data-k="dec">DEC</button><button data-k="inc">INC</button><button data-k="dial-" aria-label="Turn the dial left">↺ Dial</button><button data-k="dial+" aria-label="Turn the dial right">Dial ↻</button><button data-k="home" style="grid-column:1/3">HOME</button></div></div></div>
+<section id="info" aria-live="polite"></section>
+<div class="keys" id="keys"></div>
+<details><summary>Everything on this screen</summary><div class="li" id="li"></div></details>
+</main><script src="screens.js"></script><script>
+{
+/* Working LS9 display. screens.js draws it; this page handles taps and keys. */
+const NAV=Object.entries(LS.spec).sort((a,b)=>(a[0]=='001'?0:+a[1].p[0])-(b[0]=='001'?0:+b[1].p[0])),$=i=>document.getElementById(i),PDF='https://data.yamaha.com/files/download/other_assets/6/334946/ls9_en_om_j0.pdf',MD=['ls32','ls16'],{spec,ORDER,V}=LS,esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+let st=LS.start('ls32'),msg='',mp=null,off=[0,0];try{const m=localStorage.getItem('guide-model-Yamaha LS9-32 and LS9-16');if(MD.includes(m))st=LS.start(m)}catch{}
+const G={main:'Selected channel',win:'Channel windows',scene:'Scenes',job:'Channel jobs',mon:'Monitor, cue, talkback',met:'Meters',rack:'Racks and effects',rec:'Recorder',set:'Setup',start:'Startup menu'};
+const HOLD={'SCENE MEMORY':'scene',MONITOR:'mon',SETUP:'setup','CHANNEL JOB':'job',RECORDER:'rec',METER:'met','RACK 1-4':'r14','RACK 5-8':'r58'};
+const fit=id=>id=='042'&&st.model=='ls16'?'100':id=='100'&&st.model=='ls32'?'042':id;
+const pages=p=>[].concat(p).map(t=>`<a href="${PDF}#page=${t}" target="_blank" rel="noopener">page ${t}</a>`).join(', ');
+const cap=()=>LS.chName(st)[0].replace(/ +/g,' ');
+function open(id,keep){id=fit(id);if(!spec[id])return;if(!keep&&id!=st.scr)st.hist=[...st.hist.slice(-15),st.scr];st.scr=id;st.sel=null;msg=''}
+function back(){const p=st.hist.pop();st.scr=p&&spec[p]?p:LS.view(st);st.sel=null}
+function pop(id){return!LS.scr[id].hd&&LS.scr[id].h<230}
+function press(k){const o=ORDER[k];if(!o)return;const b=pop(st.scr)?st.hist.slice().reverse().find(h=>!pop(h)):st.scr;const i=o.map(fit).indexOf(b);if(pop(st.scr)&&i>=0){open(o[i]);st.hist=[];msg='The lit key closes the window.';mp=29;return}open(o[(i+1)%o.length]);if(k=='r14')msg='The key goes through the racks with an equalizer. The manual pictures rack 1 and rack 3A.';if(k=='r58')msg='The key goes through racks 5 to 8 and the external head amps. The manual pictures some of them.';if(k=='met')msg=st.scr=='188'?'On the LS9-32 the next page has channels 33 to 64. The manual does not picture it.':'';mp=st.scr=='188'?155:29}
+const cid=x=>{const m=/^(in|mix|mt)?(\d+)$/.exec(x);return m?{k:m[1]||'in',n:+m[2]}:null},maxIn=()=>st.model=='ls16'?32:64;
+function sel(x){const c=cid(x);if(!c)return;c.n=Math.max(1,Math.min({in:maxIn(),mix:16,mt:8}[c.k],c.n));st.ch=c;if(spec[st.scr].ch)st.scr=LS.view(st);st.sel=null;msg=cap()+' is selected.';mp=[18,29]}
+function act(i,d){const it=spec[st.scr].it[i];if(!it)return;st.sel=i;msg='';const a=it[5]||'';if(!a)return;if(a[0]=='>')return open(a.slice(1));const q=LS.parse(a);
+ if(a=='x'){back();msg='The window is closed.';mp=31;return}if(a.startsWith('m:')){msg=a.slice(2);mp=it[6];return}
+ if(q.k=='v'){const l=V[q.v][0],k=LS.key(st,st.scr,i);let v=st.val[k];if(v==null)v=near(i,l);if(d)v=Math.max(0,Math.min(l.length-1,v+d));if(d||k in st.val)st.val[k]=v;msg='Set to '+(st.val[k]!=null?l[v]:shown(i)||l[v])+'. Range in the manual: '+V[q.v][1]+'. This copy moves in rough steps.';mp=V[q.v][2];return}
+ if(q.k=='t'){const k=LS.key(st,st.scr,i),v=d?d>0:!LS.isOn(st,st.scr,i);st.on[k]=v;msg=it[4]+' is '+(v?'on.':'off.');if(q.id=='tb')st.tb=v;if(q.id=='oscon')st.oscon=v;return}
+ if(q.k=='r'){const s=spec[st.scr].it;s.forEach((o,j)=>{if((o[5]||'')==a&&o[7]===it[7]||grp(o,it))st.on[LS.key(st,st.scr,j)]=j==i});msg=it[4]+' is chosen.'}}
+/* buttons of which one can be on: same kind and close together */
+const FAM={'183':[['MIX CUE','LAST CUE'],['PFL (1','AFL (1','POST PAN'],['PFL (2','AFL (2']]};
+function grp(a,b){const A=LS.parse(a[5]||''),B=LS.parse(b[5]||'');if(A.k!='r'||B.k!='r')return false;const id=st.scr;if(FAM[id]){const f=FAM[id].find(l=>l.some(n=>b[4].startsWith(n)));return f&&f.some(n=>a[4].startsWith(n))}
+ if(id=='298'||id=='299')return Math.abs(a[1]-b[1])<6&&(a[0]<105)==(b[0]<105);if(id=='042'||id=='100')return true;if(id=='257')return true;if(id=='230'||id=='234'||id=='237')return/SINGLE|MULTI/.test(a[4])==/SINGLE|MULTI/.test(b[4]);if(id=='287')return true;if(id=='188'||id=='189'||id=='180'||id=='187'||id=='034')return true;return a[7]===b[7]||Math.abs(a[1]-b[1])<4&&a[3]==b[3]}
+const shown=i=>{const it=spec[st.scr].it[i],T=LS.scr[st.scr].t.filter(t=>t[1]>=it[0]-1&&t[1]+t[5]<=it[0]+it[2]+2&&t[2]-t[3]>=it[1]-1&&t[2]<=it[1]+it[3]+1&&/[\d∞C]/.test(t[0])&&!/^[A-Z]{2}/.test(t[0])).sort((a,b)=>b[2]-a[2])[0];return T&&T[0].replace(/^0\. 00$/,'0.00')};
+function near(i,l){const s=shown(i);if(!s)return Math.floor(l.length/2);let j=l.indexOf(s);if(j<0)j=l.indexOf('+'+s);if(j>=0)return j;const n=x=>/∞/.test(x)?(/^-/.test(x)?-999:1e9):parseFloat(x)*(/k$/.test(x)?1000:1);let b=0;l.forEach((x,q)=>{if(Math.abs(n(x)-n(s))<Math.abs(n(l[b])-n(s)))b=q});return b}
+function move(dx,dy){const I=spec[st.scr].it;if(!I.length)return;if(st.sel==null){st.sel=0;return}const c=i=>[i[0]+i[2]/2,i[1]+i[3]/2],[x,y]=c(I[st.sel]);let b=null,bd=1e9;I.forEach((it,j)=>{if(j==st.sel)return;const[u,v]=c(it),p=(u-x)*dx+(v-y)*dy,o=Math.abs((u-x)*dy)+Math.abs((v-y)*dx);if(p<=2)return;const q=p+o*2.5;if(q<bd){bd=q;b=j}});if(b!=null)st.sel=b;msg=''}
+function key(k){mp=null;msg='';let m;if(k=='up')move(0,-1);else if(k=='down')move(0,1);else if(k=='left')move(-1,0);else if(k=='right')move(1,0);
+ else if(k=='enter'){if(st.sel==null){if(st.scr=='263'){open('229',1);msg='The console is open again.'}else msg='First move the cursor to a button.'}else act(st.sel,0)}
+ else if(/^(dec|inc|dial[+-])$/.test(k)){const d=k=='inc'||k=='dial+'?1:-1;if(st.sel==null){const c=st.ch;sel(c.k+(c.n+d))}else{const a=spec[st.scr].it[st.sel][5]||'';if(/^v:|^t/.test(a))act(st.sel,d);else msg='The dial changes the item under the cursor. This item opens with ENTER, or this copy does not change it.'}}
+ else if(k=='home'){st.hist=[];st.scr=LS.view(st);st.sel=null;msg='HOME shows the settings of '+cap()+'.';mp=31}
+ else if(k=='rackboth')open('191');else if(HOLD[k])press(HOLD[k]);
+ else if(k=='lamp:startup')open('312');
+ else if(m=/^sel:(.+)$/.exec(k)){sel(m[1])}else if(m=/^on:(.+)$/.exec(k)){const o=st.ch;st.ch=cid(m[1])||o;const kk=st.ch.k+st.ch.n+'/on',v=!(kk in st.on?st.on[kk]:true);st.on[kk]=v;msg=cap()+' is '+(v?'on.':'off.');mp=17;if(spec[st.scr].ch)st.scr=LS.view(st)}
+ else if(m=/^cue:(.+)$/.exec(k)){st.cue=st.cue==m[1]?null:m[1];msg=st.cue?'You now hear '+LS.chName({ch:cid(m[1])||st.ch})[0].replace(/ +/g,' ')+'. The CUE lamp blinks and the stereo meter shows the cue level.':'CUE is off.';mp=[17,20]}
+ else if(k=='cueclear'){st.cue=null;msg='All CUE keys are off.';mp=20}
+ else if(m=/^mm:(\d+)$/.exec(k)){const n=+m[1];if(st.ch.k=='in'){msg=`SELECTED SEND now sets how much of ${cap()} goes to MIX ${n}.`;st.scr='001';st.sel=spec['001'].it.findIndex(i=>i[4]=='To MIX '+n)}else if(st.ch.k=='mix'){if(n>8)msg='A MIX channel can go to MATRIX 1 to 8. Keys 9 to 16 stay dark.';else{st.scr='064';st.sel=spec['064'].it.findIndex(i=>i[4]=='To MATRIX '+n);msg=`SELECTED SEND now sets how much of ${cap()} goes to MATRIX ${n}.`}}else{st.scr='071';st.sel=spec['071'].it.findIndex(i=>i[4]=='From MIX '+n);msg=`SELECTED SEND now sets how much of MIX ${n} goes to ${cap()}.`}mp=[20,21]}
+ else if(m=/^enc:(\w+)$/.exec(k)){const w={gain:'HA GAIN',pan:'PAN',send:null,d1:'DYNA 1 THRESHOLD',d2:'DYNA 2 THRESHOLD',q:'Q',f:'frequency',g:'gain'}[m[1]];st.scr=LS.view(st);const B=['LOW','LOW MID','HIGH MID','HIGH'][st.band??3],n=m[1]=='send'?/^(To|From)/:/^[qfg]$/.test(m[1])?B+' '+w:w,j=spec[st.scr].it.findIndex(i=>n instanceof RegExp?n.test(i[4]):i[4]==n);if(j<0)msg='This knob does nothing for this kind of channel.';else if(m[1]=='send'&&st.sel!=null&&n.test(spec[st.scr].it[st.sel]?.[4]))act(st.sel,1);else act(j,1);mp=21}
+ else if(m=/^band:(\d)$/.exec(k)){st.band=+m[1];const B=['LOW','LOW MID','HIGH MID','HIGH'][st.band];st.scr=LS.view(st);st.sel=spec[st.scr].it.findIndex(i=>i[4]==B+' Q');msg=`The EQ knobs now work on the ${B} band.`;mp=[21,22]}
+ else if(m=/^layer:(\d)$/.exec(k)){const n=+m[1],L=st.model=='ls16'?['CH 1 to 16','CH 17 to 32','MIX 1 to 16']:['CH 1 to 32','CH 33 to 64','MIX 1 to 16, MATRIX 1 to 8 and MONO'];st.layer=n;msg=n<3?`The faders now control ${L[n]}.`:'The faders now control the channels that you chose yourself (custom fader layer).';mp=[19,28]}
+ else if(m=/^udk:(\d+)$/.exec(k)){msg=`Key ${m[1]} does what you gave it under SETUP, USER DEFINED KEYS.`;mp=196}
+ else if(m=/^go:(\w+)$/.exec(k))open(m[1]);
+ draw()}
+const KG=[['DISPLAY ACCESS','u',[['SCENE MEMORY'],['MONITOR'],['SETUP'],['CHANNEL JOB'],['RECORDER'],['METER'],['RACK 1-4'],['RACK 5-8']]],['MIX/MATRIX SELECT','m',Array.from({length:16},(_,i)=>[String(i+1),'mm:'+(i+1)])],['SEL of a channel (examples)','m',[['CH 1','sel:in1'],['CH 2','sel:in2'],['CH 3','sel:in3'],['CH 4','sel:in4'],['MIX 1','sel:mix1'],['MIX 2','sel:mix2'],['MATRIX 1','sel:mt1'],['Both RACK keys','rackboth']]]];
+$('keys').innerHTML=KG.map(([n,c,b])=>`<div class="g"><span>${n}</span><div class="${c}">${b.map(([t,k])=>`<button data-k="${k||t}">${t}</button>`).join('')}</div></div>`).join('');
+$('pick').innerHTML=Object.entries(G).map(([g,n])=>`<optgroup label="${n}">${NAV.filter(([,s])=>s.g==g).map(([i,s])=>`<option value="${i}">${esc(s.n)}</option>`).join('')}</optgroup>`).join('');
+function info(){const s=spec[st.scr],it=st.sel!=null?s.it[st.sel]:null;$('info').innerHTML=(it?`<b>${esc(it[4])}</b><p>${esc(LS.say[it[7]])}</p>`:`<b>${esc(s.n)}</b><p>${esc(s.w)}</p>`)+(msg?`<p class="w">${esc(msg)}</p>`:'')+(it&&/^[tr>vm]/.test(it[5]||'')?'':it?'<small>This copy only explains this part.</small>':'')+`<small>Manual: ${pages(it&&it[6]?it[6]:s.p)}${mp&&String(mp)!=String(it?it[6]:s.p)?', '+pages(mp):''}</small>`}
+let sig='';function draw(){off=LS.draw($('c').getContext('2d'),1280,960,st);info();$('pick').value=st.scr;$('c').setAttribute('aria-label','Display: '+spec[st.scr].n);if(sig!=st.scr){sig=st.scr;$('li').innerHTML=spec[st.scr].it.map((i,j)=>`<button data-i="${j}">${esc(i[4])}</button>`).join('')}
+ for(const b of document.querySelectorAll('[data-k^="sel:"]'))b.setAttribute('aria-pressed',b.dataset.k=='sel:'+st.ch.k+st.ch.n);
+ parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+4,state:JSON.parse(JSON.stringify(st))}},'*')}
+$('c').addEventListener('click',e=>{const r=$('c').getBoundingClientRect(),X=(e.clientX-r.left)/r.width*320,Y=(e.clientY-r.top)/r.height*240,x=X-off[0],y=Y-off[1];mp=null;let b=-1,a=1e9;spec[st.scr].it.forEach((i,j)=>{if(x>=i[0]-1&&x<=i[0]+i[2]+1&&y>=i[1]-1&&y<=i[1]+i[3]+1&&i[2]*i[3]<a){a=i[2]*i[3];b=j}});
+ if(b>=0){const q=LS.parse(spec[st.scr].it[b][5]||'');act(b,q.k=='v'?0:0)}else{st.sel=null;msg='';if(Y<25&&(LS.scr[st.scr].hd||LS.scr[st.scr].h<212)){if(X<75){msg='This is the selected channel: its number, name and icon. Turn the dial to choose another channel.'}else if(X<228){msg='The stored scene that you work on. R means that you can only read it, E that you changed something. The box at the right shows the user, or that talkback or the oscillator is on.'}else msg='On/off and level of ST IN channels 1 to 4.';mp=30}}draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-i]');if(!b)return;if(b.dataset.i!=null){mp=null;msg='';act(+b.dataset.i,0);draw()}else key(b.dataset.k)});
+$('pick').onchange=e=>{mp=null;const id=e.target.value;if(id=='001')st.ch={k:'in',n:1};if(id=='064')st.ch={k:'mix',n:1};if(id=='071')st.ch={k:'mt',n:1};open(id);if(id!='042'&&id!='100');else{st.scr=id}draw()};
+document.addEventListener('keydown',e=>{if(e.target.closest('select,summary,a'))return;const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(k&&document.activeElement==$('w')){e.preventDefault();key(k)}else if(e.key=='Enter'&&document.activeElement==$('w'))key('enter')});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act){const m=/^model-(\w+)$/.exec(g.act);if(m){const s=st.scr;st=LS.start(MD.includes(m[1])?m[1]:'ls32');st.scr=fit(s);msg='';draw()}else key(g.act)}if(g.go){mp=null;const at=g.go.split('/');g.go=at[0];if(g.go=='064')st.ch={k:'mix',n:1};if(g.go=='071')st.ch={k:'mt',n:1};if(g.go=='001'&&st.ch.k!='in')st.ch={k:'in',n:1};open(g.go);if(at[1]!=null&&spec[st.scr].it[+at[1]])st.sel=+at[1];draw()}});
+addEventListener('resize',draw);draw();if(document.fonts)Promise.all(['500','600'].map(w=>document.fonts.load(w+' 20px "Barlow Semi Condensed"'))).then(draw,()=>{});
+}
+</script></body></html>

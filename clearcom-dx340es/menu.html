@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>DX340ES working controls</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px;max-width:820px;margin:auto}
+#dev{background:#23272a;color:#f0f3f4;border-radius:8px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}@media(min-width:621px){#dev:not(.p){grid-template-columns:1fr 1fr}}#dev.p{background:#22272b;grid-template-columns:minmax(0,1fr)}
+.b{border:1px solid #ffffff3d;border-radius:6px;padding:10px;display:grid;gap:8px;align-content:start}.b.r{background:#15181a}.b.w{grid-column:1/-1}.b h3{font:600 15px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+.k{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;min-width:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:8px 12px;color:var(--ink);background:var(--soft);user-select:none;-webkit-user-select:none}button:focus-visible,[data-a]:focus-visible{outline:3px solid #7fc0ff;outline-offset:2px}
+#dev button{background:#15181a;color:#f0f3f4;border:1px solid #ffffff40}#dev button[aria-pressed=true]{background:#dfe6ea;color:#101416}#dev button.red{background:#c81e27;color:#fff;border-color:#ff9a9a}#dev button.red[aria-pressed=true]{background:#ffd9d9;color:#5d0a10}#dev button:active{filter:brightness(1.3)}
+.l{display:inline-flex;align-items:center;gap:6px;font-size:15px}.l i{width:15px;height:15px;border-radius:50%;background:#66727a;border:1px solid #0008;flex:none}.l .g{background:#3ee868}.l .r{background:#ff4036}.l .a{background:#ffab2e}.l .x{background:#fff4cf}.l u{text-decoration:none;opacity:.85}
+canvas{display:block;width:78px;height:116px;border-radius:4px}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:98px;overflow-wrap:anywhere}#say p{margin:0}#say p+p{margin-top:5px}
+.o{display:flex;flex-wrap:wrap;gap:8px}.o h3{flex-basis:100%;margin:0;font-size:15px}#src{font-size:13px;color:var(--mut)}button[aria-pressed=true].t{background:var(--ink);color:var(--bg)}
+.ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px}#dev .ks button{color:#8fbcff;border-color:#4b8ee8;min-height:54px}#dev .ks button[aria-pressed=true]{background:#8fbcff;color:#0c1420}#dev.h .ks button{color:#f0f3f4;border-color:#ffffff40}#dev.h .ks button[aria-pressed=true]{background:#dfe6ea;color:#101416}#dev.h{background:#43566b}
+#pn{display:none}@media(max-width:620px){#dev:not(.p) .b{display:none}#dev:not(.p) .b.on{display:grid}#pn{display:flex}}@media(max-width:420px){body{padding:8px}#dev{padding:8px}}
+#dev button.blu{background:#1d6fb8;color:#fff;border-color:#9fd0ff}#dev .ks.rd button{color:#ff9aa6;border-color:#e5394d}#dev .ks.rd button[aria-pressed=true]{background:#ff9aa6;color:#1d0508}</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div class="o" id="pn"></div><div id="dev"></div><div class="o" id="out"></div><div id="say" aria-live="polite"></div><small id="src"></small></div>
+<script src="screen.js"></script>
+<script>
+const $=s=>document.querySelector(s),M=['mb340es','bp340','wh340'].includes(location.hash.slice(1))?location.hash.slice(1):'mb340es',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let msg='',tm=0,ph=1;const later=(f,t)=>{clearTimeout(tm);tm=setTimeout(f,t)},stop=()=>clearTimeout(tm);
+const btn=(a,t,on,c='',lab)=>`<button data-a="${a}"${on==null?'':` aria-pressed="${!!on}"`}${c?` class="${c}"`:''}${lab?` aria-label="${lab}"`:''}>${t}</button>`,led=(t,c,w)=>`<span class="l"><i class="${c||''}"></i>${t}${w?` <u>${w}</u>`:''}</span>`,CN={g:'green',r:'red'};
+let S,draw,act,go;
+if(M=='mb340es'){
+ /* ---- base station ---- */
+ const s=S={pwr:1,disp:' ',fl:0,alt:0,hold:0,n:0,mode:'',sec:0,run:0,num:'',ok:0,near:1,dual:1,sel:{L:0,R:2},talk:{L:0,R:0},rx:-1,low:0,pane:'P'};
+ const C=['O','ALL','X'],IDS='0123456789AbCdE',PN=a=>/^(sel|talk)[LR]$/.test(a)?a.slice(-1):/^(mode|sec|near|prim)$/.test(a)||/^sync/.test(a)?'S':'P';
+ /* what the display shows at rest: blank for a primary, the sync state for a secondary */
+ const rest=()=>{s.fl=s.alt=0;s.disp=!s.run?' ':s.ok?s.num:'r2'},idle=()=>{s.mode='';rest()};
+ const boot=(t='')=>{const old=s.run&&s.ok;s.mode='boot';s.disp='8';s.fl=s.alt=0;s.talk={L:0,R:0};s.rx=-1;msg=t+'The display shows 8 for about 3 seconds.';later(()=>{s.disp='S';msg='This sign shows for half a second: the radio has started.';draw();later(()=>{s.run=s.sec;if(!s.sec){s.ok=0;s.num='';idle();msg='The display is blank. The base station is ready.'}else if(old&&s.near){s.mode='';rest();msg='It was synced before, so it tries again for up to 60 seconds. It worked: '+(s.num=='P'?'a steady P.':'a steady '+s.num+'.')}else if(old)fail();else{s.ok=0;s.num='';idle();msg='Two lines: this secondary base station has no sync yet. Press REGISTER to choose 1, 2, 3 or P.'}draw()},900)},2600)};
+ const fail=()=>{s.mode='';s.fl=s.alt=0;s.ok=0;if(s.num=='P'){s.disp='J';msg='The second try failed as well. This base station now works as a normal primary. Switch off and on, or press RESET, to try again.'}else{s.disp='r3';msg='Three lines: the sync failed. You can still register beltpacks. Switch off and on, or press RESET, to try again.'}};
+ const pickEnd=()=>{if(s.num=='P'){s.mode='search';s.alt=1;msg='The display alternates between P and one low line. The base station searches for 40 seconds, and once more if that fails.';later(()=>{if(s.near){s.ok=1;s.mode='';s.alt=0;s.disp='P';msg='A steady P: this base station follows the primary.'}else fail();draw()},4200)}else{s.mode='search';msg=`Number ${s.num} is chosen. It searches for 40 seconds. Now press REGISTER on the primary base station.`;later(()=>{fail();draw()},9000)}draw()};
+ const wipe=t=>{s.n=0;s.ok=0;s.num='';s.mode='';s.fl=s.alt=0;s.disp='c';msg=t+' A small c: all registrations are gone. Register every beltpack and headset again.';later(()=>{rest();draw()},4000)};
+ const lt=x=>!s.pwr||s.low&&!ph?-1:s.sel[x],show=()=>!s.pwr?' ':s.alt?(ph?'P':'r1'):s.fl&&!ph?' ':s.disp;
+ const state=()=>{const q=x=>{const o={},i=lt(x);if(i>=0)o[C[i]]=s.talk[x]?'r':'g';return o};return{pwr:s.pwr,disp:show(),lt:{L:q('L'),R:q('R')},rx:s.pwr&&s.rx>=0?{[C[s.rx]]:1}:{},dual:s.dual,sec:s.sec}};
+ draw=()=>{const V=n=>s.pane==n?' on':'',hs=x=>{const n=x=='L'?'Left':'Right';return `<section class="b${V(x)}"><h3>${n} headset</h3><div class="k" data-l="${x}">${C.map((c,i)=>led(c,lt(x)==i?(s.talk[x]?'r':'g'):'',s.pwr&&s.sel[x]==i?(s.talk[x]?'red':'green'):'')).join('')}</div><div class="k">${btn('sel'+x,'SELECT',null,'blu','SELECT, '+n+' headset')}${btn('talk'+x,'TALK',s.talk[x],'red','TALK, '+n+' headset')}</div></section>`};
+  $('#dev').innerHTML=`<section class="b w${V('P')}"><h3>Power and registration</h3><div class="k"><canvas width="156" height="232" role="img" aria-label="STATUS display"></canvas>${btn('pwr','POWER',s.pwr)}${btn('hold','Keep CLEAR/BAND pressed',s.hold)}${btn('reg','REGISTER')}${btn('reset','RESET')}</div><div class="k"><b>RECEIVE</b>${C.map((c,i)=>led(c,s.pwr&&s.rx==i?'g':'',s.pwr&&s.rx==i?'green':'')).join('')}</div></section>${hs('L')}${hs('R')}
+  <section class="b r w${V('S')}"><h3>Switches on the right side</h3><div class="k">${btn('mode','MODE: '+(s.dual?'DUAL':'SNGL'))}${btn('sec','BASE: '+(s.sec?'SEC':'PRI'))}</div></section>`;
+  $('#pn').innerHTML=[['P','Registration'],['L','Left headset'],['R','Right headset'],['S','Side switches']].map(([i,n])=>btn('v:'+i,n,s.pane==i,'t')).join('');
+  dxDigit($('canvas').getContext('2d'),156,232,show());
+  $('#out').innerHTML='<h3>Around the base station</h3>'+btn('pack','Register a beltpack: hold ALL, press PWR')+btn('rx','A beltpack talks: '+(s.rx<0?'nobody':C[s.rx]))+btn('low','Battery almost empty',s.low,'t')+(s.sec||s.run?btn('prim','Press REGISTER on the primary')+btn('near','Primary in reach: '+(s.near?'yes':'no'),s.near,'t'):'');
+  $('#say').innerHTML='<p>'+(msg||(s.pwr?`Ready. ${s.n} of 15 beltpacks and headsets registered.`:'The base station is off.'))+'</p>';
+  $('#src').textContent='From the manual, PDF pages 14, 17 to 21, 23 and 25. Waiting times are shortened. The order of SELECT follows the text of the manual.';
+  send(state())};
+ const blink=()=>{dxDigit($('canvas').getContext('2d'),156,232,show());for(const x of 'LR')document.querySelectorAll(`[data-l=${x}] i`).forEach((e,i)=>e.className=lt(x)==i?(s.talk[x]?'r':'g'):'');send(state())};
+ if(!calm)setInterval(()=>{if(s.pwr&&(s.low||s.fl||s.alt)){ph^=1;blink()}else if(!ph){ph=1;blink()}},550);
+ act=a=>{let q;if(a[1]==':'){s.pane=a[2];return draw()}msg='';s.pane=PN(a);
+  if(a=='pwr'){stop();s.pwr^=1;if(s.pwr){if(s.hold){s.disp='8';s.fl=s.alt=0;s.mode='boot';msg='You keep CLEAR/BAND pressed while the power comes on. Let it go now that you see the 8.'}else boot('Power is on. ')}else{s.mode='';s.fl=s.alt=0;s.talk={L:0,R:0};s.rx=-1;msg='You held POWER until the lights went out. The base station is off.'}}
+  else if(a=='mode'){s.dual^=1;if(!s.dual){s.sel={L:0,R:0}}msg=s.dual?'DUAL: channel O, X or both. Three people can talk hands-free.':'SNGL: everyone is on channel O. Four people can talk hands-free.'}
+  else if(a=='sec'){s.sec^=1;msg=(s.sec?'SEC: this base station will follow another one.':'PRI: this base station will lead.')+(s.pwr?' Now switch it off and on, or press RESET.':' Now press POWER.')}
+  else if(a=='near'){s.near^=1;msg=s.near?'The primary base station is on and in reach.':'The primary base station is off or out of reach.';if(!s.near&&s.run&&s.ok&&s.pwr){msg+=' This one lost its sync and tries again for 60 seconds.';if(s.num=='P')s.alt=1;later(()=>{fail();draw()},3500)}}
+  else if(a=='hold'&&!s.pwr){s.hold^=1;msg=s.hold?'You keep CLEAR/BAND pressed while the base station is off. Now press POWER to clear all registrations.':'You let CLEAR/BAND go.'}
+  else if(!s.pwr)msg='The base station is off. Press POWER first.';
+  else if(a=='hold'){s.hold^=1;if(!s.hold&&s.mode=='boot'&&s.disp=='8'){s.run=s.sec;wipe('You let CLEAR/BAND go at the 8.')}else msg=s.hold?'You keep CLEAR/BAND pressed. Now press RESET to clear all registrations.':'You let CLEAR/BAND go.'}
+  else if(a=='reset'){if(s.hold){s.hold=0;s.run=s.sec;wipe('You kept CLEAR/BAND pressed after RESET.')}else boot('The base station starts again. ')}
+  else if(a=='reg'){if(s.hold)msg='The manual does not say what CLEAR/BAND and REGISTER do together.';else if(s.mode=='boot')msg='Wait until the base station has started.';
+   else if(s.run&&!s.ok&&s.disp!='r3'&&s.disp!='J'){const o=['1','2','3','P'];s.fl=s.alt=0;s.mode='pick';s.num=s.disp=o[(o.indexOf(s.num)+1)%4];msg=s.num=='P'?'P: it finds the primary by itself. Wait to keep it.':`Number ${s.num}. Give each secondary base station its own number. Wait to keep it, or press again for the next.`;later(pickEnd,3000)}
+   else{s.mode='open';s.fl=s.alt=0;s.disp='o';msg='A small o: open for a new beltpack or headset. Now hold ALL on the beltpack and press its power button.';later(()=>{if(s.mode=='open'){idle();msg='Nothing was registered. Press REGISTER again.';draw()}},9000)}}
+  else if(a=='prim'){if(s.mode=='search'&&s.num!='P'){if(!s.near)msg='The primary is out of reach, so this one does not find it.';else{s.fl=1;msg=`The primary answers. The number ${s.num} flashes.`;later(()=>{s.fl=0;s.ok=1;s.mode='';s.disp=s.num;msg=`A steady ${s.num}: this base station is in sync with the primary.`;draw()},2600)}}else msg='First choose 1, 2 or 3 on this secondary base station with REGISTER and wait.'}
+  else if(a=='pack'){if(s.mode!='open')msg='Press REGISTER on the base station first.';else if(s.n>=15){s.mode='';s.disp='F';msg='F: 15 are registered. The headset says "Registration failed". Clear all registrations first.';stop()}else{s.mode='wait';msg='The beltpack registers.';later(()=>{s.disp=IDS[s.n];s.n++;s.mode='';msg=`"Registration complete". Number ${s.disp}: this is beltpack ${s.n} of 15.`;draw();later(()=>{rest();draw()},4500)},1600)}}
+  else if(a=='rx'){s.rx=s.rx>1?-1:s.rx+1;if(!s.dual&&s.rx>0)s.rx=-1;msg=s.rx<0?'Nobody talks. The RECEIVE lights are off.':`A beltpack talks on ${s.rx==1?'both channels':C[s.rx]}. The RECEIVE light ${C[s.rx]} is green. `+(s.rx==1?'Both relays switch.':`Relay ${C[s.rx]} switches.`)}
+  else if(a=='low'){s.low^=1;msg=s.low?'The battery of the base station is almost empty. The lights of both headsets blink and everyone hears a tone every 8 seconds.':'The base station has full power again.'}
+  else if(q=/^sel([LR])$/.exec(a)){const x=q[1];if(!s.dual){msg='MODE is at SNGL: only channel O is in use.'}else{s.sel[x]=(s.sel[x]+1)%3;msg=`The ${x=='L'?'left':'right'} headset is on ${s.sel[x]==1?'O and X together':'channel '+C[s.sel[x]]}. `+(s.talk[x]?'Red: you talk and listen.':'Green: you only listen.')}}
+  else if(q=/^talk([LR])$/.exec(a)){const x=q[1];s.talk[x]^=1;msg=s.talk[x]?`Red: the ${x=='L'?'left':'right'} headset talks on ${s.sel[x]==1?'O and X':C[s.sel[x]]}. The relays do not switch. Press again to stop.`:'Green: you only listen.'}
+  draw()};
+ const D={8:'The 8 shows for about 3 seconds after power on.',S:'This sign shows for half a second: the radio has started.',blank:'A blank display: the base station is ready.',o:'A small o: open for a new beltpack or headset.',num:'Number 0: the first beltpack. The numbers go to 9, then A to E.',F:'F: the list is full, with 15 registered.',c:'A small c: all registrations are gone.',r2:'Two lines: secondary, no sync yet. You cannot register beltpacks.',n:'A steady number: this secondary base station is in sync.',r3:'Three lines: the sync failed or was lost. You can still register beltpacks.',P:'A steady P: this base station synced by itself.',J:'This sign means that the second try failed. The base station now works as a normal primary.'};
+ go=g=>{stop();s.pwr=1;s.hold=0;s.low=0;s.pane=PN(g);s.fl=s.alt=0;msg='';
+  if(/^(d\/(r2|r3|n|P|J)|sync)/.test(g)){s.sec=s.run=1;s.near=1}else if(!/^(mode|sel|talk|low|rx)/.test(g))s.sec=s.run=s.ok=0,s.num='';
+  if(!g.startsWith('d/'))idle();
+  if(g.startsWith('d/')){const d=g.slice(2);s.mode='';if(!D[d])return draw();s.ok=d=='n'||d=='P'?1:0;s.num=d=='n'?'1':d=='P'||d=='J'?'P':'';s.disp=d=='blank'?' ':d=='num'?'0':d=='n'?'1':d;msg=D[d]}
+  else if(g=='reg'){act('reg');return}else if(g=='clear')msg='Press Keep CLEAR/BAND pressed, then RESET. The small c confirms it.';else if(g=='reset')msg='Press RESET. The display shows 8 and goes blank.';
+  else if(/^sync/.test(g)){s.ok=0;s.num='';rest();msg=g=='sync/p'?'This base station is at SEC. Press REGISTER past 1, 2 and 3 until you see P, and wait.':'This base station is at SEC. Two lines: no sync yet. Press REGISTER until you see 1, 2 or 3, and wait.'}
+  else if(g=='mode')msg=s.dual?'The switch is at DUAL: channel O, X or both.':'The switch is at SNGL: only channel O.';else if(/^sel/.test(g)){s.dual=1;msg='Press SELECT. Each press goes to the next choice.'}else if(/^talk/.test(g))msg='Press TALK. The light changes from green to red.';else if(g=='rx'){s.rx=-1;act('rx');return}else if(g=='low'){act('low');return}
+  draw()};
+}else{
+ /* ---- beltpack and headset ---- */
+ const W=M=='wh340',REC=W?8:12,N={o:'O',all:'ALL',x:'X',up:'▲',down:'▼'},NN={o:'O',all:'ALL',x:'X',up:'volume up',down:'volume down'},T=['o','all','x'];
+ /* the modes of PDF page 28: what O, X and ALL do */
+ const MD={hc:['O','X',1,'O, X and ALL','All keys do what they say. This is the standard.'],o:['O','O',0,'Only O','O and X both talk on O. ALL does nothing.'],oa:['O','O',1,'O and ALL','O and X both talk on O. ALL works.'],x:['X','X',0,'Only X','O and X both talk on X. ALL does nothing.'],xa:['X','X',1,'X and ALL','O and X both talk on X. ALL works.'],ox:['O','X',0,'O and X, no ALL','O and X work. ALL does nothing.']};
+ const s=S={on:1,led:'g',tx:'',keep:{},mic:REC,side:0,md:'hc',latch:1,low:0,out:0},kept=()=>Object.keys(s.keep).filter(k=>s.keep[k]),lst=a=>a.map(k=>N[k]).join(', ').replace(/, ([^,]*)$/,' and $1'),lamp=()=>!s.on?'':s.out?(ph?'r':''):s.led,word=()=>!s.on?'off':s.out?'blinks red':s.led=='g'?'green':'off';
+ const state=()=>({on:s.on,l:{X:lamp(),O:lamp()}});
+ draw=()=>{const l=lamp(),K=a=>btn(a,N[a],s.tx==a||s.keep[a],'',NN[a]);$('#dev').className='p'+(W?' h':'');
+  const keys=W?`<div class="ks"><span></span>${K('up')}<span></span>${K('o')}${K('all')}${K('x')}<span></span>${K('down')}${btn('pwr','Power',null,'red')}</div>`:`<div class="ks">${K('x')}${K('all')}${K('o')}</div><div class="ks rd">${K('up')}<span></span>${btn('pwr','PWR')}${K('down')}</div>`;
+  $('#dev').innerHTML=`<section class="b"><h3>${W?'WH340 headset':'BP340 beltpack'}: ${s.on?'on':'off'}</h3><div class="k">${W?led('Power/talk light',l,word()):led('X side',l,word())+led('O side',l,word())}</div>${keys}</section>`;
+  $('#out').innerHTML='<h3>Keep a key pressed for a two-key setting</h3>'+['x','all','o','up','down'].map(k=>btn('k:'+k,N[k],s.keep[k],'t','Keep '+NN[k]+' pressed')).join('')+'<h3>Other</h3>'+btn('pwroff','Hold power 2 seconds')+btn('out',s.out?'Back in reach':'Out of reach')+btn('low',s.low?'Put in a full battery':'Battery almost empty');
+  const lv=n=>n?n+' down from the maximum':'maximum';$('#say').innerHTML=`<p>${msg||(s.on?'On and ready.':'Off.')}</p><p>Mode: ${MD[s.md][3]}, ${s.latch?'hands-free':'push-to-talk'}. Microphone: ${lv(s.mic)}.${W?'':' Sidetone: '+lv(s.side)+'.'}</p>`;
+  $('#src').textContent='From the manual, PDF pages 19, 23, 24 and 26 to 28. The manual does not say what the lights show while you talk.';
+  send(state())};
+ const blink=()=>{const l=lamp();document.querySelectorAll('#dev .l i').forEach(e=>e.className=l);send(state())};if(!calm)setInterval(()=>{if(s.on&&s.out){ph^=1;blink()}else if(!ph){ph=1;blink()}},550);
+ const talk=k=>{const m=MD[s.md];if(s.out){msg='You are out of reach. Nobody hears you.';return}
+  if(k=='all'){if(!m[2]){msg='ALL does nothing in this mode.';return}s.tx='all';msg='You hold ALL: you talk on O and X, and both relays switch. It ends when you let go.';later(()=>{s.tx='';msg='You let ALL go. Talk is off.';draw()},2600);return}
+  const c=k=='o'?m[0]:m[1];if(s.latch&&s.tx==k){s.tx='';stop();msg=`Talk on ${c} is off.`;return}stop();s.tx=k;msg=`You talk on channel ${c}. Relay ${c} switches.`+(N[k]!=c?` In this mode the ${N[k]} key works as ${c}.`:'');if(s.latch)msg+=' Press the key again to stop.';else{msg+=' Push-to-talk: it ends when you let go.';later(()=>{s.tx='';msg='You let the key go. Talk is off.';draw()},2600)}};
+ const power=()=>{const k=kept(),is=(...a)=>k.length==a.length&&a.every(x=>s.keep[x]);s.on=1;s.tx='';s.led='g';let m='',f=0;
+  if(!k.length)m='On.';else if(is('all')){s.led='';msg='You held ALL: it registers to the base station.';s.keep={};draw();later(()=>{s.led='g';msg='"Registration complete". This only works if you pressed REGISTER on the base station first.';draw()},2200);return}
+  else if(is('all','up')){s.latch=1;m='Hands-free: O and X stay on after a short press.'}else if(is('all','down')){s.latch=0;m='Push-to-talk: hold a key while you talk, let go to listen.'}
+  else{f=is('x','o','all')?'hc':is('o')?'o':is('o','all')?'oa':is('x')?'x':is('x','all')?'xa':is('x','o')?'ox':'';if(f){s.md=f;m=MD[f][3]+': '+MD[f][4]}else m='The manual gives no mode for these keys. It just switches on.'}
+  s.keep={};msg=m+(k.length&&m[0]!='T'?' It remembers this after you switch it off.':'')};
+ act=a=>{let q;msg='';
+  if(q=/^k:(\w+)$/.exec(a)){s.keep[q[1]]^=1;const k=kept();msg=k.length?`You keep ${lst(k)} pressed. `+(s.on?'Now press ▲ or ▼. For a setting with the power button, switch it off first.':'Now press the power button.'):'No key is kept pressed.'}
+  else if(a=='pwr'){if(s.on)msg='It is already on. Hold the button for 2 seconds to switch it off.';else power()}
+  else if(a=='pwroff'){if(!s.on)msg='It is already off. Press the power button to switch it on.';else{stop();s.on=0;s.tx='';msg='You hear "Power off".'}}
+  else if(a=='low'){s.low^=1;msg=s.low?'You hear "Change battery". '+(W?'Press the blue button and slide the battery out from underneath.':'Take it out of its pouch, slide the latch in the direction of the arrow and lift the battery out.'):'A full battery is in.'}
+  else if(!s.on)msg='It is off. Press the power button first.';
+  else if(a=='out'){s.out^=1;s.tx='';msg=s.out?'You hear "out of range". The light blinks red. The same happens while the base stations sync.':'In reach again. The light is green.'}
+  else if(T.includes(a))talk(a);
+  else{const u=a=='up'?1:-1,lev=(key,name)=>{const n=s[key]-u;if(n<0)msg='You hear "maximum". The '+name+' cannot go higher.';else{s[key]=n;msg=`The ${name} is ${n?n+(n==1?' press':' presses')+' down from the maximum':'at the maximum'}. `+(key=='mic'?`The manual recommends ${REC}.`:'The manual recommends the maximum.')+' At the lowest level you hear double beeps.'}};
+   if(s.keep.x&&!s.keep.o)lev('mic','microphone level');else if(s.keep.o&&!s.keep.x){if(W)msg='The headset has no sidetone setting. Only the beltpack has it.';else lev('side','sidetone')}else msg='The sound is '+(u>0?'louder.':'softer.')}
+  draw()};
+ const off=k=>{s.on=0;s.tx='';s.keep={};k.forEach(x=>s.keep[x]=1)},MK={hc:['x','o','all'],o:['o'],oa:['o','all'],x:['x'],xa:['x','all'],ox:['x','o'],latch:['all','up'],ptt:['all','down']};
+ go=g=>{stop();msg='';s.led='g';s.keep={};s.on=1;s.low=0;s.out=0;s.tx='';const P=' Now press the power button.';
+  if(g=='on'){off([]);msg='It is off. Press the power button.'}else if(/^t\//.test(g)){const k=g.slice(2);if(k=='all'&&!MD[s.md][2])s.md='hc';act(k);return}else if(g=='vol')msg='Press ▲ or ▼.';else if(g=='lights')msg='Green: on and in reach. Press Out of reach to see the other state.';else if(g=='low'){act('low');return}
+  else if(g=='mic'){s.keep.x=1;msg='You keep X pressed. Now press ▲ or ▼ to change the microphone level.'}else if(g=='side'){s.keep.o=1;msg='You keep O pressed. Now press ▲ or ▼ to change the sidetone.'}
+  else if(g=='reg'){off(['all']);msg='It is off and you keep ALL pressed. Press REGISTER on the base station.'+P}
+  else if(/^m\//.test(g)){const k=MK[g.slice(2)];if(k){off(k);msg=`It is off and you keep ${lst(k)} pressed.`+P}}
+  draw()};
+}
+let H=0;function send(st){const h=document.documentElement;requestAnimationFrame(()=>{const n=Math.ceil($('#w').getBoundingClientRect().height+parseFloat(getComputedStyle(document.body).paddingTop)*2);if(parent!=window)parent.postMessage({sim:{h:n,state:st}},'*')})}
+/* keep the keyboard focus when the panel is drawn again */
+{const d=draw;draw=()=>{const f=document.activeElement?.dataset?.a;d();if(f)document.querySelector(`[data-a="${f}"]`)?.focus({preventScroll:true})}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a)act(a)});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',()=>draw());document.fonts?.ready.then(()=>draw());draw();
+</script></body></html>

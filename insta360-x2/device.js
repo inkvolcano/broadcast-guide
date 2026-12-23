@@ -1,0 +1,106 @@
+/* Insta360 ONE X2: explanations. p holds the short name of a page in pages.js: a web page of the online manual, or q + page of the Quick Start Guide (PDF). */
+(()=>{
+const C=(g,id,n,what,p,o={})=>({g,id,n,what,p,...o});
+const controls=[
+C('front','lens-front','Lens, screen side','One of the two lenses. In 360 mode the camera joins the pictures of both into one.',['q4','lens','specs'],{k:'fisheye glass 360 front',spec:[['Sensor','1/2.3 inch'],['Aperture','F2.0'],['Focal length','7.2 mm (35 mm equivalent)'],['Closest focus','0.3 m']],go:'shoot.flip'}),
+C('front','mic-front','Microphone, screen side','The small hole between the lens and the touchscreen.',['q4'],{k:'mic sound audio recording'}),
+C('front','touchscreen','Touchscreen','Shows the picture and all settings. Tap and swipe to work with it.',['screen','q6','q7','specs'],{pos:[['Swipe up','Choose the shooting mode'],['Swipe left','Shooting parameters, such as white balance'],['Swipe right','Media library'],['Swipe down','Shortcut Menu']],try:[['Shooting screen','shoot'],['Swipe down','sc1'],['Media library','album']],spec:[['Shape','Round, 26 mm across'],['Type','LCD, 300 PPI']],warn:'In water, lock the touchscreen first.',k:'display swipe menu round'}),
+C('front','shutter-button','Shutter button','Starts and stops a recording, or takes a photo.',['basic','q4','quick'],{pos:[['Press, camera on','Starts recording. Press again to stop'],['Press, camera off','Starts recording with QuickCapture, if you switched that on']],k:'record rec start stop photo',go:'sc1.quickcap'}),
+C('front','status-light','Status indicators','Two lights, one on the front and one on the back.',['q4','lights','light2'],{pos:[['Blue, steady','Switching on, or USB mode'],['Cyan, steady','Ready, with a working card'],['Cyan, one flash','Taking a photo'],['Red, slow flashing','Recording a video'],['Red, steady','Charging while off. The light goes out when the battery is full'],['Red, two quick flashes every 30 seconds','Battery at 2% to 5%'],['Blue, flashing','No card, a problem with the card, or the card is full'],['Green and blue, flashing','Calibrating the gyroscope']],warn:'For a firmware update, one page says steady blue and another says flashing green.',use:'Switch them on or off with LED in the Shortcut Menu.',go:'sc1.led',k:'led colour flashing blinking error tally'}),
+C('right','mic-right','Microphone, button side','High on the side with the power button.',['q4'],{k:'mic sound audio'}),
+C('right','speaker','Speaker','Plays the camera sounds.',['q4','sound'],{use:'Switch the prompt sound on or off in Settings, General, Prompt Sound.',go:'settings',k:'volume beep mute sound'}),
+C('right','power-button','Power / Function button','Switches the camera and its screen on and off.',['basic','q6','lights'],{pos:[['Press, camera off','Switches the camera on'],['Press, camera on','Switches the touchscreen on or off'],['Hold 2 seconds','Switches the camera off'],['Hold 6 to 7 seconds','Forces the camera off when it hangs'],['Press, touchscreen locked','Changes the mode, for example under water']],k:'on off sleep reset frozen'}),
+C('left','mic-left','Microphone, battery side','High on the side with the battery.',['q4'],{k:'mic sound audio'}),
+C('left','usb-cover','USB lock cover','Keeps water out of the USB-C port. You can take it off.',['q4','q5','water'],{pos:[['Open','Slide the lock buckle away from its lock position. The yellow mark shows'],['Close','Push the thin cord into its hole, put the top in first, press the rest in and slide the buckle down until it clicks']],warn:'The yellow mark must be covered. Otherwise water can get in.',k:'waterproof door flap buckle'}),
+C('inside','usb-port','USB-C port','Charges the camera and connects a phone, a computer or the microphone adapter.',['q4','q5','specs','mic','battery'],{spec:[['Type','USB-C 2.0'],['Charger','5 V / 2 A'],['Full after','About 85 minutes']],use:'You can also charge while you record. Keep the camera out of hot sun then.',k:'charge cable computer transfer external microphone'}),
+C('left','battery','Battery','The battery and its cover are one piece. Squeeze the two lock buckles towards each other and the battery pops out.',['q5','q6','battery','specs'],{spec:[['Capacity','1630 mAh'],['Recording time','About 80 minutes at 5.7K 30 fps (measured by Insta360)'],['Camera works at','-20 to 40 °C']],use:'Put it back with the UP arrow towards the lens. Press the middle of the cover until it clicks.',warn:'The yellow marks must be covered. Otherwise water can get in.',k:'power buckle latch cover waterproof'}),
+C('inside','card-slot','microSD card slot','Low in the battery space. Put the card in with its label towards the touchscreen side, until it clicks. Push it again to get it out.',['q6','card','cardfaq'],{spec:[['Card','microSD, UHS-I, V30'],['Format','exFAT'],['Largest size','1 TB']],est:'The place follows an angled drawing in the manual, so it is approximate.',k:'sd card memory storage geheugenkaart'}),
+C('back','lens-rear','Lens, back','The second lens.',['q4','lens'],{use:'In Steady Cam mode, tap the icon at the right of the screen to choose which lens you use.',go:'steady.flip',k:'switch lens rear'}),
+C('back','mic-rear','Microphone, back','The small hole under the lens.',['q4'],{k:'mic sound audio'}),
+C('back','rear-hole','Small hole, back','The drawing shows a small hole near the bottom. The manual does not name it.',['q4'],{}),
+C('bottom','tripod-mount','1/4" mounting point','Screw thread for a tripod or a selfie stick.',['q4'],{k:'tripod screw selfie stick mount'})];
+
+const I=(n,what,p,o={})=>({n,what,p,...o});
+const tabs=[
+{n:'Shortcut Menu',p:'screen',what:'Swipe down on the shooting screen. There is more than one page. Swipe left for the next one.',items:[
+ I('Screen Brightness','Makes the screen brighter or darker.','screen',{go:'sc1.brightness',k:'dark bright display'}),
+ I('Screen Lock','Locks the touchscreen, for example under water. The power button then changes the mode.',['screen','q6'],{go:'sc1.lock',k:'underwater lock touch'}),
+ I('LED','Switches the lights on the camera on or off.',['screen','light2'],{go:'sc1.led',opts:'On, Off',k:'indicator light'}),
+ I('QuickCapture','One press of the shutter button switches the camera on and starts to record. It uses the video mode you used last.',['screen','quick'],{go:'sc1.quickcap',opts:'On, Off',k:'fast start'}),
+ I('AirPods','Finds and connects AirPods.',['airpods','screen'],{go:'sc2.airpods',warn:'Works with AirPods 1st and 2nd generation and AirPods Pro. There is no wind reduction with AirPods.',k:'pair wireless microphone earphones'}),
+ I('Audio','Audio settings. The manual names wind reduction.',['screen','video'],{go:'sc2.audio',opts:'Wind Reduction, Stereo, 360 Direction Focus',k:'wind noise microphone sound'}),
+ I('Voice Control','Take a photo, start or stop a recording, mark a moment or switch the camera off with your voice. Stay within 1.2 m.',['voice','voice2'],{go:'sc2.voice',opts:'On, Off',k:'hands free speak'}),
+ I('Basic Settings','Opens the camera settings.','screen',{go:'sc2.settings'}),
+ I('Wi-Fi','The manual names Wi-Fi in this menu, but the pictures do not show it. Wi-Fi is on when the camera is on.',['screen','app','q7'],{go:'sc1',warn:'The range is about 10 m.',k:'wireless phone app'})]},
+{n:'Settings',p:'format',what:'Opened with the gear in the Shortcut Menu. The manual has no list of this menu. These are the items that its pages name.',items:[
+ I('SD Card: Format','Erases the card.','format',{go:'format',warn:'Copy your files first.',k:'format sd card erase memory wissen'}),
+ I('General Settings: Gyro Calibration','Helps to keep the picture steady and level. Stand the camera upright on a flat, level surface and drag the slider to the right.','gyro',{go:'gyro',k:'horizon crooked tilted shaky'}),
+ I('General: Auto Power Off','Switches the camera off when you do nothing. Not while it is connected by Bluetooth or Wi-Fi.','sleep',{opts:'3min, 5min, 15min, Never',go:'settings',k:'turn off by itself sleep'}),
+ I('Screen Auto Sleep','Switches the screen off after a while.','sleep',{opts:'5s, 10s, 30s, 1min, 3min, Never',go:'settings',k:'screen timeout'}),
+ I('General: Prompt Sound','Switches the camera’s own sounds on or off.','sound',{opts:'On, Off',go:'settings',k:'volume beep quiet mute'}),
+ I('General: Language','The camera has 11 languages.','language',{opts:'Simplified Chinese, Traditional Chinese, English, Japanese, German, Spanish, French, Russian, Portuguese, Korean, Italian',go:'settings',k:'taal english'}),
+ I('Voice Control','Chooses the language in which you speak.',['voice','voice2'],{opts:'中文 (Chinese), English',go:'voice',warn:'A newer Insta360 page says that the X2 cannot change this language.'}),
+ I('Bluetooth remote','Connects the Insta360 GPS remote.','remote',{go:'settings',k:'pair gps wireless'}),
+ I('Factory reset','The X2 does not have this function.','reset',{k:'reset default'})]},
+{n:'Lens modes',p:'lens',what:'Tap the icon at the left of the shooting screen until you see the one you want.',items:[
+ I('360 Mode','Uses both lenses. You choose the view afterwards.','lens',{go:'shoot'}),
+ I('Steady Cam','Uses one lens, for a wide and steady picture.',['lens','basicpro'],{go:'steady',k:'single lens flat wide angle 150'}),
+ I('InstaPano','A panorama photo with one press.',['lens','video'],{go:'pano',at:'Photo: Standard, HDR',opts:'4320 x 1440 (270°)',k:'panorama'})]},
+{n:'Video modes',p:'lens',what:'Swipe up, or tap the button at the bottom left. Values come from the official specifications.',items:[
+ I('Standard','Normal video.',['lens','video'],{go:'modes',opts:'360: 5.7K at 30, 25, 24 fps. 4K at 50, 30 fps. 3K at 100 fps. Steady Cam: 1440p or 1080p',k:'resolution fps'}),
+ I('Basic and Pro','Basic is stabilized in the camera. Pro gets better stabilization (FlowState) afterwards and lets you choose the ratio.',['basicpro','video'],{at:'Steady Cam, Standard video',go:'pro',opts:'Basic: 1440p, 1080p at 50, 30 fps. Pro: 1440p at 50, 30 fps, 1080p at 120, 50, 30 fps',k:'flowstate stabilisation'}),
+ I('HDR','Keeps more detail in light and dark parts.',['lens','video'],{go:'modes',opts:'360: 5.7K at 25, 24 fps. Steady Cam: 1440p, 1080p at 25 fps',k:'contrast dynamic range'}),
+ I('Timelapse','Speeds up slow change. Keep the camera still.',['lens','video','timelapse'],{go:'modes',opts:'360: 5.7K at 30 fps. Steady Cam: 1440p at 30 fps. Interval 0.5, 1, 2, 4, 10, 30, 60, 120 s',k:'clouds fast'}),
+ I('TimeShift','Sped-up video while you move.',['lens','video','modes'],{go:'modes',opts:'360: 5.7K at 30, 25, 24 fps. Steady Cam: 1440p at 30 fps',k:'hyperlapse'}),
+ I('Bullet Time','Slow motion that turns around you.',['lens','video','bullet'],{at:'360 Mode',go:'modes',opts:'3K at 100 fps',k:'slow motion'})]},
+{n:'Photo modes',p:'lens',what:'Swipe up, or tap the button at the bottom left.',items:[
+ I('Standard','One photo.',['lens','video','timer'],{go:'modes',opts:'360: 18MP (6080 x 3040)',k:'self timer countdown'}),
+ I('HDR','A photo with more detail in light and dark parts. Keep the camera still.',['lens','modes'],{go:'modes'}),
+ I('Burst','Several photos in a short time.',['lens','modes'],{go:'modes'}),
+ I('Interval','Takes a photo again and again at a fixed time apart.',['lens','params'],{go:'params',opts:'3, 5, 10, 30, 60 or 120 s'}),
+ I('Night Shot','For photos in the dark, with less noise.',['lens','modes'],{go:'modes',k:'low light'}),
+ I('Starlapse','Star trails. You find it with the presets.',['lens','modes'],{go:'modes',k:'stars night'}),
+ I('PureShot','Better contrast and night photos, after you export the photo with the app or Studio.','pureshot',{at:'Standard photo',go:'pano.pureshot',opts:'On (blue), Off',k:'raw dng dynamic range'}),
+ I('Presets','Saves a mode with its settings.','lens',{go:'modes',opts:'Up to 5 of your own',k:'custom favourite'})]},
+{n:'Picture settings',p:'params',what:'Swipe left on the shooting screen. What you see depends on the mode. Ranges come from the official specifications.',items:[
+ I('Exposure mode','Who sets shutter and ISO: the camera or you.',['screen','params'],{opts:'Auto, ISO Priority, Shutter Priority, Manual, Isolated',go:'params',k:'manual iso shutter'}),
+ I('ISO','How sensitive the camera is to light.','video',{opts:'Auto, 100 to 3200',go:'params',k:'gain brighter dark'}),
+ I('Shutter speed','How long light reaches the sensor.',['screen','params'],{go:'params',warn:'Insta360 gives no range for the X2.',k:'motion blur exposure'}),
+ I('Exposure compensation (EV)','Makes the picture lighter or darker.',['screen','video'],{opts:'-4 to +4',go:'params',k:'brighter darker gain'}),
+ I('White balance','Makes colors look right in the light you are in.',['screen','video'],{opts:'Auto, 2700K, 4000K, 5000K, 6500K, 7500K',go:'params',k:'color temperature yellow blue kelvin'}),
+ I('Color settings','Gives the picture a color style.',['screen','color'],{opts:'Standard, Vivid, LOG',go:'params',k:'look filter grading'}),
+ I('Aspect ratio','The shape of a photo. Tap the values at the bottom of the screen.','ratio',{at:'Steady Cam, Photo',opts:'2.35:1, 16:9, 9:16, 1:1',go:'specs',warn:'Insta360’s page calls Steady Cam “Wide Angle”.',k:'vertical square format'}),
+ I('FOV','How wide the picture is.',['screen','params'],{go:'params',warn:'The manual does not list the choices.',k:'zoom wide angle field of view'}),
+ I('File type','The kind of photo file.',['screen','video'],{opts:'INSP, DNG',go:'params',k:'raw dng'})]}];
+
+const tasks=[
+{n:'Switch the camera on or off',say:'power, turn on, aanzetten, uitzetten',steps:['On: press the power button.','Off: hold the power button for 2 seconds.'],c:['power-button'],p:['basic','q6']},
+{n:'Restart a camera that hangs',say:'frozen, stuck, reset, vastgelopen, no response',steps:['Hold the power button for 6 to 7 seconds.','If that does not help, take the battery out.'],c:['power-button','battery'],p:['basic','lights']},
+{n:'Change between 360 and one lens',say:'single lens, steady cam, 360 mode, een lens',steps:['Tap the icon at the left of the shooting screen until you see the lens mode you want.','To use the other lens, tap the icon at the right.'],c:['touchscreen'],go:'shoot.lens',p:['lens']},
+{n:'Change between video and photo',say:'mode, foto, stand kiezen',steps:['Swipe up on the shooting screen.','Choose photo or video, and then the kind of photo or video.'],c:['touchscreen'],go:'modes',p:['screen','lens']},
+{n:'Make the picture lighter or darker',say:'exposure, gain, brighter, darker, ev, iso, helderheid',steps:['Swipe left on the shooting screen.','Change exposure compensation. Or choose an exposure mode and set ISO or shutter speed.'],c:['touchscreen'],go:'params',p:['screen','params']},
+{n:'Correct the colors',say:'white balance, witbalans, color temperature, yellow, blue',steps:['Swipe left on the shooting screen.','Choose white balance and set it.'],c:['touchscreen'],go:'params',p:['screen']},
+{n:'Choose resolution and frame rate',say:'5.7k, 4k, fps, resolutie',steps:['Tap the values at the bottom of the shooting screen.','Choose the resolution and the frame rate.'],c:['touchscreen'],go:'shoot.spec',p:['screen','basicpro']},
+{n:'Take a photo with a self-timer',say:'countdown, timer, zelfontspanner, group photo',steps:['Choose a photo mode.','Tap the button at the bottom of the screen and choose how long to wait.','Press the shutter button.'],c:['touchscreen','shutter-button'],go:'pano.timer',p:['timer']},
+{n:'Take a panorama photo',say:'instapano, panorama',steps:['Swipe up and choose photo.','Tap the icon at the left until you see InstaPano.','Press the shutter button.'],c:['touchscreen','shutter-button'],go:'pano',p:['lens']},
+{n:'Reduce wind noise',say:'wind, audio, sound, windgeluid',steps:['Swipe down to open the Shortcut Menu.','Swipe left to the page with the audio icon and tap it.','Choose wind reduction.'],c:['touchscreen'],go:'sc2.audio',p:['screen','video']},
+{n:'Use an external microphone',say:'mic, rode, microfoon, audio in',steps:['Take the USB lock cover off.','Put the Insta360 ONE X2 Mic Adapter in the USB-C port.','Connect the microphone to the adapter.'],c:['usb-cover','usb-port'],p:['mic']},
+{n:'Erase the memory card',say:'format, sd card, wissen, formatteren',steps:['Copy your files first. Formatting erases them.','Swipe down, then swipe left to the page with the gear and tap it.','Choose SD Card and then Format.','Tap the red button to confirm.'],c:['touchscreen','card-slot'],go:'format',p:['format']},
+{n:'Straighten a crooked or shaky picture',say:'gyro calibration, horizon, scheef, tilted',steps:['Swipe down, then swipe left to the page with the gear and tap it.','Choose General Settings and Gyro Calibration.','Stand the camera upright on a flat, level surface.','Drag the slider to the right and wait. The camera restarts by itself.'],c:['touchscreen'],go:'gyro',p:['gyro']},
+{n:'Start recording while the camera is off',say:'quickcapture, fast start, snel starten',steps:['Switch QuickCapture on in the Shortcut Menu.','With the camera off, press the shutter button.','Press it again to stop. The camera switches off.'],c:['shutter-button'],go:'sc1.quickcap',p:['quick']},
+{n:'Use the camera under water',say:'waterproof, onder water, swimming, diving',steps:['Check that the yellow marks at the USB cover and the battery are covered.','Lock the touchscreen in the Shortcut Menu.','Change the mode with the power button.','Stay above 10 m, or use the Dive Case down to 45 m.'],c:['usb-cover','battery','power-button'],go:'sc1.lock',p:['water','q6','specs']},
+{n:'Take the battery out or put in a card',say:'replace battery, accu, batterij, sd card, geheugenkaart',steps:['Squeeze the two lock buckles towards each other. The battery pops out.','Put the card in with its label towards the touchscreen side, until it clicks.','Put the battery back with the UP arrow towards the lens. Press the middle of the cover until it clicks.','The yellow marks must be covered.'],c:['battery','card-slot'],p:['q5','q6','water','card']},
+{n:'Update the firmware',say:'software update, bijwerken, version',steps:['Make sure the battery is above 10%.','Connect the camera to the Insta360 app.','Follow the message about new firmware.'],c:['touchscreen'],p:['firmware']},
+{n:'Connect the camera to a phone',say:'wifi, app, telefoon, pair',steps:['Switch Wi-Fi and Bluetooth on on your phone.','Switch the camera on.','Open the Insta360 app, tap the camera icon and choose Connect now.'],c:['power-button'],p:['phone','q7']}];
+
+Guide({title:'Insta360 ONE X2',maker:'Insta360',intro:'A 5.7K 360-degree camera with two lenses and a round touchscreen. Tap a part to read what it does.',example:'wind noise',
+ manual:{url:X2P.url('screen'),name:'Insta360 ONE X2 online manual',date:'web pages, read 23 December 2026',offset:0,page:X2P.url,label:X2P.label,note:'The links open the web page with that name, or a page of the Quick Start Guide.'},
+ sources:[{n:'Insta360 ONE X2 Quickstart Guide by the maker, Arashi Vision (PDF, a copy on the site of the shop Adorama)',url:X2P.pdf},{n:'Insta360 online manual: X series hardware specifications',url:X2P.url('specs')},{n:'Insta360 online manual: X series shooting specifications',url:X2P.url('video')}],
+ dist:27,center:[0,0,0],floor:-5.68,door:X2.door,
+ views:{front:{n:'Screen side',az:-22,el:9,d:27,open:0},right:{n:'Power button',az:66,el:7,d:27,open:0},back:{n:'Back',az:200,el:9,d:27,open:0},left:{n:'Battery side',az:-66,el:5,d:27,open:0},bottom:{n:'Bottom',az:0,el:-80,d:16,open:0},opened:{n:'Battery out',az:-138,el:10,d:33,open:1}},
+ groups:[{id:'front',n:'Screen side',zoom:9,open:0},{id:'right',n:'Side with the power button',zoom:9,open:0},{id:'left',n:'Battery side',zoom:9,open:0},{id:'inside',n:'Behind the covers',zoom:9,open:1},{id:'back',n:'Back',zoom:9,open:0},{id:'bottom',n:'Bottom',zoom:8,open:0}],
+ controls,tasks,menus:{title:'Touchscreen',intro:'Tap and swipe through the 13 screens that the manual shows, and find every setting it names. Screens without a picture are listed, not drawn.',frame:'menu.html',tabs},
+ unsure:['The inside of the battery and USB spaces is only shown in small, angled drawings. The depth of these spaces, the thickness of the battery and the exact place of the card slot and the port are approximate.','The drawings are black lines and show nothing behind the glass of the lenses. The colors are chosen: Insta360 only says that the camera is black.'],
+ gaps:['The manual does not name the small hole in the lower part of the back.','The Shortcut Menu has two pages in one picture of the manual and three in others. The third page is not shown.','We found no picture of the shooting modes, the shooting parameters or the list of settings.','The manual does not give factory settings.'],
+ modelNote:'The model has the official size: 46.2 x 113 mm, 29.8 mm deep with lenses. The places of the parts were measured from the drawings in the Quick Start Guide and the online manual.',
+ build:X2.build})})();

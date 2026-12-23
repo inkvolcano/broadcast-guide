@@ -1,0 +1,16 @@
+/* Settings of the DSI-2008. p = printed page; the PDF page is 4 higher. */
+const DSI_REF=['-10 dB','0 dB','+4 dB','+8 dB','+12 dB'],DSI_CH=['OFF','1','2','BAL','OFF'];
+const DSI_LINES=[
+ {id:'tw1',n:'RTS TW, channel 1',ch:1,pins:['Common','Channel 1 audio','Channel 2, not used'],t:'Use the standard TW cable. The TW system ends the line itself.',p:[10,11]},
+ {id:'tw2',n:'RTS TW, channel 2',ch:2,pins:['Common','Channel 1, not used','Channel 2 audio'],t:'Use the standard TW cable. The TW system ends the line itself.',p:[10,11]},
+ {id:'ac',n:'Audiocom',ch:3,pins:['No connection','Balanced audio +','Balanced audio -'],t:'Use a one-channel Audiocom cable. Split a two-channel cable with a JB-2 junction box.',p:[10,11]},
+ {id:'bal',n:'Other balanced line',ch:3,pins:['No connection','Balanced audio +','Balanced audio -'],t:'End the line with 300 ohm.',p:[11]},
+ {id:'un1',n:'Other unbalanced line, sound on pin 2',ch:1,pins:['Audio common','Audio in and out','No connection'],t:'End the line with 200 ohm.',p:[11]},
+ {id:'un2',n:'Other unbalanced line, sound on pin 3',ch:2,pins:['Audio common','No connection','Audio in and out'],t:'End the line with 200 ohm.',p:[11]},
+ {id:'none',n:'Nothing',ch:0,pins:['-','-','-'],t:'Put a dummy load on the XLR connector.',p:[10,12]}];
+const DSI_TABS=()=>[
+ {n:'2W CHAN SEL',what:'Picks the two-wire channel of each system. The lights show the choice.',p:[4,10,11],items:[{n:'OFF, first and last position',what:'No two-wire line connected. Put a dummy load on the connector.',p:[4,10],go:'none'},{n:'1',what:'RTS TW channel 1, or an unbalanced line with sound on pin 2.',p:[4,10,11],go:'tw1'},{n:'2',what:'RTS TW channel 2, or an unbalanced line with sound on pin 3.',p:[4,10,11],go:'tw2'},{n:'BAL',what:'A balanced line, such as Audiocom.',p:[4,10,11],go:'ac'}]},
+ {n:'4W LEVEL REF SEL',what:'Matches the level of the four-wire system.',p:[4,7,8,19],items:[{n:'+8 dB',what:'For ADAM, ADAM-M, ADAM CS, Zeus and Zeus III. Also start here if you do not know the level of another system.',p:[7,8],go:'r3'},{n:'-10, 0, +4 or +12 dB',what:'For another four-wire system: the position closest to its input and output levels.',p:[8,19],go:'r2'}]},
+ {n:'LEVEL SET',what:'Two small trimmers for each system, next to the meters.',p:[4,19],items:[{n:'Upper trimmer, TO 4W',what:'Fine adjustment of the level to the four-wire system.',p:[4,19],go:'t4'},{n:'Lower trimmer, TO 2W',what:'Fine adjustment of the level to the two-wire line.',p:[4,19],go:'t2'}]},
+ {n:'Power light',what:'Also shows calls.',p:[4,7,19],items:[{n:'On',what:'The unit is on.',p:[4,19],go:'on'},{n:'Flashes',what:'A call signal comes in from a two-wire line. Only with the call signal option. The meters help to see which line it is.',p:[4,7,19],go:'call'}]},
+ {n:'Switches inside',what:'Two blocks of four small switches on the circuit board: S302 for system A, S301 for system B.',p:[21,22],items:[{n:'All four open: full duplex',what:'Both sides can talk at the same time. This is the factory setting.',p:[22],go:'full'},{n:'Switch 1 closed: half duplex',what:'One side talks at a time. The four-wire side goes before the two-wire side.',p:[22],go:'half'},{n:'Switch 4 closed: tone test',what:'Turns off the suppression of tones, so test tones get through.',p:[22],go:'tone'}]}];

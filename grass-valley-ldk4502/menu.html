@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDK 4502 base station menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#vf{position:relative;max-width:560px;margin:0 auto;aspect-ratio:168/126;background:#fff;border:2px solid #000;outline:1px solid #596065;overflow:hidden;container-type:inline-size;font-family:Arial,Helvetica,sans-serif;color:#111}
+#l,#t{position:absolute;font-size:6.6cqw;line-height:9.2cqw}#l{left:9%;right:7%;top:11.6cqw}#t{left:9%;top:62cqw;white-space:pre}
+#l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7% 1fr 6% auto;width:100%;height:9.2cqw;align-items:center;white-space:nowrap}#l span{overflow:hidden;text-overflow:clip}#l span:last-child{text-align:right}
+#l button:focus-visible{outline:2px solid #0b62b5}.a{display:inline-block;width:0;height:0;border:2.4cqw solid transparent;border-left:4.6cqw solid #111;border-right:0;vertical-align:-.3cqw;margin-right:1.4cqw}
+#x{min-height:3em}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.k button{min-height:46px;padding:4px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k button[aria-pressed=true]{background:#1573c4;border-color:#5fb0f5}
+.k button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}p{margin:10px 0 0;font-size:14px;color:#c6cccb}#x{color:#eef1f0;font-size:16px}
+</style></head><body>
+<div id="vf" role="group" aria-label="Base station menu on the monitor"><div id="l"></div><div id="t"></div></div>
+<p id="x" aria-live="polite"></p>
+<div class="k"><button data-a="up">Up</button><button data-a="press">Push</button><button data-a="down">Down</button></div>
+<p>Show the lines of this user level (Operator when the menu opens; you set Install yourself under Monitoring, Menu, Menu Level):</p>
+<div class="k u"><button data-u="O">Operator</button><button data-u="I">Install</button><button data-u="S">Service</button></div>
+<p>Redrawn from the two menu pictures in the guide (pages 31 and 32): the main menu and the System menu. The other menus use the same look, with the names, values and start values from the tables on pages 58 to 67. The guide says that lines are missing when they do not matter for your set-up.</p>
+<script src="menus.js"></script><script>
+{const $=i=>document.getElementById(i),val={},LV=['O','I','S'],W=5;
+let st='open',cur=LDKR,i=0,win=0,lv='O',pick=null,msg='';
+const ix=l=>LV.indexOf(l),ok=n=>ix(n.lv)<=ix(lv)||(n.kids||[]).some(ok),ro=x=>'?#'.includes(x.v[0]);
+const kind=x=>{if(!x.v||ro(x))return {};if(x.v=='exec')return {x:1};const m=x.v.match(/^(-?[\d.]+?)\.\.(-?[\d.]+) \((-?[\d.]+)\)(?:\/([\d.]+))?$/);if(m)return {r:[+m[1],+m[2]],d:+m[3],s:+(m[4]||1)};const l=x.v.split(', '),d=l.find(o=>o[0]=='*');return {l:l.map(o=>o.replace(/^\*/,'')),d:d&&d.slice(1)}};
+const get=x=>x.n=='Menu Level'?{O:'Oper',I:'Inst',S:'(Serv)'}[lv]:val[x.id]??kind(x).d??(x.v=='exec'?'exec':'- - -');
+const rows=()=>[...(cur==LDKR?[{n:'MENU OFF',act:'off'}]:[{n:'TOP',act:'top'},{n:'PREVIOUS',act:'back'}]),...(cur.kids||[]).filter(ok)];
+const tri=()=>{const s=document.createElement('i');s.className='a';return s};
+function line(o,f){const e=document.createElement('button'),c=[0,1,2,3].map(()=>document.createElement('span'));if(o.on)c[0].append(tri());c[1].textContent=o.a||'';if(o.on2)c[2].append(tri());if(o.sub)c[3].append(tri(),tri());else c[3].textContent=o.b??'';e.append(...c);e.setAttribute('aria-label',[o.a,o.sub?'opens a submenu':o.b,o.on||o.on2?'cursor':''].filter(Boolean).join(', '));e.onclick=f;return e}
+const where=x=>x.p?' Page '+x.p.join(', ')+'.':'';
+function draw(){$('l').replaceChildren();$('t').textContent='';
+ if(st!='open'){if(st=='armed')$('l').append(line({a:'MENU OFF',on:1},()=>act('press')));$('x').textContent=st=='armed'?'Push again, and the main menu appears.':'The menu is off. Push the button twice to open it (pages 29 and 31).'}
+ else{$('t').textContent=cur.n;
+  if(pick&&pick.k.l){const L=pick.k.l,s=Math.max(0,Math.min(pick.j-2,L.length-W));L.slice(s,s+W).forEach((o,j)=>$('l').append(line({a:j?'':pick.x.n,b:o,on2:s+j==pick.j},()=>{if(s+j==pick.j)act('press');else{pick.j=s+j;draw()}})))}
+  else{const R=rows();i=Math.min(i,R.length-1);R.slice(win,win+W).forEach((x,j)=>{const here=win+j==i;$('l').append(line({a:x.n,sub:x.kids||['top','back'].includes(x.act),b:x.act=='off'?'exec':x.kids||x.act?'':pick&&here?pick.j:get(x),on:here&&!pick,on2:here&&pick},()=>{if(here)act('press');else if(!pick){i=win+j;msg='';draw()}}))});
+   const x=R[i];if(!msg&&!pick)$('x').textContent=x.act=='off'?'Push to leave the menu.':x.act=='top'?'Goes to the main menu.':x.act?'Goes back to the menu you were in before.':x.what+(x.v&&x.v[0]=='?'?' Can show: '+x.v.slice(1)+'.':'')+where(x)}
+  if(pick)$('x').textContent=pick.k.l?'Choose a new value and push. The guide describes this list but has no picture of it.':'Go up or down to change the value, then push.';if(msg)$('x').textContent=msg}
+ for(const s of document.querySelectorAll('#l button span:nth-child(2)')){const f=s.clientWidth/s.scrollWidth;if(f<1)s.style.fontSize=(f*.985).toFixed(3)+'em'}
+ document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u==lv));
+ parent.postMessage({sim:{h:document.body.scrollHeight+4}},'*')}
+const fit=()=>{if(i<win)win=i;if(i>win+W-1)win=i-W+1},enter=n=>{cur=n;i=win=n==LDKR?1:Math.min(2,rows().length-1)};
+const setLv=v=>{lv=v;while(cur.up&&!ok(cur))cur=cur.up};
+function act(a){msg='';
+ if(st!='open'){if(a=='press'){if(st=='armed'){st='open';enter(LDKR)}else st='armed'}return draw()}
+ if(pick){const k=pick.k;if(a=='up'||a=='down'){const d=a=='up'?-1:1;if(k.l)pick.j=Math.max(0,Math.min(k.l.length-1,pick.j+d));else pick.j=+Math.max(k.r[0],Math.min(k.r[1],pick.j-d*(k.s!=1?k.s:Math.max(1,Math.round((k.r[1]-k.r[0])/200))))).toFixed(1)}
+  else{val[pick.x.id]=k.l?k.l[pick.j]:pick.j;const x=pick.x;pick=null;if(x.n=='Menu Level'){setLv({O:'O',I:'I','(':'S'}[val[x.id][0]]);i=Math.max(0,rows().indexOf(x));win=0;fit()}}return draw()}
+ const R=rows(),x=R[i];
+ if(a=='up'||a=='down'){i=Math.max(0,Math.min(R.length-1,i+(a=='up'?-1:1)));fit()}
+ else if(x.act=='off')st='off';else if(x.act=='top')enter(LDKR);else if(x.act){const c=cur;enter(cur.up);i=rows().indexOf(c);fit()}
+ else if(x.kids)enter(x);else{const k=kind(x);
+  if(k.x)msg=x.n+': on the base station this carries out the action.';else if(k.l&&k.l.length==2&&k.d)val[x.id]=k.l[get(x)==k.l[0]?1:0];
+  else if(k.l||k.r){const v=get(x);pick={x,k,j:k.l?Math.max(0,k.l.indexOf(v)):+v}}else msg=x.v[0]=='#'?'Here you type a text. The guide does not show how.'+where(x):ro(x)?'The base station fills this in. It can show: '+x.v.slice(1)+'.'+where(x):x.what+where(x)}
+ draw()}
+function go(g){let f=null;const w=n=>(n.kids||[]).forEach(k=>{if(k.id==g)f=k;w(k)});w(LDKR);if(!f)return;msg='';pick=null;st='open';if(ix(f.lv)>ix(lv))lv=f.lv;enter(f.kids?f:f.up);if(!f.kids){i=rows().indexOf(f);fit()}draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{pick=null;msg='';setLv(b.dataset.u);enter(cur);draw()});
+addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.go!=null)go(g.go);if(g.act)act(g.act=='menu'?'press':g.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);enter(LDKR);draw()}
+</script></body></html>

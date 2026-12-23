@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AW-UB10 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2;padding-bottom:10px}
+#scr{position:relative;aspect-ratio:16/9;max-width:760px;margin:0 auto;background:#000;display:flex;padding:0 5%;container-type:inline-size;overflow:hidden}
+#scr button{border:0;background:none;color:#7d8386;cursor:pointer;padding:0;font:inherit}#scr .mt{width:10%;display:flex;flex-direction:column;justify-content:center;gap:1%}#scr .mt svg{width:62%;display:block;margin:auto}#scr .mt button{height:15%}
+#scr .mt .s{color:var(--c);border:max(1px,.25cqw) solid var(--c);border-right:0}#scr .mt .f,#scr .st .f{background:#ffb612;color:#111}
+#scr .st{width:13%;display:flex;flex-direction:column;border-left:max(1px,.25cqw) solid var(--c);padding-top:1%}#scr .st button{height:12%;font:500 max(8px,1.75cqw)/1.05 "Barlow Semi Condensed",Barlow,Arial,sans-serif;overflow:hidden}#scr .st .s{color:var(--c)}#scr .st .f{color:#111}
+#scr .ls{position:relative;flex:1;border-left:max(1px,.25cqw) solid var(--c);min-width:0}#scr h1{font:500 max(9px,2.5cqw)/1 Barlow,Arial,sans-serif;margin:0;height:9.500%;padding:1.500% 2% 0;border-bottom:1px solid var(--c);white-space:nowrap;overflow:hidden}
+#scr ol,#scr ul{list-style:none;margin:0;padding:0}#scr ol{height:88%}#scr ol li{display:grid;grid-template-columns:minmax(0,1fr) 27%;height:12.500%;align-items:center;font-size:max(9px,3cqw);line-height:1.05;cursor:pointer;padding-left:2%}#scr ol li:nth-child(even){background:#141618}#scr ol li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scr ol li span:last-child{text-align:center;padding:0 2px}#scr .t{font-family:"Barlow Semi Condensed",Barlow,Arial,sans-serif;font-size:.78em}
+#scr ol li.g{color:#6d7376}#scr ol li.c,#scr .pp li.c{background:#ffb612;color:#111}#scr ol li.n{display:block;height:auto;padding:3%;cursor:default;color:#aebabd}#scr small{position:absolute;left:2%;bottom:0;font-size:max(10px,2.6cqw);line-height:1}
+#scr .pp{position:absolute;right:0;bottom:0;width:58%;background:#000;border:max(1px,.25cqw) solid #9aa3a6;font-size:max(10px,3cqw);line-height:1.1}#scr .pp b{display:block;padding:2% 3%;font-weight:500;color:#aebabd;font-size:.8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scr .pp li{padding:2.200% 3%;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden}
+#scr .off{margin:auto;color:#aebabd;text-align:center}
+.k{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:14px 0 8px;padding:0 10px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#33373a;color:#eef2f2;cursor:pointer}.k button:hover{background:#3f4447}
+.pad{display:grid;grid-template-columns:48px 92px 48px;gap:6px}.pad button{padding:4px}.pad [data-a=left]{grid-area:2/1}.pad [data-a=set]{grid-area:2/2}.pad [data-a=right]{grid-area:2/3}.pad [data-a=up]{grid-area:1/2}.pad [data-a=down]{grid-area:3/2}.g2{display:flex;flex-direction:column;gap:6px;justify-content:center}
+button:focus-visible,#scr:focus-visible{outline:3px solid #6fc7cb;outline-offset:2px}#say{margin:0 auto;min-height:4.200em;padding:0 12px;max-width:760px}
+</style></head><body>
+<div id="scr" tabindex="0" role="group" aria-label="Camera menu. Use the arrow keys, Enter and Escape."></div>
+<div class="k"><div class="pad"><button data-a="up" aria-label="Up">▲</button><button data-a="left" aria-label="Left">◀</button><button data-a="set">MENU/SET</button><button data-a="right" aria-label="Right">▶</button><button data-a="down" aria-label="Down">▼</button></div><div class="g2"><button data-a="left2">Turn dial left</button><button data-a="right2">Turn dial right</button></div><div class="g2"><button data-a="q">Q.MENU</button><button data-a="back">Cancel ↩</button><button data-a="play">Playback ▶</button></div></div>
+<p id="say" aria-live="polite"></p>
+<script src="../panasonic-shared/ub-menu.js"></script><script src="../panasonic-shared/ub-sim.js"></script><script>UB_SIM(10)</script>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AJ-PX5000 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2;padding-bottom:10px}
+#vf{position:relative;height:372px;background:#121212;color:#e6e6e2;font:600 14px/1.15 Arial,Helvetica,sans-serif;overflow:hidden;display:flex;padding:22px 4% 20px}
+#vf button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+.c{border-left:1px solid #a9a9a4;height:330px;overflow:hidden;flex:0 0 auto}.c.p{width:9%;min-width:40px}.c.m{flex:1 1 0;min-width:0;border-right:1px solid #a9a9a4;max-width:460px}.c.o{position:absolute;right:max(4%,calc(96% - 560px));background:#121212;border:solid #a9a9a4;border-width:1px;height:auto;max-height:332px;min-width:96px;max-width:70%}
+.r{display:flex!important;align-items:center;width:100%;height:33px;padding:0 8px!important;gap:6px;white-space:nowrap}
+.r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}.r i{font-style:normal;flex:0 1 auto;min-width:52px;max-width:48%;text-align:center;overflow:hidden;text-overflow:ellipsis}.r u{text-decoration:none;font-size:9px;color:#8d8d88;width:9px;flex:none}.r s{text-decoration:none;width:13px;flex:none}
+.c.p .r{padding-right:0!important}.c.p .r b{text-overflow:clip}
+#vf .r.a{background:#aa9a22;color:#fff}#vf .r.q{background:#aa9a22;color:#fff}#vf .r.g{color:#66665f;cursor:default}#vf .r.g.a{color:#c9c49b}
+.r .n{background:#8f90a8;color:#fff;padding:3px 0;outline:2px solid #2d2f7c}.hd{color:#e6e6e2}
+#more{position:absolute;left:50%;bottom:1px;width:16px;height:16px;stroke:#d8d8d4;fill:none;stroke-width:2}#more.t{bottom:auto;top:3px}
+#bot{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);border:1px solid #cfcfca;padding:8px 14px;display:flex;gap:16px;align-items:center;white-space:nowrap}#bot em{font-style:normal;background:#2d2f7c;outline:5px solid #8f90a8;outline-offset:-1px;padding:3px 16px;min-width:56px;text-align:center}
+#can{position:absolute;left:50%;top:32%;transform:translateX(-50%);border:1px solid #cfcfca;background:#121212;padding:40px 24px;white-space:nowrap;font-size:13px}
+#off{margin:auto;padding:20px;text-align:center;font:400 16px/1.4 Barlow,Arial,sans-serif}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;padding:0 10px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#33373a;color:#eef2f2;cursor:pointer}
+.k button:hover{background:#3f4447}button:focus-visible,#vf:focus-visible{outline:3px solid #6fc7cb;outline-offset:-3px}#say{margin:0;min-height:4.2em;padding:0 12px}
+@media(max-width:560px){#vf{font-size:12px;padding-left:4px;padding-right:4px}.c.p{width:26px;min-width:26px}.c.p .r{padding:0 0 0 4px!important}.r{padding:0 5px!important;gap:4px}.c.o{right:4px}.r i{min-width:38px}#can{white-space:normal;width:80%;text-align:center}}
+</style></head><body>
+<div id="vf" tabindex="0" role="group" aria-label="Camera menu. Use the arrow keys, Enter and Escape."></div>
+<div class="k"><button data-a="hold">Hold MENU 3 s</button><button data-a="menu">MENU</button><button data-a="up">Turn jog dial up</button><button data-a="down">Turn jog dial down</button><button data-a="press">Press jog dial</button><button data-a="exit">EXIT</button><button data-a="mcl">Push to MCK/MCL</button><button data-a="thumb" aria-pressed="false">THUMBNAIL</button><button data-a="option">Hold LIGHT, press MENU</button></div>
+<p id="say" aria-live="polite"></p>
+<script src="menus.js"></script>
+<script>
+/* Simulator of the setting menu (manual p. 149-151): columns that slide over each other, yellow cursor and path, EXIT on the first line of every deeper level, ten lines on a page, a box with a check mark for choices,
+   a blue field for numbers (in the line, as in fig. 3, or at the bottom over the picture, as in fig. 4), and the MENU CANCEL function (fig. 5). */
+const M=window.PX50_MENUS,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),ROWS=10;
+/* tree: every line is {n, what, kids}, {n, it}, {n, pair:[SAT, PHASE]} or {hd} */
+const leaf=it=>({n:it.n,it});
+function group(q){const out=[];let d=out;
+ for(const i of q.items){
+  if(i.h!=null){d=out;for(const n of i.h.split(' › ').filter(Boolean)){let k=d.find(x=>x.kids&&x.n==n);if(!k)d.push(k={n,what:i.what,kids:[]});d=k.kids}continue}
+  const m=i.n.match(/^(.*) \((SAT|PHASE)\)$/);if(!m){d.push(leaf(i));continue}
+  if(m[2]=='SAT'){if(!d.some(x=>x.hd))d.push({n:'',hd:1});d.push({n:m[1],pair:[i]})}else d.find(x=>x.pair&&x.n==m[1]).pair.push(i)}
+ return out}
+const T=M.map(m=>({n:m.n,what:m.what,kids:m.scr.flatMap(q=>q.n?[{n:q.n,what:q.what,kids:group(q)}]:group(q))}));
+const addX=L=>L.forEach(x=>{if(x.kids&&x.kids.length&&!x.done){x.done=1;addX(x.kids);x.kids.unshift({n:'EXIT',exit:1})}});addX(T);
+const main=()=>opt?[T.at(-1)]:T.slice(0,-1);
+let on=false,thumb=false,opt=false,path=[],cur=[0],ed=null,can=0,note='';const val=new Map;
+const num=x=>parseFloat(String(x).replace('−','-'));
+function opts(it){if(it.vals)return it.vals;return it.vals=(it.opts||'').split(/, (?![^(]*\))/).filter(Boolean).flatMap(o=>{
+ const r=o.match(/^([^…]+)…([^(]+)(?:\((\d*\.?\d+)[^)]*step\))?$/);if(!r)return [o];it.range=1;
+ const a=num(r[1]),b=num(r[2]);if(isNaN(a)||isNaN(b))return [];const dec=Math.max(...[r[1],r[2],r[3]||''].map(x=>(x.match(/\.(\d+)/)||['',''])[1].length)),unit=r[2].trim().replace(/^[−+-]?[\d.]+/,''),st=+r[3]||(dec?10**-dec:1);
+ return Array.from({length:Math.round((b-a)/st)+1},(_,i)=>{const v=a+i*st;return (v<-1e-9?'−':'')+Math.abs(v).toFixed(dec)+unit})})}
+const get=it=>val.get(it)??it.def??'',list=()=>path.length?path.at(-1).kids:main();
+const grey=r=>!opt&&main().includes(r)&&(thumb?['PAINT','VF','CAMERA','FILE','MAINTENANCE'].includes(r.n):r.n=='CLIP'),lock=r=>!path.length&&grey(r);
+const from=(c,n)=>Math.max(0,Math.min(c-(ROWS-1),n-ROWS));
+const isB=()=>ed&&ed.it.range&&path.at(-1)?.n=='RB GAIN CONTROL';
+const fld=(it,p)=>ed&&ed.it==it&&it.range?`<i class="n">${esc(opts(it)[ed.i])}</i>`:`<i${p!=null?` data-p="${p}"`:''}>${esc(get(it))}</i>`;
+function col(R,c,k,o){const a=from(c,R.length);return R.slice(a,a+ROWS).map((r,i)=>r.hd?'<div class="r hd"><b></b><i>(SAT)</i><i>(PHASE)</i></div>':`<button tabindex="-1" class="r ${a+i==c?k:''} ${grey(r)?'g':''}" data-l="${a+i}"><b>${esc(r.n)}</b>${o?'':r.pair?r.pair.map((x,p)=>fld(x,p)).join(''):r.it?fld(r.it):''}${r.pair||o?'':r.kids&&r.kids.length||r.it&&opts(r.it).length&&!r.it.range?'<u>▶</u>':'<u></u>'}</button>`).join('')}
+function draw(){const R=list(),c=cur.at(-1),r=R[c];let say='',h='';
+ if(!on)h=`<p id="off">${thumb?'Thumbnail screen.':'Camera picture.'} Hold MENU for three seconds to open the main menu.</p>`;
+ else if(isB()){h=`<div id="bot"><span>${esc(ed.it.n)}</span><em>${esc(opts(ed.it)[ed.i])}</em></div>`}
+ else{let K=main();path.forEach(p=>{h+=`<div class="c p" aria-hidden="true">${col(K,K.indexOf(p),'q',1)}</div>`;K=p.kids});
+  h+=`<div class="c m">${col(R,c,'a')}</div>`;const a=from(c,R.length);
+  if(a>0)h+='<svg id="more" class="t" viewBox="0 0 16 16"><path d="M3 11 8 5l5 6"/></svg>';if(a+ROWS<R.length)h+='<svg id="more" viewBox="0 0 16 16"><path d="M3 5l5 6 5-6"/></svg>';
+  if(ed&&!ed.it.range){const L=['EXIT',...opts(ed.it)],b=from(ed.i,L.length),n=Math.min(ROWS,L.length),y=Math.min((c-a)*33+22,352-n*33);
+   h+=`<div class="c o" style="top:${Math.max(20,y)}px">${L.slice(b,b+ROWS).map((o,i)=>`<button tabindex="-1" class="r ${b+i==ed.i?'a':''}" data-o="${b+i}"><s>${b+i&&o==get(ed.it)?'✓':''}</s><b>${esc(o)}</b></button>`).join('')}</div>`}}
+ if(on){const it=ed?ed.it:r&&(r.it||r.pair&&r.pair[0]);say=note||(it?it.what+(it.warn?' '+it.warn:'')+(ed&&it.range?' Turn the jog dial to change the value and press it to confirm.':''):r?r.exit?'Goes back to the level above.':r.what||'':'');
+  if(r&&lock(r))say=thumb?'This menu cannot be set while the thumbnail screen is open.':'This menu works while the thumbnail screen is open. Press THUMBNAIL first.';
+  if(can){h+='<div id="can">MENU CANCEL BACK TO PREV</div>';say='Push to MCK/MCL again to go back to the value from before.'}}
+ else say=note;
+ $('#vf').innerHTML=h;$('#say').textContent=say;$('[data-a=thumb]').setAttribute('aria-pressed',thumb);
+ parent.postMessage({sim:{h:document.documentElement.offsetHeight+4,state:{on,title:path.map(p=>p.n).join(' > '),lines:on?R.map((r,i)=>[i==c,r.n,r.it?get(r.it):r.pair?r.pair.map(get).join(' '):'']):[],ed:ed&&(ed.it.range?opts(ed.it)[ed.i]:ed.i)}}},'*')}
+const edit=it=>{const o=opts(it);if(!o.length)return;const i=o.findIndex(x=>x==get(it)||it.range&&num(x)===num(get(it)));ed={it,i:it.range?Math.max(0,i):i<0?1:i+1,old:get(it)}};
+function press(p=0){const r=list()[cur.at(-1)];if(!r||r.hd)return;if(r.exit)return back();
+ if(ed){const o=opts(ed.it);if(ed.it.range){val.set(ed.it,o[ed.i]);last=[ed.it,ed.old];const q=r.pair&&r.pair.indexOf(ed.it);ed=null;if(r.pair&&q==0&&!p)edit(r.pair[1])}else{if(ed.i){val.set(ed.it,o[ed.i-1]);last=[ed.it,ed.old]}ed=null}return}
+ if(r.kids){if(!lock(r)&&r.kids.length){path.push(r);cur.push(1)}else if(!lock(r))note='The manual does not picture this screen. It holds the same lines as the main menu, and you tick what you want.';return}
+ edit(r.pair?r.pair[p]:r.it)}
+let last=null;
+function back(){if(path.length>(opt?1:0)){path.pop();cur.pop()}else close()}
+function close(){on=false;path=[];cur=[0];ed=null;opt=false;last=null}
+const step=(R,c,d)=>{let z=Math.max(0,Math.min(R.length-1,c+d));if(R[z].hd)z+=d;return z};
+function act(a){const c0=can;can=0;note='';
+ if(a=='hold'){if(on)close();else on=true}
+ else if(a=='menu'){if(on)close();else note='One press opens the USER MENU, a short menu of your own choice. The manual does not picture it. Its lines are chosen at USER MENU SEL in the main menu.'}
+ else if(a=='option'){close();on=opt=true;path=[T.at(-1)];cur=[0,1]}
+ else if(a=='thumb'){close();thumb=!thumb}
+ else if(on){if(a=='press')press();
+  else if(a=='exit'){if(ed)ed=null;else back()}
+  else if(a=='mcl'){if(ed&&ed.it.range&&opts(ed.it)[ed.i]!=ed.old||last){if(!c0)can=1;else if(ed){val.set(ed.it,ed.old);ed=null}else{val.set(last[0],last[1]);last=null}}else note='Nothing to cancel yet: change a value first.'}
+  else{const d={up:-1,down:1}[a];if(!d)return;if(ed)ed.i=Math.max(0,Math.min(opts(ed.it).length-(ed.it.range?1:0),ed.i+(ed.it.range?-d:d)));else{cur[cur.length-1]=step(list(),cur.at(-1),d);last=null}}}
+ else if(a=='mcl')note='Without the menu, this switch goes through six screens with the settings of the camera (page 21).';
+ draw()}
+function go(x){const [t,b,i]=x.split('.').map(Number),it=M[t]?.scr[b]?.items[i];if(!it||it.h!=null)return;close();can=0;note='';on=true;thumb=M[t].n=='CLIP';opt=t==M.length-1;
+ const find=(L,P,C)=>{for(let j=0;j<L.length;j++){if(L[j].it==it||L[j].pair?.includes(it)){path=P;cur=[...C,j];return 1}if(L[j].kids&&find(L[j].kids,[...P,L[j]],[...C,j]))return 1}};find(main(),[],[]);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),l=e.target.closest('[data-l]'),o=e.target.closest('[data-o]');if(b)return act(b.dataset.a);can=0;note='';
+ if(o){ed.i=+o.dataset.o;if(!ed.i)ed=null;else press();return draw()}
+ if(l){const C=l.closest('.c'),p=e.target.closest('[data-p]');ed=null;if(C.classList.contains('p')){const k=[...document.querySelectorAll('.c.p')].indexOf(C);path.length=k;cur.length=k+1;cur[k]=+l.dataset.l}else cur[cur.length-1]=+l.dataset.l;press(p?+p.dataset.p:0);draw()}});
+$('#vf').addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowRight:'press',Enter:'press',Escape:'hold',ArrowLeft:'exit'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);act('hold');
+</script></body></html>

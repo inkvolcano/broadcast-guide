@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Eclipse HX-Median CPU card and alarm lights</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--ac:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:14px}h2{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+.pan{background:#2f3f57;color:#f1f4f4;border-radius:8px;padding:12px;display:grid;gap:12px}
+#cpu{background:#14191e;grid-template-columns:auto 1fr;align-items:start}
+#d{display:grid;grid-template-columns:repeat(5,12px);gap:4px;background:#2b2822;padding:8px;border-radius:4px}#d i{width:12px;height:12px;border-radius:50%;background:#48443a}#d i.o{background:#ff3426}
+#t{min-height:44px;font:600 18px/1.25 "Barlow Semi Condensed",sans-serif;overflow-wrap:anywhere}
+.L{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font-size:14px}.L li{display:flex;gap:6px;align-items:center}
+.l{flex:none;width:12px;height:12px;border-radius:50%;background:#3a4348;border:1px solid #6b777d}.l.g{background:#35e05a}.l.r{background:#ff3a2c}.l.y{background:#ffd21c}.l.a{background:#ffb31a}
+.bs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bs>div{display:grid;gap:6px;align-content:start}
+.bs button{min-height:48px;font:600 14px/1.15 "Barlow Semi Condensed",sans-serif;border-radius:8px;cursor:pointer;border:2px solid #b9bdc2;background:#5470c9;color:#fff;padding:4px}.bs .pin{background:#22282d}
+.bs .h{background:none;border:1px solid #8494a3;min-height:44px;color:#f1f4f4}.bs .h[aria-pressed=true]{background:#ffd21c;color:#14191e;border-color:#ffd21c}
+.say{background:var(--soft);border-radius:4px;padding:8px 12px;min-height:62px}
+.r{display:flex;flex-wrap:wrap;gap:6px}.r button{font:500 15px/1.2 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;cursor:pointer;min-height:44px;padding:4px 10px}.r [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:light-dark(#fff,#0b1a1a)}
+#al{list-style:none;margin:0;padding:0;display:grid;gap:4px;font:600 14px/1.3 "Barlow Semi Condensed",sans-serif}#al li{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:center}#al span{display:flex;gap:6px}#al button{justify-self:start;min-height:44px;font:inherit;color:#f1f4f4;background:#17191b;border:1px solid #8494a3;border-radius:6px;padding:4px 12px;cursor:pointer}
+#cd{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}#cd section{border:1px solid var(--ln);border-radius:6px;padding:10px;display:grid;gap:8px;align-content:start}#cd h3{margin:0;font:600 16px/1.2 "Barlow Semi Condensed",sans-serif}#cd p{margin:0;font-size:14px;color:var(--mut)}
+.two{display:grid;gap:12px}@media(min-width:760px){.two{grid-template-columns:240px 1fr}}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.pan :focus-visible{outline-color:#fff}
+@keyframes f{50%{opacity:.2}}.fl{animation:f 1s steps(1) infinite}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div class="r" id="tb"><button data-t="0">CPU card</button><button data-t="1">Alarm lights</button><button data-t="2">Interface cards</button></div>
+<section class="p"><h2>CPU card</h2><div class="pan" id="cpu"><div id="d" role="img" aria-label="Dot matrix display"></div><div style="display:grid;gap:10px"><div id="t"></div><ul class="L" id="cl"></ul></div>
+<div class="bs"><div><button class="pin" data-a="cpureset">RESET</button></div><div><button data-a="config">CONFIG</button><button class="h" data-h="config">Hold</button></div><div><button data-a="eng">ENG</button><button class="h" data-h="eng">Hold</button></div><div><button data-a="full1">FULL RESET</button><button class="h" data-h="full">Hold</button></div></div></div>
+<div class="say" id="s1" aria-live="polite" style="margin-top:8px"></div></section>
+<section class="p"><h2>Lights in the alarm window, from left to right</h2><div class="two"><div class="pan"><ul id="al"></ul></div><div style="display:grid;gap:8px;align-content:start"><div>Make a fault, or solve it again:</div><div class="r" id="fa"></div><div class="say" id="s2" aria-live="polite"></div></div></div></section>
+<section class="p"><h2>Lights on the interface cards</h2><div id="cd"></div></section></div>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* digits as 5 by 7 dots, a common pattern: the manual shows only the 1 */
+const DG={0:['01110','10001','10001','10001','10001','10001','01110'],1:['00100','01100','00100','00100','00100','00100','01110'],2:['01110','10001','00001','00010','00100','01000','11111'],3:['11111','00010','00100','00010','00001','10001','01110'],4:['00010','00110','01010','10010','11111','00010','00010']};
+const s={act:1,shown:1,txt:'',emb:0,hold:{},master:0,two:1,lanA:1,lanB:0,boot:0,f:new Set,sil:0,madi:'ok',que:2,mvx:4,vox:null};let tab=0;const TB=a=>/^(madi|eque?|que|ivc|lmc|mvx|vox)$/.test(a)?2:a=='almreset'||a=='swap'||FA.some(q=>q[0]==a)?1:0;let m1='',m2='',ph=0,tH=null,tB=null,tV=null;
+const FA=[['psu1','Power supply 1 fails','p1','The PSU 1 light'],['psu2','Power supply 2 fails','p2','The PSU 2 light'],['fan','A fan stops','ff','The fan fail light'],['temp','CPU card too hot','ot','The temperature light'],['cpufail','CPU card P1 removed','ot','The temperature light'],['ext','External alarm','ext','The external alarm light'],['fanon','Second fan starts','fo','The fan on light']];
+$('#d').innerHTML='<i></i>'.repeat(35);
+$('#cl').innerHTML=['+5V','+3.3V','OK','IPC','MASTER','LAN A','LAN B','IN SYNC','S1'].map(n=>`<li><i class="l"></i>${n}</li>`).join('');
+$('#al').innerHTML=[['Main alarm','al'],['External alarm (EXT ALARM)','ext'],['Temperature','ot'],['Fan fail (FAN FAIL)','ff'],['Power supply 1 fail','p1'],['Power supply 2 fail (PSU2 FAIL)','p2'],['Fan on','fo'],['+12 V','v12'],['+5 V','v5'],['+3.3 V','v33'],['-12 V','vm']].map(([n,q])=>`<li><span><i class="l" data-l="${q}"></i></span>${n}</li>`).join('')+'<li><span></span><button data-a="almreset">RESET</button></li>';
+$('#fa').innerHTML=FA.map(([a,n])=>`<button data-a="${a}">${n}</button>`).join('');
+$('#cd').innerHTML=`<section><h3>MVX-A16, slot 1</h3><ul class="L" id="mv"></ul><p id="mvt"></p><div class="r"><button data-a="mvx">Connect a panel</button><button data-a="vox">Someone talks on port 1</button></div></section><section><h3>E-QUE</h3><ul class="L" id="qu"></ul><p id="qut"></p><div class="r"><button data-a="que">Connect an antenna</button></div></section><section><h3>E-MADI64</h3><ul class="L" id="ma"></ul><p id="mat"></p><div class="r"><button data-a="madi">Lose the MADI signal</button></div></section><section><h3>IVC-32 and LMC-64</h3><ul class="L" id="iv"></ul><p>The status lights are for E1 and T1 devices, so they normally stay off.</p></section>`;
+const L=(id,l)=>{$(id).innerHTML=l.map(([n,c,f])=>`<li><i class="l ${c||''}${f?' fl':''}"></i>${n}</li>`).join('')};
+const real=()=>[...s.f].filter(a=>a!='fanon').length;
+const lits=()=>{const o=[...new Set(FA.filter(q=>s.f.has(q[0])).map(q=>q[2]))];if(!(s.f.has('psu1')&&s.f.has('psu2')))o.push('v12','v5','v33','vm');if(real()&&(calm||ph))o.push('al');return o};
+const flash=()=>!s.emb&&s.shown!=s.act;
+function draw(){const on=!s.boot,n=s.emb?0:s.shown,vis=on&&!s.txt&&(!flash()||calm||ph),dots=vis?DG[n]:null;
+ document.querySelectorAll('#d i').forEach((e,i)=>e.className=dots&&dots[i/5|0][i%5]=='1'?'o':'');
+ $('#t').textContent=s.boot?'Restarting':s.txt||(s.emb?'0, the built-in test configuration':'Configuration '+n+(flash()?', flashing: not active':', steady: active'));
+ document.querySelectorAll('.p').forEach((e,i)=>e.hidden=i!=tab);document.querySelectorAll('[data-t]').forEach((e,i)=>e.setAttribute('aria-pressed',i==tab));
+ const st=[1,1,on,on&&s.two,1,s.lanA,s.lanB,0,on];document.querySelectorAll('#cl .l').forEach((e,i)=>{e.className='l'+(st[i]?' g':'')+(st[i]&&(i==2||i==8)?' fl':'')});
+ document.querySelectorAll('[data-h]').forEach(b=>{const h=!!s.hold[b.dataset.h];b.setAttribute('aria-pressed',h);b.textContent=h?'Holding':'Hold'});
+ const li=lits();document.querySelectorAll('[data-l]').forEach(e=>{e.className='l'+(li.includes(e.dataset.l)?/^v/.test(e.dataset.l)?' g':' r':'')});
+ FA.forEach(([a])=>document.querySelector(`#fa [data-a=${a}]`).setAttribute('aria-pressed',s.f.has(a)));
+ $('#s1').textContent=m1||'This is the master card, drawn upright for easy reading. Press the buttons, or use Hold to keep one pressed. The manual does not say how long the number stays on, so here it stays.';
+ $('#s2').textContent=m2||'No fault: the four voltage lights are green and all red lights are off.';
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:{cards:{master:s.master,two:s.two,boot:s.boot,dots,lanA:s.lanA,lanB:s.lanB,sync:0,madi:s.madi,que:s.que,mvx:s.mvx,vox:s.vox},alarm:{lit:li}}}},'*')}
+function cards(){L('#mv',[...Array(16)].map((_,i)=>['ACT '+(i+1),i<s.mvx&&'y']).concat([['VOX 1',s.vox===0&&'g'],['FRAME DATA','g',1],['STATUS']]));$('#mvt').textContent=s.mvx+' of 16 ports have a panel that answers.';
+ L('#qu',[...Array(8)].map((_,i)=>[i+1,i<s.que&&'y']).concat([['LAN DATA'],['LINK']]));$('#qut').textContent=s.que+' of 8 ports have an antenna that answers.';
+ const o=s.madi=='ok';L('#ma',[['LOCK VID',o&&'g'],['WRD'],['Fs 48','g'],['CHANNELS 64','g'],['ACTIVE',o&&'g',1],['ERROR',!o&&'r']]);$('#mat').textContent=o?'Example: locked to video, 48 kHz, 64 channels.':'No clock or MADI input, so ERROR is red.';$('[data-a=madi]').setAttribute('aria-pressed',!o);
+ L('#iv',[...Array(8)].map((_,i)=>[i+1]).concat([['LAN DATA','g'],['LINK','a']]))}
+const boot=(m,after)=>{clearTimeout(tB);s.boot=1;s.txt='';m1=m;draw();tB=setTimeout(()=>{s.boot=0;s.shown=s.act;after?.();draw()},1500)};
+const drop=()=>{s.hold={}},H=()=>['config','eng','full'].filter(k=>s.hold[k]).join('+');
+/* what holding a set of buttons does */
+function held(){clearTimeout(tH);const h=H();if(h=='config'){if(s.shown==s.act){m1='Configuration '+s.act+' is already active. Press CONFIG first to choose another number, then hold it.';return}m1='Keep holding CONFIG for about three seconds.';tH=setTimeout(()=>{s.act=s.shown;drop();m1='The number stopped flashing: configuration '+s.act+' is now active.';draw()},3000)}
+ else if(h=='eng+full'){m1='Keep holding both until the display shows an A or a B.';tH=setTimeout(()=>{drop();boot('The card restarts.',()=>{m1='LAN1 looks for an address with DHCP. If it finds none, it is 169.254.0.100. LAN2 is 0.0.0.0, so it is not used.'})},2600)}
+ else if(h=='config+eng+full'){m1='Keep holding all three until the display shows 0.';tH=setTimeout(()=>{drop();s.emb=1;s.txt='';m1='The built-in test configuration is active. Press RESET to go back to configuration '+s.act+'.';draw()},1600)}
+ else if(h=='full')m1='FULL RESET is held. Now press RESET.';else if(h=='eng')m1='ENG is held. Hold FULL RESET too, to reset the network ports.';else if(h)m1='Hold the third button too, for the built-in test configuration.';else m1=''}
+function act(a){
+ if(a=='swap')a='cpufail';const fa=FA.find(q=>q[0]==a);
+ if(a=='config'){if(s.boot)return;if(s.emb)m1='The built-in test configuration is active. Press RESET first.';else if(s.txt){s.txt='';s.shown=s.act;m1='CONFIG shows the active configuration: '+s.act+'.'}else{s.shown=s.shown%4+1;m1=s.shown==s.act?'Number '+s.shown+' is steady, because it is active.':'Number '+s.shown+' flashes, because it is not active. Hold CONFIG to activate it.'}}
+ else if(a=='holdconfig'){if(s.boot||s.emb)return act('config');if(s.shown==s.act)act('config');s.hold={config:1};held()}
+ else if(a=='eng'){if(s.boot)return;s.txt='v7.0 · 169.254.000.100 · RACK 1.0.2.1 · SERIAL 2251';m1='ENG shows the release, the IP address of LAN1, the software version and the serial number. These are the example values from the manual. In a linked set it also shows the system number.'}
+ else if(a=='cpureset'){if(s.hold.full&&H()=='full'){m1='Keep holding FULL RESET for two seconds.';draw();clearTimeout(tH);tH=setTimeout(()=>{drop();s.emb=0;boot('Full reset: all cards restart, and the panels stop for a moment.',()=>{m1='Everything has restarted. Configuration '+s.act+' is active again.'})},2000);return}clearTimeout(tH);drop();s.emb=0;boot('The CPU card restarts.',()=>{m1='The card has restarted. Configuration '+s.act+' is active, the same as before.'});return}
+ else if(a=='full1')m1='FULL RESET does nothing alone. Hold it, and press RESET.';
+ else if(a=='full'){s.hold={full:1};return act('cpureset')}
+ else if(a=='ipreset'){s.hold={eng:1,full:1};held()}
+ else if(a=='embedded'){s.hold={config:1,eng:1,full:1};held()}
+ else if(a=='lanA'||a=='lanB'){s[a]=s[a]?0:1;const n=a=='lanA'?'LAN A':'LAN B';m1=n+(s[a]?' is lit: a network is connected to that port.':' is off: no network on that port.')}
+ else if(fa){if(a=='fanon'){s.f.has(a)?s.f.delete(a):s.f.add(a);m2=s.f.has(a)?'The fan on light is red: a power supply is warm, so the second fan helps.':'The second fan has stopped, because the power supply is cool again.'}
+  else if(s.f.has(a)){s.f.delete(a);m2=real()?'That fault is solved. There is still another one.':'';if(!real())s.sil=0;if(a=='cpufail')s.two=1}
+  else{s.f.add(a);m2=fa[3]+' is red and the main alarm flashes. '+(s.sil?'The buzzer stays silent until all earlier faults are solved.':'The buzzer sounds. Press RESET to silence it.');if(a=='cpufail'){s.two=0;s.master=1;m2+=' The card in P2 is now the master.'}if(a=='ext')m2+=' The relay for a lamp or bell outside has switched.';if(s.f.has('psu1')&&s.f.has('psu2'))m2='Both power supplies have failed, so the voltage lights are off.';else if(/^psu/.test(a))m2+=' On the supply itself the amber or red light is on. The other supply keeps the matrix running.'}}
+ else if(a=='almreset'){if(!real())m2='There is no fault, so there is nothing to reset.';else{s.sil=1;m2='The buzzer is silent and the alarm relay is back. The main alarm flashes until every fault is solved.'}}
+ else if(a=='madi')s.madi=s.madi=='ok'?'none':'ok';else if(a=='que')s.que=s.que>=8?0:s.que+1;else if(a=='mvx')s.mvx=s.mvx>=16?0:s.mvx+1;
+ else if(a=='vox'){s.vox=0;clearTimeout(tV);tV=setTimeout(()=>{s.vox=null;cards();draw()},2500)}
+ cards();draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){tab=+b.dataset.t;draw();return}const h=b.dataset.h;if(h){if(s.boot)return;s.hold[h]=s.hold[h]?0:1;held();draw()}else if(b.dataset.a)act(b.dataset.a)});
+const INFO={config:()=>m1='Press CONFIG to step through the four configurations.',eng:()=>m1='Press ENG to see the system information.',cpureset:()=>m1='Press RESET to restart the CPU card.',ipreset:()=>m1='Press Hold under ENG and under FULL RESET.',full:()=>m1='Press Hold under FULL RESET, then press RESET.',embedded:()=>m1='Press Hold under CONFIG, ENG and FULL RESET.',swap:()=>m1='Press "CPU card P1 removed": the card in P2 takes over.',lanA:()=>m1='LAN A lights when a network is connected.'};
+function go(g){tab=TB(g);INFO[g]?.();if(FA.some(q=>q[0]==g))m2='Press the fault to see which lights go on.';if(g=='almreset')m2='Make a fault first, then press RESET.';draw();const e={embedded:'[data-h=config]',ipreset:'[data-h=eng]',full:'[data-h=full]',swap:'[data-a=cpufail]',lanA:'[data-a=eng]',eque:'[data-a=que]',ivc:'[data-a=madi]',lmc:'[data-a=madi]'}[g]||`[data-a="${g}"]`;$(e)?.focus({preventScroll:true})}
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act){tab=TB(g.act);act(g.act)}if(g.go!=null)go(g.go)});
+if(!calm)setInterval(()=>{ph^=1;if((flash()&&!s.txt&&!s.boot)||real())draw()},500);
+addEventListener('resize',draw);document.fonts?.ready.then(draw);cards();draw();
+</script></body></html>

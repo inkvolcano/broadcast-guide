@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ultritouch pages</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#1c2022;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #7fdedb;outline-offset:1px;z-index:3}p{margin:0}
+nav{display:grid;gap:8px;margin-bottom:14px}nav div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}nav span{flex:0 0 118px;color:#b9c4c4;font-size:15px}nav button{min-height:40px;padding:0 12px;border:1px solid #6d7a7a;background:none;border-radius:4px}nav [aria-current=true]{background:#7fdedb;color:#0f1717;border-color:#7fdedb;font-weight:600}
+.ex{background:#14181a;border-bottom:2px solid #7fdedb;padding:12px 14px;min-height:118px;margin-bottom:14px}.ex b{font-weight:600;font-size:18px}.ex i{font-style:normal;color:#f0b93a;display:block}.ex small{font-size:14px;color:#b9c4c4;display:block;margin-top:4px}
+.st{overflow-x:auto;border:3px solid #cfd2d3;border-radius:8px;background:#000}.st.sm{max-width:680px;margin:auto}
+.p{position:relative;container-type:inline-size;font-family:Arial,Helvetica,sans-serif;color:#fff;min-width:1000px;overflow:hidden}.sm .p{min-width:0}
+.p>*{position:absolute;margin:0;padding:0;border:0;background:none;color:#fff;display:block;overflow:hidden;line-height:1.15}.p button:hover{filter:brightness(1.25)}.p .hot{outline:2px solid #ffe28a;outline-offset:-2px}
+.p span{position:absolute;left:0;right:0;white-space:nowrap}.p svg{position:absolute;display:block}
+#cap{color:#b9c4c4;font-size:14.5px;margin-top:8px}
+</style></head><body><nav id="nav" aria-label="Pages"></nav><div class="ex" id="ex" aria-live="polite"></div><div class="st" id="st"></div><p id="cap"></p>
+<script src="screens.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),IT={};UTM.forEach(t=>t.items.forEach(i=>i.id&&(IT[i.id]=i)));
+const MAN='https://documentation.rossvideo.com/files/Manuals/Routers/Ultritouch/Ultritouch%20User%20Guide%20%282201DR-304%29.pdf';
+const pg=p=>[].concat(p).map(x=>`<a target="_blank" rel="noopener" style="color:#7fdedb" href="${MAN}#page=${x}">page ${x}</a>`).join(', '),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAV=[['Touchscreen',['info','views','cpanels','conn','net','allc','files','windows','lock']],['Soft panel',['ops','drawer','filters','full','preset','mvlay','mvpip','cat','cd1','cs1','groups']],['On a computer',['dinfo','dviews','dcp','dconn','dnet','ubak','uscr','ufil']]],GR={ult1:'allc',ult2:'allc',softs:'allc',cd2:'cd1',cd3:'cd1',cs2:'cs1',cs3:'cs1'};
+const ST={map:{}};let cur='info',sel='',msg='';
+/* one box of screens.js as HTML */
+function box([x,y,w,h,t,o],W,H){const c=v=>(v/W*100).toFixed(3)+'cqw',f=o.fs||12,b=!o.tx&&(o.i||o.to||o.act),L=String(t).split('\n'),
+ s=[`left:${x/W*100}%;top:${y/H*100}%;width:${w/W*100}%;height:${h/H*100}%`,o.f?`background:${o.f}`:'',o.r?`border-radius:${c(o.r)}`:'',o.bd?`box-shadow:inset 0 0 0 ${o.bw?c(o.bw):'1px'} ${o.bd}`:'',o.tx?'pointer-events:none':''].filter(Boolean).join(';'),
+ ic=o.ic?`<svg viewBox="0 0 24 24" aria-hidden="true" style="width:${c(o.is)};height:${c(o.is)};left:calc(50% - ${c(o.is/2)});top:calc(${t?(o.pre?30:34):50}% - ${c(o.is/2)})"><path fill="${o.ico}" fill-rule="evenodd" d="${UT_IC[o.ic]}"/></svg>`:'',
+ fs=`font-size:${c(f)};font-weight:${o.b?700:400};color:${o.c||'#fff'}`,bot=o.va=='b'||o.ic,
+ tx=t===''?'':`<span style="${fs};${bot?`bottom:4%`:`top:50%;transform:translateY(-50%)`};text-align:${o.ra?'right':o.al||'center'};${o.ra?`right:auto;width:${c(o.ra)}`:o.pl?`left:${c(o.pl)}`:''}">${L.map(esc).join('<br>')}</span>`+(o.t2?`<span style="${fs};top:50%;transform:translateY(-50%);text-align:left;left:${c(o.x2)}">${esc(o.t2)}</span>`:'');
+ return b?`<button style="${s}" class="${o.i&&o.i==sel?'hot':''}" ${o.i?`data-i="${o.i}"`:''} ${o.to?`data-to="${o.to}"`:''} ${o.act?`data-act="${o.act}"`:''} ${o.on!=null&&/:/.test(o.act||'')?`aria-pressed="${!!o.on}"`:''} ${o.a||t===''?`aria-label="${esc(o.a||'Part of the page')}"`:''}>${ic}${tx}</button>`:`<div style="${s}">${ic}${tx}</div>`}
+function draw(){const p=UT_PAGES[cur],x=$('#st').scrollLeft;$('#nav').innerHTML=NAV.map(([n,l])=>`<div><span>${n}</span>${l.map(k=>`<button data-s="${k}" aria-current="${(GR[cur]||cur)==k}">${UT_PAGES[k].n}</button>`).join('')}</div>`).join('');
+ $('#st').className='st'+(p.small?' sm':'');$('#st').innerHTML=`<div class="p" style="aspect-ratio:${p.W}/${p.H}">${p.list(ST).map(b=>box(b,p.W,p.H)).join('')}</div>`;$('#st').scrollLeft=x;$('#cap').textContent=`Drawn after the picture on page ${p.p} of the Ultritouch User Guide, with its names and values. ${p.cap||''}`;
+ const i=IT[sel];$('#ex').innerHTML=(i?`<b>${esc(i.n)}</b><p>${esc(i.what)}</p>${i.opts?`<p>${esc(i.opts)}</p>`:''}${i.warn?`<i>${esc(i.warn)}</i>`:''}<small>Manual ${pg(i.p)}</small>`:`<b>${esc(p.n)}</b><p>Click a part of the page to read what it does.</p>`)+(msg?`<p>${esc(msg)}</p>`:'');size();parent!=window&&parent.postMessage({sim:{state:{page:cur,st:JSON.parse(JSON.stringify(ST))}}},'*')}
+const size=()=>parent!=window&&parent.postMessage({sim:{h:document.body.offsetHeight}},'*');
+function act(a){const [k,v]=a.split(':');if(k=='take'){if(ST.s==null)msg='Tap a source first.';else{ST.map[ST.d??0]=ST.s+1;msg=`Dest${(ST.d??0)+1} now shows Src${ST.s+1}.`;ST.s=null}}else if(k=='clear'){ST.s=null;ST.d=0}else ST[k]=+v}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,k=document.activeElement==t?[...$('#st').querySelectorAll('button')].indexOf(t):-1;msg='';if(d.s){cur=d.s;sel='';return draw()}if(d.i)sel=d.i;if(d.act)act(d.act);const same=!d.to||d.to==cur;if(d.to)cur=d.to;draw();if(same&&k>=0)$('#st').querySelectorAll('button')[k]?.focus({preventScroll:true})});
+addEventListener('message',e=>{const g=e.data?.guide;if(!g?.go)return;const [s,...r]=String(g.go).split('|');if(UT_PAGES[s]){cur=s;sel=r.join('|');msg='';if(sel=='util|up')ST.up=1;draw()}});
+addEventListener('resize',size);draw();document.fonts?.ready.then(size);
+</script></body></html>

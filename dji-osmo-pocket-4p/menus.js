@@ -1,0 +1,78 @@
+/* Osmo Pocket 4P touchscreen and FrameTap remote, manual v1.0, edition of June 2026. id = name used by the practice screen; v = choices the manual names. Nothing is preselected unless the manual gives a default (def). */
+const MENUS=(()=>{
+const S=(id,n,at,what,p,o={})=>({id,go:id,n,at,what,p,...o});
+const live='On the camera view',c1='Swipe down, first page',c2='Swipe down, second page',c3='Swipe down, third page',st='Swipe down > Settings',lt='Swipe left',rl='Remote, camera view',rs='Remote, swipe down';
+return {title:'Touchscreen',frame:'menu.html',intro:'The practice screen shows the six pages that the manual draws: on the camera the camera view, the two pages of the control center and the storage page, and on the FrameTap remote the camera view and the control center. The manual describes the other screens in words only, so their settings are listed beside the picture and not drawn.',tabs:[
+{n:'Camera view',p:[20,21,22],what:'What is on the screen while you shoot, and what taps and swipes do.',items:[
+ S('storage','Storage left',live,'How much space, or how much recording time, is left.',20,{k:'time left memory card'}),
+ S('smart','Smart gimbal mode',live,'Tap in Video mode to choose how the gimbal frames a subject by itself. Tap Exit to leave it.',[20,30,31],{v:['Multi-Person Tracking','Spotlight Follow','Dynamic Framing','SpinShot'],k:'tracking follow'}),
+ S('multi','Multi-Person Tracking','Smart gimbal mode','The camera tracks several people and keeps them in the middle of the picture. Up to eight (DJI questions page).',30,{k:'group tracking'}),
+ S('spot','Spotlight Follow','Smart gimbal mode','The camera follows the subject closest to the middle of the picture. If you registered a subject, it follows only that one.',31,{k:'tracking face'}),
+ S('dynamic','Dynamic Framing','Smart gimbal mode','You choose the place of the subject with the joystick, by the golden ratio or the rule of thirds. When the subject is in the picture, press the joystick to track it and keep it in that place.',31),
+ S('spin','SpinShot','Smart gimbal mode','Press the joystick once or tap the icon on the screen. The camera turns 90° or 180° while it films.',31,{v:['90°','180°']}),
+ S('mode','Shooting mode',live,'Tap the icon and swipe to choose. Then tap the mode, or swipe up, to go back to the camera view. The manual does not list the modes in one place. It names the ones below elsewhere.',[20,28,30],{v:['Photo','Video','Panorama','Timelapse','Motionlapse']}),
+ S('params','Shooting specifications',live,'Shows the resolution and frame rate, 4K30 in the drawing. Swipe up from the bottom of the screen to change them. What you can set depends on the shooting mode.',[20,21],{k:'resolution fps swipe up'}),
+ S('zooml','Zoom levels',live,'Tap to switch the zoom level. The drawing shows 1.0x and 3.0x. The 3x lens is the med-tele camera.',20,{v:['1.0x','3.0x'],k:'tele closer lens'}),
+ S('battery','Battery level',live,'With the battery handle on, tap the icon to see both batteries.',20),
+ S('joyctl','Joystick control',live,'Tap to choose what pushing the joystick up and down does.',20,{v:['Gimbal tilt','Camera zoom'],k:'zoom tilt'}),
+ S('rotate','Gimbal rotate',live,'Tap to turn the camera from forward to backward, for a selfie, and back.',20,{k:'selfie flip camera'}),
+ S('tap','Tap the picture',live,'Tap once to focus and measure light on that spot.',20,{k:'focus exposure spot metering'}),
+ S('track','ActiveTrack',live,'Works in Photo and Video mode. Centered Tracking: tap twice on a subject, and the camera keeps it in the middle. Frame Tracking: the camera picks a subject by itself. Press the joystick once to follow it and keep the framing. Press the joystick or tap the screen to stop.',[20,30],{v:['Frame Tracking','Centered Tracking'],k:'follow subject',warn:'Not available in Panorama, Timelapse, Motionlapse and SpinShot, or in FPV mode with the camera held horizontally.'}),
+ S('playback','Playback','Swipe right','Shows your last shot. Hold an empty spot on the screen to play at double speed. Swipe left from the right edge to go back.',22,{k:'review'})]},
+{n:'Control center, page 1',p:[22,23,24],what:'Swipe down from the top of the screen. Swipe up from the bottom to go back.',items:[
+ S('custom','Custom Mode',c1,'Saves the current shooting settings, so you can call them up for a similar scene.',22,{k:'preset save'}),
+ S('wmic','Wireless Microphone',c1,'Links up to two DJI microphone transmitters at the same time. Follow the steps on the screen. A linked transmitter can also start a recording, and its settings are here.',[22,23],{k:'dji mic bluetooth audio'}),
+ S('abackup','Audio Backup',c1+' > Audio Backup','Also records the built-in microphones while you film with a wireless microphone, as a separate .aac file or as an extra audio track in the video file.',23,{v:['Separate .aac file','Extra audio track'],k:'ambient sound',warn:'Not in Timelapse, in Webcam mode or while a picture goes out over DisplayPort.'}),
+ S('fill','Fill Light',c1,'Opens the page of the fill light. There you switch it on or off, or let it work automatically.',[13,23],{v:['On','Off'],k:'lamp auto'}),
+ S('gesture','Gesture Control',c1,'Face the camera and show your palm to switch ActiveTrack on or off. A V sign takes a photo or starts and stops a recording.',23,{v:['On','Off'],k:'hand palm peace sign',warn:'The distance at which it works depends on the lens. Do not cover your face with your hand. With Registered Subjects Only on, it obeys only registered people.'}),
+ S('settings','Settings',c1,'Opens the list of camera settings. See the Settings tab.',23),
+ S('cbutton','Custom Button',c1,'Sets what the C button does.',[19,24],{k:'assign c button'}),
+ S('speed','Rotational Speed',c1,'How fast the gimbal follows. The manual does not name the choices.',24,{k:'follow speed'}),
+ S('gimbal','Gimbal Mode',c1,'Follow: pan and tilt follow the handle and the picture stays level. Tilt Locked: only pan follows. FPV: the camera turns freely with the handle and looks horizontally forward when you power on or recenter. FPV⊥: the same, but the camera stands at a right angle to the handle.',[28,29],{v:['Follow','Tilt Locked','FPV','FPV⊥'],def:'Follow',k:'stabilization'})]},
+{n:'Control center, page 2',p:[22,24,25],what:'Swipe down from the top of the screen, then swipe left once.',items:[
+ S('register','Register Subject',c2,'Adds and manages subjects that get priority for autofocus, gesture control and Spotlight Follow. Up to three (DJI questions page).',24,{k:'face person'}),
+ S('orient','Landscape and portrait',c2,'Shooting direction: landscape, portrait, or automatic.',24,{v:['Auto-Rotation','Landscape','Portrait'],k:'vertical horizontal'}),
+ S('capture','Screen Rotate & Capture',c2,'The camera starts shooting as soon as you turn the screen to power it on. Afterwards it switches off after two idle seconds.',24,{def:'Last Settings',v:['Last Settings'],k:'quick start',warn:'If you turn the screen back while recording, the recording stops and the camera switches off after two seconds. In Portrait it goes on.'}),
+ S('bright','Brightness',c2,'Tap and slide. Outdoors you can switch on adaptive brightness.',24),
+ S('ft','FT (Selfie)',c2,'With the camera turned to you, it follows the largest subject in the picture. It stops when the camera turns away again.',[24,25],{k:'face tracking'}),
+ S('selfie','Selfie Flip',c2,'Mirrors selfies, so that the shot looks like the preview.',25,{v:['On','Off']}),
+ S('sound','Sounds',c2,'Sets the volume.',25),
+ S('grid','Reference Line',c2,'Shows lines on the camera view that help you compose the picture.',25)]},
+{n:'Storage',p:[32,33],what:'Swipe down from the top of the screen, then swipe left to the third page. The sizes on the practice screen are the ones in the manual drawing.',items:[
+ S('internal','Internal storage',c3,'How much of the built-in storage is left. The drawing shows a total of 103.0 GB.',[32,33]),
+ S('sdcard','SD card',c3,'How much of the microSD card is left.',33),
+ S('format','Storage',c3+' > Storage','Switches between internal storage and microSD card, and erases either of them.',33,{k:'format erase delete',warn:'Formatting deletes everything for good. Copy what you need first.'})]},
+{n:'Settings',p:[16,17,18,23,24,33],what:'Swipe down and tap Settings. The manual names the settings below and says that there are more. It does not show the screen.',items:[
+ S('startdir','Gimbal Startup Direction',st,'Where the camera looks when you power it on. With Last Setting it looks forward or backward in Follow and Tilt Locked. In FPV it goes back to its last position.',23,{v:['Last Setting']}),
+ S('wear','Wearable Mode',st,'Turns the camera to the selfie direction, locks it there and switches to Tilt Locked, for wearing the camera. Tap twice to recenter, swipe up to leave.',23,{k:'expansion adapter pov'}),
+ S('hold','Press & Hold Joystick',st,'What holding the joystick does: lock the gimbal, or lock the direction of the camera.',24,{v:['Lock gimbal','Lock camera direction'],k:'lock'}),
+ S('flicker','Anti-Flicker',st,'Reduces flicker from fluorescent lamps and TV screens. Choose the frequency of the mains where you are.',24,{v:['Auto'],def:'Auto',k:'50 60 hz'}),
+ S('tc','Timecode',st,'Reset the timecode or set it to the system time. A timecode device on the USB-C port can sync it too.',24,{k:'sync'}),
+ S('tcdisp','Timecode Display',st+' > Timecode','Shows the timecode on the camera view.',24),
+ S('rotoff','Rotate screen to power off',st,'What happens when you turn the screen back while the camera is not recording. Change it if the camera should stay on.',16),
+ S('inlock','Input Lock',st,'Keeps the zoom speed steady. Without it, the camera zooms and turns faster the further you push the joystick.',18,{v:['On','Off'],k:'joystick zoom'}),
+ S('usbmode','USB mode',st,'Use this when the camera does not recognize the device on the cable. Then connect it again.',33,{k:'transfer computer phone'}),
+ S('wifi','Wireless Connection',st,'Reset Connection clears all connections and Wi-Fi passwords, for when the DJI Mimo app does not connect.',17,{k:'mimo wifi reset'}),
+ S('cal','Gimbal Calibration',st,'The manual names this setting without explaining it.',23),
+ S('autooff','Auto Power Off',st,'The manual names this setting without explaining it.',23)]},
+{n:'Image and audio',p:21,what:'Swipe left on the camera view, and tap PRO for the pro settings. The manual names these and says that there are more.',items:[
+ S('dlog','D-Log 10-bit and D-Log 2 10-bit',lt+' > PRO','Color modes for grading afterwards. They keep more range in scenes with strong contrast or many colors.',21,{v:['D-Log 10bit','D-Log 2 10bit'],k:'log color hdr'}),
+ S('recovery','Color Recovery',lt+' > PRO','With a D-Log mode on, previews the finished colors on the camera view.',21,{v:['On','Off']}),
+ S('focus','Focus Mode',lt,'The manual names this setting without explaining it.',21,{k:'autofocus af'}),
+ S('beauty','Beautify',lt,'Only in Video mode, and not together with Film Tone.',21,{k:'skin'}),
+ S('glam','App Glamour Effects',lt,'The manual names this setting without explaining it.',21,{k:'beauty mimo'}),
+ S('film','Film Tone',lt,'Only in Video mode, and not together with Beautify.',21,{k:'look filter'})]},
+{n:'FrameTap remote',p:[25,26,27],what:'The Osmo FrameTap comes with the Creator and Vlog combos. It shows the picture of the camera and controls it. Keep it within 10 meters.',items:[
+ S('rtrack','Tap the picture twice',rl,'Picks the subject for ActiveTrack. The camera follows it and keeps it in the middle.',26,{k:'follow subject'}),
+ S('rstorage','Storage left',rl,'How much space, or how much recording time, is left.',26),
+ S('rplay','Playback',rl,'Tap to see the last photo or video.',26,{k:'review'}),
+ S('rmode','Shooting mode',rl,'Tap to choose the shooting mode.',26),
+ S('rparams','Shooting specifications',rl,'Shown in some shooting modes only. The drawing shows 4K30.',26,{k:'resolution fps'}),
+ S('rrot','Gimbal rotate',rl,'Tap to turn the camera from forward to backward, and back.',26,{k:'selfie'}),
+ S('rjoy','Joystick control',rl,'Tap to choose what pushing the joystick up and down does.',26,{v:['Gimbal tilt','Camera zoom'],k:'zoom tilt'}),
+ S('rbat','Battery level',rl,'Tap to see the batteries of the camera and the remote.',[26,27]),
+ S('rgimbal','Gimbal mode',rs,'Chooses how the gimbal follows the handle.',27,{v:['Follow','Tilt Locked','FPV','FPV⊥']}),
+ S('rdev','Switching connected devices',rs,'Changes the device that the remote controls.',27,{k:'connect pair'}),
+ S('rset','Settings',rs,'Opens the settings of the remote. The manual does not list them.',27),
+ S('rstore','Storage space',rs,'Shows the storage, and switches between the internal storage and the microSD card.',27)]}
+]}})();

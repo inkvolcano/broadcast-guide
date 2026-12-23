@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:18px}
+button,label{font:600 14px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+.p{background:#17191b;border-radius:6px;padding:16px;display:grid;gap:16px}
+canvas{width:100%;max-width:420px;aspect-ratio:1.36;display:block;border:6px solid #08090a;border-radius:6px;justify-self:center}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.k{min-height:46px;border:0;border-radius:6px;background:#c3c9cc;color:#15191a;padding:2px;box-shadow:inset 0 -3px 0 #8f979a;user-select:none;-webkit-user-select:none}
+.k.on{background:#fff3c4;box-shadow:0 0 12px #ffe9a0}.k.white{background:#fff;box-shadow:0 0 12px #fff}.k.blue{background:#2f9bff;color:#fff;box-shadow:0 0 12px #2f9bff}.k.red{background:#8e2a27;color:#fff;box-shadow:none}.k.flash{animation:f .7s steps(2,jump-none) infinite}.k.red.flash{background:#ff3b35}
+@keyframes f{0%{opacity:1}100%{opacity:.45}}@media(prefers-reduced-motion:reduce){.k.flash{animation:none;outline:3px solid #ff5a5f}}
+.b{background:#0c0d0e;color:#eef2f2;box-shadow:inset 0 0 0 1px #4b5254}.ctl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+h3{font:600 15px "Barlow Semi Condensed",sans-serif;margin:0 0 5px;color:#b9c4c4}
+.say{min-height:48px;margin:12px 0 10px}.opt{display:flex;gap:8px;align-items:center;min-height:44px}.opt input{width:20px;height:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:start;padding:5px 8px 5px 0;border-top:1px solid #434b4d;font-weight:500}th{color:#b9c4c4}.mini{display:flex;flex-wrap:wrap;gap:20px}.mini>div{flex:1 1 200px}
+.g18{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.g24{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.g4{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.k.gold{background:#c98a10;color:#15191a}.k.goldon{background:#ffc33d;color:#15191a;box-shadow:0 0 12px #ffc33d}.k.redoff{background:#c3c9cc}.wrap{max-height:200px;overflow:auto;margin-top:8px}
+@media(max-width:480px){.g18{grid-template-columns:repeat(6,minmax(0,1fr))!important}.g24{grid-template-columns:repeat(6,minmax(0,1fr))!important}body{padding:10px}.p{padding:10px}.k{font-size:12px}}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}#tabs button{min-height:44px;padding:0 14px;border:1px solid #5b6567;border-radius:6px;background:#17191b;color:#eef2f2}#tabs[hidden]{display:none}#tabs [aria-pressed=true]{background:#eef2f2;color:#17191b}</style></head><body><div id="tabs"><button data-tab="a">Front panel</button><button data-tab="w">Videohub Setup program</button></div><div id="a"></div><div id="w" hidden></div><script src="../blackmagic-videohub/lcd.js"></script><script src="../blackmagic-shared/setupwin.js"></script><script src="../blackmagic-videohub/windows.js"></script><script src="sim.js"></script></body></html>

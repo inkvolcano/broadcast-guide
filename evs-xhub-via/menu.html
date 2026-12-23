@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XHub-VIA command line, practice copy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0f1113;color:#eceded;font:15px/1.4 Barlow,Roboto,Arial,sans-serif;padding:12px}
+#t{height:300px;overflow:auto;background:#000;border:1px solid #3a3d40;border-radius:6px;padding:10px;font:13px/1.45 "DejaVu Sans Mono",Menlo,Consolas,monospace;margin:0 0 10px}#t:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#t div{white-space:pre;min-height:1.45em}#t .i{color:#fff}#t .o{color:#d3d6d8}#t .e{color:#ff9d8f}#t .n{color:#8fd6cf;white-space:normal;font:14px/1.4 Barlow,Roboto,Arial,sans-serif;padding:2px 0}#t .i,#t .e{white-space:pre-wrap;overflow-wrap:anywhere}
+form{display:flex;gap:8px;align-items:center}label{font:13px "DejaVu Sans Mono",Menlo,Consolas,monospace}#w{display:block;margin:0 0 6px;overflow-wrap:anywhere}
+input{flex:1;min-width:0;min-height:44px;padding:0 10px;background:#000;color:#fff;border:1px solid #6a6d72;border-radius:6px;font:16px "DejaVu Sans Mono",Menlo,Consolas,monospace}
+button,select{min-height:44px;padding:8px 12px;border:1px solid #6a6d72;border-radius:6px;background:#e4e5e3;color:#17181b;font:600 14px Barlow,Arial,sans-serif;cursor:pointer}select{width:100%;margin:12px 0 8px}
+#c{display:flex;flex-wrap:wrap;gap:8px}#c button{font:13px "DejaVu Sans Mono",Menlo,Consolas,monospace;text-align:left;overflow-wrap:anywhere;max-width:100%}.x{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.x button{background:none;color:#eceded}p{margin:8px 0 0;color:#c9cccf}</style></head><body>
+<div id="t" tabindex="0" role="log" aria-label="Command line"></div>
+<form id="f"><div style="flex:1;min-width:0"><label id="w" for="q"></label><div style="display:flex;gap:8px"><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Enter</button></div></div></form>
+<select id="pg" aria-label="Subject"></select><div id="c" role="group" aria-label="Commands to try"></div>
+<div class="x"><button id="u" aria-pressed="false"></button><button id="r">Start over</button></div>
+<p>Practice copy of the command line, after the technical reference, version 1.5. Nothing here reaches a real switch. Lines in green are notes from this guide. VLANs, ports and addresses are the examples in the manual.</p>
+<script src="cli.js"></script><script>
+const $=i=>document.getElementById(i);let S=XHC.init();
+$('pg').innerHTML=Object.entries(XHC.TOPICS).map(([k,v])=>`<option value="${k}">${v[0]} (page ${v[1]})</option>`).join('');
+const post=()=>parent!=window&&parent.postMessage({sim:{h:Math.ceil(document.body.getBoundingClientRect().height),state:{}}},'*');
+function ui(){$('t').innerHTML='';for(const [k,s] of S.out){const d=document.createElement('div');d.className=k;d.textContent=s;$('t').append(d)}$('t').scrollTop=1e6;$('w').textContent=S.ask?S.ask.q:XHC.prompt(S);
+ $('pg').value=S.topic;const A=document.activeElement?.dataset?.c;$('c').innerHTML='';for(const c of S.ask?['y','n']:XHC.TOPICS[S.topic][2]){const b=document.createElement('button');b.dataset.c=c;b.textContent=c;$('c').append(b);if(c===A)b.focus({preventScroll:true})}
+ $('u').textContent=S.usb?'USB key is in: take it out':'Put a USB key in';$('u').setAttribute('aria-pressed',S.usb);post()}
+const go=k=>{if(XHC.TOPICS[k]){S.ask=null;S.topic=k}};
+$('f').onsubmit=e=>{e.preventDefault();XHC.run(S,$('q').value);$('q').value='';ui()};
+$('c').onclick=e=>{const c=e.target.dataset?.c;if(c){XHC.run(S,c);ui()}};$('pg').onchange=e=>{go(e.target.value);ui()};
+$('u').onclick=()=>{S.usb=!S.usb;ui()};$('r').onclick=()=>{const k=S.topic;S=XHC.init();S.topic=k;ui()};
+addEventListener('message',e=>{const d=e.data?.guide;if(!d||e.source!=parent)return;if(d.go)go(d.go);else if(d.act=='reset')S=XHC.init();else if(/^go:/.test(d.act||''))go(d.act.slice(3));ui()});
+addEventListener('resize',post);if(location.hash.length>1)go(location.hash.slice(1));ui();
+</script></body></html>

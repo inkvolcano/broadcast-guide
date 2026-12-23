@@ -1,0 +1,67 @@
+/* Everything you can set on a KUMO, from the KUMO Series Manual v4.9. go = place in the working copy: k = keys of the panel, r = web page of the router, c = web page of the control panel. */
+window.KU_MENUS=[
+{n:'Control panel keys',what:'The keys of the KUMO CP and CP2. A panel can control up to four routers.',p:[56,57,58,59],items:[
+ {n:'Route a source to a destination',what:'Choose the router with an RTR button, press the destination, then press the source. The route changes at once and both buttons light up.',go:'k/take',p:57},
+ {n:'Sources and destinations above the first set',what:'Hold SHIFT SRC or SHIFT DEST and press a button. Then the CP reaches 17 to 32 and the CP2 reaches 33 to 64.',go:'k/shift',p:59},
+ {n:'PANEL LOCK',what:'Turns off every function of this panel. The button is red while the lock is on. Other panels keep working.',go:'k/plock',p:58},
+ {n:'DEST LOCK',what:'Locks the chosen destination, so nobody can change its source. The destination and DEST LOCK are red on all panels. Any panel or web page can unlock it.',go:'k/dlock',p:58},
+ {n:'RTR 1 to 4',what:'Chooses which router you control. A pink button means the panel cannot reach that router.',go:'k/rtr',p:[57,59]},
+ {n:'SALVO 1 to 8',what:'Press once to arm: the button blinks for five seconds. Press again to take the salvo. Only the CP2 has these buttons.',go:'k/salvo',p:[58,59]},
+ {n:'Temporary network address',what:'Hold both SHIFT buttons for five seconds. The panel gets the address 192.168.101.1 until it restarts, and its source and destination buttons flash in turn.',go:'k/ip',p:[15,16]},
+ {n:'Reset the password',what:'Hold both SHIFT buttons for more than eight seconds. PANEL LOCK turns red and goes out. The password is then "password".',go:'k/pw',p:50},
+ {n:'Start with the safe software',what:'Hold both SHIFT buttons while you switch the panel on, and at least five seconds more. For when the software no longer starts.',warn:'In this state the panel only accepts new software from its web page.',go:'k/boot',p:54},
+ {n:'Pair again with one router',what:'Hold RTR 1 and SHIFT DEST together for four seconds. The panel then looks for a router that is connected directly to it.',go:'k/auto',p:14}]},
+{n:'Router: HOME',what:'The page where you route. Choose the device in the list at the top left.',p:[25,26],items:[
+ {n:'Device list',what:'Shows all KUMO routers and panels on the network. Choose the one you want to see or control.',go:'r/HOME/dev',p:25},
+ {n:'SOURCE and DESTINATION',what:'Click a destination. It lights up together with its source. Then click another source to change it.',go:'r/HOME/take',p:26},
+ {n:'SALVOS and TAKE SALVO',what:'Click a green salvo button. TAKE SALVO turns red. Click it to change all routes in the salvo at once.',go:'r/HOME/salvo',p:26}]},
+{n:'Router: CONFIGURATION',what:'Names, colours, locks and the way signals are grouped.',p:[27,28,29,30],items:[
+ {n:'Signal switching mode',what:'Normal: every connector is one signal. Dual Mode: two connectors next to each other are one signal. Quad Mode: four are.',opts:'Normal, Dual Mode, Quad Mode',warn:'The first time you change to Dual or Quad, names and colours go back to the factory setting. Store a preset first.',go:'r/CONFIGURATION/mode',p:[27,28,29]},
+ {n:'Button name',what:'Click a source or destination and type your own name.',go:'r/CONFIGURATION/edit',p:29},
+ {n:'Button colour',what:'Pick one of nine colours for the button. It counts for the normal and the lit state.',go:'r/CONFIGURATION/edit',p:29},
+ {n:'Hide',what:'Leaves a destination out of the HOME page. Only in the browser you use now.',go:'r/CONFIGURATION/dest',p:30},
+ {n:'Lock',what:'Locks a destination for every panel and browser. Any of them can unlock it again.',go:'r/CONFIGURATION/dest',p:30},
+ {n:'Long Cable',what:'Only on the KUMO 6464-12G up to serial number 1RT900545. On (L) is the default. Off (S) can help when the output cable is 10 metres or shorter.',warn:'A change of switching mode resets this.',go:'r/CONFIGURATION/dest',p:30},
+ {n:'Reset to Factory Defaults',what:'Puts all settings of the router back to the factory setting.',go:'r/CONFIGURATION/factory',p:30}]},
+{n:'Router: SALVOS',what:'A salvo changes many routes at once. A router keeps eight of them. Editing here never changes the picture that is on now.',p:[30,31,32,33],items:[
+ {n:'Salvo buttons',what:'Choose which salvo you edit. Green buttons already have routes.',go:'r/SALVOS/pick',p:[31,32]},
+ {n:'Enable Exit Page Warning',what:'Warns you when you leave the page without saving.',go:'r/SALVOS/warn',p:32},
+ {n:'Change Salvo Name',what:'Type a name and press Enter. If you click somewhere else, the old name stays.',go:'r/SALVOS/name',p:32},
+ {n:'Load Current Routes',what:'Fills the table with the routes that are active now. Also handy to see all routes at a glance.',go:'r/SALVOS/cur',p:[32,39]},
+ {n:'Load Selected Salvo',what:'Clears the table and fills it with the routes of the chosen salvo.',go:'r/SALVOS/load',p:32},
+ {n:'Clear Selections',what:'Empties the table.',go:'r/SALVOS/clear',p:32},
+ {n:'Salvo Editor',what:'Click a dot to connect a source (row) to a destination (column). Click a source number to send it to all destinations. Click the empty box under Source for 1 to 1, 2 to 2 and so on.',go:'r/SALVOS/table',p:33},
+ {n:'Save Routes to Salvo',what:'Stores the table in the chosen salvo.',warn:'Without this, your changes are gone when you leave the page.',go:'r/SALVOS/save',p:[32,33]}]},
+{n:'PRESETS',what:'Twenty memories for the whole setup. A router and a control panel each have their own, and the page works the same on both.',p:[39,40,62],items:[
+ {n:'Name of a preset',what:'Click the name, type a new one and press Enter. At most 20 characters.',go:'r/PRESETS/name',p:48},
+ {n:'Store',what:'Saves the setup of this moment in the preset. A router stores its mode, routes, names, colours and salvos. A panel stores its routers, brightness, disabled buttons and alarm settings.',warn:'Network settings, the password and the login setting are not stored.',go:'r/PRESETS/store',p:[39,40,41]},
+ {n:'Recall',what:'Loads the preset. It replaces the active setup at once.',warn:'What you had is lost, unless you stored it first.',go:'r/PRESETS/recall',p:42},
+ {n:'Export',what:'Saves the preset as a file on your computer, with .presets behind the name.',go:'r/PRESETS/export',p:[42,43]},
+ {n:'Import',what:'Loads a preset file into this memory. Only files from a KUMO work. The active setup does not change until you press Recall.',go:'r/PRESETS/import',p:[43,44,45]},
+ {n:'Erase',what:'Empties the memory. The active setup stays.',go:'r/PRESETS/erase',p:[46,47]},
+ {n:'All presets: Export, Import, Erase',what:'The bottom row does the same for all twenty at once.',go:'r/PRESETS/all',p:47},
+ {n:'Factory Settings: Recall',what:'Erases all presets and brings the device back to the factory setting.',warn:'Export first what you want to keep.',go:'r/PRESETS/factory',p:[47,48]}]},
+{n:'NETWORK',what:'The network settings. The page is nearly the same on a router and a control panel.',p:[49,50,63],items:[
+ {n:'System Name',what:'The name of the device on the network. Click it to change it.',go:'r/NETWORK/name',p:49},
+ {n:'IP Address Type',what:'DHCP gets an address from the network. With Static IP you fill it in yourself.',opts:'DHCP, Static IP',go:'r/NETWORK/type',p:[11,49]},
+ {n:'IP Address, Netmask, Default Gateway',what:'You can fill these in with Static IP.',warn:'Never use 0.0.0.0 for the address or netmask of a control panel. It then has to go back to AJA.',go:'r/NETWORK/ip',p:[49,63]},
+ {n:'Update Network Settings',what:'Saves the network settings.',go:'r/NETWORK/upd',p:49},
+ {n:'User Authentication',what:'Login asks for a password before anyone can open the web page. It is off from the factory and is only a light protection.',opts:'Disabled, Login',go:'r/NETWORK/auth',p:50},
+ {n:'Set Password, Confirm Password, Enable Authentication',what:'Type the password twice and click Enable Authentication to save it.',go:'r/NETWORK/pass',p:50},
+ {n:'UPnP Host',what:'Lets Windows computers find the KUMO on the network. On from the factory.',opts:'Enable, Disable',go:'r/NETWORK/upnp',p:50}]},
+{n:'FIRMWARE',what:'The software of the device. The page is nearly the same on a router and a control panel.',p:[50,51,52,53,63],items:[
+ {n:'Current Firmware Version',what:'Shows which software runs now.',go:'r/FIRMWARE/ver',p:51},
+ {n:'Upload New Firmware',what:'Choose the file, click Upload and Confirm, then Commit Uploaded Firmware. Wait for the bars and restart the device. Your settings stay.',go:'r/FIRMWARE/up',p:[52,53]},
+ {n:'Reboot',what:'Restarts the device.',go:'r/FIRMWARE/boot',p:51}]},
+{n:'ALARMS and IDENTIFY',what:'Warnings, and a way to find a device in the rack.',p:[54,55,64],items:[
+ {n:'Power Supply alarm',what:'Reports that one of two power supplies is off. Set it to Suppress when you use only one supply.',opts:'Normal, Suppress',go:'r/ALARMS/ps',p:[54,55]},
+ {n:'Reference alarm',what:'Reports that there is no good sync signal on the REF input. Routers only.',opts:'Normal, Suppress',go:'r/ALARMS/ref',p:[54,55]},
+ {n:'Over Temperature alarm',what:'Reports that the device is too warm.',opts:'Normal, Suppress',go:'r/ALARMS/temp',p:[54,55]},
+ {n:'Reference',what:'The text to the right of the tabs shows the format of the sync signal, or No Input.',go:'r/HOME/refin',p:25},
+ {n:'IDENTIFY on a router',what:'The Identify lights on the front and the back flash. Click the tab again to stop.',go:'r/HOME/ident',p:[22,55]},
+ {n:'IDENTIFY on a control panel',what:'The light on the back flashes, and the source and destination buttons flash in turn. Click the tab again to stop.',go:'c/HOME/ident',p:[23,57,64]}]},
+{n:'Control panel web page',what:'Pages that only a KUMO CP or CP2 has. Choose the panel in the device list.',p:[59,60,61],items:[
+ {n:'HOME: assign routers',what:'Choose a router under RTR 1 to 4. Click an RTR button to let the panel control that router.',opts:'Unassigned, a router on the network, Refresh',go:'c/HOME/rtr',p:[22,59,60]},
+ {n:'CONFIGURATION: Display Intensity',what:'Sets the brightness of the buttons in four steps.',opts:'1, 2, 3, 4',go:'c/CONFIGURATION/dim',p:60},
+ {n:'CONFIGURATION: Reset "Auto Configure"',what:'Restarts the panel, which then sets itself up with one router.',go:'c/CONFIGURATION/auto',p:60},
+ {n:'BUTTONS',what:'Turns buttons of the panel off. Green is on, grey is off. A disabled button stays dark on the panel.',warn:'This is not a lock: the route can still be changed on the web page or on another panel.',go:'c/BUTTONS/dis',p:[60,61]}]}];

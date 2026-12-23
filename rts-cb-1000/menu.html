@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice charger</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}a{color:#8fe6e0}
+.cb{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;background:#2f3133;border-radius:14px;padding:16px}
+.bays{flex:1 1 230px;max-width:420px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.bays button{border:0;background:#1a1c1d;border-radius:10px;min-height:92px;padding:8px 4px;display:grid;justify-items:center;align-content:space-between}.bays button:nth-child(even){margin-top:22px}.bays button:nth-child(odd){margin-bottom:22px}.bays button[aria-pressed=true]{box-shadow:0 0 0 2px #8fe6e0}
+.bays i{width:16px;height:16px;border-radius:50%;background:#59605f}.bays svg{width:30px;height:38px}
+i.green{background:#35e05a!important;box-shadow:0 0 12px #35e05a}i.amber{background:#ffb02e!important;box-shadow:0 0 12px #ffb02e}i.red{background:#ff3429!important;box-shadow:0 0 12px #ff3429}
+#r{flex:none;width:76px;height:76px;border-radius:50%;border:2px solid #050606;background:#0d0f10;color:#d9dcdd;touch-action:none;user-select:none;-webkit-user-select:none}#r svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round}#r.on{color:#35e05a}#r.half{color:#1d8a36}#r.dn{background:#000}
+.pw{display:grid;justify-items:center;gap:6px}.pw b{font:600 18px ui-monospace,monospace}
+h2,.say h3{font:600 20px "Barlow Semi Condensed",sans-serif;margin:16px 0 6px}.say{min-height:104px;margin-top:12px}.say h3{margin:0 0 3px}.say p{margin:0 0 5px;max-width:64ch}small{font-size:14px;color:#b9c4c4}
+.sig{display:grid;gap:6px}.sig button,.ac button{display:flex;align-items:center;gap:10px;text-align:left;min-height:44px;border:1px solid #59666a;border-radius:4px;background:#23282a;padding:6px 11px}.sig button[aria-pressed=true]{background:#3b4447;border-color:#8fe6e0}.sig i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #59605f}.sig i.b{background:none!important;box-shadow:none;border:3px dashed}.sig i.b.green{color:#35e05a}.sig i.b.amber{color:#ffb02e}.sig i.b.red{color:#ff3429}.ac{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+</style></head><body><div id="a"></div><script src="menus.js"></script><script src="sim.js"></script></body></html>

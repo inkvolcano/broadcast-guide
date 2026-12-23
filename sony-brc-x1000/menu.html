@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRC-X1000 on-screen menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#232628;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px 18px;align-items:start}#left{display:grid;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:2px solid #ffb23e;outline-offset:2px}
+#mon{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;container-type:inline-size;user-select:none}
+#pic{position:absolute;inset:0;width:100%;height:100%;display:block}
+#osd{position:absolute;inset:0;font:700 3.02cqw/1.06 "DejaVu Sans Mono",Menlo,Consolas,monospace;color:#fff;text-shadow:0 0 .12em #000,0 0 .12em #000,.05em .05em .1em #000}
+#osd>*{position:absolute;white-space:pre}#osd button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-shadow:inherit;text-align:left}#osd button:hover{color:#ffd27d}
+#osd .k{background:#fff;color:#000;text-shadow:none;padding:0 .15em}
+#msg{min-height:22px;font-size:15px;line-height:1.4;color:#ffce85;margin:-2px 0 -4px}
+#now{font-size:14px;color:#c3cbc9;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.p{border:1px solid #7d8688;background:#33383b;border-radius:4px;padding:5px 12px;min-height:36px}.p:hover{background:#42494c}.p[aria-pressed=true]{background:#ffb23e;border-color:#ffb23e;color:#161718}
+#tip{min-height:150px;background:#33383b;border-radius:4px;padding:12px 14px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:19px;display:block}#tip p{margin:3px 0 0;max-width:72ch}#tip small{font-size:14px;color:#c3cbc9}
+#set{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}#set input{width:min(100%,320px);accent-color:#ffb23e;height:28px}#set select{font:inherit;color:#eef2f1;background:#232628;border:1px solid #7d8688;border-radius:4px;padding:5px 8px;max-width:100%}
+fieldset{border:1px solid #4d5558;border-radius:4px;margin:0;padding:8px 12px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px}legend{font-weight:600;padding:0 5px}fieldset label{font-size:14px;display:grid;gap:3px;color:#c3cbc9}fieldset select{font:15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#33383b;border:1px solid #7d8688;border-radius:4px;padding:6px;width:100%}
+#src{font-size:14px;color:#c3cbc9;margin:0;grid-column:1/-1}
+#rem{position:relative;width:290px;height:874px;background:#17191a;border-radius:26px 26px 0 0;border:1px solid #4a5053;border-bottom:0;overflow:hidden}#rem>*{position:absolute;transform:translate(-50%,-50%)}
+#rem span{font:600 11.5px/1.05 "Barlow Semi Condensed",Barlow,sans-serif;white-space:pre;text-align:center;color:#e4e8e7;letter-spacing:.02em}
+#rem button{background:#a5acad;border:0;color:#111;font:600 15px/1 Barlow,sans-serif;padding:0;border-radius:30px;box-shadow:0 2px 0 #000}#rem button::after{content:"";position:absolute;inset:-7px -5px}#rem button:hover{background:#d3d9d8}#rem button:active{transform:translate(-50%,-46%);box-shadow:none}#rem button[aria-pressed=true]{background:#ffb23e}#rem .lit{box-shadow:0 0 0 3px #ff9d3c!important}
+#rem i{height:1px;background:#6a7174}
+#rem .a{background:#a5acad;border-radius:8px}
+@media(max-width:700px){#wrap{grid-template-columns:minmax(0,1fr)}#rem{margin:auto}}
+</style></head><body><div id="wrap">
+<div id="left"><div id="mon" role="application" aria-label="Monitor with the camera picture and menu"><svg id="pic" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="osd"></div></div><div id="msg" role="status"></div>
+<div id="now"><span id="pos"></span><button class="p" id="tally" aria-pressed="false">Tally signal</button></div>
+<div id="tip" aria-live="polite"></div>
+<fieldset><legend>Back of the camera</legend>
+<label>SYSTEM SELECT (video format)<select id="ss"></select></label>
+<label>OSD switch (menu on the outputs)<select id="os"><option>ON</option><option>OFF</option></select></label>
+<label>This monitor is connected to<select id="ou"><option value="m">HDMI OUT or MONITOR OUT</option><option value="l">LINE OUT</option></select></label>
+<label>IR SELECT (camera number)<select id="irs"><option>1</option><option>2</option><option>3</option></select></label></fieldset></div>
+<div id="rem" role="group" aria-label="Infrared remote control"></div>
+<p id="src">Screens and remote as drawn on pages 11 and 29 to 43 of the manual. The picture is our own test picture. It shows pan, tilt and zoom, but not the effect of the picture settings, and the speeds are not the real ones. The switch positions at the start are our choice.</p>
+</div>
+<script src="menus.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ----- settings ----- */
+const key=i=>i.k||i.n,V={},K=(p,i)=>p+'|'+key(i),find=(p,n)=>MENU[p].i.find(i=>key(i)==n),all=f=>{for(const p of PAGES)for(const i of MENU[p].i)if(i.n&&!i.ex&&!i.ro)f(p,i)},raw=i=>i.d==null?null:i.o?i.o[i.d]:i.d,fac=i=>i.sh?FS[rate()][i.sh==2?1:0]:i.vm?(VM[VMS[sw]]||[null])[0]:raw(i);
+all((p,i)=>V[K(p,i)]=raw(i));
+const get=(p,n)=>V[p+'|'+n],put=(p,n,x)=>V[p+'|'+n]=x,PT='PAN TILT/ZOOM',GA='GAMMA/VISIBILITY ENHANCER';
+const SS={0:'2160/29.97p',1:'1080/59.94p',2:'1080/59.94i',3:'',4:'720/59.94p',5:'',6:'',7:'720/59.94p, HDMI 640×480',8:'2160/25p',9:'1080/50p',A:'1080/50i',B:'',C:'720/50p',D:'',E:'2160/23.98p',F:'1080/23.98p'};
+$('ss').innerHTML='0123456789ABCDEF'.split('').map(k=>`<option value="${k}"${k=='1'?' selected':''}>${k}: ${SS[k]||'no output'}</option>`).join('');
+let sw='1',ir='1',osdOn=true,line=false,flip=false,fmt='';
+const wanted=()=>SS[sw],rate=()=>/23.98/.test(fmt)?24:/29.97p/.test(fmt)?30:/2160\/25/.test(fmt)?25:/\/50/.test(fmt)?50:60;
+const sys=()=>({30:60,25:50})[rate()]||rate(),v=(p,n)=>get(p,n),deg=x=>x==null||x=='END'?null:parseInt(x.replace('−','-'));
+/* choices of an item, with the limits the manual gives */
+const spd=()=>ST[sys()],list=i=>{const p=pg;if(i.sh){let a=spd();if(i.sh==1)return a;const mx=get('EXPOSURE','MAX SPEED'),mn=get('EXPOSURE','MIN SPEED');if(i.sh==2){a=a.slice(a.indexOf(MAXFROM[sys()]));return mn?a.filter(x=>spd().indexOf(x)>=spd().indexOf(mn)):a}return mx?a.slice(0,a.indexOf(mx)+1):a}
+ if(i.vm)return VM[VMS[sw]]||[];if(i.n=='TELE CONVERT MODE'&&!fmt.startsWith('1080'))return ['OFF'];if(i.n=='IR RECEIVE')return ['ON'];
+ const g=n=>get(p,n);
+ if(i.n=='GAIN LIMIT'&&g('GAIN POINT')=='ON')return i.o.filter(o=>o=='OFF'||parseInt(o)>=g('POINT POSITION'));
+ if(i.tx){const e=deg(g({LEFT:'RIGHT',RIGHT:'LEFT',DOWN:'UP',UP:'DOWN'}[i.n])),s=/LEFT|UP/.test(i.n)?1:-1;return e==null?i.o:i.o.filter(o=>o=='END'||s*(deg(o)-e)>0)}
+ if(i.o)return i.o;let[a,b,s]=i.r;
+ if(i.n=='POINT POSITION'){a=Math.min(b,Math.max(a,g('GAIN')));if(g('GAIN LIMIT')!='OFF')b=Math.max(a,Math.min(b,parseInt(g('GAIN LIMIT'))))}
+ if(i.n=='PATTERN FINE'){if(g('PATTERN')==0)a=1;if(g('PATTERN')==51)b=2}
+ const o=[];for(let x=a;x<=b;x+=s)o.push(x);return o};
+const text=(p,i)=>{if(i.val!=null)return i.val;const x=V[K(p,i)];return x==null?'':i.r?num(i,x):x};
+/* ----- the camera ----- */
+const cam={pan:0,tilt:0,zoom:1,focus:0},CK=Object.keys(cam);let on=true,busy=false,tally=false,presets={},traces={},goal=null,vel={},remCam='1',rev=false,hold='',pg=null,cur=0,open=false,tr={s:'idle',n:0,t:0,by:''},last=0,raf=0,trNo=null;
+/* limits in the menu are seen from the camera itself; the picture turns round with IMG FLIP */
+const lim=()=>{const P=get(PT,'PAN')=='ON',T=get(PT,'TILT')=='ON',a=P?-(deg(get(PT,'LEFT'))??170):-170,b=P?-(deg(get(PT,'RIGHT'))??-170):170,c=T?deg(get(PT,'DOWN'))??-30:-30,d=T?deg(get(PT,'UP'))??90:90;return flip?{l:-b,r:-a,d:-d,u:-c}:{l:a,r:b,d:c,u:d}},
+ zmax=()=>get(PT,'CLEAR IMAGE ZOOM')=='ON'?fmt.startsWith('2160')?18:24:12,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const fit=()=>{const l=lim();cam.pan=clamp(cam.pan,l.l,l.r);cam.tilt=clamp(cam.tilt,l.d,l.u);cam.zoom=clamp(cam.zoom,1,zmax())};
+const say=t=>{$('msg').textContent=t||''};
+/* our own test picture: a room of 340 by 130 degrees with marks every 30 degrees */
+{const S=10;let g=`<rect x="-2400" y="-1700" width="4800" height="2200" fill="#5d6a70"/><rect x="-2400" y="190" width="4800" height="900" fill="#3b4145"/><rect x="-2400" y="-1700" width="4800" height="900" fill="#77858b"/><rect x="-2400" y="180" width="4800" height="12" fill="#262b2e"/>`;
+ for(let a=-210;a<=210;a+=30){const x=a*S;g+=`<rect x="${x-1.5}" y="-800" width="3" height="980" fill="#4d595e"/><text x="${x}" y="-150" text-anchor="middle" font-size="30" fill="#cfd8d9">${String(a).replace("-","−")}°</text>`;if(a%60&&a)g+=`<rect x="${x-75}" y="-120" width="150" height="190" fill="#8fb4c4" stroke="#2c3336" stroke-width="7"/><rect x="${x-2}" y="-120" width="4" height="190" fill="#2c3336"/>`}
+ g+=`<rect x="-190" y="-120" width="150" height="100" fill="#e9ecea" stroke="#2c3336" stroke-width="5"/><rect x="-175" y="-100" width="80" height="8" fill="#5d6a70"/><rect x="-175" y="-82" width="110" height="8" fill="#5d6a70"/><rect x="-175" y="-64" width="60" height="8" fill="#5d6a70"/>
+ <path d="M-46 200V52q0-40 46-40t46 40V200z" fill="#2f5d8a"/><circle cx="0" cy="-22" r="27" fill="#d8a987"/><path d="M-28-24a28 28 0 0 1 56 0q-10-16-28-16t-28 16z" fill="#3a2a20"/><path d="M-60 95H60L48 215H-48z" fill="#a87a4b"/><path d="M-70 82H70V97H-70z" fill="#8a6038"/><path d="M12 84Q22 60 12 44" stroke="#17191a" stroke-width="4" fill="none"/>
+ <rect x="110" y="60" width="150" height="14" fill="#8a6038"/><rect x="118" y="74" width="8" height="126" fill="#6c4a2b"/><rect x="244" y="74" width="8" height="126" fill="#6c4a2b"/><rect x="150" y="16" width="70" height="44" fill="#1b1e20"/>`;
+ $('pic').innerHTML='<g id="sc">'+g+'</g>'}
+/* about 64 degrees wide at 1x: 29 mm on a 35 mm camera, p. 60 */
+const draw=()=>{const c=cam,w=636/(c.zoom*(get('SYSTEM','TELE CONVERT MODE')=='2x'&&fmt.startsWith('1080')?2:1)),h=w*9/16;$('pic').setAttribute('viewBox',`${c.pan*10-w/2} ${-c.tilt*10-h/2} ${w} ${h}`);$('pic').style.display=on&&!busy&&fmt?'':'none';$('pic').style.filter=get('PICTURE/OPTICAL FILTER','IR CUT FILTER')=='NIGHT'?'grayscale(1)':'';
+ const f=x=>(x<0?'−':'')+Math.abs(x).toFixed(1),sd=(x,a,b)=>Math.abs(x).toFixed(1)+'°'+(Math.abs(x)<.05?'':x<0?' '+a:' '+b);$('pos').textContent=on?`Pan ${sd(cam.pan,'left','right')}, tilt ${sd(cam.tilt,'down','up')}, zoom ${cam.zoom.toFixed(1)}×, focus ${get('FOCUS','MODE')=='MANUAL'?'by hand '+f(cam.focus):'automatic'}`:'Standby'};
+const post=()=>{try{parent.postMessage({sim:{h:Math.ceil($('wrap').getBoundingClientRect().height),state:{pan:flip?-cam.pan:cam.pan,tilt:flip?-cam.tilt:cam.tilt,tally:tally&&on?['OFF','LOW','HIGH'].indexOf(get('SYSTEM','TALLY MODE')):0,rec:0}}},'*')}catch(e){}};
+const tick=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1e3);last=t;let run=false;
+ if(goal){const s=goal.s*dt;let m=0;for(const k of ['pan','tilt']){const d=goal[k]-cam[k];cam[k]+=clamp(d,-s,s);if(Math.abs(goal[k]-cam[k])>.01)m=1;else cam[k]=goal[k]}const r=Math.log(goal.zoom/cam.zoom),z=2.5*dt;if(Math.abs(r)>z){cam.zoom*=Math.exp(Math.sign(r)*z);m=1}else cam.zoom=goal.zoom;if(m)run=true;else{const e=goal.end;goal=null;e?.()}}
+ if(Object.keys(vel).length){run=true;const q=(get(PT,'PAN TILT SLOW')=='ON'?10:40)/Math.sqrt(cam.zoom)*dt;cam.pan+=(vel.x||0)*q;cam.tilt+=(vel.y||0)*q;if(vel.z)cam.zoom*=Math.exp(vel.z*dt);if(vel.f)cam.focus=clamp(cam.focus+vel.f*4*dt,-10,10);fit()}
+ if(tr.s=='rec'){run=true;tr.t+=dt;tr.d.push([tr.t,cam.pan,cam.tilt,cam.zoom]);if(tr.t>=180)trace('stop')}
+ if(tr.s=='play'){run=true;tr.t+=dt;const d=tr.d,a=d.find(x=>x[0]>=tr.t);if(a)[,cam.pan,cam.tilt,cam.zoom]=a;else{tr.s='idle';osd()}}
+ if(tr.s=='rec'||tr.s=='play'){const e=document.querySelector('#osd [data-el]');if(e)e.textContent=(Math.floor(tr.t)+'/180').padStart(7)}
+ draw();post();if(run&&!raf)raf=requestAnimationFrame(tick);else last=0};
+const go=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
+/* ----- start-up, standby and restart ----- */
+const applyS=()=>{all((p,i)=>{if(!i.s)return;let x=presets[1]?presets[1].v[K(p,i)]:fac(i);if(i.sh&&!spd().includes(x)||i.vm&&!list(i).includes(x))x=fac(i);V[K(p,i)]=x});for(const n of['PAN REVERSE','TILT REVERSE'])put('SYSTEM',n,flip?'ON':'OFF')};
+let bt;const boot=(m)=>{clearTimeout(bt);on=true;busy=true;open=false;pg=null;tr={s:'idle',n:0,t:0};vel={};goal=null;flip=get('SYSTEM','IMG FLIP')=='ON';fmt=wanted();applyS();say(m||'The camera starts…');osd();draw();bt=setTimeout(()=>{busy=false;say(fmt?'The camera moved by itself and went to POSITION 1'+(presets[1]?'.':', which is empty here, so it uses the factory settings.'):'There is no video output in this position of SYSTEM SELECT.');const a=presets[1]?.c||{pan:0,tilt:0,zoom:1,focus:0};goal={pan:a.pan,tilt:a.tilt,zoom:a.zoom,s:60};cam.focus=a.focus;go();osd()},700)};
+const wipe=()=>{presets={};traces={};for(const n of['PAN','LEFT','RIGHT','TILT','DOWN','UP'])put(PT,n,null)};
+/* ----- PTZ trace ----- */
+const trace=(a,n=trNo)=>{if(a=='set'){tr={s:'set',n,t:0}}else if(a=='rec'){tr={s:'rec',n,t:0,d:[[0,cam.pan,cam.tilt,cam.zoom]]};go()}else if(a=='stop'){if(tr.s=='rec')traces[tr.n]=tr.d;tr={...tr,s:'idle'}}
+ else if(a=='ready'){if(!traces[n])return say('Nothing is recorded under number '+n+'.');const d=traces[n][0];tr={s:'ready',n,t:0,d:traces[n]};goal={pan:d[1],tilt:d[2],zoom:d[3],s:60};go()}else if(a=='play'){goal=null;const d=tr.d[0];[,cam.pan,cam.tilt,cam.zoom]=d;tr={...tr,s:'play',t:0};go()}else if(a=='del'){delete traces[n];tr={s:'idle',n,t:0}}osd()};
+const stopPlay=()=>{if(tr.s=='play'||tr.s=='ready'){tr={...tr,s:'idle'};goal=null;osd()}};
+/* ----- menu on the monitor ----- */
+const seen=p=>MENU[p].i.map((i,x)=>[i,x]).filter(([i])=>!i.f||i.f(v)),sel=()=>{if(pg==null)return null;const r=seen(pg).filter(([i])=>i.n&&!i.ro);return r[cur]?.[0]};
+const C=36,put1=(r,c,s,cls='',a='')=>`<${a?'button':'span'} ${a} class="${cls}" style="left:${(100-C*1.82)/2+c*1.82}cqw;top:${1.2+r*3.2}cqw">${s}</${a?'button':'span'}>`;
+const bar=(...a)=>a.map(([c,k,t])=>put1(16,c,`<span class="k">${k}</span>${t}`)).join('');
+const osd=()=>{let h='';if(on&&!busy&&open&&osdOn&&!line&&fmt){
+ if(pg==null){h=put1(0,1,'&lt;MENU&gt;');PAGES.forEach((p,i)=>h+=put1(1+i,1,(i==cur?'&gt;':' ')+p,'',`data-m="${i}" aria-label="${esc(p)}"`));h+=bar([3,'▲▼','SELECT'],[14,'ENTER','NEXT'],[25,'MENU','EXIT'])}
+ else{h=put1(0,1,'&lt;'+esc(pg)+'&gt;');let r=1,c=0;const M=MENU[pg],T={idle:'*ENTER TO REC/PLAY/DELETE*',set:'*SETTING(ENTER TO START REC)*',rec:'*RECORDING(ENTER TO START STOP)*',ready:'*READY FOR PLAY(ENTER)*',play:'*PLAYING*'};
+  for(const[i,x]of seen(pg)){if(i.gap){r++;continue}if(i.h){h+=put1(r++,2+(i.l||0),i.h);continue}if(i.ro&&M.trace)continue;const me=!i.ro&&c++==cur,l=i.l||0;
+   h+=put1(r,1+l,(me?'&gt;':' ')+esc(i.n)+(M.trace&&i.c?':':''),'',`data-i="${x}" aria-label="${esc(i.n)}"`);if(i.c)h+=put1(r,13,i.c);else if(!i.ex){const t=esc(text(pg,i));h+=put1(r,34-Math.max(3,text(pg,i).length),t.padStart(3)||'   ','',`data-v="${x}" aria-label="${esc(i.n)}: ${t||'no value'}"`)}r++}
+  if(M.trace){h+=put1(6,1,'RECORDED TRACE NO');for(let n=1;n<=16;n++)if(traces[n])h+=put1(n<9?7:8,8+(n-1)%8*3,String(n).padStart(2));h+=put1(12,1,T[tr.s])+put1(13,1,'ELAPSED TIME(SEC)')+`<span data-el="1" style="left:${(100-C*1.82)/2+27*1.82}cqw;top:${1.2+13*3.2}cqw">${(Math.floor(tr.t)+'/180').padStart(7)}</span>`}
+  if(pg=='PICTURE PROFILE')h+=put1(14,2,'*ENTER TO RECALL*');
+  h+=bar([3,'▲▼◀▶','SELECT'],[25,'MENU','BACK'])}}
+ $('pic').style.opacity=h?.62:1;$('osd').innerHTML=h;tipNow();post()};
+/* ----- explanation under the monitor ----- */
+let tipOf='';const pn=p=>Array.isArray(p)?'Pages '+p.slice(0,-1).join(', ')+' and '+p.at(-1)+' of the manual':'Page '+p+' of the manual';
+const tip=(n,w,p,ctl='')=>{const h=`<b>${esc(n)}</b><p>${esc(w)}</p>${p?`<small>${pn(p)}</small>`:''}${ctl}`;if(h!=tipOf){const f=document.activeElement?.closest?.('#set')&&document.activeElement.dataset.s;$('tip').innerHTML=tipOf=h;if(f!=null)[...$('tip').querySelectorAll('[data-s]')].find(e=>e.dataset.s==f)?.focus()}};
+const ctl=i=>{if(!i||i.ex||i.ro)return '';const a=list(i),x=V[K(pg,i)];if(i.r)return `<div id="set"><input type="range" data-s="r" aria-label="${esc(i.n)}" min="0" max="${a.length-1}" value="${Math.max(0,a.indexOf(x))}"><span>${esc(text(pg,i))}</span></div>`;
+ if(a.length>10)return `<div id="set"><select data-s="s" aria-label="${esc(i.n)}">${x==null?'<option value="-1">Choose…</option>':''}${a.map((o,n)=>`<option value="${n}"${o==x?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;return a.length>1?`<div id="set">${a.map((o,n)=>`<button class="p" data-s="b${n}" aria-pressed="${o==x}">${esc(o)}</button>`).join('')}</div>`:''};
+const tipNow=()=>{if(open&&(!osdOn||line||!fmt))return tip('The menu is open, but not on this monitor',!fmt?'SYSTEM SELECT is at a position without video output.':line?'LINE OUT never shows the menu. Connect the monitor to HDMI OUT or MONITOR OUT.':'Turn on the OSD switch on the back of the camera.',!fmt?63:[9,10,29]);if(!open)return tip('The camera is live','Press the buttons on the remote. DATA SCREEN opens the menu. The 3D model above turns along with the picture.',[11,29]);
+ if(pg==null)return tip(PAGES[cur],MENU[PAGES[cur]].w+' Press HOME to open it.',MENU[PAGES[cur]].p);if(pg=='NETWORK')return tip('NETWORK',MENU.NETWORK.w+' Here you see the factory settings from page 8. Click a line to read about it.',[8,41]);
+ const i=sel();if(!i)return;let w=i.w;if(V[K(pg,i)]==null&&!i.ex&&!i.vm)w+=' The manual gives no factory value, so it is empty until you choose one.';if(i.vm&&list(i).length<2)w+=' Now the switch on the back decides.';if(i.n=='TELE CONVERT MODE'&&!fmt.startsWith('1080'))w+=' The format is now '+fmt+', so it stays OFF.';tip(i.n,w,i.p,ctl(i))};
+/* ----- change a value ----- */
+const change=(i,x)=>{const k=K(pg,i),old=V[k];if(old===x)return;V[k]=x;let m='';
+ if(pg=='SYSTEM'){if(i.n=='IMG FLIP'){wipe();m='All presets and PTZ traces are erased and the pan and tilt limits are reset. Turn the camera off and on to turn the picture over.'}}
+ if(i.n=='PATTERN'){const a=list(find(GA,'PATTERN FINE')),f=get(GA,'PATTERN FINE');if(!a.includes(f))put(GA,'PATTERN FINE',f<a[0]?a[0]:a[a.length-1])}
+ fit();say(m);osd();draw();go()};
+const step=(i,d)=>{if(i.ex||i.ro)return;if(i.n=='IR RECEIVE')return say('You cannot turn this off with the infrared remote. Use a remote controller or a VISCA command.');
+ if(i.n=='H PHASE FINE'){const f=get(pg,'H PHASE FINE'),h=get(pg,'H PHASE');if(f+d>9&&h<95){put(pg,'H PHASE',h+1);return change(i,0)}if(f+d<0&&h>0){put(pg,'H PHASE',h-1);return change(i,9)}}
+ const a=list(i),x=a.indexOf(V[K(pg,i)]);if(a.length<2)return say('Only '+a[0]+' is available now.');change(i,x<0?raw(i)??a[d>0?0:a.length-1]:a[clamp(x+d,0,a.length-1)])};
+const profile=()=>{const n=get(pg,'PROFILE NUMBER');if(!n)return say('First choose a profile number.');const g={PP1:'MOVIE',PP2:'STILL',PP3:'ITU709',PP5:'CINE1',PP6:'CINE2'}[n]||null;
+ for(const[p,a]of[[GA,['SELECT','OFFSET','LEVEL','BLACK GAMMA','BLACK GAMMA RANGE','BLACK LEVEL','SETTING']],['KNEE',['SETTING','KNEE MODE']],['COLOR',['MATRIX','SELECT','LEVEL','PHASE','R-G','R-B','G-R','G-B','B-R','B-G']],['DETAIL',['LEVEL','MODE']]])for(const x of a)put(p,x,null);if(g)put(GA,'SELECT',g);say(n+' is loaded. The manual does not give the other values it sets, so those are empty in GAMMA, KNEE, COLOR and DETAIL.');osd()};
+/* ----- remote control ----- */
+const enter=()=>{if(pg==null){pg=PAGES[cur];cur=0;say('');return osd()}const i=sel();if(!i)return;if(pg=='PTZ TRACE'){if(tr.s=='set')return trace('rec',tr.n);if(tr.s=='rec')return trace('stop');if(tr.s=='ready')return trace('play');if(tr.s=='play')return;if(!i.ex)return;const n=get(pg,'TRACE NO');if(!n)return say('First choose a TRACE NO.');say('');return trace({RECORD:'set',PLAY:'ready',DELETE:'del'}[i.n],n)}
+ if(i.ex)return profile();if(pg=='COLOR'&&get('COLOR','WHITE BALANCE MODE')=='ONE PUSH'&&i.n=='WHITE BALANCE MODE')return say('The white balance is set once, on what is white in the centre of the picture.');};
+const nav=(x,y)=>{if(pg==null){if(y)cur=(cur-y+PAGES.length)%PAGES.length;return osd()}if(!sel())return;const n=seen(pg).filter(([i])=>i.n&&!i.ro).length;if(y){cur=clamp(cur-y,0,n-1);say('');return osd()}step(sel(),x)};
+const freeMove=()=>!open||pg=='PTZ TRACE'&&(tr.s=='set'||tr.s=='rec'||tr.s=='play');
+const ok=()=>{if(remCam!=ir){say('The remote is set to camera '+remCam+', and this camera is number '+ir+'. Nothing happens.');return false}if(busy)return false;return true};
+const awake=()=>{if(!on){say('The camera is in standby. Press POWER.');return false}return true};
+const posBtn=n=>{if(hold=='lr'){if(n>2)return;rev=n==2;hold='';say(rev?'The left and right arrows are now reversed. Only this remote remembers that.':'The left and right arrows are back to normal.');return rem()}
+ const h=hold;hold='';rem();const mode=get('SYSTEM','PRESET MODE');if(open)return say('The POSITION buttons do nothing while the menu is open (page 11).');
+ if(mode=='TRACE'){if(h=='preset')return tr.s=='rec'?(trace('stop'),say('Recording '+tr.n+' is saved.')):(trace('rec',n),say('Recording '+n+'. Move the camera. Press PRESET and '+n+' to stop.'));if(h=='reset'){trace('del',n);return say('Recording '+n+' is deleted.')}if(tr.s=='ready'&&tr.n==n){trace('play');return say('Playing '+n+'.')}say('The camera goes to the start position of '+n+'. Press '+n+' again to play.');return trace('ready',n)}
+ if(h=='preset'){const s={};all((p,i)=>{if(i.s)s[K(p,i)]=V[K(p,i)]});presets[n]={c:{...cam},v:s};return say('Position '+n+' is saved, with zoom, focus and the picture settings.'+(n==1?' The camera also uses it when it starts.':''))}
+ if(h=='reset'){delete presets[n];return say('Position '+n+' is cleared. Sony notes that some contents may stay (page 11).')}
+ const p=presets[n];if(!p)return say('Nothing is saved under '+n+'. Hold PRESET and press '+n+' to save this position.');say('');if(mode=='MODE1')all((q,i)=>{if(i.s==1)V[K(q,i)]=p.v[K(q,i)]});else V['FOCUS|MODE']=p.v['FOCUS|MODE'];
+ cam.focus=p.c.focus;goal={...p.c,s:60};go();tipNow()};
+const zoomTo=(d,f)=>{if(!ok()||!awake())return false;if(!freeMove()){say('You cannot zoom while the menu is open.');return false}stopPlay();goal=null;vel.z=d*(f?1.4:.45);go();return true};
+const press={power(){if(remCam!=ir)return ok();if(busy)return;if(on){on=false;open=false;pg=null;hold='';vel={};goal=null;say('Standby. The POWER lamp is orange. Wait at least 10 seconds before you turn it on again.');osd();draw();post()}else boot()},
+ data(){if(!ok()||!awake())return;if(!open){open=true;pg=null;cur=0;say('')}else if(pg!=null){cur=PAGES.indexOf(pg);pg=null;tr={...tr,s:'idle'};say('')}else{open=false;say('')}rem();osd()},
+ home(){if(!ok()||!awake())return;if(open)return enter();stopPlay();goal={...cam,pan:0,tilt:0,s:60};go()},
+ ptreset(){if(!ok()||!awake())return;if(open)return say('You cannot move the camera while the menu is open.');say('The camera finds its zero position again.');goal={...cam,pan:-170,s:260,end:()=>{goal={...cam,pan:0,tilt:0,s:260};go()}};go()},
+ auto(){if(ok()&&awake()){put('FOCUS','MODE','AUTO');cam.focus=0;say('The camera focuses by itself.');osd();draw()}},manual(){if(ok()&&awake()){put('FOCUS','MODE','MANUAL');say('Now focus with FAR and NEAR.');osd();draw()}},
+ back(){if(!ok()||!awake())return;if(get('EXPOSURE','MODE')=='MANUAL')return say('BACK LIGHT does not work when EXPOSURE > MODE is MANUAL.');const x=get('EXPOSURE','BACK LIGHT')=='ON'?'OFF':'ON';put('EXPOSURE','BACK LIGHT',x);say('Back light compensation is '+x+'.');osd()}};
+/* places as in the drawing on page 11: px and py there, 290 px here is the 241 px width of that drawing */
+const Z=290/241,R=(x,y)=>`left:${(x-490)*Z}px;top:${(y-162)*Z}px`,lab=(t,x,y)=>`<span style="${R(x,y)}">${t}</span>`,btn=(id,x,y,w,h,t,l,c='')=>`<button data-b="${id}" style="${R(x,y)};width:${w*Z}px;height:${h*Z}px" aria-label="${l}" class="${c}">${t}</button>`,ln=(y,w=206,x=610)=>`<i style="${R(x,y)};width:${w*Z}px"></i>`;
+$('rem').innerHTML=lab('POWER',673,205)+btn('power',681,231,30,30,'','POWER')+lab('CAMERA SELECT',632,274)+[1,2,3].map((n,i)=>btn('cam'+n,[583,632,682][i],298,37,17,n,'Camera '+n)).join('')
+ +lab('FOCUS',610,328)+ln(336,48)+lab('AUTO',539,346)+lab('FAR',587,350)+lab('NEAR',634,350)+lab('MANUAL',681,346)+btn('auto',539,372,24,24,'','Focus AUTO')+btn('far',587,372,24,24,'','Focus FAR')+btn('near',634,372,24,24,'','Focus NEAR')+btn('manual',681,372,24,24,'','Focus MANUAL')
+ +lab('DATA SCREEN',543,395)+btn('data',540,412,37,16,'','DATA SCREEN')+lab('BACK LIGHT',682,395)+btn('back',681,412,37,16,'','BACK LIGHT')+ln(457)+lab('STD',561,467)+lab('REV',610,467)
+ +[[561,488],[610,488],[660,488],[561,528],[610,528],[660,528]].map(([x,y],i)=>btn('p'+(i+1),x,y,30,30,i+1,'Position '+(i+1))).join('')+lab('PRESET',561,552)+lab('RESET',660,552)+lab('POSITION',610,571)+btn('preset',561,573,24,24,'','PRESET')+btn('reset',660,573,24,24,'','RESET')+ln(597)+lab('PAN-TILT',610,607)
+ +btn('up',611,630,58,21,'▲','Up','a')+btn('down',611,692,58,21,'▼','Down','a')+btn('left',560,661,24,46,'◀','Left','a')+btn('right',662,661,24,46,'▶','Right','a')+btn('home',611,661,62,32,'HOME','HOME')+lab('PAN-TILT\nRESET',692,694)+btn('ptreset',692,714,34,15,'','PAN-TILT RESET')
+ +lab('SLOW • ZOOM • FAST',609,736)+btn('st',576,770,40,34,'T','Zoom in slowly')+btn('sw',576,819,40,34,'W','Zoom out slowly')+btn('ft',645,770,40,40,'T','Zoom in fast')+btn('fw',645,819,40,40,'W','Zoom out fast')+lab('L/R\nDIRECTION SET',542,852)+btn('lr',536,872,31,14,'','L/R DIRECTION SET');
+const B=i=>$('rem').querySelector(`[data-b="${i}"]`),rem=()=>{for(const h of['preset','reset','lr'])B(h).setAttribute('aria-pressed',hold==h);for(const n of'123')B('cam'+n).classList.toggle('lit',n==remCam)};rem();
+/* hold a button to keep moving; one press, or Enter on the keyboard, is a small step */
+const dirs={up:[0,1],down:[0,-1],left:[-1,0],right:[1,0]},moving={up:'y',down:'y',left:'x',right:'x',st:'z',sw:'z',ft:'z',fw:'z',far:'f',near:'f'};
+const startMove=id=>{const d=dirs[id];if(d){if(!ok()||!awake())return;if(!freeMove())return nav(...d),0;stopPlay();goal=null;const s=n=>(get('SYSTEM',n)=='ON')!=flip?-1:1;if(d[0])vel.x=(rev?-d[0]:d[0])*s('PAN REVERSE');else vel.y=d[1]*s('TILT REVERSE');go();return 1}
+ if(id=='far'||id=='near'){if(!ok()||!awake())return;if(get('FOCUS','MODE')!='MANUAL')return say('First press MANUAL.'),0;vel.f=id=='far'?1:-1;go();return 1}return zoomTo(/t$/.test(id)?1:-1,id[0]=='f')};
+let held='',ht=0,kb=0;const stopMove=()=>{if(!held)return;const id=held;held='';const w=Math.max(0,120-(performance.now()-ht));clearTimeout(kb);kb=setTimeout(()=>{delete vel[moving[id]];if(!Object.keys(vel).length)go()},w)};
+const click=id=>{if(id=='cam1'||id=='cam2'||id=='cam3'){remCam=id[3];say(remCam==ir?'':'The remote now works camera '+remCam+'. This camera is number '+ir+'.');return rem()}if(['preset','reset','lr'].includes(id)){hold=hold==id?'':id;say(hold?{preset:'PRESET is held. Now press a number to save.',reset:'RESET is held. Now press a number to clear.',lr:'L/R DIRECTION SET is held. Now press 2 (REV) or 1 (STD).'}[id]:'');return rem()}if(/^p\d$/.test(id))return ok()&&awake()?posBtn(+id[1]):0;press[id]?.()};
+$('rem').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!moving[b.dataset.b])return;clearTimeout(kb);if(held)delete vel[moving[held]];held='';if(startMove(b.dataset.b)){held=b.dataset.b;ht=performance.now()}b.dataset.pd=1});
+for(const e of['pointerup','pointercancel','blur'])addEventListener(e,stopMove);
+$('rem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.b;if(moving[id]){if(b.dataset.pd){delete b.dataset.pd;return}if(startMove(id)){held=id;ht=performance.now();stopMove()}return}click(id)});
+/* the monitor can be clicked too */
+$('osd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){cur=+b.dataset.m;return enter()}const i=MENU[pg].i[b.dataset.i??b.dataset.v];if(i.ro)return tip(i.n,i.w,i.p);if(tr.s!='idle')return;const was=cur;cur=seen(pg).filter(([x])=>x.n&&!x.ro).findIndex(([x])=>x==i);if(b.dataset.v&&was==cur){const r=b.getBoundingClientRect();return step(i,e.clientX&&e.clientX<r.left+r.width/2?-1:1)}if(i.ex&&was==cur)return enter();say('');osd()});
+$('tip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=sel();if(i.n=='IR RECEIVE')return step(i,1);change(i,list(i)[+b.dataset.s.slice(1)])});
+$('tip').addEventListener('input',e=>{const i=sel(),x=list(i)[+e.target.value];if(x===undefined)return;change(i,x)});
+$('tally').onclick=()=>{tally=!tally;$('tally').setAttribute('aria-pressed',tally);say(tally?get('SYSTEM','TALLY MODE')=='OFF'?'TALLY MODE is OFF, so both lamps stay dark.':'The tally lamps on the 3D model light up.':'');post()};
+$('ss').onchange=e=>{sw=e.target.value;boot('The camera only reads this switch when the power comes on, so it restarts here.')};$('irs').onchange=e=>{ir=e.target.value;say('');osd()};$('os').onchange=e=>{osdOn=e.target.value=='ON';osd()};$('ou').onchange=e=>{line=e.target.value=='l';osd()};
+/* ----- links from the guide page ----- */
+const wake=()=>{osdOn=true;line=false;$('os').value='ON';$('ou').value='m';if(!SS[sw]){$('ss').value=sw='1';on=false}if(!on||busy){clearTimeout(bt);on=true;busy=false;fmt=wanted();applyS();goal=null}remCam=ir;tr={...tr,s:'idle'};hold='';rem();say('')},live=()=>{wake();open=false;pg=null;osd();draw()};
+const goto=(p,x)=>{wake();open=true;pg=p;cur=0;const i=MENU[p].i[x];if(i){for(const[q,n,z]of need(p,i))put(q,n,z);cur=Math.max(0,seen(p).filter(([y])=>y.n&&!y.ro).findIndex(([y])=>y==i))}osd();draw()};
+/* an item that is hidden now: put the setting it depends on in the state that shows it */
+const need=(p,i)=>{if(!i.f||i.f(v))return [];const t=[['EXPOSURE','MODE','FULL AUTO'],['EXPOSURE','MODE','IRIS Pri'],['EXPOSURE','MODE','MANUAL'],['EXPOSURE','EX-COMP','ON'],['EXPOSURE','GAIN POINT','ON'],['COLOR','WHITE BALANCE MODE','AUTO1'],['COLOR','WHITE BALANCE MODE','MANUAL'],['COLOR','MATRIX','ON'],['DETAIL','MODE','MANUAL'],['KNEE','SETTING','ON'],['KNEE','KNEE MODE','MANUAL'],[GA,'SELECT','PATTERN'],['PICTURE/OPTICAL FILTER','NOISE REDUCTION','ADVANCED'],[PT,'PAN','ON'],[PT,'TILT','ON']].filter(x=>x[0]==p);
+ const s=(...c)=>i.f((q,n)=>{const h=c.find(x=>x[0]==q&&x[1]==n);return h?h[2]:get(q,n)});for(const a of t)if(s(a))return [a];for(const a of t)for(const b of t)if(s(a,b))return [a,b];return []};
+const flash=(...ids)=>{for(const i of ids){const b=B(i);b.style.outline='3px solid #ffb23e';setTimeout(()=>b.style.outline='',2500)}};
+const ACT={live,menu(){live();press.data()},power(){press.power();flash('power')},home(){live();click('home');flash('home')},move(){live();say('Hold an arrow to turn the camera.');flash('up','down','left','right')},zoom(){live();zoomTo(1,1);held='ft';ht=performance.now()+380;stopMove();flash('st','sw','ft','fw')},auto(){live();click('auto');flash('auto')},manual(){live();click('manual');flash('manual','far','near')},backlight(){live();click('back');flash('back')},
+ save(){live();click('preset');flash('preset','p1','p2','p3','p4','p5','p6')},clear(){live();click('reset');flash('reset')},rev(){live();click('lr');flash('lr','p2')},cam(){live();say('Set IR SELECT on the back and press the same number here.');flash('cam1','cam2','cam3')},ptreset(){live();click('ptreset');flash('ptreset')},tally(){if(!tally)$('tally').click();else post()},trace(){live();put('SYSTEM','PRESET MODE','TRACE');say('PRESET MODE is now TRACE. Press PRESET and a number to record.');flash('preset')},
+ ss(){live();$('ss').focus();say('Choose another position of SYSTEM SELECT below. The camera restarts.')},osd(){live();press.data();$('os').value='OFF';osdOn=false;osd();$('os').focus()}};
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;let s=g.go||(g.act?'act:'+g.act:'');if(typeof s!='string')return;if(s.startsWith('act:'))return ACT[s.slice(4)]?.();const[p,x]=s.split('|');if(MENU[p])goto(p,+(x||0))});
+fmt=wanted();applyS();osd();draw();new ResizeObserver(post).observe($('wrap'));
+if(location.hash=='#test')window.T={cam,V,get,put,goto,ACT,click,press,seen,list,sel:()=>sel(),st:()=>({open,pg,cur,on,busy,tr,flip,fmt,goal,presets,traces}),step,nav,enter,wake,text,startMove};
+}
+</script></body></html>

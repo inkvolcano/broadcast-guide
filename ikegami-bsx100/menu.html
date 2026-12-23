@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BSX-100 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>
+/* the screens as printed in the manual: main menu white on black, diagnosis page black on white */
+#vf{aspect-ratio:400/225;background:#000;color:#f6f8f8}#vf>*{position:absolute;margin:0;font-size:3.7cqw;line-height:1.1}
+.t{left:0;right:0;top:4%;text-align:center}.bs{right:5%;top:4.6%;font-size:2.2cqw!important;border:1px solid;padding:0 .15em}#vf .x{position:absolute;left:2.5%;top:3.4%;font-size:4.4cqw;line-height:1}.ar{left:49%;font-size:2.2cqw!important}
+.r{left:5%;top:17%}#vf .cur{animation:b 1s steps(2,jump-none) infinite}@keyframes b{from{background:#f6f8f8;color:#000}to{background:none}}@media (prefers-reduced-motion){#vf .cur{animation:none;background:#f6f8f8;color:#000}}
+#vf:has(pre){background:#fff;color:#111;aspect-ratio:670/495}#vf pre{left:4%;right:4%;top:5%;font:3cqw/1.24 ui-monospace,Menlo,Consolas,monospace}.bar{display:block;border-top:1px solid;margin:.35em 0}
+</style></head><body>
+<div id="vf" tabindex="0" aria-label="Picture monitor. Arrow keys turn the menu knob, Enter presses it, Escape leaves the menu."></div><div id="list" hidden></div>
+<div class="k"></div><p id="say" aria-live="polite"></p>
+<script src="../ikegami-shared/tree-menu.js"></script><script src="menus.js"></script>
+<script>BSX_SIM(new URLSearchParams(location.search).get('m')||'4k')</script></body></html>

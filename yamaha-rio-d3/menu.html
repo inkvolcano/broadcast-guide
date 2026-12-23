@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rio-D3 display</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#232628}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#e8ecee}
+main{max-width:760px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.p{background:#1b1d1f;border:1px solid #3c4347;border-radius:10px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.k{display:grid;gap:12px;justify-items:center}.k small{display:block;font-size:12.5px;color:#dfe5e7;text-align:center;margin-bottom:4px;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #6fb1ff;outline-offset:2px}
+.sq{width:74px;height:52px;border-radius:6px;border:2px solid #cfd5d8;background:#2a2d30;display:grid;place-items:center}.sq:hover,.hold:hover{background:#3a3f43}.sq i{width:11px;height:11px;border:2px solid #e9edef;display:block}
+.lcd{display:grid;gap:9px;justify-items:center}canvas{width:100%;max-width:400px;aspect-ratio:3/2;border-radius:6px;border:3px solid #0b0c0d;display:block}
+.bar{width:54%;height:8px;border-radius:4px;background:#0c0d0e;border:1px solid #4a5256}
+.enc{display:grid;grid-template-columns:48px 84px 48px;gap:6px;align-items:center;justify-content:center}.enc button{height:48px;border-radius:8px;border:1px solid #58626a;background:#2a2d30;font-size:20px}.enc .c{height:84px;border-radius:50%;font-size:14px;border:2px solid #cfd5d8}
+.row{display:flex;flex-wrap:wrap;gap:8px}.hold{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #58626a;background:#24282b;font-size:14px}.t{font-size:13px;color:#bcc6ca;width:100%;margin:0}
+.txt{width:100%;max-width:400px;aspect-ratio:3/2;border-radius:6px;border:2px dashed #7d898f;background:#121415;padding:12px;display:grid;align-content:center;gap:5px;text-align:center;overflow:auto}.txt b{font-size:17px}.txt span{font-size:16px;overflow-wrap:anywhere}.txt em{font-style:normal;font-size:12.5px;color:#bcc6ca}.txt u{text-decoration:none;padding:2px 10px;border-radius:4px}.txt u.on{background:#e8ecee;color:#111}
+.m{min-height:44px;margin:0;padding:10px 12px;border-radius:8px;background:#24282b;border:1px solid #3c4347}.m b{font-weight:600}
+@media(max-width:640px){.p{grid-template-columns:1fr 1fr;padding:12px;gap:12px}.lcd{grid-column:1/-1;order:-1}.k{gap:8px}.encw{grid-column:1/-1}.k small{white-space:normal}}
+</style></head><body><main>
+<div class="p" role="group" aria-label="Front panel">
+<div class="k"><div><small>PHONES/METER</small><button class="sq" data-k="pm" data-h="pmhold" aria-label="PHONES/METER"><i></i></button></div><div><small>FUNCTION</small><button class="sq" data-k="fn" data-h="fnhold" aria-label="FUNCTION"><i></i></button></div></div>
+<div class="lcd"><canvas id="c" width="864" height="576" role="img"></canvas><div id="x" class="txt" hidden></div><div class="bar" id="bar" role="img"></div></div>
+<div class="k"><div><small>MENU/HOME</small><button class="sq" data-k="home" data-h="homehold" aria-label="MENU/HOME"><i></i></button></div><div><small>Back</small><button class="sq" data-k="back" aria-label="Back"><i></i></button></div></div>
+<div class="encw" style="grid-column:1/-1"><div class="enc"><button data-k="enc-" aria-label="Turn the encoder left">↺</button><button class="c" data-k="enc" data-h="enchold" aria-label="Press the encoder">Press</button><button data-k="enc+" aria-label="Turn the encoder right">↻</button></div></div>
+</div>
+<p class="m" id="m" aria-live="polite"></p>
+<div class="row"><p class="t">Keys that you hold down. You can also hold the keys above.</p><button class="hold" data-k="pmhold">Hold PHONES/METER</button><button class="hold" data-k="fnhold">Hold FUNCTION</button><button class="hold" data-k="homehold">Hold MENU/HOME</button><button class="hold" data-k="enchold">Hold the encoder</button><button class="hold" data-k="lock">Hold MENU/HOME and back</button></div>
+<div class="row"><p class="t">Things that happen outside the panel</p><button class="hold" data-k="all">All status icons</button><button class="hold" data-k="ro">REMOTE ONLY on or off</button><button class="hold" data-k="force">Start with three keys held (erases everything)</button></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let s=RIO.fresh('r32');
+const HINT={home:'Home screen. Turn the encoder to choose an icon, press it to read what it means. MENU/HOME opens the menu.',phones:'What you hear in the headphones. Turn to choose a channel, press to change its settings, hold the encoder to go from left to right.',meter:'Turn to choose a channel, press to change its settings. PHONES/METER goes to the next eight channels.',fnlist:'Screens stored under the FUNCTION key. Press the encoder to remove one.',menu:'Turn the encoder to choose, press it to open.'};
+function look(){const b=.42+.58*s.o.bright/20;const q=v=>Math.round(v*b);return{bg:`rgb(${q(118)},${q(178)},${q(255)})`,fg:'#0c1c3c'}}
+function draw(){const pl=RIO.plain(s),P=s.pop,L=RIO.LISTS[s.scr],q=L&&L[s.i[s.scr]];$('c').hidden=pl;$('c').style.display=pl?'none':'';$('x').hidden=!pl;$('x').style.display=pl?'':'none';
+ if(pl)$('x').innerHTML=P?`<b>${esc(P.t)}</b><span>${P.o.map((o,i)=>`<u class="${P.i==i?'on':''}">${o}</u>`).join(' ')}</span><em>The manual gives the words, but no picture of this message.</em>`:`<b>${esc(q.n)}</b><span><u class="${s.ed?'on':''}">${esc(RIO.value(s,q))}</u></span><em>${s.scr.toUpperCase()} menu. The manual has no picture of this page, so it is plain text here.</em>`;
+ else RIO.lcd($('c').getContext('2d'),864,576,s,look());
+ const c=RIO.barColor(s);$('bar').style.background=c||'#0c0d0e';$('bar').setAttribute('aria-label',c?'Color bar on':'Color bar off');
+ const h=P?.k=='fa'?'Turn the encoder to choose, press it to confirm.':P?.k=='text'?'Turn the encoder to choose, press it to confirm.':P?.k=='info'||P?.k=='err'?'Press the encoder or the back key to close this message.':q?q.what+(s.ed?' Turn to change it, press to confirm.':s.scr=='setup'?' Press the encoder to change it.':''):s.edit?'Press the encoder to go to the next setting, turn it to change the value. The back key returns.':HINT[s.scr]||'';
+ $('m').textContent=s.msg||h;$('c').setAttribute('aria-label','Display: '+(P?.l?.join(' ')||(q?q.n+' '+RIO.value(s,q):s.scr)));parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+function key(a){RIO.key(s,a);draw()}
+let T=0,held=0;document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-h]');held=0;clearTimeout(T);if(b)T=setTimeout(()=>{held=1;key(b.dataset.h)},700)});for(const v of['pointerup','pointercancel'])document.addEventListener(v,()=>clearTimeout(T));document.addEventListener('contextmenu',e=>e.target.closest('[data-h]')&&e.preventDefault());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;if(held){held=0;return}key(b.dataset.k)});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){RIO.go(s,g.go);draw()}});
+addEventListener('resize',draw);draw();
+</script></body></html>

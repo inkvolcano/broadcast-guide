@@ -1,0 +1,17 @@
+/* Riedel DSP-2312. Texts: ../riedel-shared/text23.js. Model: model.js. Displays: ../riedel-shared/lcd23.js and sim23.js. */
+Guide23(2312,()=>({
+ title:'Riedel DSP-2312 desktop SmartPanel',intro:'Desktop intercom panel with 12 keys and two touch displays. It connects to a Riedel Artist matrix.',example:'sidetone',
+ dist:17,floor:-1.06,center:[0,0,-2.2],
+ views:{front:{n:'Front',az:-24,el:42,d:14},top:{n:'Top',az:0,el:72,d:13},keys:{n:'Keys',az:-6,el:58,d:7.5,t:[0,-.2,-1]},side:{n:'Side',az:90,el:6,d:12},rear:{n:'Rear',az:158,el:20,d:13},conn:{n:'Connections',az:180,el:6,d:8.5,t:[0,-.4,-4.3]},bottom:{n:'Underside',az:0,el:-62,d:13}},
+ extras:[{id:'goose',n:'Gooseneck microphone'}],
+ groups:[{id:'keys',n:'Keys and displays',zoom:5},{id:'right',n:'Volume and menu',zoom:4},{id:'audio',n:'Microphone, headset and audio',zoom:4.5},{id:'data',n:'Network, matrix and data',zoom:4.5},{id:'io',n:'Power and GPI',zoom:4.5},{id:'body',n:'Housing',zoom:7}],
+ ids:['key','disp','enc','ring','fbank','fmenu','fhs','micjack','goose','leds','speaker','hsa','hsb','audioa','eth1','eth2','mx1','mx2','usb','sd','acin','gpiin','gpiout','filter','vent','thread','body'],
+ over:{
+  filter:{n:'Air filters (2)',g:'body',what:'An air filter sits behind the grille on each side.',use:'To open: pull the rear of the grille outwards a little, then pull the whole grille off sideways. Put it back front end first, then press the rear until it is flat.',p:[27,32],k:'dust clean replace stof'},
+  vent:{n:'Air openings, rear',g:'body',what:'Openings above the connectors. The manual shows them and does not describe them.',p:[27],k:'cooling fan'},
+  thread:{n:'Threads (3)',g:'body',what:'For a tripod or a magic arm.',spec:[['Thread','1/4"-20 UNC']],use:'Riedel advises a wide metal part in between, such as a bar for stereo microphones. That keeps the panel from wobbling.',p:[26,27,31],k:'tripod stand mount statief screw'}},
+ unsure:['Shape of the gooseneck microphone. The manual shows its connector, not the microphone.','How far the encoder, keys and connectors stick out.','Curve of the front edge and the rear slope. They are measured from photos.'],
+ gaps:['The manual does not say which lights around the encoder show which level. The model lights them in proportion.','The manual does not say what the arrow in the key bank view does.','For the scroll list the text speaks of a 3-digit number, but the pictures show four digits.','The captions of pages 18 and 30 also use the name RSP-2312 for this panel.','The manual shows the settings and functions on the three displays of an RSP-2318 and says that the DSP-2312 works in the same way. Here they show on two displays.','Page 38 says that the IP address is under Service. The settings list and page 95 show it under Network.','The Riedel logo and approval labels are left out.'],
+ modelNote:'The model has the official size, 262 x 84 x 179 mm. Positions are measured from the photos and figures on pages 27 to 32 of the manual.',
+ tasks:[{n:'Clean the air filters',say:'dust, fan, stof, maintenance, replace filter',steps:['Pull the rear of a side grille outwards a little, then pull the grille off sideways.','Take the filter out of the grille. Put in a clean or new one.','Slide the front of the grille in first, then press the rear until it is flat. Do the same on the other side.','Check the filters every month, replace them every 3 years.'],c:['filter'],p:[32,104]}],
+ build:DSP23_BUILD}));

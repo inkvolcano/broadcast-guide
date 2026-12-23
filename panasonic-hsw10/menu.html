@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AV-HSW10 on-screen menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#26282b;color:#f2f4f4;font:16px/1.45 Barlow,Arial,sans-serif;padding:12px}
+.p{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px 16px;max-width:1080px}
+#l{background:#050506;border:4px solid #050506;border-radius:5px}#l canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+button{font:600 14px/1.15 Barlow,Arial,sans-serif;min-height:44px;min-width:0;padding:4px;border:1px solid #6b7779;border-radius:4px;background:#17181b;color:#f2f4f4;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:#86d3d1}button:focus-visible{outline:3px solid #86d3d1;outline-offset:1px}
+button[aria-pressed=true]{background:#ffc067;color:#111}
+h2{font:600 14px Barlow,Arial,sans-serif;margin:0 0 5px}.g{display:grid;gap:5px}#r{display:grid;gap:14px;align-content:start}
+#dl{grid-template-columns:repeat(4,1fr)}#dl .w{grid-column:span 2}#mb,#tw{grid-template-columns:1fr 1fr}
+#s{min-height:4.6em;margin:12px 0 0;max-width:1080px}#s b{display:block}
+@media(max-width:760px){body{padding:10px}.p{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="p"><div><div id="l"><canvas width="1280" height="720" role="img" aria-label="On-screen menu of the switcher on a monitor"></canvas></div><p id="s" aria-live="polite"></p></div>
+<div id="r"><div><h2>OSD/TIME dial</h2><div class="g" id="dl"></div></div><div><h2>Buttons</h2><div class="g" id="mb"></div></div><div><h2>Press a button twice</h2><div class="g" id="tw"></div></div></div></div>
+<script src="menus.js"></script><script src="sim.js"></script></body></html>

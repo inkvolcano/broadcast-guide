@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Working touch screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#1b1f21;--fg:#eef2f2;--mut:#a9b3b5;--key:#2d3336;--on:#87d3d0;--ink:#101414}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 Barlow,Arial,sans-serif;padding:14px}
+h1{font-size:19px;margin:0 0 4px}p{margin:0 0 12px;color:var(--mut)}a{color:var(--on)}.say{min-height:112px}
+.pan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr);gap:16px;background:#121415;border-radius:6px;padding:14px}@media(max-width:620px){.pan{grid-template-columns:1fr;padding:10px}.say{min-height:140px}}
+.scr{position:relative;aspect-ratio:4/3;background:#050606;border-radius:8px;overflow:hidden;touch-action:none}.scr canvas{width:100%;height:100%;display:block}
+.scr button{position:absolute;min-width:0;min-height:0;padding:0;background:none;border-radius:6px}.scr button.sel{box-shadow:0 0 0 3px #3aa0ff}.scr button:focus-visible{outline:3px solid var(--on);outline-offset:1px}
+.words{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8%;background:var(--key);color:var(--fg)}.words b{font-size:19px}.words p{color:var(--fg);margin:0}
+.set{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+button{min-height:48px;min-width:56px;padding:6px 10px;border:0;border-radius:4px;background:var(--key);color:var(--fg);font:600 16px/1.2 "Barlow Semi Condensed",Barlow,Arial,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid var(--on);outline-offset:2px}.set button[aria-pressed=true]{background:var(--on);color:var(--ink)}
+h2{font-size:15px;margin:0;width:100%;color:var(--mut);font-weight:500}h2+button{margin-top:0}
+.rec i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#5a2024;margin-right:6px;vertical-align:-1px}.rec.on i{background:#ff2a2a}.rec.blink i{background:#ff2a2a;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.rec.blink i{animation:none;background:none;border:3px solid #ff2a2a}}
+.list{margin-top:14px}
+</style></head><body><main id="m"></main>
+<script src="screens.js"></script><script src="content.js"></script>
+<script>
+/* Behaviour from PDF pages 9 to 11. Screens without a picture in the guide are shown as words. */
+const PIC = { meters: ['METERS', 9, 0], main: ['MAIN', 9, 0], aux: ['AUX IN', 9, 1], bt: ['BT IN', 9, 1], recen: ['REC ENABLE', 10, 2], source: ['SD Playback Source', 9, 2], session: ['SESSION', 10, 2], timecode: ['TIMECODE', 10, 2], freerun: ['FREE RUN', 10, 2] };
+const WORD = { eq: ['EQ of the main mix', 'Low shelf at 50 Hz, middle band at 1 kHz with Q 0.25, high shelf at 14 kHz.'], auto: ['AUTOMIX', 'Assign channels to the automixer. It shares the gain between the open microphones and favors the loudest one.'], lim: ['Limiter of the main mix', 'Set the threshold.'], dly: ['Delay of the main mix', 'Delays the sound after the fader, to match a delayed picture.'], ch: ['Channels', 'Low cut and high cut filter, tone control, one dynamics tool (expander, compressor or limiter) and a delay.'], set: ['Settings', 'General settings and preferences. The guide does not list them.'], between: ['Between recorder and timecode', 'The guide says you swipe right twice from the recorder to reach TIMECODE. It does not name the screen in between.'] };
+const BACK = { eq: 'main', auto: 'main', lim: 'main', dly: 'main', ch: 'aux', set: 'meters', between: 'session' }, TCN = { rec: 'REC RUN', tod: 'TIME OF DAY', free: 'FREE RUN' };
+const VERT = ['ch', 'aux', 'bt'];
+let S, hot = []; const fresh = () => ({ pg: 'meters', tc: 'free', sync: 'recv', src: 'USB', play: 'usb', en: [2, 6], sel: -1, edit: 0, run: 'stop', pre: false, made: 0, lv: {}, mu: {}, solo: false, rc: {}, t: '', w: '', p: 9 });
+const say = (t, w, p) => { S.t = t; S.w = w; if (p) S.p = p; };
+const TXT = { meters: 'Levels of channels 1 to 4, AUX IN and USB. The main mix is at the top. Tap a symbol on the left, or swipe left for MAIN.', main: 'Level and mute of the main mix. EQ, AUTO, LIM and DLY open its processing.', aux: 'The stereo signal on the AUX IN socket.', bt: 'Sound from a computer or over Bluetooth. Source chooses which one you hear.', recen: 'Tap a number to record that channel to the card. Red is on.', source: 'Choose what the USB/BT channel plays back from the card.', session: 'Transport controls. Bottom right: session 13 of 15 in this example. Swipe left for REC ENABLE, swipe right twice for TIMECODE.', timecode: 'Choose how the timecode runs. The clock symbol opens the options of FREE RUN.', freerun: 'Tap the time to reset it. SEND goes out of STEREO OUT. RECEIVE listens to the tip of AUX IN.' };
+const open = pg => { S.pg = pg; S.sel = -1; S.edit = 0; const w = WORD[pg]; w ? say(w[0], 'The guide only describes this screen, so you see its words here.', { between: 10 }[pg] || 9) : say(PIC[pg][0], TXT[pg], PIC[pg][1]); };
+const rec = () => ({ stop: 'Stopped', pre: 'Pre-roll running', rec: 'Recording', pause: 'Recording paused' })[S.run], mark = t => { S.made++; say('Marker made', t + ' A session holds up to 99 markers.', 10); };
+const TAP = {
+  home: () => open('meters'), ch: () => open('ch'), sd: () => open('session'), set: () => open('set'),
+  level: () => { S.edit = 1 - S.edit; say(S.edit ? 'Level selected' : 'Level released', S.edit ? 'Turn the knob to change it. Press the knob again to go back.' : 'Turning the knob moves between items again.', 9); },
+  mute: () => { S.mu[S.pg] = !S.mu[S.pg]; say(S.mu[S.pg] ? 'Muted' : 'Mute is off', PIC[S.pg][0] + (S.mu[S.pg] ? ' is silent. The guide pictures the button only when it is off, so it does not change here.' : ' can be heard again.'), 9); },
+  rec: () => say('Record dot', 'The guide shows this dot but does not explain it. Channels are chosen for recording on REC ENABLE.', 9),
+  solo: () => { S.solo = !S.solo; say(S.solo ? 'Solo on' : 'Solo off', S.solo ? 'The headset socket now gives the solo channels instead of the main mix. The guide pictures the button only when it is off.' : 'The headset socket gives the main mix again.', 9); },
+  usb: () => { S.src = 'USB'; say('Source: USB', 'You hear the sound from the computer.', 9); }, btsrc: () => { S.src = 'BT'; say('Source: BT', 'You hear the sound that comes in over Bluetooth.', 9); },
+  easy: () => say('Meters', 'The online manual says: touch and hold the area of channels 1 to 4 or 5 to 8 for Easy Level. It sets the trims so that peaks land at about -18 dB.', 9),
+  back: () => open(S.pg == 'freerun' ? 'timecode' : 'session'),
+  pusb: () => { S.play = 'usb'; say('USB/BT', 'The channel plays the recorded USB or Bluetooth sound.', 9); }, pmain: () => { S.play = 'main'; say('Main Mix', 'The channel plays the recorded main mix.', 9); },
+  pause: () => { S.paused = !S.paused; say(S.paused ? 'Playback paused' : 'Playing', S.paused ? 'When you stop exactly on a marker, the marker button changes to delete.' : 'Every recorded channel plays back on its own input channel.', 10); },
+  prev: () => say('Previous marker', 'Jumps back to a marker. In the picture of the guide this button is dark.', 10), next: () => say('Next marker', 'Jumps to the next marker.', 10),
+  mark: () => { S.markOn = 1; mark('This is how you add one during playback: select this button and press the knob.'); }, count: () => say('Session 13 of 15', 'This session and the number of sessions on the card. With more than 99 sessions you see only this session.', 10),
+  recrun: () => { if (busy()) return; S.tc = 'rec'; S.pre = false; say('REC RUN', 'The timecode runs only while you record, and starts again with each recording. Pre-roll does not work in this mode.', 10); }, tod: () => { if (busy()) return; S.tc = 'tod'; say('TIME OF DAY', 'The timecode is the date and time. Tap the time or date to set the clock.', 10); }, free: () => { if (busy()) return; S.tc = 'free'; say('FREE RUN', 'The timecode always runs. Tap the clock symbol for its options.', 10); },
+  clock: () => S.tc == 'free' ? open('freerun') : say('Clock symbol', 'It opens the options of FREE RUN. Choose FREE RUN first.', 10),
+  reset: () => say('Timecode reset', 'The timecode starts again from zero.', 10), send: () => { S.sync = 'send'; say('SEND', 'The timecode signal goes out of STEREO OUT. The online manual says it replaces the main mix there.', 10); }, recv: () => { S.sync = 'recv'; say('RECEIVE', 'The FLOW 4V follows the SMPTE timecode on the tip of AUX IN.', 10); },
+  eq: () => open('eq'), auto: () => open('auto'), lim: () => open('lim'), dly: () => open('dly'),
+};
+for (let i = 1; i <= 8; i++) TAP['en' + i] = () => { const on = S.en.includes(i); S.en = on ? S.en.filter(n => n != i) : [...S.en, i]; say(`Channel ${i}: ${on ? 'not recorded' : 'recorded'}`, i < 5 ? 'Local input ' + i + ', on track ' + i + ' of the card.' : `StageConnect input ${i - 4}, on track ${i} of the card.`, 10); };
+const busy = () => S.run != 'stop' && (say('Stop first', 'In this copy you change the timecode mode while the recorder is stopped.', 10), true);
+const KEY = {
+  record() { const R = S.tc == 'rec'; if (S.run == 'stop' && S.pre) { S.run = 'pre'; return say('Pre-roll is running', 'The Record button blinks. Press Record again to start. The five seconds before are recorded too.', 10); }
+    if (S.run == 'stop' || S.run == 'pre') { S.run = 'rec'; S.made = 0; return say('Recording', 'The Record button is solid red. Play makes a marker, Stop ends the recording.', 10); }
+    if (R) { if (S.run == 'rec') { S.run = 'pause'; S.made++; return say('Recording paused, marker made', 'The Record button blinks. Press Record again to go on.', 10); } S.run = 'rec'; return say('Recording again', 'The Record button is solid red.', 10); }
+    say('Already recording', S.tc == 'free' ? 'The guide contradicts itself here: its text says Record makes a marker in FREE RUN, its button list says Play does.' : 'The guide gives no job for Record at this moment. Press Play for a marker.', 10); },
+  play() { if (S.run == 'rec') return mark('Play makes a marker while recording.'); say('Play', S.run == 'stop' ? 'Play is a transport button for the recorder. The guide describes it only while recording, where it makes a marker.' : 'The guide does not say what Play does at this moment.', 10); },
+  stop() { const w = S.run; S.run = 'stop'; say(w == 'stop' ? 'Already stopped' : w == 'pre' ? 'Pre-roll stopped' : 'Recording stopped', w == 'stop' || w == 'pre' ? 'Press Record to start.' : 'With a USB flash drive in the USB-A port, the copy is made now. Wait until “busy” is gone before you take out the card or the drive.', 10); },
+};
+const DO = {
+  tap: n => { S.markOn = 0; TAP[n]?.(); }, key: n => KEY[n](), open,
+  pre: () => { if (S.tc == 'rec') return say('No pre-roll', 'Pre-roll does not work with REC RUN. Choose TIME OF DAY or FREE RUN.', 10); if (busy()) return; S.pre = !S.pre; say('Pre-roll ' + (S.pre ? 'on' : 'off'), S.pre ? 'Record now starts the pre-roll first.' : 'Record now starts at once.', 10); },
+  turn: d => { d = d == '-1' ? -1 : 1; if (WORD[S.pg]) return say(WORD[S.pg][0], 'On the real screen the knob moves a blue frame between the items.', 9); if (S.edit) { S.lv[S.pg] = Math.max(210, Math.min(866, (S.lv[S.pg] || 509) + d * 24)); return say('Level ' + (d > 0 ? 'up' : 'down'), 'Press the knob again to go back.', 9); } S.sel = (S.sel + d + hot.length) % hot.length; if (S.sel < 0) S.sel = 0; say(hot[S.sel][5], 'The blue frame shows what is selected. Press the knob to use it.', 9); },
+  press: () => { if (WORD[S.pg]) return say(WORD[S.pg][0], 'On the real screen, press opens the selected item.', 9); if (S.edit) return TAP.level(); if (S.sel < 0) return say('Nothing selected', 'Turn the knob first, or tap the screen.', 9); const n = hot[S.sel][0], q = S.sel, pg = S.pg; DO.tap(n); if (S.pg == pg) S.sel = q; },
+  swipe: d => { const pg = S.pg, i = VERT.indexOf(pg); if (d == 'up' || d == 'down') { if (i < 0) return say('Swipe up or down', 'This chooses another channel. Tap the number on the left first.', 9); open(VERT[(i + (d == 'up' ? 1 : 2)) % 3]); return void (S.w += ' The guide does not give the order of the channels.'); }
+    const L = { meters: 'main', session: 'recen', between: 'session', timecode: 'between' }, R = { main: 'meters', recen: 'session', session: 'between', between: 'timecode' }, to = (d == 'left' ? L : R)[pg]; to ? open(to) : say('Swipe left or right', 'This goes to another screen of the same part. The guide does not name one here.', 9); },
+};
+function draw() {
+  const f = document.activeElement?.dataset?.a, B = (a, n, on, c = '') => `<button data-a="${a}"${c ? ` class="${c}"` : ''}${on == null ? '' : ` aria-pressed="${!!on}"`}>${n}</button>`, w = WORD[S.pg], cv = document.createElement('canvas'); cv.width = 960; cv.height = 720;
+  hot = w ? [] : F4screen(cv.getContext('2d'), S.pg, { tab: 0, v: S.lv[S.pg], mute: S.mu[S.pg], solo: S.solo, src: S.src, play: S.play, en: S.en, tc: S.tc, sync: S.sync, paused: S.paused, markOn: S.markOn });
+  document.querySelector('#m').innerHTML = `<div class="say" aria-live="polite"><h1>${S.t}</h1><p>${S.w} <a href="${MAN.url}#page=${S.p}" target="_blank" rel="noopener">Guide, page ${S.p}</a></p></div>
+  <div class="pan"><div><div class="scr">${w ? `<div class="words"><b>${w[0]}</b><p>${w[1]}</p><p>There is no picture of this screen in the guide.</p>${`<button data-a="open:${BACK[S.pg]}" style="position:static;padding:10px;min-height:48px;background:#121415;align-self:flex-start">Go to ${PIC[BACK[S.pg]][0]}</button>`}</div>` : hot.map((h, i) => `<button data-a="tap:${h[0]}" aria-label="${h[5]}" title="${h[5]}"${i == S.sel ? ' class="sel"' : ''} style="left:${h[1] / 9.6}%;top:${h[2] / 7.2}%;width:${(h[3] - h[1]) / 9.6}%;height:${(h[4] - h[2]) / 7.2}%"></button>`).join('')}</div></div>
+  <div class="set"><h2>Swipe on the screen</h2>${B('swipe:left', 'Left')}${B('swipe:right', 'Right')}${B('swipe:up', 'Up')}${B('swipe:down', 'Down')}<h2>Big knob</h2>${B('turn:-1', 'Turn left')}${B('turn', 'Turn right')}${B('press', 'Press')}
+  <h2>Transport buttons: ${rec().toLowerCase()}, ${S.made} marker${S.made == 1 ? '' : 's'} made</h2>${B('key:stop', 'Stop')}${B('key:record', '<i></i>Record', null, 'rec ' + ({ rec: 'on', pre: 'blink', pause: 'blink' }[S.run] || ''))}${B('key:play', 'Play')}<h2>Timecode mode: ${TCN[S.tc]}</h2>${B('pre', 'Pre-roll', S.pre)}</div></div>
+  <div class="set list"><h2>Go to a pictured screen</h2>${Object.keys(PIC).map(n => B('open:' + n, PIC[n][0], S.pg == n)).join('')}</div>`;
+  if (!w) document.querySelector('.scr').prepend(cv);
+  if (f) document.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true }); size();
+}
+const size = () => parent.postMessage({ sim: { h: document.querySelector('#m').offsetHeight + 30 } }, '*');
+function act(a) { const [f, v] = a.split(':'); DO[f]?.(v); draw(); }
+function go(t) { S = fresh(); open(PIC[t] || WORD[t] ? t : 'meters'); draw(); }
+let p0 = null, swiped = 0;
+document.addEventListener('pointerdown', e => { p0 = e.target.closest('.scr') ? [e.clientX, e.clientY] : null; swiped = 0; });
+document.addEventListener('pointerup', e => { if (!p0) return; const x = e.clientX - p0[0], y = e.clientY - p0[1]; p0 = null; if (Math.max(Math.abs(x), Math.abs(y)) < 40) return; swiped = Date.now(); act('swipe:' + (Math.abs(x) > Math.abs(y) ? (x < 0 ? 'left' : 'right') : y < 0 ? 'up' : 'down')); });
+document.addEventListener('click', e => { if (Date.now() - swiped < 300) return; const a = e.target.closest('[data-a]')?.dataset.a; if (a) act(a); });
+addEventListener('message', e => { const g = e.data?.guide; if (g?.go) go(g.go); if (g?.act) act(g.act); }); new ResizeObserver(size).observe(document.querySelector('#m'));
+document.fonts?.ready.then(() => draw()); go('meters');
+</script></body></html>

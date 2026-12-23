@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bolero antenna working copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#1d1f22;color:#eef0f1;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:14px;display:grid;gap:12px;max-width:640px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}
+.p{display:grid;grid-template-columns:minmax(0,1fr) 156px;gap:14px;align-items:center}.scr{aspect-ratio:3/2;position:relative}canvas{display:block;width:100%;height:100%;border-radius:3px}
+#txt{position:absolute;inset:0;background:#1d1f22;border:1px dashed #83898d;border-radius:3px;padding:8px 12px;overflow:auto;font-size:15px}#txt b{display:block;font-weight:600}#txt ul{margin:4px 0 0;padding:0;list-style:none}#txt li{padding:1px 8px;border-radius:3px}#txt li.on{background:#eef0f1;color:#141618}
+.n{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:6px}.n button{border:0;border-radius:6px;background:#4a4d52;font-size:18px}.n .ok{background:#c0272d}
+#say{margin:0;background:#2b2e32;border-radius:5px;padding:10px 12px;min-height:76px}[hidden]{display:none!important}
+@media(max-width:470px){.p{grid-template-columns:minmax(0,1fr)}.n{margin:auto}}</style></head>
+<body><main><div class="p"><div class="scr"><canvas id="c" width="1200" height="800" role="img"></canvas><div id="txt" hidden></div></div>
+<div class="n"><span></span><button data-a="up" aria-label="Up">▲</button><span></span><button data-a="left" aria-label="Left">◀</button><button class="ok" data-a="ok" aria-label="Enter"></button><button data-a="right" aria-label="Right">▶</button><span></span><button data-a="down" aria-label="Down">▼</button><span></span></div></div>
+<p id="say" aria-live="polite"></p></main><script src="screen.js"></script><script>
+const $=q=>document.querySelector(q),c=$('#c').getContext('2d');
+const V=(...a)=>'Choices: '+a.join(', ')+'.',info=t=>({t});
+const M={n:'Main menu',s:[
+ {n:'System Mode',t:'How the net works. The admin PIN is needed. '+V('Standalone/AES67','Standalone/Link','Integrated/Artist')},
+ {n:'IP Settings',s:[{n:'Mode',t:V('Static','DHCP','Auto IP')},{n:'IP',t:'The address. Only if the mode is Static.'},{n:'Netmask',t:'The netmask. Only if the mode is Static.'},{n:'Gateway',t:'The gateway. Only if the mode is Static.'}]},
+ {n:'Registration',t:'The admin PIN is needed.',s:[{n:'OTA',t:'On: beltpacks can register by radio.'},{n:'NFC',t:'On: beltpacks can register by touching the antenna.'},{n:'Admin PIN (OTA)',t:'On: the beltpack must give the admin PIN.'},{n:'Timeout',t:'Minutes until registration switches off. Off: it stays on until you leave it.'}]},
+ {n:'Display',s:[{n:'Upside/Down',t:'On: turns the picture, for an antenna that hangs the other way.'}]},
+ {n:'Information',s:[{n:'Antenna Info',s:[['Name','Name of the antenna.'],['User ID','ID of the antenna.'],['Net','Name of the net.'],['Master','Yes if this antenna is the sync master.'],['Antenna RF','Radio enabled or disabled.'],['Area','Region, such as Europe or US/Canada.'],['RF Strength','Normal, Low or Ultralow.'],['Local BPs','Number of beltpacks on this antenna.'],['Eth Speed','Speed of the network connection.']]},{n:'Net Info',s:[['Name','Name of the net.'],['Sys-Mode','System mode of the net.'],['Antennas','Number of antennas in the net.'],['Master','Name of the antenna that is sync master.'],['RF Strength','Normal, Low or Ultralow.'],['Conn. BPs','Number of connected beltpacks.'],['Reg. BPs','Number of registered beltpacks.']]},{n:'System Info',pic:1,t:'Type, serial number, MAC address and package version. The second page holds the hardware revisions, but has no picture in the manual.'}]},
+ {n:'Leave Net',t:'Takes the antenna out of the net. The admin PIN is needed.'},{n:'Factory Reset',t:'Deletes all data. Needs a PIN from Riedel Service.'}]};
+const fix=m=>{if(Array.isArray(m))m={n:m[0],t:m[1]};if(m.s)m.s=m.s.map(fix);return m};fix(M);
+let S=BLA.init(),path=[],note='';const cur=()=>path.at(-1);
+function draw(){const p=cur(),pic=p&&p.m.pic;S.v=p?(pic?'sys':'txt'):S.v=='off'?'off':'main';$('#txt').hidden=S.v!='txt';BLA.draw(c,1200,800,S);
+ if(S.v=='txt')$('#txt').innerHTML=`<b>${path.map(x=>x.m.n).join(' › ')}</b><ul>${p.m.s.map((x,i)=>`<li class="${i==p.i?'on':''}">${x.n}</li>`).join('')}</ul>`;$('#txt .on')?.scrollIntoView({block:'nearest'});
+ const h=note||(S.v=='main'?'Main view. Press any button to open the menu.':S.v=='off'?'The display keeps this picture when the antenna has no power, so you can still read the IP address.':pic?p.m.t+' Left goes back.':(p.m.s[p.i].t||'Red button: open.')+(path.length==1?' The manual lists these pages but shows no picture of them, so they appear as plain text.':''));$('#say').textContent=h;note='';$('#c').setAttribute('aria-label','Display: '+h);
+ parent.postMessage({sim:{h:$('main').offsetHeight+2,state:{...S}}},'*')}
+function act(a){const p=cur();if(!p){path=[{m:M,i:0}];S.v='txt'}else if(a=='left'){path.pop();if(!path.length)S.v='main'}else if(p.m.pic)note='The manual shows no picture of the next page. Left goes back.';
+ else if(a=='up')p.i=Math.max(0,p.i-1);else if(a=='down')p.i=Math.min(p.m.s.length-1,p.i+1);else if(a=='ok'){const m=p.m.s[p.i];if(m.s||m.pic)path.push({m,i:0});else note=m.t+' Nothing changes in the working copy.'}else note='Right moves the selection to the right, for example inside a number.'}
+function go(g){path=[];S.v='main';const [k,v]=g.split(':');if(k=='net')S.net=v;else if(k=='off')S.v='off';else if(k=='menu'){path=[{m:M,i:0}];for(const n of (v||'').split('/').filter(Boolean)){const q=cur(),i=q.m.s.findIndex(x=>x.n==n);if(i<0)break;q.i=i;if(q.m.s[i].s||q.m.s[i].pic)path.push({m:q.m.s[i],i:0})}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){act(b.dataset.a);draw()}});addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(a){e.preventDefault();act(a);draw()}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.act)act(g.act);if(g.go)go(g.go);draw()});new ResizeObserver(draw).observe($('main'));draw();
+</script></body></html>

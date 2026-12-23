@@ -1,0 +1,43 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+(function(){
+var R19=['AJA, release notes 1.9','https://www.aja.com/pdf/2024/BRIDGE-NDI_3G_Release_Notes_v1.9.pdf'],
+R191=['AJA, release notes 1.9.1','https://www.aja.com/pdf/2024/BRIDGE-NDI_3G_Release_Notes_v1.9.1.pdf'],
+R18=['AJA, release notes 1.8','https://www.aja.com/pdf/2023/BRIDGE-NDI_3G_ReleaseNotes_v1.8.pdf'],
+R17=['AJA, release notes 1.7','https://www.aja.com/pdf/2023/BRIDGE-NDI_3G_ReleaseNotes_v1.7.pdf'],
+R16=['AJA, release notes 1.6','https://www.aja.com/pdf/2023/BRIDGE-NDI_3G_ReleaseNotes_v1.6.pdf'];
+Quirks({checked:'23 Dec 2026',items:[
+{id:'vk-back',n:'Channels can misbehave after leaving V+K',who:'maker',now:'open',ver:'Listed by AJA in the 1.9 notes',
+ what:'Video plus key groups do not always switch back to HD channels properly.',
+ fix:'Disable the channel and enable it again, or select the NDI source again.',src:[R19]},
+{id:'usb-click',n:'Small click on the local sound card',who:'maker',now:'open',ver:'Listed by AJA in the 1.9 notes',
+ what:'With a monitor and keyboard on the unit and the supplied USB sound card, the analog audio has a small click every 3 seconds when you listen to tone.',
+ src:[R19]},
+{id:'rate',n:'No picture when the frame rate does not fit',who:'maker',now:'design',ver:'Listed by AJA in the 1.9 notes',
+ what:'The unit does not convert frame rates. A 25p source for a 30p output gives a warning and no video. It can match 29.97 with 30.',
+ fix:'Set the SDI output to the family of rates that your source has.',src:[R19,R18]},
+{id:'live-change',n:'Some settings interrupt every channel',who:'maker',now:'design',ver:'Listed by AJA in the 1.9 notes',
+ what:'The unit is not meant for live switching. Changing, for example, the maximum number of audio channels, the reference for SDI output or the mode of a bank briefly affects all channels while the signals lock again.',
+ fix:'Make these changes before you go live.',src:[R19]},
+{id:'pal-reset',n:'SDI outputs go to NTSC after an update',who:'maker',now:'design',ver:'Updating from 1.7 or earlier to 1.8',
+ what:'After this update the SDI outputs start as NTSC Frac. In that mode 25 and 50 Hz sources give no SDI output.',
+ fix:'Set the output to PAL or NTSC Int again if you need that.',src:[R18]},
+{id:'discovery',n:'NDI can use the control network',who:'maker',now:'part',ver:'Described in the 1.6 notes',
+ what:'With an external NDI Discovery server, media goes over all networks, whatever you set as preferred network. AJA calls it an NDI limitation. Version 1.6 solved it for the built-in discovery only. The later notes we read do not mention it.',
+ fix:'Use the built-in discovery if media must stay on the media network.',src:[R16]},
+{id:'tc',n:'Timecode from the wrong channel or one frame off',who:'maker',now:'fixed',ver:'Before 1.9.1',
+ what:'Timecode could come from a different channel. From NDI to SDI it could also be one frame off the source.',
+ fix:'Update to 1.9.1 or later.',src:[R191]},
+{id:'audio16',n:'Audio setup lost, and only 8 channels',who:'maker',now:'fixed',ver:'Before 1.9',
+ what:'The 16-channel audio setup was not kept after a restart. With NDIFrameSync on, only 8 channels passed, and there were audio pops with 59.94 and 60 sources.',
+ fix:'Update to 1.9 or later.',src:[R19]},
+{id:'jerky',n:'Jerky or bouncing SDI output',who:'maker',now:'fixed',ver:'Before 1.8',
+ what:'SDI output could repeat frames with many channels or complex video, or after a channel setting was changed. In integer mode the picture could bounce.',
+ fix:'Update to 1.8 or later.',src:[R18]},
+{id:'canon-hx',n:'Crash with a Canon HX camera',who:'maker',now:'fixed',ver:'Before 1.8',
+ what:'The system could crash when you adjusted any setting in a Canon HX camera. AJA says Canon also made a fix on its side.',
+ fix:'Update to 1.8 or later.',src:[R18]},
+{id:'lockup',n:'Channel lock-up with a rate mismatch',who:'maker',now:'fixed',ver:'Before 1.7',
+ what:'A whole-number signal with the unit set to fractional rates could lock up a channel and crash it.',
+ fix:'Update to 1.7 or later.',src:[R17]}
+]});
+})();

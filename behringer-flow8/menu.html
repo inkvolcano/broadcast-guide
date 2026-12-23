@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Working menu screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#1b1f21;--fg:#eef2f2;--mut:#a9b3b5;--key:#2d3336;--on:#87d3d0;--ink:#101414}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 Barlow,Arial,sans-serif;padding:14px}
+h1{font-size:19px;margin:0 0 4px}p{margin:0 0 12px;color:var(--mut)}a{color:var(--on)}.say{min-height:120px}
+.pan{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.4fr);gap:16px;background:#121415;border-radius:6px;padding:14px}@media(max-width:620px){.pan{grid-template-columns:1fr}.say{min-height:144px}}
+.lcd{border:8px solid #050606;border-radius:8px;min-height:132px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;font:600 21px/1.35 "Barlow Semi Condensed",Barlow,Arial,sans-serif;gap:4px}
+.lcd span{padding:0 10px;border-radius:3px}.lcd .cur{background:#fff;color:#10202c}.lcd small{font:400 15px/1.3 Barlow,Arial,sans-serif}
+.blue{background:#125a9e}.green{background:#1d6b2c}.lime{background:#5a6a10}.red{background:#a01f1f}.off{background:#0b0c0d;color:#a9b3b5}
+.set{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+button{min-height:48px;min-width:64px;padding:6px 10px;border:0;border-radius:4px;background:var(--key);color:var(--fg);font:600 16px/1.2 "Barlow Semi Condensed",Barlow,Arial,sans-serif;cursor:pointer}
+button small{display:block;font:400 13px/1.2 Barlow,Arial,sans-serif;opacity:.9}button:focus-visible{outline:3px solid var(--on);outline-offset:2px}button[aria-pressed=true]{background:var(--on);color:var(--ink)}
+h2{font-size:15px;margin:0 0 6px;width:100%;color:var(--mut);font-weight:500}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0}dt{color:var(--mut)}dd{margin:0}
+</style></head><body><main id="m"></main>
+<script src="content.js"></script>
+<script>
+/* Only what the guide says (PDF pages 5 and 14). Words on the screen in capitals are quoted from the guide; the rest is in small letters. */
+const LAY = { main: 'MAIN', mon1: 'MON 1', mon2: 'MON 2', fx1: 'FX 1', fx2: 'FX 2' }, NOPIC = 'The guide does not picture this page.';
+let S; const fresh = () => ({ lay: 'main', pg: 'home', i: 0, ez: 0, ch: 0, ph: [0, 0], fxoff: false, moved: 0, p2: 0, t: '', w: '', p: 14 });
+const say = (t, w, p = 14) => { S.t = t; S.w = w; S.p = p; }, fx = () => S.lay.startsWith('fx'), INS = ['1', '2', '3', '4', '5/6', '7/8'], EZ = ['ALL', '1', '2', '3', '4', '5', '6', '7', '8'];
+const home = () => { S.pg = 'home'; S.i = 0; if (fx()) { S.pg = 'preset'; say(LAY[S.lay] + ' selected', `The faders set how much of each channel goes to ${LAY[S.lay]}. The screen shows its preset. Turn the knob for another preset and press it to choose.`); } else say(LAY[S.lay] + ' selected', S.lay == 'main' ? 'The faders and the MAIN knob work on the main mix. The screen shows the names of the two effects.' : `The faders and the MAIN knob work on monitor mix ${S.lay.slice(3)}. Press MAIN to go back.`, 5); };
+const gain = () => say('Gain by hand: channel ' + INS[S.ch], S.ch < 2 ? `Its slider now sets the gain. Press the knob to switch phantom power ${S.ph[S.ch] ? 'off' : 'on'}.` : 'Its slider now sets the gain. Phantom power is for channels 1 and 2 only.');
+const ACT = {
+  key(k) {
+    if (S.pg == 'sleep') { if (k == 'menu') { S.lay = 'main'; home(); say('The mixer starts again', 'A short press on MENU wakes it up.'); } return; }
+    if (S.pg == 'allmute') { if (k == 'mute') { home(); say('Sound is back', 'A short press on MUTE ends ALL MUTE.'); } else say('All mute is on', 'Press MUTE briefly to bring the sound back.'); return; }
+    if (k == 'mute') { S.fxoff = !S.fxoff; return say(S.fxoff ? 'Effects are silent' : 'Effects are back', 'A short press on MUTE switches the sound of the effects off or on.', 5); }
+    if (k == 'tap') return say('Tempo', 'Tap this button in time with the music to set the tempo of effects such as echo.', 5);
+    if (k == 'menu') { if (S.pg == 'gain') return; if (S.pg == 'ez' || S.pg == 'ezrun') return say('EZ GAIN is on', 'Press MAIN or another mix button to leave EZ GAIN.'); if (fx()) { if (S.pg == 'param') return home(); S.pg = 'param'; S.moved = 0; return say('Settings of the effect', 'Turn the knob to change the first setting. Press it to switch the second one. Press MENU to go back.'); }
+      if (S.pg != 'home') { home(); return say('Menu closed', 'MENU opens the menu, and closes it again.', 5); } S.pg = 'menu'; return say('Menu open', 'Turn the knob to BT PAIRING and press it. The guide names only this entry.'); }
+    S.lay = k; home();
+  },
+  hold(k) {
+    if (S.pg == 'sleep') return;
+    if (k == 'mute') { S.pg = 'allmute'; return say('All mute', 'Channels 1 to 8 are silent. The channel lights and the red lights 1 and 2 on the meter blink. Now you can plug and unplug cables without pops.'); }
+    if (S.pg == 'allmute') return say('All mute is on', 'Press MUTE briefly to bring the sound back.');
+    if (k == 'menu') { S.pg = 'sleep'; return say('Power saving', 'Only the MENU button is lit, dimmed. Press it briefly to start again.'); }
+    if (k == 'ez') { S.pg = 'ez'; S.i = 0; return say('EZ GAIN', 'Turn the knob to an input, or keep ALL to set all 8 inputs together. Then press the knob to start.'); }
+    if (S.pg == 'gain') { S.lay = 'main'; home(); return say('MAIN released', 'The gain stays as you set it.'); } S.pg = 'gain'; S.ch = 0; gain();
+  },
+  turn(d) { d = d == '-1' ? -1 : 1;
+    if (S.pg == 'menu') return say('BT PAIRING', 'Press the knob to open it. The guide does not name the other entries.');
+    if (S.pg == 'pair') { S.i = 1 - S.i; return say(S.i ? 'PAIR AUDIO' : 'PAIR APP', S.i ? 'For playing sound from a phone, tablet or computer. Press the knob to start.' : 'For the FLOW control app. Press the knob to start.'); }
+    if (S.pg == 'ez') { S.i = (S.i + d + EZ.length) % EZ.length; return say('EZ GAIN: ' + (S.i ? 'input ' + EZ[S.i] : 'all inputs'), 'Press the knob to start.'); }
+    if (S.pg == 'preset') return say('Another preset', 'Turning goes through the 16 presets. Press the knob to choose one. The guide does not list their names, so the name does not change here.');
+    if (S.pg == 'param') { S.moved += d; return say('First setting', `You turned it ${S.moved == 0 ? 'back' : S.moved > 0 ? 'up' : 'down'}. The guide does not give the names of the settings.`); }
+    if (['home', 'gain', 'ezrun', 'search'].includes(S.pg)) return say('Nothing to choose here', S.pg == 'home' ? 'Press MENU, FX 1 or FX 2 first.' : 'The guide does not describe turning the knob on this page.'); },
+  press() {
+    if (S.pg == 'menu') { S.pg = 'pair'; S.i = 0; return say('BT PAIRING', 'Turn the knob to PAIR APP or PAIR AUDIO, then press it.'); }
+    if (S.pg == 'pair') { S.pg = 'search'; return S.i ? say('Pairing for sound', 'Choose “FLOW 8 (Audio)” in the Bluetooth menu of your device. The AUDIO light stays on when it is paired.') : say('Pairing with the app', 'Start the FLOW app within 60 seconds. The APP light blinks, and stays on when it is connected.'); }
+    if (S.pg == 'ez') { S.pg = 'ezrun'; return say('EZ GAIN is listening', 'Sing, speak or play for at least 7 to 10 seconds. Phantom power comes on by itself on channels 1 and 2 when it is needed. Press the knob to finish.'); }
+    if (S.pg == 'ezrun') { S.pg = 'ez'; return say('Finished', 'The gain and channel level are set. Choose another input, or press MAIN to leave.'); }
+    if (S.pg == 'gain') { if (S.ch < 2) { S.ph[S.ch] = 1 - S.ph[S.ch]; gain(); return say(`Phantom power ${S.ph[S.ch] ? 'on' : 'off'} for channel ${INS[S.ch]}`, `The red light ${INS[S.ch]} on the meter ${S.ph[S.ch] ? 'is on' : 'is off'}.`); } return gain(); }
+    if (S.pg == 'preset') return say('Preset chosen', 'Pressing the knob loads the preset on the screen.');
+    if (S.pg == 'param') { S.p2 = 1 - S.p2; return say('Second setting', 'Each press switches between its two values.'); } if (S.pg == 'home') say('Nothing to confirm here', 'Press MENU, FX 1 or FX 2 first.'); },
+  slide(c) { S.ch = +c; gain(); },
+};
+function lcd() {
+  const n = `<small>${NOPIC}</small>`, li = (a, i) => a.map((x, j) => `<span class="${j == i ? 'cur' : ''}">${x}</span>`).join('');
+  return { home: ['blue', 'SOFT CHOR<br>FLANGER'], preset: ['blue', `Preset of ${LAY[S.lay]}<br>${S.lay == 'fx1' ? 'SOFT CHOR' : 'FLANGER'}` + n], param: ['blue', `<span>First setting: turn</span><span>Second setting: value ${S.p2 ? 'B' : 'A'}</span>` + n], menu: ['blue', li(['BT PAIRING'], 0) + n], pair: ['blue', li(['PAIR APP', 'PAIR AUDIO'], S.i) + n], search: ['blue', (S.i ? 'PAIR AUDIO' : 'PAIR APP') + '<small>Searching for a Bluetooth device.</small>' + n],
+    ez: ['green', 'EZ GAIN' + li([S.i ? 'Input ' + EZ[S.i] : 'ALL'], 0) + n], ezrun: ['green', 'EZ GAIN<small>Listening.</small>' + n], gain: ['lime', `Gain, channel ${INS[S.ch]}` + n], allmute: ['red', 'All mute' + n], sleep: ['off', 'Screen off' ] }[S.pg];
+}
+function draw() {
+  const f = document.activeElement?.dataset?.a, [c, h] = lcd(), B = (a, n, s, on) => `<button data-a="${a}"${on == null ? '' : ` aria-pressed="${!!on}"`}>${n}${s ? `<small>${s}</small>` : ''}</button>`, up = S.pg != 'sleep';
+  document.querySelector('#m').innerHTML = `<div class="say" aria-live="polite"><h1>${S.t}</h1><p>${S.w} <a href="${MAN.url}#page=${S.p}" target="_blank" rel="noopener">Guide, page ${S.p}</a></p></div>
+  <div class="pan"><div><div class="lcd ${c}">${h}</div><div class="set" style="margin-top:12px"><h2>SELECT/ADJUST knob</h2>${B('turn:-1', 'Turn left')}${B('turn', 'Turn right')}${B('press', 'Press')}</div></div>
+  <div class="set"><h2>Short press</h2>${Object.entries(LAY).map(([k, n]) => B('key:' + k, n, '', up && S.lay == k)).join('')}${B('key:menu', 'MENU')}${B('key:mute', 'MUTE')}${B('key:tap', 'TAP')}
+  <h2 style="margin-top:8px">Hold, or press two</h2>${B('hold:main', 'MAIN', S.pg == 'gain' ? 'held, tap to let go' : 'hold', S.pg == 'gain')}${B('hold:ez', 'MON 1 + MON 2', 'together')}${B('hold:mute', 'MUTE', 'hold')}${B('hold:menu', 'MENU', 'hold')}
+  ${S.pg == 'gain' ? '<h2 style="margin-top:8px">Move a slider</h2>' + INS.map((n, i) => B('slide:' + i, n, '', S.ch == i)).join('') : ''}</div></div>
+  <dl><dt>Faders work on</dt><dd>${S.pg == 'gain' ? 'Input gain' : LAY[S.lay]}</dd><dt>Effects</dt><dd>${S.fxoff ? 'Silent' : 'On'}</dd><dt>Phantom power</dt><dd>${['1', '2'].filter((_, i) => S.ph[i]).join(' and ') || 'Off'}</dd></dl>`;
+  if (f) document.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true }); size();
+}
+const size = () => parent.postMessage({ sim: { h: document.querySelector('#m').offsetHeight + 30 } }, '*');
+function act(a) { const [f, v] = a.split(':'); ACT[f]?.(v); draw(); }
+const GO = { home: [], pair: ['key:menu', 'press'], pairaudio: ['key:menu', 'press', 'turn'], fx: ['key:fx1'], fxpar: ['key:fx1', 'key:menu'], ezgain: ['hold:ez'], gain: ['hold:main'], allmute: ['hold:mute'], sleep: ['hold:menu'] };
+function go(t) { S = fresh(); home(); (GO[t] || []).forEach(a => { const [f, v] = a.split(':'); ACT[f](v); }); draw(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) act(a); });
+addEventListener('message', e => { const g = e.data?.guide; if (g?.go) go(g.go); if (g?.act) act(g.act); }); new ResizeObserver(size).observe(document.querySelector('#m'));
+go('home');
+</script></body></html>

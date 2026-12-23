@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HyperDeck front panel</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--red:light-dark(#d3121f,#ff5a5f);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#1b1d20;border-radius:8px;padding:14px;display:grid;gap:12px}
+canvas{display:block;width:100%;height:auto;border-radius:5px;background:#000}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:5px;cursor:pointer;touch-action:manipulation;padding:4px;color:#eef1f2;background:#34393d;user-select:none;-webkit-user-select:none}
+button.g{background:#c9cdcf;color:#16191b}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#k-rec{background:#8f1d1d;color:#fff}#k-rec.on{background:#ff2a1f}#k-play.on{background:#fffbe6;color:#000}#k-stop{background:#123a63;color:#fff}#k-stop.on{background:#1c86ff}.on:not(#k-rec):not(#k-play):not(#k-stop){background:#3c6fb8;color:#fff}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:66px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{background:none;border:2px solid var(--ink);color:var(--ink);padding:0 12px}.row button.sel{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+</style></head><body><div id="w">
+<div id="dev"><canvas id="lcd" width="640" height="480" role="img" aria-label="Recorder screen"></canvas><div class="keys" id="keys"></div></div>
+<div id="say" aria-live="polite"></div>
+<div class="row" id="med" role="group" aria-label="Cards and drives"></div>
+<h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
+</div>
+<script src="models.js"></script><script src="menus.js"></script><script src="sim.js"></script>
+<script>{
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const M=HD_MODELS[location.hash.slice(1)]||HD_MODELS['4kpro'],S=new HyperSim(M),$=i=>document.getElementById(i),g=$('lcd').getContext('2d');
+const K=[['menu','MENU'],['dial:-1','◀ Dial'],['dial:1','Dial ▶'],['set','SET'],['prev','SKIP ◀','g'],['rec','REC'],['next','SKIP ▶','g'],['stop','STOP'],...(M.input?[['rew','REW','g'],['play','PLAY','g'],['ffwd','F FWD','g'],['input','INPUT','g']]:[['play','PLAY','g'],['search','SEARCH']]),...(M.input?[['search','SEARCH']]:[]),...(M.panel=='rack'?[['jog','JOG'],['stl','STL'],['scr','SCR']]:[]),...(M.speaker?[['spk','Speaker'],['rem','REM']]:[])];
+$('keys').innerHTML=K.map(k=>`<button id="k-${k[0].replace(':','')}" data-k="${k[0]}" class="${k[2]||''}">${k[1]}</button>`).join('');
+const T=$('task');T.innerHTML=HD_TASKS.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
+let task,done=0,last='',sent=0,seen='';
+function start(i){task=HD_TASKS[i];done=0;S.ev={};if(task.start=='low')S.low();S.t0={count:S.count,codec:S.val['rec.codec'],f:S.f};steps()}
+const steps=()=>{$('steps').innerHTML=task.steps.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.steps.length?'<li class="done">Done. Pick another task above.</li>':'')};
+function act(a){const [k,v]=a.split(':');if(k=='dial')S.dial(+v);else if(k=='hold')S.hold(v);else if(k=='in')S.insert(v);else if(k=='out')S.eject(v);else S.press(a);update(1)}
+const names={ssd1:'SSD 1',ssd2:'SSD 2',sd1:'SD 1',sd2:'SD 2',usb:'USB disk'};
+function media(){const h=Object.keys(names).filter(k=>S.slots[k]).map(k=>`<button data-m="${k}" class="${S.slots[k].on?'sel':''}" aria-pressed="${S.slots[k].on}">${names[k]}</button>`).join('');if(h!=seen){const f=document.activeElement?.dataset?.m;$('med').innerHTML=h;seen=h;if(f)$('med').querySelector(`[data-m=${f}]`)?.focus()}}
+function post(){const c={};for(const k in S)if(!['M','menus','items','t0','ev'].includes(k)&&typeof S[k]!='function')c[k]=S[k];parent.postMessage({sim:{state:JSON.parse(JSON.stringify(c)),h:document.getElementById('w').offsetHeight+30}},'*')}
+function update(force){S.draw(g);const L=S.lights();for(const k of K){const id=k[0].replace(':','');$('k-'+id).classList.toggle('on',!!L[k[0]])}if(S.say!=last){last=S.say;$('say').textContent=last}media();
+ while(done<task.steps.length&&task.steps[done][1](S)){done++;steps()}post()}
+// tap presses, a long press holds
+let held=0,tm=0;$('keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;held=0;clearTimeout(tm);const k=b.dataset.k;if(k=='rec'||k=='spk')tm=setTimeout(()=>{if(k=='rec'&&S.mode!='rec')return;held=1;act('hold:'+k)},550)});
+for(const n of ['pointerup','pointercancel','pointerleave'])$('keys').addEventListener(n,()=>clearTimeout(tm));$('keys').addEventListener('contextmenu',e=>e.preventDefault());
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(held){held=0;return}act(b.dataset.k)});
+$('med').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m)act((S.slots[m].on?'out:':'in:')+m)});
+$('lcd').addEventListener('wheel',e=>{if(!S.stack.length)return;e.preventDefault();act('dial:'+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener('keydown',e=>{if(e.target==T)return;const k={ArrowLeft:'dial:-1',ArrowRight:'dial:1',ArrowUp:'dial:-1',ArrowDown:'dial:1',Escape:'menu'}[e.key];if(k){e.preventDefault();act(k)}});
+T.onchange=()=>{start(+T.value);update(1)};
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update(1)}if(m.act)act(m.act)});
+start(0);update(1);document.fonts?.ready.then(()=>update(1));
+let p=performance.now(),still=0;setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const live=S.moving()||S.stack.length||S.vol>0||S.flash>0||Object.keys(S.check).length||S.view=='input';S.tick(dt);if(document.hidden)return;if(live||still<2){still=live?0:still+1;update()}},90);
+new ResizeObserver(post).observe($('w'));
+}</script></body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPio front panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#232628}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#e8ecee}[hidden]{display:none!important}
+main{max-width:640px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.f{background:#5a6477;border-radius:10px;padding:16px;display:grid;gap:16px;justify-items:center}
+.b{background:#232a36;border-radius:8px;padding:16px;display:grid;grid-template-columns:minmax(0,230px) auto;gap:14px 22px;align-items:center}
+canvas,.x{width:100%;aspect-ratio:214/156;display:block;border-radius:2px;background:#eaf3f8}.x{color:#14181c;padding:10px;display:grid;align-content:center;gap:3px;font-weight:600}.x small{font-weight:500;font-size:12.5px;line-height:1.3;color:#3b454d}
+.bar{height:26px;border-radius:2px;width:86%;margin:12px auto 0}.fl{animation:f 1s steps(1) infinite}@keyframes f{50%{opacity:.15}}
+.k{display:grid;grid-template-columns:repeat(2,68px);gap:10px 18px;justify-items:center;text-align:center;font-size:13px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #ffd257;outline-offset:2px}
+.k button{width:64px;height:50px;border-radius:5px;border:3px solid #3f485a;background:linear-gradient(#4a5264 68%,#d5d9df 68%);position:relative;padding:0 0 12px;font-size:17px}.k button:active{transform:translateY(1px)}
+.s{display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;align-items:flex-end}.g{display:grid;gap:5px;justify-items:center;font-size:13px;font-weight:600}
+.sl{width:84px;height:44px;border-radius:7px;background:#07090b;border:2px solid #aeb6c2;padding:3px;display:flex}.sl i{width:50%;border-radius:4px;background:linear-gradient(90deg,#50575b,#9aa3a7 45%,#50575b);transition:margin .12s}.sl.on i{margin-left:50%}.sl.red.on{background:#d2232a}
+.r{min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid #aeb6c2;background:#2b3342}.r.on{background:#e8ecee;color:#17191a}
+.l{display:inline-block;width:14px;height:14px;border-radius:50%;background:#3a3c40;border:1px solid #cfd6dc;vertical-align:-2px;margin-right:6px}.l.on{background:#ff5147}
+.m{margin:0;min-height:62px;padding:10px 12px;border-radius:8px;background:#2c3134;border:1px solid #454e52}
+label{display:grid;gap:4px;font-size:14px;color:#c4ced2}select{font:inherit;font-size:15px;color:#e8ecee;background:#24282b;border:1px solid #58626a;border-radius:8px;min-height:44px;padding:6px 8px;width:100%}
+@media(max-width:520px){.f{padding:12px 8px}.b{grid-template-columns:1fr;justify-items:center;padding:12px;width:100%}.d{width:200px}.bar{margin-top:8px}}
+</style></head><body><main>
+<div class="f"><div class="b"><div class="d"><canvas id="c" width="642" height="468" role="img"></canvas><div class="x" id="x"></div><div class="bar" id="bar"></div></div>
+<div class="k"><span>MENU</span><span>Up</span><button data-k="menu" aria-label="MENU">▪</button><button data-k="up" aria-label="Up">▲</button><span>ENTER</span><span>Down</span><button data-k="enter" aria-label="ENTER">▪</button><button data-k="down" aria-label="Down">▼</button></div></div>
+<button class="r" data-k="hold">Hold ENTER for 2 seconds</button>
+<div class="s"><div class="g">+48V MASTER<button class="sl red" data-k="p48"><i></i></button>OFF · ON</div><div class="g">Phantom power of the channel<button class="r" data-k="mic"></button></div><div class="g"><span><i class="l" id="l"></i>+48V lamp</span><span id="lt" style="min-width:70px;text-align:center"></span></div></div>
+<div class="s"><div class="g">Power B<button class="sl" data-k="B"><i></i></button>OFF · ON</div><div class="g">Power A<button class="sl" data-k="A"><i></i></button>OFF · ON</div></div></div>
+<p class="m" id="m" aria-live="polite"></p>
+<label>Show an error message<select id="e"></select></label>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i);let s=RPIO.fresh('r622');const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+$('e').innerHTML='<option value="none">No error</option>'+RPIO.ERR.map(e=>`<option value="${e.id}">${esc(e.lines[0]+' '+e.n)}</option>`).join('');$('e').onchange=e=>key('err:'+e.target.value);
+function draw(){const pl=RPIO.plain(s),er=RPIO.on(s)&&RPIO.error(s),home=s.scr=='home',it=RPIO.MENU[s.i];$('c').hidden=pl;$('x').hidden=!pl;
+ if(pl)$('x').innerHTML=home?er.lines.map((l,i)=>`<span>${esc((i?'':s.id)+l)}</span>`).join('')+'<small>Words from the manual. It has no picture of this screen.</small>':`<span>${it.n}</span><small>The manual has no picture of this screen.</small>`;else RPIO.lcd($('c').getContext('2d'),642,468,s);
+ $('c').setAttribute('aria-label','Display: '+(!RPIO.on(s)?'off':home?s.id:s.scr=='menu'?it.n:s.scr=='unit'?'Unit ID '+s.draft:s.scr=='done'?'DONE':'Press and hold ENTER to initialize'));
+ $('bar').style.background=RPIO.bar(s);$('bar').classList.toggle('fl',!!er&&er.bar=='red');$('bar').setAttribute('aria-label',er?er.bar:'green');
+ for(const[q,v]of[['p48',s.p48],['A',s.pA],['B',s.pB]]){const b=document.querySelector(`[data-k="${q}"]`);b.classList.toggle('on',!!v);b.setAttribute('aria-label',(q=='p48'?'+48V MASTER':'Power '+q)+(v?' on':' off'))}
+ const mb=document.querySelector('[data-k="mic"]');mb.textContent=s.mic?'On':'Off';mb.classList.toggle('on',!!s.mic);mb.setAttribute('aria-pressed',!!s.mic);const live=RPIO.on(s)&&s.mic;$('l').className='l'+(live?' on':'')+(live&&!s.p48?' fl':'');$('lt').textContent=live?s.p48?'Lit':'Flashing':'Dark';
+ $('e').value=er?er.id:'none';$('m').textContent=s.msg||(home&&er?`${er.n}. ${er.fix}`:({home:'The start screen shows the unit ID.',menu:it.what+' Press ENTER to open it.',unit:'Choose with the up and down keys. ENTER confirms, MENU goes back without a change.',init:'This erases your settings. Hold ENTER to go on. Any other key cancels.',done:'Ready.',value:it.what+(it.id=='fault'?' Red: only when the color indicator flashes red. Y&R: also when it is yellow.':'')+' In this copy, MENU goes back.'})[s.scr]);
+ parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+function key(a){if(a.startsWith('model-'))s.m=a.slice(6);else RPIO.key(s,a);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){RPIO.go(s,g.go);draw()}});addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HelixNet HXII-KB menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}#dev{background:#2b3a50;border-radius:8px;padding:12px;display:grid;gap:12px}
+#ks{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.k{display:grid;gap:6px;align-content:start}
+.s{background:#0b0d14;border-radius:8px;padding:5px}.s:has(.m){height:196px}canvas{display:block;width:100%;height:auto;background:#050608}
+.m{height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#8a6b00 #15130a;background:#1b180c}.m button{display:block;width:100%;min-height:0;padding:3px 7px;border-radius:0;background:none;color:#ffc000;font:600 15px/1.25 "Barlow Semi Condensed","Arial Narrow",sans-serif;text-align:left;border:1px solid transparent;overflow-wrap:anywhere}
+.m button.on{background:#ffc000;color:#1b180c}.m button.cur{border:1px dashed #ffc000}.m button.on.cur{border-color:#1b180c}.m p{margin:0;padding:4px 8px;color:#d9c98f;font-size:14px;line-height:1.3}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:6px;color:#eef1f2;background:#161d33;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #9fd0ff;outline-offset:2px}.m :focus-visible{outline-offset:-3px}
+.n{display:grid;grid-template-columns:44px 1fr 44px;gap:4px}.n button:not(.p){font-size:21px}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px}.f{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.c button,.f button{color:#160c0b;background:#c8736f}.c [data-a^=c],.f [data-a=shift]{background:#c79a4a}.c .on[data-a^=c],.f .on[data-a=shift]{background:#ffc63a}.c .on,.f .on{background:#ff7168;box-shadow:inset 0 0 0 3px #fff}.c .on[data-a^=c],.f .on[data-a=shift]{background:#ffc63a}
+.q{display:flex;flex-wrap:wrap;gap:8px}.q button{background:var(--soft);color:var(--ink);padding:8px 12px}.q button[aria-pressed=true]{background:#0b6b5c;color:#fff}#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px;overflow-wrap:anywhere}#say p{margin:0}#say p+p{margin-top:5px}#say .path{font-weight:600}#src{font-size:13px;color:var(--mut)}
+@media(min-width:760px){#ks{grid-template-columns:1fr 1fr}}@media(max-width:420px){body{padding:8px}#dev{padding:8px}.f{grid-template-columns:repeat(3,1fr)}.n{grid-template-columns:40px 1fr 40px}.s:has(.m){height:172px}}
+.c .off,.f .off{background:#aebac6}.f.v{grid-template-columns:1fr 1fr!important}</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev"><div id="ks"></div>
+<div class="f v"><button data-a="mic">Mic</button><button data-a="shift">Shift</button><button data-a="hset">HSet</button><button data-a="menu">Menu</button></div></div>
+<div class="q"><button data-a="tilt" aria-label="Tilt the displays">Tilt the displays</button></div>
+<div id="say" aria-live="polite"></div><small id="src"></small></div>
+<script src="screen.js"></script><script src="hxmenu.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+$('#ks').innerHTML=[0,1].map(i=>`<div class="k"><div class="s" id="s${i}"></div><div class="n"><button data-a="k${i}-" aria-label="Knob ${i+1}, turn left">&#8630;</button><button class="p" data-a="p${i}" id="p${i}">Push</button><button data-a="k${i}+" aria-label="Knob ${i+1}, turn right">&#8631;</button></div><div class="c">${i?'<button data-a="c1">Call</button><button data-a="t1">Talk</button>':'<button data-a="t0">Talk</button><button data-a="c0">Call</button>'}</div></div>`).join('');
+/* at: the picked line on each menu level. lev: the level on the left display; the right display shows the next one. val: chosen settings */
+const st={v:[.5,.5,.5,.5],mute:[],talk:[],call:[],mic:0,hs:0,shift:0,main:2,pgm:0,mm:0,tilt:0},val={};
+let menu=0,at=[0],lev=0,msg='',ov;
+const node=n=>{let l=HM,x=null;for(let i=0;i<n;i++){x=l?.[at[i]];l=x?.s}return x},four=c=>c.s?.map(x=>x.n)||c.o||c.a||c.i||['Press to edit','Save'],list=L=>L?four(node(L)):HM.map(x=>x.n),key=()=>at.slice(0,lev+1).join('.'),cur=()=>node(lev+1),pg=i=>i+(st.shift?2:0);
+/* value read from the settings: Shift Page and Unlatch on Shift change what the Shift key does here */
+const setv=(name,d)=>{let r=d;const f=(l,p)=>l.forEach((x,i)=>{const k=p.concat(i);if(x.n==name)r=val[k.join('.')]??x.d;if(x.s)f(x.s,k)});f(HM,[]);return r};
+function col(i){const L=lev+i,l=list(L),c=node(L),k=at.slice(0,L).join('.');return l.map((t,n)=>`<button data-l="${i}" data-n="${n}" class="${n===at[L]?'on ':''}${c?.o&&n===(val[k]??c.d)?'cur':''}" ${n===at[L]?'aria-current="true"':''}>${H(t)}</button>`).join('')}
+function draw(){for(let i=0;i<2;i++){const s=$('#s'+i);if(menu){let m=s.querySelector('.m');if(!m){s.innerHTML='<div class="m"></div>';m=s.firstChild;m.setAttribute('role','group')}m.setAttribute('aria-label',(i?'Right':'Left')+' display, menu level '+(lev+i+1));const h=col(i);if(m._h!=h){const fo=m.contains(document.activeElement)?document.activeElement.dataset.n:null;m.innerHTML=m._h=h;if(fo!=null)m.querySelector(`[data-n="${fo}"]`)?.focus({preventScroll:true})}const o=m.querySelector('.on');if(o)m.scrollTop=lim(m.scrollTop,o.offsetTop-m.offsetTop+o.offsetHeight-m.clientHeight,o.offsetTop-m.offsetTop);else m.scrollTop=0}
+  else{if(!s.querySelector('canvas'))s.innerHTML=`<canvas width="512" height="256" role="img"></canvas>`;const c=s.firstChild,n=pg(i);c.setAttribute('aria-label',`Display ${i+1}: ${HXN[n]}, ${st.mute[n]?'muted':'volume '+Math.round(st.v[n]*100)+' percent of the line'}`);hxScreen(c.getContext('2d'),512,256,st,i)}
+  $(`[data-a="t${i}"]`).classList.toggle('on',!!st.talk[pg(i)]);$(`[data-a="c${i}"]`).classList.toggle('on',!!st.call[pg(i)]);$('#p'+i).textContent=menu?(i?'Next':'Back'):'Push'}
+ for(const [a,k] of [['mic','mic'],['hset','hs'],['shift','shift']])$(`[data-a="${a}"]`).classList.toggle('on',!!st[k]);$('[data-a="menu"]').classList.toggle('on',!!menu);
+ let h=msg?`<p>${H(msg)}</p>`:'',src="Display as in Clear-Com's photos of the HXII-KB.";
+ if(menu){const c=cur(),a=node(1),pa=[];for(let j=1;j<=lev+1;j++)pa.push(node(j).n);h+=`<p class="path">${H(pa.join(' > '))}</p>`+(c.t?`<p>${H(c.t)}</p>`:c.s?'<p>The right display shows what is in it.</p>':'')+(c.o&&c.d!=null?`<p>Standard: ${H(c.o[c.d])}.</p>`:'')+(c.w?`<p>Note: ${H(c.w)}</p>`:'')+(c.x?`<p>The guide contradicts itself. ${H(c.x)}</p>`:'')+(a.opt?`<p>${H(a.opt)}</p>`:'');src=`The lines of this menu are on ${[].concat(c.p).length>1?'pages':'page'} ${[].concat(c.p).join(', ')} of the user guide. The guide shows no picture of this menu and does not say how many lines a display holds.`}
+ else if(!msg)h='<p>Normal view. Press Menu, tap Call or Talk, turn a knob for volume, push it to mute, or press Shift for the other two channels.</p>';
+ if($('#say').innerHTML!=h)$('#say').innerHTML=h;$('#src').textContent=src;
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:{...st,menu,path:menu?[list(lev)[at[lev]],at[lev+1]>=0?list(lev+1)[at[lev+1]]:'']:null}}},'*')}
+function pick(i,n){const L=lev+i,l=list(L).length;n=lim(n,0,l-1);if(n===at[L])return;at[L]=n;at.length=L+1}
+function next(){if(!(at[lev+1]>=0)){msg='Turn the right knob to a line first.';return}const c=cur(),n=at[lev+1],t=list(lev+1)[n];
+ if(c.s){lev++;return}
+ if(c.o){if(c.n=='Interlock'){msg='The guide does not describe the steps for this line.';return}val[key()]=n;msg=t+' is now the setting. A dotted line marks it.'}
+ else if(c.a)msg=c.m;else if(c.i)msg='The guide shows no picture of what follows here. '+(/^\[|Local|IP address/.test(t)?'On the station you choose or enter it with this knob.':'This line only shows information.');
+ else msg=t=='Save'?'The new text is stored.':'On the station: turn to a character, push, turn to change it, push again. Turn to Save and push when you are done.'}
+function knob(i,d){if(menu){const L=lev+i;pick(i,at[L]>=0?at[L]+d:0);return}const n=pg(i);st.v[n]=lim(st.v[n]+.1*d,0,1);msg=`Volume of ${HXN[n]} ${d>0?'up':'down'}.`}
+function push(i){if(menu){if(i)next();else if(lev){lev--;msg='One level back.'}else msg='This is the first level.';return}const n=pg(i);st.mute[n]=!st.mute[n];msg=`${HXN[n]} is ${st.mute[n]?'muted. A mute sign stands on the level line':'audible again at the volume it had'}.`}
+const mic=()=>{st.mic=st.talk.some(Boolean)?1:0};
+function act(a){msg='';const i=+a[1];
+ if(a=='menu'){menu^=1;if(menu){at=[0];lev=0;msg='Turn a knob to go through the list. Push the right knob for the next level or to set a value, and the left knob to go back.'}else msg='The menu is closed. On the station it also closes after 20 seconds without use.'}
+ else if(a=='mic'){st.mic^=1;msg='The microphone is '+(st.mic?'on.':'off.')}
+ else if(a=='hset'){st.hs^=1;msg=st.hs?'The headset is in use. The loudspeaker is silent and the gooseneck microphone is off.':'The gooseneck microphone and the loudspeaker are in use.'}
+ else if(a=='shift'){if(setv('Shift Page',0)==2)msg='The Shift key is switched off in the menu: the first two keysets are fixed.';else{st.shift^=1;let u='';if(setv('Unlatch on Shift',0)==0&&st.talk.some(Boolean)){st.talk=[];mic();u=' The Talk keys are off, as set in Unlatch on Shift.'}msg=`Now you control ${HXN[pg(0)]} and ${HXN[pg(1)]}. The small names show the other page.${u}`}}
+ else if(/^main[+-]$/.test(a)){st.main=lim(st.main+(a=='main+'?1:-1),0,4);msg=`Main volume: ${['low, the light is green','low to medium, the light is amber and green','medium, the light is amber','medium to high, the light is red and amber','high, the light is red'][st.main]}.`}
+ else if(a=='mm'){st.mm^=1;msg='The loudspeaker or headphone sound is '+(st.mm?'muted.':'on again.')}
+ else if(a=='tilt'){st.tilt=st.tilt==1?-1:st.tilt+1;msg=st.tilt?`The displays look ${st.tilt>0?'down':'up'} a little. The angle is an estimate from the photos.`:'The displays stand level with the panel.'}
+ else if(a[0]=='k')knob(i,a[2]=='+'?1:-1);else if(a[0]=='p')push(i);
+ else if(a[0]=='c'){const n=pg(i);st.call[n]=!st.call[n];msg=st.call[n]?`A call signal goes to everyone on ${HXN[n]}.`:`The call to ${HXN[n]} stops.`}
+ else if(a[0]=='t'){const n=pg(i);st.talk[n]=st.talk[n]?0:1;mic();msg=st.talk[n]?`You talk to ${HXN[n]}. Mic comes on by itself.`:`Talk to ${HXN[n]} is off.`}
+ draw()}
+function go(id){const p=String(id).split('.').map(Number);if(!HMAT(id))return;msg='';menu=1;at=p.slice();lev=Math.max(0,p.length-1);draw()}
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.a)act(d.a);else if(d.l){msg='';const i=+d.l,n=+d.n;if(i&&at[lev+1]===n)next();else{pick(i,n);if(i&&!cur().s)next()}draw()}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

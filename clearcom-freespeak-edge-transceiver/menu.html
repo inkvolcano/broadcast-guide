@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FreeSpeak Edge transceiver lights and Mode button</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--ac:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}h2{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+#fp{background:#252c35;border-radius:6px;padding:8px;user-select:none;-webkit-user-select:none}svg{display:block;width:100%;max-width:440px;height:auto;margin:auto;touch-action:manipulation}text{font:600 13px Barlow,system-ui,sans-serif;fill:#f1f4f4;text-anchor:middle;pointer-events:none}
+.k{cursor:pointer}.k:focus{outline:none}.k:focus-visible .h{stroke:#ffb3b6;stroke-width:3}.h{fill:transparent}
+#say{background:var(--soft);border-radius:4px;padding:8px 12px;min-height:84px}
+#ls{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}#ls button,.r button{font:500 15px/1.2 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;cursor:pointer;min-height:44px;padding:4px 10px;text-align:left}
+#ls button{display:flex;gap:8px;align-items:center}#ls [aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}#ls i{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid var(--mut)}#ls span{flex:1}
+.r{display:flex;flex-wrap:wrap;gap:6px}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><section><h2 id="h"></h2><div id="fp"></div></section><div id="say" aria-live="polite"></div>
+<div class="r" id="r"></div><section><h2>All light signals in the manual</h2><div id="ls"></div></section></div>
+<script src="states.js"></script>
+<script>
+const $=q=>document.querySelector(q),L=[...TS,{id:'ident',n:'Identify me',t:[YEL,WHT],hid:1,d:'LED 2 flashes in changing colours, so that you can find this transceiver between others. A short press on Mode ends it.'}],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,MIX=[WHT,RED,GRN,BLU,YEL,PUR];let cur='ready',msg='',phase=1,hold=0,held=null,n=0;
+const T=(t,x,y)=>`<text x="${x}" y="${y}">${t}</text>`;
+$('#h').textContent='Status lights and Mode button';
+$('#fp').innerHTML=`<svg viewBox="0 0 320 130"><circle id="pw" cx="70" cy="66" r="13" stroke="#12161a" stroke-width="4"/>${T('Power',70,112)}<g class="k" id="mode" tabindex="0" role="button" aria-label="Mode button"><circle cx="150" cy="60" r="23" fill="#12161a"/><circle cx="150" cy="60" r="19" fill="#3a4047"/><rect class="h" x="118" y="28" width="64" height="64" rx="8"/></g>${T('Mode',150,112)}<circle id="a" cx="222" cy="40" r="13" stroke="#12161a" stroke-width="4"/><circle id="b" cx="222" cy="78" r="13" stroke="#12161a" stroke-width="4"/>${T('LED 1',268,45)+T('LED 2',268,83)}</svg>`;
+$('#pw').setAttribute('fill',PUR);
+$('#r').innerHTML='<button data-a="next">Start-up, next step</button><button data-a="find">Hold Mode for 4 seconds</button><button data-a="hold">Hold Mode for 12 seconds</button><button data-a="alone">Start in standalone mode</button>';
+$('#ls').innerHTML=TS.map(x=>`<button data-s="${x.id}"><i style="background:${x.t[0]&&x.t[1]!=RED?x.t[0]:x.t[1]||x.t[0]}"></i><span>${x.n}</span></button>`).join('');
+const st=()=>L.find(x=>x.id==cur),H=()=>{let c=0;for(const h of HOLD)if(hold>=h[0])c=h;return c};
+function cols(){const x=st(),o=x.b?phase:1;let a=o?x.t[0]:x.u?x.u[0]:0,b=o?x.t[1]:x.u?x.u[1]:0;if(x.b2)b=phase?x.t[1]:0;if(cur=='ident')b=MIX[phase%MIX.length];if(held){const h=H();b=h?h[1]:0}return [a||0,b||0]}
+function draw(){const [a,b]=cols();$('#a').setAttribute('fill',a||'#3a4047');$('#b').setAttribute('fill',b||'#3a4047');for(const q of document.querySelectorAll('#ls button'))q.setAttribute('aria-pressed',q.dataset.s==cur);const s=msg||st().d;if($('#say').textContent!=s)$('#say').textContent=s;
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:{l1:a||null,l2:b||null,pw:1}}},'*')}
+if(!calm)setInterval(()=>{const x=st();if(!x.b&&!x.b2&&cur!='ident'||held)return;n++;const p=cur=='ident'?n>>2:x.b2?+[0,1,4,5].includes(n%16):x.b==2?+(n%2==0):x.b==3?+(n%8<4):+(n%4<2);if(p!=phase){phase=p;draw()}},125);
+function set(id,t){cur=id;msg=t||'';phase=1;n=0;draw()}
+function press(){if(held)return;hold=0;msg='Keep holding. LED 2 shows how long you have held the button.';const t=performance.now();held=setInterval(()=>{const o=H();hold=(performance.now()-t)/1000;const h=H();if(h!=o){msg=`More than ${h[0]} seconds: LED 2 is ${h[2]}. ${h[3]}`;draw()}},100);draw()}
+function up(){if(!held)return;clearInterval(held);held=null;const h=H();hold=0;if(!h)return cur=='ident'?set('ready','The choice is cleared.'):(msg='A press of less than 3 seconds only clears the choice.',draw());if(h[0]==12)set('boot','The transceiver restarts with its standard settings: network addresses from the network (DHCP), standard channels, and removed from the EHX configuration. This can take 5 minutes.');else if(h[0]==3)set('ident');else{msg=`You let go at ${h[2]}: nothing happens.`;draw()}}
+let auto,man=0;function act(a){clearTimeout(auto);if(!['mode','hold','find'].includes(a))up();if(['mode','hold','find'].includes(a)){if(held){up();return}press();auto=setTimeout(up,a=='hold'?12900:a=='find'?4200:400)}
+ else if(a=='alone')set(cur=='entered'?'alone':'entered');
+ else if(a=='next'){const q=['boot','noconn','ptp','ptpok','dfs','sync','ready'];set(q[(q.indexOf(cur)+1)%q.length])}
+ else if(L.some(x=>x.id==a))set(a)}
+const M=$('#mode');M.addEventListener('pointerdown',e=>{e.preventDefault();clearTimeout(auto);man=1;press()});addEventListener('pointerup',e=>{if(held&&man){man=0;up()}});addEventListener('pointercancel',()=>{man=0;up()});
+M.addEventListener('keydown',e=>{if(/^( |Enter)$/.test(e.key)){e.preventDefault();if(!e.repeat){clearTimeout(auto);press()}}});M.addEventListener('keyup',e=>{if(/^( |Enter)$/.test(e.key))up()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.s?act(b.dataset.s):act(b.dataset.a)});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null&&L.some(x=>x.id==g.go))act(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDX 100 Series menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&family=Share+Tech+Mono&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#vf{position:relative;max-width:560px;margin:0 auto;aspect-ratio:480/272;background:#000;border-radius:4px;overflow:hidden;container-type:inline-size;font-family:"Share Tech Mono","Courier New",monospace;color:#e6e6e6}
+#vf svg{position:absolute;inset:0;width:100%;height:100%}
+#l,#t,#lv{position:absolute;font-size:3.4cqw;line-height:3.34cqw;letter-spacing:.3em;white-space:pre;text-shadow:0 0 2px #000}#l{left:4.5%;width:77%;top:19%}#l button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:.5em;width:100%;box-sizing:border-box}#l button span:first-child{overflow:hidden}#l button:focus-visible{outline:2px solid #8fe3ee}#t{left:4.5%;top:54.5%;max-width:92%;overflow:hidden}#lv{left:32%;top:77.5%}
+#x{color:#eef1f0;min-height:3em}#x a{color:#8fe3ee}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.k.u{grid-template-columns:repeat(3,1fr)}
+.k button{min-height:46px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k button[aria-pressed=true]{background:#1573c4;border-color:#5fb0f5}
+.k button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}p{margin:10px 0 0;font-size:14px;color:#c6cccb}
+</style></head><body>
+<div id="vf" role="group" aria-label="Menu in the viewfinder"><svg viewBox="0 0 480 272" preserveAspectRatio="none" aria-hidden="true"></svg><div id="l"></div><div id="t"></div><div id="lv"></div></div>
+<p id="x" aria-live="polite"></p>
+<div class="k"><button data-a="up">Turn up</button><button data-a="press">Press rotary</button><button data-a="down">Turn down</button><button data-a="back">Back</button></div>
+<p>Show the lines of this user level (on the camera you choose Setup in the menu, and Serv 1 needs a PIN code):</p>
+<div class="k u"><button data-u="O">Operate</button><button data-u="S">Setup</button><button data-u="1">Serv 1</button></div>
+<p>Redrawn from the maker's pictures (application note AN-006, pages 3 to 5), with their test picture behind the text. "---" means that the start value is not in the texts read.</p>
+<script src="menus.js"></script><script>
+if(location.hash=='#ldx110'){const w=n=>n.kids?.forEach(k=>{if(LDX110[k.n]){const {opts,...o}=LDX110[k.n];Object.assign(k,o)}w(k)});w(LDXR)}
+{const $=i=>document.getElementById(i),val={},LV=['O','S','1'],W=5;
+{const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,X=[0,60,111,163,214,265,317,369,420,480],C=['#2e2e2e','#565656','#727018','#005757','#005c12','#580054','#5a0000','#0c0058','#2e2e2e'];
+ $('vf').querySelector('svg').innerHTML='<defs><linearGradient id="g"><stop offset="0"/><stop offset="1" stop-color="#6d6d6d"/></linearGradient></defs>'+C.map((c,i)=>R(X[i],0,X[i+1]-X[i]+.5,159,c)).join('')+R(0,159,60,23,'#007070')+R(60,159,51,23,'#000d20')+R(111,159,309,23,'#575757')+R(420,159,60,23,'#160070')+R(0,182,60,23,'#727018')+R(60,182,51,23,'#1c0030')+R(111,182,309,23,'url(#g)')+R(420,182,60,23,'#700000')+R(0,205,60,67,'#101010')+R(137,205,103,67,'#727272')+R(420,205,60,67,'#101010')}
+let st='off',cur=LDXR,i=0,lv='O',pick=null,msg='';
+const ok=n=>LV.indexOf(n.lv)<=LV.indexOf(lv)||(n.kids||[]).some(ok);
+val[LDXF('Configuration > Security > Max Local Lvl')]='Setup';
+const ro=x=>x.v[0]=='?',kind=x=>{if(!x.v)return {};let m=x.v.match(/^(-?[\d.]+)\.\.(-?[\d.]+)(?: \((-?[\d.]+)\))?$/);if(m)return {r:[+m[1],+m[2]],d:m[3],s:/\d\.\d/.test(x.v)?.1:0};if(x.v=='Exec')return {x:1};return ro(x)?{}:{l:x.v.split(', ')}};
+const UL=x=>x.n=='User Level',get=x=>UL(x)?LDXL[lv]:val[x.id]??kind(x).d??(x.v=='Exec'?'Exec':'---');
+/* a node with values and extra settings opens its settings; the value itself is set on its own line */
+const rows=()=>[...(cur==LDXR?[{n:'Menu Off',act:'off'}]:[{n:'Top',act:'top'},{n:'Previous',act:'back'}]),...(cur.v&&cur.kids?[{...cur,kids:null,self:1}]:[]),...(cur.kids||[]).filter(ok)];
+const home=()=>cur==LDXR?0:Math.min(2,rows().length-1);
+function line(a,b,on,f){const e=document.createElement('button'),x=document.createElement('span'),y=document.createElement('span');x.textContent=(on?'>':' ')+a;y.textContent=b;e.append(x,y);e.setAttribute('aria-label',a+' '+b);e.onclick=f;return e}
+const tail=x=>x.act?(x.act=='off'?'Exec':''):x.kids||x.v=='>'?'>>':x.n=='PIN Code'?'':get(x);
+const where=x=>!x.p?'':' Page '+x.p.join(', ')+'.';
+function draw(){$('l').replaceChildren();$('t').textContent=$('lv').textContent='';$('t').style.top='';$('l').style.top='19%';
+ if(st=='open'){$('lv').textContent=LDXL[lv];
+  if(pick){const k=kind(pick.x),L=k.l;if(L){const n=pick.j,s=Math.max(0,Math.min(n-2,L.length-W));$('t').textContent=' '+pick.x.n;$('t').style.top='31%';L.slice(s,s+W).forEach((o,j)=>{const b=line('','',false,()=>{if(s+j==pick.j)act('press');else{pick.j=s+j;draw()}});b.lastChild.textContent=(s+j==n?'>':'')+o;b.setAttribute('aria-label',o);$('l').append(b)})}else{$('t').textContent=' '+pick.x.n;$('t').style.top='31%';$('l').append(line('','>'+pick.j,false,()=>act('press')))}}
+  else{const R=rows();i=Math.min(i,R.length-1);const s=win;$('t').textContent=cur.n;R.slice(s,s+W).forEach((x,j)=>$('l').append(line(x.n,tail(x),s+j==i,()=>{if(s+j==i)act('press');else{i=s+j;msg='';draw()}})));const x=R[i];if(!msg)$('x').textContent=x.act?'':x.what+(x.x?' Listed in the guide; no source shows this line on the screen.':'')+where(x)}}
+ else $('l').append(line(st=='armed'?'Menu Off':'','',st=='armed',()=>act('press')));
+ if(st!='open'&&!msg)$('x').textContent=st=='armed'?'Press the rotary again to open the menu.':'The menu is off. Press the rotary.';else if(pick&&!msg)$('x').textContent='Turn to choose, press to confirm.'+(kind(pick.x).l?'':' The maker\'s pictures show this step only for a list, not for a number.');
+ if(msg)$('x').textContent=msg;
+ document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u==lv));
+ parent.postMessage({sim:{h:document.body.scrollHeight+4}},'*')}
+let win=0;const fit=()=>{if(i<win)win=i;if(i>win+W-1)win=i-W+1};
+const enter=n=>{cur=n;i=win=home()};
+function act(a){if(a=='menu')a='press';msg='';
+ if(st!='open'){if(a=='press'){if(st=='armed'){st='open';enter(LDXR)}else st='armed'}else if(a=='back')st='off';return draw()}
+ if(pick){const k=kind(pick.x);if(a=='up'||a=='down'){const d=a=='up'?-1:1;if(k.l)pick.j=Math.max(0,Math.min(k.l.length-1,pick.j+d));else pick.j=Math.max(k.r[0],Math.min(k.r[1],+(pick.j+d*(k.s||Math.max(1,Math.round((k.r[1]-k.r[0])/200)))).toFixed(k.s?1:0)))}
+  else if(a=='press'){const v=k.l?k.l[pick.j]:pick.j;if(UL(pick.x)){lv=v=='Setup'?'S':'O'}else val[pick.x.id]=v;const id=pick.x.id;pick=null;i=Math.max(0,rows().findIndex(r=>r.id==id));win=Math.min(win,i);fit()}else pick=null;return draw()}
+ const R=rows(),x=R[i];
+ if(a=='up'||a=='down'){i=Math.max(0,Math.min(R.length-1,i+(a=='up'?-1:1)));fit()}
+ else if(a=='press'){if(x.act=='off')st='off';else if(x.act=='top')enter(LDXR);else if(x.act=='back')return act('back');else if(x.kids)enter(x);else{const k=kind(x);
+  if(k.x)msg=x.n+': on the camera this carries out the action.';else if(k.l||k.r){const v=get(x);pick={x,j:k.l?Math.max(0,k.l.indexOf(v)):v=='---'?k.r[0]:+v}}else msg=x.v=='>'?'This opens another level. No source read here shows it.':ro(x)?'Read only. This practice menu does not invent a reading.':'The texts read do not give the choices of '+x.n+'.'}}
+ else if(a=='back'){if(cur.up){const c=cur;enter(cur.up);i=rows().findIndex(r=>r.id==c.id);win=Math.min(home(),i);fit()}else st='off'}
+ draw()}
+function go(g){let f=null;const w=n=>(n.kids||[]).forEach(k=>{if(k.id==g)f=k;w(k)});w(LDXR);if(!f)return;msg='';pick=null;st='open';while(!ok(f))lv=LV[LV.indexOf(lv)+1];if(f.lv&&LV.indexOf(f.lv)>LV.indexOf(lv))lv=f.lv;enter(f.kids?f:f.up);const j=rows().findIndex(r=>r.id==g);if(j>=0)i=j;fit();draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{lv=b.dataset.u;pick=null;while(cur.up&&!ok(cur))cur=cur.up;enter(cur);msg='';draw()});
+addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',Escape:'back',Backspace:'back'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.go!=null)go(g.go);if(g.act)act(g.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);st='open';enter(LDXR);draw()}
+</script></body></html>

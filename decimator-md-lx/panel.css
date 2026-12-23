@@ -1,0 +1,8 @@
+/* Signal helper of the MD-LX, used in menu.html with sim.css */
+h2:first-child{margin-top:0}.modes{display:grid;gap:8px}.modes button{display:grid;grid-template-columns:26px 1fr;gap:10px;text-align:left;align-items:center}
+.modes button,.seg button{min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:var(--ink);font:600 15px/1.2 Barlow,system-ui,sans-serif;cursor:pointer;padding:8px 10px}
+.modes b{font-size:18px;text-align:center}[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lab{font-weight:600;margin:0 0 -8px}
+#what{margin:0;color:var(--mut)}#draw{display:block;width:100%;height:auto}#draw .b{fill:var(--soft);stroke:var(--line)}#draw .on{stroke:var(--ink);stroke-width:1.5}
+#draw text{font:600 11px Barlow,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#draw path{fill:none;stroke-width:3}#draw .h{stroke:light-dark(#0b7a75,#4fd1c5)}#draw .s{stroke:light-dark(#b45309,#f6ad55)}#draw .th{fill:light-dark(#0b7a75,#4fd1c5)}#draw .ts{fill:light-dark(#b45309,#f6ad55)}

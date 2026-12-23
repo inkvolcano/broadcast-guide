@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AK-UC3300 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;color:#111;background:transparent}
+#vf{background:#1c2427;color:#f4f7f7;border-radius:8px;padding:14px 16px;font:500 15px/1.65 ui-monospace,Menlo,Consolas,monospace;min-height:356px}
+#vf h1{font:inherit;margin:0 0 8px}#vf ol{list-style:none;margin:0;padding:0}
+#vf li{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:4px;cursor:pointer}#vf li span:last-child{text-align:right;overflow-wrap:anywhere;max-width:190px}
+#vf .fl{animation:f 1s steps(2) infinite}@keyframes f{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){#vf .fl{animation:none;text-decoration:underline}}
+#off{color:#aebabd}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#fff;color:#111;cursor:pointer}
+.k button:focus-visible,#vf:focus-visible{outline:3px solid #0a6f73;outline-offset:2px}#say{margin:0;min-height:2.8em}
+@media(prefers-color-scheme:dark){body{color:#eef2f2}.k button{background:#22292b;color:#eef2f2}}
+body{background:#26282b;color:#eef2f2;padding-bottom:10px}#say{padding:0 12px}#vf{border-radius:0}.k{padding:0 10px}
+</style></head><body>
+<div id="vf" tabindex="0" aria-label="Viewfinder menu"></div>
+<div class="k"><button data-a="menu">MENU</button><button data-a="up">Turn SELECT up</button><button data-a="down">Turn SELECT down</button><button data-a="press">Press SELECT</button></div>
+<p id="say" aria-live="polite"></p>
+<script src="menus.js"></script>
+<script>
+/* Simulator of the camera menu: MENU opens and closes, SELECT turns and presses (manual p. 36). */
+const M=window.UC3300_MENUS,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),ROWS=10;
+let on=false,path=[],cur=[0],edit=null;const val=new Map;
+const num=s=>parseFloat(s.replace('−','-').replace('+',''));
+/* options: "A, B, C" or "a…b" with an optional "(x step)" */
+function opts(it){if(it.vals)return it.vals;const o=it.v||it.opts||'';const r=o.match(/^([^,…]+)…([^,(]+)(?:\((\d*\.?\d+)[^)]*step\))?$/);
+ if(r){const a=num(r[1]),b=num(r[2]),dec=Math.max(...[r[1],r[2],r[3]||''].map(x=>(x.match(/\.(\d+)/)||['',''])[1].length)),unit=r[2].trim().replace(/^[−+-]?[\d.]+/,''),st=+r[3]||(dec?10**-dec:1);
+  if(isNaN(a)||isNaN(b))return it.vals=[];const plus=/\+/.test(r[2]);return it.vals=Array.from({length:Math.min(20001,Math.round((b-a)/st)+1)},(_,i)=>{const v=a+i*st;return (v<0?'−':plus&&v>0?'+':'')+Math.abs(v).toFixed(dec)+unit})}
+ return it.vals=o&&!it.info?o.split(/, (?![^(]*\))/):[]}
+const get=it=>val.get(it)??it.d0??it.def??'';
+function rows(){if(!path.length)return M.map(m=>({n:m.n,m}));const m=M[path[0]];
+ if(path.length==1)return [...m.subs.filter(s=>!s.n).flatMap(s=>s.items.map(it=>({n:it.n,it}))),...m.subs.filter(s=>s.n).map(s=>({n:s.n,s}))];
+ return path[1].items.map(it=>({n:it.n,it}))}
+const title=()=>!path.length?'MAIN MENU':path.length==1?M[path[0]].n:path[1].n;
+function draw(){const R=rows(),c=cur.at(-1),a=Math.floor(c/ROWS)*ROWS;let say='';
+ if(!on){$('#vf').innerHTML='<p id="off">Normal picture. Press MENU to open the menu.</p>'}
+ else{$('#vf').innerHTML=`<h1>${esc(title())}</h1><ol>${R.slice(a,a+ROWS).map((r,i)=>`<li data-i="${a+i}"><span>${a+i==c?'→':''}</span><span>${esc(r.n)}</span><span class="${edit!=null&&a+i==c?'fl':''}">${r.it?esc(edit!=null&&a+i==c?opts(r.it)[edit]:get(r.it)):''}</span></li>`).join('')}</ol>`;
+  const r=R[c];say=r?.it?r.it.what+(r.it.warn?' '+r.it.warn:''):r?.m?r.m.what:'';if(edit!=null)say='The value flashes. Turn SELECT to change it, press to confirm.'}
+ $('#say').textContent=say;
+ parent.postMessage({sim:{h:document.documentElement.offsetHeight+4,state:{on,title:title(),lines:R.slice(a,a+ROWS).map((r,i)=>[a+i==c,r.n,r.it?get(r.it):''])}}},'*')}
+function act(a){
+ if(a=='menu'){if(on&&edit!=null)press();on=!on;if(on){path=[];cur=[0]}edit=null}
+ else if(!on)return draw();
+ else if(a=='press')press();
+ else{const d=a=='up'?-1:1,R=rows();if(edit!=null){const n=opts(R[cur.at(-1)].it).length;edit=Math.max(0,Math.min(n-1,edit+d))}else cur[cur.length-1]=Math.max(0,Math.min(R.length-1,cur.at(-1)+d))}
+ draw()}
+function press(){const r=rows()[cur.at(-1)];if(!r)return;if(r.m){path=[M.indexOf(r.m)];cur.push(0);if(!rows().length){path=[];cur.pop()}}else if(r.s){path.push(r.s);cur.push(0)}
+ else{const o=opts(r.it);if(!o.length)return;if(edit==null)edit=Math.max(0,o.indexOf(get(r.it)));else{val.set(r.it,o[edit]);edit=null}}}
+function go(s){const [t,b,i]=s.split('.').map(Number),m=M[t],sub=m.subs[b];on=true;edit=null;
+ if(sub.n){path=[t];cur=[t,rows().findIndex(r=>r.s==sub),i];path=[t,sub]}else{path=[t];cur=[t,rows().findIndex(r=>r.it==sub.items[i])]}draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),l=e.target.closest('li');if(b)act(b.dataset.a);else if(l&&edit==null){cur[cur.length-1]=+l.dataset.i;act('press')}});
+$('#vf').addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',Enter:'press',Escape:'menu'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);act('menu');
+</script></body></html>

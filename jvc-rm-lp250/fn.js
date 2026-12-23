@@ -1,0 +1,21 @@
+/* What each control of the RM-LP250S and RM-LP250M does. Manual pages 12 to 15. lpFn(state, control) gives [name, text, page]. */
+const KF=[[['WB Paint: Red','Sets the amount of red in the white balance.'],['WB Paint: Blue','Sets the amount of blue in the white balance.'],['WB Mode','Chooses the white balance mode of the camera.'],['WB One Push','Press and hold the knob to measure the white balance once.'],['Full Auto','Switches full automatic on the camera on or off.'],['Gain Mode','Chooses the gain mode.'],['Shutter Mode','Chooses the shutter mode.'],['Shutter Speed','Sets the shutter speed.']],
+ [['Focus','Focuses the lens, if the lens supports it.'],['Focus One Push','Starts one automatic focus.'],['Focus Mode','Chooses the focus mode.'],['Detail','Sets how sharp edges look.'],['Iris Mode','Chooses automatic or manual iris.'],['Iris','Sets the iris.'],['Iris One Push','Starts one automatic iris.'],['AE Level','Sets the brightness that automatic exposure aims for.']]];
+const lpFn=(s,k)=>{const m=s.model=='m',p=m?14:12,p2=m?15:13,i=+k.slice(1);
+ if(/^K/.test(k))return [KF[s.menu][i-1][0]+' ('+k+')',KF[s.menu][i-1][1],p];
+ if(/^C/.test(k))return ['Button '+i,'Works as User Switch '+i+' of the camera. Hold the upper edge of PREVIEW to see the actions of these eight buttons on the main display.',p];
+ const T={M1:['Menu: WB/Sh','The main display and its eight knobs now set white balance, gain and shutter.',p],M2:['Menu: Lens','The main display and its eight knobs now set focus, iris, detail and AE level.',p],M3:['Full Auto','Switches full automatic on or off.',p],
+  M4:s.shift?['Character Mix','Shows or hides the camera text on the SDI 2 output. You can change it to HDMI or video.',p]:m?['Cam 1','The controller now works camera 1.',p]:['User Switch 1','Presses USER 1 on the camera.',p],
+  M5:s.shift?['Menu and status','Press an edge. Up: menu on or off. Down: status on or off. Left: cancel. Right: set.',p]:m?['Cam 2','The controller now works camera 2.',p]:['User Switch 2','Presses USER 2 on the camera.',p],
+  M6:s.shift?['Menu navigation','Press an edge to move up, down, left or right in the camera menu.',p]:m?['Cam 3','The controller now works camera 3.',p]:['User Switch 3','Presses USER 3 on the camera.',p],
+  M7:['Shift',s.shift?'Shift is on. Several buttons have their second function.':'Shift is off.',p2],M8:['Connection status','Shows if the camera is connected. The button does nothing.',p2],
+  B7:['Record','Starts recording on the camera.',p],B8:['Stream','Starts streaming on the camera.',p],
+  B9:s.shift&&!m?['Iris Range: reset points','First step when you match the joystick to the lens.',13]:['Active Panel','When this is on, the controls on the panel do not respond.',p2],
+  B10:s.shift&&!m?['Iris Range: open','Move the joystick to fully open, then press this.',13]:['Iris One Push','Starts one automatic iris.',p2],
+  B11:s.shift&&!m?['Iris Range: closed','Move the joystick to fully closed, then press this.',13]:['Iris Mode','Red is automatic. Green is manual.',p2],
+  B13:s.shift?['Tally','Switches the tally lamp of the camera on or off.',p2]:['Preview button','Hold the lower edge to switch the preview contact on the EXT I/O connector. Hold the upper edge to see the actions of the eight small buttons.',p2],
+  BLK:['Master Black','Turn it to set the master black of the camera.',p],pad:['Rubber pad','Press the upper edge to zoom in, the lower edge to zoom out. The lens must support it.',p],
+  ctl:m?['Iris wheel','Sets the iris. The LED bar shows the value.',15]:['Joystick','Push it to set the iris. The LED bar shows the value. The button on top switches the preview contact.',13],led:['LED bar','Shows the iris value.',p2],
+  id:['Camera display',m?'Shows CAMERA 1, 2 or 3.':'Shows the camera number that you set with the selector on the back.',p],tally:['Tally bar','White by default, red when the camera has tally.',p],main:['Main display','Eight tiles for the eight knobs below it.',p],
+  rec:['Record and stream display','Shows the state of recording and streaming.',p],blk:['Master Black display','Shows the master black value.',p],iris:['Iris display','Shows the iris value.',p2]};
+ return T[k]||T[k.replace(/^d/,'M')]||T.B9};

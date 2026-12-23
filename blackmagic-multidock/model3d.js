@@ -1,0 +1,40 @@
+/* 3D models of the two MultiDock units */
+const MD_BUILD=m=>k=>{
+ const s=11/1324,b=BM(k,s),T=THREE,W=1324,{H,L}=m,u=1324/482.6,io=b.io(u),P=b.map(0,0,W,H),root=k.group(null,0,0,0),bulge=7,X0=68,X1=1255;
+ const F=k.group(k.face(root,'left',0,0,0),0,0,L/2*s),R=k.group(k.face(root,'right',0,0,0),0,0,L/2*s),bx0=m.rx[0],bw=W-2*bx0;
+ /* hollow behind the front, so that the slots have depth */{const D=194,h=H-3,bm=b.body(m.rc),z=(L/2-8-D/2)*s;k.put(root,k.box(bw*s,h*s,(L-8-D)*s,bm),0,0,-(4+D/2)*s);for(const e of [-1,1]){k.put(root,k.box(bw*s,2*s,D*s,bm),0,e*(h/2-1)*s,z);k.put(root,k.box(2*s,h*s,D*s,bm),e*(bw/2-1)*s,0,z)}}
+ b.rack(F,P,W,H,[17,105],m.fc,{d:9,z:-11,cut:MD_BAYS.map(x=>[x+8,27,x+239,94])});
+ /* domed panel with four real openings */
+ const open=MD_BAYS.map(x=>b.rr(x+5,24,x+242,97,3));k.put(F,b.skin({W,H,bulge,d:9,off:0,c:m.fc,out:{y1:.5,y2:H-.5,L:()=>X0,R:()=>X1},holes:open}),0,0,bulge*s);
+ MD_BAYS.forEach((x,i)=>{const n=i+1,g=new T.Group,cx=x+123.500,cy=60.500,fm=k.mat('#626c70',{roughness:.5,envMapIntensity:.35}).clone();
+  const fr=k.frame(247*s,83*s,7*s,6.500*s,6*s,fm);k.put(g,fr,0,0,-3.500*s);
+  /* plate with the slot for the drive and the two finger openings */
+  const sh=k.shape([[-117.5,-35],[117.5,-35],[117.5,35],[-117.5,35]].map(p=>p.map(v=>v*s))),h=new T.Path,Y=v=>(cy-v)*s,X=v=>(v-226)*s,pt=[[126,79],[186,79],[193,88.500],[259,88.500],[266,79],[325,79],[325,42],[266,42],[259,33],[193,33],[186,42],[126,42]];pt.forEach(([a,c],j)=>j?h.lineTo(X(a),Y(c)):h.moveTo(X(a),Y(c)));h.closePath();sh.holes.push(h);
+  k.put(g,k.ext(sh,3*s,b.body('#24282a'),0),0,0,-2.500*s);
+  /* inside of the bay */
+  const bl=b.black();k.put(g,k.box(212*s,62*s,2*s,bl),0,0,-190*s);for(const y of [-31,31])k.put(g,k.box(212*s,1.500*s,188*s,bl),0,y*s,-97*s);for(const xx of [-106,106])k.put(g,k.box(1.500*s,62*s,188*s,bl),xx*s,0,-97*s);
+  for(const xx of [-97,-60,60,97])k.put(g,k.box(6*s,2*s,170*s,b.body('#0e1011')),xx*s,-17.500*s,-90*s);
+  /* 2.5 inch drive, 69.85 mm wide and 9.5 mm high */
+  const d=new T.Group,dl=(i%2?100:100.3)*u,dw=69.85*u,dh=9.5*u;k.put(d,k.box(dw*s,dh*s*.64,dl*s,k.mat('#6f7476',{metalness:.35,roughness:.4,envMapIntensity:.5})),0,-dh*.18*s,-dl/2*s);k.put(d,k.box((dw-2)*s,dh*s*.34,(dl-1)*s,k.mat('#696e70',{metalness:.35,roughness:.4,envMapIntensity:.5})),0,dh*.33*s,-(dl+1)/2*s);k.put(g,d,-4*s,-.5*s,1*s);
+  b.put(F,g,P(cx,cy),bulge+3);k.part('bay'+n,g,{zoom:4});
+  const p=st=>{d.visible=st?.dr?!!st.dr[i]:i!=1;fm.color.set(st?.led?.[i]?'#ff3b45':'#626c70').convertSRGBToLinear();fm.emissive?.set(st?.led?.[i]?'#c21822':'#000').convertSRGBToLinear()};p();k.screens.push(p)});
+ {const g=new T.Group,c=k.mesh(new T.CircleGeometry(2.900*s,20),new T.MeshBasicMaterial({color:'#ffffff'}));c.castShadow=false;g.add(k.mesh(b.lathe([[4,0],[4,.6],[3,.6]],22),b.body('#17191a')));k.put(g,c,0,0,.5*s);const z=b.domeZ(H,bulge);b.put(F,g,P(1227.5,109),bulge+z(109)+.6);g.rotation.x=.42;k.part('pwr',g,{zoom:3})}
+ /* rear, seen from behind */
+ const at=(o,x,y,i,z=.3,p={})=>{b.put(R,o,P(x,y),z);if(i)k.part(i,o,{zoom:3.6,...p});return o},ink=m.tb?'#f0f2f2':'#b4b9bb',tx=(t,x,y,h,o={})=>b.text(R,t,P(x,y),h,{c:ink,...o}),ln=(p,t=1.3)=>b.line(R,P,p,ink,t);
+ at(b.iecf(m.iec[2],m.iec[3],1),m.iec[0],m.iec[1],'power');
+ if(m.tb){tx('POWER',m.iec[0],11,6.500);m.tb.forEach(([x,y],i)=>{at(b.tbolt(),x,y,'tb'+(i+1),.3,{zoom:3});const g=k.shape([[1.5,5.5],[-3,-.6],[-.4,-.4],[-2.2,-5.5],[3,.9],[.3,.7]].reverse().map(p=>p.map(v=>v*1.1*s))),q=new T.Mesh(new T.ShapeGeometry(g),new T.MeshBasicMaterial({color:ink,side:T.DoubleSide}));b.put(R,q,P(x,y+20),.6)})}
+ else{const badge=(t,x,y,w,hh)=>{const o=new T.Group,c=document.createElement('canvas');c.width=w*8;c.height=hh*8;const q=c.getContext('2d');q.scale(8,8);q.strokeStyle=q.fillStyle='#c0c5c7';q.lineWidth=1.2;const rr=(a,e,f,g2,r)=>{q.beginPath();q.moveTo(a+r,e);q.arcTo(a+f,e,a+f,e+g2,r);q.arcTo(a+f,e+g2,a,e+g2,r);q.arcTo(a,e+g2,a,e,r);q.arcTo(a,e,a+f,e,r);q.closePath()};
+   q.textAlign='center';q.textBaseline='middle';
+   if(t=='A'||t=='B'){rr(.8,.8,w-1.6,hh-1.6,2.200);q.stroke();q.save();rr(.8,.8,w-1.6,hh-1.6,2.200);q.clip();q.fillRect(0,0,16,hh);q.restore();q.fillStyle='#26292b';q.font='700 10px "Barlow Semi Condensed"';q.fillText(t,8.400,hh/2+.6);q.fillStyle='#c0c5c7';q.font='italic 700 10px "Barlow Semi Condensed"';q.fillText('SS',24,hh/2+.6);q.lineWidth=1;q.beginPath();q.moveTo(30.500,hh/2);q.lineTo(45,hh/2);q.moveTo(34,hh/2);q.lineTo(37,3.200);q.lineTo(40,3.200);q.moveTo(36,hh/2);q.lineTo(39,hh-3.200);q.lineTo(42,hh-3.200);q.stroke();q.beginPath();q.moveTo(44.500,hh/2-1.800);q.lineTo(48,hh/2);q.lineTo(44.500,hh/2+1.800);q.fill();q.beginPath();q.arc(31,hh/2,1.700,0,7);q.fill();q.fillRect(40,1.900,2.600,2.600);q.beginPath();q.arc(42.500,hh-3.200,1.400,0,7);q.fill()}
+   else{q.fillStyle='#292c2e';q.fillRect(0,0,w,hh);q.fillStyle='#c0c5c7';rr(.8,.8,w-1.6,hh-1.6,2.500);q.stroke();const a=t=='2'?0:w/2;q.save();rr(.8,.8,w-1.6,hh-1.6,2.500);q.clip();q.fillRect(a,0,w/2,hh);q.fillStyle='#292c2e';for(const i of [.25,.5,.75])q.fillRect(a+w/2*i-.7+(t=='2'?.4:-.4),2.500,1.500,hh-5);q.restore();q.fillStyle='#c0c5c7';q.font='700 13px "Barlow Semi Condensed"';q.fillText(t,t=='2'?w*.75:w*.25,hh/2+.8)}
+   const tt=new T.CanvasTexture(c);tt.encoding=T.sRGBEncoding;tt.anisotropy=8;const me=new T.Mesh(new T.PlaneGeometry(w*s,hh*s),new T.MeshBasicMaterial({map:tt,transparent:true,toneMapped:false,depthWrite:false}));o.add(me);b.put(R,o,P(x,y),.9)};
+  m.usb.forEach(([x,y],i)=>{at(io.usbc(),x,y,'usb'+'ab'[i],.3,{zoom:3});tx('USB-C',x-6,78.500,6.800);const g=k.rbox(9*s,8.600*s,.1*s,1.600*s,k.mat('#b4b9bb',{roughness:.8,envMapIntensity:.2}),0);b.put(R,g,P(x+12,78.500),.2);b.text(R,'AB'[i],P(x+12,78.500),6.500,{c:'#1f2224',w:700,z:.9})});
+  {const [x,y]=m.sw,g=new T.Group;g.add(k.rbox(20*s,14*s,.5*s,1*s,b.body('#0b0c0d'),0));const lv=new T.Group;lv.add(k.box(10*s,12*s,5*s,b.body('#33383a')));for(const i of [-3,-1,1,3])k.put(lv,k.box(.9*s,12*s,1*s,b.body('#121415')),i*s,0,2.700*s);k.put(g,lv,4.500*s,0,2.500*s);at(g,x,y,'sw',.3,{zoom:3});tx('2',295,78.500,6.800);tx('4',311,78.500,6.800);const p=st=>lv.position.x=(st?.sw==2?-4.500:4.500)*s;p();k.screens.push(p)}
+  const plan=(id,x0,x1,mid,t,A,B,bays,wires)=>{const n0=R.children.length,box=[[x0,34],[mid-17,34]],e=[[mid+17,34],[x1,34],[x1,111],[x0,111],[x0,34]];ln(box);ln(e);badge(t,mid,34,32,22);badge('A',A,52,52,13);badge('B',B,52,52,13);
+   for(const c of bays){ln([[c-22.500,86],[c+22.500,86],[c+22.500,103],[c-22.500,103],[c-22.500,86]],1);ln([[c-18.500,90.500],[c-8,90.500],[c-8,88.500],[c+8,88.500],[c+8,90.500],[c+18.500,90.500],[c+18.500,98.500],[c+8,98.500],[c+8,100.500],[c-8,100.500],[c-8,98.500],[c-18.500,98.500],[c-18.500,90.500]],.9)}
+   for(const [a,y,c] of wires){ln([[a,62],[a,y],[c,y],[c,83]],1);for(const [x,yy,d] of [[a,61,1],[c,84.500,-1]]){const q=new T.Mesh(new T.ShapeGeometry(k.shape([[-2*s,-1.700*s*d],[2*s,-1.700*s*d],[0,2*s*d]].sort(()=>0))),new T.MeshBasicMaterial({color:ink,side:T.DoubleSide}));b.put(R,q,P(x,yy),.7)}}
+   const g=new T.Group;for(const c of R.children.slice(n0))g.add(c);const c=k.box((x1-x0)*s,77*s,.2*s,b.body(m.rc));b.put(g,c,P((x0+x1)/2,72.500),-.05);const [px,py]=P((x0+x1)/2,72.500),h=new T.Group;h.position.set(px,py,0);for(const c of [...g.children]){c.position.x-=px;c.position.y-=py;h.add(c)}R.add(h);k.part(id,h,{zoom:5})};
+  plan('plan2',328,550,439,'2',386,493,[359.500,411,466.500,518.500],[[377,74,359.500],[393,74,411],[484,74,466.500],[501,74,518.500]]);plan('plan4',563,785,674,'4',620,727,[594.500,646.500,702.500,754.500],[[608,77,594.500],[616.500,77,646.500],[625,73,702.500],[633.500,68,754.500]])}
+ /* side with the air holes: only this side is on Blackmagic's pictures */
+ {const a=k.group(k.face(root,'rear',0,0,0),0,0,bw/2*s),x=v=>-(L/2-v)*s,y=v=>(H/2-v)*s,hs=[],pi=7.7;for(let r=0;r<6;r++){const n=r%2?7:6;for(let i=0;i<n;i++){const h=new T.CircleGeometry(3*s,12);h.translate(x(236.5+(r%2?0:pi/2)+i*pi-4),y(10+r*6.6),.4*s);hs.push([h])}}const v=b.merge(hs,b.black());v.castShadow=false;a.add(v);k.part('vent',v,{zoom:7});for(const v2 of [71,303])b.put(a,b.screw(9,1,'#17191a'),[x(v2),y(84)],.2)}
+};

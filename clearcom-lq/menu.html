@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LQ Series menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px;max-width:760px;margin:auto}#dev{background:#35475c;border-radius:8px;padding:16px;display:grid;grid-template-columns:minmax(0,1.35fr) 196px;gap:18px;align-items:center;justify-content:center}
+#scr{background:#0c0d0e;border-radius:9px;padding:10px;position:relative}canvas{display:block;width:100%;height:auto;background:#050607}
+#txt{position:absolute;inset:10px;background:#101316;color:#e6ecec;padding:10px 12px;font-size:15px;line-height:1.35;overflow:auto}#txt b{display:block;font-weight:600}#txt[hidden]{display:none}
+#kp{width:196px;height:196px;border-radius:50%;background:#26343f;position:relative;touch-action:manipulation;justify-self:center}#kp svg{display:block;width:100%;height:100%}
+#kp [data-a]{cursor:pointer;fill:var(--k,#dfe1e6)}#kp [data-a]:active,#kp .dn{filter:brightness(.8)}#kp [data-a]:focus{outline:none}#kp [data-a]:focus-visible{stroke:#9fd0ff;stroke-width:4}#kp .i{fill:#26343f;pointer-events:none}
+@keyframes bl{50%{fill:#8d949b}}#kp.bl [data-a]{animation:bl 1s steps(1) infinite}@media(prefers-reduced-motion:reduce){#kp.bl [data-a]{animation:none;stroke:var(--ink);stroke-dasharray:5 4;stroke-width:3}}
+button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:8px 12px;color:var(--ink);background:var(--soft)}button:focus-visible{outline:3px solid #2f7fd0;outline-offset:2px}
+#bt{display:flex;flex-wrap:wrap;gap:8px}#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:98px;overflow-wrap:anywhere}#say p{margin:0}#say p+p{margin-top:5px}#say .path{font-weight:600}
+#ls{list-style:none;margin:0;padding:0;border:1px solid var(--soft);border-radius:4px;overflow:hidden}#ls button{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border-radius:0;text-align:left;font-weight:500}#ls li+li{border-top:1px solid var(--soft)}#ls .on{background:var(--soft);font-weight:600}#ls small{font-size:14px;color:var(--mut);text-align:right}#src{font-size:13px;color:var(--mut)}
+@media(max-width:480px){#dev{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){body{padding:8px}#dev{padding:10px}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev"><div id="scr"><canvas width="768" height="396" role="img"></canvas><div id="txt" hidden></div></div><div id="kp"></div></div>
+<div id="bt"><button data-a="menu3">Hold middle key 3 s</button><button data-a="all4">All four arrows</button><button data-a="psu"></button></div>
+<div id="say" aria-live="polite"></div><ul id="ls"></ul><small id="src"></small></div>
+<script src="screen.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+const M=LQN[location.hash.slice(1)]?location.hash.slice(1):'lq2w2',TREE=LQMENU(M),R=M[0]=='r';
+/* keypad, drawn like the ring on the unit */
+{const P=(r,a)=>[98+r*Math.cos(a),98+r*Math.sin(a)].map(v=>v.toFixed(1)).join(' '),q=Math.PI/4;let h='';[['right',0,'Right'],['down',1,'Down'],['left',2,'Left'],['up',3,'Up']].forEach(([a,i,n])=>{const c=i*2*q,o=.07,j=.15;h+=`<path data-a="${a}" tabindex="0" role="button" aria-label="${n} key" d="M${P(90,c-q+o)}A90 90 0 0 1 ${P(90,c+q-o)}L${P(43,c+q-j)}A43 43 0 0 0 ${P(43,c-q+j)}Z"/><path class="i" d="M${P(74,c)}L${P(58,c-.15)}L${P(58,c+.15)}Z"/>`});$('#kp').innerHTML=`<svg viewBox="0 0 196 196">${h}<circle data-a="ok" tabindex="0" role="button" aria-label="Middle key" cx="98" cy="98" r="32"/><circle class="i" cx="98" cy="98" r="6"/></svg>`}
+/* path = open lines, cur = marked line. ed = network number being set */
+const val={},ips={},s={psu:1,led:'g',bl:0,light:''};let open=0,path=[],cur=0,ed=null,msg='',note=null,boot=0,tm=0;
+const kids=()=>path.length?path[path.length-1].k:TREE,leaf=()=>{const l=path[path.length-1];return l&&!l.k?l:null},key=()=>path.map(x=>x.id).join('/'),VS=q=>val[key()]??q.d;
+const later=(f,t)=>{clearTimeout(tm);tm=setTimeout(f,t)};
+function lines(){const f=leaf();if(!open||boot)return[];if(f)return f.o?f.o.map((n,i)=>({n,c:i==VS(f)?(i==f.d?'chosen, standard':'chosen'):i==f.d?'standard':''})):[];return kids().map(q=>({n:q.n,c:q.t?LQPT[q.t]:'' ,k:1}))}
+function plain(f){return f.r?`<b>${H(f.n)}</b>Range: ${H(f.r)}<br>Standard: ${H(f.s)}`:f.v?`<b>${H(f.n)}</b>View only`:f.a?`<b>${H(f.n)}</b>Press the middle key to start it`:''}
+function draw(){const f=leaf(),L=lines();let S={v:'home',poe:!R&&!s.psu,psu2:s.psu},t='';
+ if(boot)t='<b>The unit starts again</b>The keys flash green.';else if(open){if(f){if(f.o)S={v:'list',l:L.map(x=>({t:x.n})),c:cur};else if(f.ip)S=ed?ed:{v:'press'};else t=plain(f)}else S={v:'list',l:L.map(x=>({t:x.n,m:1})),c:cur}}
+ if(t)S={off:1};const c=$('canvas');lqScreen(c.getContext('2d'),768,396,S,M);c.setAttribute('aria-label',t?'Display, described in words':S.v=='home'?'Display with name and address':S.v=='list'?'Display with the list, marked: '+L[cur]?.n:'Display with the network address');
+ $('#txt').hidden=!t;if($('#txt')._h!=t)$('#txt').innerHTML=$('#txt')._h=t;
+ const bl=boot||s.bl,led=boot?'g':s.led;$('#kp').classList.toggle('bl',!!bl);$('#kp').style.setProperty('--k',led=='g'?'#7dffa0':'#ff6a5a');
+ $('[data-a=psu]').textContent=R?'Power supply 2 '+(s.psu?'off':'on'):s.psu?'Use PoE':'Use the power supply';$('[data-a=menu3]').textContent=open?'Hold middle key 3 s: close':'Hold middle key 3 s: menu';
+ let h=msg?`<p>${H(msg)}</p>`:'',src='Pages 21 and 22 of the user guide show this start screen.'+(M=='lq2w2'?' The name is the one in the photos.':M=='lq4w2'||M=='r4w8'?' The name is the one in the guide.':' No document shows the name on this model.');
+ const p=q=>[].concat(q).join(', '),q=f||(path.length?path[path.length-1]:null),m=!f&&open?kids()[cur]:null;
+ if(note){h+=`<p>${H(note.w)}</p>`;src=`User guide, page ${p(note.p)}.`}
+ else if(open&&!boot){if(path.length)h+=`<p class="path">${H(path.map(x=>x.n).join(' > '))}</p>`;const z=m||q;if(z?.w)h+=`<p>${m?H(m.n)+': ':''}${H(z.w)}</p>`;if(z?.x)h+=`<p>Note: ${H(z.x)}</p>`;src=`User guide, page ${p((z||{}).p||38)}. Lists as pictured on pages 58 and 59. `+(f&&!f.o&&!f.ip?'No document shows this page, so it is in words here.':path.length?'The order of these lines is ours where the guide gives none.':'The order of this list is in the guide of version 2, page 38.')}
+ else if(!msg)h='<p>Hold the middle key for 3 seconds to open the menu.</p>';
+ if($('#say').innerHTML!=h)$('#say').innerHTML=h;$('#src').textContent=src;
+ const lh=L.map((x,i)=>`<li><button data-n="${i}" class="${i==cur?'on':''}" ${i==cur?'aria-current="true"':''}>${H(x.n)}<small>${H(x.c)}${x.k?' &rsaquo;':''}</small></button></li>`).join('');const u=$('#ls');u.hidden=!lh;if(u._h!=lh){const fo=u.contains(document.activeElement)?document.activeElement.dataset.n:null;u.innerHTML=u._h=lh;if(fo!=null)u.querySelector(`[data-n="${Math.min(fo,L.length-1)}"]`)?.focus({preventScroll:true})}
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:{...S,led}}},'*')}
+function enter(i){const q=kids()[i];path.push(q);cur=0;ed=null;if(q.o)cur=VS(q)}
+function back(){if(!path.length){msg='This is the top of the menu. Hold the middle key to close it.';return}const l=path.pop();cur=kids().indexOf(l);ed=null}
+function restart(t){open=0;path=[];cur=0;boot=1;msg=t;later(()=>{boot=0;msg='The unit is ready. The keys are steady green.';draw()},2600)}
+function run(f){const a=f.a;if(a=='boot')restart('The unit starts again.');else if(a=='reset'){for(const k in val)delete val[k];restart('In this copy all choices are back to standard and the unit starts again.')}
+ else msg={null:'Auto-null runs. Keep the headsets off until it is done.',gpo:'The relay of this port switches.',pass:'The password of the web page is back to the first one. Read it under Networking.',usb:f.id=='upd'?'The unit looks for an update on the USB stick.':'The settings go to the USB stick.'}[a]}
+function choose(){const f=leaf();if(!f){enter(cur);return}
+ if(f.o){const pk=key();if(f.id=='dh'&&cur==0)msg='The network now gives the address.';else msg=f.o[cur]+' is now the setting.';val[pk]=cur;if(f.id=='pw'){val[pk.replace(/pw$/,'tm')]=cur;msg+=cur?'':' Line termination is on now too.'}return}
+ if(f.a)return run(f);if(f.r){msg='No document shows how this page looks, so you cannot set a number here.';return}if(f.v){msg='You can only read this line.';return}
+ if(f.ip){if(!ed){if((val['net/edi/dh']??0)==0){msg='First set DHCP to Disabled.';return}ed={v:'edit',d:Array(8).fill('x'),at:0,ed:0,...(ips[f.id]?{d:[...ips[f.id]]}:{})};msg='Left and right move. Press the middle key to change the marked number.';return}
+  if(ed.at<8){ed.ed^=1;msg=ed.ed?'Up and down change the number. Press the middle key when it is right.':'Left and right move to the next number.';return}
+  if(ed.at==8){ips[f.id]=[...ed.d];msg='The address is saved.'}else msg='Nothing is changed.';ed=null}}
+function dir(a){const f=leaf(),d=a=='down'||a=='right'?1:-1,v=a=='up'||a=='down';
+ if(ed){if(ed.ed){if(v){const n=ed.d[ed.at];ed.d[ed.at]=n=='x'?'0':String((+n-d+10)%10)}else msg='Press the middle key first.'}else if(v){ed.at=d>0?8:0}else ed.at=lim(ed.at+d,0,9);return}
+ if(v){const n=lines().length;if(n)cur=(cur+d+n)%n;return}
+ if(a=='left')back();else if(!f)enter(cur);else msg='Press the middle key to choose.'}
+const LT={ok:['g',0,'Steady green: the unit works.',160],boot:['g',1,'Flashing green: the unit is starting. Longer than 2 minutes means that it does not get enough power.',[22,160]],lost:['r',0,'Steady red: the unit lost its connection to the main unit of its group.',159],twin:['r',1,'Flashing red: two units in the group use the same number.',[159,160]]};
+function light(k){const l=LT[k];if(!l)return;open=0;path=[];cur=0;ed=null;s.led=l[0];s.bl=l[1];note={w:l[2],p:l[3]}}
+function act(a){if(boot)return;msg='';note=null;s.led='g';s.bl=0;
+ if(a=='menu3'){open^=1;path=[];cur=0;ed=null;msg=open?'':'The menu is closed. On the unit it also closes after 20 seconds without use.'}
+ else if(a=='psu'){s.psu^=1;msg=R?(s.psu?'Both power supplies work.':'Power supply 2 is off. The unit keeps working on the first.'):s.psu?'The unit now takes its power from the power supply.':'The unit now takes its power from LAN 1. A partyline port can feed about 2 beltpacks this way.';if(open)open=0,path=[],cur=0}
+ else if(a=='all4')restart('All four arrow keys together start the unit again.');
+ else if(!open)msg='The menu is closed. Hold the middle key for 3 seconds.';else if(a=='ok')choose();else if(['up','down','left','right'].includes(a))dir(a);draw()}
+function go(id){clearTimeout(tm);boot=0;msg='';note=null;s.led='g';s.bl=0;const p=String(id).split('/');if(p[0]=='light'){light(p[1]);return draw()}open=1;path=[];cur=0;ed=null;for(const x of p){const i=kids()?.findIndex(q=>q.id==x)??-1;if(i<0)break;enter(i)}draw()}
+/* middle key: short press or three seconds */
+let ht=0,held=0;const okk=$('[data-a=ok]');okk.addEventListener('pointerdown',()=>{held=0;ht=setTimeout(()=>{held=1;act('menu3')},3000)});for(const e of ['pointerup','pointerleave','pointercancel'])okk.addEventListener(e,()=>clearTimeout(ht));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-n]');if(!b)return;if(b.dataset.a=='ok'&&held){held=0;return}if(b.dataset.a)act(b.dataset.a);else{msg='';cur=+b.dataset.n;choose();draw()}});
+document.addEventListener('keydown',e=>{const a=e.target.closest?.('#kp [data-a]');if(a&&(e.key=='Enter'||e.key==' ')){e.preventDefault();act(a.dataset.a)}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

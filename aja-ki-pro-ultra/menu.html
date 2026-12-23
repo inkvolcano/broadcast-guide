@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ki Pro Ultra front panel</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--red:light-dark(#d3121f,#ff5a5f);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#1b1d20;border-radius:8px;padding:14px;display:grid;gap:12px}
+canvas{display:block;width:100%;height:auto;border-radius:5px;background:#000}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.keys.m{grid-template-columns:repeat(4,minmax(0,1fr))}.keys.k{grid-template-columns:1fr 1.4fr 1fr 1fr}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:5px;cursor:pointer;touch-action:manipulation;padding:4px;color:#eef1f2;background:#34393d;user-select:none;-webkit-user-select:none}
+button.g{background:#c9cdcf;color:#16191b}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#k-rec{background:#8f1117;color:#fff}#k-rec.on{background:#ff1522}.on:not(#k-rec){background:#f3f3ea;color:#17181a}#k-power{background:#3a3d30}#k-power.on{background:#d9ff5a;color:#17181a}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:66px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{background:none;border:2px solid var(--ink);color:var(--ink);padding:0 12px}.row button.sel{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+</style></head><body><div id="w">
+<div id="dev"><canvas id="lcd" width="1280" height="720" role="img" aria-label="Recorder screen"></canvas>
+<div class="keys m" id="k1"></div><div class="keys k" id="k2"></div><div class="keys" id="k3"></div></div>
+<div id="say" aria-live="polite"></div>
+<div class="row" id="med" role="group" aria-label="Media and cables"></div>
+<h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
+</div>
+<script src="model.js"></script><script src="../aja-ki-pro-ultra-12g/menus.js"></script><script src="../aja-ki-pro-ultra-12g/sim.js"></script><script src="../aja-shared/kpo.js"></script>
+<script>{
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const S=new KpoSim,$=i=>document.getElementById(i),g=$('lcd').getContext('2d');
+const A=[['disp','DISP'],['status','STATUS'],['config','CONFIG'],['media','MEDIA']],B=[['turn:-1','◀ Turn'],['knob','Push knob'],['turn:1','Turn ▶'],['power','Power']],C=[['slot','SLOT'],['rev','◀◀','Reverse'],['play','▶','Play'],['ffwd','▶▶','Fast forward'],['stop','■','Stop'],['rec','●','Record']],K=[...A,...B,...C],idOf=k=>'k-'+k.replace(/[:]/g,'');
+const html=a=>a.map(k=>`<button id="${idOf(k[0])}" data-k="${k[0]}"${k[2]?` aria-label="${k[2]}"`:''}>${k[1]}</button>`).join('');$('k1').innerHTML=html(A);$('k2').innerHTML=html(B);$('k3').innerHTML=html(C);
+const T=$('task');T.innerHTML=KPO_TASKS.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
+let task,done=0,last='',seen='';
+const steps=()=>{$('steps').innerHTML=task.s.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.s.length?'<li class="done">Done. Pick another task above.</li>':'')};
+function start(i){task=KPO_TASKS[i];done=0;S.ev={};steps()}
+function act(a,fast){const [k,v]=a.split(':');S.fast=fast||1;if(k=='turn')S.turn(+v);else if(k=='hold')S.hold(v);else if(k=='in')S.insert(v);else if(k=='out')S.eject(v);else if(k=='cable')S.cable();else S.press(a);S.fast=1;update()}
+function media(){const h=['slot1','slot2'].map(k=>`<button data-m="${S.paks[k]?'out':'in'}:${k}" class="${S.paks[k]?'sel':''}">${S.paks[k]?'Take out':'Insert'} Pak ${k[4]}</button>`).join('')+`<button data-m="cable" class="${S.video?'sel':''}">${S.video?'Pull the input cable':'Plug the input cable in'}</button>`;if(h!=seen){const f=[...$('med').children].indexOf(document.activeElement);$('med').innerHTML=h;seen=h;if(f>=0)$('med').children[f].focus()}}
+function post(){const c={};for(const k in S)if(!['ev','pre','say'].includes(k)&&typeof S[k]!='function')c[k]=S[k];parent.postMessage({sim:{state:JSON.parse(JSON.stringify(c)),h:$('w').offsetHeight+30}},'*')}
+function update(){S.draw(g);const L=S.lights();for(const k of K){const e=$(idOf(k[0]));e.classList.toggle('on',!!L[k[0]])}if(S.say!=last){last=S.say;$('say').textContent=last}media();while(done<task.s.length&&task.s[done][1](S)){done++;steps()}post()}
+// tap = press, long press = hold; the turn buttons repeat
+let held=0,tm=0,rp=0;const stop=()=>{clearTimeout(tm);clearInterval(rp)};
+$('dev').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;held=0;stop();const k=b.dataset.k;tm=setTimeout(()=>{if(k.startsWith('turn')){held=1;let n=0;rp=setInterval(()=>act(k,++n>15?5:1),90)}else if(['power','slot','knob'].includes(k)){held=1;act('hold:'+k)}},k=='power'?900:600)});
+for(const n of ['pointerup','pointercancel','pointerleave'])$('dev').addEventListener(n,stop);$('dev').addEventListener('contextmenu',e=>e.preventDefault());
+$('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(held){held=0;return}act(b.dataset.k)});
+$('med').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m)act(m)});
+$('lcd').addEventListener('wheel',e=>{if(!S.view)return;e.preventDefault();act('turn:'+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener('keydown',e=>{if(e.target==T)return;const k={ArrowLeft:'turn:-1',ArrowRight:'turn:1',ArrowUp:'turn:-1',ArrowDown:'turn:1'}[e.key];if(k){e.preventDefault();act(k)}});
+T.onchange=()=>{start(+T.value);update()};
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update()}if(m.act)act(m.act)});
+start(0);update();document.fonts?.ready.then(update);
+let p=performance.now(),still=0;setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const live=S.moving()||S.ov==3;S.tick(dt);if(document.hidden)return;if(live||still<2){still=live?0:still+1;update()}},100);
+new ResizeObserver(post).observe($('w'));
+}</script></body></html>

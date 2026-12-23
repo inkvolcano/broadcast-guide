@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HyperDeck Shuttle controls</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--red:light-dark(#d3121f,#ff5a5f);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#1b1d20;border-radius:8px;padding:14px;display:grid;gap:12px}
+canvas{display:block;width:100%;height:auto;border-radius:5px;background:#000}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:5px;cursor:pointer;touch-action:manipulation;padding:4px;color:#eef1f2;background:#34393d;user-select:none;-webkit-user-select:none}
+button.g{background:#c9cdcf;color:#16191b}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#k-rec{background:#8f1d1d;color:#fff}#k-rec.on{background:#ff2a1f}#k-play.on{background:#fffbe6;color:#000}#k-stop{background:#123a63;color:#fff}#k-stop.on{background:#1c86ff}.on:not(#k-rec):not(#k-play):not(#k-stop){background:#3c6fb8;color:#fff}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:66px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{background:none;border:2px solid var(--ink);color:var(--ink);padding:0 12px}.row button.sel{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+.g.on:not(#k-rec):not(#k-play):not(#k-stop){background:#fff!important;color:#000!important;box-shadow:0 0 0 3px #3c6fb8}
+#tp{position:relative;line-height:0}#hits button,#hits input{position:absolute;margin:0;padding:0;min-height:0;background:none;border-radius:3px;font-size:0;color:transparent}
+#hits button:active{background:rgba(255,255,255,.12);transform:none}#hits input{appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
+#hits input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:30px;height:30px;background:none}#hits input::-moz-range-thumb{width:30px;height:30px;background:none;border:0}
+.ld{display:flex;gap:18px;color:#d7dde0;font-size:14px;font-weight:600}.ld i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#33373a;margin-right:7px}.ld .c1 i{background:#27e06a}.ld .c2 i{background:#ff1e14}
+</style></head><body><div id="w">
+<div id="dev"><div id="tp"><canvas id="lcd" role="img"></canvas><div id="hits"></div></div><div class="ld" id="ld"></div><div class="keys" id="keys"></div></div>
+<div id="say" aria-live="polite"></div>
+<div class="row" id="med" role="group" aria-label="Cards and drives"></div>
+<h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
+</div>
+<script src="models.js"></script><script src="menus.js"></script><script src="../hyperdeck-studio/sim.js"></script><script src="shuttle.js"></script><script src="touch.js"></script><script src="tasks.js"></script>
+<script>{
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const M=HD_MODELS[location.hash.slice(1)]||HD_MODELS.shd,S=M.touch?touchSim(M):makeShuttle(M),$=i=>document.getElementById(i),cv=$('lcd');cv.width=M.touch?1280:960;cv.height=M.touch?800:540;cv.setAttribute('aria-label',M.touch?'Touchscreen':'Picture on the HDMI output');const g=cv.getContext('2d');
+const K=[['menu','MENU'],['set','SET'],...(M.touch?[['spk','Speaker']]:[]),['both','JOG + SCR'],...(M.touch?[]:[null]),['prev','SKIP ◀','g'],['rec','REC'],['next','SKIP ▶','g'],['clip','CLIP','g'],['jog','JOG','g'],['scr','SCR','g'],['play','PLAY','g'],['stop','STOP'],['dial:-1','◀ Dial'],['dial:1','Dial ▶']];
+$('keys').innerHTML=K.map(k=>k?`<button id="k-${k[0].replace(':','')}" data-k="${k[0]}" class="${k[2]||''}"${/dial/.test(k[0])?' style="grid-column:span 2"':''}>${k[1]}</button>`:'<span></span>').join('');
+const TK=TASKS[M.id],T=$('task');T.innerHTML=TK.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
+let task,done=0,last='',sent=0,seen='',sig='';
+function start(i){task=TK[i];done=0;S.ev={};S.t0={count:S.count,codec:S.val['rec.codec'],f:S.f};steps()}
+const steps=()=>{$('steps').innerHTML=task.steps.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.steps.length?'<li class="done">Done. Pick another task above.</li>':'')};
+function act(a){const [k,v]=a.split(':');if(k=='dial')S.dial(+v);else if(k=='in')S.insert(v);else if(k=='out')S.eject(v);else S.press(a);update(1)}
+const names={sd1:'SD card',usb:'USB disk',m2:'M.2 SSD'};
+function media(){const h=Object.keys(names).filter(k=>S.slots[k]).map(k=>`<button data-m="${k}" class="${S.slots[k].on?'sel':''}" aria-pressed="${S.slots[k].on}">${names[k]}</button>`).join('');if(h!=seen){const f=document.activeElement?.dataset?.m;$('med').innerHTML=h;seen=h;if(f)$('med').querySelector(`[data-m=${f}]`)?.focus()}}
+function post(){const c={};for(const k in S)if(!['M','menus','items','t0','ev','hits'].includes(k)&&typeof S[k]!='function')c[k]=S[k];parent.postMessage({sim:{state:JSON.parse(JSON.stringify(c)),h:$('w').offsetHeight+30}},'*')}
+// every spot you can tap on the screen is a real button or slider on top of the picture
+function hits(){if(!S.hits)return;const s=S.hits.map(h=>[h.x|0,h.y|0,h.w|0,h.label,h.range?'r':''].join()).join(';');if(s!=sig){const a=document.activeElement,fl=a?.parentElement==$('hits')?a.getAttribute('aria-label'):null;sig=s;$('hits').innerHTML=S.hits.map((h,i)=>{const st=`style="left:${h.x/12.8}%;top:${h.y/8}%;width:${h.w/12.8}%;height:${h.h/8}%"`,l=h.label.replace(/[&"<]/g,c=>'&#'+c.charCodeAt()+';');return h.range?`<input type="range" ${st} data-i="${i}" aria-label="${l}" min="${h.range.min}" max="${h.range.max}" step="${h.range.step}">`:`<button ${st} data-i="${i}" aria-label="${l}"></button>`}).join('');if(fl)[...$('hits').children].find(e=>e.getAttribute('aria-label')==fl)?.focus()}
+ S.hits.forEach((h,i)=>{if(h.range){const e=$('hits').children[i];if(e&&e!=drag)e.value=h.range.v}})}
+let drag=null,longI=-1,hold=0,held=0;
+$('hits').addEventListener('input',e=>{drag=e.target;S.hits[e.target.dataset.i]?.range?.set(+e.target.value);update(1);drag=null});
+$('hits').addEventListener('click',e=>{const h=S.hits[e.target.dataset?.i];if(held){held=0;return}if(h?.fn){h.fn();update(1)}});
+const down=e=>{const h=S.hits?.[e.target.dataset?.i];held=0;if(h?.long)longI=+e.target.dataset.i;else if(h?.hold)hold=setTimeout(()=>{held=1;h.hold();update(1)},500)},up=()=>{clearTimeout(hold);if(longI>=0){S.hits[longI]?.rel?.();longI=-1}};
+$('hits').addEventListener('pointerdown',down);for(const n of ['pointerup','pointercancel','pointerleave'])$('hits').addEventListener(n,up);$('hits').addEventListener('contextmenu',e=>e.preventDefault());
+$('hits').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.repeat&&S.hits[e.target.dataset?.i]?.long)longI=+e.target.dataset.i});$('hits').addEventListener('keyup',up);
+function update(force){S.draw(g);hits();const L=S.lights();for(const k of K)if(k){const id=k[0].replace(':','');$('k-'+id).classList.toggle('on',!!L[k[0]]||k[0]=='both'&&S.search=='stl')}$('ld').innerHTML=`<span class="c${L.slot.usb.c}"><i></i>DISK</span><span class="c${L.slot.sd1.c}"><i></i>SD</span>`+(M.touch?'':`<span>${S.mode=='rec'||S.view=='clip'?S.tc(S.f):''}</span>`);if(S.say!=last){last=S.say;$('say').textContent=last}media();
+ while(done<task.steps.length&&task.steps[done][1](S)){done++;steps()}post()}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b.dataset.k)});
+$('med').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m)act((S.slots[m].on?'out:':'in:')+m)});
+if(!M.touch)cv.addEventListener('wheel',e=>{if(!S.stack.length)return;e.preventDefault();act('dial:'+(e.deltaY>0?1:-1))},{passive:false});
+addEventListener('keydown',e=>{if(e.target==T||e.target.type=='range')return;const k={ArrowLeft:'dial:-1',ArrowRight:'dial:1',ArrowUp:'dial:-1',ArrowDown:'dial:1',Escape:'menu'}[e.key];if(k){e.preventDefault();act(k)}});
+T.onchange=()=>{start(+T.value);update(1)};
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update(1)}if(m.act)act(m.act)});
+start(0);update(1);document.fonts?.ready.then(()=>update(1));
+let p=performance.now(),still=0;setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const live=S.moving()||S.stack.length||Object.keys(S.check).length||S.view=='input'||S.ui?.win;S.tick(dt);if(longI>=0)S.hits[longI]?.long?.(dt);if(document.hidden)return;if(live||still<2){still=live?0:still+1;update()}},M.touch?130:90);
+new ResizeObserver(post).observe($('w'));
+}</script></body></html>

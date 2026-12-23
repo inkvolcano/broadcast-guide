@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Working front panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#1b1f21;--fg:#eef2f2;--mut:#a9b3b5;--key:#2d3336;--on:#87d3d0;--ink:#101414}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 Barlow,Arial,sans-serif;padding:14px}
+h1{font-size:19px;margin:0 0 4px}p{margin:0 0 12px;color:var(--mut)}a{color:var(--on)}.say{min-height:96px}
+.pan{background:#121415;border-radius:6px;padding:12px;display:grid;gap:14px}.hq .pan{background:#0f1011}
+.set{display:flex;flex-wrap:wrap;gap:8px}.chs{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.chs{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}}@media(max-width:430px){.chs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+button{min-height:44px;min-width:44px;padding:6px 10px;border:0;border-radius:4px;background:var(--key);color:var(--fg);font:inherit;font-weight:600;cursor:pointer;font-family:"Barlow Semi Condensed",Barlow,Arial,sans-serif}
+button small{display:block;font:400 13px/1.2 Barlow,Arial,sans-serif;opacity:.9}button:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+.set button[aria-pressed=true]{background:var(--on);color:var(--ink)}.chs button{padding:0;position:relative;height:48px}
+.m .chs i{position:absolute;top:5px;width:12px;height:8px;border-radius:2px;background:#4a4f51}.m .chs i:nth-of-type(1){left:6px}.m .chs i:nth-of-type(2){right:6px}.m .chs button{padding-top:12px}.m .g{background:#54ff2c!important}.m .r{background:#ff4a44!important}
+.hq .chs button{background:#d9dbea;color:#14161c}.hq .chs .green{background:#7dff7d}.hq .chs .red{background:#ff8a8a}.hq .chs .yellow{background:#ffd84a}
+.blink{animation:b 1s steps(2,jump-none) infinite}@keyframes b{from{opacity:1}to{opacity:.35}}@media(prefers-reduced-motion:reduce){.blink{animation:none;outline:2px dashed #fff;outline-offset:1px}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0}dt{color:var(--mut)}dd{margin:0}label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--on)}
+</style></head><body><main id="m"></main>
+<script src="content.js"></script>
+<script>
+let d = 'm', S;
+const fresh = () => ({ sel: [1], hold: '', links: [], groups: [], edit: -1, mutes: [], solo: false, main: false, snd: false, slot: 0, t: '', w: '', p: 0 });
+const pair = c => [c - (c % 2 ? 0 : 1), c + (c % 2)], full = c => S.links.includes(pair(c)[0]) ? pair(c) : [c], grp = c => S.groups.findIndex(g => g.includes(c)), HQd = () => d == 'hq';
+const doc = p => { const m = HQd() ? MAN.hq : MAN.p16; return `<a href="${m.url}#page=${p}" target="_blank" rel="noopener">Guide, page ${p}</a>`; };
+const say = (t, w, p) => { S.t = t; S.w = w; S.p = HQd() ? 11 : p; };
+const nm = c => c.length > 1 ? `channels ${c.join(' and ')}` : `channel ${c[0]}`;
+const INFO = {
+  link: ['LINK', () => HQd() ? 'LINK is held. Press a channel button to make a stereo pair, then let go.' : 'LINK is on. Press a channel button to make a stereo pair, then press LINK again.', 20],
+  group: ['GROUP', () => HQd() ? 'GROUP is held. Press the channels for the group. Start with a member of a group to change that group.' : 'GROUP blinks. Press the channels for the group, then press GROUP again.', 21],
+  store: ['STORE', () => 'STORE is held. Press a channel button to choose the preset.', 21], recall: ['RECALL', () => 'RECALL is held. Press the channel button of the preset.', 21], mute: ['MUTE', () => 'MUTE is held. Press the channels you want to silence or bring back.', 11] };
+const ACT = {
+  hold(k) { if (k == 'mute' && !HQd()) return ACT.none('MUTE'); if (S.hold == k) { S.hold = ''; S.slot = 0; if (k == 'group') { S.groups = S.groups.filter(g => g.length > 1); S.edit = -1; const g = S.groups.at(-1); say('Group ready', g ? `Channels ${g.join(', ')} are a group. VOLUME on one of them changes all of them.` : 'A group needs more than one channel.', 21); } else say(INFO[k][0] + ' released', 'Press a channel button to select a channel.', 20); return; } S.hold = k; S.slot = 0; S.edit = -1; say(INFO[k][0], INFO[k][1](), INFO[k][2]); },
+  none(n) { say(n, `The guide for the P16-M shows this button, but does not explain it. So it does nothing here.`, 9); },
+  solo() { if (!HQd()) return ACT.none('SOLO'); S.solo = !S.solo; say(S.solo ? 'Solo on' : 'Solo off', S.solo ? `You hear only ${nm(S.sel)}. Press another channel to hear that one, or SOLO to stop.` : 'You hear the whole mix again.', 11); },
+  main() { S.main = true; S.hold = ''; say('Main mix', 'The knobs now work on the main stereo mix.', 9); },
+  snd() { S.snd = !S.snd; },
+  ch(n) { const c = +n;
+    if (S.hold == 'link') { const a = pair(c), on = S.links.includes(a[0]); if (on) return say('Already a pair', `Channels ${a.join(' and ')} are a stereo pair. The guide does not say how to undo a pair.`, 20); S.links.push(a[0]); return say('Stereo pair', `Channels ${a.join(' and ')} are now a stereo pair.` + (HQd() ? ` ${a[0]} is the left side.` : ''), 20); }
+    if (S.hold == 'group') { const g = grp(c); if (S.edit < 0) { if (g >= 0 && HQd()) { S.edit = g; return say('Change this group', `Channels ${S.groups[g].join(', ')}. Press a channel to add it or take it out.`, 21); } if (g >= 0) S.edit = g; else { S.groups.push([]); S.edit = S.groups.length - 1; } } const e = S.groups[S.edit]; if (g >= 0 && g != S.edit) return say('In another group', `Channel ${c} is already in a group. A channel can be in one group only.`, 21); const i = e.indexOf(c); i < 0 ? e.push(c) : e.splice(i, 1); e.sort((a, b) => a - b); S.main = false; return say('Group', `In this group: ${e.join(', ') || 'no channels'}.`, 21); }
+    if (S.hold == 'store') { if (!HQd() && S.slot != c) { S.slot = c; return say('Confirm preset ' + c, `Press ${c} again to save your mix in preset ${c}.`, 21); } S.hold = ''; S.slot = 0; return say('Saved', `Your mix is now in preset ${c}.`, 21); }
+    if (S.hold == 'recall') { S.hold = ''; return say('Loaded', `This loads the mix that was saved in preset ${c}.`, 21); }
+    if (S.hold == 'mute') { const f = full(c), on = S.mutes.includes(c); S.mutes = on ? S.mutes.filter(x => !f.includes(x)) : [...S.mutes, ...f].sort((a, b) => a - b); return say(on ? 'Unmuted' : 'Muted', `You ${on ? 'hear' : 'no longer hear'} ${nm(f)}${on ? ' again' : ''}.`, 11); }
+    S.main = false; S.sel = full(c); const g = grp(c); say(S.sel.length > 1 ? 'Stereo pair ' + S.sel.join(' and ') : 'Channel ' + c, (g >= 0 ? `It belongs to the group ${S.groups[g].join(', ')}. VOLUME changes the whole group, the other knobs only ${nm(S.sel)}.` : `The knobs now work on ${nm(S.sel)}.`) + (S.solo ? ' Solo is on, so this is all you hear.' : ''), 20); },
+};
+function light(c) { const g = S.hold == 'group' && S.edit >= 0 ? S.edit : S.main ? -1 : grp(S.sel[0]), sel = !S.main && S.sel.includes(c) && S.hold != 'group', mem = g >= 0 && S.groups[g]?.includes(c) && !sel; return { sel, mem }; }
+function draw() {
+  const HB = [['link', 'LINK'], ['group', 'GROUP'], ['recall', 'RECALL'], ['store', 'STORE']]; if (HQd()) HB.splice(0, 4, ['recall', 'RECALL'], ['store', 'STORE'], ['link', 'LINK'], ['group', 'GROUP']);
+  const tog = k => !HQd() && (k == 'link' || k == 'group'), hb = ([k, n]) => `<button data-a="hold:${k}" aria-pressed="${S.hold == k}">${n}<small>${S.hold == k ? (tog(k) ? 'on, press to leave' : 'held, tap to let go') : tog(k) ? 'press' : 'tap to hold'}</small></button>`;
+  const ch = Array.from({ length: 16 }, (_, i) => { const c = i + 1, { sel, mem } = light(c), snd = S.snd, st = [sel ? 'selected' : '', mem ? 'in the group' : '', snd ? 'sound' : ''].filter(Boolean).join(', '); const L = `aria-label="Channel ${c}${st ? ', ' + st : ''}" data-a="ch:${c}"`; if (HQd()) { const col = sel || mem ? (snd ? 'yellow' : 'red') : snd ? 'green' : ''; return `<button ${L} class="${col} ${mem ? 'blink' : ''}">${c}</button>`; } return `<button ${L}><i class="${snd ? 'g' : ''}"></i><i class="${sel || mem ? 'r' : ''} ${mem ? 'blink' : ''}"></i>${c}</button>`; }).join('');
+  const f = document.activeElement?.dataset?.a;
+  document.body.className = d; document.querySelector('#m').innerHTML = `<div class="say" aria-live="polite"><h1>${S.t}</h1><p>${S.w} ${doc(S.p)}</p></div>
+  <div class="pan"><div class="set">${HB.map(hb).join('')}<button data-a="main" ${S.main ? 'aria-pressed="true"' : ''}>MAIN<small>press</small></button><button data-a="solo" aria-pressed="${S.solo}">SOLO<small>press</small></button>${hb(['mute', 'MUTE'])}</div><div class="chs">${ch}</div></div>
+  <label><input type="checkbox" data-a="snd" ${S.snd ? 'checked' : ''}>Show the lights with sound on all channels</label>
+  <dl><dt>Selected</dt><dd>${S.main ? 'Main mix' : 'Channel ' + S.sel.join(' and ')}</dd><dt>Stereo pairs</dt><dd>${S.links.sort((a, b) => a - b).map(a => a + '-' + (a + 1)).join(', ') || 'none'}</dd><dt>Groups</dt><dd>${S.groups.filter(g => g.length).map(g => g.join(', ')).join(' / ') || 'none'}</dd>${HQd() ? `<dt>Muted</dt><dd>${S.mutes.join(', ') || 'none'}</dd><dt>Solo</dt><dd>${S.solo ? 'on' : 'off'}</dd>` : ''}</dl>`;
+  if (f) document.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true }); size();
+}
+const size = () => parent.postMessage({ sim: { h: document.querySelector('#m').offsetHeight + 30 } }, '*');
+function act(a) { const [f, v] = a.split(':'); ACT[f]?.(v); draw(); }
+function go(t) { S = fresh(); if (t == 'main') ACT.main(); else if (t == 'solo') { S.sel = [5]; ACT.solo(); } else if (INFO[t]) ACT.hold(t); else ACT.ch(1); draw(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) act(a); });
+addEventListener('message', e => { const g = e.data?.guide; if (g?.go) go(g.go); if (g?.act) act(g.act); }); new ResizeObserver(size).observe(document.querySelector('#m'));
+if (location.hash == '#hq') d = 'hq'; go('sel');
+</script></body></html>

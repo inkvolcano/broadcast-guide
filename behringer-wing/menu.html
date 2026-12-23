@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WING touch screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#1d1e20;color:#eef2f2;font:16px/1.35 Barlow,Arial,sans-serif}main{padding:14px;display:grid;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}a{color:#7fdedb}
+#keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}#keys button,#more button{min-height:44px;border:2px solid #c9cfe8;border-radius:5px;background:#0b0b0b;font-weight:600;font-size:14px;padding:0 8px}
+#keys [aria-pressed=true]{border-color:#3fe06a;color:#3fe06a}#more{display:flex;flex-wrap:wrap;gap:6px}#more button{border:0;background:#3a3d42;font-weight:500;font-size:15px}
+#wrap{overflow-x:auto;background:#000;border-radius:6px}canvas{display:block;width:100%;min-width:620px;height:auto;touch-action:manipulation}.no{padding:24px 16px;color:#c3cccc}h1{font:600 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}p{margin:0}.s{color:#a9b9b8;font-size:15px}</style></head><body>
+<main><div id="keys" role="group" aria-label="Keys beside the screen"></div><div id="wrap"></div><div aria-live="polite"><h1 id="n"></h1><p id="w"></p></div><p class="s" id="c"></p><div id="more" role="group" aria-label="Open from here"></div></main>
+<script src="screens.js"></script><script src="wing-ui.js"></script>
+<script>
+const $ = s => document.querySelector(s), ALL = WGROUPS.flatMap(g => g.s), by = id => ALL.find(s => s.id == id), st = { s: 'home', v: {} }, cv = document.createElement('canvas'); cv.width = 1280; cv.height = 800; cv.setAttribute('role', 'img'); let hits = [];
+const KEYS = [['home', 'HOME'], ['effects', 'EFFECTS'], ['meters', 'METERS'], ['channels', 'ROUTING', 'routing'], ['general', 'SETUP', 'setup'], ['lib-show', 'LIBRARY', 'library'], ['overview', 'VIEW, faders'], ['monitors', 'VIEW, monitors']];
+$('#keys').innerHTML = KEYS.map(k => `<button data-go="${k[0]}">${k[1]}</button>`).join('');
+const link = p => `<a href="${WMAN}#page=${p}" target="_blank" rel="noopener">manual, page ${p}</a>`;
+function draw() {
+  const s = by(st.s), pic = WING.S[st.s], g = WGROUPS.find(g => g.s.includes(s)), kk = WING.keyOf(st.s);
+  document.querySelectorAll('#keys button').forEach((b, i) => { const q = KEYS[i]; b.setAttribute('aria-pressed', i < 6 ? kk == (q[2] || q[0]) : i == 6 ? g.id == 'view' : g.id == 'mon' && !['live', 'livecard', 'usbrec'].includes(st.s)); });
+  const w = $('#wrap'); if (pic) { if (!cv.isConnected) w.replaceChildren(cv); cv.setAttribute('aria-label', 'The ' + s.n + ' screen'); hits = wingDraw(cv.getContext('2d'), 1280, 800, st); } else w.innerHTML = '<p class="no">The manual has no picture of this screen, so we describe it in words only.</p>';
+  $('#n').textContent = s.n; $('#w').innerHTML = s.what + ' ' + link(s.p); $('#c').innerHTML = pic ? 'Redrawn from the picture on page ' + pic[0] + '. The names and values are the ones in that picture.' : '';
+  const to = [...new Set((pic ? hits : []).map(h => h.go).filter(h => h && h != st.s))]; $('#more').innerHTML = to.length ? '<span class="s" style="align-self:center">Open from here:</span>' + to.map(h => `<button data-go="${h}">${by(h).n}</button>`).join('') : '';
+  parent.postMessage({ sim: { h: $('main').offsetHeight + 2, state: JSON.parse(JSON.stringify(st)) } }, '*');
+}
+const go = id => { if (!by(id)) return; if (id == 'general' && st.s == 'general') id = 'cc'; st.s = id; draw(); };
+document.addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (d?.go) return go(d.go); if (e.target == cv) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * 995 / r.width, y = (e.clientY - r.top) * 622 / r.height, h = hits.filter(h => x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h).at(-1); if (h?.go) { st.s = h.go; draw(); } else if (h?.set) { st.v[h.set] = h.to; draw(); } } });
+cv.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * 995 / r.width, y = (e.clientY - r.top) * 622 / r.height; cv.style.cursor = hits.some(h => x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) ? 'pointer' : 'default'; });
+addEventListener('message', e => { if (e.source != parent) return; const g = e.data?.guide; if (g?.act) { const [k, v] = g.act.split(':'); if (k == 'go' && by(v)) { st.s = v; draw(); } } if (g?.go && by(g.go)) { st.s = g.go; draw(); } });
+addEventListener('resize', draw); document.fonts?.ready.then(draw); document.fonts?.load('600 16px "Barlow Semi Condensed"').then(draw); draw();
+</script></body></html>

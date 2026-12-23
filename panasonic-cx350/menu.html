@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AG-CX350 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2;padding-bottom:10px}
+#lcd{position:relative;display:flex;height:352px;background:#0e1010;color:#f2f2f0;font:400 16px/1.2 "Open Sans","Segoe UI",Arial,sans-serif;overflow:hidden}
+#lcd button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+#side{flex:0 0 13%;min-width:50px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 0 4px;position:relative;z-index:2}
+#lcd #side button{width:46px;height:46px;border:1px solid #6d7070;border-radius:3px;display:grid;place-items:center;background:#0e1010}#lcd #side button:disabled{border-color:#333;color:#666;cursor:default}
+#side svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.c{border-left:1px solid #b9bab6;height:352px;overflow:hidden;flex:0 0 auto}.c.p{width:10%;min-width:32px;color:#a5a6a3}.c.m{width:44%;min-width:200px;flex:0 1 auto}.c.m.wide{width:36%}.c.o{border-right:1px solid #b9bab6;min-width:104px;height:auto;align-self:flex-start;max-width:46%}
+.r{display:flex!important;align-items:center;width:100%;height:44px;padding:0 9px!important;gap:8px;white-space:nowrap}
+.r b{font-weight:400;overflow:hidden;text-overflow:ellipsis;flex:1}.c.p .r b{text-overflow:clip;overflow:visible}.r i{font-style:normal;color:#8d8f8c;overflow:hidden;text-overflow:ellipsis;max-width:50%}.r u{text-decoration:none;font-size:11px;color:#9b9d9a}.r s{text-decoration:none;width:16px;flex:none}
+#lcd .r.a{background:#e8c228;color:#141414}#lcd .r.q{background:#a8a354;color:#141414}.r.a i,.r.a u,.r.q i,.r.q u{color:#141414}#lcd .r.g{color:#6b6d6a}#lcd .r.g.a{background:#a8a354;color:#3a3a30}
+.c.o .r b{overflow:visible}.c.o{overflow:hidden}
+#pic{position:absolute;inset:0;background:linear-gradient(160deg,#3c4a50,#6c7467 60%,#8a7f63)}#path{position:absolute;left:0;right:0;top:0;padding:9px 12px;background:#1a1c1cdd;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#num{position:absolute;left:78px;top:176px;background:#2c2f55;border:1px solid #6a6fa0;padding:9px 20px;min-width:74px;text-align:center}#set{position:absolute;left:8px;top:50px}
+#lcd .sq{position:absolute;left:8px;width:50px;height:50px;border:1px solid #777;border-radius:3px;background:#0e1010;display:grid;place-items:center;text-align:center}.sq svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
+#off{margin:auto;padding:20px;text-align:center}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;padding:0 10px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#33373a;color:#eef2f2;cursor:pointer}
+.k button:hover{background:#3f4447}button:focus-visible,#lcd:focus-visible{outline:3px solid #6fc7cb;outline-offset:-3px}#say{margin:0;min-height:4.2em;padding:0 12px}
+@media(max-width:560px){#lcd{font-size:14px}#side{flex-basis:50px}.c.p{width:6%;min-width:20px}.c.p .r{padding:0 4px!important}.c.m,.c.m.wide{width:auto;flex:1 1 0;min-width:0}.c.m.wide{flex:0 1 34%}.c.o{min-width:92px;max-width:none;flex:1 1 0}.c.o .r{white-space:normal;line-height:1.1;font-size:12px}.c.p:has(~ .wide){display:none}.r{padding:0 6px!important;gap:5px}}
+</style></head><body>
+<div id="lcd" tabindex="0" role="group" aria-label="Camera menu. Use the arrow keys, Enter and Escape."></div>
+<div class="k"><button data-a="menu">MENU</button><button data-a="up">Turn multidial up</button><button data-a="down">Turn multidial down</button><button data-a="press">Press multidial</button><button data-a="exit">EXIT</button><button data-a="thumb" aria-pressed="false">THUMBNAIL</button><button data-a="option">Hold EXIT, press MENU</button></div>
+<p id="say" aria-live="polite"></p>
+<script src="menus1.js"></script><script src="menus2.js"></script>
+<script>
+/* Simulator of the LCD monitor menu (manual p. 63-66): columns that slide over each other, yellow cursor, darker yellow for the path, a check mark at the chosen value,
+   and a separate screen for numbers. Eight lines on a page. */
+const M=window.CX_MENUS,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),ROWS=8;
+const UP='<svg viewBox="0 0 24 24"><path d="M12 4 21 20H3Z"/></svg>',DN='<svg viewBox="0 0 24 24"><path d="M12 20 21 4H3Z"/></svg>',BK='<svg viewBox="0 0 24 24"><path d="M4 8H16a5 5 0 0 1 0 11H7M9 3 4 8l5 5"/></svg>';
+/* tree: every line is {n, what, kids} or {n, it} */
+const leaf=it=>({n:it.n,it}),group=q=>{const out=[];let d=null;for(const i of q.items){if(i.h!=null){d=i.h?{n:i.h,what:i.what,kids:[]}:null;if(d)out.push(d)}else(d?d.kids:out).push(leaf(i))}return out};
+const T=M.map(m=>({n:m.n,what:m.what,kids:m.scr.flatMap(q=>q.n?[{n:q.n,what:q.what,kids:group(q)}]:group(q))}));
+const main=()=>thumb?T.filter(x=>x.n!='OPTION'):T.filter(x=>x.n!='OPTION'&&x.n!='THUMBNAIL');
+let on=false,thumb=false,opt=false,path=[],cur=[0],ed=null;const val=new Map;
+const num=x=>parseFloat(x.replace('−','-').replace('+',''));
+function opts(it){if(it.vals)return it.vals;return it.vals=(it.opts||'').split(/, (?![^(]*\))/).filter(Boolean).flatMap(o=>{
+ const r=o.match(/^([^…]+)…([^(]+)(?:\((\d*\.?\d+)[^)]*step\))?$/);if(!r)return [o];it.range=1;
+ const a=num(r[1]),b=num(r[2]);if(isNaN(a)||isNaN(b))return [];const dec=Math.max(...[r[1],r[2],r[3]||''].map(x=>(x.match(/\.(\d+)/)||['',''])[1].length)),unit=r[2].trim().replace(/^[−+-]?[\d.]+/,''),st=+r[3]||(dec?10**-dec:1),pad=/^0\d+$/.test(r[1])?r[1].length:0;
+ return Array.from({length:Math.min(70001,Math.round((b-a)/st)+1)},(_,i)=>{const v=a+i*st;return (v<-1e-9?'−':'')+Math.abs(v).toFixed(dec).padStart(pad,'0')+unit})})}
+const get=it=>val.get(it)??it.def??'',list=()=>path.length?path.at(-1).kids:main();
+const lock=r=>thumb&&(r.n=='CAMERA'||r.n=='SCENE FILE')&&!path.length;
+const col=(R,c,k)=>{const a=Math.floor(Math.max(0,c)/ROWS)*ROWS;return R.slice(a,a+ROWS).map((r,i)=>`<button tabindex="-1" class="r ${a+i==c?k:''} ${lock(r)?'g':''}" data-l="${a+i}"><b>${esc(r.n)}</b>${r.it?`<i>${esc(get(r.it))}</i>`:''}${r.kids||opts(r.it).length?'<u>▶</u>':''}</button>`).join('')};
+function draw(){const R=list(),c=cur.at(-1),r=R[c],num=ed&&ed.it.range;let say='',h='';
+ if(!on)h=`<p id="off">${thumb?'Thumbnail screen.':'Camera picture.'} Press MENU to open the menu.</p>`;
+ else if(num){h=`<div id="pic"></div><div id="path">${esc(['MENU',...path.map(p=>p.n),r.n].join('>'))}</div><button class="sq" style="top:46px" data-a="press">SET</button><button class="sq" style="top:124px" data-a="up" aria-label="Up">${UP}</button><div id="num">${esc(opts(ed.it)[ed.i])}</div><button class="sq" style="top:208px" data-a="down" aria-label="Down">${DN}</button><button class="sq" style="top:292px" data-a="exit" aria-label="Back">${BK}</button>`;say='Turn the multidial to change the value and press it to confirm. EXIT leaves without saving.'}
+ else{const L=ed?['EXIT',...opts(ed.it)]:R,x=ed?ed.i:c,a=Math.floor(x/ROWS)*ROWS,n=L.length;
+  h=`<div id="side"><button data-a="pgup" aria-label="Page up" ${a?'':'disabled'}>${UP}</button><button data-a="pgdn" aria-label="Page down" ${a+ROWS<n?'':'disabled'}>${DN}</button><button data-a="exit" aria-label="Back">${BK}</button></div>`;
+  let K=opt?[T.at(-1)]:main();path.forEach((p,i)=>{if(!(opt&&!i)){h+=`<div class="c p" aria-hidden="true">${col(K,K.indexOf(p),'q')}</div>`}K=p.kids});
+  h+=`<div class="c m ${ed?'wide':''}">${col(R,c,ed?'q':'a')}</div>`;
+  if(ed)h+=`<div class="c o">${L.slice(a,a+ROWS).map((o,i)=>`<button tabindex="-1" class="r ${a+i==x?'a':''}" data-o="${a+i}"><s>${a+i&&o==get(ed.it)?'✔':''}</s><b>${esc(o)}</b></button>`).join('')}</div>`;
+  say=r?r.it?r.it.what+(r.it.warn?' '+r.it.warn:''):r.what||'':'';if(r&&lock(r))say='This menu cannot be set while the thumbnail screen is open.'}
+ $('#lcd').innerHTML=h;$('#say').textContent=say;$('[data-a=thumb]').setAttribute('aria-pressed',thumb);
+ parent.postMessage({sim:{h:document.documentElement.offsetHeight+4,state:{on,title:['MENU',...path.map(p=>p.n)].join('>'),lines:on?R.map((r,i)=>[i==c,r.n,r.it?get(r.it):'']):[],ed:ed&&(ed.it.range?opts(ed.it)[ed.i]:ed.i)}}},'*')}
+function press(){const r=list()[cur.at(-1)];if(!r)return;
+ if(ed){const o=opts(ed.it);if(ed.it.range)val.set(ed.it,o[ed.i]);else if(ed.i)val.set(ed.it,o[ed.i-1]);ed=null;return}
+ if(r.kids){if(!lock(r)){path.push(r);cur.push(0)}return}
+ const o=opts(r.it);if(!o.length)return;const i=o.findIndex(x=>x==get(r.it)||r.it.range&&num(x)===num(get(r.it)));ed={it:r.it,i:r.it.range?Math.max(0,i):i<0?1:i+1}}
+function close(){on=false;path=[];cur=[0];ed=null;opt=false}
+function act(a){
+ if(a=='menu'){if(on)close();else{on=true}}
+ else if(a=='option'){close();on=opt=true;path=[T.at(-1)];cur=[0,0]}
+ else if(a=='thumb'){close();thumb=!thumb}
+ else if(on){if(a=='press')press();
+  else if(a=='exit'){if(ed)ed=null;else if(path.length>(opt?1:0)){path.pop();cur.pop()}else close()}
+  else{const n=ed?opts(ed.it).length+(ed.it.range?0:1):list().length,c=ed?ed.i:cur.at(-1),d={up:-1,down:1}[a],z=d?Math.max(0,Math.min(n-1,c+d)):Math.max(0,Math.min(n-1,(Math.floor(c/ROWS)+(a=='pgup'?-1:1))*ROWS));if(ed)ed.i=z;else cur[cur.length-1]=z}}
+ draw()}
+function go(x){const [t,b,i]=x.split('.').map(Number),it=M[t]?.scr[b]?.items[i];if(!it||it.h!=null)return;close();on=true;thumb=M[t].n=='THUMBNAIL';opt=M[t].n=='OPTION';
+ const find=(L,P,C)=>{for(let j=0;j<L.length;j++){if(L[j].it==it){path=P;cur=[...C,j];return 1}if(L[j].kids&&find(L[j].kids,[...P,L[j]],[...C,j]))return 1}};find(opt?[T.at(-1)]:main(),[],[]);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),l=e.target.closest('[data-l]'),o=e.target.closest('[data-o]');if(b)return act(b.dataset.a);
+ if(o){ed.i=+o.dataset.o;return act('press')}
+ if(l){const C=l.closest('.c');if(C.classList.contains('p')){const k=[...document.querySelectorAll('.c.p')].indexOf(C)+(opt?1:0);ed=null;path.length=k;cur.length=k+1;cur[k]=+l.dataset.l}else{ed=null;cur[cur.length-1]=+l.dataset.l}act('press')}});
+$('#lcd').addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowRight:'press',Enter:'press',Escape:'menu',ArrowLeft:'exit'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);act('menu');
+</script></body></html>

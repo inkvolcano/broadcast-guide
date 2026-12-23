@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONE X screen and buttons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:16px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;color:inherit}:focus-visible{outline:3px solid #7fdcf2;outline-offset:2px}
+.w{display:grid;grid-template-columns:minmax(0,320px) minmax(230px,1fr);gap:18px;align-items:start}@media(max-width:640px){.w{grid-template-columns:minmax(0,1fr)}}
+.cam{background:linear-gradient(90deg,#17191b,#25282b 22%,#25282b 78%,#17191b);border-radius:26px;padding:16px;display:grid;justify-items:center;gap:14px;user-select:none;-webkit-user-select:none}
+#c{display:block;width:100%;max-width:284px;height:auto;border-radius:50%;background:#050506;cursor:pointer}
+.b{background:#26292c;border:2px solid #0a0b0c;border-radius:50%;box-shadow:0 0 0 1px #3b4044;touch-action:none}.b:active,.b.d{background:#363b3f}#big{width:116px;height:116px}#small{width:72px;height:72px}
+#led{width:58px;height:13px;border-radius:7px;background:#0d0e0f}#led.g{background:#35e07a}#led.f{animation:f 1s steps(2,jump-none) infinite}#led.l{animation:l 1.2s steps(1) infinite}@keyframes f{0%{background:#0d0e0f}100%{background:#35e07a}}@keyframes l{0%{background:#35e07a}50%{background:#3d8bff}}
+.g{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.g button,.r button{min-height:44px;padding:6px 12px;background:#343b3e;border:1px solid #566065;border-radius:8px}.g button[aria-pressed=true]{background:#eef2f2;color:#1b1f20}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.r button{background:#30363a}
+h2{font:600 21px "Barlow Semi Condensed",sans-serif;margin:0 0 6px}p{margin:0 0 10px}a{color:#7fdcf2}.no{border-left:3px solid #e9b949;padding-left:10px}.no:empty{display:none}dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{font-weight:600}dd{margin:0}
+</style></head><body>
+<div class="g" id="g"></div><div class="w"><div class="cam"><canvas id="c" width="640" height="640" aria-hidden="true"></canvas><button class="b" id="big" aria-label="Large button: press, or hold"></button><button class="b" id="small" aria-label="Small button: press, or hold"></button><div id="led" aria-hidden="true"></div>
+<div class="r"><button data-b="big">Large: press</button><button data-b="big" data-h="1">Large: hold</button><button data-b="small">Small: press</button><button data-b="small" data-h="1">Small: hold</button></div></div><div id="x" aria-live="polite"></div></div>
+<script src="pages.js"></script><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i);
+/* id: [button text, title, text, manual pages, what the two buttons do] */
+const PH=[['Large, press','Takes the photo'],['Large, hold','Standard, HDR, Interval'],['Small, press','Next: settings'],['Small, hold','Camera off']],LS=[['Small, press','Next line'],['Large, press','Changes the line'],['Large, press on the top line','Next list: photo, video, Wi-Fi, more']];
+const P={
+ video:['Video','Video mode','Battery, Wi-Fi, recording time left, resolution and mode, from top to bottom. The times are the ones in Insta360’s pictures.',['screen','use'],[['Large, press','Starts recording'],['Large, hold','Standard, Bullet Time, Timelapse, HDR'],['Small, press','Next: photo'],['Small, hold','Camera off']]],
+ photo:['Photo','Photo mode','Battery, Wi-Fi, photos left, resolution and mode, from top to bottom. The numbers are the ones in Insta360’s pictures.',['screen','use'],PH],
+ gear:['Settings','Settings','Press the large button to open the settings.',['use','setb'],[['Large, press','Opens the photo settings'],['Small, press','Next: video'],['Small, hold','Camera off']]],
+ pset:['Photo settings','Photo settings','The settings of the three kinds of photo.',['use','setb'],LS],
+ vset:['Video settings','Video settings','The settings of Standard, Bullet Time and Timelapse. Insta360 shows no picture of the settings of HDR video.',['use','setb'],LS],
+ wifi:['Wi-Fi','Wi-Fi settings','Switch Wi-Fi on or off and look up the password.',['wifi','connect'],LS],
+ more:['More','More settings','The list with the “i” icon. It is longer than the screen, so it scrolls.',['use','flicker','format','quick'],LS],
+ rec:['','Recording','The recording time counts up. The light flashes green, or green and blue in Timelapse.',['use','light'],[['Large, press','Stops']]],
+ pass:['','Wi-Fi password','The name of the camera ends in the last six characters of its serial number. The password here is the example in Insta360’s picture.',['wifi']],
+ off:['Camera off','Camera off','Hold the small button to switch the camera on.',['use'],[['Small, hold','Camera on'],['Large, hold','Records right away, if QuickCap is on']]],
+ usbdisk:['Connected to a computer','U Disk','The camera shows this when it is connected to a computer, so that you can open the card there.',['firmware']],
+ fw:['Firmware check','FW Checking','The camera shows this when it starts with new firmware on the card. After that the screen stays dark and the light is blue while it updates.',['firmware']]};
+const K0=['Kind of photo','Standard, HDR or Interval. The lines below change with it.',['use','photo']];
+const D={
+ video:{standard:['Standard','Normal 360 video, up to 5.7K.',['use','video']],bullet:['Bullet Time','For swinging the camera around you. 3K at 100 frames per second.',['bullet','video']],lapse:['Timelapse','Speeds up slow change. It records no sound.',['use','video']],hdr:['HDR video','For scenes with bright and dark parts, with a camera that stands still. 5.7K at 25 frames per second.',['hdr','video']]},
+ photo:{standard:['Standard photo','One 360 photo of 18 megapixels.',['use']],hdr:['HDR photo','Saves three photos. The app or Studio joins them.',['photo','use']],interval:['Interval shooting','Takes a photo again and again.',['use','photo']]},
+ pset:{kind:K0,timer:['Timer','Off, 3s, 5s, 10s, 15s, 20s, 30s, 45s or 60s. You hear a countdown.',['use','shootb']],raw:['RAW','Also saves DNG files. Open them in Studio first.',['photo']],step:['Step','The exposure step between the HDR photos. The picture shows 4ev. The manual does not list other values.',['use']],pint:['Interval','The time between two photos. The picture shows 3s. The manual does not list other values.',['use']],done:['Done','Saves the settings.',['setb']]},
+ vset:{kind:['Kind of video','Standard, Bullet Time or Timelapse.',['use']],res:['Resolution and frame rate','5.7K at 30, 25 or 24, 4K at 50 or 30, or 3K at 100 frames per second. The picture shows only 3K 100fps. The order of the others is not shown.',['setb','product']],iso:['ISO','The sensitivity to light. The picture shows Auto. The other values are not listed for the camera screen. In the app you can choose 100 to 3200.',['use','product']],shutter:['Shutter','The picture shows Fast. The manual does not explain the choices.',['use']],log:['LOG','A flat picture for color grading.',['video']],lint:['Interval','The time between two pictures. The picture shows 1s. The manual does not list other values.',['use']],done:['Done','Saves the settings.',['setb']]},
+ wifi:{wifi:['WiFi','On or off.',['wifi']],pass:['WiFi Password','Press the large button to see the name and the password.',['wifi','connect']],done:['Done','Saves the settings.',['setb']]},
+ more:{about:['About','Shows the serial number.',['alone']],quick:['QuickCap','QuickCapture. When it is on, hold the large button of a camera that is off to start recording. It records normal video.',['use','quick','alone']],led:['LED','On or off. The manual shows this line without an explanation.',['use']],beep:['Beep','On or off. The manual shows this line without an explanation.',['use']],usb:['USB','iOS or Android for a phone on a cable, U Disk for a computer.',['alone','link','firmware']],flicker:['FlickerFix','Auto, 50Hz or 60Hz. Against flickering lamps. 50Hz for the EU, the UK and China, 60Hz for the Americas and Japan.',['flicker']],format:['Format','Erases the card. Choose ✓ to confirm.',['format']],restore:['Restore','Puts the camera settings back. Your files stay on the card.',['reset']]}};
+const KEY={video:['standard','bullet','lapse','hdr'],photo:['standard','hdr','interval']};
+let st=OXS.init(),msg='',tick=0;const e=s=>s.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'),A=n=>`<a href="${OXP.url(n)}" target="_blank" rel="noopener">${OXP.label(n)}</a>`,src=p=>'<p>Manual: '+p.map(A).join(', ')+'.</p>';
+$('g').innerHTML=Object.entries(P).filter(([,p])=>p[0]).map(([i,p])=>`<button data-s="${i}">${p[0]}</button>`).join('');
+const cur=()=>st.s=='video'?KEY.video[st.vk]:st.s=='photo'?KEY.photo[st.pk]:st.sel>=0&&OXS.rows(st)?OXS.rows(st)[st.sel]:null;
+const paint=()=>OXS.draw($('c').getContext('2d'),640,640,{st});
+function ui(){paint();clearInterval(tick);if(st.s=='rec')tick=setInterval(()=>{st.t++;paint()},1000);
+ $('led').className=st.s=='off'?'':st.s=='rec'?(st.vk==2&&!st.q?'l':'f'):'g';
+ $('g').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==({rec:'video',pass:'wifi'}[st.s]||st.s)));
+ const p=P[st.s],d=D[st.s]?.[cur()];
+ $('x').innerHTML=`<p class="no">${e(msg)}</p>`+(d?`<h2>${e(d[0])}</h2><p>${e(d[1])}</p>${src(d[2])}`:'')+`<h2>${e(p[1])}</h2><p>${e(p[2])}</p>`+(p[4]?'<dl>'+p[4].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>':'')+(d?'':src(p[3]));post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:document.body.scrollHeight,state:{screen:st.s,st:{...st,v:{...st.v}}}}},'*');
+const act=(b,h)=>{msg=OXS.press(st,b,!!h);if(st.flash){st.flash=0;$('led').animate?.([{opacity:0},{opacity:1}],400)}ui()};
+/* open a screen from outside: screen, or screen.line */
+const to=(s,p)=>{if(!P[s])return;msg='';st.s=s;st.sel=-1;st.t=0;st.q=0;if(s=='video'&&p)st.vk=Math.max(0,KEY.video.indexOf(p));if(s=='photo'&&p)st.pk=Math.max(0,KEY.photo.indexOf(p));
+ if(p&&OXS.LISTS.includes(s)){if(s=='pset')st.pk={step:1,pint:2}[p]??0;if(s=='vset')st.vl={lint:2}[p]??0;st.sel=OXS.rows(st).indexOf(p)}ui()};
+for(const b of ['big','small']){const el=$(b);let t=0,done=0;const end=()=>{clearTimeout(t);el.classList.remove('d')};
+ el.addEventListener('pointerdown',()=>{done=0;el.classList.add('d');t=setTimeout(()=>{done=1;act(b,1)},700)});for(const n of ['pointerup','pointercancel','pointerleave'])el.addEventListener(n,end);
+ el.addEventListener('click',()=>{if(!done)act(b,0);done=0});el.addEventListener('contextmenu',v=>v.preventDefault())}
+document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.s)to(b.dataset.s);else if(b.dataset.b)act(b.dataset.b,b.dataset.h)});
+$('c').onclick=()=>{msg='This is not a touchscreen. Use the two buttons.';ui()};
+addEventListener('message',v=>{const m=v.data?.guide;if(!m)return;const [s,p]=String(m.go||m.act||'').split('.');to(s,p)});
+new ResizeObserver(post).observe(document.body);document.fonts?.ready.then(ui);ui();
+</script></body></html>

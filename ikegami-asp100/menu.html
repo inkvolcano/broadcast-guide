@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASP-100 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>#w{position:relative;container-type:inline-size;background:#0a0b0c;border:2px solid #59646a;border-radius:4px;padding:3cqw 4%;min-height:0;overflow:hidden}#t{font:clamp(11px,3.1cqw,19px)/1.42 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#f2f5f4;min-height:17em}#t i{font-style:normal;background:#f2f5f4;color:#0a0b0c}#t s{text-decoration:none;color:#768084}#p{position:absolute;right:7%;top:16%;width:22cqw;aspect-ratio:1}#p[hidden]{display:block!important;visibility:hidden}#say b{display:block;font-size:19px}</style></head><body>
+<div id="w"><div id="t" role="img"></div><svg id="p" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a2d2f"/><g id="pr"></g></svg></div>
+<div class="k" id="k"></div><p id="say" aria-live="polite"></p>
+<script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),pg=(...n)=>n.map(p=>`<a href="${ASP_MANUAL}#page=${p}" target="_blank" rel="noopener">Manual page ${p}</a>`).join(', ');
+$('#k').innerHTML=[['preset','PRESET'],['up','▲'],['down','▼'],['ent','ENT'],['esc','ESC'],['next','Next value']].map(([a,n])=>`<button data-a="${a}">${n}</button>`).join('');
+const FILES=['D65','D93',...[1,2,3,4,5,6,7,8].map(n=>'FILE'+n)],f3=n=>(n/1000).toFixed(3);
+/* start values as pictured on page 4; 9300 K has none in the manual */
+let S,V={file:0,u:[[313,329],[310,330]]},tm,note='';
+const start=()=>{clearTimeout(tm);S={m:'off'};note=''},awb=(i=0)=>S={m:'awb',i},val=i=>i==1?[313,329]:i==3?V.u[0]:i==4?V.u[1]:null,xy=v=>v?`x : ${f3(v[0])}  y : ${f3(v[1])}`:'x : –  y : –';
+const row=(s,on,dim)=>on?`<i>${s}</i>`:dim?`<s>${s}</s>`:s;
+function scr(){const m=S.m,A=(foot,dim)=>['(AUTO WHITE BALANCE)',...ASP_AWB.map((n,j)=>row(`${j+1}. ${n}`,j==S.i,dim)),...foot];
+ if(m=='off')return [];
+ if(m=='pre')return ['(PRESET MENU)',...ASP_PRE.map((n,j)=>j==0?row('1. SELECT FILE',S.i==0&&!S.ed)+'   '+row(FILES[S.ed?S.f:V.file],S.ed):row(`${j+1}. ${n}`,j==S.i)+(j==4?'   AUTO':'')),'','ENTER→ ENT  EXIT→ ESC'];
+ if(m=='awb'){const v=S.i>0&&S.i<5;return A([v?xy(val(S.i)):'','SEL→ ↑ ↓','EXE→ ENT  EXIT→ ESC'])}
+ if(m=='cal')return A(['',['DARKEN THE SENSOR','PROCESSING ..','COMPLETE'][S.s],'EXE→ ENT  EXIT→ ESC']);
+ if(m=='run'){const v=val(S.i);return S.s==0?[v?`${f3(v[0])}  ${f3(v[1])}`:'','CANCEL→ ESC']:A(['',['','COMPLETE','DATA SAVE !','DATA CLEAR !'][S.s],S.s==1?'SAVE→ ENT  CANCEL→ ESC':'EXE→ ENT  EXIT→ ESC'])}
+ if(m=='win')return A(['','SEL→ ↑ ↓','EXE→ ENT  EXIT→ ESC']);
+ if(m=='mea')return ['x : 0.313  y : 0.329  L : 130.10','(MODE : HLM-1750WR)','','MODE→ ENT  END→ ESC'];
+ if(m=='usr'){const u=j=>{const e=S.ed&&S.i==j,v=V.u[j],d=S.ed&&!e||S.s;return [row(`${j+1}. USER${j+1} DATA EDIT`,!S.ed&&!S.s&&S.i==j,d),'   '+(e?`x : ${row(f3(v[0]),S.c==0)}  y : ${row(f3(v[1]),S.c==1)}`:row(xy(v),0,d))]};return ['(USER DATA EDIT)',...u(0),...u(1),row('3. DATA SAVE',!S.ed&&S.i==2,S.ed),'',S.s==2?'DATA SAVE !':S.s==3?'DATA CLEAR !':'',S.s==1?'':'SEL→ ↑ ↓',S.s==1?'SAVE→ ENT  CANCEL→ ESC':'EXE→ ENT  EXIT→ ESC']}}
+const PR=`<path d="M50 0C52 14 62 24 74 44C90 70 82 96 50 96C18 96 10 70 26 44C38 24 48 14 50 0" fill="#f4f5f3"/><path d="M26 44Q50 40 74 44" stroke="#d5262c" stroke-width="4" fill="none"/><path d="M50 34v18M41 43h18" stroke="#111" stroke-width="2"/>`;
+function say(){if(note)return note;const m=S.m,i=S.i;
+ if(m=='off')return `<b>Start on the monitor</b>These menus are on the monitor, not on the probe. Press PRESET. ${pg(2)}`;
+ if(m=='pre')return S.ed?`<b>Choose the file</b>▲ and ▼ go through D65, D93 and FILE1 to FILE8. ENT keeps the choice. ${pg(2)}`:i==0?`<b>Select file</b>The memory that the adjustment goes into. Press ENT to change it. ${pg(2)}`:i==6?`<b>Auto white balance</b>Press ENT to open the menu for the probe. ${pg(2)}`:`<b>${ASP_PRE[i]}</b>The manual of the ASP-100 only shows the name. ${pg(2)}`;
+ if(m=='awb')return i==0?`<b>Calibration</b>Do this first, each time after you connect the probe to USB. Press ENT. ${pg(5)}`:i<5?`<b>${ASP_AWB[i]}</b>${i==2?'The manual gives no x and y for 9300 K, so they are left open here. ':'The line at the bottom shows the target. '}Put the probe on the screen with the middle of its red line on the measuring point, then press ENT. ${pg(i<3?6:7)}`:i==5?`<b>User data edit</b>Press ENT to change the values of USER1 and USER2. ${pg(4)}`:`<b>Measurement</b>Press ENT. ${pg(3)}`;
+ if(m=='cal')return ['<b>Make it dark</b>Lay the probe with its flat side on a table, so that no light gets in. Press ENT.','<b>Calibration runs</b>It really takes about 30 seconds. Keep it dark.','<b>Ready</b>Press ESC to go back to the menu.'][S.s]+' '+pg(5);
+ if(m=='run')return ['<b>Adjusting</b>It really takes 2 to 3 minutes. ESC stops it.','<b>Ready</b>ENT saves the result, ESC throws it away.','<b>Saved</b>Press ESC to go back.','<b>Not saved</b>Press ESC to go back.'][S.s]+' '+pg(i<3?6:7);
+ if(m=='win')return `<b>Choose the test signal</b>Set the test signal of the monitor to WINDOW and put the probe there. Then press ENT. ${pg(3)}`;
+ if(m=='mea')return `<b>Measuring</b>x and y are the colour, L is the brightness. MODE is the monitor type. These numbers are the example of the manual. ESC ends it. ${pg(3)}`;
+ return (S.s==1?'<b>Save the data?</b>ENT saves, ESC cancels.':S.s==2?'<b>Saved</b>Press ESC to go back.':S.s==3?'<b>Not saved</b>Press ESC to go back.':S.ed?`<b>Change ${S.c?'y':'x'}</b>▲ and ▼ change the value. ${S.c?'Press ENT when you are done.':'Next value goes to y.'} The manual prints a question mark for the key that goes from x to y.`:i==2?'<b>Data save</b>Press ENT to save the new values.':`<b>USER${i+1}</b>Press ENT to change x and y. These start values are the ones in the manual.`)+' '+pg(4)}
+function paint(){const l=scr();$('#t').innerHTML=l.map(x=>x||' ').join('\n');$('#t').setAttribute('aria-label','Screen: '+$('#t').textContent.replace(/\s+/g,' '));const on=S.m=='awb'&&S.i>0&&S.i<5||S.m=='run'||S.m=='mea';$('#p').toggleAttribute('hidden',!on);$('#pr').innerHTML=S.m=='run'&&S.s>1?'':S.m=='mea'?`<g transform="rotate(180 50 50)">${PR}</g>`:PR;$('#say').innerHTML=say();if(parent!=window)parent.postMessage({sim:{h:document.body.offsetHeight+2,state:{}}},'*')}
+const later=(f,t)=>{clearTimeout(tm);tm=setTimeout(()=>{f();paint()},t)};
+function act(a){note='';const m=S.m,d=a=='down'?1:a=='up'?-1:0;
+ if(a=='preset'){clearTimeout(tm);S={m:'pre',i:0}}
+ else if(m=='off');
+ else if(m=='pre'){if(S.ed){if(d)S.f=(S.f+d+10)%10;else if(a=='ent'){V.file=S.f;S.ed=0}else if(a=='esc')S.ed=0}else if(d)S.i=Math.max(0,Math.min(6,S.i+d));else if(a=='esc')start();else if(a=='ent'){if(!S.i){S.ed=1;S.f=V.file}else if(S.i==6)awb();else note=`<b>${ASP_PRE[S.i]}</b>The manual of the ASP-100 does not show this page. Look in the manual of your monitor. ${pg(2)}`}}
+ else if(m=='awb'){if(d)S.i=Math.max(0,Math.min(6,S.i+d));else if(a=='esc')S={m:'pre',i:6};else if(a=='ent'){const i=S.i;if(!i)S={m:'cal',i,s:0};else if(i<5){S={m:'run',i,s:0};later(()=>S.s=1,2500)}else if(i==5)S={m:'usr',i:0,ed:0,s:0};else S={m:'win',i}}}
+ else if(m=='cal'){if(a=='esc'){clearTimeout(tm);awb()}else if(a=='ent'&&!S.s){S.s=1;later(()=>S.s=2,2000)}}
+ else if(m=='run'){if(a=='esc'){if(S.s==1)S.s=3;else{clearTimeout(tm);awb(S.i)}}else if(a=='ent'&&S.s==1)S.s=2}
+ else if(m=='win'){if(a=='ent')S={m:'mea',i:6};else if(a=='esc')awb(6)}
+ else if(m=='mea'){if(a=='esc')awb(6);else if(a=='ent')note=`<b>Monitor type</b>ENT goes to another type. The manual pictures only HLM-1750WR and does not list the others. ${pg(3)}`}
+ else if(m=='usr'){if(S.ed){const v=V.u[S.i];if(d)v[S.c]=Math.max(0,Math.min(999,v[S.c]-d));else if(a=='next')S.c^=1;else if(a=='ent')S.ed=0;else if(a=='esc'){V.u[S.i]=S.old;S.ed=0}}
+  else if(S.s){if(S.s==1){if(a=='ent')S.s=2;else if(a=='esc')S.s=3}else if(a=='esc')awb(5)}
+  else if(d)S.i=Math.max(0,Math.min(2,S.i+d));else if(a=='esc')awb(5);else if(a=='ent'){if(S.i==2)S.s=1;else{S.old=[...V.u[S.i]];S.ed=1;S.c=0}}}
+ paint()}
+function go(g){start();const [m,i]=g.split('.');S={m:m=='p'?'pre':'awb',i:+i};paint()}
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});addEventListener('resize',()=>paint());document.fonts?.ready.then(()=>paint());start();paint();
+window.__s={get S(){return S},act,go,d:()=>scr()};
+</script></body></html>

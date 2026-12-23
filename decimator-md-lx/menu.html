@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MD-LX signal helper</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../decimator-shared/sim.css"><link rel="stylesheet" href="panel.css"></head><body><div id="w">
+<h2>Mode</h2><div id="mode" class="modes"></div><p id="what" aria-live="polite"></p>
+<h2>What comes in</h2><p class="lab">HDMI INPUT</p><div id="h" class="seg" role="group" aria-label="HDMI input"></div><p class="lab">SDI INPUT</p><div id="s" class="seg" role="group" aria-label="SDI input"></div>
+<h2>What goes out</h2><svg id="draw" viewBox="0 0 342 130" aria-hidden="true"></svg><dl id="out" aria-live="polite"></dl>
+</div>
+<script src="flow.js"></script><script src="sim.js"></script></body></html>

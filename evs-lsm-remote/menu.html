@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LSM Remote display, practice copy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0f1113;color:#eceded;font:15px/1.4 Barlow,Roboto,Arial,sans-serif;padding:12px}
+canvas{width:100%;aspect-ratio:240/64;display:block;border:3px solid #2c3036}
+label{display:block;margin:0 0 10px;font-size:14px;color:#c9cccf}select{width:100%;min-height:44px;margin-top:4px;background:#1c1f23;color:#fff;border:1px solid #6a6d72;border-radius:6px;font:inherit;padding:0 8px}
+.k{display:grid;gap:6px;margin:8px 0}.four{grid-template-columns:repeat(4,1fr)}.five{grid-template-columns:repeat(5,1fr)}
+button{min-height:44px;padding:2px;border:1px solid #6a6d72;border-radius:6px;background:#e4e5e3;color:#17181b;font:600 13px/1.2 Barlow,Arial,sans-serif;cursor:pointer}.f button{background:#26292e;color:#fff}button[aria-pressed=true]{background:#d8203c;color:#fff}button:focus-visible,select:focus-visible{outline:3px solid #6cc4ff;outline-offset:1px}
+small{display:block;font-weight:500}p{margin:6px 0;color:#c9cccf;font-size:14px}#m{min-height:42px;color:#fff;font-size:15px}</style></head><body>
+<label>Screen<select id="pg"></select></label>
+<canvas id="c" width="1440" height="384" role="img"></canvas>
+<div class="k four" id="ab" role="group" aria-label="Soft keys"></div>
+<div id="m" aria-live="polite"></div>
+<div class="k four" role="group" aria-label="Small keys"><button data-a="menu">MENU</button><button data-a="shift" id="sh">SHIFT</button><button data-a="clear" id="cl">CLEAR</button><button data-a="enter">ENTER</button></div>
+<div class="k five f" id="f" role="group" aria-label="F keys"></div>
+<div class="k five" role="group" aria-label="Other keys"><button data-a="record"><small>Return</small>RECORD</button><button data-a="plst"><small>Loop</small>PLST</button><button data-a="in">IN</button><button data-a="take">TAKE</button><button data-a="page" data-s="1">Page</button><button data-a="net" data-s="1">Network</button><button data-a="goto" data-s="1">Goto TC</button></div>
+<p id="s"></p><p>Network, Goto TC and Page are upper functions, so press SHIFT first on the real remote. Clip names, server names and times are the examples of the manual.</p>
+<script src="lcd.js"></script><script>
+const $=i=>document.getElementById(i),g=$('c').getContext('2d');let S=LCD.init();
+$('pg').innerHTML=Object.entries(LCD.screens).map(([k,s])=>`<option value="${k}">${s.n}</option>`).join('');
+$('ab').innerHTML=[...'ABCD'].map(x=>`<button data-a="${x}"></button>`).join('');$('f').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(i=>`<button data-a="f${i}">F${i}</button>`).join('');
+const E=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function ui(){g.setTransform(6,0,0,6,0,0);LCD.draw(g,S);const r=LCD.rows(S),b=S.sec&&r.up?r.up:r.lo||[];
+ $('c').setAttribute('aria-label',r.n+': '+[...r.t.map(t=>t[2].trim()),...(r.up||[]),...(r.lo||[])].filter(Boolean).join(', '));
+ $('ab').querySelectorAll('button').forEach((e,i)=>{e.innerHTML=`<small>${E(b[i]||'')||'&nbsp;'}</small>${'ABCD'[i]}: ${E(b[i+4]||'no function')}`});
+ $('pg').value=S.scr;$('m').textContent=S.msg;$('sh').setAttribute('aria-pressed',!!S.shift);$('cl').setAttribute('aria-pressed',!!S.clr);
+ $('s').textContent=`Redrawn from the operation manual, page ${[].concat(r.p).join(' and ')}.`+(r.part?' The manual shows only the key labels here, not the text above them.':'');post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:Math.ceil(document.body.getBoundingClientRect().height),state:{lcd:JSON.parse(JSON.stringify(S))}}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){LCD.act(S,'key:'+b.dataset.a);ui()}});
+$('pg').onchange=e=>{LCD.act(S,'go:'+e.target.value);ui()};
+addEventListener('message',e=>{const d=e.data?.guide;if(!d||e.source!=parent)return;if(d.go)LCD.act(S,'go:'+d.go);else if(d.act=='reset')S=LCD.init();else if(d.act)LCD.act(S,d.act);ui()});
+addEventListener('resize',post);if(location.hash.length>1)LCD.act(S,'go:'+location.hash.slice(1));ui();
+</script></body></html>

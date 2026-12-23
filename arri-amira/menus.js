@@ -1,0 +1,220 @@
+/* AMIRA menus, from the User Manual SUP 6.1 (18 November 2020). p = page. at = where the setting sits.
+   v = what it can be set to, r = [lowest, highest, step], d = start value, dp = page that gives that start value, w = own screen in menu.html. */
+const AMIRAMENU=(()=>{
+const CO=['Red','Green','Blue','Cyan','Magenta','Yellow','Black','White'],PC=['Red','Green','Blue','Cyan','Magenta','Yellow','White'],SH=['Off','25%','50%','75%','100%'],MK=['Off','Dot','Small Dot','Cross','Small Cross'],PROC=['Log C','Look','ALEXA Classic 709'],AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],OO=['On','Off'],S2=['small','large'];
+const i=(go,n,at,p,what,o={})=>({go,n,at,p,what,...(Array.isArray(o.v)?{opts:o.v.join(', ')}:{}),...o});
+const PS='Recording > Project settings',RM='Recording > Record mode',AU='Recording > Audio recording',BT='Recording > Rec beeper/tally',EM='Monitoring > EVF/Monitor',EP=EM+' > EVF/Monitor Processing > Peaking',EO=EM+' > EVF overlays',MO=EM+' > Monitor overlays',ES=EM+' > Settings',SDI='Monitoring > SDI',SP=SDI+' > SDI processing',SO=SP+' > Overlays',FL='Monitoring > Frame lines',EX='Monitoring > Exposure tools',SE='System > Sensor',CAP='System > Camera access protocol (CAP)',NW='System > Network / WiFi',LI='System > Licensed features',UP='System > Update',LM='System > Lens mount settings',BD='System > Buttons + display',CF='HOME > LOOK > Config',TO='HOME > TC > Options';
+const STAT='Info 1, Info 2, Timecode, Audio, Lens data, Lens focus distance',FMT=['422 1.5G HD','422 3G HD','444 3G HD','422 6G UHD','DL 422 3G UHD','DL 422 6G UHD'];
+const ov=(k,at,n,mon)=>[
+ i(k+'fl','Frame lines',at,88,`Shows the frame lines ${n}.`,{v:OO,k:'aspect ratio guide'}),
+ i(k+'sh','Frame lines shading',at,88,`Darkens the picture outside the frame line ${n}.`,{v:SH}),
+ i(k+'cm','Center mark',at,88,`The mark in the middle of the picture ${n}.`,{v:MK}),
+ i(k+'mask','Surround mask',at,88,`How the extra area around the recorded picture is marked ${n}.${mon?' The see-through masks are not there for the monitor.':''}`,{v:mon?['Black line','Colored line']:['Black line','Colored line','25%','50%','75%']})];
+const pk=(k,at,n)=>[
+ i(k+'pk','Peaking',at,92,`Marks the parts of the picture that are in focus ${n}.`,{v:OO,k:'focus sharp'}),
+ i(k+'pkm','Peaking mode',at,92,'Color puts a color on the sharp parts. Aperture only makes edges stronger.',{v:['Color','Aperture'],k:'focus sharp'}),
+ i(k+'pkl','Peaking level',at,92,'Strength of the peaking.',{r:[1,20,1],opts:'1 to 20'}),
+ i(k+'pko','Peaking offset shift',at,92,'The threshold at which color peaking starts, relative to the level. The manual gives no range.'),
+ i(k+'pkc','Color',at,92,'Color of color peaking.',{v:PC})];
+const sd=n=>[
+ i(`sdi${n}fmt`,`SDI ${n} format`,SDI,[97,98],`Signal of the SDI ${n} output. A format with DL (dual link) needs both SDI outputs.`,{v:FMT,warn:'The UHD formats are only there when you record in 3.2K or 4K UHD, and need the 4K UHD license.',k:'output resolution 4k'}),
+ i(`sdi${n}fps`,`SDI ${n} frame rate`,SDI,[97,98],`Frame rate and scan type of SDI ${n}. Lower than the sensor frame rate drops frames, higher repeats them. The choice depends on the format.`,{opts:'422 1.5G HD: 23.976p to 30p, 50i, 59.94i, 60i, 23.976psf to 30psf. 422 3G HD and DL 422 6G UHD: 48p, 50p, 59.94p, 60p. The others: 23.976p to 30p'}),
+ i(`sdi${n}lvl`,`SDI ${n} 3G level`,SDI,98,'3G level A or B, whichever the connected device needs.',{v:['A','B']}),
+ i(`sdi${n}img`,`SDI ${n} image`,SDI,[98,99],n==1?'Clean is only the picture. Processed can have status text and surround view.':'Clean or processed for SDI 2. To have a processed picture on both outputs, make SDI 2 a clone of SDI 1.',{v:['Clean','Processed'],k:'clean feed without text'})];
+const tabs=[
+{n:'HOME',p:46,items:[
+ i('fps','FPS','HOME',[46,60],'Sensor frame rate. Higher than the project rate gives slow motion, lower gives time lapse. The label turns orange when it differs from the project rate.',{opts:'0.75 to 100, or 200 with an Advanced or Premium license, as a list of up to 16 values. Codec, resolution and card limit the highest rate',warn:'With MPEG-2 HD the camera always runs at the project rate.',d:'25.000',dp:46,k:'speed slow motion overcrank undercrank fast'}),
+ i('tc','TC','HOME',[46,65,66],'Shows the timecode and the project rate and opens the timecode settings. The label turns orange when the timecode is forced to Rec run or the outside signal is missing.',{w:'tc',d:'18:46:23:03',dp:46,k:'timecode clock'}),
+ i('shutter','SHUTTER','HOME',[47,60,61],'Shutter angle or exposure time. An angle gives another exposure time at another frame rate. A time stays the same.',{opts:'5.0° to 356.0°, or 1 to 1/8000 s, as a list of up to 16 values',d:'1/100',dp:46,warn:'Longer than 1/24 s can show single bright pixels.',k:'motion blur exposure time angle flicker'}),
+ i('ei','EI','HOME',[47,61,62],'Exposure Index, the sensitivity of the camera. 800 is the base. Low values give less noise and more room in the shadows. High values give more room in the highlights and more noise. The EI switch on the camera holds the values you use most, one per position.',{v:['160','200','250','320','400','500','640','800','1000','1280','1600','2000','2560','3200'],opts:'160 to 3200 in steps of 1/3 stop',d:'800',dp:46,k:'iso asa gain sensitivity brighter darker noise'}),
+ i('nd','ND','HOME > EI',[62,63],'The motorized neutral density filter in the camera. It cuts all colors of light equally. It changes at once, without confirming. The ND switch on the camera does the same.',{v:['-','0.6','1.2','2.1'],opts:'- (clear), 0.6, 1.2, 2.1',d:'-',dp:46,warn:'If the filter was changed here, the ND switch may point at another value. The ND value then turns orange. Move the switch once to go by the switch again.',k:'neutral density sunlight filter too bright'}),
+ i('iris','IRIS','HOME > EI',63,'Opens and closes the iris of an EF lens. Turn the jogwheel to change it, press it to switch between full stops and smaller steps.',{k:'aperture diaphragm'}),
+ i('irism','Auto iris mode','HOME > EI > IRIS > Options',63,'What the automatic iris looks at. You start auto iris with a user button.',{v:['Integral','Center'],opts:'Integral (the whole picture), Center (the middle counts more)'}),
+ i('iriso','Auto iris offset','HOME > EI > IRIS > Options',63,'Makes the automatic iris a little brighter or darker.',{opts:'up to +/- 3 stops in steps of 1/3 stop'}),
+ i('wb','WB','HOME',[47,64],'White balance in kelvin, matched to the light. The small figure is CC, the green and magenta correction. The WB switch on the camera has one value per position.',{opts:'2000 to 11000 K in steps of 10 K, CC -16.0 to +16.0, as a list of up to 16 values',d:'5600/+0.0',dp:46,k:'kelvin color temperature tint green magenta awb'}),
+ i('awbm','Auto WB mode','HOME > WB > Options',65,'How the automatic white balance measures. Matrix finds the best part of the whole picture. Center uses only the middle, so fill it with a gray card.',{v:['Matrix','Center'],k:'gray card'}),
+ i('wbt','WB tracking on position IV','HOME > WB > Options',65,'When it is on, position IV of the WB switch keeps changing the white balance with the picture. It always measures in Matrix mode.',{v:OO,k:'automatic continuous'}),
+ i('look','LOOK','HOME',[47,68,69],'The look, which gives the picture its color and contrast. The tile also shows what is recorded: Log C or the look.',{v:['ARRI 709','ALEXA Classic 709','ARRI 2100 HLG 1K 200','ARRI 2100 PQ 1K 200','ARRI 709 Multicam','Commercial','Landscape','LCC 709','TV-neutral','TV-warm','Vibrant'],d:'ARRI 709',dp:46,warn:'With an HDR look, record in Log C, so the look is not fixed in the recording. ALEXA Classic 709 needs the Premium license.',k:'color style lut'}),
+ i('lookp','Look parameters','HOME > LOOK',[71,72,73,74,75],'Shows the values of the look and changes them. The CDL part works on the Log C picture, the VIDEO part on the finished picture.',{w:'lookp',warn:'Editing overwrites the look file. Duplicate it first. ARRI 709 and the looks of the ARRI Look Library cannot be edited directly. The Log C part needs the Advanced license.',k:'gamma knee saturation black slope offset power paint'}),
+ i('looke','Edit looks','HOME > LOOK',[71,74,76],'The list of looks in the camera. DUPLICATE makes a copy under a new name. ADD brings in looks from the USB stick or the ARRI Look Library.',{opts:'The Look Library has 87 looks, each in the strengths Low, Medium and High. It needs a license, included in AMIRA Premium cameras shipped from May 2017 on',k:'import copy library lut'}),
+ i('rproc','Recording processing',CF,[69,70],'Records the flat Log C picture or the picture with the look.',{v:['Log C','Look'],d:'Look',dp:46,warn:'It cannot be changed with ARRIRAW. Log C needs the Advanced or Premium license and does not work with MPEG-2 HD.',k:'log flat lut bake'}),
+ i('eproc','EVF/Mon proc.',CF,70,'Which picture the viewfinder and monitor show.',{v:PROC,k:'log flat lut'}),
+ i('s1proc','SDI 1 processing',CF,70,'Which picture SDI 1 shows.',{v:PROC,k:'log flat lut'}),
+ i('s2proc','SDI 2 processing',CF,70,'Which picture SDI 2 shows.',{v:PROC,k:'log flat lut'}),
+ i('s1cs','SDI 1 color space',CF,[70,71],'Color space of SDI 1.',{v:['REC 709','REC 2020']}),
+ i('s2cs','SDI 2 color space',CF,[70,71],'Color space of SDI 2.',{v:['REC 709','REC 2020']}),
+ i('tcrun','Run mode',TO,67,'When the timecode counts. Free run needs a sensor frame rate equal to the project rate. If not, the camera switches to Rec run for the time being.',{v:['Rec run','Free run'],opts:'Rec run (only while recording), Free run (all the time)'}),
+ i('tcmode','Mode',TO,67,'Where the timecode comes from. Regen follows the outside source, or the last clip in Rec run. Preset uses the counter in the camera. Jam sync takes the value once and then counts by itself.',{v:['Regen','Preset','Jam sync'],warn:'Jam again after eight hours: the drift is less than one frame up to then.',k:'jam sync'}),
+ i('tcsrc','Regen source',TO,68,'Shows the source that Regen uses. The camera picks it from the run mode.',{opts:'LTC in, Media'}),
+ i('tccount','Count mode',TO,68,'How timecode counts at 29.97p, 59.94p and 59.94i.',{v:['Non-Dropframe','Dropframe']}),
+ i('tcoff','TC offset',TO,68,'Corrects a fixed shift in the timecode that comes in.',{opts:'-20 to +20 frames',r:[-20,20,1]}),
+ i('tcbnc','TC BNC mode',TO,68,'What the TC connector does: nothing, take timecode in, or send the timecode of the camera out.',{v:['OFF','TC in','TC out'],k:'timecode connector output'})]},
+{n:'Recording',p:76,items:[
+ i('codec','Recording codec','Recording',[56,57],'The file type of the recording. More bits per second give more quality and shorter recording time.',{v:['ProRes 422 LT','ProRes 422','ProRes 422 HQ','ProRes 4444','ProRes 4444 XQ','MPEG-2 HD 422','ARRIRAW'],opts:'ProRes 422 LT (90 Mb/s), 422 (125), 422 HQ (185), 4444 (280), 4444 XQ (420), MPEG-2 HD 422 (50), ARRIRAW',d:'ProRes 422 HQ',dp:46,warn:'422 HQ needs the Advanced license, 4444 and 4444 XQ the Premium license, ARRIRAW its own license. Going to another codec family reloads part of the software.',k:'format raw prores quality xdcam'}),
+ i('res','Resolution','Recording',[57,58],'The size of the recorded picture. The list depends on the codec. S16 HD uses the middle of the sensor, for Super 16 lenses.',{d:'HD',dp:46,opts:'ProRes: S16 HD, HD, 2K, 3.2K, 4K UHD. ARRIRAW: 2.8K. MPEG-2: HD',rv:{ARRIRAW:['2.8K'],'MPEG-2 HD 422':['HD'],x:['S16 HD','HD','2K','3.2K','4K UHD']},warn:'2K needs the Premium license, 3.2K and 4K UHD the 4K UHD license. A change may reload the software; a pop-up shows which settings change.',k:'sensor mode size uhd 4k super 16'}),
+ i('prate','Project rate',PS,[58,59],'Frames per second for timecode and playback. Changing it also sets the sensor and SDI frame rates.',{v:['23.976p','24p','25p','29.97p','30p','48p','50p','59.94p','60p','50i','59.94i','60i'],d:'25p',dp:46,warn:'The interlaced rates only work in HD, S16 HD and MPEG-2 HD, and the sensor must run at the same number. MPEG-2 HD only takes 23.976p, 25p, 29.97p, 50i and 59.94i.',k:'fps base interlaced'}),
+ i('reel','Next reel count',PS,59,'The reel number for the next new card. The camera counts up by itself when you format a card.'),
+ i('cidx','Camera index',PS,59,'The letter of this camera, used in the reel and clip names.',{v:AZ,opts:'A to Z',k:'camera letter name'}),
+ i('cpre','Camera ID prefix',PS,59,'First character of the camera ID in the clip name.',{v:AZ,opts:'A to Z'}),
+ i('squeeze','Lens squeeze factor',PS,[59,91],'The factor used to unsqueeze an anamorphic picture on the outputs. It is also stored with the clip.',{v:['1.0x','1.3x'],warn:'1.3x works in 3.2K, UHD and ARRIRAW 2.8K.',k:'anamorphic desqueeze stretched'}),
+ i('rmode','Record mode',RM,77,'Normal records everything. Interval recording takes short bursts with a pause between them. Stop motion takes single frames.',{v:['Normal','Interval recording','Stop motion'],k:'time lapse timelapse single frame'}),
+ i('ilen','Interval length',RM,77,'How long the camera waits between two bursts.',{opts:'up to 2:00:00 (hours:minutes:seconds)',k:'time lapse'}),
+ i('blen','Burst length',RM,78,'Number of frames in every burst.',{opts:'up to 2000 frames'}),
+ i('dmode','Duration mode',RM,78,'Manual: you stop with REC. Preset: recording stops by itself after the set time.',{v:['Manual','Preset']}),
+ i('rdur','Recording duration',RM,78,'How long the interval recording runs. Only with duration mode Preset.',{opts:'up to 99:59:59 (hours:minutes:seconds)'}),
+ i('rclip','Resulting clip length',RM,78,'How long the finished clip will be. It follows the recording duration, and the other way round.'),
+ i('smbeep','Stop motion beeper',RM,78,'A sound for stop motion recording. Only there in that record mode.',{v:OO,k:'beep'}),
+ i('pre','Prerecording max. duration','Recording',[79,80],'The camera keeps the last seconds in its memory, so the clip can start before you press REC. The real time depends on codec, resolution and frame rate.',{r:[1,20,1],u:' s',opts:'1 to 20 s',warn:'It needs the Advanced or Premium license. You turn prerecording on with a user button that has the function Prerecording.',k:'pre roll buffer missed'}),
+ i('arec','Audio recording',AU,134,'Turns sound recording on or off. Channels 3 and 4 are only on the audio display on the side.',{v:OO,k:'sound mute'}),
+ i('actl','Channel 1/2 control',AU,134,'How the level of a channel is set.',{v:['Manual','Manual+Limiter','Auto'],k:'audio limiter automatic'}),
+ i('gain','Channel 1/2 gain',AU,134,'Gain of the channel. Not used on Auto.',{r:[0,30,1],u:' dB',opts:'0 to +30 dB',k:'audio volume level louder softer microphone sound'}),
+ i('alev','Channel 1/2 level',AU,134,'Shows how loud the signal is now, in dBFS.'),
+ i('tone','Test tone',AU,134,'A 1 kHz tone on all channels and outputs.',{v:['Off','-9 dBFS','-18 dBFS','-20 dBFS'],k:'reference tone line up'}),
+ i('beep1','Rec start beeper',BT,80,'A sound when recording starts.',{v:OO,k:'beep'}),
+ i('beep2','Rec stop beeper',BT,80,'A sound when recording stops.',{v:OO,k:'beep'}),
+ i('beep3','Card full beeper',BT,80,'A different sound when recording stops because the card is full.',{v:OO,k:'beep'}),
+ i('tally','Tally front',BT,80,'The tally light on the front of the viewfinder.',{v:OO,k:'red light'}),
+ i('tallyr','Tally rear',BT,80,'The tally light at the top of the connector panel at the back.',{v:OO,k:'red light'})]},
+{n:'Media',p:81,items:[
+ i('erase','Erase CARD A','Media',81,'Erases the CFast 2.0 card in slot A. A new card must be erased in this camera before you can record on it.',{w:'conf',b:'ERASE',warn:'All data on the card is gone for good. Do not take the card out or cut the power meanwhile.',k:'format empty new card cfast'}),
+ i('eraseb','Erase CARD B','Media',81,'Erases the CFast 2.0 card in slot B.',{w:'conf',b:'ERASE',warn:'All data on the card is gone for good. Do not take the card out or cut the power meanwhile.',k:'format empty new card cfast'}),
+ i('dellast','Delete last clip CARD A','Media',81,'Deletes the clip that was recorded last on card A. You can then delete the one before it.',{w:'conf',b:'CONFIRM',k:'remove clip'}),
+ i('dellastb','Delete last clip CARD B','Media',81,'Deletes the clip that was recorded last on card B.',{w:'conf',b:'CONFIRM',k:'remove clip'}),
+ i('usbprep','Prepare USB medium','Media',82,'Makes the folders the camera needs on a USB stick. Files that are already there stay.',{w:'conf',b:'CONFIRM',warn:'The stick must be FAT-formatted with an MBR partition table, 16 GB at most (page 39).',k:'usb stick folders'})]},
+{n:'Monitoring',p:82,items:[
+ i('evsur','Surround view',EM,89,'Shows 10% extra picture around the recorded area on the viewfinder and monitor. Useful to see a microphone boom coming.',{v:OO,d:'On',dp:89,k:'look around boom'}),
+ i('zoom','Zoom position',EM,96,'The part of the picture that EVF Zoom enlarges. You turn the zoom on with a user button.',{opts:'3 x 3 positions, plus eye level between top center and middle',k:'magnify focus enlarge'}),
+ i('evdes','Anamorphic desqueeze',EM,[91,92],'Shows an anamorphic picture in its right shape on the viewfinder and monitor.',{v:OO,k:'stretched'}),
+ ...pk('ev',EP,'on the viewfinder and monitor'),...ov('ev',EO,'in the viewfinder'),
+ i('evstat','Status info',EO,88,'Status text in the viewfinder.',{v:['Off','Overlay','Safe'],opts:'Off, Overlay (over the picture), Safe (around the picture)',k:'information display hide'}),
+ i('evcomp','Status components',EO,88,'Picks which parts of the status text the viewfinder shows.',{opts:STAT}),
+ ...ov('mo',MO,'on the fold-away monitor',1),
+ i('evbri','EVF brightness',ES,99,'Brightness of the viewfinder display. The choice depends on the serial number of the MVF-1.',{opts:'1 to 10 (start value 06) up to serial number 4000. 120, 200 or 300 nits (start value 120) from 4000 on',k:'viewfinder too dark'}),
+ i('evgam','EVF gamma',ES,99,'Lifted shows more in the dark parts. Not there on an MVF-1 from serial number 4000 on, which always works like Lifted.',{v:['Standard','Lifted'],d:'Lifted',dp:99}),
+ i('evpow','EVF power',ES,[99,100],'When the viewfinder display is on. Auto follows the eye sensor.',{v:['Auto','Off','On'],d:'Auto',dp:99,warn:'On for a long time can burn the picture into the display. Use Off when a cover lies over the eye sensor.',k:'burn in eye sensor black'}),
+ i('mobri','Monitor brightness',ES,100,'Brightness of the fold-away monitor.',{r:[1,10,1],pad:2,opts:'1 to 10',d:6,dp:100}),
+ i('moflip','Monitor flip mode',ES,100,'Which way up the monitor picture is.',{v:['Auto','Normal','Flipped'],d:'Auto',dp:100,k:'upside down'}),
+ i('sdsur','Surround view',SP,[89,97],'Shows the extra area around the recorded picture on SDI.',{v:OO,d:'On',dp:89}),
+ i('sdexp','Exposure tool',SP,[96,97],'Turns the exposure tool on for the SDI outputs.',{v:OO,k:'false color zebra'}),
+ ...pk('sd',SP+' > Peaking','on the SDI outputs'),...ov('sd',SO,'on the SDI outputs'),
+ i('sdstat','Status info',SO,[88,97],'Status text on the SDI outputs. It is not available in UHD formats.',{v:['Off','Overlay','Safe'],k:'text on screen hide clean'}),
+ i('sdcomp','Status components',SO,88,'Picks which parts of the status text SDI shows.',{opts:STAT+', Camera index letter (SDI only)'}),
+ ...sd(1),i('clone','SDI 2: clone SDI 1',SDI,99,'Makes SDI 2 follow all settings of SDI 1.',{v:OO}),...sd(2),
+ i('sddes','Anamorphic desqueeze',SDI,[91,92],'Shows an anamorphic picture in its right shape on SDI.',{v:OO}),
+ i('fl','Frame line',FL,90,'Picks the frame line file. Lines made for another sensor mode cannot be picked. ADD brings in more from the USB stick or the built-in defaults.',{v:['ARRI 1.33','ARRI 1.78','ARRI 1.78 Ana. 1.3x','ARRI 1.85','ARRI 1.85 Ana. 1.3x','ARRI 2.39','ARRI 2.39 Ana. 1.3x'],k:'aspect ratio guide 1.85 2.39'}),
+ i('flcol','Frame line color',FL,90,'Color of the frame line, center mark, user rectangles and a colored surround line.',{v:CO}),
+ i('flint','Frame line intensity',FL,90,'How bright the lines are.',{r:[1,4,1],opts:'1 to 4'}),
+ i('ur','User rectangles',FL,91,'Shows up to two boxes of your own on the picture.',{v:['Off','Rect 1','Rect 2','Rect 1 + 2']}),
+ i('ur1','User rectangle 1',FL,91,'Size and place of the first box, in thousandths of the picture.',{opts:'Width, Height, Offset left, Offset top, Reset all'}),
+ i('ur2','User rectangle 2',FL,91,'Size and place of the second box.',{opts:'Width, Height, Offset left, Offset top, Reset all'}),
+ i('evexp','EVF/Mon. exp. tool',EX,[93,95],'What the EXP button turns on for the viewfinder and monitor. False Color marks brightness ranges with colors. Zebra puts stripes on them.',{v:['False Color','Zebra'],warn:'Zebra does not work on an output that shows Log C.',k:'exposure check overexposed'}),
+ i('sdtool','SDI exp. tool',EX,93,'The exposure tool for the SDI outputs.',{v:['False Color','Zebra']}),
+ i('fcmode','False color mode',EX,94,'What false color measures: the picture as it is shown, or always the Log C picture.',{v:['Monitoring-based','Log C-based'],warn:'An HDR look switches this to Log C-based by itself.'}),
+ i('zmode','Zebra mode',EX+' > Zebra setup',95,'High marks everything above a level. Mid marks a range around a level.',{v:['High','Mid','both'],opts:'High, Mid, or both'}),
+ i('zset','High zebra level, High zebra color, Mid zebra range, Mid zebra color',EX+' > Zebra setup',95,'The levels in percent and the colors of the stripes.'),
+ i('evwav','EVF waveform',EX,94,'Shows a waveform of the brightness in the viewfinder.',{v:OO,k:'scope'}),
+ i('evwavs','EVF waveform size',EX,94,'Size of the waveform in the viewfinder.',{v:S2}),
+ i('mowav','Monitor waveform',EX,95,'Shows the waveform on the monitor.',{v:OO,k:'scope'}),
+ i('mowavs','Monitor waveform size',EX,95,'Size of the waveform on the monitor.',{v:S2}),
+ i('retin','Return in path config','Monitoring',96,'Picks which outputs show the picture from the RET/SYNC IN connector. You turn Return In on with a user button.',{opts:'EVF/Monitor, SDI 1, SDI 2',warn:'It needs a 422 1.5G HD-SDI signal in 1920x1080 and does not work with MPEG-2 HD 422.',k:'return video program picture'}),
+ i('bars','Color bars','Monitoring',100,'Puts SMPTE color bars on the SDI outputs. Recording switches them off.',{v:OO,k:'test picture'})]},
+{n:'System',p:102,items:[
+ i('senst','Sensor temperature',SE,103,'High humidity warms the sensor a little, so no water forms on its cover glass. Only for places above 40 °C and 80% humidity.',{opts:'normal, high humidity',warn:'It is gray when the camera is not calibrated for it, and not there at all on cameras with a newer calibration.',k:'condensation fog wet'}),
+ i('sharp','Image sharpness',SE,103,'Makes the picture sharper or softer.',{r:[-5,35,1],opts:'-5 to +35',d:0,dp:103,k:'soft crisp'}),
+ i('detail','Image detail',SE,103,'The finest detail that the sharpness setting works on.',{r:[-5,5,1],opts:'-5 to +5',d:0,dp:103}),
+ i('nr','Noise reduction',SE,103,'Takes noise out of dark parts.',{v:['Off','Normal','Strong'],warn:'With it on, HD and 2K stop at 60 fps. Strong can show faults on fast movement.',k:'grain noisy'}),
+ i('genlock','Genlock sync',SE,[103,104],'Locks the sensor to an outside signal.',{v:['Off','RET/SYNC IN','TC IN'],warn:'The signal must run at the sensor frame rate. RET/SYNC IN takes black burst, tri-level or 422 1.5G HD-SDI.',k:'reference tri-level black burst'}),
+ i('syncshift','Sync shift',SE,104,'Shifts the camera against the reference signal, in steps of at least 52 ns, up to 20 ms either way.'),
+ i('mirror','Mirror image',SE,104,'Mirrors the picture. V+H turns it by 180°.',{v:['Off','V','H','V+H'],k:'upside down flip rotate'}),
+ i('pixel','User pixel masking',SE,[104,105],'Hides pixels that the camera does not correct by itself, with a mask you make in the ARRIRAW Converter.',{opts:'User pixel mask active, Install user pixel mask, Export user pixel mask, Delete user pixel mask, Grab raw image',k:'dead bright dot stuck pixel'}),
+ i('fan','Fan mode','System',106,'How loud the fan may be. Regular balances noise and temperature. Rec low cools hard in standby and runs quietly while recording, for places warmer than 25 °C. Low Noise stays quiet all the time.',{v:['Regular','Rec low','Low Noise'],warn:'Above 100 MB/s the fan speeds up anyway, to protect the card.',k:'noise cooling hot'}),
+ i('batob','Bat onboard (BAT1) warning','System > Power',106,'The voltage or percentage at which the warning comes for the battery on the camera. The manual gives no range.',{k:'battery low empty'}),
+ i('batwarn','Bat in (BAT2) warning','System > Power',106,'The voltage at which the warning comes for the power on the BAT connector. The manual gives no range.',{k:'battery low empty'}),
+ i('batunit','BAT unit preference','System > Power',106,'The unit for the battery on the camera. If the battery does not send a percentage, the camera shows volts.',{opts:'voltage or percent',k:'battery percent volt'}),
+ i('funit','Focus unit',LM,107,'Unit of the focus distance.',{v:['Lens default','Imperial','Metric'],k:'feet meter'}),
+ i('lmount','Enable lens mount',LM,107,'Turns the electric contacts of a PL or EF mount on or off.',{v:OO,k:'lds lens data'}),
+ i('time','System time + date','System',107,'Sets the clock. Time zone and daylight saving time are only stored with the clips and do not move the clock.',{k:'clock'}),
+ i('dstyle','Display style',BD,107,'Sets the brightness of the display and the buttons.',{v:['Day mode','Night mode'],k:'dark mode'}),
+ i('btnbri','Button brightness',BD,107,'Brightness of the button lights.',{r:[0,3,1],opts:'0 to 3'}),
+ i('lockc','Lock config',BD,[107,108],'Picks which buttons and switches the LOCK button blocks. At the start it blocks all of them except REC, M and the lens buttons.',{opts:'On or off for: ND filter switch, US switch, EI switch, WB switch, AW switch, Rec button, REC, PLAY, EXP, PEAK, VF1 and VF2 on the viewfinder, RET and VTR on the lens',warn:'You cannot change this while the lock is on. The audio controls, the LOCK button and the power button can never be locked.',k:'lock buttons block'}),
+ i('multi','Multicam','System',[108,110,111],'Lets a Sony RCP control the camera over the network, through an SSCP device. Set the IP address and port of that device and tick the box.',{warn:'While it is on, the FPS, SHUTTER, EI and WB screens are blocked.',k:'rcp shading paint live studio'}),
+ i('cap','CAP server',CAP,112,'Lets apps and devices control the camera over the network.',{v:OO,k:'remote control'}),
+ i('cappw','CAP server password',CAP,112,'The password those apps need.',{w:'text'}),
+ i('caplist','CAP client list',CAP,112,'Shows which apps or devices are connected.'),
+ i('wifi','WiFi power',NW,112,'Turns WiFi on or off.',{v:OO,k:'wireless'}),
+ i('wifimode','WiFi mode',NW,113,'Client joins an existing network. Host makes the camera its own network.',{v:['Client','Host']}),
+ i('wifipw','WiFi host password',NW,113,'Password for the network of the camera, 8 to 32 characters. Only with WiFi mode Host. The manual gives "arriarri" as the default.',{w:'text'}),
+ i('wifinet','WiFi network',NW,[113,114],'Picks the network to join. SCAN QR reads name and password from a QR code in front of the lens. OTHER lets you type the name.',{k:'connect join'}),
+ i('wifireg','Wireless region setting',NW,114,'The part of the world where you use the wireless functions.',{v:['Europe','USA','Japan','South Korea','World'],warn:'The wrong region may be against the law. Check it when you travel.'}),
+ i('lanmode','LAN IP mode',NW,114,'How the camera gets its address on the ETH connector.',{v:['Static','DHCP'],k:'network ethernet'}),
+ i('lanip','LAN static IP',NW,114,'The fixed network address for the ETH connector.',{k:'network ethernet web remote'}),
+ i('lansub','LAN static subnet',NW,115,'The subnet that goes with the fixed address.'),
+ i('lic','Licensed features','System',[115,116,117],'Adds and shows license keys. HW INFO writes the file you need to buy one to the USB stick.',{opts:'HW INFO, ADD, FEATURES, DELETE. Keys: AMIRA Advanced, AMIRA Premium, AMIRA 4K UHD, ARRI Look Library, AMIRA ARRIRAW',k:'unlock option buy'}),
+ i('upcam','Update camera',UP,[117,118],'Installs new camera software from a USB stick. It takes about ten minutes.',{warn:'Take all CFast cards out first. Use a full battery or mains power, and do not switch off during the update.',k:'firmware sup'}),
+ i('upcomp','Components',UP,[118,119],'Updates the devices on the camera.',{opts:'Update MVF-1, Update lens mount, Update CCP-1',k:'firmware'}),
+ i('lang','Language','System',119,'Language of the menus.',{v:['English','Chinese (simplified)']})]},
+{n:'Setup',p:119,items:[
+ i('setins','User setups installed','Setup',[119,120],'Saves the settings inside the camera, or loads a saved set. SAVE first asks for a name, then for the parts to save.',{w:'text',opts:'Parts: General, Format, Scene, Lens, User',k:'save settings preset store'}),
+ i('setusb','User setups on USB','Setup',[119,120],'Saves the settings on a USB stick, or loads them, for instance for another camera.',{w:'text',k:'copy settings'}),
+ i('factory','Factory reset','Setup',123,'Puts the settings back to those of the factory. User setups stored in the camera stay.',{w:'conf',b:'RESET',k:'default restore'})]},
+{n:'User buttons',p:123,items:[
+ i('ubcam','Camera user buttons','User buttons',126,'Gives a job to user buttons 1 to 8. Buttons 5 to 8 are the same four buttons with SHIFT held.',{w:'ub',k:'assign custom function'}),
+ i('ubvf1','Button VF1','User buttons',127,'Gives a job to VF1 on the viewfinder.',{w:'ub',k:'assign'}),
+ i('ubvf2','Button VF2','User buttons',127,'Gives a job to VF2 on the viewfinder.',{w:'ub',k:'assign'}),
+ i('usw','User switch','User buttons',127,'Picks what the US switch on the camera changes: frame rate, shutter or look. Its symbol then shows on that tile of the HOME screen.',{v:['None','Fps','Shutter/Exp Time','Look'],opts:'None, Fps, Shutter/Exp Time, Look',k:'us switch preset'}),
+ i('ubwcu','WCU user buttons','User buttons',128,'Gives a job to the buttons of the WCU-4 hand unit.',{w:'ub'}),
+ i('ublbus','LBUS device user buttons','User buttons',128,'Gives a job to the 12 user buttons of LBUS devices such as the Master Grips.',{w:'ub'}),
+ i('ubgpio','GPIO user buttons','User buttons',128,'Gives a job to outside buttons connected through the GPIO box on the EXT connector.',{w:'ub'}),
+ i('ubret','Lens RET','User buttons',128,'Gives a job to the RET button of an ENG lens.',{w:'ub'})]},
+{n:'Metadata',p:129,items:['Production','Prod. Company','Director','Cinematographer','Camera operator','Location','Scene','Take','User info 1','User info 2'].map((n,k)=>i('md'+k,n,'Metadata',129,'Text that is stored with every clip.',{w:'text',k:'name information clip'}))},
+{n:'INFO',p:50,items:[
+ i('iver','Version info','INFO',50,'Versions of the software in the camera, the MVF-1, the CCP-1 and the lens mount.'),
+ i('isys','System info','INFO',[50,51],'Time and date, serial number, operating hours, license model (Eco, Advanced or Premium), sensor temperature, and OK, Warning or Error for the temperatures.',{k:'hours serial temperature'}),
+ i('ifps','Maximum FPS info','INFO',51,'The highest frame rate with this resolution and with this codec.'),
+ i('icard','CARD info','INFO',[50,51],'Data of cards A and B. Turn the jogwheel to change between them.'),
+ i('iusb','USB info','INFO',[51,52],'Data of the USB stick.'),
+ i('inet','Network info','INFO',52,'Data of the network.',{k:'ip address'}),
+ i('ilens','Lens info','INFO',52,'Data of the lens. Settings opens the lens mount settings.'),
+ i('iub','User button info','INFO',52,'Shows which function each user button has.'),
+ i('ihw','Export HW info file','INFO',52,'Writes the file you need for buying a license to the USB stick.'),
+ i('ilog','Export logfiles','INFO',52,'Writes the log files of the camera to the USB stick.',{k:'service error report'}),
+ i('iulog','Export update logfiles','INFO',53,'Writes the log files of updates to the USB stick.'),
+ i('iman','Export user manual','INFO',53,'Writes the quick guide and user manual as PDF to the USB stick.')]},
+{n:'Audio display',p:129,items:[
+ i('avol','Headphone volume','Audio display > INFO',130,'Loudness of the headphones. Turn the switch to INFO, then press and turn SET. The wheel on the back of the camera does the same.',{opts:'1 (off) to 64 (loudest)',k:'phones monitor listen louder'}),
+ i('again','Channel gain','Audio display > 1/2 or 3/4',[131,142],'Recording level of a channel in steps of 1 dB. L changes channel 1 or 3, R changes channel 2 or 4.',{opts:'0 to +30 dB',warn:'The dials are locked in the INFO position.',k:'audio volume level louder softer microphone sound'}),
+ i('actrl','CTL','Audio display > 1/2 or 3/4',131,'How the level is set. MAN is by hand, MAN + L adds a limiter against clipping, AUTO lets the camera do it.',{opts:'MAN, MAN + L, AUTO',k:'limiter automatic gain control'}),
+ i('ahpf','Highpass filter','Audio display > 1/2 or 3/4',132,'Takes out low sounds such as wind and rumble.',{opts:'Off, 80 Hz, 160 Hz',k:'low cut wind noise'}),
+ i('amon','MON','Audio display > 1/2 or 3/4',132,'On which side of the headphones you hear the channel.',{opts:'L, R, L+R, Off',k:'headphones listen'}),
+ i('ain','IN','Audio display > 1/2 or 3/4',132,'Which input is recorded on the channel.',{opts:'depends on the input switches, for example A1, A2, B Line, AES1, AES2, or None',k:'source microphone line input'}),
+ i('sarec','Audio recording','Audio display > SETUP',132,'Off stops all sound: inputs, outputs and recording.',{v:OO,k:'sound mute'}),
+ i('stone','Test tone','Audio display > SETUP',[132,134],'A 1 kHz tone on all recording channels.',{v:['Off','-9 dBFS','-18 dBFS','-20 dBFS'],k:'reference tone line up'}),
+ i('slin','Maximum line levels','Audio display > SETUP',[129,132,133],'The strongest line signal an input takes, set per input A, B and C. The gain may need a check afterwards.',{v:['+8 dBu','+24 dBu'],d:'+8 dBu',dp:129,warn:'+24 dBu needs the newer audio board (IOAU2).',k:'clipping too loud line'}),
+ i('satt','Mic. attenuation','Audio display > SETUP',[132,133],'Lowers a microphone signal by 26 dB against clipping in loud places, set per input A, B and C.',{v:['0 dB','26 dB'],warn:'It needs the newer audio board (IOAU2).',k:'pad too loud distorted microphone'}),
+ i('sbri','Display brightness','Audio display > SETUP',132,'Light of the audio display.',{r:[1,10,1],opts:'1 to 10'}),
+ i('ssty','Display style','Audio display > SETUP',132,'Day or night look for the audio display and the camera monitor together.',{v:['Day','Night'],k:'dark mode'}),
+ i('btpow','Power','Audio display > SETUP > Bluetooth',[133,134],'Turns Bluetooth on, to listen with a wireless headset or record a talk-back track.',{v:OO,warn:'Bluetooth audio needs the Advanced or Premium license (page 115).',k:'bluetooth wireless headset'}),
+ i('btdev','Device list','Audio display > SETUP > Bluetooth',[133,134],'Shows the Bluetooth devices nearby. Pick one with SET to connect. Pick Disconnect to let it go.',{k:'bluetooth pair connect'}),
+ i('btprof','Profile','Audio display > SETUP > Bluetooth',133,'The kind of connection. HFP is needed for talk-back. A2DP sounds better but may be up to 5 frames late.',{v:['HFP','A2DP'],warn:'The headset must support the profile. With HFP you only hear the right channel.',k:'bluetooth delay'}),
+ i('bttalk','Talk back channel','Audio display > SETUP > Bluetooth',133,'Open records the voice from the headset. Muted does not.',{v:['Open','Muted'],k:'bluetooth talkback comment'}),
+ i('btmon','Talk-back monitoring','Audio display > SETUP > Bluetooth',134,'On which side of the headphones you hear the talk-back.',{v:['Off','L','R','L+R'],k:'bluetooth talkback'})]}];
+return {title:'Menus',frame:'menu.html',intro:'A working copy of the fold-away monitor of the MVF-1 viewfinder and the CCP-1 panel, next to every setting the manual names. The audio display on the side of the camera has its own copy.',tabs}})();
+/* functions of the user buttons, manual p. 123 to 126 */
+const AMIRAFUN=['Off','EVF Status Info','EVF Waveform','EVF+Mon. Check Log C','EVF+Mon. Desqueeze','EVF+Mon. Exp. Tool','EVF+Mon. Frame Lines','EVF+Mon. Peaking','EVF+Mon. Surround','EVF+Mon. Zebra/FC','EVF+Mon. Zoom','Monitor Waveform','Flip Monitor','SDI Check Log C','SDI Exp. Tool','SDI Frame Lines','SDI Peaking','SDI Status info','SDI Desqueeze','SDI Surround','SDI Zebra/FC','EI Increase','EI Decrease','FPS Increase','FPS Decrease','ND Increase','ND Decrease','Shutter Increase','Shutter Decrease','WB Increase','WB Decrease','Audio Ch1 Increase','Audio Ch1 Decrease','Audio Ch1+2 Increase','Audio Ch1+2 Decrease','Audio solo','Auto WB','Check Last Clip','Color Bars','Frame Grab','Frame Line Color','Iris Auto','Iris Close','Iris Open','Intercom','BT Talkback','Overlay Menu','Playback','Prerecording','Record Start/Stop','Return In','Select Card','Stop Motion Trigger','WiFi Power'];
+
+/* audio display, drawn after the pictures on p. 130 and 131 on a 320 x 240 grid. Used by the 3D model and by menu.html */
+const AMIRAAUDIO={start:{sw:0,vol:9,ctl:['MAN','MAN','MAN','MAN'],hp:['Off','Off','Off','Off'],mon:['Off','Off','Off','Off'],inp:['C Mic','B Mic','None','None'],gain:[0,0,0,0]},
+draw(g,w,h,A,rec){const u=w/320,F='"Barlow Semi Condensed",Barlow,Arial',D='#141414',tx=(t,x,y,z,c=D,al='left',b=600)=>{g.font=`${b} ${z*u}px ${F}`;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x*u,y*u)},r=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(x*u,y*u,a*u,b*u)},box=(x,y,a,b,c,l)=>{g.strokeStyle=c;g.lineWidth=l*u;g.strokeRect(x*u,y*u,a*u,b*u)};r(0,0,320,240,'#f6f4ef');
+ const top=62,bot=212,Y=d=>top+3-d/50*(bot-top-3),bar=(x,w1,d)=>r(x,Y(d),w1,bot-Y(d),'#0b6b35'),X=[34,98,190,258];
+ if(A.sw==3){tx('SETUP',160,104,26,D,'center');tx('The manual does not show this page',160,134,15,'#555','center');return}
+ for(const d of [-9,-18,-20,-30])r(0,Y(d),320,1.4,'#777');r(0,top,320,1.4,'#777');r(0,bot,320,1.4,'#777');for(const x of [66,130,226,292])r(x,top,1.4,bot-top,'#555');
+ for(const d of [0,-9,-18,-20,-30,-50]){r(134,Y(d)-6,28,12,'#f6f4ef');tx(d,148,d==-20?Y(d)+5:d==-18?Y(d)-3:d==-50?Y(d)-7:d==0?Y(d)+7:Y(d),12,'#222','center')}
+ [[8,-15],[72,-6],[166,-30],[232,-30]].forEach(([x,d],i)=>{if(A.inp[i]=='None')return;bar(x,52,d);if(i==1)for(let j=0;j<6;j++)r(x,top+3+j*3,52,2,j<3?'#e2574c':'#e0b83a')});
+ A.inp.forEach((t,i)=>tx(t,X[i],225,14,A.sw==0||(i<2)==(A.sw==1)?D:'#a5a5a5','center'));r(134,214,26,24,'#6a6a6a');tx('IN',147,226,14,'#fff','center');r(294,214,26,24,'#6a6a6a');tx('BT',307,226,14,'#fff','center');
+ if(!A.sw){g.fillStyle=rec?'#c4161c':'#0b6b35';g.beginPath();g.arc(12*u,12*u,7*u,0,7);g.fill();tx(rec?'REC':'STBY',24,12,17,rec?'#c4161c':'#0b6b35');
+  g.strokeStyle=D;g.lineWidth=2*u;g.beginPath();g.arc(125*u,12*u,6*u,Math.PI,0);g.stroke();r(117,11,4,8,D);r(129,11,4,8,D);tx(A.vol,137,12,15);tx('18:39:37:00',4,42,28);tx('BATTERY',168,12,14);tx('REMAIN',240,12,14);
+  for(const [a,b,x,y] of [['1','75%',168,28],['2','13.8 V',168,46],['A','20 min',240,28],['B','n/a',240,46]]){r(x,y-8,13,15,'#6a6a6a');tx(a,x+6.5,y,12,'#fff','center');tx(b,x+(x>200?74:64),y,14,D,'right')}
+  if(A.inp[1]!='None')box(67,top,64,bot-top,'#e2231a',2.5)}
+ else{[A.ctl,A.hp,A.mon].forEach((L,j)=>L.forEach((t,i)=>tx(t,X[i],11+j*19,14,(i<2)==(A.sw==1)?D:'#a5a5a5','center')));['CTL','','MON'].forEach((t,j)=>{r(132,3+j*19,30,17,'#6a6a6a');tx(t,147,12+j*19,13,'#fff','center')});g.strokeStyle='#fff';g.lineWidth=2*u;g.beginPath();g.moveTo(138*u,36*u);g.lineTo(145*u,27*u);g.lineTo(156*u,27*u);g.stroke();
+  A.gain.forEach((v,i)=>{if((i<2)==(A.sw==1)&&A.ctl[i]!='AUTO')tx('+'+v+'dB',X[i],bot-12,12,A.inp[i]=='None'?'#333':'#fff','center')});
+  if(A.cur!=null){const c=A.cur%4,row=A.cur>>2;if(A.ed){g.globalAlpha=.25;r([2,68,164,228][c],row<3?2+row*19:214,62,row<3?18:23,'#e2231a');g.globalAlpha=1}box([2,68,164,228][c],row<3?2+row*19:214,62,row<3?18:23,'#e2231a',2)}}}};

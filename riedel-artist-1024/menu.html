@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Artist-1024 working copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#1d1f22;color:#eef0f1;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:16px;display:grid;grid-template-columns:minmax(150px,270px) 1fr;gap:20px;align-items:start}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}canvas{display:block;width:100%;border-radius:3px;background:#fff}
+.c{display:grid;gap:12px}.r{display:flex;flex-wrap:wrap;gap:6px}.b{min-height:44px;border:0;border-radius:5px;background:#4a4d52;font-weight:600;padding:4px 14px}.b:disabled{opacity:.45;cursor:default}.k{background:#c0272d}#say{margin:0;background:#2b2e32;border-radius:5px;padding:10px 12px;min-height:90px}
+@media(max-width:520px){main{grid-template-columns:1fr}canvas{max-width:230px}}</style></head>
+<body><main><canvas id="c" width="704" height="1056" role="img" aria-label="Info display"></canvas><div class="c"><p id="say" aria-live="polite"></p><div class="r" role="group" aria-label="Rotary encoder"><button class="b" data-a="prev">Turn left</button><button class="b" data-a="next">Turn right</button><button class="b k" data-a="press">Press</button></div><div class="r"><button class="b" data-a="mains" id="m"></button></div></div></main>
+<script src="screen.js"></script><script>
+const $=q=>document.querySelector(q),S={v:'main',bay:1},c=$('#c').getContext('2d');let note='';
+const NAME={1:'an AES67 card',3:'the primary network card',8:'the secondary network card'};
+const say=()=>S.v=='off'?'Without mains the display still shows the name, the number of licensed ports and the serial number. It is electronic paper.':S.v=='sic'?'Status of the audio card in bay 1. Press again to go back to the main view.':S.v=='nic'?'Status of the network card in bay 3. Press again to go back to the main view.':`Main view. Bay ${S.bay} is chosen: a bar marks it. In this example it ${NAME[S.bay]?'holds '+NAME[S.bay]:'is empty'}.`;
+function draw(){A1K.draw(c,704,1056,S);$('#say').textContent=note||say();note='';$('#c').setAttribute('aria-label','Info display. '+say());$('#m').textContent=S.v=='off'?'Connect the mains':'Disconnect the mains';for(const a of ['prev','next','press'])$(`[data-a=${a}]`).disabled=S.v=='off';parent.postMessage({sim:{h:$('main').offsetHeight+2,state:{...S}}},'*')}
+function act(a){if(a=='mains')S.v=S.v=='off'?'main':'off';else if(S.v=='off')note='Connect the mains first.';
+ else if(a=='press'){if(S.v!='main')S.v='main';else if(S.bay==1)S.v='sic';else if(S.bay==3)S.v='nic';else note=S.bay==8?'Pressing opens the status of the secondary network card. The manual has no picture of it, so it is not drawn here.':`Bay ${S.bay} is empty in this example. The manual does not say what the display shows then. Try bay 1 or 3.`}
+ else if(S.v!='main')note='Press first to go back to the main view. The manual only describes turning there.';else S.bay=(S.bay+(a=='next'?0:8))%10+1}
+function go(g){if(g=='off'){S.v='off'}else{S.v=g;S.bay=g=='sic'?1:g=='nic'?3:S.bay}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){act(b.dataset.a);draw()}});addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.act)act(g.act);if(g.go)go(g.go);draw()});new ResizeObserver(draw).observe($('main'));draw();
+</script></body></html>

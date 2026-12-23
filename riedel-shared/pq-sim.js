@@ -1,0 +1,28 @@
+/* Working copy of the punQtum displays. Screens and behavior: pq-lcd.js. The device is in data-dev on the body: bp, p or pw. */
+{
+const dev=document.body.dataset.dev,bp=dev=='bp',$=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
+const b=(a,t,l='',c='')=>`<button class="b ${c}" data-a="${a}"${l?` aria-label="${l}"`:''}>${t}</button>`,row=(n,...q)=>`<div class="row" role="group" aria-label="${n}"><span>${n}</span>${q.join('')}</div>`;
+document.head.insertAdjacentHTML('beforeend',`<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#1d1f22;color:#eef0f1;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px 14px;display:grid;gap:12px;max-width:${bp?640:1180}px}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #60ccc8;outline-offset:1px}
+.b{min-height:44px;min-width:44px;border:0;border-radius:22px;background:#43484f;font-weight:600;font-size:15px;padding:4px 12px}.b.t{background:#2b2e33;box-shadow:inset 0 0 0 3px #60ccc8}.b[aria-pressed=true]{background:#60ccc8;color:#101416}
+canvas{display:block;width:100%;border-radius:3px;background:#000}.bp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}.s{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.d{display:grid;gap:8px;align-content:start}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k{display:flex;flex-wrap:wrap;gap:6px}.two>.k:last-child{justify-content:flex-end}
+#say{background:#2b2e32;border-radius:5px;padding:10px 12px;min-height:66px}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.row span{flex:0 0 118px;color:#b8bdc0}@media(max-width:520px){.row span{flex-basis:100%}.b{padding:4px 9px;font-size:14px}main{padding:10px}}</style>`);
+const cv=i=>`<canvas id="c${i}" width="960" height="768" role="img"></canvas>`,ch=i=>`<div class="k" role="group" aria-label="Channel ${i+1}">${b('vol:'+i+':-1','◀',`Channel ${i+1} knob left`)+b('mu:'+i,'Mute',`Press the knob of channel ${i+1}`)+b('vol:'+i+':1','▶',`Channel ${i+1} knob right`)+b('rep','Replay',`Replay channel ${i+1}`)+b('talk:'+i,'Talk',`Talk on channel ${i+1}`,'t')+b('call:'+i,'C',`Call channel ${i+1}`)}</div>`;
+document.body.innerHTML='<main>'+(bp?`<div class="bp"><div class="s">${b('talk:0','Talk','Left TALK button','t')+b('call:0','C','Left CALL button')}</div>${cv(0)}<div class="s">${b('talk:1','Talk','Right TALK button','t')+b('call:1','C','Right CALL button')}</div></div><p id="say" aria-live="polite"></p>
+${row('Knobs',b('L-','◀','Left knob back'),b('L+','▶','Left knob forward'),b('R-','◀','Right knob back'),b('R+','▶','Right knob forward'))}${row('Buttons on top',b('volkey','Volume'),b('page','P','Alternate page'),b('back','Back'),b('rep','⏮','Replay, skip back'),b('repf','⏭','Replay, skip forward'),b('ok','Menu/OK'))}${row('Hold down',b('info','Menu/OK'),b('del','Back'))}`
+:`<p id="say" aria-live="polite"></p><section class="st">${[0,1].map(d=>`<div class="d">${cv(d)}<div class="two">${ch(d*2)+ch(d*2+1)}</div></div>`).join('')}<div class="d">${cv(2)}<div class="two"><div class="k">${b('fn:0','A','Button A')+b('fn:2','C','Button C')}</div><div class="k">${b('fn:1','B','Button B')+b('fn:3','D','Button D')}</div></div></div></section>
+${row('Main knob',b('knob:-1','◀','Main knob left'),b('ok','Press'),b('knob:1','▶','Main knob right'),b('info','Hold'))}${row('Buttons',b('volkey','Volume'),b('page','P','Alternate page'),b('back','Back'),b('mic','Mic Mute'),b('kill','Mic Kill'),b('hs','Headset'))}${row('Hold down',b('kill:long','Mic Kill'),b('del','Back'))}`)+
+row('Show a signal',b('sig:call','Call'),b('sig:alarm','Alarm'),b('sig:rx','Sound comes in'),b('sig:busy','Busy'))+'</main>';
+let S=PQ.def(dev),say=bp?'The normal screen, with two channels. Press Talk, turn a knob or open the menu. The 3D model follows along.':'The normal screens: two channels each on the left displays, and the functions of A to D on the right one. The 3D model follows along.';
+const p=(q,v)=>all(q).forEach(e=>e.setAttribute('aria-pressed',!!v));
+function draw(){for(let d=0;d<(bp?1:3);d++){const c=$('#c'+d);PQ.draw(c.getContext('2d'),960,768,S,d);c.setAttribute('aria-label',(bp?'Display':'Display '+(d+1))+': '+(!bp&&d<2?'channels':PQ.list(S)?PQ.list(S)[0]+', '+PQ.list(S)[1][S.sel]:S.v=='main'?'normal screen':PQ.volNames&&S.v=='vol'?PQ.volNames(S)[S.volp]:S.v))}
+ for(let i=0;i<4;i++){p(`[data-a="talk:${i}"]`,bp&&S.page?S.fn[PQ.fns(S)[i%2][2]]:S.talk[i]);p(`[data-a="mu:${i}"]`,S.mu[i])}if(!bp)[0,1,2,3].forEach(i=>p(`[data-a="fn:${i}"]`,S.fn[PQ.fns(S)[i][2]]));p('[data-a="page"]',S.page);if(!bp){p('[data-a="mic"]',S.mic);p('[data-a="hs"]',S.hs)}p('[data-a="sig:call"]',S.call[0]==1);p('[data-a="sig:alarm"]',S.call[0]==2);p('[data-a="sig:rx"]',S.rx[0]);p('[data-a="sig:busy"]',S.busy.ta);
+ $('#say').textContent=say;parent.postMessage({sim:{h:$('main').offsetHeight+2,state:JSON.parse(JSON.stringify(S))}},'*')}
+/* on the beltpack both knobs move through menus and lists; on the normal screen each one belongs to its own channel */
+const act=a=>{const k=a.match(/^([LR])([+-])$/);if(k){const d=k[2]=='+'?1:-1;a=S.v=='main'&&!S.page||S.v=='replay'?`vol:${k[1]=='L'?0:1}:${d}`:S.v=='main'?'':'knob:'+d}if(!a){say='The knobs do nothing on this page.';return}const r=PQ.act(S,a);if(r)say=r};
+document.addEventListener('click',e=>{const q=e.target.closest('[data-a]');if(q){act(q.dataset.a);draw()}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.act)act(g.act);if(g.go){PQ.go(S,g.go);say='This is the page from the explanation.'}draw()});
+new ResizeObserver(draw).observe($('main'));document.fonts?.ready.then(draw);draw();
+}

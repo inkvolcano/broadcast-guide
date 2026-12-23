@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FreeSpeak Edge beltpack menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#3c495b;border:8px solid #26292b;border-radius:26px;padding:12px;display:grid;gap:10px}
+#lw{position:relative}canvas{display:block;width:100%;height:auto;border:6px solid #07080a;border-radius:6px;background:#04050b}#nd{position:absolute;inset:6px;display:grid;place-content:center;text-align:center;color:#e6ecee;font-size:15px;line-height:1.25;padding:4px}
+button{font:600 16px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:6px 8px;color:#15191c;background:#c3c7c8;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pr{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;background:#26292b;border-radius:8px;color:#dfe6e8;text-align:center;font-size:14px;font-weight:600;line-height:1.15}.pr button{font-size:22px;background:#4a5156;color:#fff}
+small{display:block;font-size:13px;font-weight:500}#src{color:var(--mut)}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px}
+#ll{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}#lvs{font:inherit;font-size:16px;min-height:44px;padding:4px 10px;background:var(--bg);color:inherit;border:2px solid var(--mut);border-radius:4px}#pl{display:grid;gap:6px}#pl h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0}#pl p{margin:0;font-size:14px;color:var(--mut)}
+#pl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px}#pl li{display:grid}
+#pl li button{background:none;color:inherit;border:2px solid var(--mut);text-align:left;min-height:44px;padding:6px 10px;font-weight:500}#pl li button[aria-current=true]{border-color:var(--ink);background:var(--soft);font-weight:600}
+#pl li.t{border-left:3px solid var(--mut);padding:4px 10px}
+#pl label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#pl input[type=range]{flex:1;min-width:160px;min-height:44px}#pl input[type=text]{font:inherit;width:7em;min-height:44px;padding:4px 10px;background:var(--bg);color:inherit;border:2px solid var(--mut);border-radius:4px}#pl .ok{background:var(--ink);color:var(--bg);justify-self:start;padding:6px 16px}
+@media(max-width:420px){body{padding:8px}#dev{padding:8px}#pl ul{grid-template-columns:1fr 1fr}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<div id="dev"><div id="lw"><canvas id="c" width="1024" height="252" role="img" aria-label="Beltpack display"></canvas><div id="nd"></div></div>
+<div class="r4"><button data-a="A">A</button><button data-a="C">C<small>back</small></button><button data-a="D">D<small>select</small></button><button data-a="B">B</button></div>
+<div class="r2"><div class="pr"><button data-a="A-" aria-label="Wheel A down">&#8630;</button><span>Wheel A</span><button data-a="A+" aria-label="Wheel A up">&#8631;</button></div><div class="pr"><button data-a="B-" aria-label="Wheel B down">&#8630;</button><span>Wheel B</span><button data-a="B+" aria-label="Wheel B up">&#8631;</button></div>
+<div class="pr"><button data-a="C-" aria-label="Volume C minus">&minus;</button><span>Volume C</span><button data-a="C+" aria-label="Volume C plus">+</button></div><div class="pr"><button data-a="D-" aria-label="Volume D minus">&minus;</button><span>Volume D</span><button data-a="D+" aria-label="Volume D plus">+</button></div></div>
+<div class="r4"><button data-a="k1" aria-label="Key 1">&bull;</button><button data-a="k2" aria-label="Key 2">&bull;&bull;</button><button data-a="k3" aria-label="Key 3">&bull;&bull;&bull;</button><button data-a="k4" aria-label="Key 4">&bull;&bull;&bull;&bull;</button></div>
+<div class="r4"><button data-a="menu">Menu<small>hold + and &minus;</small></button><button data-a="reply">Reply</button><button data-a="torch">Power<small>tap</small></button><button data-a="power">Power<small>hold</small></button></div></div>
+<label id="ll">Menu level <select id="lvs"><option value="a">Advanced</option><option value="n">Normal</option><option value="b">Basic</option><option value="0">None</option><option value="f">Not connected</option></select></label>
+<div id="say" aria-live="polite"></div><div id="pl"></div><small id="src"></small></div>
+<script src="lcd.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),cv=$('#c'),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+const st={on:true,torch:false,dark:false,scan:null,region:0,lv:'a'},val={},v={A:.82,B:.82,C:.82,D:.82},RG=['ALL','EU','CA','US'];
+/* scr: empty = main screen, otherwise a stack of {x:item, l:lines, i:picked line or -1, tmp:value} */
+let scr=[],msg='',asked=null;
+const cur=()=>scr[scr.length-1],lines=l=>l.filter(x=>x.lv.includes(st.lv)),get=x=>val[x.path],say=(x,q)=>q==null?'not set':x.o?x.o[q]:x.off&&q==x.min?'Off':(x.top&&q==x.max?x.top:q)+x.u;
+function open(x){msg='';if(x.sub){const l=lines(x.sub);scr.push({x,l,i:l.length==1?0:-1})}else if(x.kind=='act'){if(asked==x){asked=null;run(x)}else{asked=x;msg=x.do=='scan'?'The beltpack asks you to confirm the restart in channel scan mode. Press D to go on or C to cancel.':'This happens at once on a real beltpack. Press D again to do it in this copy.'}}else scr.push({x,tmp:get(x)??null,pin:x.kind=='code'?0:1})}
+function run(x){scr=[];if(x.do=='scan'){st.scan='diagram';st.region=0;msg='The beltpack is now a scanner. The four keys at the top are Exit, Clear, List and Diagram. + and - change the region.'}else if(x.do=='off'){st.on=false;st.torch=false}else if(x.do=='reboot')msg='The beltpack restarts. This copy goes straight back to the main screen.';else{for(const q in val)delete val[q];st.dark=false;st.torch=false;msg=x.n=='Reset to default'?'All settings, the role and the registrations are gone. Register the beltpack again to use it.':'The settings are back to standard and the role is cleared. The registration stays.';}}
+/* what the display shows. Only screens from the documents are drawn */
+function pic(){const o={on:st.on&&!st.dark,torch:st.torch,v:{...v}};if(!st.on||st.dark)return o;if(st.scan){const r=RG[st.region];if(st.scan=='diagram'?r=='EU'||r=='CA':r!='ALL')return {...o,none:1};return {...o,scan:st.scan,region:r,w:r=='US'?'Screen as on page 24 of the user guide.':'Screen as on page 6 of the RF guide.'}}return cur()?{...o,none:1}:{...o,w:"Screen as in Clear-Com's product picture. The names are the ones in that picture."}}
+function panel(){const p=cur();if(!st.on||!p)return '';const x=p.x,h=t=>`<h2>${H(t)}</h2>`;
+ if(p.l)return h(x?x.n:'Menu')+`<ul>${p.l.map((a,i)=>`<li><button data-i="${i}" aria-current="${i==p.i}">${H(a.n)}</button></li>`).join('')}</ul><p>These are the lines of the ${st.lv=='f'?'menu of a beltpack that is not connected':EDGELV[st.lv]+(st.lv=='0'?' level (almost no menu)':' menu')}, in the order of the manual.</p>`;
+ if(x.kind=='code'&&!p.pin)return h('Menu access code')+'<label><span>Code</span><input type="text" id="pin" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="ok" data-a="D">Enter</button><p>The manual does not show how you enter the code on the beltpack, so type it here. The standard code is 4632.</p>';
+ if(x.o)return h(x.n)+`<ul>${x.o.map((a,i)=>`<li><button data-i="${i}" aria-current="${i===p.tmp}">${H(a)}</button></li>`).join('')}</ul><p>${x.kind=='code'?'Now: '+EDGELV[st.lv]:get(x)!=null?'Now: '+H(say(x,get(x))):'The manual gives no standard value.'}</p>`;
+ if(x.kind=='num')return h(x.n)+`<label><span>${H(edgeOpts(x))}</span><input type="range" id="rg" min="${x.min}" max="${x.max}" step="${x.step||1}" value="${p.tmp??x.min}" aria-label="${H(x.n)}"><b id="rv">${H(say(x,p.tmp))}</b></label><p>The manual gives no standard value${x.step?'':', and no step size. This copy uses steps of 1'}.</p>`;
+ return h(x.n)+`<ul>${x.rows.map(r=>`<li class="t">${H(r)}</li>`).join('')}</ul>`}
+let shown='';
+function draw(){const s=pic();edgeLcd(cv.getContext('2d'),cv.width,cv.height,s);$('#nd').textContent=s.none?(st.scan?'The documents do not show this screen for region '+RG[st.region]+'.':"Clear-Com's documents do not show this screen. See the list below."):'';
+ const h=panel();if(h!=shown){const f=document.activeElement?.dataset?.i;$('#pl').innerHTML=shown=h;if(f!=null)$(`#pl [data-i="${f}"]`)?.focus()}
+ $('#say').textContent=msg||hint();$('#src').textContent=s.w||'';cv.setAttribute('aria-label','Beltpack display. '+(!s.on?'Off':s.none?'Not shown in the documents':s.scan?'Channel scan, '+s.scan:'Main screen'));$('#lvs').value=st.lv;
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:s}},'*')}
+function hint(){if(!st.on)return 'The beltpack is off. Hold the power button to switch it on.';if(st.scan)return st.scan=='list'?'The best channel is at the top.':'Green bars are good channels, yellow is fair, red is bad.';const p=cur();if(st.dark&&!p)return 'Dark mode is on: the display is off. Hold + and - to open the menu.';if(!p)return 'Main screen. Turn a wheel for the volume of A or B, or hold + and - together to open the menu.';
+ if(p.l&&p.i<0)return 'Turn a wheel to go down the list, or tap a line.';const x=p.l?p.l[p.i]:p.x;return x.n+': '+x.what+(p.l?' Press D to select it.':x.kind=='info'?' Press C to go back.':' Press D to confirm.')}
+function turn(d){const p=cur(),x=p.x;msg='';asked=null;if(p.l)p.i=lim(p.i+d,0,p.l.length-1);else if(x.kind=='num'){const s=x.step||1;p.tmp=p.tmp==null?(d>0?x.min:x.max):lim(p.tmp+d*s,x.min,x.max)}else if(x.o&&p.pin)p.tmp=p.tmp==null?0:lim(p.tmp+d,0,x.o.length-1)}
+function act(a){msg='';if(a=='power'){st.on=!st.on;st.scan=null;scr=[];asked=null;if(!st.on)st.torch=false;return draw()}if(!st.on)return draw();
+ if(a=='torch'){st.torch=!st.torch;msg='Flashlight '+(st.torch?'on':'off')+'.';return draw()}
+ if(st.scan){if(a=='k1'){st.scan=null;msg='Channel scan is closed.'}else if(a=='k2')msg='Clear. The manual does not explain this key further.';else if(a=='k3')st.scan='list';else if(a=='k4')st.scan='diagram';else if(/^[CD][+-]$/.test(a)){st.region=lim(st.region+(a[1]=='+'?1:-1),0,3);msg='Region: '+RG[st.region]+'. Choose the region where you are.'}else msg='In channel scan mode, use the four keys at the top and + and -.';return draw()}
+ const p=cur();
+ if(/^[ABCD][+-]$/.test(a)){const d=a[1]=='+'?1:-1;if(p)turn(d);else{v[a[0]]=lim(v[a[0]]+.1*d,.02,1);msg='Channel '+a[0]+' is '+(d>0?'louder':'quieter')+'. Its bar on the display follows. The manual does not give the size of a step.'}}
+ else if(a=='M+'||a=='M-')msg='The master volume is '+(a=='M+'?'louder':'quieter')+': all channels together.';
+ else if(a=='menu'){if(!p)scr=[{x:null,l:lines(EDGEMENU),i:-1}]}
+ else if(p&&(a=='C'||a=='k4')){if(asked)asked=null;else scr.pop()}
+ else if(p&&(a=='D'||a=='k1'))sel();
+ else if(p)msg='In the menu, C or the key with four dots goes back. D or the key with one dot selects.';
+ else if(a=='reply')msg='Reply. The role in the EHX software sets what this key does.';
+ else msg='Key '+(a[0]=='k'?a[1]:a)+'. The role in the EHX software sets what this key reaches.';
+ draw()}
+function sel(){const p=cur(),x=p.x;if(asked)return open(asked);if(p.l){const y=p.l[p.i];if(y)open(y);return}
+ if(x.kind=='code'&&!p.pin){const c=$('#pin')?.value;if(c=='4632')p.pin=1;else msg=c?'That is not the standard code. It is 4632.':'Type the code first. The standard code is 4632.';return}
+ if(x.kind=='info')return scr.pop();if(p.tmp==null){msg='Turn a wheel or tap a value first.';return}
+ if(x.kind=='code'){st.lv='anb0'[p.tmp];scr=[{x:null,l:lines(EDGEMENU),i:-1}];msg='The menu level is now '+EDGELV[st.lv]+'.';return}
+ val[x.path]=p.tmp;if(x.do=='torch')st.torch=!p.tmp;if(x.do=='dark')st.dark=!!p.tmp;scr.pop();msg='Saved: '+x.n+' is now '+say(x,p.tmp)+'. It is lost at the next restart, unless Persist Local Settings is on in the EHX software.'}
+function go(path){st.on=true;st.scan=null;st.dark=false;st.lv='a';asked=null;const q=path.split('.').map(Number);let l=EDGEMENU,x=null;scr=[];for(const i of q){const y=l[i];if(!y.lv.includes(st.lv)){st.lv=y.lv[0];scr=scr.map(p=>p)}l=y.sub||l}
+ l=EDGEMENU;scr=[{x:null,l:lines(l),i:-1}];q.forEach((i,n)=>{x=l[i];cur().i=cur().l.indexOf(x);if(x.sub||n<q.length-1||x.kind!='act')open(x);l=x.sub});msg='';draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)return act(b.dataset.a);const p=cur(),i=+b.dataset.i;msg='';if(p.l){if(p.i==i)return act('D');asked=null;p.i=i}else{if(p.tmp===i)return act('D');p.tmp=i}draw()});
+document.addEventListener('input',e=>{if(e.target.id=='rg'){cur().tmp=+e.target.value;msg='';$('#rv').textContent=say(cur().x,cur().tmp);shown=panel();$('#say').textContent=hint()}});
+document.addEventListener('keydown',e=>{if(e.target.id=='pin'&&e.key=='Enter')act('D')});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go)go(g.go)});
+$('#lvs').onchange=e=>{st.lv=e.target.value;st.on=true;st.scan=null;st.dark=false;asked=null;scr=[{x:null,l:lines(EDGEMENU),i:-1}];msg='';draw()};
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XHub3 lamps, practice copy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0f1113;color:#eceded;font:15px/1.4 Barlow,Roboto,Arial,sans-serif;padding:12px}
+.f{background:#262625;border:1px solid #55585b;border-radius:6px;padding:14px 10px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:13px;text-align:center}
+.b{border:1.5px solid #f1f1ef;border-radius:7px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}.r{display:flex;gap:6px}.r button{background:none;border:0;color:inherit;font:inherit;padding:4px 0;min-width:28px;min-height:44px;cursor:pointer;border-radius:4px}.r button[aria-pressed=true]{outline:2px solid #8fd6cf}
+i{display:block;width:16px;height:16px;border-radius:50%;margin:5px auto 0;background:#5a5d5e;border:2px solid #0b0c0d}i.g{background:#35d04a;box-shadow:0 0 8px #35d04a}i.d{background:#ff3b30;box-shadow:0 0 8px #ff3b30}i.s{animation:x 1.2s steps(1) infinite}i.q{animation:x .35s steps(1) infinite}@keyframes x{50%{background:#3d4041;box-shadow:none}}
+.sw{width:30px;height:46px;background:#0b0c0d;border:1px solid #777;border-radius:4px;padding:3px;cursor:pointer;display:flex}.sw span{display:block;width:100%;height:50%;background:#e2e3e1;border-radius:2px;align-self:flex-end}.sw[aria-checked=true] span{align-self:flex-start}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}label{display:block;margin:12px 0 4px}select{width:100%;min-height:44px;padding:0 12px;border:1px solid #6a6d72;border-radius:6px;background:#e4e5e3;color:#17181b;font:600 14px Barlow,Arial,sans-serif}
+#m{min-height:66px;margin:12px 0 0;color:#fff}p{margin:8px 0 0;color:#c9cccf}.n{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.n button{min-height:44px;padding:0 14px;border:1px solid #6a6d72;border-radius:6px;background:#e4e5e3;color:#17181b;font:600 14px Barlow,Arial,sans-serif;cursor:pointer}</style></head><body>
+<div class="f"><div class="b"><div>STATUS</div><i id="st" class="g s"></i></div><div class="b"><div>SPEED</div><i id="sp"></i></div><div class="b"><div>BRANCH STATUS</div><div class="r" id="br"></div></div><div class="b"><div>VER</div><button class="sw" id="v" role="switch" aria-label="Version switch"><span></span></button></div></div>
+<div id="m" aria-live="polite"></div><div class="n" id="n"></div>
+<div id="o"><label for="s">Speed lamp</label><select id="s"></select><label for="b" id="bl"></label><select id="b"></select></div>
+<p>Practice copy of the front lamps, after the technical reference, version 4.01. How fast "slow" and "fast" flashing is on the real hub is not in the manual.</p>
+<script>
+const $=i=>document.getElementById(i),SP={off:['Off','','The hub is not working.',4],sd:['Slow flashing','g s','XNet runs at 540 Mbps. From Multicam 10.05 on, this speed is no longer used.',4],hd:['Fast flashing','g q','XNet runs at 1485 Mbps.',4],'3g':['Steady green','g','XNet runs at 2970 Mbps.',4],none:['Red','d','There is no network.',4]},
+BR={ok:['Flashing green','g s','The port is OK. Systems on it talk on the network.',4],srv:['Fast flashing green','g q','The port is OK, and the SDTI server of the network is on it.',4],empty:['Steady green','g','The port is OK. Nothing on it is connected to the network.',4],bad:['Flashing red','d s','Fault on the port: a wrong signal, or the port is open.',5],nosig:['Steady red','d','Fault on the port: no signal on the IN connector. This also happens when the IN of a server is connected here in place of its OUT.',5]},
+VS=[['gggggggg','Step 1 of 4: all lamps green.'],['????????','Step 2 of 4: the build number. The manual does not show this pattern.'],['dddddddd','Step 3 of 4: all lamps red.'],['g..d...g','Step 4 of 4: the version. The red lamp is the point. Lamp 1 gives 4, lamp 8 gives 1: version 4.01.'],['g..d....','The version again, for a hub with version 4.00: lamp 1 gives 4, and no lamp after the point is on.']];
+let S;const init=()=>S={sp:'hd',br:['srv','ok','ok','empty','empty','empty','empty','empty'],sel:0,up:false,step:0,msg:''};init();
+const opt=(id,o)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');opt('s',SP);opt('b',BR);
+const post=()=>parent!=window&&parent.postMessage({sim:{h:Math.ceil(document.body.getBoundingClientRect().height),state:{}}},'*');
+function ui(){const f=document.activeElement?.dataset?.i;$('sp').className=SP[S.sp][1];$('v').setAttribute('aria-checked',S.up);$('o').hidden=S.up;
+ $('br').innerHTML=S.br.map((k,i)=>`<button data-i="${i}" aria-label="Branch ${i+1}: ${S.up?'version display':BR[k][0]}" aria-pressed="${!S.up&&i==S.sel}">${i+1}<i class="${S.up?({g:'g',d:'d'}[VS[S.step][0][i]]||''):BR[k][1]}"></i></button>`).join('');if(f!=null&&f!=='')$('br').children[f]?.focus({preventScroll:true});
+ $('n').innerHTML=S.up?`<button id="bk">Back</button><button id="nx">Next step</button>`:'';if(S.up){$('nx').onclick=()=>{S.step=(S.step+1)%5;ui();$('nx').focus()};$('bk').onclick=()=>{S.step=(S.step+4)%5;ui();$('bk').focus()}}
+ $('s').value=S.sp;$('b').value=S.br[S.sel];$('bl').textContent='Branch lamp '+(S.sel+1);
+ $('m').textContent=S.up?VS[S.step][1]+' (page 9)':S.msg||'Tap a branch lamp, or choose a situation below.';post()}
+const say=(n,x)=>S.msg=n+': '+x[0].toLowerCase()+'. '+x[2]+` (page ${x[3]})`;
+const go=a=>{const [k,v]=a.split(':');if(k=='speed'&&SP[v]){S.up=false;S.sp=v;say('Speed lamp',SP[v])}else if(k=='branch'&&BR[v]){S.up=false;S.br[S.sel]=v;say('Branch lamp '+(S.sel+1),BR[v])}else if(k=='ver'){S.up=true;S.step={up:0,v401:3,v400:4}[v]??0}};
+$('s').onchange=e=>{go('speed:'+e.target.value);ui()};$('b').onchange=e=>{go('branch:'+e.target.value);ui()};
+$('br').onclick=e=>{const b=e.target.closest('button');if(!b||S.up)return;S.sel=+b.dataset.i;say('Branch lamp '+(S.sel+1),BR[S.br[S.sel]]);ui()};
+$('v').onclick=()=>{S.up=!S.up;S.step=0;S.msg=S.up?'':'Switch down: the lamps show the ports again. (page 9)';ui()};
+addEventListener('message',e=>{const d=e.data?.guide;if(!d||e.source!=parent)return;if(d.go)go(d.go);else if(d.act=='reset')init();else if(d.act)go(d.act.replace(/^go:/,''));ui()});
+addEventListener('resize',post);if(location.hash.length>1)go(decodeURIComponent(location.hash.slice(1)));ui();
+</script></body></html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HelixNet HXII-RM menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}#dev{background:#2b3a50;border-radius:8px;padding:12px;display:grid;gap:12px}
+#ks{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.k{display:grid;gap:6px;align-content:start}
+.s{background:#0b0d14;border-radius:8px;padding:5px}.s:has(.m){height:196px}canvas{display:block;width:100%;height:auto;background:#050608}
+.m{height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#8a6b00 #15130a;background:#1b180c}.m button{display:block;width:100%;min-height:0;padding:3px 7px;border-radius:0;background:none;color:#ffc000;font:600 15px/1.25 "Barlow Semi Condensed","Arial Narrow",sans-serif;text-align:left;border:1px solid transparent;overflow-wrap:anywhere}
+.m button.on{background:#ffc000;color:#1b180c}.m button.cur{border:1px dashed #ffc000}.m button.on.cur{border-color:#1b180c}.m p{margin:0;padding:4px 8px;color:#d9c98f;font-size:14px;line-height:1.3}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:6px;color:#eef1f2;background:#161d33;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #9fd0ff;outline-offset:2px}.m :focus-visible{outline-offset:-3px}
+.n{display:grid;grid-template-columns:44px 1fr 44px;gap:4px}.n button:not(.p){font-size:21px}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px}.f{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.c button,.f button{color:#160c0b;background:#c8736f}.c [data-a^=c]{background:#c79a4a}.c .on[data-a^=c]{background:#ffc63a}.c .on,.f .on{background:#ff7168;box-shadow:inset 0 0 0 3px #fff}.c .on[data-a^=c]{background:#ffc63a}
+.q{display:flex;flex-wrap:wrap;gap:8px}.q button{background:var(--soft);color:var(--ink);padding:8px 12px}.q button[aria-pressed=true]{background:#0b6b5c;color:#fff}#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px;overflow-wrap:anywhere}#say p{margin:0}#say p+p{margin-top:5px}#say .path{font-weight:600}#src{font-size:13px;color:var(--mut)}
+@media(min-width:760px){#ks{grid-template-columns:repeat(4,1fr)}}@media(max-width:420px){body{padding:8px}#dev{padding:8px}.f{grid-template-columns:repeat(3,1fr)}.n{grid-template-columns:40px 1fr 40px}.s:has(.m){height:160px}}
+.c .off,.f .off{background:#aebac6}</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev"><div id="ks"></div>
+<div class="f"><button data-a="mic">Mic On</button><button data-a="hset">HSet</button><button data-a="menu">Menu</button><button data-a="sa">SA</button><button data-a="all">All Talk</button><button data-a="opt">Opt</button></div></div>
+<div class="q"><button data-a="role" aria-pressed="false">Role with RMK on Opt</button><button data-a="port" aria-pressed="false">Connected with network cable</button></div>
+<div id="say" aria-live="polite"></div><small id="src"></small></div>
+<script src="screen.js"></script><script src="hxmenu.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x)),WHO=['first','second','third','fourth'];
+$('#ks').innerHTML=[0,1,2,3].map(i=>`<div class="k"><div class="s" id="s${i}"></div><div class="n"><button data-a="k${i}-" aria-label="Knob ${i+1}, turn left">&#8630;</button><button class="p" data-a="p${i}">Push</button><button data-a="k${i}+" aria-label="Knob ${i+1}, turn right">&#8631;</button></div><div class="c"><button data-a="c${i}">Call</button><button data-a="t${i}">Talk</button></div></div>`).join('');
+/* val: chosen setting per menu line. at = [line on display 1, 2, 3, 4]; the fourth is -1 until knob 4 is turned */
+const st={v:[.5,.5,.5,.5],mute:[],talk:[],call:[],mic:0,hs:0,sa:0,all:0,opt:0,optm:0,port:'line',main:2,pgm:2,mm:0,pm:0},val={},key=()=>at.slice(0,3).join('.');
+let menu=0,at=[0,0,0,-1],msg='';
+const lv=()=>{const a=HM[at[0]],b=a.s[at[1]],c=b.s[at[2]];return [a,b,c]},cur=c=>val[key()]??c.d;
+const four=c=>c.o||c.a||c.i||(c.lab?['Press to edit','Clear','Save']:['Press to edit','Save']);
+function col(i){const [a,b,c]=lv(),L=[HM,a.s,b.s][i];if(i<3)return L.map((x,n)=>`<button data-l="${i}" data-n="${n}" class="${n==at[i]?'on':''}" ${n==at[i]?'aria-current="true"':''}>${H(x.n)}</button>`).join('');
+ return four(c).map((t,n)=>`<button data-l="3" data-n="${n}" class="${n==at[3]?'on ':''}${c.o&&n===cur(c)?'cur':''}">${H(t)}</button>`).join('')+(c.more?`<p>${H(c.more)}</p>`:'')}
+function draw(){for(let i=0;i<4;i++){const s=$('#s'+i);if(menu){let m=s.querySelector('.m');if(!m){s.innerHTML='<div class="m"></div>';m=s.firstChild;m.setAttribute('role','group');m.setAttribute('aria-label','Display '+(i+1)+', menu level '+(i+1))}const h=col(i);if(m._h!=h){const fo=m.contains(document.activeElement)?document.activeElement.dataset.n:null;m.innerHTML=m._h=h;if(fo!=null)m.querySelector(`[data-n="${fo}"]`)?.focus({preventScroll:true})}const o=m.querySelector('.on');if(o)m.scrollTop=lim(m.scrollTop,o.offsetTop-m.offsetTop+o.offsetHeight-m.clientHeight,o.offsetTop-m.offsetTop);else m.scrollTop=0}
+  else{if(!s.querySelector('canvas'))s.innerHTML=`<canvas width="512" height="256" role="img"></canvas>`;const c=s.firstChild;c.setAttribute('aria-label',`Display ${i+1}: ${HXN[i]}, volume ${Math.round(st.v[i]*100)} percent of the line`);hxScreen(c.getContext('2d'),512,256,st,i,1)}
+  $(`[data-a="t${i}"]`).classList.toggle('on',!!st.talk[i]);$(`[data-a="c${i}"]`).classList.toggle('on',!!st.call[i])}
+ for(const [a,k] of [['mic','mic'],['hset','hs'],['sa','sa'],['all','all'],['opt','opt']])$(`[data-a="${a}"]`).classList.toggle('on',!!st[k]);$('[data-a="menu"]').classList.toggle('on',!!menu);$('[data-a="opt"]').classList.toggle('off',!st.optm);$('[data-a="role"]').setAttribute('aria-pressed',!!st.optm);$('[data-a="port"]').setAttribute('aria-pressed',st.port=='lan');
+ let h=msg?`<p>${H(msg)}</p>`:'',src='Display as in Clear-Com\'s photos of the HXII-RM. The mute sign is as in their photo of the speaker station.';
+ if(menu){const [a,b,c]=lv();h+=`<p class="path">${H([a.n,b.n,c.n].join(' > '))}</p><p>${H(c.t)}</p>`+(c.o&&c.d!=null?`<p>Standard: ${H(c.o[c.d])}.</p>`:'')+(c.w?`<p>Note: ${H(c.w)}</p>`:'')+(c.x?`<p>The guide contradicts itself. ${H(c.x)}</p>`:'')+(a.opt?`<p>${H(a.opt)}</p>`:'');src=`The lines of this menu are on ${[].concat(c.p).length>1?'pages':'page'} ${[].concat(c.p).join(', ')} of the user guide. The guide pictures such lists on page 103. It does not say how many lines the real display holds.`}
+ else if(!msg)h='<p>Normal view. Press Menu, tap Call or Talk, turn a knob for volume, or push it to mute.</p>';
+ if($('#say').innerHTML!=h)$('#say').innerHTML=h;$('#src').textContent=src;
+ const [a,b,c]=lv(),f=four(c);parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:{...st,menu,main:st.main,pgm:st.pgm,path:menu?[a.n,b.n,c.n,at[3]>=0?f[at[3]]:'']:null}}},'*')}
+function to(i,n){const [a,b,c]=lv(),len=[HM,a.s,b.s,four(c)][i].length;n=lim(n,0,len-1);if(n==at[i])return;at[i]=n;for(let j=i+1;j<3;j++)at[j]=0;if(i<3)at[3]=-1}
+function choose(){const c=lv()[2];if(at[3]<0){msg='Turn the fourth knob to a line first.';return}const t=four(c)[at[3]];
+ if(c.o){val[key()]=at[3];msg=t+' is now the setting. A dotted line marks it.'}
+ else if(c.a)msg=c.m;else if(c.i)msg='The guide shows no picture of what follows here. '+(/USB|None|Host|host|Local|address/.test(t)&&!/^IP Address/.test(t)?'On the station you choose from the list with this knob.':'This line only shows information.');
+ else msg=t=='Save'?'The new text is stored.':t=='Clear'?'The label is now empty.':'On the station: turn to a character, push, turn to change it, push again. Turn to Save and push when you are done.'}
+function knob(i,d){if(menu){to(i,at[i]<0?(d>0?0:0):at[i]+d);return}st.v[i]=lim(st.v[i]+.1*d,0,1);msg=`Volume of ${HXN[i]} ${d>0?'up':'down'}.`}
+function push(i){if(menu){if(i==3)choose();else msg=`Go on with the ${WHO[i+1]} knob. Only the fourth knob sets a value.`;return}st.mute[i]=!st.mute[i];msg=`${HXN[i]} is ${st.mute[i]?'muted. A mute sign stands on the level line':'audible again at the volume it had'}.`}
+const mic=()=>{st.mic=st.sa||st.all||st.talk.some(Boolean)?1:0};
+function act(a){msg='';const i=+a[1];
+ if(a=='menu'){menu^=1;if(menu){at=[0,0,0,-1];msg='Turn a knob to go through the list on its display.'}else msg='The menu is closed. On the station it also closes after 20 seconds without use.'}
+ else if(a=='mic'){st.mic^=1;msg='The microphone is '+(st.mic?'on.':'off.')}
+ else if(a=='hset'){st.hs^=1;msg=st.hs?'The headset is in use. The loudspeaker is silent and the gooseneck microphone is off.':'The gooseneck microphone and the loudspeaker are in use.'}
+ else if(a=='sa'){st.sa^=1;if(st.sa){st.talk=[];st.all=0}mic();msg=st.sa?'You talk to the stage announce output. Active Talk keys are muted and Mic On lights bright red.':'Stage announce is off.'}
+ else if(a=='all'){st.all^=1;st.talk=st.all?[1,1,1,1]:[];mic();msg=st.all?'You talk to all channels. All Talk keys come on, and Mic On too. On the station you hold this key: it cannot latch.':'All Talk is off.'}
+ else if(a=='opt'){if(st.optm){st.talk=[];st.all=0;mic();msg='Remote mic kill: all latched Talk keys are off, here and on the connected devices.'}else msg='Nothing happens. This key only works when a role gives it the RMK function. Try it with the button under the keys.'}
+ else if(a=='role'){st.optm^=1;msg=st.optm?'A role from the browser now gives the Opt key the RMK function.':'The Opt key has no function. This is how the station comes.'}
+ else if(a=='port'){st.port=st.port=='lan'?'line':'lan';msg=st.port=='lan'?'The station is on the network. The LAN light is on.':'The station is on the digital partyline. The Line light is on.'}
+ else if(/^(main|pgm)[+-]$/.test(a)){const k=a.slice(0,-1),n=k=='main'?'Main volume':'Program volume';st[k]=lim(st[k]+(a.endsWith('+')?1:-1),0,4);msg=`${n}: ${['low, the light is green','low to medium, the light is amber and green','medium, the light is amber','medium to high, the light is red and amber','high, the light is red'][st[k]]}.`}
+ else if(a=='mm'||a=='pm'){st[a]^=1;msg=(a=='mm'?'The loudspeaker or headphone sound is ':'The program sound is ')+(st[a]?'muted.':'on again.')}
+ else if(a[0]=='k')knob(i,a[2]=='+'?1:-1);else if(a[0]=='p')push(i);
+ else if(a[0]=='c'){st.call[i]=!st.call[i];msg=st.call[i]?`A call signal goes to everyone on ${HXN[i]}.`:`The call to ${HXN[i]} stops.`}
+ else if(a[0]=='t'){st.talk[i]=st.talk[i]?0:1;if(!st.talk[i])st.all=0;mic();msg=st.talk[i]?`You talk to ${HXN[i]}. Mic On comes on by itself.`:`Talk to ${HXN[i]} is off.`}
+ draw()}
+function go(id){const p=String(id).split('.').map(Number);if(!HMAT(id))return;msg='';menu=1;at=[p[0],p[1]||0,p[2]||0,-1];draw()}
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.a)act(d.a);else if(d.l){msg='';const i=+d.l,n=+d.n;if(i==3){at[3]=n;choose()}else to(i,n);draw()}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

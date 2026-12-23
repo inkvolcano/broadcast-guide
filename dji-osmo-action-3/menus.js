@@ -1,0 +1,73 @@
+/* Osmo Action 3 touchscreen, manual v1.2 (2022) and DJI's release notes. id = name used by the practice screen; v = choices that the manual names; def = default that the manual states. */
+const MENUS=(()=>{
+const S=(id,n,at,what,p,o={})=>({id,go:id,n,at,what,p,...o});
+const live='On the live view',up='Swipe up',ia='Live view > sliders icon',cc='Swipe down',st='Swipe down > Settings';
+return {title:'Touchscreen',frame:'menu.html',intro:'The practice screen shows the two pages that the manual draws: the live view and the control menu. The manual describes the other pages in words only, so you find their settings beside the picture and not as a made-up screen.',tabs:[
+{n:'Live view',p:[11,12,14],what:'What is on the screen while you shoot.',items:[
+ S('timeleft','Storage and time left',live,'How many photos or how much recording time is left. You only see it when there is a microSD card in the camera.',11,{k:'remaining memory card'}),
+ S('playback','Playback',live,'Opens the last photo or video. Swipe left from the right edge to go back to the live view.',11,{k:'review watch'}),
+ S('mode','Shooting mode',live,'Tap the icon and swipe to the mode you want. You can also swipe left or right on the live view. HDR Video keeps more detail in light and dark parts of scenes with strong contrast.',[10,11],{v:['Photo','Video','HDR Video','Slow Motion','Timelapse'],warn:'Slow Motion records no sound.',k:'photo video hdr timelapse hyperlapse slow motion'}),
+ S('battery','Battery level',live,'The charge of the battery. Tap it for more details.',12),
+ S('image','Image and audio settings',live,'Tap the sliders icon to change picture and sound. See the Image and audio tab.',12,{k:'pro'}),
+ S('params','Shooting settings',live,'Shows the resolution and the frame rate. Swipe up from the bottom of the screen to change them.',[10,18],{k:'4k resolution fps'}),
+ S('zoom','Zoom',live,'Keep your finger on the icon and drag to zoom.',[14,31],{opts:'Digital. Photos up to 4x. Video up to 4x at 60 fps or lower (3x with HorizonSteady) and up to 2x above 60 fps. Not in Slow Motion and Timelapse',k:'digital zoom'})]},
+{n:'Shooting parameters',p:[18,31,32,33],what:'Swipe up from the bottom of the screen. What you can set depends on the shooting mode. The manual does not show this page.',items:[
+ S('aspect','Photo ratio',up,'In Photo mode. The shape of the picture.',18,{k:'aspect ratio 4:3 16:9'}),
+ S('count','Countdown timer',up,'In Photo mode. How long the camera waits before it takes the photo.',[18,31],{v:['Off','0.5 s','1 s','2 s','3 s','5 s','10 s'],k:'self timer'}),
+ S('res','Resolution',up,'How many pixels the video has. In Video, HDR Video and Slow Motion.',[18,32],{v:['4K 4:3','4K 16:9','2.7K 4:3','2.7K 16:9','1080p 16:9'],warn:'HDR Video and Slow Motion do not have the 4:3 sizes.',k:'4k 2.7k 1080p'}),
+ S('fps','Frame rate',up,'How many pictures per second the video has. In Video and HDR Video.',[18,32],{opts:'Video: 4K and 2.7K in 16:9 at 24 to 120 fps, in 4:3 at 24 to 60 fps, 1080p at 24 to 240 fps. HDR Video: 24, 25 or 30 fps',k:'fps'}),
+ S('speed','Speed',up,'In Slow Motion and Hyperlapse. How much slower or faster the video plays.',[11,18,32],{opts:'Slow Motion: 4x in 4K, 2.7K and 1080p, 8x in 1080p. Hyperlapse: Auto, 2x, 5x, 10x, 15x or 30x',k:'slow fast ratio'}),
+ S('tl','Timelapse settings',up,'Choose Hyperlapse when the camera moves and Timelapse when it stands still. For Timelapse you choose a scene, the time between pictures and how long it takes. Tap the upper right corner for the resolution.',[11,18,32],{opts:'Scenes: Crowds, Clouds, Sunset. Time between pictures 0.5 to 40 s. Length 5 minutes to 5 hours, or no end',k:'interval duration'}),
+ S('loop','Loop recording',up+' > upper left','In Video and HDR Video. New video writes over older video at the interval you choose, so the card does not fill up.',18,{k:'dashcam overwrite'}),
+ S('eis','EIS mode',up+' > upper right','Electronic image stabilization, in Video and HDR Video. The manual names the modes and does not explain the differences.',[18,32,33],{v:['Off','RockSteady','RockSteady+','HorizonBalancing','HorizonSteady'],warn:'Not in Slow Motion and Timelapse. HorizonSteady works in 2.7K and 1080p and HorizonBalancing in 4K, 2.7K and 1080p, both only for 16:9 up to 60 fps.',k:'stabilization shake horizon'})]},
+{n:'Image and audio',p:[12,13,14],what:'Tap the sliders icon on the live view. Tap PRO for the pro settings. What you see depends on the shooting mode. The manual does not show this page.',items:[
+ S('pro','PRO',ia,'Shows the pro settings.',12,{k:'manual'}),
+ S('fov','FOV',ia,'How wide the picture is.',[12,13,14],{v:['Narrow','Standard (Dewarp)','Wide','Ultra Wide'],opts:'All four in Video mode and in the basic settings of HDR Video. Photo, Slow Motion and Timelapse have Standard (Dewarp) and Wide',warn:'Some are not available at certain frame rates.',k:'wide angle field of view'}),
+ S('exposure','Exposure',ia+' > PRO','Let the camera set the brightness of the picture, or set it yourself. In HDR Video it is automatic and you can only change the EV.',[12,13,14,31],{v:['Auto','Manual'],opts:'ISO 100 to 12800. Shutter 1/8000 to 30 s for photos',k:'iso shutter ev'}),
+ S('wb','White Balance',ia+' > PRO','Let the camera set the color of white, or set it yourself.',[12,13,14],{v:['Auto','Manual'],k:'color temperature'}),
+ S('colors','Color',ia+' > PRO','In Video, Slow Motion and Hyperlapse. D-Cinelike is a flat picture that keeps more in the dark parts, for color work afterwards.',[12,13,14,16],{v:['Normal','D-Cinelike'],warn:'10-bit D-Cinelike video is always saved in HEVC.',k:'log grading flat'}),
+ S('enhanced','Enhanced Image Quality',ia+' > PRO','In Video mode. The camera records more detail in light and dark parts of scenes with strong contrast.',12,{v:['On','Off'],warn:'It uses more battery.',k:'dynamic range contrast'}),
+ S('format','Format',ia+' > PRO','In Photo and Timelapse. How a photo is saved. The specifications name JPEG and RAW.',[12,14,32],{k:'raw dng jpeg'}),
+ S('eislow','EIS Priority in Low Light',ia,'In Video and Hyperlapse. Takes away motion blur.',[12,14],{v:['On','Off'],warn:'The picture can be less sharp when it is very dark.',k:'night blur'}),
+ S('channel','Channel',ia+' > PRO','Record the sound in stereo or mono. In Video and HDR Video.',[12,13],{v:['Stereo','Mono'],k:'audio'}),
+ S('wind','Wind Noise Reduction',ia+' > PRO','Makes the wind softer in the sound of the built-in microphones. In Video and HDR Video.',[12,13],{v:['On','Off'],warn:'It does nothing when you use an external microphone.',k:'wind'}),
+ S('direction','Directional Audio',ia+' > PRO','Choose Front and the built-in microphones pick up the sound in front of the camera better. The manual names no other choice.',13,{k:'front microphone'}),
+ S('gain','Gain',ia+' > PRO','Sets how loud a connected microphone comes in.',13,{warn:'Only when a microphone is connected.',k:'level volume mic'})]},
+{n:'Control menu',p:[15,17],what:'Swipe down from the top of the screen.',items:[
+ S('custom','Custom Mode',cc,'Saves the settings you use now, so you can call them up again.',15,{opts:'Up to five',k:'preset save'}),
+ S('quick','Quick Switch',cc,'Sets what the Quick Switch button goes through.',15,{opts:'Screen Switch, Custom Modes, Photo, Video, HDR Video, Slow Motion, Timelapse, Hyperlapse and Playback',k:'qs button'}),
+ S('bright','Brightness',cc,'Move the slider to make the screen brighter or darker.',15,{k:'display light'}),
+ S('settings','Settings',cc,'Opens the list of camera settings. See the Settings tab.',15),
+ S('orient','Orientation Lock',cc,'Switches between a picture that turns with the camera and one that stays as it is.',17,{v:['Automatic','Locked'],k:'rotation portrait'}),
+ S('lock','Screen Lock',cc,'Locks the screen. Swipe up on it to unlock.',17,{k:'touch'}),
+ S('voice','Voice Control',cc,'Control the camera by speaking, in English or Mandarin Chinese. You also find it in Settings.',[15,17],{v:['On','Off'],opts:'English commands: Start Recording, Stop Recording, Take Photo, Shut Down',k:'speech command'}),
+ S('front','Full Front Screen',cc,'Turns the full-screen picture on the front screen on or off.',17,{v:['On','Off'],k:'selfie display'})]},
+{n:'Settings',p:[15,16,17],what:'Swipe down and tap the Settings icon. The manual lists the settings and does not show the page.',items:[
+ S('snap','SnapShot',st,'What the camera shoots when you hold the shutter button while it is off or asleep.',15,{v:['Video','HDR Video','Hyperlapse'],k:'quick capture'}),
+ S('single','Single Screen Preview (Scrn Off When Locked)',st,'Only one of the two screens turns on. Tap and swipe up on it to unlock.',15,{v:['On','Off'],k:'screen off when locked'}),
+ S('scuba','Scuba Diving Mode',st,'For use under water. The Shutter/Record button is locked and you start and stop a recording with the Quick Switch button. Press Quick Switch five times to leave the mode.',16,{opts:'Turns on by itself deeper than 14 m',k:'underwater diving locked'}),
+ S('otg','OTG Connection',st,'Connects an Android phone with the cable, to copy files to it. The phone must support OTG.',[16,24],{k:'android usb transfer'}),
+ S('wireless','Wireless Connection',st,'Shows the wireless details, sets the Wi-Fi frequency and resets the connection.',16,{k:'wifi'}),
+ S('reset','Reset Connection','Swipe down > Wireless Connection','Clears all connections and Wi-Fi passwords. Try it when the DJI Mimo app does not connect.',21,{k:'wifi bluetooth mimo'}),
+ S('codec','Video Compression',st,'Efficiency saves in HEVC and makes smaller files. Compatibility saves in H.264, which plays on more devices.',16,{v:['Compatibility','Efficiency'],warn:'Some settings only work with Efficiency: HDR, 10-bit D-Cinelike, 4K 4:3, 4K at 100 or 120 fps, 1080p at 240 fps, and Slow Motion in 4K 4x or 1080p 8x.',k:'hevc h.264 h.265 codec'}),
+ S('sounds','Sound',st,'The volume of the camera.',16,{v:['High','Medium','Low','Mute'],k:'beep volume silent'}),
+ S('grid','Grid',st,'Lines on the live view that help you hold the camera level.',16,{v:['Grid','Diagonals','Grid + Diagonals'],k:'lines thirds'}),
+ S('tc','Timecode',st,'Sets the timecode to the system time. A timecode device on the USB-C port can sync it too.',16,{warn:'A timecode device cannot sync the camera while it records HDR video.',k:'sync'}),
+ S('flicker','Anti-flicker',st,'Less flicker from fluorescent lights and TV screens indoors. Choose the frequency of the mains power where you are.',16,{opts:'50 Hz is set at first',k:'50hz 60hz lamp'}),
+ S('naming','Naming Management',st,'Sets how folders and files are named.',16,{k:'file name'}),
+ S('recoff','Scrn Off When Rec',st,'Turns the screen off a while after you start recording. The recording goes on.',16,{k:'screen off battery'}),
+ S('autooff','Auto Power Off',st,'Turns the camera off when you have not used it for the time you set.',16,{k:'sleep timer'}),
+ S('led','LEDs',st,'Turns the two status LEDs on or off.',17,{v:['On','Off'],k:'light lamp'}),
+ S('horizon','Horizon Calibration',st,'Sets the horizon again. Follow the steps on the screen.',17,{k:'tilt level'}),
+ S('livestream','Continue Last Livestream',st,'Picks up the last livestream after it stopped. You start a livestream in the DJI Mimo app.',17,{v:['On','Off'],k:'youtube facebook'}),
+ S('language','Language',st,'The language of the screens.',17,{opts:'English, Simplified and Traditional Chinese, Japanese, Korean, Thai, German, Spanish, French, Italian, Russian, Brazilian Portuguese, Turkish, Indonesian and Polish. DJI\'s release notes add Arabic'}),
+ S('date','Date and Time',st,'Sets the clock of the camera.',17),
+ S('erase','Format',st,'Tap and swipe to erase the microSD card.',17,{warn:'Everything on it is deleted for good. Copy what you need first.',k:'erase delete'}),
+ S('factory','Factory Reset',st,'Puts all settings back as they were when new and restarts the camera.',17,{k:'default'}),
+ S('info','Device Info',st,'Shows the name, serial number, firmware version and quick start guide. Export Log saves a log on the card.',17,{k:'version serial'}),
+ S('comp','Compliance Info',st,'Shows the compliance information.',17)]},
+{n:'On the cable',p:[24,25],what:'What the camera asks when you connect it to a computer. The manual does not show this page.',items:[
+ S('transfer','Transfer File','Connect to a computer','Copies your files to the computer.',24,{warn:'The camera cannot shoot while it copies.',k:'copy download'}),
+ S('webcam','Webcam','Connect to a computer','Uses the camera as a webcam. The bottom of the screen shows Webcam. You can record at the same time with the shutter button, and set the exposure, white balance and FOV with the icon on the right side of the screen.',25,{k:'stream video call'}),
+ S('cancel','Cancel','Connect to a computer','Only charges the camera.',24,{k:'charge'})]}
+]}})();

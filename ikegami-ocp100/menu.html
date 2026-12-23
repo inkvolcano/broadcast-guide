@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OCP-100 displays</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>
+#p{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}#p>div{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:6px 8px;padding:8px;background:#3a4044;border-radius:4px}
+#p output{grid-row:1/3;align-self:center;display:block;background:#1a2018;color:#b9e86a;font:600 clamp(20px,7vw,44px)/1.5 ui-monospace,Menlo,Consolas,monospace;text-align:center;white-space:pre;border-radius:3px;overflow:hidden}
+#p button{padding:0;width:44px;font-size:18px;touch-action:manipulation}#p b{grid-column:1/-1;font-weight:600;font-size:14px}.fl{animation:f 1s steps(2) infinite}@keyframes f{50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+@media(max-width:480px){#p>div{grid-template-columns:1fr 1fr;padding:6px}#p output{grid-column:1/-1;grid-row:1}#p button{width:auto}}
+#say{min-height:6em}#say b{display:block;font-size:19px}[aria-pressed=true]{background:#e08a2c;color:#111;border-color:#e08a2c}
+</style></head><body>
+<div id="p"></div><div class="k" id="k"></div><p id="say" aria-live="polite"></p>
+<script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),SH=['100','120','250','500','1000','2000'],GN=['-3','0','+3','+6','+9','+12','+18','+24','+36','+42','+48'],C=OCP100_CFG,LABEL=['SHUTTER','F1, F2, C.TEMP, GAMMA','GAIN (dB)'];
+const S={mode:'use',sh:null,sp:0,gain:1,i:0,v:C.map(c=>Math.max(0,c[3].findIndex(o=>o[2]))),ram:0,f:{},fk:'F1',reg:false,off:0,step:0};let tm;
+const K=[['shon','SHUTTER ON'],['F1','F1'],['F2','F2'],['hF1','Hold F1 (1 s)'],['hF2','Hold F2 (1 s)'],['pm','Hold PM IND/PAGE (1 s)'],['cfg','KNOB FREE + PM IND/PAGE (1 s)'],['free','KNOB FREE']];
+$('#p').innerHTML=[0,1,2].map(i=>`<div role="group" aria-label="${LABEL[i]}"><output id="d${i}"></output><button data-a="u${i}" aria-label="Lever ${i+1} up">▲</button><button data-a="d${i}" aria-label="Lever ${i+1} down">▼</button><b>${LABEL[i]}</b></div>`).join('');
+$('#k').innerHTML=K.map(([a,n])=>`<button data-a="${a}">${n}</button>`).join('');
+const pg=(...n)=>n.map(p=>`<a href="${OCP100_MANUAL}#page=${p}" target="_blank" rel="noopener">Manual PDF, page ${p}</a>`).join(', ');
+const fname=()=>S.f[S.fk]==null?'':OCP100_F[S.f[S.fk]][1];
+function d(){const m=S.mode;if(m=='use')return [S.sh?SH[S.sp]:'','',GN[S.gain]];if(m=='cfg'){const c=C[S.i];return [c[1],c[2],c[3][S.v[S.i]][0]]}if(m=='ram')return [['RAM','CLR','RDY'],['RAM','CLR','EXE?'],['RAM','CLR','....'],['COMP','LETE','!!!!'],['OCP','REST','ART !']][S.ram];if(m=='rem')return ['Sel','Next','Set'];return [S.sh?SH[S.sp]:'',fname().slice(S.off,S.off+4),GN[S.gain]]}
+function say(){const m=S.mode;if(m=='use')return `<b>Normal use</b>The lever beside a display changes its value.${S.sh?'':' The shutter is off, so its display is empty.'} ${pg(12)}`;
+ if(m=='cfg'){const c=C[S.i],o=c[3][S.v[S.i]];return `<b>${c[0]}</b>${o[0]}: ${o[1]}.${o[2]?' This is the factory setting.':''}${c[3].some(x=>x[2])?'':' The manual marks no factory setting here.'} ${pg(34)}`}
+ if(m=='ram')return ['<b>RAM clear</b>Push the right lever to change RDY to EXE?.','<b>RAM clear</b>KNOB FREE flashes. Press it to put the panel back to its first settings.','<b>RAM clear</b>The panel is clearing its settings.','<b>RAM clear</b>Finished.','<b>RAM clear</b>The panel restarts by itself.'][S.ram]+' '+pg(33);
+ if(m=='rem')return `<b>Menu remote</b>The levers now work the menu of the camera or base station. Press PM IND/PAGE again to stop. The camera menu shows in the main video, so check that the picture is not in use. ${pg(32)}`;
+ return S.reg?`<b>${S.fk}: choose a function</b>${S.f[S.fk]==null?'Push the center lever to choose.':OCP100_F[S.f[S.fk]][0]+'. Press '+S.fk+' to finish.'} ${pg(30,31)}`:`<b>${S.fk}</b>${S.f[S.fk]==null?'No function chosen in this copy yet. The manual does not say what it does at first. Hold '+S.fk+' to choose one.':OCP100_F[S.f[S.fk]][0]+'. On the panel the value follows after about 1 second.'} ${pg(30,31)}`}
+function paint(){const q=d();[0,1,2].forEach(i=>{const e=$('#d'+i);e.textContent=(q[i]||'').padStart(4);e.className=S.mode=='rem'?'fl':''});$('#say').innerHTML=say();const on={shon:S.sh,F1:S.mode=='f'&&S.fk=='F1',F2:S.mode=='f'&&S.fk=='F2',pm:S.mode=='rem',cfg:S.mode=='cfg'||S.mode=='ram',free:S.mode=='ram'&&S.ram==1};document.querySelectorAll('#k [data-a]').forEach(b=>b.setAttribute('aria-pressed',!!on[b.dataset.a]));
+ if(parent!=window)parent.postMessage({sim:{h:document.body.offsetHeight+2,state:{d:q}}},'*')}
+const wrap=(n,l)=>(n+l)%l,clamp=(n,l)=>Math.max(0,Math.min(l-1,n));
+function lev(i,up){const s=up?1:-1,m=S.mode;if(m=='cfg'){if(i<2){if(up&&S.i==C.length-1){S.mode='ram';S.ram=0}else S.i=clamp(S.i+s,C.length)}else S.v[S.i]=wrap(S.v[S.i]+s,C[S.i][3].length)}else if(m=='ram'){if(S.ram<2){if(i==2)S.ram^=1;else if(!up){S.mode='cfg';S.i=C.length-1}}}
+ else if(m=='rem')return;else if(i==0){if(S.sh)S.sp=clamp(S.sp+s,6)}else if(i==2)S.gain=clamp(S.gain+s,GN.length);else if(m=='f'&&S.reg){S.f[S.fk]=S.f[S.fk]==null?0:wrap(S.f[S.fk]+s,OCP100_F.length);S.off=0}}
+function act(a){if(/^[ud]\d$/.test(a))lev(+a[1],a[0]=='u');else if(S.mode=='ram'&&S.ram>1)return;else if(a=='shon'){if(S.mode=='use'||S.mode=='f')S.sh=!S.sh}
+ else if(/^h?F/.test(a)){const k=a.slice(-2),h=a[0]=='h';if(S.mode=='f'&&S.fk==k&&!h){if(S.reg)S.reg=false;else S.mode='use'}else Object.assign(S,{mode:'f',fk:k,reg:h})}
+ else if(a=='pm')S.mode=S.mode=='rem'?'use':'rem';else if(a=='cfg')Object.assign(S,{mode:S.mode=='cfg'?'use':'cfg',i:0});
+ else if(a=='free'&&S.mode=='ram'&&S.ram==1){const n=()=>{S.ram++;if(S.ram>4){S.v=C.map(c=>Math.max(0,c[3].findIndex(o=>o[2])));S.mode='use';S.ram=0}else tm=setTimeout(n,1500);paint()};n();return}
+ paint()}
+function go(g){clearTimeout(tm);if(/^cfg\d/.test(g))Object.assign(S,{mode:'cfg',i:+g.slice(3)});else if(g=='ram')Object.assign(S,{mode:'ram',ram:0});else if(g=='rem')S.mode='rem';else if(/^f\d/.test(g)){Object.assign(S,{mode:'f',reg:true});S.f[S.fk]=+g.slice(1);S.off=0}else{S.mode='use';if(g=='shut')S.sh=true}paint()}
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
+/* names longer than the display run to the left */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(S.mode=='f'&&fname().length>4){S.off=(S.off+1)%(fname().length-2);paint()}},600);
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});addEventListener('resize',paint);document.fonts?.ready.then(paint);paint();window.__s={S,act,go,d};
+</script></body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Encore wall station front panel and option switches</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--ac:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:10px}h2{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+#fp{max-width:640px;background:#2f3f57;border-radius:6px;padding:6px;user-select:none;-webkit-user-select:none}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}text{font:600 12px Barlow,system-ui,sans-serif;fill:#f1f4f4;text-anchor:middle;pointer-events:none}
+.k{cursor:pointer}.k:focus{outline:none}.k:focus-visible .h{stroke:#ffb3b6;stroke-width:3}.h{fill:transparent}
+#pg{padding:2px 0}#say{background:var(--soft);border-radius:4px;padding:8px 12px;min-height:62px}
+.r{display:flex;flex-wrap:wrap;gap:6px}.r button,#ls button{font:500 15px/1.2 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;cursor:pointer;min-height:44px;padding:4px 10px}
+#ls{list-style:none;margin:0;padding:0;display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+#ls button{width:100%;display:grid;grid-template-columns:16px 1fr 44px;gap:8px;align-items:center;text-align:left}#ls b{font-weight:600}#ls small{display:block;color:var(--mut);font-size:13px}#ls i{font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:3px 0;background:var(--soft)}#ls [aria-pressed=true] i{background:var(--ac);color:light-dark(#fff,#0b1a1a)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@keyframes f{50%{fill:#8a2a22}}.fl{animation:f .5s steps(1) infinite}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+@media(max-width:520px){#ls{grid-template-columns:1fr 1fr}#ls small{display:none}#ls button{grid-template-columns:16px 1fr 36px;gap:6px;padding:4px 7px}#say{padding:6px 10px}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<section><h2>Front panel</h2><div id="fp"></div></section><div id="say" aria-live="polite"></div>
+<div class="r" id="ev"></div><p id="pg"></p>
+<section><h2>Inside, on the circuit board</h2><ul id="ls"></ul></section></div>
+<script src="options.js"></script>
+<script>
+const $=q=>document.querySelector(q),M=/kb70\dgm|[kh]b70\d/.exec(location.hash)?.[0]||'kb702',one=M=='kb701',H=M[0]=='h',GM=M=='kb702gm',K22=!one&&!H,CH=one?['A']:M=='hb704'?['A','B','C','D']:['A','B'],SW=WALLSW(M);
+const s={pwr:1,talk:0,call:0,inc:{},ch:'A',spk:1,mic:'headset',vox:0,voxon:1,p1:0,dip:SW.map(q=>q.d)};let msg='';
+/* positions from Clear-Com's line drawings */
+const R=(x,y,w,h,f,r=3,e='')=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,T=(t,x,y,z='')=>`<text x="${x}" y="${y+4}" ${z}>${t}</text>`,
+ K=(a,n,x,y,w,h,q)=>`<g class="k" data-a="${a}" tabindex="0" role="button" aria-label="${n}">${q}<rect class="h" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="6"/></g>`,
+ KN=(x,y,r)=>C(x,y,r,'#17191b')+C(x,y,r*.72,'#e9e9e2')+`<path d="M${x} ${y-3}v-${r*.55}" stroke="#111" stroke-width="2.5"/>`,TR=(x,y)=>C(x,y,9,'#a9b2b6')+`<path d="M${x} ${y-7}v14" stroke="#22282c" stroke-width="3"/>`,
+ XL=(x,y,r)=>C(x,y,r,'#cfcabf')+C(x,y,r*.8,'#101214')+[[-.3,0],[.3,0],[-.16,.3],[.17,.3]].map(([a,b])=>C(x+a*r,y+b*r,r*.07,'#d8d3c6')).join(''),
+ SC=q=>q.map(([x,y])=>C(x,y,8,'#0c0e14')).join(''),
+ TK=(x,y,w)=>K('talk','Talk',x,y,w+8,w+8,R(x,y,w,w,'#101418',3)+R(x,y,w-8,w-8,'#dfe5ee',4,'id="tk"')),CL=(x,y,r)=>K('call','Call',x,y,46,46,C(x,y,r,'#c3c9cc','id="cl"')),
+ VT=y=>[1295,1342,1389].map(x=>R(x,y+159.5,13,67,'#0a0b10',6.5)+R(x,y+252.5,13,67,'#0a0b10',6.5)).join('')+[1272,1319,1366,1413].map(x=>R(x,y+204.5,13,67,'#0a0b10',6.5)).join('');
+let g='',vb;
+if(H){vb='762 1501 508 489';g=SC([[916,1568],[1115,1568],[916,1928],[1115,1928]])+T('Volume',884,1607)+KN(881,1656,37)+T('Sidetone',884,1711)+TR(880,1739)+T('Headset',884,1768)+XL(884,1834,52)+T('Call',1021,1620)+CL(1021,1657,22)+T('Talk',1021,1776)+TK(1021,1826,70)+T('Channel Select',1160,1609);const f=CH.length>2,h=f?127:81,y=f?1690.5:1666;g+=K('chan','Channel switch',1160,y,60,h+8,R(1159,y,43,h,'#090a0e',3)+`<path id="cs" d="M-14 -28h20l9 28-9 28h-20zM-14 0h28" fill="#d5d8d5" stroke="#444" stroke-width="1.5"/>`)+CH.map((c,i)=>T(c,1196,1656+i*21.4)).join('')}
+else{const y=one?0:GM?1000:501;vb=`762 ${y} 752 411`;g=SC([[889,y+57],[1384,y+57],[889,y+353],[1384,y+353]])+VT(y)+KN(1185,y+184,29)+TR(1184,y+256)+CL(1053,y+149.5,17.5)+TK(1050,y+273,56);
+ if(one)g+=T('Mic',877,185)+C(877,210,11,'#090a0e')+T('Call',1050,119)+T('Talk',1050,233)+T('Volume',1184,143)+T('Program Level',1184,236);
+ else{g+=K('chan','Channel switch',1184,y+113,70,44,R(1184,y+113,66,40,'#0c0e10',3)+R(1168,y+113,29,32,'#3a3e42',2,'id="ra"')+R(1200,y+113,29,32,'#3a3e42',2,'id="rb"'))+K('spk','Speaker switch',1183,y+296,48,44,R(1183,y+296,36,21,'#090a0e',10)+C(1183,y+296,9,'#dcdfe0','id="sp"'))+T('Off',1147,y+300)+T(GM?'on':'On',1219,y+300)+T('Program Level',1184,y+240)+TR(944,y+(GM?293:290))+XL(857,y+(GM?277:277),42);
+  if(GM)g+=T('Microphone',855,1081)+C(855,1131,44,'#cfcabf')+C(855,1131,17,'#0b0c0f')+T('Headset',858,1228)+T('VOX',944,1103)+TR(944,1121)+`<path d="M893 1205h18v-84h20" fill="none" stroke="#f1f4f4" stroke-width="1.6"/>`+C(878,1205,12,'#d9dde0','id="vl"')+T('Panel Mic',944,1174)+K('mic','Microphone switch',944,1206,46,52,R(944,1206,40,46,'#0c0e10',3)+R(944,1196,32,18,'#3a3e42',2,'id="ma"')+R(944,1217,32,18,'#3a3e42',2,'id="mb"'))+T('Headset',944,1243)+T('Sidetone',944,1275)+T('Call',1052,1125)+T('Talk',1051,1236)+T('Channel Select',1184,1083)+T('A',1140,1113)+T('B',1227,1113)+T('Volume',1184,1146)+T('Speaker',1184,1280);
+  else g+=T('Sidetone',943,814)+T('Call',1053,682)+T('Talk',1053,820)+T('Volume',1184,721)+T('Speaker',1184,820)}}
+$('#fp').innerHTML=`<svg viewBox="${vb}" role="group" aria-label="Front panel">${g}</svg>`;
+$('#fp').style.background=GM||M=='hb702'?'#2a374c':'#25283a';
+$('#ev').innerHTML=CH.map(c=>`<button data-a="inc${c}">${one?'A call comes in':'Someone calls on '+c}</button>`).join('')+(GM?'<button data-a="speak">Speak into the panel microphone</button><button data-a="voxoff" aria-pressed="true">VOX in use</button>':'')+'<button data-a="pwr">Power on the intercom line</button>';
+$('#ls').innerHTML=SW.map((q,i)=>`<li><button data-a="sw${i+1}"><b>${i+1}</b><span>${q.n}<small></small></span><i></i></button></li>`).join('')+(K22?'<li><button data-a="p1"><b></b><span>P1, call light<small></small></span><i></i></button></li>':'');
+const mode=()=>WMODE[(s.dip[1]?1:0)+''+(s.dip[2]?1:0)],mk=()=>(s.dip[1]?1:0)+''+(s.dip[2]?1:0),inc=()=>CH.some(c=>s.inc[c]);
+/* KB-701: what the microphone and the speaker do in each mode, table 1 */
+const st=()=>{const r=inc(),t=s.talk,k=mk();return !s.pwr?[0,0]:k=='00'?[t,!t]:k=='01'?[t,r&&!t]:k=='10'?[r||t,!(r||t)]:[1,r||t]};
+const micN=()=>GM&&s.mic=='panel'?'panel microphone':'headset microphone',single=()=>K22&&s.dip[0];
+function lit(){return !!(s.pwr&&(s.call||(one||single()||s.p1?inc():s.inc[s.ch])))}
+function draw(){const [m,sp]=one?st():[s.talk||s.vox,s.spk],F=(q,a,v)=>$(q)?.setAttribute(a,v);F('#tk','fill',!s.pwr?'#dfe5ee':m?'#ffa526':'#4b86ff');F('#cl','fill',lit()?'#ff3426':'#c3c9cc');$('#cl').classList.toggle('fl',!one&&lit());
+ if(H)F('#cs','transform',`translate(1159 ${1656+CH.indexOf(s.ch)*21.4})`);if(K22){F('#ra','fill',s.ch=='A'?'#777f86':'#2b2f33');F('#rb','fill',s.ch=='B'?'#777f86':'#2b2f33');F('#sp','cx',s.spk?1190:1176)}if(GM){F('#ma','fill',s.mic=='panel'?'#777f86':'#2b2f33');F('#mb','fill',s.mic!='panel'?'#777f86':'#2b2f33');F('#vl','fill',s.vox?'#ffa526':'#d9dde0');const v=$('[data-a=voxoff]');v.setAttribute('aria-pressed',!!s.voxon);v.textContent=s.voxon?'VOX in use':'VOX fully counterclockwise'}
+ SW.forEach((q,i)=>{const b=$(`[data-a=sw${i+1}]`),o=s.dip[i];b.setAttribute('aria-pressed',!!o);b.querySelector('i').textContent=o?'ON':'OFF';b.querySelector('small').textContent=q[o?'on':'off']+(!!o==!!q.d?', standard':'')});
+ if(K22){const b=$('[data-a=p1]');b.setAttribute('aria-pressed',!!s.p1);b.querySelector('i').textContent=s.p1?'BOTH':'ONE';b.querySelector('small').textContent=s.p1?'Lights for calls on both channels':'Lights for the chosen channel, standard'}
+ $('#pg').textContent=one?`Mode: ${mode().n}. Microphone ${m?'on':'off'}, speaker ${sp?'on':'off'}.`:H||K22&&!s.pwr?'':single()?'Channel: the one connected line.':`Channel ${s.ch}.`+(K22?` Speaker ${s.spk?'on':'off'}.`:'');$('#pg').hidden=!$('#pg').textContent;
+ $('#say').textContent=msg||(one?'Hold Talk to speak. The knob and the screwdriver control are drawn without a value, because the manual gives none.':'Hold Talk, or press it quickly to latch it. The knobs and screwdriver controls are drawn without a value, because the manual gives none.');
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:{pwr:s.pwr,talk:m,call:lit(),ch:s.ch,spk:s.spk,mic:s.mic,vox:s.vox,dip:[...s.dip]}}},'*')}
+const lat=()=>!one&&!s.dip[H?0:2],dead=()=>{if(!s.pwr){msg='The station has no power. It gets its power from the intercom line.';return 1}},chn=()=>one||single()?'the intercom channel':'channel '+s.ch;
+const tmsg=l=>one?'Talk is on and lights amber. The microphone goes to the intercom channel'+(mk()=='00'?', and the speaker is silent meanwhile.':mk()=='11'?'. Talk also switches the speaker on in this mode.':'.'):`Talk is ${l?'latched':'on'} and lights amber. The ${micN()} goes to ${chn()}.`+(K22&&s.spk?' The speaker gets quieter.':'');
+let dn=null,tm={};
+function talkOn(){if(dead()){draw();return}dn={t:performance.now(),was:s.talk};s.talk=1;msg=tmsg();draw()}
+function up(){if(dn){const {t,was}=dn,tap=performance.now()-t<350;dn=null;if(tap&&!was&&lat())msg=tmsg(1);else{s.talk=0;msg=one&&mk()=='11'?'You let go of Talk. The microphone stays on in this mode.':'Talk is off and lights blue again.'+(tap&&!lat()?(one?' Talk does not latch on this station.':' Latch disable is ON, so a quick press does not latch it.'):'')}draw()}
+ if(s.call){s.call=0;draw()}}
+function callOn(){if(!dead()){s.call=1;msg='Call sends a call signal on '+chn()+'.'+(H?'':' This station gives no alert tone for its own calls.')}draw()}
+function act(a){let q;msg='';
+ if(a=='talk'){talkOn();up();if(one&&s.pwr)msg='You pressed Talk shortly. On this station it only works while you hold it.',draw();return}
+ if(a=='call'){callOn();setTimeout(up,1200);return}
+ if(q=/^sw([1-3])$/.exec(a)){const i=q[1]-1,o=SW[i];if(!o)return;s.dip[i]^=1;msg='Switch '+q[1]+', '+o.n+': '+(s.dip[i]?'ON. ':'OFF. ')+(one&&i?'The mode is now '+mode().n+'. '+mode().s:o[s.dip[i]?'on':'off']+'.');if(!lat())s.talk=0}
+ else if(a=='p1'&&K22){s.p1^=1;msg=s.p1?'P1 is turned round. The Call button now lights for calls on both channels.':'P1 stands in the standard position. The Call button lights for calls on the chosen channel.'}
+ else if(a=='pwr'){s.pwr^=1;if(!s.pwr){s.talk=s.vox=0;s.inc={}}msg=s.pwr?'The intercom line gives power. Talk lights '+(one&&mk()=='11'?'amber, because the microphone is normally on in this mode.':'blue.'):'No power on the intercom line, so the station is off.'}
+ else if(a=='chan'&&!one){s.ch=CH[(CH.indexOf(s.ch)+1)%CH.length];msg=single()?'The switch moves, but Single channel is ON: the station stays on the one connected line.':'You now talk and listen on channel '+s.ch+'.'}
+ else if(a=='spk'&&K22){s.spk^=1;msg=s.spk?'The speaker is on.':'The speaker is off. You hear no alert tone either.'}
+ else if(a=='mic'&&GM){s.mic=s.mic=='panel'?'headset':'panel';s.vox=0;msg='The '+micN()+' is now in use.'+(s.mic=='panel'?'':' VOX does not work with the headset.')}
+ else if(a=='voxoff'&&GM){s.voxon^=1;s.vox=0;msg=s.voxon?'VOX is in use again.':'The VOX control is fully counterclockwise, so VOX is off. Use Talk to speak.'}
+ else if(dead());
+ else if(a=='speak'&&GM){if(s.mic!='panel')msg='The headset microphone is chosen. Set the microphone switch to Panel Mic first.';else if(!s.voxon)msg='VOX is off. '+(s.talk?'Talk is on, so you are heard.':'Press Talk to be heard.');else{s.vox=1;msg='VOX hears your voice: the VOX light and Talk light amber'+(s.spk?', and the speaker gets quieter.':'.');clearTimeout(tm.v);tm.v=setTimeout(()=>{s.vox=0;draw()},2500)}}
+ else if(q=/^inc([A-D])$/.exec(a)){const c=q[1];if(!CH.includes(c))return;s.inc[c]=1;const l=lit();msg=one?'Another station sends a call signal. The Call button lights'+(mk()=='00'?', and you hear the alert tone if it is turned up.':'. '+mode().s):`There is a call on channel ${c}. `+(l?'The Call button lights'+(K22&&s.spk?', and you hear the alert tone if it is turned up.':'.'):`The Call button stays dark, because channel ${s.ch} is chosen.`+(K22?' Turn P1 round to see calls on both channels.':''));clearTimeout(tm[c]);tm[c]=setTimeout(()=>{s.inc[c]=0;draw()},2500)}
+ draw()}
+addEventListener('pointerdown',e=>{const a=e.target.closest('.k')?.dataset.a;if(a=='talk'){e.preventDefault();talkOn()}else if(a=='call'){e.preventDefault();callOn()}});
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const held=a=>/^(talk|call)$/.test(a);
+addEventListener('keydown',e=>{const a=e.target.closest?.('.k')?.dataset.a;if(!a||!/^( |Enter)$/.test(e.key))return;e.preventDefault();if(e.repeat)return;a=='talk'?talkOn():a=='call'?callOn():act(a)});
+addEventListener('keyup',e=>{if(/^( |Enter)$/.test(e.key))up()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a&&!held(a))act(a)});
+function go(g){let q=/^sw([1-3])$/.exec(g),f=g;if(q&&SW[q[1]-1]){const o=SW[q[1]-1];msg=`Switch ${q[1]}, ${o.n}. ${o.what} It is now ${s.dip[q[1]-1]?'ON':'OFF'}.`}else if(one&&(q=/^m([01])([01])$/.exec(g))){s.dip[1]=+q[1];s.dip[2]=+q[2];s.talk=0;msg='The mode is now '+mode().n+'. '+mode().s;f='sw2'}else if(g=='p1'&&K22)msg='Jumper plug P1 decides which calls light the Call button. Turn it round here.';else return;draw();$(`[data-a="${f}"]`)?.focus({preventScroll:true})}
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

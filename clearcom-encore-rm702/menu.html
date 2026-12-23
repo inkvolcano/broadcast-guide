@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RM-702 front panel and option switches</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--ac:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:10px}h2{font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+#fp{display:grid;gap:4px;background:#2f3f57;border-radius:6px;padding:6px;user-select:none;-webkit-user-select:none}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}text{font:600 21px Barlow,system-ui,sans-serif;fill:#f1f4f4;text-anchor:middle;pointer-events:none}
+.k{cursor:pointer}.k:focus{outline:none}.k:focus-visible .h{stroke:#ffb3b6;stroke-width:3}.h{fill:transparent}
+#pg{padding:2px 0}#say{background:var(--soft);border-radius:4px;padding:8px 12px;min-height:62px}
+.r{display:flex;flex-wrap:wrap;gap:6px}.r button,#ls button{font:500 15px/1.2 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;cursor:pointer;min-height:44px;padding:4px 10px}
+#ls{list-style:none;margin:0;padding:0;display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+#ls button{width:100%;display:grid;grid-template-columns:16px 1fr 44px;gap:8px;align-items:center;text-align:left}#ls b{font-weight:600}#ls small{display:block;color:var(--mut);font-size:13px}#ls i{font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:3px 0;background:var(--soft)}#ls [aria-pressed=true] i{background:var(--ac);color:light-dark(#fff,#0b1a1a)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@keyframes f{50%{fill:#8a2a22}}.fl{animation:f .5s steps(1) infinite}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+@media(max-width:520px){#ls{grid-template-columns:1fr 1fr}#ls small{display:none}#ls button{grid-template-columns:16px 1fr 36px;gap:6px;padding:4px 7px}#say{padding:6px 10px}}@media(min-width:900px){#fp{grid-template-columns:1fr 1fr;align-items:end}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<section><h2>Front panel</h2><div id="fp"></div></section><div id="say" aria-live="polite"></div>
+<div class="r"><button data-a="incA">Someone calls on A</button><button data-a="incB">Someone calls on B</button><button data-a="ifb">Key pressed on an MA-704</button><button data-a="pwr">Power on the intercom line</button></div>
+<section><h2>Program sound on the channels</h2><div id="pg"></div></section>
+<section><h2>Switches on the rear</h2><ul id="ls"></ul></section></div>
+<script src="options.js"></script>
+<script>
+const $=s=>document.querySelector(s),s={pwr:1,talk:{A:0,B:0},call:{},inc:{},mic:'headset',spk:0,ann:0,ifb:0,dip:Array(12).fill(0)};let msg='';
+/* both halves use the positions of Clear-Com's line drawing, texts as in the photos */
+const K=(a,n,x,y,w,h,body)=>`<g class="k" data-a="${a}" tabindex="0" role="button" aria-label="${n}">${body}<rect class="h" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="6"/></g>`,T=(t,x,y,z='')=>`<text x="${x}" y="${y+7}" ${z}>${t}</text>`,B=(id,x,y,r)=>`<circle id="${id}" cx="${x}" cy="${y}" r="${r}" fill="#c3c9cc" stroke="#15191d" stroke-width="2"/>`,
+ SL=(id,x,y,w,h)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${w/2}" fill="#0a0c0e"/><circle id="${id}" cx="${x}" cy="${y}" r="${w/2-1.5}" fill="#dcdfe0"/>`,
+ KN=(x,y)=>`<circle cx="${x}" cy="${y}" r="50" fill="#17191b"/><circle cx="${x}" cy="${y}" r="34" fill="#e9e9e2"/><path d="M${x} ${y-3}v-27" stroke="#111" stroke-width="4"/>`,TR=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="#101214"/><path d="M${x} ${y-13}v26" stroke="#3b4248" stroke-width="3"/>`,
+ BR=(a,b,c,d)=>`<path d="M${a} 60V40H${c}M${d} 40H${b}V60" fill="none" stroke="#f1f4f4" stroke-width="3"/>`,
+ CH=(c,o)=>K('talk'+c,'Talk '+c,o.t,111,104,104,`<rect x="${o.t-52}" y="59" width="104" height="104" rx="7" fill="#101418"/><rect id="t${c}" x="${o.t-45}" y="66" width="90" height="90" rx="7" fill="#dfe5ee"/>`)+K('call'+c,'Call '+c,o.t,220,72,70,B('c'+c,o.t,220,32))+KN(o.k,105)+TR(o.l,179)+TR(o.s,179)+T('Volume',o.v,111)+T('Sidetone',o.s,213)+T('Null',o.s,234)+T('Program',o.l,213)+T('Level',o.l,234);
+$('#fp').innerHTML=`<svg viewBox="620 14 860 252" role="group" aria-label="Front panel, left part">${T('Panel Mic',692,56)}${T('Headset',697,151)}${K('mic','Microphone switch',766,101,66,78,SL('mi',766,101,35,62))}${K('ann','Announce',858,92,74,70,B('an',858,92,24))}${T('Announce',862,140)}${BR(962,1385,1085,1262)}${T('Channel A',1173,38)}${CH('A',{t:1310,k:1140,l:1061,s:1210,v:1035})}${T('Talk',1420,111)}${T('Call',1420,220)}</svg>
+<svg viewBox="1425 14 860 252" role="group" aria-label="Front panel, right part">${BR(1435,1858,1556,1735)}${T('Channel B',1645,38)}${CH('B',{t:1508.5,k:1678,l:1753,s:1604,v:1783})}${T('Program',1971,38)}${KN(1971,105)}${T('Level',1971,176)}${K('spk','Speaker switch',2173,101,66,78,SL('sp',2173,101,35,62))}${T('On',2215,86)}${T('Off',2217,119)}${T('Speaker',2174,151)}</svg>`;
+$('#ls').innerHTML=RMOPT.map((q,i)=>`<li><button data-a="sw${i+1}"><b>${i+1}</b><span>${q.n}<small></small></span><i></i></button></li>`).join('');
+const micN=()=>s.mic=='panel'?'panel microphone':'headset microphone',AB=['A','B'],I=c=>AB.indexOf(c);
+/* sound of the program input on a channel, user guide pages 19 to 21 and 28 */
+const prog=(c,v)=>{const f=s.dip[I(c)],n=s.dip[10+I(c)];return !s.pwr?'no power':f&&n?'not described in the guide with Prog Feed and Prog Int both on':f?'the program sound is on the line':n?(v?'interrupted by the call signal':'the program sound is on the line until there is a call'):'no program sound'};
+function draw(){const v={};for(const c of AB){const mut=(s.ann&&s.dip[6])||(s.ifb&&s.dip[7]);v[c]=!!(s.pwr&&(s.call[c]||s.inc[c]||(s.talk[c]&&s.dip[4+I(c)]&&!mut)));$('#t'+c).setAttribute('fill',!s.pwr?'#dfe5ee':s.talk[c]?'#ffd21c':'#4b86ff');$('#c'+c).setAttribute('fill',v[c]?'#ff3426':'#c3c9cc');$('#c'+c).classList.toggle('fl',v[c]);document.querySelector(`[data-a=talk${c}]`).setAttribute('aria-pressed',!!s.talk[c])}
+ $('#an').setAttribute('fill',s.pwr&&s.ann?'#ffa526':'#c3c9cc');$('#mi').setAttribute('cy',s.mic=='panel'?87:115);$('#sp').setAttribute('cy',s.spk?87:115);$('[data-a=pwr]').setAttribute('aria-pressed',!!s.pwr);
+ $('#pg').innerHTML=AB.map(c=>`Channel ${c}: ${prog(c,v[c])}.`).join('<br>');
+ RMOPT.forEach((q,i)=>{const b=document.querySelector(`[data-a=sw${i+1}]`),o=s.dip[i];b.setAttribute('aria-pressed',!!o);b.querySelector('i').textContent=o?'ON':'OFF';b.querySelector('small').textContent=q[o?'on':'off']+(o?'':', standard')});
+ $('#say').textContent=msg||'Hold a Talk button, or press it quickly to latch it. The knobs and screwdriver controls are drawn without a value, because the guide gives none.';
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:{pwr:s.pwr,talk:{...s.talk},call:v,ann:s.pwr&&s.ann,mic:s.mic,spk:s.spk,dip:[...s.dip]}}},'*')}
+const lat=c=>!s.dip[2+I(c)],dead=()=>{if(!s.pwr){msg='The station has no power. It gets its power from the intercom line.';return 1}};
+const talkMsg=(c,l)=>`Talk ${c} is ${l?'latched':'on'} and lights yellow. The ${micN()} goes to channel ${c}.`+(s.dip[4+I(c)]?' It also sends a call.':'')+(s.spk?' The speaker gets quieter to avoid feedback.':'');
+let dn=null;
+function talkOn(c){if(dead()){draw();return}dn={c,t:performance.now(),was:s.talk[c]};s.talk[c]=1;msg=talkMsg(c);draw()}
+/* a press longer than 1/4 second is momentary, page 11 */
+function up(){if(dn){const {c,t,was}=dn,tap=performance.now()-t<250;dn=null;if(tap&&!was&&lat(c))msg=talkMsg(c,1);else{s.talk[c]=0;msg='Talk '+c+' is off and lights blue again.'+(tap&&!lat(c)?' Mom Talk '+c+' is ON, so a quick press does not latch it.':'')}draw()}
+ let q=0;for(const c of AB)if(s.call[c]){s.call[c]=0;q=1}if(s.ann){s.ann=0;q=1}if(q)draw()}
+function callOn(c){if(!dead()){s.call[c]=1;msg='Call '+c+' sends a call signal on channel '+c+'. The button flashes red while you press it.'}draw()}
+function annOn(){if(!dead()){s.ann=1;msg='Announce lights amber. It sends the '+micN()+' to the announce output and switches the relay. '+(s.dip[6]?'Your microphone is off the intercom meanwhile.':'Intrpt Annc is OFF. Page 20 says the microphone then stays on the intercom, page 13 says Talk always goes off for a moment.')}draw()}
+let tm={};
+function act(a){let q;msg='';
+ if(q=/^(talk|call)([AB])$/.exec(a)){q[1]=='talk'?(talkOn(q[2]),up()):(callOn(q[2]),setTimeout(up,1200));return}
+ if(a=='ann'){annOn();setTimeout(up,1200);return}
+ if(q=/^sw([1-9]|1[0-2])$/.exec(a)){const i=q[1]-1,o=RMOPT[i];s.dip[i]^=1;msg='Switch '+q[1]+', '+o.n+': '+(s.dip[i]?'ON. ':'OFF. ')+o[s.dip[i]?'on':'off']+'.';if((i==2||i==3)&&s.dip[i])s.talk[AB[i-2]]=0}
+ else if(a=='pwr'){s.pwr^=1;if(!s.pwr){s.talk={A:0,B:0};s.inc={}}msg=s.pwr?'The intercom line gives power. The Talk buttons light blue.':'No power on the intercom line, so the station is off. It has no mains connection of its own.'}
+ else if(a=='mic'){s.mic=s.mic=='panel'?'headset':'panel';msg='The '+micN()+' is now in use.'}
+ else if(a=='spk'){s.spk^=1;msg=s.spk?'The speaker is on.':'The speaker is off.'}
+ else if(dead());
+ else if(a=='ifb'){s.ifb=1;msg='A key on the MA-704 borrows the '+micN()+'. '+(s.dip[7]?'Your microphone is off the intercom meanwhile.':'Intrpt Ext IFB is OFF, so the microphone stays on the intercom too (page 20).');clearTimeout(tm.i);tm.i=setTimeout(()=>{s.ifb=0;draw()},2500)}
+ else if(q=/^inc([AB])$/.exec(a)){const c=q[1];s.inc[c]=1;msg='There is a call on channel '+c+'. The Call button flashes red.';clearTimeout(tm[c]);tm[c]=setTimeout(()=>{s.inc[c]=0;draw()},2500)}
+ draw()}
+addEventListener('pointerdown',e=>{const a=e.target.closest('.k')?.dataset.a;if(!a)return;if(/^talk/.test(a)){e.preventDefault();talkOn(a[4])}else if(/^call/.test(a)){e.preventDefault();callOn(a[4])}else if(a=='ann'){e.preventDefault();annOn()}});
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const held=a=>/^(talk|call|ann)/.test(a);
+addEventListener('keydown',e=>{const a=e.target.closest?.('.k')?.dataset.a;if(!a||!/^( |Enter)$/.test(e.key))return;e.preventDefault();if(e.repeat)return;if(/^talk/.test(a))talkOn(a[4]);else if(/^call/.test(a))callOn(a[4]);else if(a=='ann')annOn();else act(a)});
+addEventListener('keyup',e=>{if(/^( |Enter)$/.test(e.key))up()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a&&!held(a))act(a)});
+function go(g){const q=/^sw(1[0-2]|[1-9])$/.exec(g);if(q){const o=RMOPT[q[1]-1];msg=`Switch ${q[1]}, ${o.n}. ${o.what} It is now ${s.dip[q[1]-1]?'ON':'OFF'}.`}draw();document.querySelector(`[data-a="${g}"]`)?.focus({preventScroll:true})}
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>
