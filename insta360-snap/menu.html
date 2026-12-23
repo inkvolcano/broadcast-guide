@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Insta360 Snap screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:16px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;color:inherit}:focus-visible{outline:3px solid #7fdcf2;outline-offset:2px}
+.w{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:900px){.w{grid-template-columns:minmax(0,var(--w,280px)) minmax(230px,1fr)}}
+.s{position:relative;max-width:var(--w,280px);margin:0 auto}.s canvas{display:block;width:100%;height:auto;}
+.s button{position:absolute;background:none;border:0;border-radius:8px;padding:0}.s button:hover{background:#2060ff26}.s button[aria-pressed=true]{outline:3px solid #ffb52e;outline-offset:-1px}
+.g{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.g button,.pg button,.d button{min-height:44px;padding:6px 12px;background:#343b3e;border:1px solid #566065;border-radius:8px}.g button[aria-pressed=true],.pg button[aria-pressed=true]{background:#eef2f2;color:#1b1f20}.pg{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px auto 0;max-width:var(--w,280px)}[hidden]{display:none!important}.d span{grid-column:1/-1;font-size:15px;color:#c3cbce}
+h2{font:600 21px "Barlow Semi Condensed",sans-serif;margin:0 0 6px}p{margin:0 0 10px}a{color:#7fdcf2}.no{border-left:3px solid #e9b949;padding-left:10px}
+.ic{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.ic button{display:block;width:100%;min-height:48px;text-align:left;background:#2b3134;border:1px solid #4a5357;border-radius:8px;padding:8px 12px}.ic button[aria-pressed=true]{border-color:#ffb52e}.ic b{display:block}.ic span{font:400 15px Barlow,system-ui,sans-serif}
+</style></head><body>
+<div class="g" id="g"></div><div class="w"><div id="l"><div class="s" id="s"><canvas id="c" aria-hidden="true"></canvas></div><div class="d" id="d"><span>Buttons on the side</span><button data-b="power">Power: press</button><button data-b="mirror">Mirror: press</button><button data-b="hold">Mirror: hold 1 second</button><button data-b="both">Power and Mirror together</button></div></div><div id="x" aria-live="polite"></div></div>
+<script src="pages.js"></script><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),AP='This comes from the camera app of your phone, so it looks different per phone. ',NOX='The manual shows this but does not name it.';
+/* id: [button text, title, text, pages, button it belongs to] */
+const P={
+ preview:['Shooting preview','Shooting preview','What you see after connecting: the picture large, without the edges of the phone screen. The camera picture is left out here, as in the manual.',['conn']],
+ full:['Whole phone screen','Whole phone screen','Everything the phone shows, with a white bar left and right. Hold the Mirror Button for 1 second to change between the two.',['conn','tdisp']],
+ info:['Serial number','Serial number and approvals','Press the Power Button and the Mirror Button together. Tap the screen to go back.',['sn','specs']],
+ off:['','Screen off','Press the Power Button to switch the screen on again. If the phone screen is off, the selfie screen also goes black and switches off after 1 minute.',['btn'],'preview'],
+ u1:['Update program','Connect the selfie screen','The update program on the computer. When the cable is connected, the selfie screen itself shows “Connected to computer”.',['fw']],
+ u2:['','Select version','Shows the version you have and all versions you can install, newest first. You can also go back to an older one.',['fw'],'u1'],
+ u3:['','Run update','Click Run to start. From then on you cannot cancel.',['fw'],'u1'],
+ u4:['','Updating in progress','Leave the cable connected and the program open. The selfie screen itself shows “Updating in progress”.',['fw'],'u1'],
+ u5:['','Update completed','Click Completed and close the program. Now you can disconnect the selfie screen.',['fw'],'u1']};
+const APP={picture:['Picture of the camera','What the camera on the back of the phone sees. Pinch to zoom.',['conn','btn']],zoom:['Zoom buttons',AP+'With 0.5x you get a wider picture.',['btn','conn']],shutter:['Shutter','Tap it to take the photo or start the video. '+AP,['conn']]};
+const U={next:['Next','Goes to the next step.',['fw']],done:['Completed','For the last step, when the bar is full.',['fw']],steps:['Process','The four steps. A check mark means that the step is done.',['fw']],text:['Explanation','What to do in this step.',['fw']],bar:['Progress bar','Fills while the update runs.',['fw']],ver:['Versions','The version now and after the update. The manual shows X.X.X.X here.',['fw']]};
+const D={off:{},preview:APP,full:{flash:['Flash',AP+NOX,['conn']],gear:['Settings',AP+NOX,['conn']],...APP,square:['Square',AP+NOX,['conn']],switch:['Two arrows',AP+NOX,['conn']]},
+ info:{marks:['Approval marks','A row of official marks. They are not redrawn here.',['sn']],serial:['Serial number','The second line. The manual hides the number in its picture.',['sn']],rest:['Other lines','Input, model and maker. The address and the FCC text below them are left out here.',['sn']]},
+ u1:{...U,next:['Next','Opens the step Select version.',['fw'],'u2'],ver:['Versions','Still empty in this step.',['fw']]},u2:{...U,next:['Next','Opens the step Run update.',['fw'],'u3']},u3:{...U,next:['Run','Starts the update.',['fw'],'u4']},u4:{...U,next:['Run','Gray while the update runs.',['fw']],done:['Completed','Gray while the update runs.',['fw']],bar:['Progress bar','Green shows how far the update is.',['fw'],'u5']},u5:{...U,next:['Run','Gray now, because the update is done.',['fw']],done:['Completed','Click it and close the program.',['fw']]}};
+let S='preview',last='preview',mir=false,pick=null;const e=s=>s.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'),src=p=>'<p>Manual: '+p.map(n=>`<a href="${SNP.url(n)}" target="_blank" rel="noopener">${SNP.label(n)}</a>`).join(', ')+'.</p>';
+$('g').innerHTML=Object.entries(P).filter(([,p])=>p[0]).map(([i,p])=>`<button data-s="${i}">${p[0]}</button>`).join('');
+function ui(){const p=P[S],d=pick&&D[S][pick],pc=S[0]=='u',[a,b]=SNS.size(S),m=mir&&!pc&&S!='info',c=$('c');document.documentElement.style.setProperty('--w',pc?'620px':'280px');c.width=pc?1300:720;c.height=pc?934:1200;c.style.borderRadius=pc?'8px':'0';SNS.draw(c.getContext('2d'),c.width,c.height,{screen:S,mirror:m});$('d').hidden=pc;
+ $('s').querySelectorAll('button').forEach(b=>b.remove());for(let [i,x,y,w,h] of SNS.spots[S]){if(m)x=a-x-w;const q=document.createElement('button');q.dataset.p=i;q.setAttribute('aria-label',D[S][i][0]);q.setAttribute('aria-pressed',i==pick);q.style.cssText=`left:${x/a*100}%;top:${y/b*100}%;width:${w/a*100}%;height:${h/b*100}%`;$('s').append(q)}
+ $('g').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==(p[4]||S)));
+ const st=pc?'<div class="pg" role="group" aria-label="Steps">'+[1,2,3,4,5].map(n=>`<button data-s="u${n}" aria-pressed="${S=='u'+n}">${n}. ${P['u'+n][1]}</button>`).join('')+'</div>':'',op=d&&d[3]?`<div class="pg"><button data-s="${d[3]}">Open ${e(P[d[3]][1])}</button></div>`:S=='info'?'<div class="pg"><button data-b="tap">Tap the screen to go back</button></div>':'';
+ $('x').innerHTML=st+(d?`<h2>${e(d[0])}</h2><p>${e(d[1])}</p>${op}${src(d[2])}`:`<h2>${e(p[1])}</h2><p>${e(p[2])}</p>${m&&S!='off'?'<p class="no">Mirrored. This changes only the preview, not the photo or video.</p>':''}${op}${src(p[3])}`);post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:document.body.scrollHeight,state:{screen:S[0]=='u'?last:S,mirror:mir}}},'*');
+const to=(s,p=null)=>{if(!P[s])return;S=s;if(s=='preview'||s=='full')last=s;pick=p&&D[s]?.[p]?p:null;ui()};
+const B={power:()=>to(S=='off'?last:'off'),mirror:()=>{if(S!='off'){if(S=='info')S=last;mir=!mir;to(S)}},hold:()=>S!='off'&&to(last=='full'?'preview':'full'),both:()=>S!='off'&&to('info'),tap:()=>to(last)};
+document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.b)B[b.dataset.b]();else if(b.dataset.s)to(b.dataset.s);else if(b.dataset.p){pick=b.dataset.p;ui();document.querySelector(`[data-p="${pick}"]`)?.focus({preventScroll:true})}});
+addEventListener('message',v=>{const m=v.data?.guide;if(!m)return;const [s,p]=String(m.go||m.act||'').split('.');to(s,p)});
+new ResizeObserver(post).observe(document.body);document.fonts?.ready.then(ui);ui();
+</script></body></html>

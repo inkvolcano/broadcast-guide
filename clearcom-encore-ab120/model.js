@@ -1,0 +1,50 @@
+/* Clear-Com Encore AB-120 announcer console, 3D model. 1 unit = 20 mm.
+   Shape solved from Clear-Com's photos at an angle and the square-on rear photo; scale from the 19 x 24 mm screw pattern of the connectors.
+   That gives 162 mm wide, 235 mm deep and 73 mm high; the manual says 152 x 203 x 76 mm. y = 0 is the underside of the cover, z = 0 its front edge. */
+function buildAB(k){
+ const T=k.T,U=.05,m=v=>v*U,PI=Math.PI,W=162,H=65,D=235,Y0=-H/2,ZR=-231,PC='#2f4059';
+ const lin=c=>new T.Color(c).convertSRGBToLinear(),mat=(c,o={})=>new T.MeshStandardMaterial({color:lin(c).multiplyScalar(o.metalness>.5?.72:.42),envMapIntensity:o.metalness>.5?.8:.14,roughness:.75,metalness:.05,shadowSide:T.BackSide,...o});
+ const flat=c=>new T.MeshBasicMaterial({color:lin(c),side:T.DoubleSide}),nick=()=>mat('#bdb5a6',{metalness:.85,roughness:.34,side:T.DoubleSide}),blk=(o={})=>mat('#101214',{roughness:.6,envMapIntensity:.06,side:T.DoubleSide,...o}),dark=()=>flat('#050607'),paint=()=>mat(PC,{roughness:.85,envMapIntensity:.1,side:T.DoubleSide});
+ const lathe=(pts,mt,seg=40)=>{const g=new T.LatheGeometry(pts.map(([r,z])=>new T.Vector2(m(r),m(z))),seg);g.rotateX(PI/2);return k.mesh(g,mt)},WH='#f1f4f4';
+ const box=(g,w,h,d,x,y,z,mt)=>{const o=k.box(m(w),m(h),m(d),mt);o.position.set(m(x),m(y),m(z));g.add(o);return o},P=(i,o,z=5,x={})=>k.part(i,o,{zoom:z,...x});
+ const hole=(sh,a,b,r)=>{const p=new T.Path;p.absarc(m(a),m(b),m(r),0,PI*2);sh.holes.push(p)};
+ const L=k.group(null,0,0,-m(5)),S=k.group(null,0,m(36+Y0),-m(5)),R=k.group(null,0,0,m(ZR));/* lower front, sloped front, rear */
+ S.rotation.x=-Math.atan2(33,26);R.rotation.y=PI;L.position.y=m(Y0);
+ const txt=(g,s,x,y,h,o={})=>{const e=k.text(s,{h:m(h*1.12),w:500,color:WH,...o});e.position.set(m(x),m(y),m(.08));g.add(e);return e},fit=(g,s,a,b,y,h,o)=>{const e=txt(g,s,(a+b)/2,y,h,o),w=e.geometry?(e.geometry.computeBoundingBox(),e.geometry.boundingBox.max.x-e.geometry.boundingBox.min.x):0;if(w)e.scale.x=m(b-a)/w;return e},line=(g,x1,y1,x2,y2,t=.4)=>{const o=box(g,Math.abs(x1-x2)+t,Math.abs(y1-y2)+t,.04,(x1+x2)/2,(y1+y2)/2,.04,flat(WH));o.castShadow=false};
+ /* ==== cover: bottom and two sides that stand out in front, on top and at the back ==== */
+ {const C=new T.Group,t=1.6;/* side outline: (depth, height), corners rounded */
+  const cor=[[0,0],[0,32],[34,H],[D,H],[D,0]],rd=[5,5,6,5,5],out=[];cor.forEach((p,i)=>{const a=cor[(i+4)%5],b=cor[(i+1)%5],u=v=>{const d=[v[0]-p[0],v[1]-p[1]],l=Math.hypot(...d);return d.map(q=>q/l)},A=u(a),B=u(b),r=rd[i];if(p[1]==0){out.push(p);return}for(let j=0;j<=6;j++){const s=j/6,q=(1-s)*(1-s),w=2*s*(1-s),e=s*s;out.push([p[0]+q*A[0]*r+e*B[0]*r,p[1]+q*A[1]*r+e*B[1]*r])}});
+  for(const s of [-1,1]){const o=k.ext(k.shape(out.map(([z,y])=>[m(z),m(y+Y0)])),m(t),paint(),m(.25));const g=new T.Group;g.add(o);g.rotation.y=PI/2;g.position.x=m(s>0?W/2-t:-W/2);C.add(g)}
+  box(C,W-1,t,D,0,Y0+t/2,-D/2,paint());
+  /* inner case: one folded sheet */
+  const a=[[5,1.6],[5,36],[38,62],[231,62],[231,1.6]],b=[[229.6,1.6],[229.6,60.6],[38.5,60.6],[6.4,35.3],[6.4,1.6]],g=new T.Group,sh=k.shape([[5,1.6],[5,34.5],[5.35,35.6],[6.1,36.8],[36.4,60.8],[37.4,61.6],[38.8,62],[228,62],...b.slice(1)].map(([z,y])=>[m(z),m(y+Y0)])),o=k.ext(sh,m(W-3.4),paint(),0);g.add(o);g.rotation.y=PI/2;g.position.x=-m(W/2-1.7);C.add(g);k.scene.add(C);
+  for(const x of [-64,64])for(const z of [-22,-213]){const f=lathe([[0,9],[5.5,8.8],[7.6,7.4],[8.8,4.6],[9,0]],blk(),32);f.rotation.x=PI/2;f.position.set(m(x),m(Y0),m(z));C.add(f)}
+  P('case',C,16,{el:.4})}
+ /* ==== level controls ==== */
+ const knob=(id,x,key,d0)=>{const g=new T.Group;g.position.set(m(x),m(22),0);L.add(g);const n=new T.Group,sk=k.shape(Array.from({length:96},(_,i)=>{const a=i/96*PI*2,r=i%8<6?7:6.55;return [m(r*Math.cos(a)),m(r*Math.sin(a))]}));const b=k.ext(sk,m(8.4),blk({color:lin('#1d2022').multiplyScalar(.6)}),m(.3));n.add(b);n.add(lathe([[5.9,8.6],[5.75,9.5],[5.4,9.7],[0,9.7]],mat('#e9e6df',{roughness:.45}),40));box(n,.6,4.6,.06,0,3,9.74,dark());g.add(n);const u=s=>{n.rotation.z=-(s[key]??d0)*PI/180};u({});k.screens.push(u);const c=k.cyl(m(7.7),m(.08),dark());c.position.set(0,m(.4),m(.03));g.add(c);P(id,g,4.5,{turn:1})};
+ knob('interrupt',-44.5,'vi',0);knob('nonint',49.5,'vn',0);
+ fit(L,'Interrupt',-51.5,-38.5,10.6,3.4);fit(L,'Non-Interrupt',39,60,10,3.4);
+ /* ==== two buttons with a light beside each ==== */
+ const btn=(id,x,key)=>{const g=new T.Group;g.position.set(m(x),m(18),0);S.add(g);box(g,17.6,17.8,.3,0,0,.02,dark());const c=k.rbox(m(16.4),m(16.8),m(8.2),m(.9),mat('#c9ced4',{roughness:.25,envMapIntensity:.35}),m(1));c.position.z=m(.2);const n=new T.Group;n.add(c);const f=k.rbox(m(13.4),m(13.8),m(.4),m(.6),mat('#eff1f4',{roughness:.5}),m(.1));f.position.z=m(8.3);f.material.emissive=lin('#ffffff');f.material.emissiveIntensity=.12;n.add(f);g.add(n);const u=s=>{n.position.z=s[key]?-m(2.5):0};u({});k.screens.push(u);P(id,g,4.6,{press:1.5})};
+ const led=(id,x,off,on,fn)=>{const g=new T.Group;g.position.set(m(x),m(28),0);S.add(g);const h=k.cyl(m(3.1),m(.06),dark());g.add(h);const o=lathe([[2.4,0],[2.4,.9],[2,1.9],[1.1,2.5],[0,2.6]],mat(off,{roughness:.25,envMapIntensity:.4}),28);g.add(o);const q=o.material;P(id,g,3.6);const r=g.children[1].material;k.screens.push(s=>{const v=fn(s),z=g.children[1].material;z.color.copy(lin(v?on:off)).multiplyScalar(v?.55:.42);z.emissive.copy(lin(v?on:'#000000'));z.emissiveIntensity=v?.6:0})};
+ btn('mute',-14.5,'pm');btn('talk',22,'pt');led('muteled',-31.7,'#6b1220','#ff2a1c',s=>s.red);led('talkled',4.9,'#0f5a39','#12c768',s=>s.green);
+ fit(S,'Announcer Console',37.5,76.5,7,4.4,{w:'italic 500'});fit(S,'AB-120',61,77,1.6,4.4,{w:'italic 500'});
+ /* ==== rear plate: pixels of the square-on photo, 0.1035 mm each ==== */
+ const rx=x=>(x-816)*.1035,ry=y=>22+Y0+(448-y)*.1035,XC=[346,618,890,1160,1432];
+ {const w=W-3.6,sh=k.shape([[-w/2,1.6+Y0],[w/2,1.6+Y0],[w/2,60+Y0],[w/2,61+Y0],[-w/2,61+Y0]].map(p=>p.map(m)));XC.forEach(x=>hole(sh,rx(x),ry(448),10.9));hole(sh,rx(670),ry(209),3.6);{const p=new T.Path,X=m(rx(1257)),Y=m(ry(190)),r=m(1.5),l=m(2.6);p.absarc(X,Y+l,r,0,PI);p.absarc(X,Y-l,r,PI,PI*2);p.closePath();sh.holes.push(p)}const o=k.ext(sh,m(1.4),paint(),0);o.position.z=-m(1.4);R.add(o)}
+ const screw=(g,x,y,ph)=>{const e=new T.Group;e.position.set(m(x),m(y),m(.05));if(ph){e.add(lathe([[2.7,0],[2.5,.9],[1.4,1.5],[0,1.6]],nick(),26));for(const a of [.4,.4+PI/2]){const c=box(e,2.6,.55,.1,0,0,1.56,dark());c.rotation.z=a}}else{e.add(lathe([[3.1,0],[3.1,.5],[2.2,.75],[0,.75]],mat('#d5dadb',{roughness:.45}),28));e.add(lathe([[1.9,.7],[1.7,1.7],[1,1.8],[.8,.9],[0,.9]],nick(),22));const c=k.cyl(m(.8),m(.05),dark());c.position.z=m(1);e.add(c)}g.add(e)};
+ const xlr=(id,i,kind)=>{const g=new T.Group;g.position.set(m(rx(XC[i])),m(ry(448)),0);R.add(g);g.add(lathe([[11.8,0],[11.8,.9],[11.3,1.5],[9.9,1.5],[9.5,1]],nick(),56));const wl=lathe([[9.5,1],[9.3,-11.5],[0,-11.5]],flat('#111214'),56);wl.castShadow=false;g.add(wl);
+  if(kind=='m'){for(const [x,y] of [[-3.8,.1],[3.8,.1],[0,-3.6]]){const q=lathe([[1.15,-11.4],[1.15,-3],[.7,-2],[0,-1.9]],mat('#dcdcd8',{metalness:.8,roughness:.3,side:T.DoubleSide}),18);q.position.set(m(x),m(y),0);g.add(q)}box(g,5,1.5,1.2,0,10.7,.7,dark())}
+  else{const six=kind=='6',e=k.cyl(m(7.7),m(10.6),blk({color:lin('#1f2225').multiplyScalar(.6)}));e.position.z=-m(10.9);g.add(e);const pin=six?[[4,1],[3,-2.8],[0,-4.3],[-3.2,-2.8],[-4.1,1.1],[0,-.2]]:[[-3.9,-.7],[3.9,-.7],[0,-4.5]];if(six){const f=k.cyl(m(6.9),m(.2),mat('#7d878d',{roughness:.6}));f.position.z=-m(.3);g.add(f);box(g,4.6,4.6,.1,0,4.7,-.03,dark())}for(const [x,y] of pin){const h=k.cyl(m(six?.75:1.25),m(.06),dark());h.position.set(m(x),m(y),-m(six?.08:.28));g.add(h)}
+   /* release tab */
+   const tb=k.rbox(m(9.8),m(4.8),m(.8),m(1.7),nick(),m(.15));tb.position.set(0,m(13.6),m(1.3));g.add(tb);box(g,5.4,2.4,1.4,0,10.6,.9,nick())}
+  screw(g,-9.4,12,kind=='6');screw(g,9.4,-12,kind=='6');P(id,g,6)};
+ xlr('headset',0,'6');xlr('micout',1,'m');xlr('intercom',2,'m');xlr('intercom',3,'f');xlr('ifb',4,'f');
+ {const g=new T.Group;g.position.set(m(rx(134)),m(ry(446)),0);R.add(g);g.add(lathe([[6.1,0],[6,.9],[4.6,1.6],[0,1.8]],blk(),32));P('phonehole',g,4)}
+ {const g=new T.Group;g.position.set(m(rx(670)),m(ry(209)),0);R.add(g);const n=k.cyl(m(5),m(1.8),nick(),{seg:6});g.add(n);g.add(lathe([[3.9,0],[3.9,5.4],[3.6,5.7],[2.9,5.7],[2.8,5.2],[2.8,-5]],nick(),36));const c=k.cyl(m(2.8),m(.1),dark());c.position.z=-m(3);g.add(c);const p=lathe([[1,-3],[1,3.6],[.6,3.9],[0,3.9]],nick(),18);g.add(p);P('power',g,4)}
+ {const g=new T.Group;g.position.set(m(rx(1257)),m(ry(190)),0);R.add(g);box(g,5,10,.3,0,0,-1.8,dark());const n=lathe([[1.15,-1.6],[1.05,1.6],[.7,2.2],[0,2.3]],nick(),20);g.add(n);const u=s=>{n.position.y=m(s.ch==2?1.9:-1.7)};u({});k.screens.push(u);P('chsel',g,3.8)}
+ {const f=(s,a,b,y,h=2.8)=>fit(R,s,rx(a),rx(b),ry(y),h);f('Headset',280,406,273);f('Mic Out',559,676,274);f('Intercom/Talkback',887,1161,276);f('IFB',1409,1459,278);f('Channel Select',1144,1375,124);f('Pin 2 (RTS)',1287,1463,166);f('Pin 3 (CC)',1287,1443,215);f('30V',605,653,134,2.3);f('0.45A MAX',680,796,134,2.3);line(R,rx(659),ry(131),rx(674),ry(131),.25);line(R,rx(659),ry(136),rx(674),ry(136),.25);
+  line(R,rx(760),ry(274),rx(879),ry(274));line(R,rx(1169),ry(275),rx(1290),ry(275));line(R,rx(760),ry(274),rx(760),ry(427));line(R,rx(1290),ry(275),rx(1290),ry(430));
+  const rg=k.ring(m(1.7),m(1.1),m(.05),flat(WH));rg.position.set(m(rx(570)),m(ry(125)),m(.04));R.add(rg);const dot=k.cyl(m(.6),m(.05),flat(WH));dot.position.copy(rg.position);R.add(dot);line(R,rx(570),ry(141),rx(570),ry(150),.25);const q=box(R,2.6,2.6,.04,rx(570),ry(167),.04,flat(WH));q.rotation.z=PI/4;box(R,1.5,.4,.05,rx(570),ry(167),.06,flat(PC));box(R,.4,1.5,.05,rx(570),ry(167),.06,flat(PC));
+  const lb=k.rbox(m(31.6),m(15.7),m(.08),m(.6),flat('#c3c9cb'),0);lb.position.set(m(rx(968)),m(ry(174)),m(.03));R.add(lb);for(const [s,a,b,y] of [['SERIAL NO.',832,967,199],['Made in USA',904,1027,230]]){const e=fit(R,s,rx(a),rx(b),ry(y),1.9,{color:'#17191b',w:700});e.position.z=m(.2)}}
+}

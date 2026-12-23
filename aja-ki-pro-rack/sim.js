@@ -13,6 +13,7 @@ class RackSim{
  now(){return this.view&&this.view!='status'?this.list()[this.ix[this.view]]:null}
  ip(id){const m=this.v['50.1'];if(m==1)return this.v[id];return m==2?{'50.2':[10,65,74,65],'50.3':[255,0,0,0],'50.4':[10,0,0,1]}[id]:{'50.2':[192,168,0,2]}[id]||null}
  val(id){const p=this.P(id),v=this.v[id];if(p.o)return this.opts(p)[v];if(p.t=='num')return String(v).padStart(p.z||1,'0');if(p.t=='ip')return (this.ip(id)||[]).join('.');if(p.t=='date'){const d=this.date();return `${d[0]}/${this.z(d[1])}/${this.z(d[2])}`}if(p.t=='time'){const d=this.time();return this.z(d[0])+':'+this.z(d[1])}return v??''}
+ get st(){return 1} // position of STATIC ADDR in 50.1
  z(n){return String(n).padStart(2,'0')}
  date(){return this.v['55.4']||[2023,5,22]} time(){return this.v['55.6']||[0,0]}
  get fps(){return 30}
@@ -75,7 +76,7 @@ class RackSim{
   if(this.view=='status'){this.say='ADJUST does nothing in STATUS.';return}
   if(this.armed==p.id){const id=this.armed;this.armed=null;if(d>0)return this.preset(p)}
   if(p.t=='info'){this.say='You can only read this.';return}
-  if(p.t=='ip'){if(this.v['50.1']!=1){this.say='First set 50.1 IP Config to STATIC ADDR.';return}if(!this.ed)this.ed={id:p.id,i:0,v:[...this.v[p.id]]};const e=this.ed;if(e.i<4)e.v[e.i]=(e.v[e.i]+d+256)%256;this.say='ADJUST changes this number. SELECT up goes to the next one.';return}
+  if(p.t=='ip'){if(this.v['50.1']!=this.st){this.say='First set 50.1 IP Config to STATIC ADDR.';return}if(!this.ed)this.ed={id:p.id,i:0,v:[...this.v[p.id]]};const e=this.ed;if(e.i<4)e.v[e.i]=(e.v[e.i]+d+256)%256;this.say='ADJUST changes this number. SELECT up goes to the next one.';return}
   if(p.t=='text'){if(!this.ed)this.ed={id:p.id,i:0,v:[...this.v[p.id].padEnd(p.len)]};const e=this.ed;if(e.i<p.len){const i=KR_CH.indexOf(e.v[e.i]);e.v[e.i]=KR_CH[(i+d+KR_CH.length)%KR_CH.length]}this.say='ADJUST changes this letter. SELECT up goes to the next one.';return}
   if(p.t=='date'||p.t=='time'){if(!this.ed)this.ed={id:p.id,i:0,v:p.t=='date'?[...this.date()]:[...this.time()]};const e=this.ed,R=p.t=='date'?[[2000,2099],[1,12],[1,31]]:[[0,23],[0,59]];if(e.i<R.length){const [a,b]=R[e.i];e.v[e.i]=a+(e.v[e.i]-a+d+b-a+1)%(b-a+1)}this.say='ADJUST changes this part. SELECT up goes to the next one.';return}
   if(p.t=='reset'){this.say='Hold ADJUST up for 2 seconds to load the factory settings.';return}
@@ -83,7 +84,7 @@ class RackSim{
   if(p.id=='17.0'&&this.clip()&&this.clips[this.slot].length){this.say='This module already has recordings, so the reel name stays. Format the module first.';return}
   if(p.act=='format'||p.act=='delall'){if(d<0){this.v[p.id]=0;this.tell();return}if(!this.mount||!this.mod[this.slot]){this.tmsg('No Storage');this.say='There is no module in use.';return}if(!this.v[p.id]){this.v[p.id]=1;this.say=p.act=='format'?'Press ADJUST up once more.':'Hold ADJUST up for 2 seconds to delete everything.';return}if(p.act=='format')this.conf={k:'format'};this.say='Hold ADJUST up for 2 seconds. Any other button stops it.';return}
   if(p.t=='num'){const n=this.v[p.id]+d;this.v[p.id]=Math.max(p.a,Math.min(p.b,n))}
-  else{let n=this.v[p.id]+d,L=this.opts(p).length;if(p.id=='8.0'&&!this.v['35.2'])L--;n=p.wrap?this.step(n,L):Math.max(0,Math.min(L-1,n));this.v[p.id]=n;if(p.id=='35.2'){if(n)this.v['8.0']=5;else if(this.v['8.0']==5)this.v['8.0']=0}}
+  else{let n=this.v[p.id]+d,L=this.opts(p).length;if(p.id=='8.0'&&L==6&&!this.v['35.2'])L--;n=p.wrap?this.step(n,L):Math.max(0,Math.min(L-1,n));this.v[p.id]=n;if(p.id=='35.2'){if(n)this.v['8.0']=5;else if(this.v['8.0']==5)this.v['8.0']=0}}
   this.hit('set:'+p.id);this.tell();if(this.alarms().length)this.say+=' Alarm: '+this.alarms()[0]+'.'}
  edSel(d){const e=this.ed,p=this.P(e.id),n=p.t=='text'?p.len:e.v.length;if(d>0){if(e.i<n){e.i++;if(p.t=='text'&&e.i==n)this.edSave(p);else if(e.i==n)this.say='The whole value flashes. SELECT up saves it, SELECT down goes back.';return}this.edSave(p)}else{e.i--;if(e.i<0){this.ed=null;this.say='Stopped. The old value stays.'}}}
  edSave(p){const e=this.ed;this.v[p.id]=p.t=='text'?e.v.join('').trimEnd():e.v;if(p.t=='time')this.clock=0;this.ed=null;this.hit('set:'+p.id);if(p.t=='date'||p.t=='time')this.ix[this.view]++;this.tell();this.say='Saved. '+this.say}

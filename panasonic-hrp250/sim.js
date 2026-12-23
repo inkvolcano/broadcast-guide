@@ -1,0 +1,44 @@
+/* The practice panel: the two displays, their lamps, and the buttons that work them. */
+(()=>{const $=q=>document.querySelector(q),D=HRP250_MENUS,s={mode:'iris',num:false,cam:1,pick:0,shift:false,menu:null,i:0,on:false,v:0,yn:0,fin:false,set:{}},esc=t=>String(t).replace(/[&<>"]/g,m=>`&#${m.charCodeAt()};`);let msg='';
+/* seven segments a b c d e f g */
+const C={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg',A:'abcefg',b:'cdefg',C:'adef',d:'bcdeg',E:'adefg',F:'aefg',G:'acdef',L:'def',P:'abefg',S:'afgcd',U:'bcdef',c:'deg',i:'c',n:'ceg',o:'cdeg',r:'eg',t:'defg',u:'cde',y:'bcdfg',Y:'bcdfg','-':'g',' ':''};
+const SEG={a:[3,0,18,3],g:[3,19.5,18,3],d:[3,39,18,3],f:[0,2,3,18],b:[21,2,3,18],e:[0,22,3,18],c:[21,22,3,18]};
+const fig=(ch,dp,x,y,blink)=>`<g transform="translate(${x} ${y}) skewX(-8) scale(1.5)">${Object.entries(SEG).map(([q,r])=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="1.4" fill="${(C[ch]||'').includes(q)?'#5fe3c6':'#0f2425'}"/>`).join('')}<circle cx="28" cy="40.5" r="2" fill="${dp?'#5fe3c6':'#0f2425'}"/></g>`;
+const cells=(t,n)=>{const o=[];for(const c of t)c=='.'&&o.length?o.at(-1)[1]=1:o.push([c,0]);while(o.length<n)o.unshift([' ',0]);return o.slice(-n)};
+const cur=()=>D[s.menu].l[s.i],key=e=>s.menu+e.d,val=e=>e.v[s.v];
+function text(){if(s.menu){const e=cur();return s.fin?'Fin':!s.on?e.d:e.v?val(e):s.yn?'y':'n'}return s.mode=='nd'?'1':s.mode=='cc'?'A':s.mode=='mg'||s.mode=='mp'?'0':s.mode=='iris'&&s.num?String(s.cam):''}
+function lamps(){const g='#79c9b2',o={};if(!s.menu){if(s.mode=='nd')o.ND=g;if(s.mode=='cc')o.CC=g;if(s.mode=='mg')o['M.GAIN']=g;if(s.mode=='mp')o['M.PED']=g;if(s.mode=='sht')o.SHT=g;if(s.mode=='iris'&&!s.num)o.IRIS=g}if(!s.menu&&(s.pick||s.cam)>9)o['10-19']=g;return o}
+function draw(){const L=lamps(),lp=(n,x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="24" rx="4" fill="${L[n]||'#c9ccce'}"/><text x="${x+w/2}" y="${y+17.5}" font-size="16" font-weight="600" text-anchor="middle" fill="#15171a">${n}</text>`,t=text(),cam=s.menu?cur().no:String((s.pick||s.cam)%10);
+ $('#d').innerHTML=`<svg viewBox="0 0 560 206" role="img" aria-label="Value display: ${esc(t||'blank')}. Camera number display: ${esc(cam)}"><g font-family="Barlow,Arial,sans-serif">${lp('ND',36,12,70)}${lp('CC',120,12,70)}${lp('SHT',204,12,70)}${lp('SYNC',288,12,70)}${lp('M.GAIN',76,46,100)}${lp('M.PED',246,46,100)}${lp('10-19',446,46,84)}${lp('IRIS',146,174,100)}<rect x="30" y="78" width="334" height="88" rx="4" fill="#050808"/><rect x="446" y="78" width="84" height="88" rx="4" fill="#050808"/><path d="M405 10V196" stroke="#c9ccce"/>${cells(t,4).map(([c,p],i)=>fig(c,p,52+i*80,91)).join('')}${fig(cam,0,474,91)}<text x="488" y="192" font-size="17" text-anchor="middle" fill="#f2f4f4">CAMERA</text></g></svg>`;
+ const on={shift:s.shift,nd:s.menu=='SAVE'||(!s.menu&&(s.mode=='nd'||s.mode=='cc')),mg:s.menu=='LOAD'||(!s.menu&&(s.mode=='mg'||s.mode=='mp')),sht:s.menu=='INF'||(!s.menu&&s.mode=='sht'),sel:!!s.pick};
+ for(const b of document.querySelectorAll('[data-a]')){on[b.dataset.a]?b.dataset.on='amber':delete b.dataset.on}$('#s').innerHTML=msg;try{parent.postMessage({sim:{h:document.documentElement.offsetHeight,state:JSON.parse(JSON.stringify(s))}},'*')}catch(e){}}
+const M=(h,t)=>{msg=`<b>${esc(h)}</b>${esc(t)}`},menuMsg=()=>{const e=cur();M(D[s.menu].n+' '+e.no+': '+e.n,e.w+(e.note?' '+e.note:'')+' Press SELECT to open it.')};
+function valMsg(){const e=cur();if(!e.v)return M(e.n,(s.yn?'y: yes. Press SELECT to carry it out.':'n: no. Press SELECT to go back to the list.')+' Turn SELECT to choose.');const n=e.vn?.[s.v];M(e.n,(n?val(e)+': '+n+'. ':'')+(e.why||'')+(e.show?' Press SELECT to go back to the list.':e.step?'':' Press SELECT to confirm.'))}
+const HOME={nd:['ND filter','The lamp is green at position 1 and amber at the others. How many there are depends on the camera, so the practice panel stays at 1.'],cc:['CC filter','The lamp is green at position A and amber at the others. How many there are depends on the camera, so the practice panel stays at A.'],mg:['Master gain','The lamp is green at 0 and amber at other values. The steps depend on the camera, so the practice panel stays at 0.'],mp:['Master pedestal','The lamp is green at 0 and amber at other values. On the panel you change it with the M.PED dial, the big knob of the iris lever.'],sht:['Shutter','UP, DOWN and SELECT change the speed. The manual shows no value here, so the display stays blank. For the synchro shutter, the SYNC lamp lights too.'],iris:['Iris','With all three DISPLAY SELECT buttons off, the display shows the iris. The manual shows no value here, so it stays blank. Press SELECT/EXIT for the camera number instead.']};
+const home=()=>{s.menu=null;s.on=s.fin=false;s.shift=false;s.pick=0;s.mode=='iris'&&s.num?M('Camera number','The display now shows the number of the camera. Press SELECT/EXIT for the iris again.'):M(...HOME[s.mode])};
+function open(m,i=0){s.menu=m;s.i=i;s.on=s.fin=false;s.v=s.yn=0;s.shift=true;s.pick=0;s.mode='iris';menuMsg()}
+function turn(d){if(s.pick){s.pick=Math.min(19,Math.max(1,s.pick+d));return M('Camera '+s.pick,'Hold SELECT/EXIT to confirm. From 10 on, the 10-19 lamp lights and the display shows the last figure.')}
+ if(!s.menu)return s.mode=='iris'?M('SELECT','It changes a value only when one of the DISPLAY SELECT buttons is lit, or in a menu.'):M(...HOME[s.mode]);
+ if(s.fin)return M('Fin','Ready. Press '+D[s.menu].btn+' to leave the menu.');
+ if(!s.on){const l=D[s.menu].l;s.i=(s.i+d+l.length)%l.length;return menuMsg()}
+ const e=cur();if(!e.v)s.yn=d>0?1:0;else if(!e.step)s.v=Math.min(e.v.length-1,Math.max(0,s.v+d));valMsg()}
+function press(){if(!s.menu)return M('SELECT','Pressing the dial confirms something in the menus. No menu is open now.');if(s.fin)return turn(0);const e=cur();
+ if(!s.on){s.on=true;s.yn=0;s.v=e.show||e.step?0:s.set[key(e)]||0;return valMsg()}
+ if(e.step&&s.v<e.v.length-1){s.v++;return valMsg()}
+ if(!e.v&&s.yn){if(s.menu=='INF'){s.on=false;s.set={};return M('Initialised','The panel is back at its first settings. What the display shows meanwhile is not in the manual.')}s.fin=true;return M('Fin','Ready. An error would show here as Err1, Err3, Err6 or ErrE. Press '+D[s.menu].btn+' to leave the menu.')}
+ if(e.v&&!e.show&&!e.step)s.set[key(e)]=s.v;s.on=false;menuMsg()}
+const F={nd:['SAVE','nd','cc'],mg:['LOAD','mg','mp'],sht:['INF','sht']};
+function act(a){if(a=='shift'){if(s.menu)return M('SHIFT','A menu is open. Press '+D[s.menu].btn+' to leave it first.');s.shift=!s.shift;return M('SHIFT',s.shift?'On. The buttons now do what is printed in amber: SAVE, LOAD or ROP INF.':'Off.')}
+ if(a=='left')return turn(-1);if(a=='right')return turn(1);if(a=='press')return press();
+ if(a=='up'||a=='down'){if(s.menu)return M('UP and DOWN','The manual uses only the SELECT dial in the menus.');return turn(a=='up'?1:-1)}
+ if(a=='sel'){if(s.menu){if(s.on||s.fin){s.on=s.fin=false;return menuMsg()}return home()}if(s.pick)return M('Camera '+s.pick,'Hold SELECT/EXIT to confirm the camera.');if(s.mode!='iris')return M('SELECT/EXIT','The short press works while the three DISPLAY SELECT buttons are off.');s.num=!s.num;return home()}
+ if(a=='selh'){if(s.menu)return M('SELECT/EXIT','Leave the menu first.');if(!s.pick){s.pick=s.cam;return M('Choose a camera','The number flashes on the panel. Turn SELECT, or press UP or DOWN.')}s.cam=s.pick;s.pick=0;return M('Camera '+s.cam,'The panel now works this camera.')}
+ const f=F[a];if(!f)return;if(s.menu)return s.menu==f[0]?home():M(D[s.menu].n,'Press '+D[s.menu].btn+' to leave this menu.');if(s.shift)return open(f[0]);s.pick=0;const i=f.indexOf(s.mode);s.mode=i<1?f[1]:f[i+1]||'iris';home()}
+const B=(a,n,l)=>`<button data-a="${a}"${l?` aria-label="${esc(l)}"`:''}>${n}</button>`;
+$('#a').innerHTML=B('nd','ND/CC<small>SAVE</small>')+B('mg','M.GAIN/M.PED<small>LOAD</small>')+B('sht','SHUTTER<small>ROP INF</small>');$('#b').innerHTML=B('shift','SHIFT')+B('up','UP')+B('down','DOWN')+B('left','↺ SELECT','Turn SELECT left')+B('press','Press SELECT')+B('right','SELECT ↻','Turn SELECT right');$('#c').innerHTML=B('sel','SELECT/EXIT')+B('selh','SELECT/EXIT, hold');
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){act(b.dataset.a);draw()}});
+function go(q){const [m,i]=String(q).split('|');if(D[m])open(m,Math.min(+i||0,D[m].l.length-1));else if(m=='mode'){s.menu=null;s.mode=HOME[i]?i:'iris';s.num=false;home()}else if(m=='cam'){s.menu=null;s.mode='iris';s.shift=false;s.pick=s.cam;M('Choose a camera','The number flashes on the panel. Turn SELECT, or press UP or DOWN. Then hold SELECT/EXIT to confirm.')}draw()}
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act){act(g.act);draw()}if(g?.go)go(g.go)});addEventListener('resize',draw);
+window.__sim={s,act,go,D,text,msg:()=>msg,draw};home();draw();
+document.fonts?.ready.then(draw);
+})();

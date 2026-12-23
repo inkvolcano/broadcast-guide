@@ -27,7 +27,7 @@ window.OGX_BUILD=(k,D)=>{
   /* rack ears */
   const q=new T.Shape,x0=BW/2-.8,x1=241.3;q.moveTo(x0,-H/2);q.lineTo(x1-3,-H/2);q.quadraticCurveTo(x1,-H/2,x1,-H/2+3);q.lineTo(x1,H/2-3);q.quadraticCurveTo(x1,H/2,x1-3,H/2);q.lineTo(x0,H/2);q.closePath();
   for(const y of [-38.1,38.1]){const h=new T.Path,cx=233,w=3.2,r=3.3;h.moveTo(cx-w,y-r);h.absarc(cx+w,y,r,-up,up,false);h.absarc(cx-w,y,r,up,up*3,false);q.holes.push(h)}
-  const e=k.ext(q,2.4,BLK,.2);if(s<0){e.scale.x=-1;e.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.side=T.DoubleSide}})}k.part('ears',k.put(root,e,0,0,zE-2.4),{at:[s*230,16,2.4]})}
+  const e=k.ext(q,2.4,BLK,.2);if(s<0){e.scale.x=-1;e.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.side=T.DoubleSide}})}k.part('ears',k.put(root,e,0,0,zE-2.4),{at:[230,16,2.4]})}
  for(const s of [-1,1])k.part('chassis',k.put(root,k.box(BW-1.6,1.6,zE-zR,BLK),0,s*(H/2-.8),(zE+zR)/2),{at:[0,s,0],n:[0,s,0]});
 
  /* ---- interior, Figure 3: pixels to mm ---- */

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AK-HRP250 displays and menus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#26282b;color:#f2f4f4;font:16px/1.45 Barlow,Arial,sans-serif;padding:12px}
+.p{max-width:600px;display:grid;gap:12px}
+svg{display:block;width:100%;height:auto;background:#101113;border-radius:8px}
+button{font:600 14px Barlow,Arial,sans-serif;min-height:44px;min-width:0;padding:4px;border:1px solid #6b7779;border-radius:5px;background:#17181b;color:#f2f4f4;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:#86d3d1}button:focus-visible{outline:3px solid #86d3d1;outline-offset:1px}
+button small{display:block;font-size:13px;color:#eba223}button[data-on]{background:#eba223;color:#111}button[data-on] small{color:#111}button[data-on=green]{background:#79c9b2}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#s{min-height:7em;margin:0}#s b{display:block}
+@media(max-width:480px){body{padding:8px}}
+</style></head><body>
+<div class="p"><div id="d"></div><div class="k" id="a"></div><div class="k" id="b"></div><div class="k" id="c"></div><p id="s" aria-live="polite"></p></div>
+<script src="menus.js"></script><script src="sim.js"></script></body></html>

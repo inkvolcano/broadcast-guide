@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RM-IP500 panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=DM+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{font:15px/1.4 Barlow,system-ui,sans-serif;background:#1d2122;color:#e9eeee;padding:14px}
+h2{font-size:14px;font-weight:600;margin:14px 0 6px;color:#c9d2d3}
+canvas{display:block;width:100%;max-width:520px;border:10px solid #0c0d0e;border-radius:6px;background:#dfe5e0}
+.row{display:flex;flex-wrap:wrap;gap:6px}.kn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:520px;margin-top:10px}
+button{font:600 13px/1.15 Barlow,system-ui,sans-serif;min-height:44px;padding:6px 10px;border:1px solid #0d0f10;border-radius:6px;background:#d8d9d6;color:#16191a;cursor:pointer}
+button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.kn button,.dk button{background:#353b3d;color:#f1f4f4;border-color:#5a6467}
+.num{display:grid;gap:6px;grid-template-columns:repeat(5,1fr);max-width:520px}.num button{padding:4px 0;font-size:15px;min-width:0}
+button.y,.kn button.y{background:#ffd257;color:#16191a}button.b{background:#5fb4ff}button.g{background:#6fdc8c}button.l{background:#fff;box-shadow:0 0 0 3px #38b5a5}button.r{background:#ff7a66}
+.dk button.on{background:#e9eeee;color:#16191a}
+@keyframes bl{50%{filter:brightness(.55)}}.upd button:not(.keep){animation:bl 1s steps(1) infinite}@media (prefers-reduced-motion:reduce){.upd button{animation:none!important}}
+#msg{margin:12px 0 4px;color:#ffd9a0;min-height:4.2em;max-width:60ch}#pg{color:#b8c2c3;font-size:13px}.note{font-size:13px;color:#b8c2c3;margin-top:14px;max-width:62ch}
+i{font-style:normal;display:block;height:4px;margin:0 22% 4px;border-radius:2px;background:#8a8e8c}i.on{background:#e8452f}
+</style></head><body><main id="m">
+<canvas id="lcd" width="1040" height="592" role="img"></canvas>
+<div class="kn" id="k"></div><p id="msg" role="status"></p><p id="pg"></p>
+<div class="row" id="r"></div>
+<h2>Camera</h2><div class="row" id="g"></div><div class="num" id="c" style="margin-top:6px"></div>
+<h2>Positions</h2><div class="row" id="po"></div><div class="num" id="p" style="margin-top:6px"></div>
+<h2>Colour</h2><div class="row" id="co"></div>
+<h2>Lens and joystick</h2><div class="row" id="le"></div>
+<div class="dk"><h2>Tally signal that comes in from the switcher</h2><div class="row" id="t"></div><h2>Power switch on the back</h2><div class="row" id="x"></div></div>
+<p class="note">This copy acts as if ten cameras are connected in every group, and starts with the factory settings. The manual does not say how AE and AUTO are set at the start. Here AE is off and AUTO is on. Yellow, blue, green and red are the colours that the manual names. A white button with a green edge is lit in a colour that the manual does not name.</p>
+</main><script src="menus.js"></script><script>
+let S=S0();const $=i=>document.getElementById(i),B={},cv=$('lcd'),cx=cv.getContext('2d');
+const mk=(p,k,t,c)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;b.dataset.k=k;if(c)b.className=c;$(p).append(b);B[k]=b;b.onclick=()=>act(k);return b};
+[['sup','SELECT up'],['sdn','SELECT down'],['sel','Press SELECT'],['cancel','CANCEL'],['vdn','VALUE −'],['vup','VALUE +'],['val','Press VALUE'],['rm','RM MENU']].forEach(a=>mk('k',...a));
+[['iris','IRIS'],['gain','GAIN'],['shut','SHUTTER'],['a4','ASSIGN 4'],['a5','ASSIGN 5'],['a6','ASSIGN 6'],['camm','CAM MENU, hold']].forEach(a=>mk('r',...a));
+[['gl','◀ GROUP'],['gr','GROUP ▶']].forEach(a=>mk('g',...a));const gd=document.createElement('strong');gd.style.cssText='align-self:center;min-width:5em;text-align:center';B.gl.after(gd);
+for(let i=1;i<11;i++)mk('c','c'+i,'<i></i>'+i).setAttribute('aria-label','Camera '+i);
+[['actp','ACTIVE'],['dr','DIRECT RECALL'],['clr','CLEAR'],['store','STORE, hold'],['recall','RECALL']].forEach(a=>mk('po',...a));for(let i=1;i<11;i++)mk('p','p'+i,i<10?i:'10/0').setAttribute('aria-label','Position '+i);
+[['actc','ACTIVE'],['power','CAM POWER'],['awb','O.P.AWB'],['abb','O.P.ABB'],['bars','BARS'],['a1','ASSIGN 1'],['a2','ASSIGN 2'],['a3','ASSIGN 3']].forEach(a=>mk('co',...a));
+[['actl','ACTIVE, lens'],['ae','AE'],['auto','AUTO focus'],['opaf','O.P.A.F'],['actj','ACTIVE, joystick'],['ptr','P/T RST, hold'],['stick','Joystick button, hold']].forEach(a=>mk('le',...a));
+for(let i=0;i<11;i++)mk('t','t'+i,i||'None');mk('x','main','');mk('x','again','Start again');
+function act(k){if(k=='again')S=S0();else press(S,k);draw()}
+function draw(){drawLCD(cx,1040,592,S);const v=lcdView(S),L=lamps(S);cv.setAttribute('aria-label',S.on?'Screen: '+[v.nd?v.t:'',...v.r,v.foot].map(s=>(s||'').trim()).filter(Boolean).join(', '):'Screen off');
+ for(const k in B){const b=B[k];if(/^t\d/.test(k)){b.className=S.tin==k.slice(1)?'on':'';b.setAttribute('aria-pressed',S.tin==k.slice(1));continue}const c=L[k];b.className=(c&&c!=1?c:'')+(/^(vup|vdn|val|main|again)$/.test(k)?' keep':'');if(/^c\d/.test(k))b.firstChild.className=L['t'+k.slice(1)]?'on':''}
+ if(S.upd)B.val.className='keep';gd.textContent=L.grp?'Group '+L.grp:'No groups';B.main.textContent=S.on?'Turn the unit off':'Turn the unit on';document.body.className=S.upd?'upd':'';
+ $('msg').textContent=S.msg;$('pg').textContent='Manual: page '+S.p.join(', ');post()}
+function post(){parent.postMessage({sim:{h:$('m').scrollHeight+28,state:{ui:S}}},'*')}
+const SEQ={num:['dr','p2','p5'],store:['dr','p2','p5','store'],func:['iris'],opaf:['auto','opaf'],status:['a3'],cam:['camm'],ser:['go:SER','sdn','vup','val'],update:['go:UPD','vup','val'],tally:['t3']};
+function go(s){let m;if(m=/^act:(\w+)$/.exec(s)){const q=SEQ[m[1]]||(B[m[1]]?[m[1]]:0);if(!q)return;S=S0();q.forEach(k=>k.startsWith('go:')?open(S,k.slice(3)):press(S,k));draw()}else if(m=/^(\w+)(?:\|(\d+))?$/.exec(s)){if(m[1]!='TOP'&&!UP[m[1]])return;S=S0();open(S,m[1],+m[2]||0);draw()}}
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;const s=g.go||(g.act?'act:'+g.act:'');if(typeof s=='string')go(s)});
+addEventListener('resize',post);draw();document.fonts&&document.fonts.ready.then(()=>document.fonts.load('500 20px "DM Mono"')).then(draw,draw);
+if(location.hash=='#test')window.T={get S(){return S},SEQ,B,act,go};
+</script></body></html>

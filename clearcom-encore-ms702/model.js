@@ -1,6 +1,6 @@
 /* Encore MS-702 main station, 3D model. 1 unit = 20 mm. 483 x 44 x 165 mm (datasheet).
    Positions are read straight off Clear-Com's line drawing (2000 px wide): 1814 px = 483 mm. Shapes and colours come from its photos. */
-function buildMS702(k){
+function buildMS702(k,id){const im=id=='ms802';
  const T=k.T,U=.05,S=.26626,m=v=>v*U,D=165,FT=3.2;
  const lin=c=>new T.Color(c).convertSRGBToLinear(),mat=(c,o={})=>new T.MeshStandardMaterial({color:lin(c).multiplyScalar(o.metalness>.5?.75:.42),envMapIntensity:o.metalness>.5?.85:.14,roughness:.75,metalness:.05,...o});
  const nick=()=>mat('#d3cec3',{metalness:.85,roughness:.3,side:T.DoubleSide}),zinc=()=>mat('#8d9496',{metalness:.72,roughness:.5,envMapIntensity:.7,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),blk=(o={})=>mat('#101214',{roughness:.6,envMapIntensity:.06,side:T.DoubleSide,...o}),dark=()=>new T.MeshBasicMaterial({color:lin('#050607'),side:T.DoubleSide});
@@ -25,7 +25,7 @@ function buildMS702(k){
  /* ---- front texts ---- */
  {const t=(s,x,y,h=2.35)=>txt(F,fp,s,x,y,h,W);t('Panel Mic',287,646);t('Headset',410,646);t('Panel Mic',519,646);t('Headset',526,704);t('Announce',609,693);t('Party Line',609,759);t('Link (A + B)',609,775);t('Channel A',803,634);t('Channel B',1092,634);t('Volume',720,677);t('Volume',1174,677);t('Talk',946,684);t('Call',946,750);
   for(const [x,a] of [[684,'right'],[1204,'left']])['On','Off','Intrpt'].forEach((s,i)=>at(F,fp,x+(a=='right'?3:0),714+i*14.5,k.text(s,{h:m(2.2),w:700,color:W,align:a}),.06));
-  t('Level',732,746);t('Program',718,763);t('Sidetone',827,746);t('Null',827,762);t('Sidetone',1070,746);t('Null',1070,762);t('Level',1158,746);t('Program',1177,763);t('Program',1291,634);t('Level',1291,720);t('Tone Alert',1291,772);t('Ch. A',1374,666,2.1);t('Ch. B',1374,688,2.1);t('Short',1349,706);t('On',1437,666,2.1);t('Off',1438,682,2.1);t('Speaker',1413,706);t('Remote Mic Kill',1414,772);t('MS-702',1800,768,2.6);
+  t('Level',732,746);t('Program',718,763);t('Sidetone',827,746);t('Null',827,762);t('Sidetone',1070,746);t('Null',1070,762);t('Level',1158,746);t('Program',1177,763);t('Program',1291,634);t('Level',1291,720);t('Tone Alert',1291,772);t('Ch. A',1374,666,2.1);t('Ch. B',1374,688,2.1);t('Short',1349,706);t('On',1437,666,2.1);t('Off',1438,682,2.1);t('Speaker',1413,706);t('Remote Mic Kill',1414,772);if(im)[['2-Channel',736.3],['Main Station',752.8],['MS-802-IM',769]].forEach(([s,y])=>at(F,fp,1846.8,y,k.text(s,{h:m(3.1*1.2),w:'italic 600',color:W,align:'right'}),.06));else t('MS-702',1800,768,2.6);
   for(const [a,b,c,d] of [[675,933,762,847],[964,1222,1051,1136]]){line(F,fp,a,634,c-2,634,W);line(F,fp,d+2,634,b,634,W);line(F,fp,a,634,a,647,W);line(F,fp,b,634,b,647,W)}}
  const Z=[0,0,1],P=(id,o,z=5,x={})=>k.part(id,o,{n:Z,zoom:z,...x});
 

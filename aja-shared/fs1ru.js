@@ -9,7 +9,7 @@ function FS1RU(k,o){
  const fx=X=>(X-994)*.2562,fy=Y=>(272-Y)*.2615,rx=X=>(X-1014.5)*.23846,ry=Y=>(263.5-Y)*.251;
  // ---- case
  put(root,rb(W,H,D-6,1,top,.4),0,0,-D/2);
- const ear=q=>{const x0=fx(142.5),x1=-241.3,w=x0-x1,cx=(x0+x1)/2,hx=fx(87.5),g=P.holed(P.rr(w,H-.4,3.2),[P.rr(9.6,6.3,3.1,hx-cx,fy(210.5)),P.rr(9.6,6.3,3.1,hx-cx,fy(335))],3,blue,.35);const h=k.group(root,0,0,u(D/2-3));if(q>0)h.scale.x=-1;put(h,g,cx,0,0);part('ears',h,{zoom:6,at:[u(q*(241.3-w/2)),0,u(D/2)]})};ear(-1);ear(1);
+ const ear=q=>{const x0=fx(142.5),x1=-241.3,w=x0-x1,cx=(x0+x1)/2,hx=fx(87.5),g=P.holed(P.rr(w,H-.4,3.2),[P.rr(9.6,6.3,3.1,hx-cx,fy(210.5)),P.rr(9.6,6.3,3.1,hx-cx,fy(335))],3,blue,.35);const h=k.group(root,0,0,u(D/2-3));if(q>0)h.scale.x=-1;put(h,g,cx,0,0);part('ears',h,{zoom:6,at:[-u(241.3-w/2),0,u(3)]})};ear(-1);ear(1);
  {const w=fx(1846.5)-fx(142.5);put(root,rb(w-.5,H-.2,5.5,.7,blue,.45),(fx(1846.5)+fx(142.5))/2,0,D/2-5.5);put(root,bx(W-4,H-3,2.6,HOLE),0,0,D/2-4.8)}
  const F=k.face(root,'left',0,0,u(D/2)),R=k.face(root,'right',0,0,u(-D/2-1)),fp=(id,g,X,Y,z=0,q)=>part(id,put(F,g,fx(X),fy(Y),z),q),con=(id,g,X,Y,q)=>part(id,put(R,g,rx(X),ry(Y),0),q);
  const lab=(t,X,Y,h=1.9,q={})=>put(F,TX(t,{h:h,color:INK,w:600,...q}),fx(X),fy(Y),.12),tag=(t,X,Y,h=2,q={})=>put(R,TX(t,{h:h,color:INK,...q}),rx(X),ry(Y),.14);

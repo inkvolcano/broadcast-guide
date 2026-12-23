@@ -1,0 +1,12 @@
+/* The four status screens of the GPS Smart Remote (465 x 465): three redrawn from the online manual, 'rec' from Insta360's product photo. */
+const SRS=(()=>{const K='#33353a',FF='"Barlow Semi Condensed",Arial,sans-serif';let g;
+const box=(x,y,w,h,c=K)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},ring=(x,y,w,h,l=5)=>{g.strokeStyle=K;g.lineWidth=l;g.strokeRect(x,y,w,h)},fil=p=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.fillStyle=K;g.fill()},arc=(x,y,r,a,b,l=6)=>{g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=K;g.lineWidth=l;g.stroke()},tx=(t,x,y,s,b=700,al='center')=>{g.font=`${b} ${s}px ${FF}`;g.fillStyle=K;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)};
+const bv=(x,y,f)=>{box(x-7,y-28,14,6);if(f){box(x-17,y-22,34,46)}else{ring(x-15,y-21,30,45);box(x-7,y-12,14,28)}},bh=(x,y,f)=>{if(f)box(x-26,y-15,48,31);else{ring(x-25,y-15,46,31);box(x-17,y-7,30,15)}box(x+22,y-7,6,14)};
+const gps=(x,y,bars)=>{tx('GPS',x,y-14,32,700);for(let i=0;i<(bars?4:3);i++)bars?box(x-20+i*11,y+24-6*(i+1),7,6*(i+1)):box(x-19+i*15,y+15,8,8)},wifi=(x,y)=>{box(x-4,y+12,9,8);for(const r of [16,28,40])if(r<40||1)arc(x,y+18,r,-2.3,-.84,6)},dash=(y,a,b)=>{for(let x=a;x<b;x+=15)box(x,y,10,5)};
+const S={
+setup(){gps(160,76);bv(314,76,1);dash(136,58,421);tx('Pls connect',232,216,62);tx('in app . . .',232,302,62)},
+on(){bh(89,76,1);wifi(190,72);gps(288,76,1);bv(385,76,1);dash(132,55,416);box(190,227,60,46);box(206,217,28,12);box(210,238,20,20,'#c9cbce');box(215,243,10,10)},
+back(){gps(174,76);bv(318,76,1);dash(136,76,420);box(181,232,36,92);box(189,242,20,20,'#c9cbce');box(194,274,10,10,'#c9cbce');box(194,296,10,10,'#c9cbce');box(263,272,12,12);arc(262,278,34,-.75,.75,8);arc(262,278,56,-.75,.75,8)},
+rec(){bv(68,86);gps(156,86,1);box(232,68,4,42);bh(308,88);wifi(408,82);g.lineJoin='round';box(148,190,142,107);fil([[290,232],[332,192],[332,296],[290,256]]);tx('00 : 06',240,367,62,400)}};
+const spots={setup:[['gps',120,40,82,72],['rbatt',284,40,60,72],['msg',70,170,325,175]],on:[['cbatt',50,44,80,62],['wifi',146,34,88,76],['gps',246,40,84,72],['rbatt',355,40,60,72],['mode',170,200,100,90]],back:[['gps',134,40,82,72],['rbatt',288,40,60,72],['search',165,215,165,125]],rec:[['rbatt',40,48,58,74],['gps',112,48,90,74],['cbatt',270,52,78,68],['wifi',362,40,92,80],['mode',136,176,210,134],['time',140,326,200,82]]};
+return {spots,draw(c,w,h,s){g=c;const n=S[s&&s.screen]?s.screen:'rec';g.save();g.setTransform(w/465,0,0,h/465,0,0);g.fillStyle='#c9cbce';g.fillRect(0,0,465,465);S[n]();g.restore()}}})();

@@ -24,7 +24,7 @@ function AJABridge(k,o){
  // power button: metal ring, green light, pale cap
  {const g=new T.Group;g.add(rg(9,6.4,2,M('#b9bdc0',.35)));g.add(P.flat(cy(6.4,.6,P.ink(o.dim||'#0c3a16'))));const l=P.flat(rg(6.3,4.7,1.1,P.ink(o.light||'#2fe04a')));g.add(l);const w=cy(4.7,1.8,P.matt('#e9ece8'));g.add(w);part('power',put(F,g,fx(1820),fy(94),5),{press:1,zoom:3})}
  // rack ears: steel plate with an open slot, white handle in front of it
- for(const e of [-1,1]){const g=k.group(root,0,0,u(D/2-6)),X=e*(W/2),cx=e*(W/2+9.7);const pts=P.rr(20.6,35,2.6,cx,0),slot=P.rr(8,6.2,3,e*(W/2+17.2),0);put(g,P.holed(pts,[slot],2,M('#8a8d90',.45),.2),0,0,4);const h=rb(11.5,36.4,17,4.4,white,1.2);h.traverse(m=>m.castShadow=false);put(g,h,X+e*6.4,0,5.6);put(g,bx(1.6,33,12,steel),X+e*.6,0,2);part('ears',g,{zoom:6,at:[u(X+e*10),0,u(D/2)]})}
+ for(const e of [-1,1]){const g=k.group(root,0,0,u(D/2-6)),X=e*(W/2),cx=e*(W/2+9.7);const pts=P.rr(20.6,35,2.6,cx,0),slot=P.rr(8,6.2,3,e*(W/2+17.2),0);put(g,P.holed(pts,[slot],2,M('#8a8d90',.45),.2),0,0,4);const h=rb(11.5,36.4,17,4.4,white,1.2);h.traverse(m=>m.castShadow=false);put(g,h,X+e*6.4,0,5.6);put(g,bx(1.6,33,12,steel),X+e*.6,0,2);part('ears',g,{zoom:6,at:[u(X+e*10),0,u(6)]})}
  // ---- back. ax, ay = left half of the photo, bx, by = right half
  const ax=d=>d*.12332-222.1,ay=y=>(227.5-y)*.12332,bX=d=>d*.12608-5.35,bY=y=>(639.5-y)*.12608,sa=(x0,y0,x1,y1)=>[ax(x0),ay(y1),ax(x1),ay(y0)],sb=(x0,y0,x1,y1)=>[bX(x0),bY(y1),bX(x1),bY(y0)];
  put(R,rb(W,H-.4,1,.3,steel,.1),0,0,-.9);

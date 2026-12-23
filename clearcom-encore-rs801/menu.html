@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RS-801-IM and RS-802-IM: keys and switches</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:16px}h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 8px}
+svg{display:block;width:100%;height:auto;max-width:470px;margin:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#dip svg{max-width:390px}
+.k{cursor:pointer}.k:focus{outline:none}.k:focus-visible .r{stroke:#ffb3b6;stroke-width:9}.k:active .r,.k.dn .r{fill:#5a5e63}
+text{font:600 30px Barlow,system-ui,sans-serif;fill:#f0f3f4;text-anchor:middle;pointer-events:none}
+.vol{display:grid;gap:10px 14px;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));margin-top:12px}.vol label{display:grid;gap:4px;font-weight:600}.vol small{font-weight:400;color:var(--mut)}
+input[type=range]{width:100%;height:32px;accent-color:light-dark(#0b6b68,#6fd3cd);margin:0}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:62px}
+#ls{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+#ls button{width:100%;min-height:46px;display:grid;grid-template-columns:20px 1fr 44px;gap:8px;align-items:center;text-align:left;font:500 15px/1.25 Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;padding:6px 10px;cursor:pointer}
+#ls button:disabled{opacity:.65;cursor:default}#ls b{font-size:17px;font-weight:600}#ls li{min-height:44px}#ls small{display:block;color:var(--mut);font-size:14px}#ls i{font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:4px 0;background:var(--soft)}#ls [aria-pressed=true] i{background:light-dark(#0b6b68,#6fd3cd);color:light-dark(#fff,#0b1a1a)}
+:focus-visible{outline:3px solid light-dark(#0b6b68,#6fd3cd);outline-offset:2px}.note{margin:8px 0 0;font-size:14px;color:var(--mut)}
+#rst{min-height:44px;font:600 15px Barlow,system-ui,sans-serif;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;padding:6px 14px;margin-top:10px;cursor:pointer}
+@media(max-width:420px){body{padding:10px}#w{gap:10px}#ls{gap:4px}#ls button{padding:3px 8px;min-height:44px}#ls small{font-size:13px;line-height:1.2}.vol{margin-top:4px}}</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<section><h2>Keys on the top</h2><div id="top"></div><div class="vol" id="vol"></div></section><div id="say" aria-live="polite"></div>
+<section id="dip"><h2>DIP switches behind the belt clip</h2><div id="sw"></div><ul id="ls"></ul><button id="rst">Back to the factory positions</button><p class="note" id="src"></p></section></div>
+<script src="switches.js"></script>
+<script>
+const $=s=>document.querySelector(s),M=/rs80[12]/.exec(location.hash)?.[0]||'rs801',two=M!='rs801',SW=two?[]:SW8,DF=[1,0,1,1,0,1,1,0,0,1],CH=two?['A','B']:['A'],nm=c=>two?' '+c:'';
+const s={power:1,talk:{},call:{},latch:{},dip:DF.slice(),vol:{}};let msg='';
+/* the top panel, drawn from Clear-Com's line drawing */
+const K=c=>{const l=c=='A';return `<g class="k" data-talk="${c}" tabindex="0" role="button" aria-label="Talk${nm(c)}"><g transform="translate(${l?641:1350} 1196) rotate(${l?-4.3:7})"><rect class="r" x="-71" y="-51" width="142" height="102" rx="18" fill="#3a3d41" stroke="#1a1c1f" stroke-width="3"/><text y="11">TALK${nm(c)}</text></g></g>
+<g class="k" data-call="${c}" tabindex="0" role="button" aria-label="Call${nm(c)}"><circle class="r" cx="${l?854:1149}" cy="1305" r="61" fill="#3a3d41" stroke="#1a1c1f" stroke-width="3"/><text x="${l?854:1149}" y="1315" style="font-size:27px">CALL${nm(c)}</text></g>
+<circle id="tl${c}" cx="${l?652:1347}" cy="1278" r="20"/><circle id="cl${c}" cx="${l?768:1235}" cy="1336" r="20"/>`};
+$('#top').innerHTML=`<svg viewBox="466 1040 1070 437" role="group" aria-label="Top of the beltpack"><path d="M587 1069Q1000 1023 1413 1069 1510 1085 1519 1180L1529 1375Q1526 1465 1433 1471 1000 1433 567 1471 475 1465 472 1375L482 1180Q490 1085 587 1069Z" fill="#2a2d30"/><path d="M589 1113Q1000 1066 1411 1113 1470 1122 1476 1185L1486 1375Q1484 1424 1434 1428 1000 1390 566 1428 517 1424 515 1375L525 1185Q530 1122 589 1113Z" fill="#0b0c0e"/>
+${CH.map(c=>K(c)).join('')}<circle id="pw" cx="1000" cy="1335" r="7"/><text x="1003" y="1379">Power</text><text x="${two?1008:1273}" y="${two?1212:1259}" style="font-size:40px;font-weight:400">Encore</text><text x="${two?992:1259}" y="${two?1255:1301}" style="font-size:25px;font-weight:400;font-style:italic">${two?'RS-802-IM':'RS-801-IM'}</text></svg>`;
+$('#vol').innerHTML=CH.map(c=>`<label>Volume${nm(c)}<input type="range" min="0" max="270" step="5" value="135" data-vol="${c}" aria-label="Volume wheel${nm(c)}"><small id="v${c}"></small></label>`).join('');
+const n=SW.length,w=n*61+100;
+if(two){$('#dip').innerHTML='<h2>Settings behind the belt clip</h2><p class="note" style="margin-top:0">The datasheet says that DIP switches set these things. It does not say which switch does what, so there is nothing to flip here.</p><ul id="ls">'+SET8.map(([a,b])=>`<li><b style="font-size:16px">${a}</b><small>${b}</small></li>`).join('')+'</ul>'}else $('#sw').innerHTML=`<svg viewBox="0 0 ${w} 300" role="group" aria-label="DIP switches"><rect x="3" y="3" width="${w-6}" height="294" rx="24" fill="#4d6885"/><rect x="30" y="26" width="${w-60}" height="248" rx="10" fill="#141618"/><text x="${50+30}" y="96" style="font-size:32px">ON</text>${SW.map((q,i)=>`<g class="k" data-sw="${i}" tabindex="0" role="switch" aria-label="Switch ${i+1}, ${q.n}"><rect class="r" x="${52+i*61}" y="108" width="56" height="150" fill="#141618"/><rect x="${64+i*61}" y="114" width="32" height="74" fill="#55595c"/><rect id="n${i}" x="${64+i*61}" width="32" height="36" fill="#f4f1e8"/><text x="${80+i*61}" y="236" style="font-size:32px">${i+1}</text></g>`).join('')}</svg>`;
+if(!two)$('#ls').innerHTML=SW.map((q,i)=>`<li><button data-sw="${i}"><b>${i+1}</b><span>${q.n}<small></small></span><i></i></button></li>`).join('');
+if(!two)$('#src').textContent='The switches start in the factory positions. The volume marks are for practice only: the documents give no numbers.';
+const vt=(c,v)=>{const lo=two?null:s.dip[2];return v===undefined?'Start not documented':+v<=0?(lo==null?'Lowest':lo?'Lowest: silent':'Lowest: not silent'):+v>=270?'Highest (the wheel stops)':'Turned to '+v+' of 270 degrees'};
+function draw(){const on=s.dip[3];for(const c of CH){const cot=s.dip[c=='A'?4:8];s.call2={...s.call2,[c]:!!(s.call[c]||(s.talk[c]&&cot))};$('#tl'+c).setAttribute('fill',on&&s.talk[c]?'#3ee05a':'#dfe4e6');$('#cl'+c).setAttribute('fill',on&&s.call2[c]?'#ff9d1c':'#dfe4e6');document.querySelector(`[data-talk=${c}]`).classList.toggle('dn',!!s.talk[c]);document.querySelector(`[data-talk=${c}]`).setAttribute('aria-pressed',!!s.talk[c])}
+ $('#pw').setAttribute('fill',on?'#3ee05a':'#dfe4e6');for(const c of [...CH])$('#v'+c).textContent=vt(c,s.vol[c]);
+ SW.forEach((q,i)=>{const v=s.dip[i];$('#n'+i).setAttribute('y',v?116:151);document.querySelector(`#sw [data-sw="${i}"]`).setAttribute('aria-checked',!!v);const b=document.querySelector(`#ls [data-sw="${i}"]`);b.setAttribute('aria-pressed',!!v);b.querySelector('i').textContent=v?'ON':'OFF';b.querySelector('small').textContent=q.on?q[v?'on':'off']+(v==q.d?', factory':''):'No function'});
+ $('#say').textContent=msg||(two?'Tap a Talk key to latch it, or hold it. The latch is one of the settings behind the belt clip.':'Tap the Talk key to latch it, or hold it. Then change a switch and try again.');
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:{power:1,talk:s.talk,call:s.call2,...(two?{}:{dip:s.dip})}}},'*')}
+const lat=c=>s.dip[c=='A'?5:9],cot=c=>s.dip[c=='A'?4:8];
+function flip(i,v){const q=SW[i];s.dip[i]=v??1-s.dip[i];msg='Switch '+(i+1)+', '+q.n+': '+(s.dip[i]?'ON':'OFF')+'. '+(q.on?q[s.dip[i]?'on':'off']+'.':q.what)+(q.warn?' '+q.warn:'');for(const c of CH)if(!lat(c))s.talk[c]=0}
+let dn=null;const talkOn=c=>{dn={c,t:performance.now(),was:s.talk[c]};s.talk[c]=1;msg='Talk'+nm(c)+' is on: everyone on '+(two?'channel '+c:'the channel')+' hears you.'+(cot(c)?' Switch '+(c=='A'?5:9)+' is ON, so it sends a call too.':'')+(s.dip[3]?'':' The lights stay dark, because switch 4 is OFF.');draw()};
+const talkOff=()=>{if(!dn)return;const {c,t,was}=dn,tap=performance.now()-t<350;dn=null;if(tap&&!was&&lat(c)){msg='Talk'+nm(c)+' stays on after a tap (latched).'+(cot(c)?' Switch '+(c=='A'?5:9)+' is ON, so it sends a call too.':'')+(s.dip[3]?'':' The lights stay dark, because switch 4 is OFF.')}else{s.talk[c]=0;msg='Talk'+nm(c)+' is off.'+(tap&&!lat(c)?' Switch '+(c=='A'?6:10)+' is OFF, so a tap does not keep it on.':'')}draw()};
+const callOn=c=>{s.call[c]=1;msg='Call'+nm(c)+' alerts everyone on '+(two?'channel '+c:'the channel')+'.'+(s.dip[3]?' The Call light is on while you press.':' The lights stay dark, because switch 4 is OFF.');draw()},callOff=()=>{let q=0;for(const c of CH)if(s.call[c]){s.call[c]=0;q=1}if(q)draw()};
+addEventListener('pointerdown',e=>{const d=e.target.closest('.k')?.dataset;if(!d)return;if(d.talk){e.preventDefault();talkOn(d.talk)}else if(d.call){e.preventDefault();callOn(d.call)}});
+addEventListener('pointerup',()=>{talkOff();callOff()});addEventListener('pointercancel',()=>{talkOff();callOff()});
+addEventListener('keydown',e=>{const d=e.target.closest?.('.k')?.dataset;if(!d||!/^( |Enter)$/.test(e.key))return;e.preventDefault();if(e.repeat)return;if(d.talk)talkOn(d.talk);else if(d.call)callOn(d.call);else if(d.sw){flip(+d.sw);draw()}});
+addEventListener('keyup',e=>{if(/^( |Enter)$/.test(e.key)){talkOff();callOff()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(b){flip(+b.dataset.sw);draw()}});
+if(!two)$('#rst').onclick=()=>{s.dip=DF.slice();s.talk={};msg='All switches are back in the factory positions.';draw()};
+document.querySelectorAll('[data-vol]').forEach(r=>r.oninput=()=>{const c=r.dataset.vol;s.vol[c]=r.value;msg='Volume'+nm(c)+': '+vt(c,r.value)+'.'+(+r.value<=0?two?' A switch behind the belt clip decides if this is silent.':' Switch 3 decides this.':'');draw()});
+function act(a){const q=/^(talk|call)([AB])$/.exec(a);if(q&&CH.includes(q[2])){if(q[1]=='talk'){talkOn(q[2]);talkOff()}else{callOn(q[2]);setTimeout(callOff,1200)}}else if(/^sw\d+$/.test(a)){flip(+a.slice(2)-1);draw()}}
+function go(i){if(two){msg=i=='set'?'These settings are switches behind the belt clip.':'';draw();return}i=+String(i).slice(1)-1;const q=SW[i];if(!q)return;msg='Switch '+(i+1)+', '+q.n+'. '+q.what+' It is now '+(s.dip[i]?'ON':'OFF')+'.';draw();document.querySelector(`#ls [data-sw="${i}"]`).focus({preventScroll:true})}
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M7CL touchscreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:#2a2c2f}body{color:#eef2f2;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px;display:grid;gap:10px;max-width:1000px;margin:0 auto}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:6px;background:#4a5257;min-height:44px;padding:4px 8px;font-weight:600;font-size:14px;line-height:1.15}
+:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}a{color:#8fe3e0}p{margin:0}
+label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}select{width:100%;min-height:44px;background:#12181b;border:1px solid #6d777c;border-radius:6px;padding:0 8px}
+.lcd{background:#000;border:8px solid #17191b;border-radius:8px;overflow-x:auto}canvas{display:block;width:100%;aspect-ratio:4/3;cursor:pointer}
+.keys{display:grid;gap:8px;font-size:13px}.g{display:grid;gap:4px}.g span{color:#c4ced0}.g div{display:grid;gap:4px;grid-template-columns:repeat(8,1fr)}.g .m{grid-template-columns:repeat(8,1fr)}.enc{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.enc div{display:grid;grid-template-columns:1fr 1fr;gap:2px}.enc button{padding:0;font-size:18px}.ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.g button{font-size:12.5px;padding:2px}
+[aria-pressed=true]{background:#19c98d;color:#08160f}
+#info{background:#33393c;border-radius:6px;padding:12px;display:grid;gap:6px;min-height:118px}#info small{color:#b7c2c5}#info .w{color:#ffd58a}
+details{background:#22282b;border-radius:6px;padding:2px 12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.li{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:10px}.li button{font-weight:500;background:#3b4346}
+@media(max-width:640px){canvas{min-width:620px}.g div,.g .m{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main>
+<label><b>Screen</b><select id="pick"></select></label>
+<div class="lcd" id="w" tabindex="0" aria-label="Touchscreen. Scroll sideways on a narrow screen"><canvas id="c" width="1600" height="1200" role="img"></canvas></div>
+<section id="info" aria-live="polite"></section>
+<div class="keys"><div class="ctl"><button data-k="turn-">↺ Turn the chosen knob</button><button data-k="turn+">Turn the chosen knob ↻</button><button data-k="back">Close the window</button><button data-k="home">Overview screen</button></div>
+<div class="g"><span>Multifunction encoders 1 to 8: they turn the row of knobs that you chose on the screen</span><div class="enc" id="enc"></div></div>
+<div id="keys" class="keys"></div></div>
+<details><summary>Everything on this screen</summary><div class="li" id="li"></div></details>
+</main><script src="screens.js"></script><script>
+{
+/* Working M7CL touchscreen. screens.js draws it; this page handles taps and keys. */
+const $=i=>document.getElementById(i),PDF='https://data.yamaha.com/files/download/other_assets/7/323187/m7clv3_en_om_i0.pdf',MD=['m48','m32','es48'],{spec,V,par,mains,scr}=M7,esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+let st=M7.start('m48'),msg='',mp=null;try{const m=localStorage.getItem('guide-model-Yamaha M7CL');if(MD.includes(m))st=M7.start(m)}catch{}
+const G={main:'Overview and selected channel',nav:'Strip at the right',win:'Channel windows',lib:'Libraries',scene:'Scenes',job:'Channel jobs',mon:'Monitor, cue, talkback',met:'Meters',rack:'Racks and effects',set:'Setup',midi:'MIDI',user:'User settings',file:'USB files',start:'Startup menu'};
+const TABS=[['221','223','224'],['226','227','232'],['117','119','120','396'],['113','115'],['143','145'],['123','125'],['147','149'],['213','214'],['401','406','410'],['374','274','432'],['238','244','250'],['344','353'],['302','304','305','306','307','309'],['252','238','244','250','302','304','305','306','307','309','255','258','261']];
+const fit=id=>st.model=='es48'?({'069':'069e','070':'491'})[id]||id:({'069e':'069','491':'070'})[id]||id;
+const top=()=>M7.top(st),here=()=>st.navsel?(st.navb?'nav':st.nav):top();
+const pages=p=>[].concat(p).map(t=>`<a href="${PDF}#page=${t}" target="_blank" rel="noopener">page ${t}</a>`).join(', ');
+const cap=()=>M7.chName(st)[0].replace(/ +/g,' ');
+/* fresh: opened from the list, so the windows under it come along */
+function open(id,fresh){id=fit(id);if(!spec[id])return;st.sel=null;st.navsel=false;msg='';if(id.startsWith('nav')){st.nav=id;st.navsel=true;st.navb=id=='nav';return}
+ if(mains.includes(id)){if(['032','142','104','134','150'].includes(id)){st.last=id;const k={'032':'in','104':'in','142':'mix','134':'mix','150':'st'}[id];if(st.ch.k!=k)st.ch={k,n:1}}st.main=id;st.pop=[];return}
+ if(fresh){const c=[];let p=par[id]||'032';while(p&&!mains.includes(p)){c.unshift(fit(p));p=par[p]}open(p||'032');st.pop=[...c,id];st.nav=spec[id].g=='job'?'navj':'nav';return}
+ const t=top(),same=TABS.some(l=>l.includes(id)&&l.includes(t));if(same)st.pop[st.pop.length-1]=id;else{const i=st.pop.indexOf(id);st.pop=i>=0?st.pop.slice(0,i+1):[...st.pop,id]}if(st.pop.length>5)st.pop=st.pop.slice(-5)}
+function close(){st.sel=null;st.navsel=false;if(st.pop.length){st.pop=st.pop.slice(0,-1);return true}return false}
+const LIM=()=>({in:st.model=='m32'?32:48,mix:16,mt:8,st:3});
+const cid=x=>{const m=/^(in|mix|mt|st)(\d+)$/.exec(x);return m?{k:m[1],n:+m[2]}:null};
+function sel(c){if(!c)return;c.n=Math.max(1,Math.min(LIM()[c.k],c.n));const chg=c.k!=st.ch.k;st.ch=c;const m=st.main;if(['104','134','150'].includes(m))st.main=M7.view(st);else if(chg&&(m=='032'||m=='142'))st.main=M7.over(st);if(['032','142','104','134','150'].includes(st.main))st.last=st.main;st.sel=null;st.navsel=false;msg=cap()+' is selected.'}
+/* second press on a chosen knob opens its window, page 31 */
+const AGAIN=(id,n)=>id=='032'?(/gain/.test(n)?'119':/to MIX/.test(n)?'132':null):id=='142'&&/to MATRIX/i.test(n)?'153':null;
+function act(id,i,d,navb){const it=spec[id].it[i];if(!it)return;const again=st.sel==i&&here()==id&&!d;st.sel=i;st.navsel=id.startsWith('nav');st.navb=id=='nav';msg='';const a=it[5]||'';if(!a)return;
+ if(a[0]=='>'){const g=fit(a.slice(1));if(id=='nav'&&st.main==g&&!st.pop.length){open(st.last);msg='The second press goes back to the screen that you had before.';mp=33;return}const n=st.nav;open(a.slice(1));if(id=='navj'){st.nav=n}return}
+ if(a=='x'){close();msg='The window is closed.';mp=32;return}if(a=='home'){home();return}if(a.startsWith('x2:')){close();close();msg=a.slice(3);mp=it[6];return}
+ if(a=='m:ch-'||a=='m:ch+'){const c={...st.ch},n=c.n+(a=='m:ch+'?1:-1);if(n<1||n>LIM()[c.k])msg='This copy stops here. Choose another kind of channel with the keys below.';else{c.n=n;sel(c)}mp=32;return}
+ if(a.startsWith('m:nav-')){const k=a.slice(6);st.nav={m:'navm',j:'navj',0:'nav'}[k];st.sel=null;st.navsel=false;msg=k=='m'?'SENDS ON FADER is on. Choose a bus in the strip.':k=='j'?'CH JOB is on. Choose a job in the strip.':'The normal strip is back.';if(k=='0'&&st.pop.length&&spec[top()].g=='job')st.pop=[];mp={m:70,j:123,0:33}[k];return}
+ if(a.startsWith('m:')){msg=a.slice(2);if(/^This channel is selected/.test(msg)){const m=/(CH|MIX|MTRX) ?(\d+)/.exec(it[4]);if(m){const s=st.sel;const c={k:{CH:'in',MIX:'mix',MTRX:'mt'}[m[1]],n:+m[2]};if(c.n<=LIM()[c.k]){st.ch=c;st.sel=s;msg=cap()+' is selected.'}}}mp=it[6];return}
+ const q=M7.parse(a);
+ if(q.k=='v'){const w=again&&AGAIN(id,it[4]);if(w){open(w);msg='The second press on a chosen knob opens its window.';mp=31;return}
+  const l=V[q.v][0],k=M7.key(st,id,i);let v=st.val[k];if(v==null)v=near(id,it,l);if(d)v=Math.max(0,Math.min(l.length-1,v+d));if(d)st.val[k]=v;const s=M7.numT(id,it);msg=(d?'Set to ':'Chosen. It is at ')+(k in st.val||!s?l[v]:s[0].replace(/^(-?\d+)\. ?0+$/,'$1.00'))+'. Range in the manual: '+V[q.v][1]+'. This copy moves in rough steps.';if(!d&&AGAIN(id,it[4]))msg+=' Press it again to open its window.';mp=V[q.v][2];return}
+ if(q.k=='t'){const k=M7.key(st,id,i),v=d?d>0:!M7.isOn(st,id,i);st.on[k]=v;msg=it[4]+' is '+(v?'on.':'off.');if(q.id=='tb')st.tb=v;if(q.id=='oscon')st.oscon=v;return}
+ if(q.k=='r'){spec[id].it.forEach((o,j)=>{const b=o[5]||'';if(b[0]!='r')return;const p=M7.parse(b);if(p.id?p.id==q.id:!q.id&&o[7]===it[7])st.on[M7.key(st,id,j)]=j==i});msg=it[4]+' is chosen.'+(q.id=='sof'?' The faders now set the level to this bus.':q.id=='tab'||q.id=='pt'||q.id=='tb'?' The manual pictures only the page that was open, so the rest of this copy stays the same.':'')}}
+function near(id,it,l){const T=M7.numT(id,it);if(!T)return Math.floor(l.length/2);const s=T[0].replace(/ /g,'');let j=l.indexOf(s);if(j<0)j=l.indexOf('+'+s);if(j>=0)return j;const n=x=>/∞/.test(x)?(/^-/.test(x)?-999:1e9):parseFloat(x)*(/k$/.test(x)?1000:1);let b=0;l.forEach((x,q)=>{if(Math.abs(n(x)-n(s))<Math.abs(n(l[b])-n(s)))b=q});return b}
+function home(){st.pop=[];st.main=M7.over(st);st.last=st.main;st.nav='nav';st.sel=null;st.navsel=false;msg='The overview screen shows eight channels at once.';mp=33}
+/* knobs next to the chosen one: the row that the eight encoders turn */
+function row(){const id=here(),it=st.sel!=null?spec[id].it[st.sel]:null;if(!it||it[5][0]!='v'||['104','134','150'].includes(id))return null;return{id,l:spec[id].it.map((o,j)=>[o,j]).filter(([o])=>o[5][0]=='v'&&Math.abs(o[1]-it[1])<9).sort((a,b)=>a[0][0]-b[0][0])}}
+function turn(n,d){const r=row();if(!r){msg='First press a knob on the screen. In the selected channel screen, the encoders do nothing: use the turn buttons.';mp=30;return}const L=r.l,w=r.id.startsWith('5')?800:648;let j;if(L.length>8){const two=L.slice(2*(n-1),2*n),c=two.find(([,x])=>x==st.sel);const odd=L.findIndex(([,x])=>x==st.sel)%2;j=two[odd]||two[0]}else j=L.find(([o])=>Math.floor((o[0]+o[2]/2)/(w/8))==n-1);if(!j){msg='No knob above this encoder.';return}act(r.id,j[1],d)}
+function key(k){mp=null;msg='';let m;if(k=='back'){if(!close()){if(st.nav!='nav'){st.nav='nav';msg='The normal strip is back.'}else msg='No window is open.'}else{msg='The window is closed.';mp=32}}
+ else if(k=='home')home();
+ else if(k=='turn+'||k=='turn-'){const id=here(),it=st.sel!=null?spec[id].it[st.sel]:null;if(it&&/^[vt]:/.test(it[5]))act(id,st.sel,k=='turn+'?1:-1);else{msg='First press a knob on the screen.';mp=30}}
+ else if(m=/^enc:(\d)([+-])$/.exec(k))turn(+m[1],m[2]=='+'?1:-1);
+ else if(m=/^sel:(.+)$/.exec(k)){sel(cid(m[1]));mp=22}
+ else if(k=='cv'){if(st.pop.length)st.pop=[];st.main=M7.view(st);st.last=st.main;st.sel=null;st.navsel=false;msg='The selected channel screen shows nearly all settings of '+cap()+'.';mp=33}
+ else if(m=/^nk:(\w+)$/.exec(k)){const t=m[1],w={in:['CH',+t.slice(2)||1],mi:['MIX',+t.slice(3)||1]};st.pop=[];if(/^in/.test(t)){st.ch={k:'in',n:Math.min(LIM().in,+t.slice(2))};open('032');msg='The Centralogic section and the screen now show CH '+t.slice(2)+' to '+(+t.slice(2)+7)+'. This copy keeps the picture of CH 1 to 8.'}else if(/^mix/.test(t)){st.ch={k:'mix',n:+t.slice(3)};open('142');msg='The screen now shows MIX '+t.slice(3)+' to '+(+t.slice(3)+7)+'.'+(t!='mix1'?' This copy keeps the picture of MIX 1 to 8.':'')}else msg={st:'The Centralogic section now has the ST IN channels.',mt:'The Centralogic section now has MATRIX 1 to 8.',sm:'The Centralogic section now has STEREO and MONO.',dca:'The Centralogic section now has the DCA groups. The screen keeps the channels that it showed.'}[t];mp=23}
+ else if(m=/^scene:(\w+)$/.exec(k)){if(m[1]=='store')open('264',1);else if(m[1]=='recall')open('271',1);else{open('272');msg='The SCENE MEMORY keys choose the scene number.'}mp=22}
+ else if(m=/^pop:(\w+)$/.exec(k))open(m[1],1);
+ else if(m=/^cue:(.+)$/.exec(k)){st.cue=st.cue==m[1]?null:m[1];msg=st.cue?'You now hear this channel. The user field in the strip shows what kind of signal it is.':'CUE is off.';mp=[33,157]}
+ else if(m=/^udk:(\d+)$/.exec(k)){open('274',1);msg='Key '+m[1]+' does what you choose here.';mp=[22,216]}
+ else if(m=/^say:(\d+):(.+)$/.exec(k)){msg=m[2];mp=+m[1]}
+ else if(m=/^go:(\w+)$/.exec(k))open(m[1],1);
+ draw()}
+const KG=[['SELECTED CHANNEL and NAVIGATION KEYS',[['Selected channel screen','cv'],['IN 1-8','nk:in1'],['IN 9-16','nk:in9'],['IN 17-24','nk:in17'],['IN 25-32','nk:in25'],['MIX 1-8','nk:mix1'],['MIX 9-16','nk:mix9'],['ST IN','nk:st'],['MATRIX','nk:mt'],['DCA','nk:dca']]],['SEL of a channel (examples)',[['CH 1','sel:in1'],['CH 2','sel:in2'],['CH 3','sel:in3'],['MIX 1','sel:mix1'],['MIX 2','sel:mix2'],['MATRIX 1','sel:mt1'],['STEREO L','sel:st1'],['MONO','sel:st3']]],['SCENE MEMORY',[['STORE','scene:store'],['RECALL','scene:recall'],['▲ or ▼','scene:up']]]];
+$('enc').innerHTML=Array.from({length:8},(_,i)=>`<div><button data-k="enc:${i+1}-" aria-label="Encoder ${i+1} left">↺</button><button data-k="enc:${i+1}+" aria-label="Encoder ${i+1} right">↻</button></div>`).join('');
+$('keys').innerHTML=KG.map(([n,b])=>`<div class="g"><span>${n}</span><div class="m">${b.map(([t,k])=>`<button data-k="${k}">${t}</button>`).join('')}</div></div>`).join('');
+const list=()=>{$('pick').innerHTML=Object.entries(G).map(([g,n])=>`<optgroup label="${n}">${Object.entries(spec).filter(([i,s])=>s.g==g&&fit(i)==i).sort((a,b)=>a[1].p[0]-b[1].p[0]||(a[0]<b[0]?-1:1)).map(([i,s])=>`<option value="${i}">${esc(s.n)}</option>`).join('')}</optgroup>`).join('')};
+function info(){const id=here(),s=spec[id],it=st.sel!=null?s.it[st.sel]:null;$('info').innerHTML=(it?`<b>${esc(it[4])}</b><p>${esc(M7.say[it[7]])}</p>`:`<b>${esc(s.n)}</b><p>${esc(s.w)}</p>`)+(msg?`<p class="w">${esc(msg)}</p>`:'')+(it&&!it[5]?'<small>This copy only explains this part.</small>':'')+`<small>Manual: ${pages(it&&it[6]?it[6]:s.p)}${mp&&String(mp)!=String(it&&it[6]?it[6]:s.p)?', '+pages(mp):''}</small>`}
+let sig='';function draw(){M7.draw($('c').getContext('2d'),1600,1200,st);info();const t=here();$('pick').value=t;$('c').setAttribute('aria-label','Touchscreen: '+spec[t].n);if(sig!=t){sig=t;$('li').innerHTML=spec[t].it.map((i,j)=>`<button data-i="${j}">${esc(i[4])}</button>`).join('')}
+ for(const b of document.querySelectorAll('[data-k^="sel:"]'))b.setAttribute('aria-pressed',b.dataset.k=='sel:'+st.ch.k+st.ch.n);
+ parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+4,state:JSON.parse(JSON.stringify(st))}},'*')}
+$('c').addEventListener('click',e=>{const r=$('c').getBoundingClientRect(),X=(e.clientX-r.left)/r.width*800,Y=(e.clientY-r.top)/r.height*600;mp=null;const[id,b]=M7.hit(st,X,Y);if(b>=0)act(id,b,0);else{st.sel=null;st.navsel=false;msg=''}draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-i]');if(!b)return;if(b.dataset.i!=null){mp=null;msg='';act(here(),+b.dataset.i,0);draw()}else key(b.dataset.k)});
+$('pick').onchange=e=>{mp=null;open(e.target.value,1);draw()};
+document.addEventListener('keydown',e=>{if(document.activeElement!=$('w'))return;const k={ArrowUp:'turn+',ArrowDown:'turn-',Escape:'back'}[e.key];if(k){e.preventDefault();key(k)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act){const m=/^model-(\w+)$/.exec(g.act);if(m){const s=top();st=M7.start(MD.includes(m[1])?m[1]:'m48');list();sig='';open(s,1);msg='';draw()}else key(g.act)}if(g.go){mp=null;const at=g.go.split('/');g.go=at[0];open(g.go,1);if(at[1]!=null&&spec[here()].it[+at[1]])st.sel=+at[1];draw()}});
+addEventListener('resize',draw);list();draw();if(document.fonts)Promise.all(['500','600'].map(w=>document.fonts.load(w+' 20px "Barlow Semi Condensed"'))).then(draw,()=>{});
+}
+</script></body></html>

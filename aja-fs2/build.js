@@ -8,7 +8,7 @@ const build=k=>{
  const fx=X=>(X-999.85)*.24497,fy=Y=>(100.7-Y)*.2455,a=X=>X*.51,b=X=>1020+X*.51,ya=Y=>Y*.51,yb=Y=>Y*.51-207.5,rx=X=>(X-998.5)*.22261,ry=Y=>(118.2-Y)*.226,c=X=>X/2,d=X=>1000+X/2,yd=Y=>(Y-470)/2;
  // ---- case
  put(root,rb(W,H,D-6,.8,top,.3),0,0,-D/2);
- const ear=q=>{const x0=-W/2,x1=-241.3,w=x0-x1,cx=(x0+x1)/2,hx=fx(51.5),g=P.holed(P.rr(w,H-.4,3.2),[P.rr(9.2,6,2.95,hx-cx,fy(35.2)),P.rr(9.2,6,2.95,hx-cx,fy(165.8))],3,grey,.35),h=k.group(root,0,0,u(D/2-3));if(q>0)h.scale.x=-1;put(h,g,cx,0,0);part('ears',h,{zoom:6,at:[u(q*(241.3-w/2)),0,u(D/2)]})};ear(-1);ear(1);
+ const ear=q=>{const x0=-W/2,x1=-241.3,w=x0-x1,cx=(x0+x1)/2,hx=fx(51.5),g=P.holed(P.rr(w,H-.4,3.2),[P.rr(9.2,6,2.95,hx-cx,fy(35.2)),P.rr(9.2,6,2.95,hx-cx,fy(165.8))],3,grey,.35),h=k.group(root,0,0,u(D/2-3));if(q>0)h.scale.x=-1;put(h,g,cx,0,0);part('ears',h,{zoom:6,at:[-u(241.3-w/2),0,u(3)]})};ear(-1);ear(1);
  put(root,rb(W-.6,H-.2,5.5,.7,grey,.45),0,0,D/2-5.5);put(root,bx(W-2,H-3,2.6,HOLE),0,0,D/2-4.8);
  const F=k.face(root,'left',0,0,u(D/2)),R=k.face(root,'right',0,0,u(-D/2-1)),fp=(id,g,X,Y,z=0,q)=>part(id,put(F,g,fx(X),fy(Y),z),q),con=(id,g,X,Y,q)=>part(id,put(R,g,rx(X),ry(Y),0),q);
  const lab=(t,X,Y,h=1.9,q={})=>put(F,TX(t,{h,color:INK,w:600,...q}),fx(X),fy(Y),.12),tag=(t,X,Y,h=2,q={})=>put(R,TX(t,{h,color:INK,...q}),rx(X),ry(Y),.14);

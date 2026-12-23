@@ -1,6 +1,6 @@
 /* Lists beside the working menu copy, and the menu on the screen of the 3D model. Uses HLM_MENU. */
 {
-const M=HLM_MENU,clean=n=>n.replace(/^\d+\.\s*/,'').replace(/[→□]/g,'').replace(/ ?:$/,'').trim();
+const M=HLM_MENU,clean=n=>n.replace(/^(\d+\.\s*|>(?=[A-Z]))/,'').replace(/[→□]/g,'').replace(/ ?:$/,'').trim();
 const item=k=>([n,l,v,o,w,p,x],i)=>({n:l?clean(n):n,what:w,opts:o&&o.length?(o.length>24?`${o[0]} to ${o[o.length-1]}`:o.join(', '))+(v&&v[0]!='@'&&!/[*□]/.test(v)?`. Start value: ${v}`:''):'',p:[p||(M.pages[k]||M.sub[k]).p],go:k+':'+i});
 const list=(k,g,n,what)=>({n,p:g.p2||[g.p],what:what||'',items:g.r.map(item(k)).filter((x,i)=>g.r[i][3]!==0)});
 window.HLM_TABS=()=>[...M.left.map(k=>list(k,M.pages[k],M.pages[k].n,M.pages[k].w)),...Object.entries(M.sub).map(([k,g])=>list(k,g,g.n,g.w))];

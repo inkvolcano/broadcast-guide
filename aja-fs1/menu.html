@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AJA FS1 front panel</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--red:light-dark(#d3121f,#ff5a5f);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#474e5a;border-radius:8px;padding:14px;display:grid;gap:12px}
+canvas{display:block;width:100%;height:auto;border-radius:5px;background:#000}
+.panel{display:grid;gap:12px}.kn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g{display:grid;gap:6px}.g>b{font:600 14px/1.2 Barlow,system-ui,sans-serif;color:#c4cbd6;text-align:center}.r{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.v .r{grid-template-columns:repeat(5,minmax(0,1fr))}
+.leds{display:flex;flex-wrap:wrap;gap:6px 16px;color:#dfe4ea;font-weight:600;font-size:14px;justify-content:center}i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#15181c;border:1px solid #6b7480;margin-right:6px}i.b{background:#4bb8ff;border-color:#cfeaff}i.r{display:inline-block;background:#ff2e2e;border-color:#ffc4c4}i.g{background:#35d65a;border-color:#c9f7d3}i.a{background:#ffb020;border-color:#ffe6b8}
+#dev button{background:#c3c8cd;color:#15181b;font-size:14px;padding:4px 2px}#dev button.on{background:#fff;box-shadow:0 0 0 2px #fff,0 0 14px #dff1ff}#dev .kn button{background:#23272d;color:#eef1f2}#dev button i{display:block;margin:5px auto 0}
+.lt{display:flex;flex-wrap:wrap;gap:6px 18px;color:#e6e8e6;font-weight:600;font-size:14px;justify-content:center}
+@media(max-width:560px){.v button{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;padding-left:0;padding-right:0}.v .r{gap:4px}#dev{padding:10px}.cs{grid-template-columns:1fr}#dev button{font-size:13px}#dev .v button{font-size:11px}}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:5px;cursor:pointer;touch-action:manipulation;padding:4px;color:#eef1f2;background:#34393d;user-select:none;-webkit-user-select:none}
+button.g{background:#c9cdcf;color:#16191b}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:66px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{background:none;border:2px solid var(--ink);color:var(--ink);padding:0 12px}.row button.sel{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+.kk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#dev .kk button.w{background:var(--c,#c3c8cd)}
+</style></head><body><div id="w">
+<div id="dev"><canvas id="lcd" width="1280" height="338" role="img" aria-label="Display"></canvas><div class="panel" id="p"></div></div>
+<div id="say" aria-live="polite"></div>
+<div class="row" id="med" role="group" aria-label="Cables and special presses"></div>
+<h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
+</div>
+<script src="menus.js"></script><script src="sim.js"></script><script src="tasks.js"></script>
+<script>{
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const S=new Fs1Sim,$=i=>document.getElementById(i),g=$('lcd').getContext('2d'),bt=(k,t,a)=>`<button data-k="${k}"${a?` aria-label="${a}"`:''}>${t}</button>`;
+$('p').innerHTML=`<div class="kk">${bt('remote','Remote')}${bt('sel+','Select ▲','Select up')}${bt('adj+','Adjust ▲','Adjust up')}${bt('status','Status')}${bt('sel-','Select ▼','Select down')}${bt('adj-','Adjust ▼','Adjust down')}</div><div class="leds">${[['HD In','HDIN'],['SD In','SDIN'],['HD Out','HDOUT'],['SD Out','SDOUT'],['Aux','AUX'],['Proc Amp','PROC'],['LAN','LAN'],['Ref','REF'],['Power 1','PS1'],['Power 2','PS2'],['Identify','ID'],['Alarm','ALARM']].map(([n,l])=>`<span><i data-l="${l}"></i>${n}</span>`).join('')}</div>`;
+const T=$('task');T.innerHTML=F1_TASKS.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
+let task,done=0,last='',seen='';
+const steps=()=>{$('steps').innerHTML=task.s.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.s.length?'<li class="done">Done. Pick another task above.</li>':'')};
+function start(i){task=F1_TASKS[i];done=0;S.ev={};steps()}
+function act(a){const [k,v]=a.split(':');if(k=='both')S.both(v);else if(k=='cable')S.cable(v);else S.press(a);update()}
+const CAB={ps1:'power cord 1',ps2:'power cord 2',sdi1:'SDI 1 picture',cv:'Composite picture',ref:'reference'};
+function extra(){const h=`<button data-m="both:adj">Press both Adjust</button><button data-m="both:sel">Press both Select</button>`+Object.keys(CAB).map(k=>`<button data-m="cable:${k}" class="${S.sig[k]?'sel':''}">${S.sig[k]?'Remove':'Connect'} ${CAB[k]}</button>`).join('')+[1,2].map(i=>`<button data-m="cable:gpi${i}" class="${S.sig['gpi'+i]?'sel':''}">${S.sig['gpi'+i]?'Open':'Close'} contact ${i}</button>`).join('')+`<button data-m="cable:ident" class="${S.ident?'sel':''}">Identify on the web page</button><button data-m="cable:wait">Wait 60 minutes</button>`;if(h!=seen){const f=[...$('med').children].indexOf(document.activeElement);$('med').innerHTML=h;seen=h;if(f>=0)$('med').children[f].focus()}}
+function post(){const c={};for(const k in S)if(!['ev','pre','say','mem'].includes(k))c[k]=S[k];parent.postMessage({sim:{state:JSON.parse(JSON.stringify(c)),h:$('w').offsetHeight+30}},'*')}
+function update(){S.draw(g);const L=S.lights();for(const k of ['remote','status'])document.querySelector(`[data-k="${k}"]`).style.background=L[k]||'';document.querySelectorAll('[data-l]').forEach(e=>e.className=L.led[e.dataset.l]?'b':'');if(S.say!=last){last=S.say;$('say').textContent=last}extra();while(done<task.s.length&&task.s[done][1](S)){done++;steps()}post()}
+let held=0,tm=0,rp=0;const stop=()=>{clearTimeout(tm);clearInterval(rp)};
+$('dev').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]')?.dataset.k;held=0;stop();if(!/^(sel|adj)/.test(k||''))return;let n=0;tm=setTimeout(()=>{held=1;rp=setInterval(()=>{const r=++n>25&&k[0]=='a'&&S.now()?.r?5:1;for(let i=0;i<r;i++)S.press(k);update()},90)},450)});
+for(const n of ['pointerup','pointercancel','pointerleave'])$('dev').addEventListener(n,stop);$('dev').addEventListener('contextmenu',e=>e.preventDefault());
+$('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(held){held=0;return}act(b.dataset.k)});
+$('med').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m)act(m)});
+addEventListener('keydown',e=>{if(e.target==T)return;const k={ArrowLeft:'adj-',ArrowRight:'adj+',ArrowUp:'sel+',ArrowDown:'sel-'}[e.key];if(k){e.preventDefault();act(k)}});
+T.onchange=()=>{start(+T.value);update()};
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update()}if(m.act)act(m.act)});
+start(0);update();document.fonts?.ready.then(update);
+let p=performance.now(),still=0;setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const live=S.moving();S.tick(dt);if(document.hidden)return;if(live||still<2){still=live?0:still+1;update()}},120);
+new ResizeObserver(post).observe($('w'));
+}</script></body></html>

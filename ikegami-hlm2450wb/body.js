@@ -12,7 +12,7 @@ window.HLM_BODY=k=>{const t=HLM_KIT(k,{W:562,H:398,q:1/40}),O=HLM_OLD(t),{M,F,R,
  t.acin(120.5,308,D,[0,-23],[24,29,22],-Math.PI/2);t.r(phil(2.6,M.SC,1),97.5,297.5,D);t.mark(89,297.5,D+.05);O.mainsw(161,313.5,D);t.r(phil(2.6,M.SC,1),177.8,315.5,D);t.mark(185.5,315.5,D+.05,-1);
  /* cover of the option slot */
  {const g=G();g.add(rb(124,103.5,1.5,1.4,'#15171a',.006));for(const [x,y] of [[354.5,87.5],[412.5,87.5],[471,87.5],[354.5,122.5],[471,136],[354.5,185],[471,185]])put(g,phil(2.8,M.SC,1),x-411.5,136-y,1.5);t.r(g,411.5,136,D);part('option',g,330,{at:[0,0,1.6*q]})}t.r(phil(2.8,M.SC,1),346.5,120.5,D);
- O.field(385.6,190.3,D);for(const [x,a,b] of [[81,260,338],[481,91,166],[481,260,338]])t.bar(x,a,b,D-1,119.3);
+ O.field(385.6,190.3,D);for(const [x,a,b] of [[81,260,338],[481,91,166],[481,260,338]])t.bar(x,a,b,D-1,116.3);
  t.thread([[231,149],[331,149],[231,249],[331,249]],D+.03,1.9,'vesa',420);
  for(const [s,g] of [['front',-1],['rear',1]]){const f=k.face(null,s,g*281*q,0,0),z=d=>g*d*q,c=k.face(null,s,g*214*q,0,0),pl=(o,d,y,z0=0)=>k.put(f,o,z(d),Y(y),z0*q),pc=(o,d,y,z0=0)=>k.put(c,o,z(d),Y(y),z0*q);
   for(const y of [48,198,348])pl(cy(1.2,.1,M.HOLE),47.5,y);for(const y of [135.5,335]){const o=G();o.add(t.ring(4,2,.2,'#2b2e31'));o.add(cy(2,.1,M.HOLE));pc(o,72.3,y);if(y<200)part('side',o,330)}

@@ -1,0 +1,3 @@
+/* Manual pages of the Insta360 GPS Smart Remote: it is explained in the online manuals of the cameras it works with. */
+const SRP=(()=>{const B='https://onlinemanual.insta360.com/',L={use:['ONE X online manual: GPS Smart Remote Tutorial','onex/en-us/camera/remote'],r:['ONE R tutorial: Connecting to GPS Remote Control','oner_new_user/en-us/basic/connection/remote'],x3:['X3 online manual: Connect to GPS Remote Control','x3/en-us/camera/connect/gpsremote'],stats:['X3 online manual: Using GPS Smart Remote to Add Stats Dashboard','x3/en-us/camera/stats/usingremote']};
+return {L,url:p=>B+(L[p]||L.use)[1],label:p=>(L[p]||[p])[0]}})();
