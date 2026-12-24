@@ -289,5 +289,5 @@ window.PX270_BUILD=(k,opt={})=>{const P23=!!opt.p23;
  {const n=[-.97,-.22,.05];k.part('recf',at(G([k.ring(6.6,5.2,1,PLATE)],[k.cyl(4.9,1.6,REDB)]),[105.6,10,-54],[-.95,0,-.3]),{n:[-1,-.75,-.3],zoom:7});k.part('awb',at(G([k.ring(5.4,4.4,1,PLATE)],[k.cyl(4.2,1.7,BTN)]),[109.2,10.4,26],n),{n:[-1,-.75,.3],zoom:7});at(tx('AWB',1.7),[107.4,18.4,26],[-1,0,.05]);for(const z of [-5,8])at(G([k.ring(2,1.4,.2,PLATE)],[screw(1.4,SIL,.2)]),[109,11,z],n)}
 
  /* ================= underside ================= */
- {const dn=(o,x,z,y=0)=>at(o,[x,y,z],DN,[0,0,1]);dn(rb(60,30,.7,3,PLATE,.2),184,0);const hole=(r,x)=>dn(G([k.ring(r+1.6,r,.6,SIL)],[k.ring(r,r-.5,.3,STEEL)],[k.cyl(r-.4,.12,DEEP)]),x,0,-.7),g=G();M.add(g);for(const [r,x] of [[4.7,170],[3.1,183],[3.1,196]])g.add(hole(r,x));k.part('tripod',g,{n:[0,-1,.3],zoom:7});for(const [x,z] of [[122,30],[122,-40],[306,30],[300,-66]])dn(rb(16,6,1,2.6,RUB,.4),x,z,x>290&&z<0?1.6:0)}
+ {const dn=(o,x,z,y=0)=>at(o,[x,y,z],DN,[0,0,1]);const hole=(r,x)=>dn(G([k.ring(r+1.6,r,.6,SIL)],[k.ring(r,r-.5,.3,STEEL)],[k.cyl(r-.4,.12,DEEP)]),x,0,-.7),g=G();M.add(g);for(const [r,x] of [[4.7,170],[3.1,183],[3.1,196]])g.add(hole(r,x));k.part('tripod',g,{n:[0,-1,.3],zoom:7});/* the manual shows only the holes of this side */dn(k.text('Not confirmed: the manual\ndoes not show the rest',{h:4,color:'#e9eceb'}),250,0,-.6)}
  return M};

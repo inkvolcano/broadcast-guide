@@ -115,6 +115,6 @@ xin('2/4',2,2,4),lm('2/4',2),pw('2/4',2),
 {id:'lens',n:'LENS connector',label:'LENS',g:'grip',what:'For the cable of the lens. The camera then controls the aperture and knows the zoom.',spec:[['Type','12-pin'],['Current','at most 0.4 A'],TOT],p:[16,31,225]},
 strap('strap1','Strap fitting, grip side','grip'),
 // ---------- underside
-{id:'tripod',n:'Tripod mount',label:NL,g:'bottom',what:'Slides onto the tripod adaptor SHAN-TM700, which is sold separately.',use:'Slide the camera forward until you hear a click.',p:[16,39]}
+{id:'tripod',n:'Tripod mount',label:NL,g:'bottom',est:'The manual does not show this side, so the model leaves it plain.',what:'Slides onto the tripod adaptor SHAN-TM700, which is sold separately.',use:'Slide the camera forward until you hear a click.',p:[16,39]}
 ];
 }

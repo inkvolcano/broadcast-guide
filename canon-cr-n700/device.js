@@ -36,7 +36,7 @@ Guide({title:'Canon CR-N700',maker:'Canon',example:'lower gain',
   'Clip playback has no picture here. The manual explains more playback buttons than the practice page copies.',
   'The practice page shows a grid in degrees where the camera shows its picture. Effects on the picture, such as gain or white balance, are explained but not imitated.',
   'The size of one step for the arrow, T and W buttons is not in the manual. The steps in the practice page are our own, and it says so.',
-  'The tally buttons under the practice page are not part of the real page. They only show the lamp colours.'],
+  'The tally buttons shown with the tally lamp are not part of the camera. They only show the lamp colours.'],
  modelNote:'The camera is built from the maker\'s dimension drawing: 200 mm wide, 269 mm high and 208 mm deep. Front, side, top and rear were compared with that drawing.',
  build:window.CRN700_BUILD
 });}

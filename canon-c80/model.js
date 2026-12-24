@@ -126,7 +126,7 @@ const rnd=(p,x,y,z,r,s,o={})=>{const g=G(p,x,y,z);g.add(ring(r+1.3,r+.15,.8,o.ri
  const e=snap([43.3,47.3,40],[0,0,-1],[0,1,0],.1);e.add(rb(7,7,.2,.8,k.mat('#a80805',{roughness:.45}),.05));put(e,txt('C',4.5),0,0,.24);const e2=snap([34.5,50.2,40],[0,0,-1],[.35,1,0],.12);e2.add(txt('EOS',3));
  /* power and tally lamp: a curved strip on the shoulder */
  const lm=new T.MeshBasicMaterial({color:'#6b7073',toneMapped:false}),q=[[10.3,40.7,1.1],[11.5,41.8,1.5],[13,42.7,1.6],[15,43.3,1.6],[17,43.5,1.6],[18.6,43.5,1.6],[19.4,43.4,.7]].map(([u,y,h])=>[y+h,y-h].map(v=>{const g=snap([85,v+6,-u],[-1,-.25,0]);return [g.position.x/S,g.position.y/S,g.position.z/S]})),sg=new T.Group,l=loft(q.map(([a,b])=>[[a[0]-1,a[1],a[2]],[a[0]+.45,a[1]+.1,a[2]+.2],[b[0]+.55,b[1]-.1,b[2]+.2],[b[0]-1,b[1],b[2]]]),blk,{crease:60});l.material=lm;l.userData.ink=1;sg.add(l);cam.add(sg);pt('lamp',sg,{zoom:5.5,n:[1,.35,.6],at:[58*S,43*S,-15*S]});
- S1.push(s=>lm.color.set(s.led=='red'?'#ff2a1c':s.led=='green'?'#2ee05c':'#6b7073'))}
+ S1.push(s=>{const [l,q]=(s.tl||'On|Power/Media/Tally In (PGM)').split('|'),red=s.rec&&q!='Tally In (PGM)'||s.tally=='PGM'&&q!='REC';lm.color.set(s.pw==null||!s.pw||l=='Off'?'#6b7073':red?'#ff2a1c':/^Power/.test(q)?'#2ee05c':'#6b7073')})}
 
 /* ================= grip: REC, front dial, buttons on top ================= */
 {const top=(id,g,o)=>pt(id,g,o||{zoom:5});
@@ -139,7 +139,7 @@ const rnd=(p,x,y,z,r,s,o={})=>{const g=G(p,x,y,z);g.add(ring(r+1.3,r+.15,.8,o.ri
  const ss=dn(71.5,32,-.1);ss.add(rnd(ss,0,0,0,3.9,''));top('slotsel',ss);dn(71.3,24.8,.3).add(txt('SLOT SELECT',1.7));
  for(const [w0,s] of [[69,'A'],[74.2,'B']]){const b=dn(w0-0,38.7,.15);b.add(rb(2.1,2,.05,.3,k.mat('#dfe3e2'),0));put(b,txt(s,1.4,{color:'#141517'}),0,0,.09)}
  const al=new T.Group;cam.add(al);const lm={A:new T.MeshBasicMaterial({color:'#3a3d3f',toneMapped:false}),B:new T.MeshBasicMaterial({color:'#3a3d3f',toneMapped:false})};for(const [w0,s] of [[69,'A'],[74.2,'B']]){const b=dn(w0,41.8,.1);const q=rb(3.2,1.8,.3,.9,dk,.05);q.material=lm[s];q.userData.ink=1;b.add(q);al.attach(b)}pt('access',al,{zoom:4.5,n:[0,1,-.3],at:[-71.5*S,58*S,-41*S]});
- S1.push(s=>{for(const q of ['A','B'])lm[q].color.set(s.pw===false?'#3a3d3f':s.rec&&(s.slot||'A')==q?'#ff2a1c':'#2ee05c')});
+ S1.push(s=>{for(const q of ['A','B'])lm[q].color.set(!s.pw||s.led=='Off'?'#3a3d3f':s.rec&&(s.slot||'A')==q?'#ff2a1c':'#2ee05c')});
  scr(dn(78.7,34.5,0),0,0,0,1.7,bd2)}
 
 /* ================= rear unit ================= */

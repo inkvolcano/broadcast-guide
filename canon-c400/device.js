@@ -348,8 +348,7 @@ Guide({title:"Canon EOS C400",maker:"Canon",example:"set the white balance with 
  "The manual does not say exactly which signs stay on the screen at DISP level 2, and it gives no full list of the shutter speeds and aperture steps. The practice screen uses only values that the manual names.",
  "Focal length, minutes left on the card and battery time depend on the lens, card and battery. The practice screen shows --- for them.",
  "The manual does not say how the sound switches stand in a new camera. The practice copy starts with both inputs at LINE and both channels at A.",
- "The picture in the practice screen is our own test picture. Effects on the picture, such as gain or colour, are not imitated.",
- "The tally buttons under the practice screen are not part of the camera. They stand for a tally signal from outside."
+ "The picture in the practice screen is our own test picture. Effects on the picture, such as gain or colour, are not imitated."
 ],
  modelNote:"The camera is built from the maker’s dimension drawings: the body is 142 mm wide, 135 mm high and 135 mm deep. Buttons, labels and connectors were compared with product photos.",
  build:window.C400_BUILD

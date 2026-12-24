@@ -1,6 +1,7 @@
 /* Ross Ultrix FR12 router. Everything is drawn in millimetres and scaled by S: 1 unit = 60 mm.
    Size: 21 in high, 15.91 in deep (Installation Guide, page 57); body 17.5 in wide (brochure), 18.9 in over the rack ears.
    Rear positions: measured from the vector drawing in Figure 3 (page 17). That drawing squeezes the height, so heights are stretched to the published size.
+   Middle column of the rear: page 25 of the HyperMax Configuration Guide v11.0, the larger drawing.
    Front positions: measured from the maker's square-on product photo. */
 const U12={S:1/60,W:444.5,H:533.4,D:404.1,BW:415.4,BH:22.2,base:459.4,
  X:p=>(p-129.5)*1.2192,Y:p=>44+(p-120.5)*.8773,                                  /* points in the drawing to mm from the top left */
@@ -24,7 +25,7 @@ function u12Build(k){
  const earthInk=(g,x,y,c)=>{g.strokeStyle=c;g.lineWidth=.32;g.beginPath();g.arc(x,y,2.1,0,7);g.moveTo(x,y-1.4);g.lineTo(x,y+.2);for(const [w,d] of [[1.4,.2],[1,.7],[.5,1.2]]){g.moveTo(x-w,y+d);g.lineTo(x+w,y+d)}g.stroke()};
 
  /* ---- connectors, all seen from the front, back at z=0 ---- */
- const bnc=(r=3.68)=>{const g=new T.Group;g.add(k.cyl(r,1.6,MET,{seg:24}));g.add(k.cyl(r*.86,9,MET,{seg:24}));k.put(g,k.cyl(r*.58,.12,HOLE,{seg:20}),0,0,8.95);k.put(g,k.ring(r*.4,r*.24,.5,WHT),0,0,8.9);k.put(g,k.cyl(r*.15,1,GOLD,{seg:8}),0,0,8.6);for(const s of [-1,1])k.put(g,k.box(.7,1.1,1.2,MET),0,s*(r*.86+.45),6.4);return g};
+ const bnc=(r=3.68,MT=MET)=>{const g=new T.Group;g.add(k.cyl(r,1.6,MT,{seg:24}));g.add(k.cyl(r*.86,9,MT,{seg:24}));k.put(g,k.cyl(r*.58,.12,HOLE,{seg:20}),0,0,8.95);k.put(g,k.ring(r*.4,r*.24,.5,WHT),0,0,8.9);k.put(g,k.cyl(r*.15,1,GOLD,{seg:8}),0,0,8.6);for(const s of [-1,1])k.put(g,k.box(.7,1.1,1.2,MT),0,s*(r*.86+.45),6.4);return g};
  const row=(xs,y,r)=>{const g=new T.Group;for(const x of xs)k.put(g,bnc(r),x,y,0);return fuse(g)};
  const rj=(rot)=>{const g=new T.Group;g.add(k.frame(13,11.6,1.6,.9,.5,MET));g.add(k.box(11.6,10.2,.3,HOLE));k.put(g,k.box(4.2,1.8,.4,'#2a2c2e'),0,-4.2,.1);for(let i=0;i<8;i++)k.put(g,k.box(.5,3,.3,GOLD),-3.6+i*1.02,2.2,.2);const l=[];for(const s of [-1,1]){const m=k.box(2.4,1.5,.5,'#2fbf4a');k.put(g,m,s*4.3,4,1.2);l.push(m)}if(rot)g.rotation.z=rot;g.userData.l=l;return g};
  const usbA=(v,c)=>{const g=new T.Group;g.add(k.frame(10.3,5.7,1.6,.55,.4,MET));g.add(k.box(9.4,4.8,.3,HOLE));k.put(g,k.box(8,1.4,1.2,c||'#e6e8e8'),0,.8,.7);if(v)g.rotation.z=Math.PI/2;return g};
@@ -36,6 +37,10 @@ function u12Build(k){
  const slotScr=()=>{const g=new T.Group;g.add(k.cyl(2.1,2.4,MET,{seg:24}));k.put(g,k.box(3.6,.5,.15,HOLE),0,0,2.36);return fuse(g)};
  const lamp=(r,c)=>{const g=new T.Group;g.add(k.ring(r+.45,r,.8,'#3b3f42'));g.add(k.cyl(r,.7,c));return g};
  const P=(i,g,o,x,y,z=1.2,opt={})=>k.part(i,k.put(g,o,x,y,z),opt);
+ const tab=(w=9)=>k.box(w,2.8,2.6,'#8f9496');                                     /* the grey grips on the small cards */
+ /* three-pin block, pins in a row */
+ const three=(w=11.9,h=9.2)=>{const g=new T.Group;g.add(k.frame(w,h,6,.4,.8,'#17191b'));g.add(k.box(w-1,h-1,.6,'#0c0d0e'));for(const x of [-1,0,1]){k.put(g,k.ring(1.45,1.1,1,'#2b2e30'),x*3.4,h*.12,.6);k.put(g,k.cyl(.62,5,GOLD,{seg:10}),x*3.4,h*.12,.6)}return fuse(g)};
+ const dip=n=>{const g=new T.Group,w=n*2.54+.2;g.add(k.box(w,5.2,2.6,'#15171a'));for(let i=0;i<n;i++){const x=(i-(n-1)/2)*2.54;k.put(g,k.box(1.5,3.9,.12,'#050606'),x,0,2.55);k.put(g,k.box(1.4,1.8,1,WHT),x,1,2.5)}return fuse(g)};
 
  /* ---- blades. They stand upright: x runs from the blade's lower end to its upper end, y from its left edge to its right edge ---- */
  const OUT=Array.from({length:16},(_,i)=>104.5+i*9.838),IN=Array.from({length:16},(_,i)=>263.2+i*9.846);
@@ -90,7 +95,7 @@ function u12Build(k){
 
 
  /* ---- chassis ---- */
- const zR=-U12.D/2,zF=U12.D/2,steel=k.mat('#0c0d0e',{metalness:0,roughness:.88}),PLT=k.mat('#54585a',{metalness:.3,roughness:.55});
+ const zR=-U12.D/2,zF=U12.D/2,steel=k.mat('#0c0d0e',{metalness:0,roughness:.88}),PLT=k.mat('#2a2c2e',{metalness:.3,roughness:.55});
  k.put(root,k.box(W,H,U12.D-22,steel),0,0,0);
  const hexes=(par,w,h,p,r,x,y,z,skip)=>{const n=[],rw=Math.floor((h-2*r)/(p*.866)),c=new T.CylinderGeometry(r,r,.3,6),cl=Math.floor((w-2*r)/p);c.rotateX(Math.PI/2);for(let i=0;i<=rw;i++)for(let j=0;j<=cl;j++){const a=(j-cl/2+(i%2?.25:-.25))*p,b=(i-rw/2)*p*.866;if(!skip||!skip(a,b))n.push([a,b])}const m=new T.InstancedMesh(c,k.mat(HOLE),n.length),q=new T.Matrix4;n.forEach(([a,b],i)=>m.setMatrixAt(i,q.makeTranslation(a,b,0)));const g=new T.Group;g.add(m);return k.put(par,g,x,y,z)};
  /* rack ears: ten slots a side, as in the photo */
@@ -105,25 +110,23 @@ function u12Build(k){
  k.part('rear-grille',hexes(R,W-6,42,6.4,2.7,0,mmY(22),.05),{at:[-110,0,1]});
  for(const x of [256.6,330.6])k.part('reserved',plate(U12.X(x),U12.X(x)+22.1,44,U12.base,SIL));
  const xP=U12.X(293),xC=U12.X(311.7),xE=U12.X(330.5);
- k.part('exhaust',hexes(R,xC-xP-2,28,6.4,2.7,(xP+xC)/2-W/2,mmY(59.5),.05),{at:[0,0,1]});hexes(R,xE-xC-2,54,6.4,2.7,(xC+xE)/2-W/2,mmY(73),.05);
- plate(xP,xC,U12.Y(155.5),U12.base,PLT);plate(xC,xE,U12.Y(186.3),U12.Y(322.2),PLT);plate(xC,xE,U12.Y(322.2),U12.Y(458.1),PLT);plate(xC,xE,U12.Y(458.1),U12.base,PLT);
- for(const y of [189.8,318.7,325.7,454.6,461.6,590.5])for(const x of [314.4,327.8])k.put(R,scr(1.2),X(x),Y(y),1.2);
- k.put(R,ink(W,H,(g,p)=>{const c='#141617',V=(t,x,y,z)=>{g.save();g.translate(U12.X(x),U12.Y(y));g.rotate(-Math.PI/2);p(t,0,0,z,c);g.restore()};
-  [[242.5,291.5],[314.9,364],[387.3,436.4],[459.6,508.6]].forEach(([a,b])=>{V('4',298.2,a,2.6);V('1',298.2,b,2.6)});
-  V('REF B',315.3,215.8,2.6);V('LOOP',314.4,234.2,2.4);V('TERM',328.7,234.2,2.4);V('A',317.3,239.8,2.4);V('B',317.3,228.6,2.4);V('REF A',315.3,252.3,2.6);V('SFP 2',314.8,277.6,2.6);V('SFP 1',314.8,294.6,2.6);
-  V('R-OUT',321.4,333.2,2.6);V('micro SD',314.8,353,2.6);V('ALARM',314.8,374.6,2.6);V('LTC',314.8,391.5,2.6);V('ENET 2',329,428.5,2.6);V('ENET 1',329,446.6,2.6);usbInk(g,U12.X(327.7),U12.Y(410),c,-Math.PI/2);
-  earthInk(g,U12.X(148.7),U12.Y(612),'#eceeee')},7.6),0,0,1.24);
- const at=(i,o,x,y,rot,z=1.2,opt)=>{if(rot)o.rotation.z=rot;return P(i,R,o,X(x),Y(y),z,opt)};
- [248.7,260.4,272.1,283.8,321.1,332.7,344.4,356.1,393.4,405.1,416.8,428.4,465.7,477.4,489.1,500.8].forEach(y=>at('psu',psu(),304.7,y,up));
- for(const y of [211.3,220.2])at('refb',bnc(3.68),323.2,y);for(const y of [247.8,256.7])at('refa',bnc(3.68),323.2,y);
- {const d=new T.Group;d.add(k.box(8.6,7.6,2.4,'#1a1c1d'));for(const s of [1,-1]){k.put(d,k.box(6.4,2.4,.2,'#050606'),0,s*1.9,1.2);k.put(d,k.box(2.6,2,1.2,WHT),1.7,s*1.9,1.5)}at('dip',d,321.9,233.6)}
- for(const y of [277.4,294.4])at('ctl-sfp',cage(14.6,11,1),322.3,y,up);
- {const g=new T.Group;g.add(k.cyl(4.2,.8,'#2a2c2e',{seg:24}));k.put(g,k.cyl(3.6,7,'#1b1c1e',{seg:24}),0,0,0);k.put(g,k.cyl(1.4,.1,HOLE,{seg:16}),0,0,7);at('rout',fuse(g),325.3,332.5)}
- {const g=new T.Group;g.add(k.box(2.6,9.4,.4,'#2a2c2e'));k.put(g,k.box(1.5,8.4,.2,HOLE),0,0,.25);at('sd',g,318.5,352.4)}
- const three=()=>{const g=new T.Group;g.add(k.box(9.5,14.8,2,WHT));for(const s of [-1,1])k.put(g,k.box(3.8,2,6,WHT),2.8,s*6.4,3);k.put(g,k.box(1.3,8,6,WHT),4.1,0,3);for(const y of [-4.8,0,4.8]){k.put(g,k.cyl(1.25,.3,HOLE,{seg:16}),-2.4,y,1);k.put(g,k.cyl(.5,6,GOLD,{seg:8}),-2.4,y,1)}return fuse(g)};
- at('alarm',three(),322.3,374);at('ltc',three(),322.3,391.3);at('usb',usbA(),318.6,409.4);
- for(const [i,y] of [['enet2',427.7],['enet1',445.6]]){const j=rj(up);at(i,j,318.7,y);j.userData.l.forEach(m=>k.part('enet-lamps',m,{at:[0,0,1]}))}
- {const s=new T.Group;s.add(k.cyl(3.4,.8,MET,{seg:24}));s.add(k.cyl(1.9,8,MET,{seg:16}));at('earth',fuse(s),148.7,620.9,0,0)}
+ const u=.128,ww=xE-xC,wh=xC-xP,stand=x=>{const g=k.group(R,x-W/2,mmY(U12.base),0);g.rotation.z=up;return g},pl=(g,a,b,h)=>k.put(g,k.rbox((b-a)*u-.4,h-.4,1.2,.3,PLT,.12),(a+b)/2*u,-h/2,0),c='#eceeee';
+ k.part('exhaust',hexes(R,wh-2,52,6.4,2.7,(xP+xC)/2-W/2,mmY(72),.05),{at:[0,0,1]});hexes(R,ww-2,30,6.4,2.7,(xC+xE)/2-W/2,mmY(61),.05);
+ /* middle column: positions measured in the larger frame drawing of the HyperMax Configuration Guide (page 25), which agrees with Ross's photo. x runs up, y to the right */
+ {const g=stand(xP);for(let m=0;m<4;m++){const o=m*710;pl(g,o,o+702,wh);k.put(g,scr(1.7),(o+33)*u,-6,1.2);[148,282,417,552].forEach(x=>P('psu',g,psu(),(o+x)*u,-7.9))}
+  k.put(g,ink(2840*u,wh,(q,p)=>{for(let m=0;m<4;m++)[1,2,3,4].forEach((n,i)=>p(n,(m*710+[148,282,417,552][i]-54)*u,4.1,2.7,c))},9),1420*u,-wh/2,1.24)}
+ {const g=stand(xC),A=(i,o,x,y,opt)=>P(i,g,o,(x-52)*u,-y,1.2,opt);pl(g,0,1041,ww);
+  pl(g,1052,2121,ww);pl(g,2129,2991,ww);
+  for(const x of [85,1048,1135,2129,2211,2997])k.put(g,scr(1.7),(x-52)*u,-5.4,1.2);for(const x of [1163,2112,2240,2983])k.put(g,tab(),(x-52)*u,-15.3,1.2);
+  k.put(g,ink(1939*u,ww,(r,p)=>{const V=(t,x,y,z=2.5)=>p(t,(x-1104)*u,y,z,c);V('ENET 1',1296,18.6);V('ENET 2',1456,18.6);usbInk(r,(1576-1104)*u,18.6,c);V('LTC',1664,5.4);V('ALARM',1773,5.4);V('micro SD',1890,5.2);V('R-OUT',2031,10.4);
+    V('SFP 1',2360,5.2);V('SFP 2',2494,5.2);V('REF A',2648,8);V('REF B',2855,8);V('A LOOP B',2751,6.6,2);V('TERM',2751,19,2);r.strokeStyle=c;r.lineWidth=.3;r.beginPath();for(const [a,b] of [[2628,2607],[2668,2687],[2835,2815],[2876,2894]]){r.moveTo((a-1104)*u,9.8);r.lineTo((b-1104)*u,12.4)}r.stroke()},9.4),(1052+1939/2)*u,-ww/2,1.24);
+  for(const [i,x] of [['enet1',1296],['enet2',1456]]){const j=rj();A(i,j,x,8.9);j.userData.l.forEach(m=>k.part('enet-lamps',m,{at:[0,0,1]}))}
+  A('usb',usbA(1),1571,9.4);A('ltc',three(11.9,9),1664,12.3);A('alarm',three(11.9,9),1773,12.3);
+  {const s=new T.Group;s.add(k.box(14.6,2.6,.4,'#17191b'));k.put(s,k.box(13,1.4,.2,HOLE),0,0,.25);A('sd',s,1891,8.6)}
+  A('rout',bnc(3.4,GOLD),2030,16.6);A('ctl-sfp',cage(13.6,10),2360,12.4);A('ctl-sfp',cage(13.6,10),2494,12.4);
+  for(const x of [2607,2687])A('refa',bnc(3.4,GOLD),x,17);for(const x of [2815,2894])A('refb',bnc(3.4,GOLD),x,17);A('dip',dip(2),2751,12.8)}
+ k.put(R,ink(60,40,g=>earthInk(g,10,10,'#eceeee'),7.6),U12.X(148.7)-W/2+20,H/2-U12.Y(612)-10,.05);
+ {const s=new T.Group;s.add(k.cyl(3.4,.8,MET,{seg:24}));s.add(k.cyl(1.9,8,MET,{seg:16}));P('earth',R,fuse(s),X(148.7),Y(620.9),0)}
  /* blades: the example in Figure 3 */
  U12.slots.forEach((p,i)=>{const n=i+1,x=U12.X(p),b=blade(R,n==6?'sfp':n==8?'ip':n==11?'ipx':'hdx',x);if(n==1){k.extra('modx',b,true);k.extra('modx',blade(R,'modx',x))}});
 

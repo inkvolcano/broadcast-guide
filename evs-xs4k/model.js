@@ -30,7 +30,7 @@ window.K4model=(k,model)=>{
   /* side handles: 54 deep, slot 26 x 209 mm */
   for(const s of [-1,1]){const D=54,p=[];const r=8;p.push([0,-HH],[D-r,-HH]);for(let i=1;i<=6;i++){const a=-90+i*15;p.push([D-r+Math.cos(a*Math.PI/180)*r,-HH+r+Math.sin(a*Math.PI/180)*r])}for(let i=0;i<=6;i++){const a=i*15;p.push([D-r+Math.cos(a*Math.PI/180)*r,HH-r+Math.sin(a*Math.PI/180)*r])}p.push([0,HH]);
    const sh=k.shape(p.map(q=>q.map(v=>v*u))),h=new T.Path,cx=(D-6.8-13)*u,R=13*u;h.absarc(cx,(HH-28-13)*u,R,0,Math.PI);h.absarc(cx,(-HH+30+13)*u,R,Math.PI,Math.PI*2);sh.holes.push(h);
-   const m=k.ext(sh,7.5*u,grey,.012);m.rotation.y=-Math.PI/2;const g=new T.Group;g.add(m);k.part('handles',k.put(F,g,(s<0?-216:223.5)*u,0,ZE*u),{zoom:12,az:s*30})}
+   const m=k.ext(sh,7.5*u,grey,.012);m.rotation.y=-Math.PI/2;const g=new T.Group;g.add(m);k.part('handles',k.put(F,g,(s<0?-216:223.5)*u,0,ZE*u),{zoom:12,az:s*.5})}
   /* door */
   const door=art(420,184,1680,(g,W,H)=>{const q=W/420,xs=model.s=='xs';g.fillStyle=xs?'#272727':'#0f1e34';g.fillRect(0,0,W,H);const X=mm=>(mm+210)*q,Y=mm=>(77.6-mm)*q;g.textBaseline='middle';g.textAlign='left';g.fillStyle='#e8eaec';g.font=`700 ${q*20}px "Barlow Semi Condensed",Arial`;g.fillText(xs?'XS':'XT',X(-184),Y(-79),q*29);g.strokeStyle='#22a6cc';g.lineWidth=q;g.beginPath();g.roundRect(X(-152.5),Y(-71.5),q*25,q*15,q*2.6);g.stroke();g.textAlign='center';g.font=`400 ${q*14}px "Barlow Semi Condensed",Arial`;g.fillText('4K',X(-140),Y(-79.6),q*19)},{roughness:.5,metalness:.2});
   const dg=new T.Group;k.put(dg,k.box(430*u,232*u,6*u,blue),0,10*u,-3.2*u);k.put(dg,door,0,(-14.4)*u,.02);k.part('door',k.put(F,dg,0,0,300*u),{zoom:15});

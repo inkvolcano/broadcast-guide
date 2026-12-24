@@ -82,7 +82,7 @@ Guide({title:'Datavideo HS-2850',maker:'Datavideo',intro:'Switcher in a carrying
   'Wipe patterns 7 and 8 are not shown in the manual. The practice panel shows a mix for them. The menu says Soft Edge 0 to 4 and the software says Border Width 1 to 5; in the practice panel this value sets both.',
   'Not said in the manual, so our choice in the practice panel: after CUT or AUTO TAKE the program and preset sources change places; the start sources of PIP and DSK; how large the sizes 1 to 33 are; the speed of the fades of PIP, DSK and FTB; what happens when you press LOGO 2 while CLOCK is on.',
   'Luma key: the manual says that the white or black parts are replaced, but not how you choose between the two. In the practice panel everything darker than the level becomes see-through.',
-  'The colours of the button lights come from photos and from the manual where it names them. For the other buttons they are our choice.',
+  'The colours of the button lights come from photos and from the manual where it names them. Buttons whose light colour is in neither of the two light up in plain gray in this guide.',
   'The two small buttons between LCD and INTERCOM and the page behind ZOOM are not explained in the manual.',
   'The manual gives no factory network address. Its example uses 192.168.0.101.','The still pictures, logos and connected cameras in the practice panel are stand-ins. Sound settings change no sound here.',
   'The programs SEConfig and SE Remote run on a Windows computer. Pages 24 to 54 describe them; they are not copied here.',

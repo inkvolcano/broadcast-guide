@@ -1,0 +1,3 @@
+/* Manual pages: Insta360 has them as web pages. p in device.js is a short name here. */
+const FKP=(()=>{const B='https://onlinemanual.insta360.com/4k/en-us/',L={guide:['Complete Guide to Insta360 4K Spherical Camera','https://faq.insta360.com/documents/Complete_Guide_to_Insta360_4K_Spherical_Camera'],use:['How to Use the Insta360 4K Camera','camera/howtouse4k'],app:['Insta360 4K App Tutorial','camera/apptutorial'],cal:['Calibrating the Insta360 4K Camera Manually','camera/calibrating'],faq:['FAQ','faq/faq'],player:['Insta360 Player (Chinese)','https://onlinemanual.insta360.com/4k/zh-cn/camera/player']};
+return {L,url:p=>{const u=(L[p]||L.use)[1];return u[0]=='h'?u:B+u},label:p=>(L[p]||[p])[0]}})();

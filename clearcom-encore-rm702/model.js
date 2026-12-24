@@ -23,7 +23,7 @@ function buildRM702(k,id){const im=id=='rm802';
  /* ---- front texts, placed as in the photos ---- */
  {const t=(s,x,y,h=2.35)=>txt(F,fp,s,x,y,h,W);t('Panel Mic',329,59);t('Headset',530,59);t('Panel Mic',705,56);t('Headset',714,151);t('Announce',856,137);t('Channel A',1161,38);t('Channel B',1650,38);t('Talk',1408,111);t('Call',1408,220);t('Program',1977,39);t('Level',1977,169);t('Speaker',2174,147);
   for(const c of [CA,CB]){t('Volume',c.v,111);t('Program',c.l+3,213);t('Level',c.l+3,233);t('Sidetone',c.s,213);t('Null',c.s,233)}
-  for(const [s,y] of [['On',86],['Off',119]])at(F,fp,2195,y,k.text(s,{h:m(2.35*1.2),w:700,color:W,align:'left'}),.06);if(im)[['2-Channel',192.3],['Remote Station',218.7],['RM-802-IM',245.6]].forEach(([s,y])=>at(F,fp,2876.7,y,k.text(s,{h:m(3.1*1.2),w:'italic 600',color:W,align:'right'}),.06));else at(F,fp,2819,238,k.text('RM-702',{h:m(3.3),w:700,color:W,align:'right'}),.06);
+  for(const [s,y] of [['On',86],['Off',119]])at(F,fp,2195,y,k.text(s,{h:m(2.35*1.2),w:700,color:W,align:'left'}),.06);if(im)[['2-Channel',192.3,18.6],['Remote Station',218.7,27.5],['RM-802-IM',245.6,20.5]].forEach(([s,y,w])=>{const o=k.text(s,{h:m(3.6),w:'italic 600',color:W,align:'right'}),q=w*U/o.geometry.parameters.width;o.scale.x=Math.min(1,q);at(F,fp,2876.7,y,o,.06)});else at(F,fp,2819,238,k.text('RM-702',{h:m(3.3),w:700,color:W,align:'right'}),.06);
   for(const [a,b,c,d] of [[962,1385,1085,1262],[1435,1858,1556,1735]]){line(F,fp,a,40,c,40,W);line(F,fp,d,40,b,40,W);line(F,fp,a,40,a,60,W);line(F,fp,b,40,b,60,W)}}
  const Z=[0,0,1],P=(id,o,z=5,x={})=>k.part(id,o,{n:Z,zoom:z,...x});
 

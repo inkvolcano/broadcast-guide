@@ -114,7 +114,7 @@ Guide({title:'Roland SR-20HD',maker:'Roland',intro:'A video switcher, sound mixe
  gaps:['The practice panel only draws screens that the manual shows as a picture. Settings it lists without a picture appear as a plain list.',
   'The AUDIO FUNCTION screens for analog gain, mutes and delays are named in the manual but not pictured. The practice panel shows them as a plain list and does not say what F1 to F4 do there. Whether these buttons stay lit is not stated either; here they stay dark.',
   'The size and free space of the SD card on the display come from a picture in the manual.',
-  'The manual does not state the colour of a lit KEY, AUTO SW, MUTE or MENU button, or what an unlit scene button looks like. SETUP green, MUTE red, KEY red and MENU green come from Roland’s photos and drawings. Red for AUTO SW is our choice.',
+  'The manual does not state the colour of a lit KEY, AUTO SW, MUTE or MENU button, or what an unlit scene button looks like. SETUP green, MUTE red, KEY red and MENU green come from Roland’s photos and drawings. AUTO SW lights up plain white here, because Roland does not give its colour.',
   'The manual does not say what happens when you press an INPUT button that has no picture. The practice panel then does nothing.',
   'Auto Off: page 7 says that the unit switches off after 20 minutes “by default”, but the menu list on page 72 prints Off as the default. We follow the list. Check it on your unit.',
   'SRT for streaming: the list on page 69 gives Listener as the default, while the picture on page 44 shows Caller. We follow the list.',

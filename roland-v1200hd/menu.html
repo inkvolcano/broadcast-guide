@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V-1200HD practice panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#1d2021;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;color:inherit}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#a{display:grid;gap:12px}canvas{width:100%;display:block;border:8px solid #08090a;border-radius:6px;background:#000;aspect-ratio:903/602}
+h3{font:600 14px "Barlow Semi Condensed",sans-serif;margin:0;color:#b9c4c4}.mon{display:grid;gap:5px}.sm{margin:0;font-size:14px;color:#b9c4c4}
+.pan{background:#26282b;border:1px solid #08090a;border-radius:8px;padding:12px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,.8fr);gap:14px;align-items:end}
+.ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ks div,.pw{display:grid;gap:4px;text-align:center;font:600 13.5px "Barlow Semi Condensed",sans-serif;color:#cfd5d6}
+.k{min-height:50px;border:2px solid #050607;border-radius:9px;background:linear-gradient(#0c0d0e,#34373a 55%,#0c0d0e);color:#eef2f2;padding:0 2px}.k:active{transform:translateY(1px)}
+.ld{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center;font:600 13.5px "Barlow Semi Condensed",sans-serif;color:#cfd5d6}.ld i{display:block;width:11px;height:27px;border-radius:2px;margin:5px auto 10px;background:#6d7073}.ld i.on{background:#12ea52;box-shadow:0 0 10px #12ea5288}
+#why{background:#2a2f31;border-radius:6px;padding:12px 14px;min-height:112px}#why b{font:600 18px "Barlow Semi Condensed",sans-serif;display:block}#why p{margin:3px 0}#why a{color:#7fdedb}
+#list{background:#f4f6f6;color:#14191b;border-radius:6px;padding:12px;display:grid;gap:5px}#list[hidden]{display:none}#list b{font:600 18px 'Barlow Semi Condensed',sans-serif}#list p{margin:0 0 4px;font-size:14.5px}#list button{text-align:left;background:#fff;border:1px solid #c5cdcf;border-radius:5px;min-height:44px;padding:6px 10px;color:#14191b}#list button.on{background:#14191b;color:#fff}#list input{font:600 16px Barlow,sans-serif;min-height:44px;border:1px solid #6b7679;border-radius:5px;padding:0 10px;background:#fff;color:#14191b;width:100%;color-scheme:light}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.b{min-height:46px;border:1px solid #525b5e;border-radius:8px;background:#0c0d0e;color:#eef2f2;padding:4px 6px;line-height:1.15}.b[aria-pressed=true]{background:#dfe5e6;color:#101415}
+@media(max-width:560px){body{padding:10px}.pan{grid-template-columns:minmax(0,1fr) minmax(0,.55fr)}.ks{grid-column:1/-1}.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><div id="a"></div><script src="menus.js"></script><script src="sim.js"></script></body></html>

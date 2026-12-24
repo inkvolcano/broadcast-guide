@@ -1,0 +1,37 @@
+/* 3D model of the RTS OEI-2. Measured from the line drawings in the maker's data sheet (600 dpi: 11.27 px per mm, body 147 mm wide), colors from the photos in the manual. Needs HDParts and TWKit. z = 0 at the front. */
+function OEI2Model(k){
+const S=.05,D=113,X=TWKit(k,S,{dep:D,case:'#24272b',face:'#24272b'}),{T,P,F,B,m,bb,HOLE,ZN,root,tx,holed,circ,rr,CASE,FACE}=X,{put,cy,rg,rb,NI,GOLD,CHR}=P;
+const f=(x,y)=>[(x-996)/11.27,(305-y)/11.27],r=(x,y)=>[(x-1002)/11.27,(1044-y)/11.27],BLK=m('#0b0b0c',.6),INK='#d9dcde',TOP=24.6,BOT=-24.6;
+/* tray: sides and bottom, with a flange along both upper edges */
+{const g=new T.Group,b=bb(142.4,47.2,D-2.2,CASE);put(g,b,0,.1,-D+1.1);for(const s of [-1,1])put(g,bb(1.1,47.8,D-1.6,CASE),s*72.95,.2,-D+.8);put(g,rb(147,1.2,D-1.6,.4,CASE),0,BOT+.6,-D+.8);put(g,bb(80.7,.3,64,m('#303338',.8)),0,BOT-.15,-88);
+ root.add(k.part('case',g,{zoom:10,at:[20*S,23.7*S,-50*S],n:[0,.9,.45]}));
+ const w=new T.Group;for(const s of [-1,1]){const hs=[-13,-95].map(z=>circ(s*.8,z,2.3,24)),o=[[-6.2,-7],[6.2,-7-s*0],[6.2,-105],[-6.2,-105]].map(p=>p),q=holed(o,hs,1.05,CASE,.1),h=new T.Group;h.add(q);h.rotation.x=-Math.PI/2;/* shape y runs to -z after this turn */q.scale.y=-1;q.material.side=T.DoubleSide;put(w,h,s*79.2,TOP-1.05,0)}
+ root.add(k.part('ears',w,{zoom:9,at:[-79*S,TOP*S,-50*S],n:[0,1,.4]}))}
+/* air holes in the left side (seen from the front) and in the back */
+const dots=(nx,ny,p,rad)=>{const im=new T.InstancedMesh(new T.CircleGeometry(rad*S,16),HOLE,nx*ny),q=new T.Matrix4;let i=0;for(let a=0;a<ny;a++)for(let c=0;c<nx;c++){q.makeTranslation((c-(nx-1)/2)*p*S,(a-(ny-1)/2)*p*S,.02*S);im.setMatrixAt(i++,q)}im.userData.ink=1;const g=new T.Group;g.add(im);put(g,bb(nx*p,ny*p,.03,new T.MeshPhysicalMaterial({color:'#000',transparent:true,opacity:0,depthWrite:false})),0,0,.02);return g};
+{const v=dots(18,6,3.82,1);v.rotation.y=-Math.PI/2;put(root,k.part('vent',v,{zoom:7,n:[-1,0,.2]}),-73.55,3,-52)}
+/* ---------- front ---------- */
+put(F,bb(142,46.4,1.2,FACE),0,.3,-1.2);X.on(F);X.ink(INK);tx('RTS',7,-52.5,18,{w:900,it:1});tx('OMNEO',4,54,18.2,{w:800});tx('OEI-2',3.6,54.2,12.7,{w:500});
+const lens=(id,x,y,key,z)=>{const g=new T.Group;put(g,cy(1.9,.06,HOLE,{seg:28}),0,0,.01);const geo=new T.SphereGeometry(1.5*S,28,14,0,Math.PI*2,0,Math.PI/2),d=new T.Mesh(geo,m('#17321d',.35)),l=new T.Mesh(geo,new T.MeshBasicMaterial({color:P.C('#5cff5a'),toneMapped:false}));l.userData.ink=1;d.rotation.x=l.rotation.x=Math.PI/2;g.add(d,l);const s=st=>{l.visible=key=='p'?st?.p!==0:!!st?.led?.[key];d.visible=!l.visible};k.screens.push(s);s({});X.put(id,g,x,y,{zoom:z||4})};
+lens('pwr',...f(384,444),'p');tx('POWER',3.3,...f(384,488),{w:500});
+{const y0=f(0,190)[1],a=f(486,0)[0],b=f(944,0)[0];const q=(p)=>X.path(p,.35);q([[a,y0-2.8],[a,y0],[-41,y0]]);q([[-31.2,y0],[-28.2,y0]]);q([[-15.9,y0],[-18.2,y0]]);q([[-8.4,y0],[b+4,y0],[b+4,y0-2.8]]);tx('ANALOG',2.5,-23.2,y0,{w:500})}
+/* locking network socket */
+const ether=id=>{const g=new T.Group;put(g,rg(11,9.8,2.4,NI),0,0,0);put(g,rg(9.8,8.6,2,BLK),0,0,0);const o=[[-5.9,3.6],[5.9,3.6],[5.9,-3.2],[3.3,-3.2],[3.3,-5.2],[1.9,-5.2],[1.9,-6.5],[-1.9,-6.5],[-1.9,-5.2],[-3.3,-5.2],[-3.3,-3.2],[-5.9,-3.2]];put(g,holed(circ(0,0,8.7,40),[o],1.3,BLK),0,0,.02);put(g,cy(8.6,.05,HOLE),0,0,.02);for(let i=0;i<8;i++)put(g,bb(.4,2.8,.12,GOLD),(i-3.5)*1.02,2,.1);for(const s of [-1,1])put(g,bb(.8,3.4,.5,NI),s*6.5,.6,1.35);
+ const t=P.holed(P.shape(rr(0,14.2,10,5.4,2.5,8)),[],1.2,NI,.3);put(g,t,0,0,1.6);put(g,bb(5.4,3,1.4,NI),0,10.6,1.4);X.on(g,3.1);X.ink('#8a8d90');tx('PUSH',1.7,0,14,{w:600});X.on(F);X.ink(INK);return g};
+[['j1',588],['j2',847]].forEach(([id,x])=>{const c=f(x,360);for(const [a,b] of [[-9.85,9.85],[9.85,-9.85]])X.phil(F,c[0]+a,c[1]+b,0,2.7,BLK);X.put(id,ether(id),...c,{zoom:4.4});tx(id.toUpperCase(),3.2,...f(x-6,514),{w:500})});
+/* spring terminal, 12 poles 2.5 mm apart */
+{const g=new T.Group,G=m('#125423',.6),O=m('#8e2508',.55),c=f(1266,424);put(g,bb(33.8,13.2,.08,HOLE),0,0,.01);put(g,bb(33.6,3.6,6,m('#141516',.7)),0,4.6,0);put(g,rb(33.6,9.4,7,.3,G,.2),0,-1.9,0);for(let i=0;i<12;i++){const x=(1097+i*28.55-1266)/11.27;put(g,rb(1.5,3.7,.9,.2,O,.15),x,4.4,6);put(g,bb(1.7,.25,.12,HOLE),x,5.4,6.86);put(g,cy(.95,.06,HOLE,{seg:20}),x,.55,7);if(i)put(g,bb(.12,8.9,.05,m('#0c3a17',.7)),x-1.27,-1.9,6.98)}
+ X.put('term',g,...c,{zoom:5});['C','NC','NO','A+','K-','GND','C','NC','NO','A+','K-','GND'].forEach((t,i)=>{const q=X.lift(P.text(t,1.75,{color:INK,w:600}));q.geometry.rotateZ(Math.PI/2);put(F,q,f(1099+i*28.3,0)[0],f(0,t=='GND'?311:316)[1],.12)});
+ [['RLY\n1',1130,1090,1168],['OPT\n1',1198,1177,1224],['RLY\n2',1303,1260,1338],['OPT\n2',1372,1347,1394]].forEach(([t,x,a,b])=>{tx(t,1.75,...f(x,257),{w:500});X.path([f(a,300),f(a,290),f(b,290),f(b,300)],.2)})}
+[301,358,415,472].forEach((y,i)=>{lens('mode',...f(1565,y),i);tx(String(i),2.1,...f(1601,y),{w:500})});tx('MODE',2.1,...f(1566,244),{w:500});
+{const g=new T.Group;put(g,rg(1.5,1.15,.12,m('#9a9da0',.5)),0,0,.01);put(g,cy(1.2,.05,HOLE,{seg:24}),0,0,.01);const n=cy(.8,.3,m('#1c1d1f',.4),{seg:20});put(g,n,0,0,.03);const s=st=>n.position.z=(st?.hold?-.2:.03)*S;k.screens.push(s);X.put('sel',g,...f(1652,461),{zoom:3.6,press:1});tx('MODE\nSEL',2.1,...f(1721,450),{w:500})}
+/* ---------- rear ---------- */
+put(B,bb(144.6,44.4,1.1,CASE),0,1.5,-1.1);X.on(B);X.ink(INK);for(const s of [-1,1])put(B,bb(s<0?41:40,2.6,.5,CASE),s*52,BOT+1.6,0);
+{const v=dots(15,5,3.8,1.05);X.put('vent',v,...r(545,914),{zoom:6})}
+{const a=r(907,0)[0],b=r(1575,0)[0],y0=r(0,827)[1];X.path([[a,y0-8],[a,y0],[11.2,y0]],.35);X.path([[31,y0],[b,y0],[b,y0-8]],.35);tx('OMNEO',2.9,...r(1240,832),{w:800});tx('ETHERNET',2.9,...r(1093,887),{w:600});tx('OPTICAL',2.8,...r(1477,889),{w:600})}
+{const c=r(1100,997),SH=m('#a5a49c',.45),op=x=>[[x-5.9,3],[x+5.9,3],[x+5.9,-3.7],[x+3.2,-3.7],[x+3.2,-6.3],[x-3.2,-6.3],[x-3.2,-3.7],[x-5.9,-3.7]];
+ [['eth',-1,'J3',998],['eth',1,'J4',1185]].forEach(([id,s,t,lx])=>{const g=new T.Group;put(g,holed(rr(0,0,16,14.6,.3,2),[op(-s*1.05)],1.3,SH,.1),0,0,0);put(g,bb(15.4,14,.05,HOLE),0,0,.02);for(let i=0;i<8;i++)put(g,bb(.45,3.4,.12,GOLD),-s*1.05+(i-3.5)*1.02,1,.1);for(const q of [-1,1])put(g,rb(2.6,1.9,.2,.15,m('#8f918c',.4)),-s*1.05+q*4.8,-5.5,1.3);X.put(id,g,c[0]+s*8.02,c[1],{zoom:4.4});tx(t,3,...r(lx,1111),{w:600})})}
+{const g=new T.Group,M=m('#a39a8a',.4);put(g,holed(rr(0,0,15.3,10.6,.4,2),[rr(0,0,13.8,8.8,.3,2)],1.6,CHR,.1),0,0,0);put(g,bb(14.6,9.8,.05,HOLE),0,0,.02);put(g,bb(11.2,2.6,.6,m('#26282b',.6)),0,1.4,.05);for(const s of [-1,1])put(g,bb(3,2.8,.9,M),s*4.6+(s<0?.3:-.1),-3.3,.05);put(g,bb(5,.7,.9,M),0,4.2,.4);X.put('sfp',g,...r(1475,973),{zoom:4.4});tx('J5',3,...r(1488,1063),{w:600})}
+{const c=r(1653,1020);X.on(B);put(B,X.lift(k.mesh(new T.RingGeometry(2.35*S,2.7*S,36),new T.MeshBasicMaterial({color:P.C(INK)}))),...c,.1);[[-1.1,.2,.7],[.95,.95,.45],[.6,-1.2,.7]].forEach(([a,b,q])=>put(B,X.lift(k.mesh(new T.CircleGeometry(q*S,20),new T.MeshBasicMaterial({color:P.C(INK)}))),c[0]+a,c[1]+b,.1));tx('+5V',2,...r(1600,1001),{w:600});tx('EGND',2,...r(1729,994),{w:600});tx('GND',2,...r(1698,1064),{w:600})}
+{const g=new T.Group;put(g,rg(6.75,5.4,1.7,BLK),0,0,0);put(g,rg(5.4,5,1.5,NI),0,0,0);put(g,cy(5.05,.5,BLK),0,0,0);put(g,bb(1.4,1,.1,HOLE),0,4.2,.5);for(const s of [-1,1])put(g,bb(.9,1.2,.1,HOLE),s*4.3,0,.5);[[-1.3,1.1,.95],[1.65,.9,.7],[.7,-1.1,.95]].forEach(([a,b,q])=>put(g,cy(q,.08,HOLE,{seg:24}),a,b,.5));X.put('dc',g,...r(1671,1160),{zoom:4});tx('POWER',2.9,...r(1678,1262),{w:600})}
+X.done()}

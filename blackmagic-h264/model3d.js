@@ -15,7 +15,7 @@ const H264_BUILD=k=>{
  {const g=new T.Group;put(g,bx(3.4,2.2,.3,bk),0,0,.1);put(R,g,-43.8,H/2-1.900,0)}
  /* analog side */
  [[218,'y'],[346,'by'],[474,'ry']].forEach(([y,i])=>at(L,bnc(),(y-499.5)*f,7.3,i));
- [[618.5,'al'],[760,'ar']].forEach(([y,i])=>{const g=new T.Group,r=4.2;g.add(k.mesh(b.lathe([[r*u,0],[r*u,1.6*u],[3.3*u,1.6*u],[3.2*u,-.1*u]],36),mt('#17191a')));put(g,k.mesh(new T.CircleGeometry(3.3*M,30),flat('#050606')),0,0,.1);at(L,g,(y-499.5)*f,10,i)});
+ [[618.5,'al'],[760,'ar']].forEach(([y,i])=>{const g=new T.Group,r=4.2;g.add(k.mesh(b.lathe([[r*u,0],[r*u,1.6*u],[3.3*u,1.6*u],[3.2*u,-.1*u]],36),mt('#8a8e90')));put(g,k.mesh(new T.CircleGeometry(3.3*M,30),flat('#050606')),0,0,.1);at(L,g,(y-499.5)*f,10,i)});
  /* two screws in each plain side */
  for(const z of ['left','right']){const g=k.face(root,z,0,0,(z=='left'?1:-1)*(D/2+.02)*M);for(const x of [-24.5,24.5]){put(g,k.mesh(new T.CircleGeometry(2.6*M,26),mt('#1b1d1e')),x,1,.03);const c=k.group(g,x*M,1*M,.06*M);for(const a of [.785,-.785]){const q=bx(3,.6,.05,bk);q.rotation.z=a;c.add(q)}}}
  /* print on the cover, in pixels of the drawing */

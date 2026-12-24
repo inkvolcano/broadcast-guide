@@ -19,7 +19,7 @@ window.XHmodel=k=>{
   k.put(tp,k.box(446.8*u,.5*u,.12*u,dark),0,-(162-26)*u,0)}
  /* rack ears at the rear edge */
  for(const s of [-1,1]){const w=16.4,sh=k.shape([[-w/2,-HH],[w/2,-HH],[w/2,HH],[-w/2,HH]].map(p=>p.map(v=>v*u)));for(const y of [-15.85,15.85]){const h=new T.Path,a=3.6,b=1.5;h.absarc(-b*u,y*u,a*u,Math.PI/2,Math.PI*1.5);h.absarc(b*u,y*u,a*u,-Math.PI/2,Math.PI/2);sh.holes.push(h)}
-  k.part('ears',k.put(root,k.ext(sh,2*u,ear,.01),s*232.4*u,0,ZR*u),{zoom:9,az:s<0?-150:150,at:[s*232.4*u,0,ZR*u]});
+  k.part('ears',k.put(root,k.ext(sh,2*u,ear,.01),s*232.4*u,0,ZR*u),{zoom:9,az:s*2.6});
   k.part('ears',box(2,31,33,ear,s*224.6,0,ZR+16.5));for(const [y,z] of [[8,28],[-9,28],[0,9]]){const c=k.cyl(2.8*u,.8*u,steel,{seg:20}),g=k.group(root,s*225.6*u,y*u,(ZR+z)*u);g.rotation.y=s*Math.PI/2;k.part('ears',c);g.add(c)}}
  /* ---- front ---- */
  {const F=k.group(root,0,0,161*u),Q=(x,y)=>[(x-969.5)*.25,(409-y)*.25],W=443.5,at=(o,x,y,z=0)=>{const [a,b]=Q(x,y);return k.put(F,o,a*u,b*u,z*u)};
@@ -27,7 +27,7 @@ window.XHmodel=k=>{
    /* hexagon grid: 19.5 px apart sideways per half step, rows 22.6 px */
    const r=2.35*q;for(let i=0;i<61;i++)for(let j=0;j<(i%2?5:6);j++){const x=(X(119)+i*4.83)*q,y=(Y(348)+j*5.65+(i%2?2.82:0))*q;g.beginPath();for(let a=0;a<6;a++){const t=a*Math.PI/3;g.lineTo(x+Math.cos(t)*r,y+Math.sin(t)*r)}g.closePath();g.fillStyle='#0b0c0d';g.fill()}
    txt(g,'XHub',X(1571),Y(441),5,q);txt(g,'VIA',X(1626),Y(441),3.6,q)});
-  k.part('vents',k.put(F,pl,0,0,1.02*u),{zoom:15,at:[-65*u,0,162*u]});box(W,43.4,1,grey,0,0,.5,F);
+  k.part('vents',k.put(F,pl,0,0,1.02*u),{zoom:15,at:[-65*u,0,0]});box(W,43.4,1,grey,0,0,.5,F);
   [['errled',1395,'#7a0a0a','#5a0000'],['statled',1432,'#7d7a10','#4a4600'],['onled',1468,'#0c1288','#00065a']].forEach(([id,x,c,e])=>{const g=new T.Group;g.add(k.box(6*u,3*u,.5*u,dark));k.put(g,k.box(5.2*u,2.2*u,.4*u,k.mat(c,{emissive:e,emissiveIntensity:.5})),0,0,.5*u);k.part(id,at(g,x,367,1),{zoom:5})});
   {const g=new T.Group;g.add(k.ring(2.1*u,1.7*u,.3*u,dark));g.add(k.cyl(1.7*u,.25*u,blk));k.part('reset',at(g,1504,367,1),{zoom:5,press:.004})}
   {const g=new T.Group;g.add(rb(21,29,2,1,blk,.006));k.put(g,rb(15.6,22,1,.8,M('#17181a',.5,.1,.3),.004),0,0,2*u);const r=rb(10.8,16.4,4,.8,M('#1e2022',.35,.1,.4),.01);r.rotation.x=.1;k.put(g,r,0,0,2.4*u);k.part('power',at(g,1778.5,408,1),{zoom:6})}}
@@ -60,7 +60,7 @@ window.XHmodel=k=>{
   k.part('psu',at(k.put(new T.Group,g,0,0,.4*u).parent,cx,216.5),{zoom:7});
   const lt=box(5.8,11.8,5,blk,0,0,0,new T.Group);k.part('psulatch',at(lt,309+dx,126,.4),{zoom:6});lt.position.z+=2.5*u;
   /* handle, sticks out 27 mm */
-  const y0=80,y1=377,c=new T.CatmullRomCurve3([[0,14.9,0],[0,14.9,20],[0,10,27],[0,-10,27],[0,-14.9,20],[0,-14.9,0]].map(p=>new T.Vector3(...p.map(v=>v*u))),false,'catmullrom',.15),hd=new T.Group;hd.add(k.mesh(new T.TubeGeometry(c,90,2.3*u,14),M('#0c0d0e',.35,.2,.6)));for(const s of [-1,1])k.put(hd,k.cyl(3.2*u,2*u,blk),0,s*14.9*u,0);k.part('psuhandle',at(hd,500+dx,(y0+y1)/2,.4),{zoom:7,at:[(500+dx-2358)*-.10204*u,0,-185*u]});
+  const y0=80,y1=377,c=new T.CatmullRomCurve3([[0,14.9,0],[0,14.9,20],[0,10,27],[0,-10,27],[0,-14.9,20],[0,-14.9,0]].map(p=>new T.Vector3(...p.map(v=>v*u))),false,'catmullrom',.15),hd=new T.Group;hd.add(k.mesh(new T.TubeGeometry(c,90,2.3*u,14),M('#0c0d0e',.35,.2,.6)));for(const s of [-1,1])k.put(hd,k.cyl(3.2*u,2*u,blk),0,s*14.9*u,0);k.part('psuhandle',at(hd,500+dx,(y0+y1)/2,.4),{zoom:7,at:[0,0,27*u]});
   /* mains inlet, turned a quarter */
   const ie=new T.Group;ie.add(rb(23.6,30.4,3,1.5,blk,.01));k.put(ie,k.plate([[-8.2,11.8],[3.6,11.8],[8,6.6],[8,-6.6],[3.6,-11.8],[-8.2,-11.8]].map(p=>p.map(v=>v*u)),.2*u,'#000',0),0,0,3*u);for(const [x,y] of [[-2,7],[2.2,0],[-2,-7]])k.put(ie,k.box(4*u,1.8*u,1.4*u,M('#c9c5b8',.3,.8,.8)),x*u,y*u,3*u);k.part('mains',at(ie,654+dx,252,.5),{zoom:6});
   const ld=new T.Group;ld.add(k.ring(2.7*u,1.6*u,.8*u,dark));ld.add(k.cyl(1.6*u,1*u,k.mat('#128a26',{emissive:'#0a7a1c',emissiveIntensity:.6})));k.part('psuled',at(ld,719+dx,73,.6),{zoom:5})}

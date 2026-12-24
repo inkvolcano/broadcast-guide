@@ -1,0 +1,23 @@
+/* The settings of the HelixNet modules in the front panel menu of the HMS-4X, from the user guide: the steps on pages 91 to 103 and the menu map on pages 286 to 288.
+   n name, p pages, s next level, o choices on the fourth display, d standard value, i lines that are only shown, a line that does something, t explanation, w warning, x the guide contradicts itself */
+const GN=['+12dB','+6dB','0dB','-6dB','-12dB'],G3=['+3 dB','+2 dB','+1 dB','0 dB','-1 dB','-2 dB','-3 dB'],ED=['Enabled','Disabled'],SEC=['.5 sec','1 sec','2 sec','3 sec','4 sec'];
+const ONE=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
+const LAB={edit:1,t:'Up to 10 characters.'},CHN=['Disabled',...ONE(12,i=>'Channel '+i)];
+const PORT=(w2)=>[
+ {n:'Channel Assign',p:w2?[94,95,287]:[92,286],o:CHN,d:0,t:'Chooses the channel this port belongs to. With the 24-channel licence there are 24.'},
+ {n:'Program Output',p:w2?[95,287]:[92,286],o:['Unmute','Mute'],d:w2?null:1,t:'Sends the program feed of the channel to this port, or not.',x:w2?'Page 95 gives Mute as the standard, the menu map on page 287 gives Unmute.':0},
+ ...(w2?[{n:'Auto-Nulling',p:[95,287],a:['Start'],m:'Auto-nulling starts on this port.',t:'Reduces echo on the 2-wire line.',w:'Switch off all talk keys first. If echo stays, check them and null again.'},{n:'Mode',p:[95,96,287],o:['Clear-Com','RTS Audio Pin 2','RTS Audio Pin 3'],d:0,t:'Chooses Clear-Com or RTS partyline. With RTS, audio is on pin 2 together with power, or on pin 3.'}]:[]),
+ {n:'Action Trigger',p:w2?[97,287]:[93,286],o:ED,d:0,t:'Lets this port switch a relay. The step-by-step text calls this line GPO.'},
+ {n:'Input Gain',p:w2?[96,287]:[92,93,286],o:w2?G3:GN,d:w2?3:2,t:'Level coming in on this port.'},{n:'Output Gain',p:w2?[96,97,287]:[93,286],o:w2?G3:GN,d:w2?3:2,t:'Level going out on this port.'},
+ ...(w2?[{n:'RMK Input',p:[97,287],o:ED,d:null,t:'Lets an analog 2-wire station, such as the MS-702, send a remote mic kill to the HelixNet channel.',w:'If the analog system loses power while this is on, all talk routes are switched off.',x:'Page 97 gives Disabled as the standard, the menu map on page 287 gives Enabled.'},{n:'RMK Output',p:[97,287],o:ED,d:null,t:'Sends the remote mic kill of the station to the analog 2-wire system.',x:'Page 97 gives Disabled as the standard, the menu map on page 287 gives Enabled.'}]:[]),
+ {n:'VOX',p:w2?[98,287]:[93,94,286],o:ED,d:1,t:'Opens a program feed only when there is sound, to keep noise down. It is always on when the port and a program share a channel.'},
+ {n:'VOX Off Delay',p:w2?[98,287]:[94,286],o:SEC,d:0,t:'How long the feed stays open after the sound stops.'}];
+const MODS={n:'Module Settings',opt:'Named as in the guide, with the 2-wire module in slot 1 and the 4-wire module in slot 2. A module can be in any slot.',p:[91,286,287],s:[['Slot 1/Port A 2W',1],['Slot 1/Port B 2W',1],['Slot 2/Port A 4W',0],['Slot 2/Port B 4W',0]].map(([n,w])=>({n,p:w?[94,95,287]:[91,92,286],s:PORT(w)}))};
+const NETW={n:'Networking',opt:'Only there with an Ethernet or fiber module in the station.',p:[98,99,288],s:[
+  {n:'Preferences',p:[99,100,288],s:[{n:'Hostname',p:[99,288],edit:1,t:'The network name of the station, up to 10 characters.'},{n:'DHCP',p:[99,288],o:ED,d:0,t:'Enabled: the network gives the address. Disabled: you enter it yourself.'},
+   {n:'IP Address',p:[99,100,288],edit:1,t:'The address of the station. You can change it only when DHCP is Disabled.',w:'Do not use 10.0.0.x or 172.23.x.x: the system uses these itself. A changed address breaks the link between stations until you reboot.'},{n:'Subnet Mask',p:[100,288],edit:1,t:'You can change it only when DHCP is Disabled.'},{n:'Gateway',p:[100,288],edit:1,t:'You can change it only when DHCP is Disabled.'}]},
+  {n:'Stations',p:[98,99,288],s:[{n:'[Station ID]',p:[99,288],i:['Hostname','Linked status','IP address'],t:'One line for each station in the network. M- is the leader, S- is a member.'}]},
+  {n:'Linking',p:[100,101,220,288],s:[{n:'Link Mode',p:[101,288],o:['Disabled','Leader','Member'],d:0,t:'Joins this station with other main stations, up to six.'},{n:'Link to Leader',p:[101,220,288],i:['Hostname list','IP address'],t:'Only for a member: choose the leader from the list, or enter its address.'}]},
+  {n:'Expansion Mode',p:[102,103,288],s:[{n:'Host',p:[102,103,288],o:ED,d:1,pic:1,t:'Makes this station the host, so that other panels can add their keysets to it.'},{n:'Expand to Host',p:[103,288],i:['None','[Host names on the network]'],pic:1,t:'Adds the four keysets of this station to a host. Choose the host with the fourth knob.'}]}]};
+/* the part of the menu that belongs to each module */
+const HLIM={'2w2':[{...MODS,s:MODS.s.slice(0,2)}],'4w2':[{...MODS,s:MODS.s.slice(2)}],et2:[NETW],fbs:[NETW]};

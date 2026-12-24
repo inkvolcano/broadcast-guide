@@ -67,7 +67,7 @@ window.CONV=S=>k=>{
    if(t=='c'){poly(hs,x,y,box(9.8,4));add(usbc(),v,y,-3,id)}
    if(t=='d'){circ(hs,x,y,o.ring?3.75:4.7);const g=dc();if(o.ring){const m=b.nickel();m.side=T.DoubleSide;g.add(k.mesh(b.lathe([[3.7,-.6],[3.7,.15],[3.05,.15],[3.05,-6]],40),m));for(let i=0;i<6;i++){const a=i*Math.PI/3,q=k.box(1*s,.9*s,4*s,m);q.rotation.z=a;k.put(g,q,Math.cos(a)*2.75*s,Math.sin(a)*2.75*s,-3*s)}}add(g,v,y,0,id)}
    if(t=='q'){add(S.dsub(k,b),v,y,.8,id)}
-   if(t=='r'){poly(hs,x,y,box((o.rw||16.4)+.5,(o.rh||13.5)+.5));const g=b.rj45(o.rw||16.4,o.rh||13.5,o);g.traverse(o=>{if(o.isMesh)o.castShadow=false});add(g,v,y,-5.6,id)}
+   if(t=='r'){poly(hs,x,y,box((o.rw||16.4)+.5,(o.rh||13.5)+.5));const g=b.rj45(o.rw||16.4,o.rh||13.5,o);if(o.flip)g.rotation.z=Math.PI;g.traverse(o=>{if(o.isMesh)o.castShadow=false});add(g,v,y,-5.6,id)}
    if(t=='s'){poly(hs,x,y,box(15.4,11.2));add(cage(),v,y,-.6,id)}
    if(t=='k'){circ(hs,x,y,10.4);add(xl5(),v,y,0,id)}
    if(t=='m')add(plug(),v,y,0,id);

@@ -2,22 +2,22 @@
 function buildHS3200(k){
  const C=HSCase(k),{T,P,u,put,rb,cy,bx,rg,pl,top,st,tp,sp,RZ,cA,cB,on,col,dk,HOLE,BODY,BLK,STEEL,INK,tx,sheet,group,button,re,rx,ry,rp}=Object.assign(C,{P:C});
  /* panel(a) = X, panelD(b) = D from the pixels of the drawing on page 13 (3.04 px per mm) */
- const X=p=>(p-690.5)/3.04,D=p=>248.7-(p-127.5)/3.04,o=S=>S.on||{},fl=a=>S=>o(S)[a]?'r':0;
+ const X=p=>(p-690.5)/3.04,D=p=>248.7-(p-127.5)/3.04,o=S=>S.on||{},fl=a=>S=>o(S)[a]?(a=='bg'?'r':'n'):0;
  const hi=(id,part,t,a,b,f,q={})=>button(tp,id,part,t,X(a),D(b),17.1,17.1,f,{z:RZ,...q});
  const R1=294,R2=363.5;
- hi('u1','user','USER\n1',187.5,R1,S=>S.user==1?'r':0);hi('u2','user','USER\n2',187.5,R2,S=>S.user==2?'r':0);hi('shift','shift','SHIFT',293,R1,S=>S.shift?'r':0,{hs:2});hi('fs','fs','FS',293,R2,S=>S.fs?'r':0,{hs:2.3});
- hi('menu','menu','MENU',368,R1,S=>S.menu?'r':0,{hs:2});hi('enter','enter','ENTER',488.5,R1,()=>0,{hs:2});hi('up','arrows','au',428.5,R1,()=>0,{icon:1});hi('lt','arrows','al',368,R2,()=>0,{icon:1});hi('dn','arrows','ad',428.5,R2,()=>0,{icon:1});hi('rt','arrows','ar',488.5,R2,()=>0,{icon:1});
+ hi('u1','user','USER\n1',187.5,R1,S=>S.user==1?'n':0);hi('u2','user','USER\n2',187.5,R2,S=>S.user==2?'n':0);hi('shift','shift','SHIFT',293,R1,S=>S.shift?'n':0,{hs:2});hi('fs','fs','FS',293,R2,S=>S.fs?'n':0,{hs:2.3});
+ hi('menu','menu','MENU',368,R1,S=>S.menu?'n':0,{hs:2});hi('enter','enter','ENTER',488.5,R1,()=>0,{hs:2});hi('up','arrows','au',428.5,R1,()=>0,{icon:1});hi('lt','arrows','al',368,R2,()=>0,{icon:1});hi('dn','arrows','ad',428.5,R2,()=>0,{icon:1});hi('rt','arrows','ar',488.5,R2,()=>0,{icon:1});
  [564,624,684.5,745].forEach((a,i)=>{const n=i+1;hi('g'+n,'keypgm',`KEY ${n}\nPGM`,a,R1,fl('g'+n));hi('v'+n,'keypvw',`KEY ${n}\nPVW`,a,R2,fl('v'+n))});
  hi('l1','logo','LOGO\n1',805,R1,fl('l1'));hi('l2','logo','LOGO\n2',805,R2,fl('l2'));
  [881,941].forEach((a,i)=>{const n=i+5;hi('g'+n,'dsk',`DSK ${i+1}\nPGM`,a,R1,fl('g'+n));hi('v'+n,'dsk',`DSK ${i+1}\nPVW`,a,R2,fl('v'+n))});
- hi('bg','bg','TRANS\nBG',1064,R1,fl('bg'),{hs:1.8});[1124.5,1185,1245].forEach((a,i)=>{hi('e'+(100+i),'dve','DVE\n'+(i+1),a,R1,S=>S.wn==100+i&&S.tr!='MIX'?'r':0);hi('w'+[1,2,32][i],'wsel',['h1','v1','heart'][i],a,R2,S=>S.wn==[1,2,32][i]?'r':0,{icon:1})});hi('rev','rev','REV',1064,R2,fl('rev'),{hs:2.2});
+ hi('bg','bg','TRANS\nBG',1064,R1,fl('bg'),{hs:1.8});[1124.5,1185,1245].forEach((a,i)=>{hi('e'+(100+i),'dve','DVE\n'+(i+1),a,R1,S=>S.wn==100+i&&S.tr!='MIX'?'n':0);hi('w'+[1,2,32][i],'wsel',['h1','v1','heart'][i],a,R2,S=>S.wn==[1,2,32][i]?'n':0,{icon:1})});hi('rev','rev','REV',1064,R2,fl('rev'),{hs:2.2});
  /* the two rows */
  const NM=['BLK\nMATTE','1/\nSTILL 1','2/\nSTILL 2','3/\nFLEX',4,5,6,7,8,9,10,11,12];for(const [r,b,c] of [['p',575,'r'],['q',690,'g']]){tp(rb(245,21,.1,1,HOLE),X(173+(857-173)/2),D(b),.02);NM.forEach((t,i)=>button(tp,r+i,r=='p'?'pgm':'pvw',String(t),X(173+i*56.8),D(b),17.8,17.8,S=>(r=='p'?S.pgm:S.pst)==i?c:0,{hs:i<4?1.75:3}))}
- for(const [id,t,a] of [['clip','CLIP',1139.5],['mix','MIX',1200],['wipe','WIPE\nDVE',1260.5]])button(tp,id,id,t,X(a),D(554.5),13.8,13.8,S=>S.tr==({clip:'Clip',mix:'MIX',wipe:'WIPE'})[id]||(id=='wipe'&&S.tr=='DVE')?'r':0,{hs:1.8});
- button(tp,'ftb','ftb','FTB',X(1200),D(619),19,19,S=>S.ftb?'r':0,{hs:2.6});button(tp,'cut','cut','CUT',X(1139.5),D(690),19,19,S=>S.push=='cut'?'r':0,{hs:2.6});button(tp,'auto','auto','AUTO',X(1260),D(690),19,19,S=>S.push=='auto'?'r':0,{hs:2.6});
+ for(const [id,t,a] of [['clip','CLIP',1139.5],['mix','MIX',1200],['wipe','WIPE\nDVE',1260.5]])button(tp,id,id,t,X(a),D(554.5),13.8,13.8,S=>S.tr==({clip:'Clip',mix:'MIX',wipe:'WIPE'})[id]||(id=='wipe'&&S.tr=='DVE')?'n':0,{hs:1.8});
+ button(tp,'ftb','ftb','FTB',X(1200),D(619),19,19,S=>S.ftb?'n':0,{hs:2.6});button(tp,'cut','cut','CUT',X(1139.5),D(690),19,19,S=>S.push=='cut'?'n':0,{hs:2.6});button(tp,'auto','auto','AUTO',X(1260),D(690),19,19,S=>S.push=='auto'?'n':0,{hs:2.6});
  for(const [b,hiend] of [[595,1],[706.5,0]]){const m=new T.MeshBasicMaterial({color:'#123'}),e=P.flat(rb(5.6,3,.3,.4,m));tp(rb(7,4.2,.1,.6,HOLE),X(1084.5),D(b),.02);tp(e,X(1084.5),D(b),.1);k.part('barled',e);on.push(S=>{const mv=S.bar>.01&&S.bar<.99||S.push=='auto',f=mv&&(S.dir>0?hiend:!hiend);m.color.copy(col(f?'#3cff6a':'#1d3b28'))})}
  /* small square button in the recess: one in the drawing on page 148 */
- button(tp,'lcd','lcd','',-196.2,157.5,9.6,9.6,S=>S.lcd?'r':0,{H:4});
+ button(tp,'lcd','lcd','',-196.2,157.5,9.6,9.6,S=>S.lcd?'n':0,{H:4});
 
  /* sloping strip */
  {const g=new T.Group;g.add(rb(9.4,25,.12,1,HOLE));g.add(k.frame(u(9.4),u(25),u(.7),u(.9),u(1),BLK));put(g,rb(3.4,23.4,1.6,.6,dk('#3a3d45'),.2),0,0,.05);sp(g,-158.3,264,.03);k.part('slot',g)}

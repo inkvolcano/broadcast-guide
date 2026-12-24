@@ -307,8 +307,7 @@ Guide({title:"Canon EOS C80",maker:"Canon",example:"set the white balance with a
  "Focal length, minutes left on the card and battery voltage depend on the lens, card and battery. The practice screen shows --- for them.",
  "The manual describes where the magnification frame appears in words only (p. 83).",
  "The user marker is drawn for a size in pixels only.",
- "The picture in the practice screen is our own test picture. Effects on the picture, such as gain or colour, are not imitated.",
- "The tally buttons under the practice screen are not part of the camera. They stand for a tally signal from outside."
+ "The picture in the practice screen is our own test picture. Effects on the picture, such as gain or colour, are not imitated."
 ],
  modelNote:"The camera is built from the maker’s dimension drawings: 160 mm wide, 138 mm high and 116 mm deep without accessories. Buttons, labels and connectors were compared with the maker’s photos.",
  build:window.C80_BUILD

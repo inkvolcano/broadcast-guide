@@ -42,7 +42,7 @@ Guide({title:'Canon CR-X300',maker:'Canon',example:'wipe rain off the glass',
  "The manual gives only the range of the shutter speeds, not every step. The practice page shows that range, also in Shutter Priority AE where you set the speed on the camera.",
  "The manual gives no speeds in degrees for Speed Level, so a preset with a speed level moves at once in the practice page.",
  "The size of one step for the arrow, T and W buttons is not in the manual. The steps in the practice page are our own, and it says so.",
- "The tally buttons under the practice page are not part of the real page. They only show the lamp."
+ "The tally buttons shown with the tally lamp are not part of the camera. They only show the lamp."
 ],
  modelNote:'The camera is built from the maker\'s dimension drawing: 217 mm wide, 311 mm high and 217 mm deep. The terminals follow the picture of the receptacle unit in the manual.',
  build:window.CRX300_BUILD

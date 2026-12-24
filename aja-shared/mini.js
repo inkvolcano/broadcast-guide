@@ -1,10 +1,10 @@
 /* AJA Mini-Converters, shared 3D model parts. Q: W, D, H size of the box in mm; kind 'fold' (one folded cover around bright end plates) or 'plate' (bright metal front and ends, dark cover behind) or 'box' (12G models, one dark box; plain: ends in the same colour); endc colour of the end plates of 'fold'; dots lights in the printed side;
-   S printed sheet [x0,x1,z0,z1]; T print [text,x0,x1,z,height,italic]; height 0 keeps the letters in proportion; cs scale of the BNC and power connectors; cz length of the BNC connectors; ar size of the arrows; coat colour of the cover; A arrows [x,z,direction]; l, r connectors [kind,id,z,h,light]; top holes and screws {v:[[x,h]],s:[[x,h]]}; hole [z,h].
+   S printed sheet [x0,x1,z0,z1]; T print [text,x0,x1,z,height,italic]; height 0 keeps the letters in proportion; cs scale of the BNC and power connectors; cz length of the BNC connectors; ar size of the arrows; coat colour of the cover; A arrows [x,z,direction]; l, r connectors [kind,id,z,h,light]; top holes and screws {v:[[x,h]],s:[[x,h]]}; noseam leaves out the line in the long side; S can be left out; hole [z,h].
    x from the left end, z from the upper long edge, h from the underside, all in mm. */
 const MC_LED={off:'#aeb8c0',green:'#35d04c',red:'#ff3b2a',amber:'#ffa21f',purple:'#a04dff',blue:'#2f6bff',on:'#f3f6ff'};
 const AJAMini=(k,Q)=>{
  const s=.075,P=AJAParts(k,s),{put,rb,cy,bx,rg,pl,HOLE,NI,NI2,GOLD}=P,T=k.T,u=P.u,{W,D,H}=Q,INK='#dfe2e3',root=k.group(null,0,0,0),IN=1.6;
- const coat=Q.coat?P.dk(Q.coat,.8):P.paint('#454649',.62),sheet=P.paint('#3f4042',.7),metal=P.paint('#868b8e',.36),dark=P.dk('#151618',.55),part=(i,g,q={})=>k.part(i,g,{zoom:4,...q}),X=x=>x-W/2,Y=z=>D/2-z;
+ const coat=Q.coat?P.dk(Q.coat,.8):P.paint('#454649',.62),sheet=P.paint(Q.sheet||'#3f4042',.7),metal=P.paint('#868b8e',.36),dark=P.dk('#151618',.55),part=(i,g,q={})=>k.part(i,g,{zoom:4,...q}),X=x=>x-W/2,Y=z=>D/2-z;
  const cs=new T.Group;root.add(cs);
  const L=k.face(root,'front',u(-W/2),0,0),R=k.face(root,'rear',u(W/2),0,0),F=k.face(cs,'left',0,0,u(H/2)),U=k.face(cs,'top',0,u(D/2),0),B=k.face(root,'right',0,0,u(-H/2));
  if(Q.kind=='fold'){const g=new T.Group,o=k.face(cs,'front',0,0,0);put(g,P.holed(P.rr(H,D,1.3),[P.rr(H-2.6,D-2.6,.6)],W,coat,.3),0,0,-W/2);o.add(g);
@@ -13,11 +13,11 @@ const AJAMini=(k,Q)=>{
  else{put(cs,rb(W-1.2,D-2,H-1,1,metal,.4),0,0,-H/2+.8);
   // dark cover: back, top and bottom, a little wider than the metal part
   const c=new T.Group,d=H-1.4;put(cs,rb(W,D,1.2,.6,coat,.2),0,0,-H/2);for(const q of [1,-1]){const t=k.face(cs,q>0?'top':'bottom',0,u(q*D/2),0);put(t,rb(W,d,1.1,.4,coat,.2),0,q>0?.7:-.7,-1.1)}}
- {const [x0,x1,z0,z1]=Q.S,w=x1-x0,h=z1-z0,cx=X((x0+x1)/2),yy=Y((z0+z1)/2),r=Q.kind!='plate'?1.4:1;put(F,rb(w,h,.3,r,sheet,0),cx,yy,Q.kind!='plate'?-.15:-.05);const o=P.outline(w,h,r,cx,yy,.16);o.material.color.set('#6f7173').convertSRGBToLinear();put(F,o,0,0,Q.kind!='plate'?.17:.28)}
+ if(Q.S){const [x0,x1,z0,z1]=Q.S,w=x1-x0,h=z1-z0,cx=X((x0+x1)/2),yy=Y((z0+z1)/2),r=Q.kind!='plate'?1.4:1;put(F,rb(w,h,.3,r,sheet,0),cx,yy,Q.kind!='plate'?-.15:-.05);const o=P.outline(w,h,r,cx,yy,.16);o.material.color.set('#6f7173').convertSRGBToLinear();put(F,o,0,0,Q.kind!='plate'?.17:.28)}
  const TOP={v:[[60.6,8.4],[56.4,16.4]].flatMap(([n,h])=>[-3,-2,-1,0,1,2,3].map(i=>[n+i*8.1,h])),s:[[22.4,8.4],[94.4,8.4],[22.4,16.4],[94.4,16.4]],...(Q.kind=='box'?{v:[],s:[[28.7,H/2],[88.1,H/2]]}:{}),...Q.top};
  for(const [x,h] of TOP.v){const g=new T.Group;g.add(cy(1.35,.06,HOLE));put(U,g,X(x),h-H/2,.02)}
  for(const [x,h] of TOP.s){const g=new T.Group;g.add(rg(3,1.9,.12,P.dk('#2f3032',.6)));g.add(cy(1.9,.1,NI2));for(const a of [0,1]){const b=bx(2.1,.5,.06,HOLE);b.rotation.z=a*Math.PI/2+.5;put(g,b,0,0,.08)}put(U,g,X(x),h-H/2,0)}
- if(Q.kind=='fold')put(U,bx(W-.6,.16,.05,P.dk('#26272a',.8)),0,-.4,.01);
+ if(Q.kind=='fold'&&!Q.noseam)put(U,bx(W-.6,.16,.05,P.dk('#26272a',.8)),0,-.4,.01);
  part('case',cs,{zoom:9});
  // ---- print
  const wid=o=>{const b=new T.Box3().setFromObject(o);return (b.max.x-b.min.x)/s},fz=Q.kind!='plate'?.2:.3;

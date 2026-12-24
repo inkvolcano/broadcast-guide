@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Move 4K practice remote</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}#rc{display:block;width:100%;height:auto;touch-action:manipulation}
+#rc [data-k]{cursor:pointer;outline:none}#rc [data-k] .f{fill:#fff;stroke:#16181a;stroke-width:3.4}#rc [data-k]:hover .f{fill:#e3eeee}#rc [data-k]:active .f,#rc .held .f{fill:#9fdcdc}#rc [data-k]:focus-visible .f{stroke:#e0483f;stroke-width:7}#rc .c .f{stroke:none}#rc .c:hover .f{filter:brightness(1.12)}#rc .c:active .f{filter:brightness(.8)}#rc .red .f{fill:#e60012}#rc .grn .f{fill:#009944}#rc .org .f{fill:#f08300}#rc .blu .f{fill:#0086d1}#rc .lit .f{fill:#ffb3a8}
+#rc text{font-family:Arial,Helvetica,sans-serif;fill:#16181a;pointer-events:none;text-anchor:middle}#rc .w{fill:#fff}#rc .bl{fill:#0099d9}
+#tv{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;container-type:inline-size}#cv{display:block;width:100%;height:100%}#fz{position:absolute;left:3%;top:4%;color:#fff;font:600 4cqw Barlow,sans-serif;text-shadow:0 1px 3px #000}
+#osd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:54%;background:#fff;color:#111;border:1px solid #111;padding:1.6cqw 2.6cqw;font:3.1cqw/1.42 Arial,Helvetica,sans-serif}#osd h3{margin:0 0 .6cqw;font-size:1em;text-align:center}#osd div{display:flex;justify-content:space-between;gap:4cqw;padding:0 .8cqw}#osd .on{background:#111;color:#fff}
+#say{margin:12px 0 0;min-height:112px}#say b{display:block}#say a{color:var(--ac);display:inline-block;padding:4px 12px 4px 0}#st{margin:10px 0 0;color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
+#keys{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}#keys button{font:inherit;font-weight:500;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--btn);color:var(--ink);cursor:pointer}button:focus-visible{outline:3px solid #e0483f;outline-offset:1px}
+@media(max-width:620px){#w{padding:10px;grid-template-columns:minmax(0,1fr);gap:8px}#rb{width:min(100%,246px);margin:0 auto}#st,#keys{display:none}#osd{min-width:66%;font-size:3.7cqw;line-height:1.28}}</style></head><body><div id="w">
+<div><div id="tv"><canvas id="cv" width="1280" height="720" role="img" aria-label="Practice picture of the camera"></canvas><div id="fz" hidden>Freeze</div><div id="osd" hidden></div></div>
+<p id="st"></p><div id="say" aria-live="polite"></div>
+<div id="keys" role="group" aria-label="Examples"><button data-q="menu">Open the menu</button><button data-q="*,#,4">Show the IP address</button><button data-q="preset,1">Save preset 1</button><button data-q="1">Call preset 1</button></div></div>
+<div id="rb"><svg id="rc" viewBox="158 42 548 1802" role="group" aria-label="Remote control"></svg></div>
+</div><script src="menus.js"></script><script src="sim.js"></script></body></html>

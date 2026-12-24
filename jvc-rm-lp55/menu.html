@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JVC RM-LP55 working remote</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#2e3336;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:start}#left{display:grid;gap:12px}
+canvas{width:100%;display:block;border-radius:4px}#cv{cursor:pointer;touch-action:manipulation}
+@media(max-width:620px){#wrap{grid-template-columns:minmax(0,1fr)}#cv{max-width:340px;margin:auto}}
+#tip{min-height:150px;background:#1c1f21;border-radius:4px;padding:10px 12px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600;font-size:19px;display:block;line-height:1.2}#tip a{color:#86d3d1}#tip p{margin:2px 0}
+#tvb p{margin:0 0 4px}.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0c0e0f;border:1px solid #6b7376;border-radius:4px;min-height:44px;padding:0 12px;cursor:pointer;touch-action:manipulation}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+</style></head><body><div id="wrap"><div id="left">
+<canvas id="lcd" width="960" height="205" role="img" aria-label="The LCD of the remote"></canvas>
+<div class="row"><button data-a="menu+">MENU ▲</button><button data-a="menu-">MENU ▼</button><button data-a="f1+">FUNC1 ▲</button><button data-a="f1-">FUNC1 ▼</button><button data-a="f2+">FUNC2 ▲</button><button data-a="f2-">FUNC2 ▼</button><button data-a="enter">ENTER/SET</button></div>
+<div id="tip" aria-live="polite"></div>
+<div id="tvb" hidden><p>On the monitor</p><canvas id="tv" width="640" height="390" role="img" aria-label="The title on the monitor"></canvas></div>
+<div class="row"><button data-a="f1r+">FUNC1 ▲ and ▼ together</button><button data-a="f2r+">FUNC2 ▲ and ▼ together</button></div>
+<div class="row"><button data-a="power" id="pw">OPERATE</button><button data-a="setup">Start with ENTER/SET and FAR held</button><button data-a="setup1">Start with ENTER/SET held</button><button data-a="reset">Start with both MENU held</button><button data-a="contrast-">Contrast lighter</button><button data-a="contrast+">Contrast darker</button><button data-a="home">Start again</button></div>
+</div><canvas id="cv" role="img" aria-label="Front of the remote"></canvas></div>
+<script src="panel.js"></script><script src="menus.js"></script><script src="act.js"></script><script src="sim.js"></script></body></html>

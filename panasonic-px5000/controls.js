@@ -127,5 +127,5 @@ lm('1/3',1),p48('1/3',1),lm('2/4',2),p48('2/4',2),xin('1/3',1,3),xin('2/4',2,4),
 {id:'tcin',n:'TC IN connector',label:'TC IN',g:'grip',what:'Takes in time code from another device.',spec:[['Type','BNC'],['Input','0.5 to 8 V, 10 kΩ']],p:[25,80,253]},
 {id:'tcout',n:'TC OUT connector',label:'TC OUT',g:'grip',what:'Sends the time code of the camera to another device.',spec:[['Type','BNC'],['Output','2.0 ± 0.5 V, low impedance']],p:[25,80,253]},
 // ---------- underside
-{id:'tripod',n:'Tripod mount',label:NL,g:'bottom',what:'Slides onto the optional tripod adaptor SHAN-TM700 until it clicks.',p:[15,121]}
+{id:'tripod',n:'Tripod mount',label:NL,g:'bottom',est:'The manual does not show this side, so the model leaves it plain.',what:'Slides onto the optional tripod adaptor SHAN-TM700 until it clicks.',p:[15,121]}
 ];}

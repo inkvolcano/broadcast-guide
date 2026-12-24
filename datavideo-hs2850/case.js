@@ -78,7 +78,8 @@ function HSCase(k,o={}){
  const group=(g,x,y,w,h,name,nw,o={})=>{const r=2.6,c=x+w/2+(o.dx||0),yy=o.low?y+h:y;g.beginPath();g.roundRect(x,y,w,h,r);g.stroke();if(name){g.clearRect(c-nw/2-1.4,yy-1.4,nw+2.8,2.8);tx(g,name,c,yy,1.75,{w:nw})}};
 
  /* ---------- lit push buttons ---------- */
- const LIT={r:['#e4313c','#c0101c','#2a0406'],g:['#2fc95a','#0b9a34','#03230c'],b:['#5f7df0','#2a49d0','#0a1030'],o:['#f0a04a','#c56a10','#2a1402']};
+ /* n = lit, but the colour of the light is not documented: plain grey */
+ const LIT={n:['#7b808a','#000','#000'],r:['#e4313c','#c0101c','#2a0406'],g:['#2fc95a','#0b9a34','#03230c'],b:['#5f7df0','#2a49d0','#0a1030'],o:['#f0a04a','#c56a10','#2a1402']};
  const icon=n=>{const g=new T.Group,K=(w,h,x,y,z=.02,c='#0c0c0e')=>{const e=P.flat(new T.Mesh(new T.PlaneGeometry(u(w),u(h)),new T.MeshBasicMaterial({color:col(c),toneMapped:false})));put(g,e,x,y,z)};K(6.8,6.8,0,0);const w=(a,b,x,y)=>K(a,b,x,y,.05,'#f2f3f5');
   if(n=='h1')w(3.6,5.6,1,0);if(n=='v1')w(5.6,3.2,0,-1.2);if(n=='c2'){w(1.8,5.6,-1.9,0);w(1.8,5.6,1.9,0)}if(n=='m2'){w(5.6,1.8,0,1.9);w(5.6,1.8,0,-1.9)}
   if(n=='heart'||n=='circle'||n=='diamond'){w(5.8,5.8,0,0);const sh=new T.Shape;if(n=='heart'){sh.moveTo(0,u(-2.3));sh.bezierCurveTo(u(-3.6),u(.4),u(-2),u(2.7),0,u(1.2));sh.bezierCurveTo(u(2),u(2.7),u(3.6),u(.4),0,u(-2.3))}else if(n=='circle')sh.absarc(0,0,u(2),0,Math.PI*2);else{sh.moveTo(0,u(2.5));sh.lineTo(u(2.5),0);sh.lineTo(0,u(-2.5));sh.lineTo(u(-2.5),0)}const e=P.flat(new T.Mesh(new T.ShapeGeometry(sh,20),new T.MeshBasicMaterial({color:col('#0c0c0e'),toneMapped:false,side:T.DoubleSide})));put(g,e,0,0,.08)}

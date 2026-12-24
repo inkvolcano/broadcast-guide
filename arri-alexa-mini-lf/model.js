@@ -4,7 +4,7 @@
 const MINILF=(()=>{
 const BK='#1d1f21',BK2='#141618',PAN='#26292b',WH='#eceeed',BLU='#0a4fae',GOLD='#d9b45a';
 function tools(k,s){const T=k.T,root=k.group(null,0,0,0);root.scale.setScalar(s);
- const metal=k.mat('#b9bfc1',{metalness:.8,roughness:.32}),dark=k.mat('#3a3f42',{metalness:.6,roughness:.4}),gold=k.mat(GOLD,{metalness:.8,roughness:.3});
+ const metal=k.mat('#b9bfc1',{metalness:.8,roughness:.32}),dark=k.mat('#3a3f42',{metalness:.6,roughness:.4}),gold=k.mat('#9a9fa1',{metalness:.5,roughness:.45}),brass=k.mat(GOLD,{metalness:.8,roughness:.3})/* sockets inside: plain gray where no color photo shows them */;
  const at=(p,o,x=0,y=0,z=0)=>k.put(p,o,x,y,z),grp=(p,x=0,y=0,z=0)=>k.group(p,x,y,z);
  /* smooth body from cross-sections along x: rings[i]=[[x,y,z],...], all of the same length. Normals are averaged only where faces bend less than 35 degrees. */
  const skin=(R,m)=>{const v=[],n=R[0].length,tri=(a,b,c)=>v.push(a,b,c);for(let r=0;r<R.length-1;r++)for(let i=0;i<n;i++){const j=(i+1)%n,a=R[r][i],b=R[r][j],c=R[r+1][i],d=R[r+1][j];tri(a,c,b);tri(b,c,d)}
@@ -17,12 +17,12 @@ function tools(k,s){const T=k.T,root=k.group(null,0,0,0);root.scale.setScalar(s)
  const plate=(pts,d,m,holes,b=.25)=>k.ext(shape(pts,holes),d,m,b),line=(pts,w,m='#0a0b0c')=>{const g=grp(null);k.scene.remove(g);pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<.01)return;const b=k.box(L+w,w,.12,m);b.castShadow=false;b.position.set((p[0]+q[0])/2,(p[1]+q[1])/2,.04);b.rotation.z=Math.atan2(q[1]-p[1],q[0]-p[0]);g.add(b)});return g};
  const torx=(r=1.9)=>{const g=new T.Group;g.add(k.cyl(r,.7,metal));at(g,k.cyl(r*.5,.75,'#0c0d0e',{seg:6}));return g};
  /* round multi-pin sockets: r = outer radius, pins = [[x,y],...] as fractions, seen by the user */
- const lemo=(r,pins,o={})=>{const g=new T.Group;g.add(k.cyl(r,o.f||1.2,dark));g.add(k.tube(r*.86,r*.82,r*.62,o.h||3.4,metal));at(g,k.cyl(r*.62,o.in||1.6,'#0b0c0d'));if(o.key!==0)at(g,k.box(r*.2,r*.12,o.h||3.4,metal),Math.cos(o.key??2.3)*r*.58,Math.sin(o.key??2.3)*r*.58,(o.h||3.4)/2).rotation.z=o.key??2.3;for(const [x,y] of pins)at(g,k.cyl(r*(o.pr||.065),.5,gold,{seg:12}),x*r*.5,y*r*.5,o.in||1.6);return g};
+ const lemo=(r,pins,o={})=>{const g=new T.Group;g.add(k.cyl(r,o.f||1.2,dark));g.add(k.tube(r*.86,r*.82,r*.62,o.h||3.4,metal));at(g,k.cyl(r*.62,o.in||1.6,o.ins||'#4c4f51'));if(o.key!==0)at(g,k.box(r*.2,r*.12,o.h||3.4,metal),Math.cos(o.key??2.3)*r*.58,Math.sin(o.key??2.3)*r*.58,(o.h||3.4)/2).rotation.z=o.key??2.3;for(const [x,y] of pins)at(g,k.cyl(r*(o.pr||.065),.5,o.pin||gold,{seg:12}),x*r*.5,y*r*.5,o.in||1.6);return g};
  const sma=(h=9.4)=>{const g=new T.Group;g.add(k.cyl(4.5,1.6,metal,{seg:6}));at(g,k.tube(2.9,2.9,1.9,h-1.6,k.mat('#c9a95a',{metalness:.8,roughness:.35})),0,0,1.6);at(g,k.cyl(1.9,h-3,'#17191b'),0,0,1);at(g,k.cyl(.5,.4,gold),0,0,h-2);return g};
- const bnc=(L=12.5)=>{const g=new T.Group;g.add(k.cyl(7,1.3,dark));g.add(k.tube(5,5,3.9,L,metal));at(g,k.cyl(3.9,L-3.5,'#e6e6e0'));at(g,k.cyl(.9,L-1.5,gold));for(const y of [-1,1])at(g,k.box(1.6,1.6,1.6,metal),y*5.4,0,L-2.9);return g};
+ const bnc=(L=12.5)=>{const g=new T.Group;g.add(k.cyl(7,1.3,dark));g.add(k.tube(5,5,3.9,L,metal));at(g,k.cyl(3.9,L-3.5,'#7c8082'));at(g,k.cyl(.9,L-1.5,gold));for(const y of [-1,1])at(g,k.box(1.6,1.6,1.6,metal),y*5.4,0,L-2.9);return g};
  const btn=(w,h,s,o={})=>{const g=new T.Group;at(g,plate(rr(w+1.6,h+1.6,(h+1.6)/2.6),.35,'#0b0c0d',[],.05));at(g,plate(rr(w,h,h/2.6),1,'#2d3133',[],.3),0,0,.2);if(o.led!=null)at(g,k.cyl(.75,.2,'#dfe5e6'),o.led,0,1.15);at(g,k.text(s,{h:o.h||4,color:WH}),o.tx||0,0,1.3);return g};
  const wifi=(h=4,c=WH)=>{const g=new T.Group,m=()=>new T.MeshBasicMaterial({color:c});at(g,new T.Mesh(new T.CircleGeometry(h*.12,16),m()));for(const r of [.38,.66,.94])at(g,new T.Mesh(new T.RingGeometry(h*(r-.08),h*(r+.05),24,1,Math.PI*.25,Math.PI*.5),m()));g.traverse(q=>q.userData.ink=1);return g};
- return {T,root,metal,dark,gold,at,grp,skin,shape,rr,plate,line,torx,lemo,sma,bnc,btn,wifi}}
+ return {T,root,metal,dark,gold,brass,at,grp,skin,shape,rr,plate,line,torx,lemo,sma,bnc,btn,wifi}}
 const ringPins=(n,a0=2.2,r=1,dir=1)=>Array.from({length:n},(_,i)=>{const a=a0+dir*i/n*Math.PI*2;return [Math.cos(a)*r,Math.sin(a)*r]});
 const home=(g,w,h,s)=>{const V=s?.V||{fps:'24.000',tc:'01:26:32:15',prate:'24p',shutter:'172.8°',ei:'800',nd:'0.6',wb:'5600',codec:'ARRIRAW',res:'3.8K LF 16:9 - UHD',look:'ARRI 709'},u=w/800,F='"Barlow",Arial',tx=(t,x,y,z,c,al='left',b=400)=>{g.font=`${b} ${z*u}px ${F}`;g.fillStyle=c;g.textAlign=al;g.textBaseline='top';g.fillText(t,x*u,y*u)};g.fillStyle='#fff';g.fillRect(0,0,w,h);
  [['FPS',V.fps,0,0],['TC',V.tc,268,0],['SHUTTER',V.shutter,535,0],['EI',V.ei,0,360],['ND',V.nd,268,360],['WB',V.wb,535,360]].forEach(([l,v,x,y])=>{g.fillStyle='#262626';g.fillRect(x*u,y*u,265*u,120*u);tx(l,x+8,y+8,25,'#fff');tx(v,x+132,y+44,l=='TC'?40:50,'#fff','center',600)});tx('@'+V.prate.replace('p',' p'),525,8,25,'#fff','right');tx('+0.0',724,40,26,'#fff','left',600);
@@ -175,31 +175,33 @@ function mvf(k){const Q=tools(k,1/13),{T,root,metal,dark,gold,at,grp,skin,rr,pla
 
 /* ================= CCM-1 =================
    Front and rear drawings on p. 31, scale from the 142 mm wide screen (4.12 pixels per mm). The manual gives no depth. */
+const nocol=(Q,k,y,z)=>{for(const [s,q] of [['left',z],['right',-z]]){const f=k.face(Q.root,s,0,y,z),g=new k.T.Group;g.add(Q.plate(Q.rr(78,9,2),.6,'#eceeed',[],.1));Q.at(g,k.text('Colours not confirmed',{h:5,color:'#17191b'}),0,0,.75);f.add(g)}};
 function ccm(k){const Q=tools(k,1/18),{T,root,metal,dark,gold,at,grp,rr,plate,torx,lemo,bnc,line}=Q,part=(id,o,q={})=>k.part(id,o,{zoom:5.5,...q}),x=px=>(px-444)/4.12,y=py=>(286-py)/4.12,yr=py=>(1589-py)/4.12,DP=14;
- at(root,plate(rr(174.5,112,5),DP,'#232628',[],1.4),0,0,-DP);const F=k.face(root,'left',0,0,0),R=k.face(root,'right',0,0,-DP);
+ at(root,plate(rr(174.5,112,5),DP,'#3e3f3f',[],1.4),0,0,-DP);const F=k.face(root,'left',0,0,0),R=k.face(root,'right',0,0,-DP);
  at(F,plate([[x(92),y(62)],[x(797),y(62)],[x(797),y(509)],[x(92),y(509)],[x(92),y(470)],[x(115),y(447)],[x(115),y(212)],[x(92),y(192)]],.5,'#0b0c0d',[],.1),0,0,-.1);
  part('cdisp',at(F,k.screen(142,88.7,960,(g,w,h)=>{g.fillStyle='#12181b';g.fillRect(0,0,w,h);g.fillStyle='#8fa0a3';g.textAlign='center';g.font='30px Barlow,Arial';g.fillText('The manual shows this screen without a picture.',w/2,h/2)}),x(458),y(284),.6),{zoom:11});
  const lb=k.text('CCM-1',{h:4,color:WH});lb.rotation.z=Math.PI/2;at(F,lb,x(116),y(130),.6);at(F,k.text('ARRI',{h:5,color:WH,w:700}),x(442),y(488),.6);
- const sb=t=>{const g=new T.Group;g.add(plate(rr(4.4,6.2,1),1.4,'#454b4e',[],.3));const q=k.text(t,{h:t.length>1?1.7:3,color:WH});q.rotation.z=Math.PI/2;at(g,q,0,0,1.45);return g};part('cmenu',at(F,sb('MENU'),x(96),y(244),0),{press:.5});[287,330,373,416].forEach((p,i)=>part('cuser',at(F,sb(String(i+1)),x(96),y(p),0),{press:.5}));
+ const sb=t=>{const g=new T.Group;g.add(plate(rr(4.4,6.2,1),1.4,'#505151',[],.3));const q=k.text(t,{h:t.length>1?1.7:3,color:WH});q.rotation.z=Math.PI/2;at(g,q,0,0,1.45);return g};part('cmenu',at(F,sb('MENU'),x(96),y(244),0),{press:.5});[287,330,373,416].forEach((p,i)=>part('cuser',at(F,sb(String(i+1)),x(96),y(p),0),{press:.5}));
  /* rear, x as in the drawing */
- at(R,plate([[x(145),yr(1450)],[x(159),yr(1436)],[x(702),yr(1436)],[x(716),yr(1450)],[x(716),yr(1683)],[x(702),yr(1697)],[x(159),yr(1697)],[x(145),yr(1683)]],9,'#1c1f21',[],1.2));
- {const f=new T.Group;for(let i=0;i<24;i++)at(f,k.box(2,51,1.2,'#34393c'),x(315+i*15.6),yr(1542),9.2);for(let i=0;i<8;i++)at(f,k.box(2,22.4,1.2,'#34393c'),x(191+i*15.5),yr(1601),9.2);at(R,f)}
- {const g=new T.Group;g.add(plate(rr(35.7,21,2),1,'#2f3436'));const w=(L,x0,y0,a)=>{const b=k.box(L,.35,.1,WH);b.rotation.z=a;at(g,b,x0,y0,1.05)};w(9,0,0,0);w(2.6,-.6,.9,.8);w(2.6,1.2,-.9,-.8);w(2,1.2,1.85,0);w(2,3,-1.85,0);at(g,k.cyl(.9,.12,WH),-4.6,0,1);at(g,k.cyl(.6,.12,WH),2.4,1.85,1);at(g,k.box(1.1,1.1,.12,WH),4.3,-1.85,1.05);part('cusbc',at(R,g,x(220),yr(1501),8.8))}
+ at(R,plate([[x(145),yr(1450)],[x(159),yr(1436)],[x(702),yr(1436)],[x(716),yr(1450)],[x(716),yr(1683)],[x(702),yr(1697)],[x(159),yr(1697)],[x(145),yr(1683)]],9,'#363737',[],1.2));
+ {const f=new T.Group;for(let i=0;i<24;i++)at(f,k.box(2,51,1.2,'#484949'),x(315+i*15.6),yr(1542),9.2);for(let i=0;i<8;i++)at(f,k.box(2,22.4,1.2,'#484949'),x(191+i*15.5),yr(1601),9.2);at(R,f)}
+ {const g=new T.Group;g.add(plate(rr(35.7,21,2),1,'#484949'));const w=(L,x0,y0,a)=>{const b=k.box(L,.35,.1,WH);b.rotation.z=a;at(g,b,x0,y0,1.05)};w(9,0,0,0);w(2.6,-.6,.9,.8);w(2.6,1.2,-.9,-.8);w(2,1.2,1.85,0);w(2,3,-1.85,0);at(g,k.cyl(.9,.12,WH),-4.6,0,1);at(g,k.cyl(.6,.12,WH),2.4,1.85,1);at(g,k.box(1.1,1.1,.12,WH),4.3,-1.85,1.05);part('cusbc',at(R,g,x(220),yr(1501),8.8))}
  at(R,k.text('SMALLHD',{h:4.4,color:WH}),x(204),yr(1403),.1);
- const rb=(id,px,py,mk)=>{const g=new T.Group;g.add(plate(rr(8.8,8.8,1.6),.4,'#0b0c0d'));at(g,plate(rr(6.6,6.6,1.4),1.6,'#454b4e'));mk(g);part(id,at(R,g,x(px),yr(py),0),{press:.5})};
- rb('cpower',613,1403,g=>{at(g,k.ring(1.8,1.4,.15,WH),0,0,1.6);at(g,k.box(.4,2,.2,WH),0,1,1.7)});rb('cback',675,1403,g=>{at(g,k.box(4,.4,.1,WH),0,0,1.75);for(const q of [-1,1]){const b=k.box(1.9,.4,.1,WH);b.rotation.z=q*-.75;at(g,b,1.4,q*.62,1.75)}});rb('cjoy',735,1403,g=>{at(g,k.cyl(2.6,1.4,'#2b2f31'),0,0,1.6);at(g,k.cyl(1.7,1.8,'#5d6467'),0,0,1.8)});
+ const rb=(id,px,py,mk)=>{const g=new T.Group;g.add(plate(rr(8.8,8.8,1.6),.4,'#0b0c0d'));at(g,plate(rr(6.6,6.6,1.4),1.6,'#505151'));mk(g);part(id,at(R,g,x(px),yr(py),0),{press:.5})};
+ rb('cpower',613,1403,g=>{at(g,k.ring(1.8,1.4,.15,WH),0,0,1.6);at(g,k.box(.4,2,.2,WH),0,1,1.7)});rb('cback',675,1403,g=>{at(g,k.box(4,.4,.1,WH),0,0,1.75);for(const q of [-1,1]){const b=k.box(1.9,.4,.1,WH);b.rotation.z=q*-.75;at(g,b,1.4,q*.62,1.75)}});rb('cjoy',735,1403,g=>{at(g,k.cyl(2.6,1.4,'#222323'),0,0,1.6);at(g,k.cyl(1.7,1.8,'#5c5d5d'),0,0,1.8)});
  {const g=new T.Group;g.add(plate(rr(11.4,9.8,2),.4,'#0b0c0d'));at(g,plate(rr(5.6,7.8,1.4),1.6,'#c9ced0'),1.9,0,.2);part('clock',at(R,g,x(748),yr(1464)))}
  /* step in the right edge of the back */
  at(R,line([[x(803),yr(1494)],[x(797),yr(1504)],[x(793),yr(1513)],[x(746),yr(1513)],[x(741),yr(1519)],[x(741),yr(1747)],[x(746),yr(1753)],[x(780),yr(1753)],[x(789),yr(1763)],[x(803),yr(1786)]],.4,'#0a0b0c'),0,0,.02);
  /* pin-lock points */
  const pl=()=>{const g=new T.Group;g.add(k.cyl(2.7,.3,metal));g.add(k.cyl(1.9,.4,'#050606'));for(const q of [-5,5])at(g,k.cyl(1.4,.35,'#050606'),q,0,.1);return g};
  for(const [side,px,py,xx,yy] of [['top',0,0,0,56],['bottom',0,0,0,-56]])part('cpin',at(k.face(root,side,0,yy,-DP/2),pl(),0,0,-.1));part('cpin',at(k.face(root,'rear',87.2,0,-DP/2),pl(),0,-.2,-.1));
- {const g=new T.Group;at(g,plate(rr(17.4,16.4,1.4),3,'#34393c'));const q=pl();at(g,q,0,3.4,3);part('cpin',at(R,g,x(444),yr(1786),0))}
- for(const [px,py,w,h] of [[444,1376,20.4,8.6],[102,1589,8.6,20.2]])at(R,plate(rr(w,h,1.2),.8,'#34393c'),x(px),yr(py),0);
+ {const g=new T.Group;at(g,plate(rr(17.4,16.4,1.4),3,'#484949'));const q=pl();at(g,q,0,3.4,3);part('cpin',at(R,g,x(444),yr(1786),0))}
+ for(const [px,py,w,h] of [[444,1376,20.4,8.6],[102,1589,8.6,20.2]])at(R,plate(rr(w,h,1.2),.8,'#484949'),x(px),yr(py),0);
  /* connectors point down from the lower edge of the rear block */
  const C=k.face(root,'bottom',0,yr(1697),-DP-5),cx=px=>-x(px);const lab=(t,px,s)=>{at(R,k.text(t,{h:3,color:WH}),x(px),yr(1668),9.15);if(s)at(R,k.text(s,{h:1.7,color:WH}),x(px),yr(1682),9.15)};
  {const g=new T.Group;g.add(k.cyl(4.8,1,dark));g.add(k.tube(4.2,4.2,2.6,3.6,metal));at(g,k.cyl(.5,2.6,gold));part('cvf',at(C,g,cx(201),0,0),{el:-.45});lab('VF',201)}
  part('cpwr',at(C,lemo(5,[[0,.9],[-.6,-.6],[.85,0]],{pr:.13}),cx(278)),{el:-.45});lab('PWR IN',278,'10-34 VDC 2.0 A');part('csdi',at(C,bnc(),cx(355)),{el:-.45});lab('SDI',355,'IN');part('csdio',at(C,bnc(),cx(532)),{el:-.45});lab('SDI',532,'IN/OUT');
  {const g=new T.Group;g.add(k.ring(3.6,1.8,.8,metal));g.add(k.cyl(1.8,.1,'#000000'));part('cphones',at(C,g,cx(597)),{el:-.45});at(R,k.ring(1.7,1.35,.1,WH),x(597),yr(1671),9.1);for(const q of [-1,1])at(R,k.box(.9,1.5,.12,WH),x(597)+q*1.7,yr(1681),9.15)}part('cusb',at(C,lemo(5,ringPins(5,2.4),{}),cx(660)),{el:-.45});lab('USB',660);
+ nocol(Q,k,65,-7);
 }
 return {build(k,id){id=='mvf'?mvf(k):id=='ccm'?ccm(k):camera(k)},door:o=>{if(mdoor)mdoor.rotation.y=o*1.75},flip:o=>{if(flip)flip.rotation.y=-o*1.7}}})();

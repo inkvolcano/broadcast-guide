@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JVC RM-HP250 working panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#2e3336;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:12px}#cv{display:grid;gap:8px}
+canvas{width:100%;display:block;border-radius:4px;cursor:pointer;touch-action:manipulation}
+#tip{min-height:128px;background:#1c1f21;border-radius:4px;padding:10px 12px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600;font-size:19px;display:block;line-height:1.2}#tip a{color:#86d3d1}#tip p{margin:2px 0}#tip .n{color:#c3cccc}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0c0e0f;border:1px solid #6b7376;border-radius:4px;min-height:44px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+</style></head><body><div id="wrap">
+<canvas id="lcd" width="1000" height="230" role="img" aria-label="The LCD of the unit"></canvas>
+<div class="row knob"><button data-a="menu">MENU</button><button data-a="hold">Hold MENU</button><button data-a="shutter-">Turn SHUTTER left</button><button data-a="press">Press SHUTTER</button><button data-a="shutter+">Turn SHUTTER right</button></div>
+<div id="tip" aria-live="polite"></div>
+<div id="cv"></div>
+<div class="row"><button data-a="vpress">Press VARIABLE</button><button data-a="aset">Hold AUTO</button><button data-a="sd" id="sd" aria-pressed="false">Camera in an SD format</button><button data-a="all" id="al" aria-pressed="false">All menu items</button><button data-a="home">Start again</button></div>
+</div>
+<script src="panel.js"></script><script src="menus.js"></script><script src="act.js"></script><script src="sim.js"></script></body></html>

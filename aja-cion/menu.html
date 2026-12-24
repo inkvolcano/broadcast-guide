@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AJA CION screen and buttons</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--red:light-dark(#d3121f,#ff5a5f);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:5px;cursor:pointer;touch-action:manipulation;padding:4px;color:#eef1f2;background:#34393d;user-select:none;-webkit-user-select:none}
+button.g{background:#c9cdcf;color:#16191b}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:66px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{background:none;border:2px solid var(--ink);color:var(--ink);padding:0 12px}.row button.sel{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+#dev{background:#1d1f21;border-radius:10px;padding:14px;display:grid;gap:12px;color:#e3e6e8}
+canvas{display:block;width:100%;height:auto;background:#000}
+#dev button{background:#2b2e31;color:#e9ecee;border:1px solid #494e53;font-size:14px;min-height:48px;padding:4px 2px}#dev button.on{background:#f4f6f8;color:#111;box-shadow:0 0 12px #cfe2f2}
+.pn{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3.1fr) 84px;gap:10px;align-items:center}
+.r1{grid-column:1/-1;display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3.1fr) 84px;gap:10px}.r1>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.r1>div:only-child{grid-column:2}
+.gl{border:2px solid #5b6066;border-radius:6px;background:#050506;padding:12px 12px 6px}.gl svg{display:block;margin:6px auto 2px;height:26px}
+.kn{display:grid;gap:8px;grid-template-columns:1fr 1fr;align-content:center}.kn [data-k=push]{grid-column:1/-1;border-radius:28px;min-height:56px}
+#dev [data-k=rec]{grid-column:1/-1;justify-self:center;width:64px;height:64px;border-radius:50%;background:#b3161f;border-color:#e06a70;margin-top:14px}#dev [data-k=rec].on{background:#ff2b39;box-shadow:0 0 18px #ff5560}
+#dev [data-k=power]{border-radius:50%;width:60px;height:60px;justify-self:center}
+.au{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;font-weight:600;font-size:14px}.vu{display:grid;grid-template-columns:30px 30px;gap:3px 12px;text-align:center;font-size:13px;color:#7db7f0;white-space:nowrap}.vu s{height:8px;background:#1c2a20;border-radius:1px}
+.kb{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:6px 8px;align-items:center}.kb b{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 18%,#fff 0 3px,#0c0d0e 3.5px);border:1px solid #6b7480;vertical-align:middle;margin-right:8px}.kb .dim{opacity:.55}.kb .w{grid-column:2/-1}
+i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#15181c;border:1px solid #6b7480;margin-right:8px}i.g{background:#35d65a;border-color:#c9f7d3}
+#tx{display:none;grid-template-columns:1fr auto;gap:8px}#tx.on{display:grid}#tx input{font:inherit;font-size:16px;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}#tx button{background:var(--ink);color:var(--bg);padding:0 16px}
+@media(max-width:760px){.pn,.r1{grid-template-columns:minmax(0,1fr)}.r1>div,.r1>div:only-child{grid-column:1}.r1>[data-k=status]{order:-1}.gl{order:-1}.top{order:-2}.kn{grid-template-columns:1fr 1fr 1fr}.kn [data-k=push]{grid-column:2;grid-row:1}.kn [data-k="knob+"]{grid-column:3;grid-row:1}#dev button{font-size:12px}.au{grid-template-columns:minmax(0,1fr)}.vu{justify-content:center}.pw{display:grid;grid-template-columns:auto auto;justify-content:center}}
+</style></head><body><div id="w">
+<div id="dev"><div class="pn" id="p"></div><div class="au" id="au"></div></div>
+<div id="say" aria-live="polite"></div>
+<form id="tx"><input id="ti" aria-label="Type the name"><button>Enter</button></form>
+<div class="row" id="med" role="group" aria-label="Pak, cables, light and special presses"></div>
+<h3>Picture on a monitor at SDI MONITOR</h3>
+<canvas id="mon" width="1280" height="720" role="img" aria-label="Monitor picture with text"></canvas>
+<p style="font-size:14px;line-height:1.45;margin:14px 0">The clips, battery, free space and sound levels on this screen are made up for practice. On the camera, EI 800 and 1000 limit some gamma and color choices; the manual does not say which, so all of them work here.</p><h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
+</div>
+<script src="menus.js"></script><script src="cionsim.js"></script><script src="tasks.js"></script>
+<script>{
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const S=new CionSim,$=i=>document.getElementById(i),bt=(k,t,a)=>`<button data-k="${k}"${a?` aria-label="${a}"`:''}>${t}</button>`,VC=['#e23a1c','#ff9a1e','#ff9a1e','#22d45a','#22d45a','#22d45a','#22d45a'];
+$('p').innerHTML=`<div class="r1 top">${bt('status','STATUS')}<div>${bt('rev','◀◀','Reverse')}${bt('play','▶','Play')}${bt('ff','▶▶','Fast forward')}${bt('stop','■','Stop')}${bt('eject','⏏','Eject')}</div></div><div class="kn">${bt('knob-','↺','Turn the knob left')}${bt('knob+','↻','Turn the knob right')}${bt('push','Push knob')}${bt('rec','','Record')}</div><div class="gl"><canvas id="lcd" width="960" height="720" role="img" aria-label="Screen of the camera"></canvas><svg viewBox="0 0 100 23" fill="#6fb1e6" aria-hidden="true"><path d="M0 21.5 20 1h7l15 20.5H31l-4-5.700H17l3-4.500h4.500L22.500 7.200 11 21.500zM47 1h9.500v17.600L53 23H43v-4.900h4zM58 21.500 78 1h7l15 20.500H89l-4-5.700H75l3-4.500h4.500L80.500 7.200 69 21.500z"/></svg></div><div class="pw" style="display:grid">${bt('power','⏻','Power')}</div><div class="r1"><div>${bt('config','CONFIG')}${bt('media','MEDIA')}${bt('fps','FPS')}${bt('ei','EI')}${bt('wb','WB')}</div></div>`;
+$('au').innerHTML=`<div class="vu" role="img" aria-label="Sound meters">${VC.map((c,i)=>`<s data-v="${i}" data-c="0"></s><s data-v="${i}" data-c="1"></s>`).join('')}<span>CH 1</span><span>CH 2</span></div><div class="kb" id="kb"></div>`;
+const g=$('lcd').getContext('2d'),mg=$('mon').getContext('2d'),T=$('task');T.innerHTML=CION_TASKS.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
+let task,done=0,last='',seen='',kseen='',held=0,tm=0,rp=0;
+const steps=()=>{$('steps').innerHTML=task.s.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.s.length?'<li class="done">Done. Pick another task above.</li>':'')};
+function start(i){task=CION_TASKS[i];done=0;S.ev={};steps()}
+function act(a){const [k,v]=a.split(':');if(k=='hold')S.hold(v);else if(k=='cable')S.cable(v);else if(k=='mod')S.cable('pak');else if(k=='knob'&&v)S.knob(+v[0],v.slice(1));else if(k=='sw')S.swi(+v);else S.press(a);update()}
+const refill=(box,h)=>{const f=document.activeElement,k=box.contains(f)?f.dataset.m:'';box.innerHTML=h;if(k)[...box.querySelectorAll('[data-m]')].find(b=>b.dataset.m==k)?.focus()};
+function extra(){const led=S.mount&&S.on?'g':'',h=[['cable:pak',`<i class="${led}"></i>`+(S.pak?'Pull out the Pak':'Put in the Pak')],['hold:push','Hold the knob'],['hold:wb','Hold WB'],['hold:power','Hold POWER'],['cable:lanc','Press record on the LANC collar'],['cable:light','Light: '+['daylight','tungsten','almost dark'][S.light]],['cable:snd','Sound: '+['none','good','too loud'][S.snd]],['cable:ref',S.ref?'Take away the sync signal':'Connect a sync signal'],['cable:ltc',S.ltc?'Take away the timecode':'Connect timecode'],['cable:full',S.free>16?'Make the Pak nearly full':'Use an emptier Pak'],['cable:batt',S.batt>12?'Drain the battery':'Fresh battery']].map(([m,t])=>`<button data-m="${m}">${t}</button>`).join('');if(h!=seen){refill($('med'),h);seen=h}}
+function kn(){const h=['CH 1','CH 2','Phones'].map((n,i)=>`<span>${n}</span><button data-m="knob:${i}-"${S.pop[i]?'':' class="dim"'} aria-label="${n} down">−</button><button data-m="knob:${i}push"><b style="transform:rotate(${(S.kn[i]-5)*27}deg)"></b>${S.pop[i]?'Push in':'Push'}</button><button data-m="knob:${i}+"${S.pop[i]?'':' class="dim"'} aria-label="${n} up">+</button>`).join('')+S.sw.map((v,i)=>`<span>Switch CH ${i+1}</span><button class="w" data-m="sw:${i}">${['LINE','MIC','+48V'][v]}</button>`).join('');if(h!=kseen){refill($('kb'),h);kseen=h}}
+function post(){const c={};for(const k in S)if(!['ev','pre','say'].includes(k))c[k]=S[k];parent.postMessage({sim:{state:JSON.parse(JSON.stringify(c)),h:$('w').offsetHeight+30}},'*')}
+function update(){S.draw(g);S.monitor(mg);const L=S.lights();document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',!!(L.btn[e.dataset.k]||(L.all&&!/knob|push|rec|power/.test(e.dataset.k)))));document.querySelectorAll('[data-v]').forEach(e=>{const i=+e.dataset.v;e.style.background=7-i<=L.vu[+e.dataset.c]?VC[i]:''});if(S.say!=last){last=S.say;$('say').textContent=last}
+ const x=S.ed?.k=='text';if($('tx').classList.toggle('on',x)&&!$('ti').dataset.o){$('ti').value=S.v[S.now().id];$('ti').maxLength=S.now().max;$('ti').dataset.o=1}if(!x)delete $('ti').dataset.o;
+ kn();extra();while(done<task.s.length&&task.s[done][1](S)){done++;steps()}post()}
+const stop=()=>{clearTimeout(tm);clearInterval(rp);if(S.pw>0){S.up();update()}};
+$('dev').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');held=0;stop();if(!b)return;const k=b.dataset.k;if(k=='power'){if(S.on&&!S.boot){S.down();held=1;update()}return}if(k=='push'||k=='wb'){tm=setTimeout(()=>{held=1;act('hold:'+k)},k=='push'&&(S.conf||S.now()?.t=='reset')?2000:3000);return}if(/^knob/.test(k))tm=setTimeout(()=>{held=1;rp=setInterval(()=>act(k),80)},450)});
+for(const n of ['pointerup','pointercancel','pointerleave'])$('dev').addEventListener(n,stop);$('dev').addEventListener('contextmenu',e=>e.preventDefault());
+$('dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(held){held=0;return}act(b.dataset.k||b.dataset.m)});
+$('med').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m)act(m)});$('tx').addEventListener('submit',e=>{e.preventDefault();S.text($('ti').value);update()});
+$('lcd').addEventListener('wheel',e=>{e.preventDefault();act(e.deltaY>0?'knob+':'knob-')},{passive:false});
+addEventListener('keydown',e=>{if(e.target==T||e.target.id=='ti')return;const k={ArrowLeft:'knob-',ArrowRight:'knob+'}[e.key];if(k){e.preventDefault();act(k)}});
+T.onchange=()=>{start(+T.value);update()};
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update()}if(m.act)act(m.act)});
+start(0);update();document.fonts?.ready.then(update);
+let p=performance.now();setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const was=S.on;S.tick(dt);if(!document.hidden&&(was||S.on))update()},120);
+new ResizeObserver(post).observe($('w'));
+}</script></body></html>

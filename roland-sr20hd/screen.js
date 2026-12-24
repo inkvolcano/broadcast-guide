@@ -77,6 +77,6 @@ function lights(S){if(!S||!S.sc)S={...start(),...S};const L={},on=(k,v,c)=>L[k]=
  for(let i=1;i<6;i++){const f=S.af[i]||{};on('f'+i,f.on,C[f.c]||C.Red);if(S.pw&&f.on&&f.bl)L['f'+i]=[C[f.c],C.off]}
  CH.forEach((n,i)=>{on('st'+i,S.show==n,C.Green);on('mu'+i,S.mu[i],C.Red)});on('setup',['LINE IN','USB AUDIO','PLAYER/SRT In','HEADSET Mic','MAIN Bus','Monitor Bus'].includes(S.show),C.Green);
  on('menu',S.mn&&1,C.Green);on('exit',0,C.off);for(const [k,n,q] of [['arec','AUDIO REC','A'],['vrec','VIDEO REC','V'],['strm','STREAM','S1']]){const r=S.run&&(S.rec[q]||q=='S1'&&(S.rec.S2||S.rec.S));on(k,r||S.show==n,r?C.Red:C.Green)}on('air',S.show=='REC/ON AIR',C.Green);
- on('key',S.key,C.Red);on('auto',S.pd&&S.as,C.Red);L.al=S.pw&&S.al?C.Green:C.led;return L}
+ on('key',S.key,C.Red);on('auto',S.pd&&S.as,C.white);L.al=S.pw&&S.al?C.Green:C.led;return L}
 window.SR20={start,draw,lights,C,valid,nm};
 }

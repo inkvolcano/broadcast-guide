@@ -1,0 +1,13 @@
+/* AJA Io Express: what belongs to this model in AJA Control Panel, from its manual v15.5. Screens and rules are in aja-shared/ufcpanel.js. */
+const IOEX_P={win:[13,14,15],app:[17],control:[20,21],def:21,pat:21,lock:21,timing:21,format:22,follow:22,pix:22,conv:[16,23],cdn:23,cup:23,csd:23,input:[24,25],vin:24,ltc:24,ain:24,chmap:25,sdi:25,ssel:25,scs:25,s3g:25,hdmi:[26,27],hsel:26,hach:26,hpr:26,hcs:26,hrg:26,hin:[26,27],ana:27,afm:27,video:[28,29],abl:28,asetup:29,amon:29,key:1,kmode:1,kset:1,lut:[1,1,1],tc:[30,31],ub:30,presets:[31,32],reset:32,fw:33,fwi:33,info:34};
+const IOEX_D={id:'ioex',title:'Io Express',dev0:'KONA IoExpress',dev:'',winT:'KONA IoExpress - AJA ControlPanel',win:1,P:IOEX_P,hw:'KONA IoExpress  (0x10280300)  S/N E0110676',temp:'60.5 deg C / 141.0 deg F',bit:'2015/05/19  07:33:51  IoExpress Main',drv:'15.5.0.109',sdk:'15.5.0 b109',
+ fwx:'The computer cannot do this part: switch the Io Express off and on. Shut the computer down first.',
+ ins:[{id:'in1',n:'SDI In 1',v:'SDI 1',k:'sdi',y:53.6,l:'SDI In'},{id:'hdmiin',n:'HDMI In',v:'HDMI',k:'hdmi',y:104,l:'HDMI In'}],
+ outs:[{id:'out1',n:'SDI Out 1',k:'sdi',y:53.6,s:'s1',d:'Device Format',l:'the SDI output'},{id:'hdmi',n:'HDMI',k:'hdmi',y:104,s:'hsel',l:'HDMI Out'},{id:'ana',n:'Analog Out',k:'ana',y:154.7,s:'asl',d:'Converted Format',l:'Component Video Output'}],
+ ref:{y:154.7,gy:172.5,l:'LTC/Ref In'},ltcn:'LTC/Ref In',ltcref:1,sdo:1,rgbhv:1,tgrey:1,knob:2,hc:'YUV-10',hin:'',fh:143,vh:207,def:'Test Pattern (PB)',cfmt:'525i29.97',hpn:'headphone jack and the two Audio Monitor outputs',
+ cfw:'The converted format. When it is not the same as the device format, the outputs that use it show a green name. The Io Express only converts HD to SD.',
+ acm:['1-2','3-4','5-6','7-8'],hach:['2 Channels','8 Channels'],asel:['HDMI','SDI Ch 1-8','SDI Ch 9-16'],pix:['YUV-10','YUV-8'],
+ fmts:['525i29.97','625i25','720p50','720p59.94','720p60','1080i25','1080i29.97','1080i30','1080sf23.98','1080sf24','1080sf25','1080sf29.97','1080p23.98','1080p24','1080p25','1080p29.97','1080p30'],
+ fwv:[['KONA IoExpress','2015/05/19','Click the "Install..." button to update the KONA IoExpress firmware to the version dated 2015/05/19.']],
+ cons:[['ok','Works'],['off','Switched off'],['tb','PCIe cable not connected']],led:{ok:'green',off:'off',tb:'green'}};
+const IOEX_X=()=>{const X=UFC_X(IOEX_D),p=X.act;X.act=(a,S,U)=>{if(a=='power'){S.con=S.con=='off'?'ok':'off';S.did.power=1;return [S.con=='off'?'The Io Express is off. On a real system, shut the computer down first.':'The Io Express is on. On a real system, switch it on before you start the computer.']}return p(a,S,U)};return X},IOEX_SIM=X=>UFC_SIM(X,IOEX_D);

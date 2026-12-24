@@ -81,5 +81,5 @@ Guide({title:'DaVinci Resolve color panels',maker:'Blackmagic Design',manual:DM,
   menus:{title:'Working practice panel',intro:'Tap the keys, knobs and trackballs. Nothing here touches a real panel.',frame:'menu.html#'+m.id,tabs:tabs(m)},
   modelNote:'Built to the official size ('+SZ[m.id]+') from the drawings in the manual and on the specifications page.',
   gaps:[...GAP[m.id],...(m.id=='micro-color'?[]:['Chapter 148 is in the DaVinci Resolve 18.6 manual, a PDF of more than 4000 pages. It can take a while to open.']),"The maker's logo is left out."]}})),
- sources:[{t:'Technical specifications and size pictures',n:'Blackmagic Design',u:SPU}]});
+ sources:[{n:'Technical specifications and size pictures',url:SPU}]});
 }

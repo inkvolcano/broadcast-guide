@@ -1,0 +1,4 @@
+// AJA Io LD: the setups in the manual and what this model has. The windows are in aja-shared/fcp.js.
+const IOLD_X=()=>{const X=FCP_X({id:'aja-io-ld',dev:'Io LD',pre:'AJA Io LD- ',d0:0,sw:0,P:{easy:49,easy2:51,list:51,av:54,avdc:54,make:55,seq:56,cap:57,ed:58,dc:59,dev:60},
+ ins:[{k:'SDI',n:'SDI',l:'SDI In'}],aud:[{k:'SDI',a:1,l:'in the SDI signal'}],
+ sets:[...`NTSC US SDI A-V 8 Bit Uncompressed|NTSC US SDI A-V 8 Bit to DV|NTSC US SDI A-V 8 Bit to DVCPRO50|NTSC US SDI A-V 10 Bit Uncompressed|PAL SDI A-V 8 Bit to DVCPRO50|PAL SDI A-V 10 Bit Uncompressed|PAL SDI A-V 8 Bit to DVCPRO|PAL SDI A-V 8 Bit Uncompressed|PAL SDI A-V 8 Bit to DV|NTSC J SDI A-V 8 Bit to DV|NTSC J SDI A-V 10 Bit Uncompressed|NTSC J SDI A-V 8 Bit Uncompressed|NTSC J SDI A-V 8 Bit to DVCPRO50`.split('|').map(n=>[n,51])]});X.tasks=FCP_TASKS('Io LD',X);return X};

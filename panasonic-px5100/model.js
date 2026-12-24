@@ -270,5 +270,5 @@ window.PX5100_BUILD=k=>{
 
  /* ================= shoulder pad and underside ================= */
  {const p=[[76.6,3,2],[84,2,4],[92,8],[104,22,8],[186,22,10],[212,12,10],[226,3.4,3],[250.6,3.4],[251,11.4],[240,29],[227,43,8],[214,50.8,8],[116,50.8,10],[103,44.4,8],[92,34],[84,23],[77,15]];const s=add(M,plate(p,78,PAD,3),0,0,-38);M.add(s)}
- {const f=add(M,plate([[25.6,11.6],[27,2,3],[31,0,2],[69,0,3],[74.6,5,2],[74.6,11.6]],84,BLK,1),0,0,-38);const g=G([rb(40,30,2,1.4,PLATE,.4)],[rb(34,9,1.4,.8,DEEP,.1),0,0,1.8]);for(const s of [1,-1])add(g,rb(38,3.4,2.4,.8,STEEL,.4),0,s*10.6,1.6);part('tripod',at(g,[50,3.6,4],[0,-1,0],Z),{n:[0,-1,.2],zoom:8});at(rb(36,70,1.6,2,BLK,.4),[328,2.2,-4],[0,-1,0],Z)}
+ {const f=add(M,plate([[25.6,11.6],[27,2,3],[31,0,2],[69,0,3],[74.6,5,2],[74.6,11.6]],84,BLK,1),0,0,-38);/* the manual does not show this side: plain, with a text that says so */const g=G([rb(40,30,1,1.4,BLK,.2)],[k.text('Not confirmed: the manual\ndoes not show this side',{h:2.5,color:'#e9eceb'}),0,0,1.15]);part('tripod',at(g,[50,.6,4],[0,-1,0],Z),{n:[0,-1,.2],zoom:8})}
  return M};

@@ -30,7 +30,7 @@ window.GOmodel=(k,model)=>{
   /* side handles: 54 deep, slot 26 x 209 mm */
   for(const s of [-1,1]){const D=54,p=[];const r=8;p.push([0,-HH],[D-r,-HH]);for(let i=1;i<=6;i++){const a=-90+i*15;p.push([D-r+Math.cos(a*Math.PI/180)*r,-HH+r+Math.sin(a*Math.PI/180)*r])}for(let i=0;i<=6;i++){const a=i*15;p.push([D-r+Math.cos(a*Math.PI/180)*r,HH-r+Math.sin(a*Math.PI/180)*r])}p.push([0,HH]);
    const sh=k.shape(p.map(q=>q.map(v=>v*u))),h=new T.Path,cx=(D-6.8-13)*u,R=13*u;h.absarc(cx,(HH-28-13)*u,R,0,Math.PI);h.absarc(cx,(-HH+30+13)*u,R,Math.PI,Math.PI*2);sh.holes.push(h);
-   const m=k.ext(sh,7.5*u,grey,.012);m.rotation.y=-Math.PI/2;const g=new T.Group;g.add(m);k.part('handles',k.put(F,g,(s<0?-216:223.5)*u,0,ZE*u),{zoom:12,az:s*30})}
+   const m=k.ext(sh,7.5*u,grey,.012);m.rotation.y=-Math.PI/2;const g=new T.Group;g.add(m);k.part('handles',k.put(F,g,(s<0?-216:223.5)*u,0,ZE*u),{zoom:12,az:s*.5})}
   /* door */
   const door=art(420,184,1680,(g,W,H)=>{const q=W/420,X=mm=>(mm+210)*q,Y=mm=>(77.6-mm)*q,WH='#d3d9df',BU='#36597b';g.fillStyle=BU;g.fillRect(0,0,W,H);g.fillStyle=WH;const sl=(a,b)=>{g.beginPath();g.moveTo(X(a+6),Y(-74));g.lineTo(X(b+6),Y(-74));g.lineTo(X(b),Y(-89));g.lineTo(X(a),Y(-89));g.fill()};g.fillRect(X(-210),Y(-74),q*12,q*15);sl(-206,-159);for(let i=0;i<4;i++)sl(-156.5+i*5,-153.8+i*5);g.font=`700 ${q*12.5}px "Barlow Semi Condensed",Arial`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=BU;g.fillText('XT-GO',X(-184),Y(-82),q*40)},{roughness:.5,metalness:.2});
   const dg=new T.Group;k.put(dg,k.box(430*u,232*u,6*u,blue),0,10*u,-3.2*u);k.put(dg,door,0,(-14.4)*u,.02);k.part('door',k.put(F,dg,0,0,300*u),{zoom:15});

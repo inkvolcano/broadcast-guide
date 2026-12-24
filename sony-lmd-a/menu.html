@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LMD-A series on-screen menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#232628;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;max-width:1000px;margin:auto;display:grid;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:2px solid #ffb23e;outline-offset:2px}
+#unit{background:#17191a;border-radius:6px;padding:12px;display:grid;gap:14px}
+#lcd{position:relative;aspect-ratio:16/9;border:clamp(5px,1.2vw,12px) solid #0c0d0e;border-radius:3px;user-select:none;touch-action:manipulation}#lcd canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lcd button{position:absolute;background:none;border:0;padding:0;margin:0;color:transparent;overflow:hidden;font-size:1px}#lcd button:hover{box-shadow:inset 0 0 0 2px #ffb23e}
+#bar{display:grid;gap:12px;font:600 14px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}
+.set{display:grid;gap:6px}#a{grid-template-columns:repeat(4,minmax(0,1fr))}#f{grid-template-columns:repeat(7,minmax(0,1fr))}
+.f{background:#33383b;border:1px solid #6f787b;border-radius:5px;min-height:50px;padding:4px;display:grid;align-content:center;justify-items:center;overflow-wrap:break-word;text-align:center}.f b{color:#c3cbc9;font-weight:600}.f[aria-pressed=true]{border-color:#ff6a5a;box-shadow:inset 0 3px 0 #ff6a5a}.f:hover,.p:hover{background:#42494c}
+#c{display:flex;flex-wrap:wrap;gap:6px;align-items:end}#c>span{color:#c3cbc9;align-self:center;margin-right:4px}#pw{margin-left:auto}
+.p{border:1px solid #7d8688;background:#33383b;border-radius:5px;padding:6px 12px;min-height:44px}
+#msg{min-height:48px;color:#ffce85;margin:0}#ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ask[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.row label{display:flex;gap:7px;align-items:center;color:#c3cbc9;min-height:40px}input{width:18px;height:18px;accent-color:#ffb23e}
+#src{font-size:14px;color:#c3cbc9;margin:0}
+@media(max-width:700px){#wrap{padding:8px}#unit{padding:8px}#a{grid-template-columns:repeat(4,minmax(0,1fr))}#f{grid-template-columns:repeat(4,minmax(0,1fr))}#pw{margin-left:0}}
+</style></head><body><div id="wrap">
+<div id="unit"><div id="lcd" role="application" aria-label="Screen of the monitor"><canvas width="1600" height="900" aria-hidden="true"></canvas><div id="hits"></div></div>
+<div id="bar"><div class="set" id="a"></div><div class="set" id="f"></div>
+<div id="c"><span>Menu control</span><button class="p" data-s="-1" aria-label="Turn Menu control left">◀</button><button class="p" data-s="1" aria-label="Turn Menu control right">▶</button><button class="p" data-s="0">Press</button><button class="p" data-s="h">Hold</button><button class="p" id="back">BACK</button><button class="p" id="menu">MENU</button><button class="p" id="pw">Power</button></div></div></div>
+<div id="ask" hidden></div>
+<p id="msg" role="status"></p>
+<div class="row"><label><input type="checkbox" id="bkm">Menu opened from a BKM-17R control unit</label><button class="p" id="reset">Start again</button></div>
+<p id="src">The pages follow the pictures on pages 17 to 37 of the manual (software 3.1). The screen here has the 16:9 shape of the LMD-A220 and LMD-A170. The manual prints them in black and white, leaves the values out, and says that the chosen line is yellow and that black lines cannot be used. The grey background and the test pictures are our choice. Three dashes mean that the manual gives no value.</p>
+</div>
+<script src="menus.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cx=document.querySelector('canvas').getContext('2d'),{PG,MENU,TOP,INP,FUNCS,UP,V,key,fk,lit,isHDR,MAP}=LA;let S=LA.S0(),hit=[];
+const msg=t=>$('msg').textContent=t,OFFM='The monitor is off.',NR='The manual gives no range, so this copy only moves a little.',NV='The manual gives no value here, so this copy leaves it empty.';
+const P=()=>PG[S.pg],Q=()=>P().rows[S.r],O=(i=S.r)=>LA.opt(S,S.pg,i),grey=i=>LA.grey(S,S.pg,i),can=i=>P().rows[i]&&LA.vis(S,S.pg,i)&&!grey(i)&&P().rows[i][2],pages=()=>LA.pages(S.pg,S),inhib=()=>V(S,'p','Key Inhibit')=='On';
+const TWO=['Side by Side','Wipe','Blending','Difference','Auto SDI Switch','Sync-free Side by Side'],one=f=>{for(const t of TWO)if(t!=f)S.fn[t]=0};
+const setv=(p,i,v)=>{const q=PG[p].rows[i],x=q[6]||{};if(x.ix)S.ix[p]=q[2].indexOf(v);else S.v[key(S,p,i)]=v;
+ if(p=='au'&&(i==1||i==2)){const o=i==1?2:1,a=+v.slice(2)>8,w=V(S,'au',o==1?'Left Audio':'Right Audio');if(w!='---'&&a!=(+w.slice(2)>8))S.v['au.'+o]=a?'CH10':'CH2'}if(p=='in'&&i==3&&v!='Off'){one();S.v['tc.0']=S.v['cc.0']='Off'}if(p=='im'&&!i&&v=='On')S.v['cm.0']='Off'},setl=(p,l,v)=>setv(p,LA.sel(p,l),v);
+const first=()=>{const n=P().rows.findIndex((q,i)=>can(i));S.r=n<0?0:n},base=()=>{S.ed=null;S.ask=null};
+const about=()=>{const q=Q();if(!q)return;if(S.pg=='s'||S.pg=='us')return msg('This page only shows the state. Turn the control for the next page.');msg((grey(S.r)?(inhib()&&q[1]!='Key Inhibit'?'Black: Key Inhibit is on. Turn it off in the Security menu.':S.pg=='r'?'Black: this part works only when the menu is opened from the control unit. Tick the box below to try it.':'Black: cannot be set now. '+q[4]+'.'):q[4]+'.'))};
+const enter=p=>{base();S.pg=p;S.m=PG[p].m;S.lv=1;first();about()};
+const opn=()=>{base();S.adj=null;S.open=1;S.lv=0;S.m=0;S.pg='s';S.r=0;msg('Turn the control to choose a menu, then press it. The menu closes by itself after one minute without a button press.')},cls=()=>{base();S.open=0;S.lv=0;msg('The menu is closed.')};
+const numv=(o,v,d)=>{if(typeof o=='object'){const f=parseFloat(v);return''+(isNaN(f)?o.min:Math.min(o.max,Math.max(o.min,f+d)))}
+ if(o=='ip')return msg('The manual does not show how the digits of an address are entered, so this copy leaves it as it is.'),v;if(isNaN(parseFloat(v)))return msg(NV),v;const n=parseFloat(v)+d;if(Math.abs(n-parseFloat(S.old))>50)return msg(NR),v;return''+n};
+const locked=()=>V(S,'pl','Color Temp/User Pre.')=='On'&&S.pg=='c'&&/^(Adjust|Copy)/.test(Q()[1])&&V(S,'c','Color Temp')=='User1',PW='Password Lock is on. The monitor asks for the password here.';
+const edit=()=>{const q=Q(),o=O(),x=q[6]||{};if(!o)return;if(grey(S.r))return about();if(typeof o=='string'&&o[0]=='>')return enter(o.slice(1));
+ if(locked()&&!S.un)return ask(PW,'This copy accepts it for now.',()=>{S.un=1});if(o=='act')return doact(q[1]);const v=LA.val(S,S.pg,S.r);S.old=S.ed=Array.isArray(o)&&!v?o[0]:v;S.lv=2;msg(q[4]+'. '+(S.ed=='---'?(o=='num'||o=='ip'?NV:'The manual does not say what is set from the factory.')+' ':'')+'Turn to change, press to keep it, BACK for the old value.')};
+const turn=d=>{const o=O();if(Array.isArray(o)){let i=o.indexOf(S.ed);i=i<0?(d>0?0:o.length-1):Math.min(o.length-1,Math.max(0,i+d));S.ed=o[i]}else S.ed=numv(o,S.ed,d)};
+const load=n=>{const i=UP.indexOf(n),d=S.saved[i<0?5:i];if(n=='Default'){S.off={};S.av={Contrast:'80'};S.v['c.0']='D65';delete S.v['c.4'];delete S.v['c.5'];S.ix.mk=0;return'The factory settings of the picture are back. The manual gives only some of them.'}if(!d)return'Nothing is saved in '+n+' in this copy yet. Use Save first.';const b=JSON.parse(S.bak[i]);S.av=b.av;S.off=b.off;S.ix.mk=b.mk;for(const k of['c.0','c.4','c.5','u.0','u.1','u.2'])if(b.v[k]==null)delete S.v[k];else S.v[k]=b.v[k];return'The settings of '+n+' are loaded.'};
+const conf=()=>{const q=Q(),v=S.ed,x=q[6]||{};S.lv=1;S.ed=null;if(v=='---')return about();
+ if(q[1]=='User Reset')return v=='Confirm'?(reset(),msg('The factory settings are back and the monitor restarts. Your own color temperatures, User Preset1, the password, the network and the language stay.')):msg('Cancelled. Nothing changed.');
+ if(x.load)return ask('Load '+v+'?','',()=>{const t=load(v);S.v['up.1']=v;return t});if(x.save)return ask((v=='User Preset1'&&V(S,'pl','Color Temp/User Pre.')=='On'?PW+' ':'')+'Save the settings of now in '+v+'?','The settings are saved in '+v+'.',()=>{const i=UP.indexOf(v);S.saved[i]=LA.snap(S);S.bak??={};S.bak[i]=JSON.stringify({av:S.av,off:S.off,mk:S.ix.mk||0,v:S.v})});
+ if(x.copy)return msg('The white balance of '+v+' is copied. The manual gives no values, so nothing changes here.');setv(S.pg,S.r,v);if(S.pg=='p'&&v=='On')return msg('All settings are locked and black. Set Key Inhibit to Off to unlock them.');msg(q[1]+' is now '+v+'.')};
+const reset=()=>{const v={};for(const k in S.v)if(/^nm|^pl|^r\.4|^sys\.0/.test(k))v[k]=S.v[k];const T=S;S=LA.S0();Object.assign(S,{v,bkm:T.bkm,open:1,lv:1,m:3,pg:'sys',r:T.r});if(T.saved[0]){S.saved[0]=T.saved[0];S.bak={0:T.bak[0]}}};
+const ask=(t,y,f)=>{S.ask=1;$('ask').innerHTML='<span></span><button class="p" data-y="1">Confirm</button><button class="p" data-y="0">Cancel</button>';$('ask').firstChild.textContent=t;$('ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ask=null;if(+b.dataset.y){const r=f?.();msg(r&&y===''?r:y)}else msg('Cancelled. Nothing changed.');draw()}};
+const doact=n=>{if(n=='Cancel')return msg('The network settings stay as they were.');if(n=='Confirm')return msg('The network settings are saved.');if(n=='Change Password')return msg('Here you type a new password of four digits. The manual does not draw this screen. The first password is 0000.');msg('Here you set gain and bias of red, green and blue: R Gain, G Gain, B Gain, R Bias, G Bias and B Bias. The manual does not draw this screen.')};
+const mv=d=>{if(S.pg=='s'||S.pg=='us'){const p=pages(),n=p.findIndex(l=>l.includes(S.r)),m=Math.max(0,Math.min(p.length-1,n+d));S.r=p[m][0];return msg('Page '+(m+1)+' of '+p.length+'.')}let i=S.r;do i+=d;while(P().rows[i]&&!can(i));if(P().rows[i])S.r=i;about()};
+/* adjusting with an F button */
+const HOW={Brightness:'More to the right, less to the left.',Contrast:'More to the right, less to the left. The lowest value is 3 and the factory value is 80. Above 80 each step is seven times as large.',Chroma:'Stronger colours to the right, weaker to the left.',Phase:'Greener to the right, more purple to the left. For composite NTSC.',Aperture:'Sharper to the right, softer to the left.',Volume:'Louder to the right, softer to the left.','Focus Gain':'Stronger edges to the right, weaker to the left.','WFM Line Position':'Lower line to the right, higher line to the left.','Wipe Position':'Moves the border.','2048 Shift':'Slides the picture to show its hidden sides.'};
+const adj=d=>{const f=S.adj;if(inhib())return msg('Key Inhibit is on.');if(f=='Wipe Position'){S.wp=Math.min(1,Math.max(0,S.wp+d*.02));return msg(HOW[f])}if(f=='WFM Line Position'){const i=8;S.v['wf.8']=numv(PG.wf.rows[i][2],LA.val(S,'wf',i),d*5);return msg(HOW[f]+' Now line '+S.v['wf.8']+' here.')}
+ if(f=='Contrast'){const v=+S.av.Contrast,n=Math.max(3,Math.min(100,v+d));if(n>80&&V(S,'c','Gamma')!='ITU-R BT.2100(HLG)')return msg('Values from 81 to 100 only do something with the gamma ITU-R BT.2100(HLG).');S.av.Contrast=''+n;S.off.Contrast=n-80;return msg(HOW[f])}
+ const o=S.off[f]||0;if(Math.abs(o+d)>40)return msg(NR);S.off[f]=o+d;msg(HOW[f]+' The manual gives no numbers for it.'+(/Volume|Aperture|Phase|Focus|2048/.test(f)?' You do not see or hear it in this copy.':''))};
+/* menu control: -1, 1 turn, 0 press, h hold */
+function sel(d){if(!S.pw)return msg(OFFM);if(S.ask)return msg('First choose Confirm or Cancel below the screen.');const h=d=='h';if(h)d=0;
+ if(!S.open){if(d)S.adj?adj(d):msg('Turning does nothing now. Press an F button with an adjustment first, such as Brightness.');else if(h)msg('The monitor shows the signal format on the screen. The manual does not draw it.');else msg('The names of the buttons light up, and the functions of F1 to F7 appear on the screen: '+[...Array(7)].map((_,i)=>'F'+(i+1)+' '+fk(S,i)).join(', ')+'. Press again to clear them.')}
+ else if(S.lv==0){if(d){S.m=(S.m+d+6)%6;S.pg=TOP[S.m];S.r=0;msg(MENU[S.m]+'. '+PG[S.pg].what+' Press to open.')}else enter(TOP[S.m])}
+ else if(S.lv==1)d?mv(d):edit();else if(d)turn(d);else conf();draw()}
+const back=()=>{if(!S.pw)return msg(OFFM);if(S.ask){S.ask=null;msg('Cancelled.')}else if(!S.open)msg('BACK does nothing while the menu is closed.');else if(S.lv==2){S.lv=1;S.ed=null;msg('The old value is back.')}else if(S.lv==1&&P().up&&!S.only){const f=S.pg;S.pg=P().up;S.r=Math.max(0,PG[S.pg].rows.findIndex(q=>q[2]=='>'+f));about()}else if(S.lv==1&&!S.only){S.lv=0;S.r=0;msg('Choose a menu.')}else msg('You are at the first level. MENU closes the menu.');draw()};
+const input=i=>{if(!S.pw)return msg(OFFM),draw();S.inp=i;const t=S.fn.Flip;msg('The monitor shows '+INP[i]+'.'+(i<2&&!['---','Off'].includes(V(S,'in','Dual Link'))?' Dual Link is on, so SDI 1 and SDI 2 work together and both lights are on.':''));draw()};
+const fnkey=(i,hold)=>{if(!S.pw)return msg(OFFM),draw();if(hold){base();S.adj=null;S.open=1;S.lv=1;S.only=1;S.pg='fk';S.m=3;S.r=i;about();return draw()}run(fk(S,i));draw()};
+const NOSEE=/^(Camera Metadata|Focus Assist|Closed Caption|Line Doubler|Audio Muting|False Color|False Color Scale|Auto SDI Switch)$/;
+const run=f=>{const w=FUNCS.find(q=>q[0]==f);let t=w[1];if(inhib()&&(w[3]||UP.includes(f)))return msg('Key Inhibit is on. Turn it off in the Security menu.');
+ if(w[3]){if(f=='Wipe Position'&&!S.fn.Wipe){S.adj=null;return msg('This works only while Wipe is on.')}if(S.adj==f&&S.adjs){S.adjs=0;return msg(f+': the window is gone, but the control still changes the value.')}S.adj=f;S.adjs=1;S.open=0;return msg(f+': '+HOW[f]+' Press the button again to hide the window.')}
+ if(UP.includes(f))return msg(f+': '+load(f));let v;if(MAP[f]){v=V(S,...MAP[f])!='On';setl(...MAP[f],v?'On':'Off')}else{v=!S.fn[f];S.fn[f]=v?1:0}
+ if(v){if(TWO.includes(f)){const an=V(S,'in','Anamorphic');if(!['---','Off'].includes(an)&&f!='Sync-free Side by Side'){S.fn[f]=0;return msg(f+' does not work while Anamorphic is on.')}one(f);S.v['tc.0']='Off';if(f!='Sync-free Side by Side')S.v['cc.0']='Off';if(/Side/.test(f))S.v['mk.0']='Off';if(f=='Side by Side')S.v['mk.7']='Off';if(f=='Sync-free Side by Side')S.v['wf.0']='Off';t+=' Time code'+(/Side/.test(f)?' and markers go':' goes')+' off meanwhile.'}if(/^Flip/.test(f)){for(const n of['Flip H','Flip V','Flip H/V'])if(n!=f)S.fn[n]=0;one();S.v['wf.0']=S.v['cc.0']=S.v['tc.0']='Off';t+=' Scopes, time code and the two-picture functions go off meanwhile.'}
+  if(f=='Marker'&&!([['ma','Aspect Marker'],['m1','Area Marker1'],['m2','Area Marker2'],['mc','Center Marker']].some(([p,l])=>V(S,p,l)=='On')))t+=' None is set to On yet: do that in Marker Setting.';if(f=='Time Code')t+=S.inp>1?' It works with SDI only.':' The copy has no signal, so the numbers are dashes.';if(f=='Scan')t='Native scan: the picture is shown pixel for pixel. The test picture here does not change.';if(f=='Aspect')t='The picture is 4:3.';if(f=='IMD')t+=' CAMERA-1 is the example of the manual.';if(f=='WFM/ALM/Vector'&&V(S,'wf','WFM/ALM/Vector')=='---')t+=' The manual gives no factory value, so this copy starts with the waveform.';if(NOSEE.test(f))t+=' You do not see it in this copy.'}
+ else t=f=='Scan'?'Normal scan.':f=='Aspect'?'The picture is 16:9.':f+' is off.';msg((/^(Scan|Aspect)$/.test(f)||!v?'':f+': ')+t)};
+const menu=()=>{if(!S.pw)return msg(OFFM),draw();S.only=0;if(S.open)cls();else opn();draw()};
+const act=a=>{if(S.ask)return;const[k,i]=a;if(k=='m'){if(S.only)return msg('From here you cannot go to another menu.');enter(TOP[i])}if(k=='n'){const p=pages();if(p[i]){S.lv=1;S.ed=null;S.r=p[i].find(j=>can(j))??p[i][0];about()}}if(k=='r'){if(S.lv==2&&S.r==i)conf();else{S.ed=null;S.lv=1;S.r=i;about();if(can(i))edit()}}draw()};
+let sig='';
+function draw(){const h=LA.draw(cx,1600,900,S),g=JSON.stringify(h);if(g!=sig){sig=g;const f=document.activeElement,k=f&&f.closest('#hits')?[...$('hits').children].indexOf(f):-1;$('hits').innerHTML='';hit=h;for(const q of h){const b=document.createElement('button');b.textContent=q.tx;b.setAttribute('aria-label',q.tx);b.style.cssText=`left:${q.x/16}%;top:${q.y/9}%;width:${q.w/16}%;height:${q.h/9}%`;b.onclick=()=>act(q.a);$('hits').append(b)}if(k>=0)$('hits').children[Math.min(k,$('hits').children.length-1)]?.focus()}
+ const on=(b,v)=>b.setAttribute('aria-pressed',!!v&&!!S.pw),du=!['---','Off'].includes(V(S,'in','Dual Link'))&&S.inp<2;[...$('a').children].forEach((b,i)=>on(b,S.inp==i||du&&i<2));[...$('f').children].forEach((b,i)=>{const n=fk(S,i);b.lastChild.textContent=n.replace(/\/(?=\w)/g,'/\u200b');on(b,lit(S,n))});
+ $('ask').hidden=!S.ask;$('pw').textContent=S.pw?'Power off':'Power on';$('bkm').checked=!!S.bkm;post()}
+const post=()=>{try{const{ask,bak,...s}=S;parent.postMessage({sim:{h:Math.ceil($('wrap').getBoundingClientRect().height),state:{ui:JSON.parse(JSON.stringify(s))}}},'*')}catch(e){}};
+$('a').innerHTML=INP.map(n=>`<button class="f">${n}</button>`).join('');$('f').innerHTML=[...Array(7)].map((_,i)=>`<button class="f" title="Hold to change the function"><b>F${i+1}</b><span></span></button>`).join('');
+const holdable=(b,f)=>{let t,held;b.onpointerdown=()=>{held=0;t=setTimeout(()=>{held=1;f(1)},900)};b.onpointerup=b.onpointerleave=()=>clearTimeout(t);b.onclick=()=>{if(held)return held=0;f(0)}};
+/* turning goes on while you hold an arrow */
+const repeat=(b,f)=>{let t,n;const stop=()=>{clearTimeout(t);clearInterval(t)};b.onpointerdown=()=>{n=0;t=setTimeout(()=>{t=setInterval(()=>{n++;f()},60)},450)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(n)return n=0;f()}};
+[...$('a').children].forEach((b,i)=>b.onclick=()=>input(i));[...$('f').children].forEach((b,i)=>holdable(b,h=>fnkey(i,h)));
+document.querySelectorAll('[data-s]').forEach(b=>/1/.test(b.dataset.s)?repeat(b,()=>sel(+b.dataset.s)):b.onclick=()=>sel(b.dataset.s=='h'?'h':0));
+$('menu').onclick=menu;$('back').onclick=back;const power=()=>{S.pw=S.pw?0:1;base();S.open=0;S.lv=0;S.only=0;S.adj=null;msg(S.pw?'The light is green.':'The monitor is off and its light is red.');draw()};$('pw').onclick=power;
+$('bkm').onchange=e=>{S.bkm=e.target.checked?1:0;msg(S.bkm?'The menu items for the control unit can be used now.':'');draw()};$('reset').onclick=()=>{S=LA.S0();msg('Press MENU to start.');draw()};
+/* links from the guide: "mk.2" = page and row */
+const goto=s=>{const[p,r]=s.split('.');if(!PG[p])return;base();S.pw=S.open=1;S.only=0;S.adj=null;if(PG[p].ctl)S.bkm=1;S.pg=p;S.m=PG[p].m;S.lv=1;if(r!=null&&PG[p].rows[r]){S.r=+r;about()}else{first();msg(PG[p].t+'.'+(PG[p].what?' '+PG[p].what:''))}},shut=()=>{S.pw=1;base();S.open=0;S.lv=0;S.only=0;S.adj=null};
+const ACT={menu(){if(!S.open){S.pw=1;opn()}},back,power,press(){shut();sel(0)},right(){sel(1)},hold(){shut();fnkey(0,1)}};for(const f of FUNCS)ACT['fn:'+f[0]]=()=>{shut();if(f[0]=='Wipe Position'&&!S.fn.Wipe)run('Wipe');run(f[0])};for(let i=0;i<4;i++)ACT['in'+i]=()=>{S.pw=1;input(i)};
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;const s=g.go||(g.act?'act:'+g.act:'');if(typeof s!='string')return;if(s.startsWith('act:')){const f=ACT[s.slice(4)];if(f){f();draw()}return}if(/^[a-z][a-z0-9]*(\.\d+)?$/.test(s)){goto(s);draw()}});
+new ResizeObserver(post).observe($('wrap'));document.fonts?.ready.then(()=>{sig='';draw()});msg('Press MENU to start.');draw();
+if(location.hash=='#test')window.T={get S(){return S},set S(v){S=v},act,sel,back,fnkey,run,menu,goto,draw,input,ACT,get hit(){return hit}};
+}
+</script></body></html>

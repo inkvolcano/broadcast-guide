@@ -1,6 +1,6 @@
 /* Working copy of the on-screen camera menu of Panasonic PTZ cameras, driven by the device's menus.js.
    window.PTZ_MENU = { note, screens:{ id:{ t:title lines, mark:'*'|'#', lv:level, up:parent id, p:page, head:'[...]', items:[...] } }, series:[[ids]] }
-   item: n, in(dent), v(list or fn), d(efault or fn), what, opts, warn, p, if:[text, fn], to:screen, per:other item's name, lock:fn, do:action, info, row+col for two columns */
+   item: n, in(dent), hide:fn (line is absent when true) with reveal:fn(V), same:'screen|name' (shares its value), v(list or fn), d(efault or fn), what, opts, warn, p, if:[text, fn], to:screen, per:other item's name, lock:fn, do:action, info, row+col for two columns */
 (()=>{
 const M=window.PTZ_MENU,S=M.screens,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -17,23 +17,23 @@ document.body.innerHTML=`<div id="mon"><svg id="pic" viewBox="0 0 640 400" prese
 <div class="k" role="group" aria-label="Buttons of the remote control"><button data-a="menu">MENU</button><button data-a="up" aria-label="Up">▲</button><button data-a="down" aria-label="Down">▼</button><button data-a="left" aria-label="Left">◀</button><button data-a="right" aria-label="Right">▶</button><button data-a="ok" aria-label="Centre button">${M.key||"〇"}</button></div><div class="pg" hidden></div><p id="say" aria-live="polite"></p><p id="note"></p>`;
 let on=false,scr='Top Menu',c=0,ed=null,dlg=null,msg='',back={};const V=new Map,byN={};
 for(const id in S)for(const it of S[id].items){it.id=id+'|'+it.n;it.s=id;if(!it.head)byN[it.n]??=it}
-const raw=it=>it.per&&get(it.per)!=null?it.id+'~'+get(it.per):S[it.s].scene&&it.n!='Scene'?it.id+'~'+(V.get('Camera|Scene')??M.scene0??'Scene1')+(it.per2||''):it.id;
+const raw=it=>it.same?raw(S[it.same.split('|')[0]].items.find(x=>x.n==it.same.split('|')[1])):it.per&&get(it.per)!=null?it.id+'~'+get(it.per):S[it.s].scene&&it.n!='Scene'?it.id+'~'+(V.get('Camera|Scene')??M.scene0??'Scene1')+(it.per2||''):it.id;
 const F=x=>typeof x=='function'?x(get):x,opts=it=>F(it.v)||[];
 function get(n){const it=n.id?n:byN[n]&&!S[n.split('|')[0]]?byN[n]:n.includes('|')?S[n.split('|')[0]].items.find(x=>!x.head&&x.n==n.slice(n.indexOf('|')+1)):byN[n];if(!it)throw Error('no item '+n);
  if(it.info!=null)return F(it.info);if(it.fix){const f=it.fix(get);if(f!=null)return f}const o=opts(it);if(!o.length)return '';const v=V.get(raw(it)),d=F(it.d);return o.includes(v)?v:o.includes(d)?d:o[0]}
 get.raw=n=>{const it=byN[n];return V.get(raw(it))??F(it.d)};/* the stored value, without checking it against the options */
 const free=it=>!it.if||it.if[1](get),shown=it=>it.val&&free(it)?F(it.val):it.to||it.do||it.head?'':free(it)||F(it.keep)?get(it):M.dash||'----';
-const list=()=>[...S[scr].items,...(scr=='Top Menu'?[]:[{n:'Return',ret:1}])];
+const list=()=>[...S[scr].items.filter(x=>!x.hide?.(get)),...(scr=='Top Menu'?[]:[{n:'Return',ret:1}])];
 const ser=()=>M.series.find(a=>a.includes(scr))||[scr];
 function draw(){const L=list(),q=L[c],s=S[scr],m=(s.mark||'#').repeat(s.lv||1);
- const pl=s=>parseFloat(String(s).replace('−','-').replace('+',''))||0;let br=1+pl(get('Picture Level'))/90;if(get('Gain')!='Auto')br*=1+pl(get('Gain'))/24;if(get('Shutter Mode')=='Step')br*=.8;if(byN['ND Filter']&&!['Through','Auto'].includes(get('ND Filter'))&&get('Iris Mode')!='Auto')br*=.6;
- const ch=get('Chroma Level'),k=get('White Balance Mode')=='VAR'?Math.log2(pl(get(M.ct||'Picture 1/6|Color Temperature'))/5600):0;
- $('#pic').style.filter=`brightness(${Math.max(.15,Math.min(3,br))}) saturate(${byN['Day/Night']&&get('Day/Night')=='Night'||ch=='Off'?0:1+pl(ch)/100})${k?` sepia(${Math.min(.5,Math.abs(k)*.3)}) hue-rotate(${k<0?170:0}deg)`:''}`;
- $('#bars').hidden=!byN.Bar||get('Bar')!='Colorbar'||get('Color Bar Type')!='Type2';const O=$('#osd');O.className=on?'on':'';
+ const pl=s=>parseFloat(String(s).replace('−','-').replace('+',''))||0;let br=1;if(!M.look){br+=pl(get('Picture Level'))/90;if(get('Gain')!='Auto')br*=1+pl(get('Gain'))/24;if(get('Shutter Mode')=='Step')br*=.8;if(byN['ND Filter']&&!['Through','Auto'].includes(get('ND Filter'))&&get('Iris Mode')!='Auto')br*=.6}
+ const look=M.look?.(get),ch=get('Chroma Level'),k=get('White Balance Mode')=='VAR'?Math.log2(pl(get(M.ct||'Picture 1/6|Color Temperature'))/5600):0;
+ $('#pic').style.filter=look?look.css:`brightness(${Math.max(.15,Math.min(3,br))}) saturate(${byN['Day/Night']&&get('Day/Night')=='Night'||ch=='Off'?0:1+pl(ch)/100})${k?` sepia(${Math.min(.5,Math.abs(k)*.3)}) hue-rotate(${k<0?170:0}deg)`:''}`;
+ $('#bars').hidden=look?!look.bars:!byN.Bar||get('Bar')!='Colorbar'||get('Color Bar Type')!='Type2';const O=$('#osd');O.className=on?'on':'';
  const line=(it,i,two)=>{const cur=i==c&&!dlg,v=ed!=null&&cur?ed:it.ret?'':shown(it);return `<button data-i="${i}" class="${it.ret?'ret':free(it)?'':'na'}" tabindex="${cur?0:-1}"><span>${cur?'⇨':''}</span>${two?'':`<span>${' '.repeat(+it.in||0)}${esc(it.n)}</span>`}<span${it.below?' style="grid-column:2/4"':''} class="${ed!=null&&cur?'fl':''}">${esc(v)}</span></button>`};
  let h='';if(on&&dlg)h=`<h1>${dlg.m||'###'} ${esc(dlg.t)} ${dlg.m||'###'}</h1><p>${dlg.x.map(esc).join('<br>')}</p>${dlg.o.map((o,i)=>`<button data-d="${i}"><span>${i==dlg.c?'⇨':''}</span><span>${esc(o)}</span><span></span></button>`).join('')}`;
  else if(on){h=`<h1>${m} ${esc(scr)} ${m}</h1>${s.head?`<div class="hd">${esc(s.head)}</div>`:''}`;
-  if(L[0].row){h+='<div class="two"><span></span><span style="text-align:right">Saturation</span><span style="text-align:right">Phase</span>';L.forEach((it,i)=>{if(it.ret)return;if(!it.col)h+=`<span>${esc(it.row)}</span>`;h+=line(it,i,1)});h+='</div>'+line(L.at(-1),L.length-1)}else{h+=L.map((it,i)=>line(it,i)).join('')}}
+  if(L.some(x=>x.row)){const [A,B]=M.two||['Saturation','Phase'];L.forEach((it,i)=>{if(!it.row&&!it.ret)h+=line(it,i)});h+=`<div class="two"><span></span><span style="text-align:right">${A}</span><span style="text-align:right">${B}</span>`;L.forEach((it,i)=>{if(!it.row)return;if(!it.col)h+=`<span>${esc(it.row)}</span>`;h+=line(it,i,1)});h+='</div>'+line(L.at(-1),L.length-1)}else{h+=L.map((it,i)=>line(it,i)).join('')}}
  $('#note').textContent=PTZ_MENU.note||'';const P=ser(),G=$('.pg');G.hidden=!on||!!dlg||P.length<2;G.innerHTML='<span>Go to page (shortcut of this guide):</span>'+P.map((x,i)=>`<button data-p="${esc(x)}" aria-pressed="${x==scr}" aria-label="${esc(x)}">${i+1}</button>`).join('');
  const f=O.contains(document.activeElement);O.innerHTML=h;if(f)O.querySelector('[tabindex="0"]')?.focus();
  $('#say').innerHTML=msg?esc(msg):!on?'The menu is closed. Press MENU to open it. On the wireless remote control you hold it for 2 seconds.':dlg?`Choose with the arrows and confirm with ${M.key||'〇'}.`:ed!=null?`The value blinks. Change it with the arrows and press ${M.key||'〇'} to confirm, or press MENU to cancel.`:q.ret?'<b>Return</b>Goes back to the previous level.':`<b>${esc(q.n)}</b>${esc(q.what)}${free(q)?'':` <em>Not active now: ${esc(q.if[0])}</em>`}`;msg='';
@@ -42,7 +42,7 @@ function open(id,at=0){scr=id;c=Math.max(0,at);ed=null}
 const first=id=>S[id].ret?S[id].items.length:0;
 function done(it,v){V.set(raw(it),v);it.after?.(V,get)}
 function ok(){const it=list()[c];if(dlg){const d=dlg;dlg=null;d.f(d.c);return}
- if(it.ret){const u=S[scr].up,p=ser();open(u,S[u].items.findIndex(x=>p.includes(x.to)));return}
+ if(it.ret){const u=S[scr].up,p=ser();open(u);c=Math.max(0,list().findIndex(x=>p.includes(x.to)));return}
  if(it.to){open(it.to,first(it.to));return}
  if(!free(it)){msg=it.if[0];return}
  if(it.head)return;
@@ -61,7 +61,7 @@ function act(a){const L=list(),it=L[c];
  draw()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.a)return act(d.a);if(d.p){open(d.p,first(d.p));return draw()}if(d.d){dlg.c=+d.d;ok()}else if(d.i){if(+d.i!=c){ed=null;c=+d.i;if(!list()[c].to&&!list()[c].ret)return draw()}ok()}draw()});
 document.addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'menu'}[e.key];if(a){e.preventDefault();act(a)}});
-addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go){const j=g.go.indexOf('|'),s=g.go.slice(0,j),n=g.go.slice(j+1);if(!S[s])return;on=true;dlg=null;open(s,S[s].items.findIndex(x=>!x.head&&x.n==n));draw()}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go){const j=g.go.indexOf('|'),s=g.go.slice(0,j),n=g.go.slice(j+1);if(!S[s])return;on=true;dlg=null;const x=S[s].items.find(x=>!x.head&&x.n==n);if(x?.hide?.(get))x.reveal?.(V);open(s);c=Math.max(0,list().indexOf(x));draw()}});
 /* keep an arrow pressed to repeat it */
 let rep;const stop=()=>clearInterval(rep);document.addEventListener('pointerdown',e=>{const a=e.target.closest('[data-a]')?.dataset.a;stop();if(a&&a!='menu'&&a!='ok')rep=setTimeout(()=>{rep=setInterval(()=>act(a),50)},450)});for(const t of ['pointerup','pointercancel','pointerleave','blur'])addEventListener(t,stop);
 window.__osd={get,open:id=>{on=true;open(id);draw()},act,S};

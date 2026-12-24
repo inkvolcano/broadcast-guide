@@ -26,7 +26,7 @@ window.X3model=k=>{
  for(const s of [-1,1]){const w=17.7,sh=k.shape([[-w/2,-HH],[w/2,-HH],[w/2,HH],[-w/2,HH]].map(p=>p.map(v=>v*u)));for(const y of [-16.3,16.3]){const h=new T.Path,a=4,b=1.3;h.absarc(-b*u,y*u,a*u,Math.PI/2,Math.PI*1.5);h.absarc(b*u,y*u,a*u,-Math.PI/2,Math.PI/2);sh.holes.push(h)}
   k.part('ears',k.put(root,k.ext(sh,3*u,sheet,.01),s*(241.3-w/2)*u,0,ZF*u),{zoom:9});
   const D=57,r=8.5,p=[[0,-HH],[D-r,-HH]];for(let i=1;i<=8;i++){const a=(-90+i*11.25)*Math.PI/180;p.push([D-r+Math.cos(a)*r,-HH+r+Math.sin(a)*r])}for(let i=0;i<=8;i++){const a=i*11.25*Math.PI/180;p.push([D-r+Math.cos(a)*r,HH-r+Math.sin(a)*r])}p.push([0,HH]);
-  const hs=k.shape(p.map(q=>q.map(v=>v*u))),h=new T.Path,cx=38.9*u,R=12.4*u;h.absarc(cx,3.5*u,R,0,Math.PI);h.absarc(cx,-3.5*u,R,Math.PI,Math.PI*2);hs.holes.push(h);const m=k.ext(hs,7.2*u,sheet,.01);m.rotation.y=-Math.PI/2;const g=new T.Group;g.add(m);k.part('handles',k.put(root,g,(s<0?-216.3:223.5)*u,0,ZF*u),{zoom:9,az:s*28})}
+  const hs=k.shape(p.map(q=>q.map(v=>v*u))),h=new T.Path,cx=38.9*u,R=12.4*u;h.absarc(cx,3.5*u,R,0,Math.PI);h.absarc(cx,-3.5*u,R,Math.PI,Math.PI*2);hs.holes.push(h);const m=k.ext(hs,7.2*u,sheet,.01);m.rotation.y=-Math.PI/2;const g=new T.Group;g.add(m);k.part('handles',k.put(root,g,(s<0?-216.3:223.5)*u,0,ZF*u),{zoom:9,az:s*.5})}
  /* ---- front: px of the drawing on page 3 ---- */
  {const F=k.group(root,0,0,ZF*u),s=.1333,Q=(x,y)=>[(x-1719)*s,(191-y)*s],at=(o,x,y,z=0)=>{const [a,b]=Q(x,y);return k.put(F,o,a*u,b*u,z*u)},w=432.4,h=42.8;
   const pl=art(w,h,3600,(g,q)=>{g.fillStyle=BG;g.fillRect(0,0,w*q,h*q);const d=pen(g,q,1719-w/2/s,191-h/2/s,s);

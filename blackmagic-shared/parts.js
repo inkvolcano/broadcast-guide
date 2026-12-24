@@ -46,7 +46,7 @@ window.BM=(k,s)=>{
   [[-.38,-.36],[.38,-.36],[.38,.1],[.27,.1],[.27,.36],[-.27,.36],[-.27,.1],[-.38,.1]].forEach(([x,y],i)=>i?p.lineTo(x*w*s,y*h*s):p.moveTo(x*w*s,y*h*s));p.closePath();o.holes.push(p);
   g.add(k.ext(o,6*s,k.mat('#a39b94',{metalness:.9,roughness:.35,envMapIntensity:.6}),.6*s));k.put(g,k.box(w*.9*s,h*.9*s,.4*s,black()),0,0,.5*s);
   g.add(b.merge([...Array(8)].map((_,i)=>[bx(w*.028,h*.24,1.2),(i-3.5)*w*.062*s,-h*.22*s,1.2*s]),gold()));
-  if(o0.led!==false)for(const [x,c,e] of o0.dark?[[.37,'#021a08','#000000'],[-.37,'#2a2a02','#000000']]:[[-.37,'#0c5c2c','#052a13'],[.37,'#7d6a0c','#2c2503']])k.put(g,k.box(w*.19*s,h*.15*s,1.4*s,k.mat(c,{emissive:e,emissiveIntensity:.5})),x*w*s,h*.38*s,6*s);return g};
+  if(o0.led!==false)for(const [x,c,e] of o0.leds||(o0.dark?[[.37,'#021a08','#000000'],[-.37,'#2a2a02','#000000']]:[[-.37,'#0c5c2c','#052a13'],[.37,'#7d6a0c','#2c2503']]))k.put(g,k.box(w*.19*s,h*.15*s,1.4*s,k.mat(c,{emissive:e,emissiveIntensity:.5})),x*w*s,h*.38*s,6*s);return g};
  b.usb=(w=25,h=10)=>{const g=new T.Group;g.add(k.frame(w*s,h*s,3*s,1.3*s,h/2*s,k.mat('#9b9fa0',{metalness:.8,roughness:.35})));g.add(k.rbox((w-2)*s,(h-2)*s,.6*s,h*.4*s,black(),0));k.put(g,k.box(w*.62*s,h*.2*s,2*s,'#25282a'),0,0,1.2*s);return g};
  /* Locking 12 V socket. */
  b.dc=r=>{const g=new T.Group,n=nickel();n.side=T.DoubleSide;g.add(k.mesh(lathe([[r,0],[r,r*.28],[r*.94,r*.34],[r*.78,r*.34],[r*.78,r*.7],[r*.7,r*.78],[r*.6,r*.78],[r*.56,r*.7],[r*.56,1]]),n));g.add(k.mesh(cyl(r*.56,1,24,.6),black()));g.add(k.mesh(lathe([[r*.2,1],[r*.2,r*.6],[r*.1,r*.62],[r*.1,r*.4]]),n));k.put(g,k.box(r*.32*s,r*.2*s,r*.5*s,'#1b1e20'),0,r*.32*s,r*.3*s);return g};

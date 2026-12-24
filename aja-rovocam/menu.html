@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AJA RovoControl</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--ok:light-dark(#00605f,#7fdedb);--b:#3a94c8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:66px}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{border:2px solid var(--ink);border-radius:5px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}.row button.sel{background:var(--ink);color:var(--bg)}
+#task{font-size:16px;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+canvas{display:block;width:100%;height:auto;background:#000;border-radius:4px}
+#app{position:relative;background:#212121;color:#a3a3a3;border-radius:8px;overflow:hidden;font-size:15px;font-weight:500;color-scheme:dark}
+.bar{background:linear-gradient(#ececec,#d3d3d3);color:#333;text-align:center;height:28px;line-height:28px;font-size:14px;position:relative}.bar i{position:absolute;top:8px;width:12px;height:12px;border-radius:50%}
+.in{padding:18px 5% 8px}.top{display:flex;gap:10px;align-items:flex-end;padding-right:52px}.top button{flex:0 1 172px;min-height:40px;border-radius:5px 5px 0 0;background:#2c2c2c;font-size:16px;font-weight:600}.top button.on{background:var(--b);color:#0d1c26}
+#pw{position:absolute;right:14px;top:36px;width:46px;height:46px}#pw svg{width:34px;height:34px;fill:none;stroke:#969696;stroke-width:3;stroke-linecap:round}#pw.on svg{stroke:#3f9fd6}
+.pan{background:#242424;border:1px solid #1a1a1a;box-shadow:0 0 0 1px #2e2e2e;border-radius:4px;padding:16px 14px;min-height:300px}
+.off{opacity:.42}
+.ln{display:grid;grid-template-columns:52px minmax(0,1fr) 78px;gap:14px;align-items:center;margin-bottom:12px}.ln>svg,.ln>button svg{width:52px;height:52px;display:block}
+.sl{position:relative;height:36px;touch-action:none;cursor:pointer}.sl .t{position:absolute;left:0;right:0;top:9px;height:17px;background:linear-gradient(#8a8a8a,#f2f2f2 55%)}.sl .f{position:absolute;left:0;top:9px;height:17px;background:linear-gradient(#1d6b98,#2f9ad6)}.sl .o{position:absolute;right:0;top:9px;height:17px;background:linear-gradient(#9a6a14,#df9a22)}
+.sl .k{position:absolute;top:0;width:50px;height:34px;margin-left:-25px;border-radius:7px;background:linear-gradient(#3d88b5,#1f5a80);box-shadow:0 0 0 1px #16435f,0 1px 5px #000a;color:#fff;font-weight:700;font-size:13px;line-height:34px;text-align:center}
+.sl.s{height:28px}.sl.s .t,.sl.s .f{top:7px;height:13px}.sl.s .k{width:14px;height:24px;margin-left:-7px;top:2px;border-radius:5px}.off .sl .t,.off .sl .f{background:#4a4a4a}.off .sl .o{background:#6d5a35}.off .sl .k{background:#4d4d4d;box-shadow:none}
+.lb{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:1px;align-items:flex-start}
+.tg{display:inline-block;width:70px;height:34px;border-radius:17px;background:#d6d6d6;position:relative}.tg span{position:absolute;inset:2px auto 2px 2px;width:46px;border-radius:15px;background:#8a8a8a;color:#222;font-size:12px;font-weight:700;line-height:30px;text-align:center}.tg.on span{inset:2px 2px 2px auto;background:var(--b)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px;width:70px}.ab button{background:#8f8f8f;color:#1c1c1c;border-radius:6px;min-height:28px;font-weight:700}.ab button.on{background:var(--b)}
+select.d,input.d{background:linear-gradient(#454545,#313131);color:#eee;border:1px solid #1b1b1b;border-radius:4px;min-height:34px;padding:0 8px;font-size:15px;max-width:100%}
+.zs{display:flex;justify-content:center;align-items:center}.zs button{width:17px;height:36px;color:#9a9a9a;font-weight:700;font-size:20px;line-height:1}.zs button.on{color:#3f9fd6}.zs .c{width:38px;font-size:24px}
+.pr{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px}.pr button{flex:0 0 auto;width:38px;height:32px;border-radius:14px;background:#383838;color:#cfcfcf;font-weight:700;font-size:14px}.pr button.on{background:var(--b);color:#0d1c26}.pr button.has{box-shadow:0 0 0 1px #7a7a7a}.pr .ic{width:34px;height:34px;border-radius:2px;background:#8b8b8b}.pr .ic svg{width:34px;height:34px;display:block}
+.cm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:10px}.cm button{height:46px;border-radius:7px;border:1px solid #111;background:#2b2b2b;color:#888;font-weight:600;font-size:14px;overflow:hidden}.cm button.has{background:#3d3d3d;color:#0c0c0c}.cm button.on{background:var(--b);color:#0d1c26}
+.st{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;border-top:1px solid #444;margin-top:12px;padding:6px 6px 0;font-size:13px}.st span{display:flex;gap:18px;flex-wrap:wrap}.lg{display:block;margin:6px auto 4px;width:120px;fill:var(--b)}
+.set{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px}.sub{background:#1b1b1b;display:grid;align-content:start}.sub button{text-align:left;padding:0 10px;min-height:48px;font-weight:600;color:#c4c4c4}.sub button.on{background:#5e5e5e;color:#fff}
+.fe{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}.bx{border:1px solid #191919;box-shadow:0 0 0 1px #303030;border-radius:4px;padding:10px 12px;margin-bottom:12px}.bx .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
+.wb{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px 8px;align-items:center}.wb b{grid-row:1/3;background:#9a9a9a;color:#222;border-radius:6px;font-size:26px;padding:4px 8px;margin-right:4px}.wb button{min-height:34px;color:#a9a9a9;display:grid;place-items:center;font-weight:700}.wb button svg{width:30px;height:24px;fill:currentColor;stroke:currentColor}.wb button.on{color:#3f9fd6}
+.g3{display:grid;grid-template-columns:auto minmax(0,1fr) 78px 34px;gap:10px;align-items:center;margin-top:8px}.g3 input{width:100%}
+.ep{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(150px,1fr);gap:22px}.roi{position:relative;background:#343434;border:1px solid #0c0c0c;aspect-ratio:16/9;touch-action:none}.roi i{position:absolute;width:50%;height:50%;background:var(--b);border:1px solid #111;cursor:move}
+.ar{display:grid;grid-template-columns:repeat(3,48px);gap:2px;justify-content:center;margin:10px 0}.ar button{height:48px;font-size:30px;font-weight:700;color:#9a9a9a}.ar .c::before{content:"";display:block;width:30px;height:30px;border-radius:50%;background:var(--b);margin:auto}
+.xy{display:grid;grid-template-columns:auto minmax(0,110px);gap:8px;justify-content:center;align-items:center}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sp .h{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-bottom:8px;flex-wrap:wrap}.sb{position:relative;background:#343434;border:1px solid #0c0c0c;aspect-ratio:16/9;touch-action:none}.sb svg{position:absolute;width:26%;height:32%;transform:translate(-50%,-50%);fill:none;stroke:#777;stroke-width:2.5}.sb.on svg{stroke:#3f9fd6}
+.ou{display:grid;grid-template-columns:auto minmax(0,230px);gap:18px 40px;align-items:center;justify-content:start}.btn{background:#1d1d1d;color:#ddd;min-height:38px;padding:0 44px;border-radius:3px;font-weight:600}
+.hl{outline:2px solid #ffb300;outline-offset:5px;border-radius:3px}
+#cx{position:absolute;z-index:5;background:#f3f3f3;color:#161616;border-radius:6px;box-shadow:0 6px 24px #000c;padding:5px 0;min-width:210px;display:none}#cx button{display:block;width:100%;text-align:left;padding:0 14px 0 30px;min-height:40px;position:relative;font-weight:500}#cx button:hover{background:#3a94c8;color:#fff}#cx button.ck::before{content:"✓";position:absolute;left:11px}
+@media(max-width:760px){.in{padding:14px 10px 8px}.pan{padding:12px 8px}.top button{font-size:14px;padding:0 4px}.set,.fe,.ep{grid-template-columns:minmax(0,1fr)}.sub{grid-template-columns:repeat(4,1fr)}.sub button{text-align:center;padding:0 2px;font-size:14px}.ln{grid-template-columns:38px minmax(0,1fr) 72px;gap:8px}.ln>svg,.ln>button svg{width:38px;height:38px}.cm{gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}.zs button{width:14px}.zs .c{width:32px}.sp{gap:10px}.sp .h{justify-content:flex-start}.ou{gap:14px}.pr .ic{margin-right:4px}.lb{font-size:12px}}
+</style></head><body><div id="w">
+<h3>Picture on the HDMI monitor</h3>
+<canvas id="mon" width="960" height="540" role="img" aria-label="Picture of the camera"></canvas>
+<div class="row" id="ex" role="group" aria-label="Scene, power and second camera"></div>
+<h3>RovoControl on the computer</h3>
+<div id="app" tabindex="0" aria-label="RovoControl window"></div>
+<div class="row"><button id="rc" aria-pressed="false">Next click = right click</button><button id="pf">Push focus (space bar)</button></div>
+<div id="say" aria-live="polite"></div>
+<h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
+</div>
+<script src="menus.js"></script><script src="ctl.js"></script><script src="tasks.js"></script><script src="ui.js"></script></body></html>

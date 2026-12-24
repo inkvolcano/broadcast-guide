@@ -99,7 +99,7 @@ function buildHelixBP4K(k){
  const TN=[0,-.5,.86];
  const key=(id,sh,h,t,tilt,on,dim,st)=>{const q=HXS[sh],cx=(Math.min(...q.map(p=>p[0]))+Math.max(...q.map(p=>p[0])))/2,cy=(Math.min(...q.map(p=>p[1]))+Math.max(...q.map(p=>p[1])))/2,g=topAt(cx,cy),pts=q.map(([x,y])=>[x-cx,y-cy]),big=pts.map(([x,y])=>{const l=Math.hypot(x,y);return [x*(1+.45/l),y*(1+.45/l)]});
   const well=plate(big,.15,mat('#14171b'),0);g.add(well);const b=new T.Group,mt=mat(dim,{roughness:.45}),cap=plate(pts,1.5,mt,.45);cap.position.z=m(.1);b.add(cap);const w=fit(k.text(t,{h:m(h*1.25),w:700,color:'#1a1614'}),t=='TALK'?(h>2.5?11.4:8.4):(h>2.5?9.6:7.3));w.rotation.z=tilt;const tx=t=='TALK'?(cx<0?1.6:-1.6):(cx<0?-.2:.2);b.add(k.put(new T.Group,w,m(tx),m(t=='TALK'?.9:0),m(2.12)));g.add(b);k.part(id,b,{press:1,n:TN,zoom:7});
-  k.screens.push(s=>{const v=st(s);mt.color.copy(lin(v?on:dim)).multiplyScalar(v?.62:.5);mt.emissive.copy(lin(v?on:'#000000'));mt.emissiveIntensity=v?.55:0})};
+  k.screens.push(s=>{const v=st(s),mt=cap.material;mt.color.copy(lin(v?on:dim)).multiplyScalar(v?.62:.5);mt.emissive.copy(lin(v?on:'#000000'));mt.emissiveIntensity=v?.55:0})};
  [1,2,3,4].forEach(n=>{const l=n%2?1:-1,s=n>2;key('talk'+n,'talk'+n,s?2.2:2.7,'TALK',l*(s?.09:.07),'#ff2a22','#a8432f',q=>q.talk?.[n]);key('call'+n,'call'+n,s?2.1:2.7,'CALL',l*.06,'#ffd21c','#a3873a',q=>q.call==n)});
  for(const [s,x,y] of [['1',-59.4,-2.9],['2',59.4,-2.9],['3',-53.5,-12.7],['4',53.2,-12.7]])txt(topAt(x,y,.05),s,1.7,0,0,.05);
  txt(topAt(9.3,-9.2,.05),'HX II-BP-4K',2.4,0,0,.05);

@@ -1,10 +1,11 @@
 /* Shared housing and parts of the half-rack RTS two-wire units: PS-20, MRT-327 and DSI-2008. S = 0.05 units per mm, all sizes in mm.
    Outline from the dimensioned drawings in the MRT-327 manual (sheets OD6916 and AS6593): front 8.5 in wide, 7.98 in from front to rear panel, raised middle with grooves top and bottom.
    Body 207.9 x 44 mm: size in the PS-20 manual. z = 0 at the face of the front panel. Needs HDParts. */
-function TWKit(k,S=.05){
+/* o.dep = other depth; o.case, o.face = other colors for the metal and the plastic front */
+function TWKit(k,S=.05,O={}){
 const T=k.T,P=HDParts(k,S),{rb,rg,cy,put,C}=P,HOLE=new T.MeshBasicMaterial({color:'#050505'}),m=(c,r=.75)=>P.dark(C(c),r);
-const CASE=m('#8a8984',.86),FACE=m('#918f8b',.84),KNOB=m('#4b5563',.62),BLACK=m('#131416',.6),ZN=k.mat('#a9aaab',{metalness:.75,roughness:.38}),GROOVE=m('#3c3c3a',.9);
-const DEP=202.7,FW=215.9,FH=43,PD=22,root=k.group(null,0,0,DEP/2*S),bb=(w,h,d,mt)=>rb(w,h,d,.01,mt),X={k,T,S,P,HOLE,m,CASE,FACE,KNOB,BLACK,ZN,DEP,root,bb};
+const CASE=m(O.case||'#8a8984',.86),FACE=m(O.face||'#918f8b',.84),KNOB=m('#4b5563',.62),BLACK=m('#131416',.6),ZN=k.mat('#a9aaab',{metalness:.75,roughness:.38}),GROOVE=m('#3c3c3a',.9);
+const DEP=O.dep||202.7,FW=215.9,FH=43,PD=22,root=k.group(null,0,0,DEP/2*S),bb=(w,h,d,mt)=>rb(w,h,d,.01,mt),X={k,T,S,P,HOLE,m,CASE,FACE,KNOB,BLACK,ZN,DEP,root,bb};
 const ccw=(l,cw)=>T.ShapeUtils.isClockWise(l.map(p=>new T.Vector2(...p)))==cw?l:l.slice().reverse(),holed=X.holed=(o,h,d,mt,b=0)=>P.holed(P.shape(ccw(o,false)),h.map(l=>ccw(l,true)),d,mt,b);
 const circ=X.circ=(x,y,r,n=40)=>Array.from({length:n},(_,i)=>[x+Math.cos(i/n*6.28318)*r,y+Math.sin(i/n*6.28318)*r]),rr=X.rr=(x,y,w,h,r,n=6)=>P.rr(w,h,r,x,y,n);
 const lift=X.lift=q=>{q.traverse(e=>{if(e.material){e.material.polygonOffset=true;e.material.polygonOffsetFactor=-3;e.material.polygonOffsetUnits=-3}});return q};

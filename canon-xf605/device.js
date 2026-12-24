@@ -37,8 +37,7 @@ Guide({title:'Canon XF605',maker:'Canon',example:'set the white balance with a c
  "The preset temperatures for daylight (5,600 K) and tungsten (3,200 K) come from the specifications, which call them approximate.",
  "The manual contradicts itself on clip numbers (p. 38) and marks one setting as the factory setting for drop frame time code, but says on p. 90 that it depends on where the camera was sold.",
  "The menu table refers to a GPS footnote at the G-LOCK settings. That is probably a mistake in the manual. IR Slow Shutter is named, but not explained.",
- "For MP4 (H.264) at 1280x720 the manual's table gives no bit rate, so it stays empty.",
- "The tally buttons under the practice screen are not part of the camera. They stand for a tally signal from outside."
+ "For MP4 (H.264) at 1280x720 the manual's table gives no bit rate, so it stays empty."
 ],
  modelNote:'The camera is built from the maker\'s dimension drawings: 168 mm wide, 173 mm high and 333 mm long without accessories. Buttons, labels and connectors were compared with the maker\'s photos.',
  build:window.XF605_BUILD

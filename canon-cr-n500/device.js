@@ -34,7 +34,7 @@ Guide({title:'Canon CR-N500',maker:'Canon',example:'lower gain',
   'White Balance Calibration, AWB Response and the Knee values Slope, Point and Saturation are explained in the manual, but no picture shows where they are. The practice page lists them in a line of text.',
   'The practice page shows a grid in degrees where the camera shows its picture. Effects on the picture, such as gain or white balance, are explained but not imitated. Opened lists and dialogs that the manual does not picture are left out.',
   'The size of one step for the arrow, T and W buttons is not in the manual. The steps in the practice page are our own, and it says so.',
-  'The tally buttons under the practice page are not part of the real page. They only show the lamp colours.',
+  'The tally buttons shown with the tally lamp are not part of the camera. They only show the lamp colours.',
   'The settings guide also covers the CR-N300. Settings that only that model has are left out.'],
  modelNote:'The camera is built from the maker\'s dimension drawing: 200 mm wide, 269 mm high and 208 mm deep. Front, side, top and rear were compared with that drawing.',
  build:window.CRN500_BUILD

@@ -122,5 +122,5 @@ lm('1/3',1),p48('1/3',1),lm('2/4',2),p48('2/4',2),xin('1/3',1,3),xin('2/4',2,4),
 {id:'genlock',n:'GENLOCK IN connector',label:'GENLOCK IN',g:'grip',what:'Takes in a reference signal, so that the camera runs in step with others.',use:'Set GENLOCK in the OTHERS menu to GL IN.',spec:[['Type','BNC, 1.0 V, 75 Ω']],p:[30,149,239]},
 {id:'tc',n:'TC IN/OUT connector',label:'TC IN/OUT',g:'grip',what:'Takes in or sends out time code. You choose which in the menu.',spec:[['Type','BNC'],['Input','0.5 to 8.0 V, 10 kΩ'],['Output','2.0 V, low impedance']],p:[30,152,239]},
 // ---------- underside
-{id:'tripod',n:'Tripod mount',label:NL,g:'bottom',what:'Slides onto the optional tripod adaptor SHAN-TM700 until it clicks.',p:[20,44]}
+{id:'tripod',n:'Tripod mount',label:NL,g:'bottom',est:'The manual does not show this side, so the model leaves it plain.',what:'Slides onto the optional tripod adaptor SHAN-TM700 until it clicks.',p:[20,44]}
 ];}

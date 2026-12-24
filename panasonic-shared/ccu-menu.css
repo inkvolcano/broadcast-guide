@@ -1,0 +1,6 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2;padding-bottom:10px}
+#pm{background:#dcdcdc;color:#111;border-radius:0 0 10px 10px;padding:3vw 0;min-height:min(74vw,480px);font:600 min(3.95vw,21px)/1.36 "Share Tech Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;white-space:pre}
+.r{width:40ch;max-width:calc(100% - 8px);margin:0 auto;display:flex;justify-content:space-between;gap:.6em;min-height:1.36em}.r[data-i]{cursor:pointer}.r b{font-weight:inherit;text-align:right}.r i{font-style:normal}
+.fl{animation:f 1s steps(2) infinite}.u{text-decoration:underline;text-decoration-thickness:2px}@keyframes f{50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.fl{animation:none;background:#111;color:#dcdcdc}}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;padding:0 10px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 12px;border:1px solid #6b7779;border-radius:6px;background:#33373a;color:#eef2f2;cursor:pointer}
+.k button:hover{background:#3f4447}.k button:focus-visible,#pm:focus-visible{outline:3px solid #6fc7cb;outline-offset:2px}.k button[aria-pressed=true]{background:#d9e6e6;color:#16181a}#say{margin:0;min-height:4.2em;padding:0 12px}#lamp{padding:0 12px;margin:8px 0 0;color:#aab4b5;font-size:14px}

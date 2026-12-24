@@ -1,9 +1,9 @@
-/* Encore wall stations KB-701, KB-702, KB-702GM, HB-702, HB-704. 3D model, 1 unit = 20 mm.
+/* Encore wall stations KB-701, KB-702, KB-702GM, KB-802GM-IM, HB-702, HB-704. 3D model, 1 unit = 20 mm.
    Fronts: positions from Clear-Com's front line drawings, colours and text places from its photos.
    Rears: figure on page 15 of the KB-702 guide, page 9 (PDF) of the KB-701 manual, page 10 (PDF) of the HB-702/704 manual.
    Those figures show the station leaned out of the wall, so their rear view is upside down. They have no colours, so the rear is grey. */
 function buildWall(k,id){
- const T=k.T,U=.05,m=v=>v*U,hb=id[0]=='h',K1=id=='kb701',GM=id=='kb702gm',S=hb?.2313:.2787,W0=hb?117.5:209.55,H0=114.3,FT=2.5;
+ const T=k.T,U=.05,m=v=>v*U,hb=id[0]=='h',K1=id=='kb701',IM=id=='kb802gm',GM=id=='kb702gm'||IM,S=hb?.2313:.2787,W0=hb?117.5:209.55,H0=114.3,FT=2.5;
  const lin=c=>new T.Color(c).convertSRGBToLinear(),mat=(c,o={})=>new T.MeshStandardMaterial({color:lin(c).multiplyScalar(o.metalness>.5?.75:.42),envMapIntensity:o.metalness>.5?.85:.14,roughness:.75,metalness:.05,...o});
  const nick=()=>mat('#d3cec3',{metalness:.85,roughness:.3,side:T.DoubleSide}),zinc=()=>mat('#8d9496',{metalness:.72,roughness:.5,envMapIntensity:.7,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),blk=(o={})=>mat('#101214',{roughness:.6,envMapIntensity:.06,side:T.DoubleSide,...o}),dark=()=>new T.MeshBasicMaterial({color:lin('#050607'),side:T.DoubleSide});
  const lathe=(pts,mt,seg=40)=>{const g=new T.LatheGeometry(pts.map(([r,z])=>new T.Vector2(m(r),m(z))),seg);g.rotateX(Math.PI/2);return k.mesh(g,mt)};
@@ -23,8 +23,8 @@ function buildWall(k,id){
 
  /* ---- texts ---- */
  if(K1){txt('Mic',877,185);txt('Call',1050,119);txt('Talk',1050,233);txt('Volume',1184,141);txt('Program Level',1184,236);txt('KB-701',1497,383,2.7,{align:'right'})}
- else if(!hb){txt('Program Level',1184,GM?1240:741);txt('Off',1150,GM?1301:801.5);txt(GM?'on':'On',1217,GM?1301:801.5);txt('Speaker',1184,GM?1282:819);
-  if(GM){txt('Microphone',855,1081);txt('Headset',858,1230);txt('VOX',944,1103);txt('Panel Mic',944,1176);txt('Headset',944,1243);txt('Sidetone',944,1277);txt('Call',1052,1125);txt('Talk',1051,1238);txt('Channel Select',1183,1085);txt('A',1140,1115);txt('B',1226,1115);txt('Volume',1184,1146);txt('KB-702GM',1488,1379,2.8,{align:'right'});line(896,1205,911,1205);line(911,1205,911,1121);line(911,1121,930,1121)}
+ else if(!hb){txt('Program Level',1184,GM?1240:741);txt('Off',1150,GM?1301:801.5);txt(GM&&!IM?'on':'On',1217,GM?1301:801.5);txt('Speaker',1184,GM?1282:819);
+  if(GM){txt('Microphone',855,1081);txt('Headset',858,1230);txt('VOX',944,1103);txt('Panel Mic',944,1176);txt('Headset',944,1243);txt('Sidetone',944,1277);txt('Call',1052,1125);txt('Talk',1051,1238);txt('Channel Select',1183,1085);txt('A',1140,1115);txt('B',1226,1115);txt('Volume',1184,1146);if(IM)[['2-Channel',1357.5,19.5],['Speaker Station',1374,29.2],['KB-802GM-IM',1390.5,28.2]].forEach(([t,y,w])=>{const o=k.text(t,{h:m(3.8),w:'italic 600',color:W,align:'right'}),q=w*U/o.geometry.parameters.width;o.scale.x=Math.min(1,q);at(1497.4,y,o,.06)});else txt('KB-702GM',1488,1379,2.8,{align:'right'});line(896,1205,911,1205);line(911,1205,911,1121);line(911,1121,930,1121)}
   else{txt('Sidetone',943,814);txt('Call',1053,681);txt('Talk',1053,820);txt('Volume',1184,720);txt('Speaker Station',1486,878,2.3,{align:'right',w:500});txt('KB 702',1486,893,2.8,{align:'right'})}}
  else{txt('Volume',884,1607);txt('Call',1021,1620);txt('Channel Select',1162,1609);txt('Sidetone',884,1711);txt('Headset',884,1768);txt('Talk',1021,1776);if(id=='hb702'){txt('A',1191,1656);txt('B',1191,1677)}else['A','B','C','D'].forEach((c,i)=>txt(c,1196,1656+i*21.4));
   if(id=='hb704'){txt('Headset',1240,1925.6,2.2,{align:'right',w:'italic 700'});txt('Remote Station',1240,1941.5,2.2,{align:'right',w:'italic 700'});txt('HB-704',1240,1960.5,2.45,{align:'right'})}else txt('HB-702',1245,1952,3,{align:'right'})}

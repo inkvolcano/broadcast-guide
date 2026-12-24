@@ -1,4 +1,4 @@
-/* Draws the display: routing screen (2110 IP Converters manual pp. 106-107), menus (pp. 107-109, 122-125) and the picture screen of Blackmagic's product photos. st = {route:{src,dst,on:'src'|'dst'}}, {home:{std,big}} or {menu:{t,ic,hot,opt,dark,rows:[{h}|{n,v,ro,off,hot,tick,sel:[a,b]}]}} */
+/* Draws the display: routing screen (2110 IP Converters manual pp. 106-107), menus (pp. 107-109, 122-125) and the picture screen of Blackmagic's product photos. st = {route:{src,dst,on:'src'|'dst'}}, {home:{std,big}} or {menu:{t,ic,hot,opt,dark,rows:[{h}|{n,v,ro,off,hot,tick,re (round arrow),sel:[a,b]}]}} */
 {
 const F='Lato,"Barlow",system-ui,sans-serif',BLUE='#0079d0';
 const icon=(c,k,x,y,r,col)=>{c.save();c.translate(x,y);c.strokeStyle=c.fillStyle=col;c.lineWidth=r*.17;c.lineCap='round';c.lineJoin='round';c.beginPath();
@@ -26,6 +26,7 @@ window.IPC_LCD=(c,W,H,st)=>{const u=W/134;c.clearRect(0,0,W,H);
  m.rows.slice(m.top||0,(m.top||0)+4).forEach((r,i)=>{const y=h*(i+1),mid=y+h/2;if(r.h){c.fillStyle=C.sec;c.fillRect(0,y,W,h);c.fillStyle=C.st;fit(c,r.h,W/2,mid,W*.9,'center',`500 ${8.4*u}px ${F}`)}
   else{if(r.hot){c.fillStyle=BLUE;c.fillRect(0,y,W,h)}c.fillStyle=r.hot?'#fff':r.off?C.off:r.blue?C.val:C.tx;const v=r.v||'',f=`500 ${7.6*u}px ${F}`,nw=fit(c,r.n,W*.055,mid,v?W*.6:W*.76,'left',f);
    if(v){c.fillStyle=r.hot?'#fff':r.off?C.off:r.ro?C.ro:C.val;const x2=W*.945;if(r.sel!=null){c.font=f;c.textAlign='left';const P=r.parts,s=r.sep,full=c.measureText(P.join(s)).width;let x=x2-full;P.forEach((q,j)=>{const w=c.measureText(q).width;if(j==r.sel){if(r.ed){c.fillStyle='#fff';c.fillRect(x-u,mid-5.6*u,w+2*u,11.2*u);c.fillStyle=BLUE}else c.fillRect(x,mid+4.6*u,w,u*.9)}c.fillText(q,x,mid);c.fillStyle='#fff';x+=w;if(j<P.length-1){c.fillText(s,x,mid);x+=c.measureText(s).width}})}else fit(c,v,x2,mid,W*.89-nw-4*u,'right',f)}
+   if(r.re){c.strokeStyle=r.hot?'#fff':C.ro;c.lineWidth=.9*u;c.beginPath();c.arc(W*.925,mid,3.6*u,-2.5,2.2);c.stroke();c.beginPath();c.moveTo(W*.925-4.6*u,mid-3.6*u);c.lineTo(W*.925-3*u,mid-1.9*u);c.lineTo(W*.925-1*u,mid-3*u);c.stroke()}
    if(r.tick){c.strokeStyle=r.hot?'#fff':BLUE;c.lineWidth=1.4*u;c.beginPath();c.moveTo(W*.87,mid);c.lineTo(W*.895,mid+2.8*u);c.lineTo(W*.945,mid-3.4*u);c.stroke()}}
   c.fillStyle=C.ln;if(!r.hot)c.fillRect(0,y+h-u*.5,W,u*.5)});
 };

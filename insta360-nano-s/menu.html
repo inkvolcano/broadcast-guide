@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Insta360 Nano S app screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:16px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer;touch-action:manipulation;color:inherit}:focus-visible{outline:3px solid #7fdcf2;outline-offset:2px}
+.w{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:900px){.w{grid-template-columns:minmax(0,var(--w,280px)) minmax(230px,1fr)}}
+.s{position:relative;max-width:var(--w,280px);margin:0 auto}.s canvas{display:block;width:100%;height:auto;}
+.s button{position:absolute;background:none;border:0;border-radius:8px;padding:0}.s button:hover{background:#2060ff26}.s button[aria-pressed=true]{outline:3px solid #ffb52e;outline-offset:-1px}
+.g{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.g button,.pg button,.d button{min-height:44px;padding:6px 12px;background:#343b3e;border:1px solid #566065;border-radius:8px}.g button[aria-pressed=true],.pg button[aria-pressed=true]{background:#eef2f2;color:#1b1f20}.pg{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px auto 0;max-width:var(--w,280px)}[hidden]{display:none!important}.d span{grid-column:1/-1;font-size:15px;color:#c3cbce}
+h2{font:600 21px "Barlow Semi Condensed",sans-serif;margin:0 0 6px}p{margin:0 0 10px}a{color:#7fdcf2}.no{border-left:3px solid #e9b949;padding-left:10px}
+.ic{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.ic button{display:block;width:100%;min-height:48px;text-align:left;background:#2b3134;border:1px solid #4a5357;border-radius:8px;padding:8px 12px}.ic button[aria-pressed=true]{border-color:#ffb52e}.ic b{display:block}.ic span{font:400 15px Barlow,system-ui,sans-serif}
+</style></head><body>
+<div class="w"><div id="l"><div class="s" id="s"><canvas id="c" width="720" height="1558" aria-hidden="true"></canvas></div></div><div id="x" aria-live="polite"></div></div>
+<script src="pages.js"></script><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),P={shoot:['Shooting page','Shooting page','The first page after you plug in the camera and tap the camera button. It is the only page of the app that Insta360 shows. The 360 picture behind the buttons is left out here.',['timed','qshoot']]};
+const D={shoot:{back:['Back','Leaves the shooting page.',['specs']],battery:['Battery','A small battery sign under the name. Insta360 does not describe it for the Nano S.',['qcam']],help:['Question mark','Insta360 does not explain this button.',['qshoot']],photo:['Photo','The camera sign. It is chosen in Insta360’s picture. Then tap the yellow button to take a photo.',['qshoot']],video:['Video','The film camera sign. Then tap the yellow button to start and stop.',['qshoot']],live:['LIVE 360','For streaming live. People who watch can turn the picture themselves. The MultiView page calls the third button MultiView live, so your version of the app can differ.',['live','qother','multi']],live2:['LIVE on a phone','Insta360 does not name this sign in its text. It has two ways to stream: 360 Live and MultiView Live.',['live','qshoot']],album:['Album','The round picture at the bottom left. Insta360 does not describe it here, but its other pages open your photos with Album.',['qexp']],shutter:['Shutter button','Takes a photo, or starts and stops a video.',['timed','qshoot']],filter:['Filter','For Beauty and Filter effects.',['qshoot']],settings:['Settings of the picture','At the bottom right. Here you set Timer, exposure mode, ISO, shutter speed, exposure and white balance.',['qshoot','timed']]}};
+let S='shoot',pick=null;const src=p=>'<p>Manual: '+p.map(n=>`<a href="${NSP.url(n)}" target="_blank" rel="noopener">${NSP.label(n)}</a>`).join(', ')+'.</p>';
+function ui(){NSS.draw($('c').getContext('2d'),720,1558);$('s').querySelectorAll('button').forEach(b=>b.remove());for(const [i,x,y,w,h] of NSS.spots[S]){const q=document.createElement('button');q.dataset.p=i;q.setAttribute('aria-label',D[S][i][0]);q.setAttribute('aria-pressed',i==pick);q.style.cssText=`left:${x/7.2}%;top:${y/15.58}%;width:${w/7.2}%;height:${h/15.58}%`;$('s').append(q)}
+ const d=pick&&D[S][pick],p=P[S];$('x').innerHTML=d?`<h2>${d[0]}</h2><p>${d[1]}</p>${src(d[2])}`:`<h2>${p[1]}</h2><p>${p[2]}</p>${src(p[3])}`;post()}
+const post=()=>parent!=window&&parent.postMessage({sim:{h:document.body.scrollHeight,state:{screen:S}}},'*');
+const to=(s,p=null)=>{if(!P[s])return;S=s;pick=p&&D[s]?.[p]?p:null;ui()};
+document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;pick=b.dataset.p;ui();document.querySelector(`[data-p="${pick}"]`)?.focus({preventScroll:true})});
+addEventListener('message',v=>{const m=v.data?.guide;if(!m)return;const [s,p]=String(m.go||m.act||'').split('.');to(s,p)});
+new ResizeObserver(post).observe(document.body);document.fonts?.ready.then(ui);ui();
+</script></body></html>

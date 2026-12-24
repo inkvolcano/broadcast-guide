@@ -364,8 +364,7 @@ Guide({title:"Canon EOS C300 Mark III and C500 Mark II",maker:"Canon",example:"s
  "The manual pictures some screens only. Menu pages that it does not picture are shown as a plain list, and settings that it only names are given in words.",
  "Focal length, minutes left on the card and battery time depend on the lens, card and battery. The practice screen shows --- for them.",
  "The manual does not say how the sound switches stand in a new camera, so the starting position in the practice copy is our choice.",
- "The picture in the practice screen is our own test picture. Effects on the picture, such as gain or colour, are not imitated.",
- "The tally buttons under the practice screen are not part of the camera. They stand for a tally signal from outside."
+ "The picture in the practice screen is our own test picture. Effects on the picture, such as gain or colour, are not imitated."
 ],
  modelNote:"The camera is built from the drawings and sizes in the manual: the body is 153 mm wide, 148 mm high and 168 mm deep. Buttons, labels and connectors were compared with product photos.",
  build:window.C300_BUILD

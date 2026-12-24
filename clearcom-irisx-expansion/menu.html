@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>IrisX expansion panel: keys</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#c4d2d1,#33474a);--acc:light-dark(#0b6b68,#6fd3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:10px;max-width:1100px;margin:auto}
+button{font:600 14px/1.15 Barlow,system-ui,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}:focus-visible{outline:3px solid #ffb84d;outline-offset:2px}
+.pan{background:#3d5067;border-radius:8px;padding:8px;color:#eef2f4;display:grid;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.fb{flex:1 1 70px;min-height:44px;border:0;border-radius:22px;background:#6b90dc;color:#0b1626;display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 8px}.fb i{width:11px;height:11px;border-radius:50%;background:#c3ccd2;border:1px solid #1c2733;flex:none}.fb i.on{background:#ff2b20}.fb i.bl{background:#1746ff;box-shadow:0 0 0 2px #dfe8ff}
+.keys{background:#0b0c0f;border-radius:6px;padding:7px;display:grid;gap:8px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.half{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px}.half.l{grid-template-columns:repeat(2,1fr)}.keys.l{grid-template-columns:repeat(4,1fr)}@media(max-width:980px){.keys.l{grid-template-columns:1fr 1fr}}@media(max-width:500px){.keys.l{grid-template-columns:1fr}}.c.four{grid-template-columns:1fr 1.35fr .9fr .9fr;gap:3px}.c.four button{min-height:38px;font-size:12px}.d{padding-left:14px}.d .la{position:absolute;left:2px;bottom:4px;font:700 9px/8px Arial,sans-serif;display:grid}.d .on{outline:2px solid #ffb84d;outline-offset:1px}
+.ks{border:1.5px solid #8d9092;border-radius:6px;padding:4px;display:grid;gap:4px;align-content:start}
+.d{background:#040507;color:#f4f6f6;height:44px;border-radius:2px;padding:3px 4px;font:500 13px/17px "DejaVu Sans Mono",Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap;position:relative}.d.inv{background:#e8ecee;color:#0a0c0e}.d.s{letter-spacing:-.35px;font-size:13px}.d .two{display:flex;justify-content:space-around}.d u{text-underline-offset:4px;text-decoration-thickness:2px}
+.bar{display:flex;gap:1px;margin-top:4px;align-items:center;font:600 10px/10px Arial,sans-serif}.bar s{display:block;height:6px;flex:1 1 2px;max-width:4px;background:#2c1512}.bar b{margin-left:4px}
+.c{display:grid;gap:4px;grid-template-columns:1fr 1.25fr 1fr}.c button{min-height:30px;padding:0;border-radius:5px;border:1px solid #59636f;background:#20262e;color:#e9eef2;font-size:13px}.c .tk{grid-column:1/-1}.c .v{color:#a9bfff}.c.two2{grid-template-columns:1fr 1fr}
+.c button[data-l=r]{background:#e33226;color:#fff}.c button[data-l=g]{background:#35c24b;color:#04150a}.c button[data-l=a]{background:#ffa52a;color:#1a1000}.c button[data-l=dr]{border-color:#c4524a}.c button[data-l=dg]{border-color:#48a75a}.c button[data-l=da]{border-color:#c98b35}
+@keyframes f{50%{filter:brightness(.35)}}.fl{animation:f 1s steps(1) infinite}@media(prefers-reduced-motion:reduce){.fl{animation:none;outline:2px dashed #fff}}
+.st{height:5px;border-radius:3px;background:#4c5054}.st[data-l=r]{background:#ff3a2c}.st[data-l=g]{background:#46e05a}.st[data-l=a]{background:#ffa52a}.st[data-l=da]{background:#7d5418}.st[data-l=dr]{background:#7a201c}
+.kn{flex:1 1 150px;display:grid;grid-template-columns:36px 1fr 36px;gap:4px;align-items:center}.kn button{min-height:44px;border:1px solid #8393a5;background:#2c3a4b;color:#eef2f4;border-radius:6px;padding:2px}.kn i{display:inline-block;width:8px;height:14px;border-radius:4px;background:#1c2733;margin-left:6px;vertical-align:-2px}
+.in{flex:0 1 80px;min-height:44px;border:1px solid #8393a5;background:#2c3a4b;color:#eef2f4;border-radius:6px}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:94px}#say b{display:block;font-weight:600}#say small{color:var(--mut);font-size:14px}
+.x button{min-height:44px;background:none;border:1px solid var(--ln);border-radius:6px;padding:6px 14px}.note{margin:0;font-size:14px;color:var(--mut)}
+@media(max-width:420px){body{padding:8px}.pan{padding:6px}.keys{padding:5px}.half{gap:6px 5px}.ks{padding:3px}.d.s{font-size:12px;letter-spacing:-.5px}}</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<div class="pan"><div class="keys" id="keys"></div></div>
+<div id="say" aria-live="polite"></div>
+<p class="note">The names on the keys are those in Clear-Com's photos. What your keys do is set in the EHX software. The colours of the names follow the photos too.</p></div>
+<script>
+const $=q=>document.querySelector(q),esc=q=>String(q).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),TY={r:'R',p:'P',l:'L'}[location.hash.slice(-1)]||'R';
+const G='#58b41c',B='#6f9bff',Y='#ffff4a',P='#f3dcf8',A=['A-2 Rf BP',G,''],HOD=['Audio HOD',G,''],E=['EIC AIC',B,''],X=['Grafix PL',Y,'PL'],T=['Tape PL',Y,'PL'],RA=['RAIL 1 BP',G,''],W=['Wireless BP',G,'IFB'],MM=['MixMinus 1',P,''],PG=['PGM Audio',P,''],S=['Stage Annc',P,''];
+const HOME=TY=='L'?[A,HOD,E,0,X,T,0,0,RA,W,0,MM,PG,S,0,0]:[A,HOD,E,0,X,T,RA,W,0,MM,PG,S],CO=HOME.length/2;
+const s={k:HOME.map(()=>({t:0,l:0,v:12})),info:''};let msg='';
+const KEY={R:'a talk button or a knob',L:'a lever',P:'a key'}[TY];
+const INFO={name:['Name','The top line: up to ten letters, or five Kanji characters. It is set in EHX.',58],latch:['Latch arrows','Arrow down: talk stays on. Arrow up: listen stays on. Both arrows: both stay on. Tap a key to see them.',58],level:['Level bar','The sound level that is set for this key. Change it with '+(TY=='R'?'the knob.':'the two small arrows.'),58],type:['Key type','PL is a partyline, IFB an interruptible foldback, FG a fixed group (also stacked keys).',58],icons:['Key status','A small icon at the lower right: incoming sound (VOX), antenna (two-way radio), telephone, remote panel connected, control relay or speed dial. They are not drawn in this copy.','58 and 59'],
+ bright:['Bright light','Red: you talk. Green: you listen. Amber: you talk and listen.',68],dim:['Dim light','The key is ready. '+(TY=='R'?'The knob is dim green and the talk button dim red.':TY=='P'?'Red is a talk key, green a listen key, amber does both.':'Under a lever, the light is amber when the key is not in use.'),TY=='R'?75:TY=='P'?74:69],flash:['Flashing light','Someone is calling, or you have to do something.',68],wait:['Waiting for Eclipse','The panel shows this when it loses the data connection to the matrix. It goes back to normal by itself when the connection returns.',68]};
+function key(i){const h=HOME[i],k=s.k[i];if(!h)return {n:''};const o={n:h[0],c:h[1],ty:h[2],v:k.v,lt:k.t==2,ll:k.l==2};
+ if(TY=='R'){o.lc=k.l?'g':'dg';o.tc=k.t?'r':'dr'}else if(TY=='L'){o.lc=k.t&&k.l?'a':k.t?'r':k.l?'g':'da'}else o.lc=k.t?'r':'dr';o.pos=k.t==1?'t':k.l==1?'l':'';return o}
+const html=i=>{const o=key(i),nm=o.n||'empty key',L=x=>x?` data-l="${x}"`:'',a=t=>`aria-label="${t}: ${esc(nm)}"`,on=x=>s.info==x&&o.n?' on':'';
+ const D=`<div class="d s"${o.c?` style="color:${o.c}"`:''}><span class="${on('name')}">${esc(o.n)}</span>${o.v!=null?`<span class="la${on('latch')}"><span>${o.ll?'▲':'&nbsp;'}</span><span>${o.lt?'▼':'&nbsp;'}</span></span><span class="bar${on('level')}">${Array.from({length:20},(_,j)=>`<s style="background:${j<8?(j<o.v?'#23a868':'#0c2c1c'):j<14?(j<o.v?'#e8e33a':'#34330f'):j<o.v?'#c32a26':'#3a100f'}"></s>`).join('')}<b class="${on('type')}" style="color:#eef2f2">${o.ty||''}</b></span>`:''}</div>`;
+ const C={R:`<div class="c"><button class="v" data-a="dn${i}" ${a('Turn the knob left')}>−</button><button data-a="listen${i}"${L(o.lc)} ${a('Press the knob, listen')}>●</button><button class="v" data-a="up${i}" ${a('Turn the knob right')}>+</button><button class="tk" data-a="talk${i}"${L(o.tc)} ${a('Talk button')}>Talk</button></div>`,
+ L:`<div class="c four"><button data-a="listen${i}" ${a('Lever up, listen')}>Up</button><button data-a="talk${i}" ${a('Lever down, talk')}>Down</button><button class="v" data-a="dn${i}" ${a('Level down')}>▼</button><button class="v" data-a="up${i}" ${a('Level up')}>▲</button></div><div class="st"${L(o.lc)}></div>`,
+ P:`<div class="c"><button class="tk" data-a="talk${i}"${L(o.lc)} ${a('Key')}>Key</button></div><div class="c two2"><button class="v" data-a="dn${i}" ${a('Level down')}>▼</button><button class="v" data-a="up${i}" ${a('Level up')}>▲</button></div>`}[TY];return `<div class="ks">${D}${C}</div>`};
+function draw(){const af=document.activeElement?.dataset?.a,n=TY=='L'?2:3,l=TY=='L'?' l':'',g=[];for(let c=0;c<CO;c+=n)g.push([...Array(n)].map((_,j)=>c+j).concat([...Array(n)].map((_,j)=>CO+c+j)));$('#keys').className='keys'+l;$('#keys').innerHTML=g.map(a=>`<div class="half${l}">${a.map(html).join('')}</div>`).join('');
+ const q=INFO[s.info];$('#say').innerHTML=q&&!msg?`<b>${q[0]}</b>${esc(q[1])} <small>Page ${q[2]}.</small>`:esc(msg||`Try ${KEY}. A short press stays on, a long press works while you hold it.`);if(af)$(`[data-a="${af}"]`)?.focus({preventScroll:true});
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:{keys:HOME.map((_,i)=>key(i))}}},'*')}
+let dn=null;
+function press(w,i){s.info='';if(!HOME[i]){msg='This key is empty.';return draw()}const k=s.k[i];dn={k,w,i,was:k[w],t:performance.now()};k[w]=1;msg=(w=='t'?'You talk to ':'You listen to ')+HOME[i][0]+'.';draw()}
+function release(){if(!dn)return;const {k,w,i,was,t}=dn,tap=performance.now()-t<200;dn=null;const V=w=='t'?'Talk':'Listen';if(tap&&!was){k[w]=2;msg=`${V} to ${HOME[i][0]} stays on (latched). Press again to stop.`}else{k[w]=0;msg=`${V} to ${HOME[i][0]} is off.`+(tap?'':' A key that you hold does not latch.')}draw()}
+function act(a){const m=/^(talk|listen|up|dn)(\d+)$/.exec(a);if(!m)return;const i=+m[2];if(m[1]=='talk'||m[1]=='listen')return press(m[1][0],i);s.info='';if(!HOME[i])msg='This key is empty.';else{const k=s.k[i],d=m[1]=='up'?1:-1;k.v=Math.max(0,Math.min(20,k.v+d));msg=HOME[i][0]+': you hear it '+(d>0?'louder.':'softer.')}draw()}
+function go(id){if(!INFO[id])return;s.info=id;msg='';draw()}
+const HA=/^(talk|listen)\d/;
+document.addEventListener('pointerdown',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a&&HA.test(a)){e.preventDefault();act(a)}});
+addEventListener('pointerup',release);addEventListener('pointercancel',release);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a||HA.test(a)&&e.detail)return;act(a);release()});
+document.addEventListener('contextmenu',e=>e.target.closest('[data-a]')&&e.preventDefault());
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act){act(g.act);release()}if(g.go!=null)go(String(g.go))});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

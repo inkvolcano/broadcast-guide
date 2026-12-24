@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice controls of the KJ13x6B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:none;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.tr{position:relative;height:30px;border-radius:4px;background:#232627}.tr i{position:absolute;top:3px;bottom:3px;width:6px;margin-left:-3px;border-radius:3px;background:#e8ebea;transition:left .25s}.tr b{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #ece93a}
+.tr span{position:absolute;top:5px;font-size:13px;color:#aab1b3}.tr span:first-child{left:22px}.tr span:nth-child(2){right:22px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0 0 6px;font-weight:600;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{min-height:42px;min-width:52px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.sw button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}.sw button.on{background:#86d3d1;color:#10201f;border-color:#86d3d1}
+.dip{display:grid;gap:6px;grid-template-columns:auto 5.4em minmax(0,1fr);align-items:center;font-size:15px}.dip button{min-height:34px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.dip button[aria-pressed=true]{background:#e8ebea;color:#141617}
+.dip span{color:#c0c6c7}.dip .hi{outline:2px solid #ece93a;outline-offset:2px}
+#say{min-height:4.3em;margin:0;padding:11px 14px;font-size:15px;background:#1f2324;border-radius:4px}
+@media(max-width:560px){main{padding:12px}}
+</style></head><body><main>
+<div class="bars" id="bars"></div><p id="say" aria-live="polite"></p><div class="row" id="row"></div></main>
+<script>
+/* Practice panel of the KJ13x6B. What each control does follows the manual BT1-D024-B, p. 6-18. There is no display on the lens: this panel is our own layout. */
+{const $=q=>document.querySelector(q),K=new URLSearchParams(location.search).get('m')=='kts',X=K?{zoom:1,foc:1,iris:1,mac:0,swf:'A',swz:'A',swi:'A',press:''}:{zoom:1,foc:1,iris:1,mac:0,am:'A',zk:'S',d1:1,d2:0,d3:0,d4:0,rk:'',press:''};
+let mem=null,back=null,rec=false,msg='',hi=0,run=0,held='';
+const F=[6,10,20,40,78],fig=['zoom','iris','foc'],nm={zoom:['Zoom','6 mm','78 mm'],iris:['Iris','C','Open'],foc:['Focus','0.4 m','∞']};
+$('#bars').innerHTML=fig.map(f=>`<div class="bar"><span>${nm[f][0]}</span><div class="tr" id="b_${f}"><span>${nm[f][1]}</span><span>${nm[f][2]}</span>${f=='zoom'?'<b hidden></b>':''}<i></i></div></div>`).join('');
+const sw=(n,l)=>`<fieldset><legend>${n}</legend><div class="sw">${l.map(([t,a,h])=>`<button ${h?`data-h="${h}"`:`data-a="${a}"`}>${t}</button>`).join('')}</div></fieldset>`;
+const rg=(n,f,a,b)=>sw(n,[[a,`ring:${f}:-0.1`],[b,`ring:${f}:+0.1`]]);
+$('#row').innerHTML=K?sw('F, focus',[['M','swf:M'],['A','swf:A']])+sw('Z, zoom',[['M','swz:M'],['A','swz:A']])+sw('I, iris',[['M','swi:M'],['A','swi:A']])+rg('Focus ring','foc','Near','Far')+rg('Zoom ring','zoom','Wide','Tele')+rg('Iris ring','iris','Close','Open')
+ :sw('Zoom rocker',[['W','','rkW'],['T','','rkT']])+sw('ZOOM knob',[['SERVO','zk:S'],['MANU.','zk:M']])+sw('Shuttle shot',[['MEMO + Shtl','store'],['Hold Shtl','','shtl']])+sw('Buttons',[['Hold RET','','ret'],['VTR','','vtr'],['Hold IRIS','','irisb']])+sw('Iris switch',[['A','am:A'],['M','am:M']])+rg('Zoom ring','zoom','Wide','Tele')+rg('Iris ring','iris','Close','Open')+rg('Focus ring','foc','Near','Far')
+ +`<fieldset><legend>DIP switches, under the cover</legend><div class="dip">${[['1','Shuttle shot on or off'],['2','RET button: OFF return video, ON shuttle shot'],['3','VTR button: OFF start and stop, ON shuttle shot'],['4','Spare, not used']].map(([n,t])=>`<b>${n}</b><button data-a="flip:${n}" id="d${n}"></button><span>${t}</span>`).join('')}</div></fieldset>`;
+const cl=v=>Math.max(0,Math.min(1,v)),job=b=>b=='shtl'||(b=='ret'&&X.d2)||(b=='vtr'&&X.d3);let last='';
+const show=()=>{for(const f of fig)$(`#b_${f} i`).style.left=(1.5+97*X[f])+'%';const m=$('#b_zoom b');m.hidden=mem==null;if(mem!=null)m.style.left=(1.5+97*mem)+'%';
+ for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(k in X&&v)b.setAttribute('aria-pressed',X[k]==v);if(k=='flip'){const on=!!X['d'+v];b.setAttribute('aria-pressed',on);b.textContent=on?'ON':'OFF';b.classList.toggle('hi',hi==v)}}
+ for(const b of document.querySelectorAll('[data-h]'))b.classList.toggle('on',held==b.dataset.h);
+ $('#say').textContent=msg||(K?'The rings stand at tele, far and open, as in the drawings. The manual gives no start position for the switches. Here they start on A. Set one to M before you turn that ring by hand.':'The rings stand at tele, far and open, as in the drawings. Set a shuttle position first: zoom to it and press MEMO + Shtl. The manual gives no start position for the ZOOM knob and the A/M switch. Here they start on SERVO and A.');
+ const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:{...X}}}},'*')}};
+const press=b=>{held=b;X.press=/^rk/.test(b)?'':b;
+ if(b=='rkT'||b=='rkW'){if(X.zk=='M'){msg='The ZOOM knob is on MANU., so the rocker does not drive the zoom. Turn it to SERVO.';X.rk=b[2];return show()}if(back!=null){msg='The shuttle shot goes first: the rocker does nothing while its button is held.';return show()}X.rk=b[2];msg=b=='rkT'?'Zooming in. On the lens, pressing further makes it faster.':'Zooming out. On the lens, pressing further makes it faster.';clearInterval(run);run=setInterval(()=>{X.zoom=+cl(X.zoom+(X.rk=='T'?.03:-.03)).toFixed(3);show()},60);return show()}
+ if(job(b)){if(!X.d1)msg='The shuttle shot is off. Set DIP switch 1 to ON.';else if(X.zk=='M')msg='The ZOOM knob is on MANU. The shuttle shot needs the motor, so turn it to SERVO.';else if(mem==null)msg='No position is stored here yet. Zoom to one, then hold MEMO and press Shtl.';else{if(back==null)back=X.zoom;X.zoom=mem;msg='At the shuttle position. It stays there until you let go, then it zooms back.'}return show()}
+ if(b=='ret')msg='The viewfinder shows the return picture for as long as you hold RET.';if(b=='vtr'){rec=!rec;msg=rec?'The recorder starts. Press VTR again to stop.':'The recorder stops.'}
+ if(b=='irisb')msg=X.am=='M'?'Automatic iris for as long as you hold IRIS.':'The switch is on A already, so the iris is automatic.';show()};
+const free=()=>{const b=held;held='';X.press='';X.rk='';clearInterval(run);if(back!=null){X.zoom=back;back=null;msg='Back at the position you came from.'}else if(b=='irisb'&&X.am=='M')msg='Manual iris again.';else if(b=='ret'&&!X.d2)msg='The viewfinder shows the camera picture again.';show()};
+const lock={zoom:()=>K?X.swz=='A'&&'Set the Z switch to M before you turn the zoom ring.':X.zk=='S'&&'Turn the ZOOM knob to MANU. first. Forcing the ring on SERVO can damage the lens.',iris:()=>K?X.swi=='A'&&'Set the I switch to M before you turn the iris ring.':X.am=='A'&&'Set the switch to M first. Forcing the ring on A can damage the lens.',foc:()=>K&&X.swf=='A'&&'Set the F switch to M before you turn the focus ring.'};
+const why={am:{A:'The camera sets the iris.',M:'Turn the iris ring by hand.'},zk:{S:'The rocker drives the zoom.',M:'Turn the zoom ring or its lever by hand.'},swf:{A:'The motor does the focus.',M:'Turn the focus ring by hand.'},swz:{A:'The motor does the zoom.',M:'Turn the zoom ring or its lever by hand.'},swi:{A:'The iris is automatic.',M:'Turn the iris ring by hand.'}};
+const act=a=>{const [t,k,v]=a.split(':');hi=0;
+ if(t=='ring'){const l=lock[k]();if(l)msg=l;else{X[k]=+cl(X[k]+(+v)).toFixed(3);msg={zoom:'Seen from the camera, clockwise zooms out and counterclockwise zooms in.',iris:'Seen from the camera, clockwise closes and counterclockwise opens.',foc:'Seen from the camera, clockwise goes nearer and counterclockwise farther.'}[k]}}
+ else if(t=='hold'){free();press(k);return}else if(t=='free')return free();else if(t=='press'){press(k);setTimeout(free,350);return}
+ else if(t=='rk'){press('rk'+k);setTimeout(free,700);return}
+ else if(t=='store'){if(!X.d1)msg='The shuttle shot is off. Set DIP switch 1 to ON.';else{if(back!=null)free();mem=X.zoom;msg='Position stored. The lens keeps it when the power is off. Hold Shtl to jump to it.';X.press='memo';setTimeout(()=>{X.press='';show()},400)}}
+ else if(t=='flip'&&!K){X['d'+k]=X['d'+k]?0:1;hi=+k;msg={1:X.d1?'Shuttle shot on. This is the factory setting.':'Shuttle shot off.',2:X.d2?'RET now does the shuttle shot.':'RET shows the return picture. This is the factory setting.',3:X.d3?'VTR now does the shuttle shot.':'VTR starts and stops the recorder. This is the factory setting.',4:X.d4?'Switch 4 is a spare. The factory setting is OFF.':'Switch 4 is a spare and is not used.'}[k]}
+ else if(t=='mac'){X.mac=+k;msg=+k?'Hold the M button and turn the ring clockwise, seen from the camera. Go to the widest angle for the closest distance.':'The macro ring is back in its locked position.'}
+ else if(t in X){X[t]=k;msg=(why[t]||{})[k]||''}show()};
+const go=g=>{hi=+g.split('|')[1]||0;msg='Switch '+hi+' is marked below. Press it to change it.';show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a);const h=e.target.closest('[data-h]');if(h&&e.detail===0){press(h.dataset.h);setTimeout(free,900)}});
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(h)press(h.dataset.h)});for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>held&&free());addEventListener('blur',()=>held&&free());
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,go,X,show}}
+</script></body></html>

@@ -1,0 +1,8 @@
+/* AJA Io 4K Plus: what belongs to this model in AJA Control Panel, from its manual v18.0. The screens and rules are in aja-shared/iopanel.js. */
+const IO4KP_D={id:'io4kp',k4:1,title:'Io 4K Plus',dev0:'Io4KPlus',dev:'Io4KPlus - 0',ver:'2021/11/15',hw:'Io4KPlus  (0x10710800)  S10710800',temp:'86.1 deg C / 187.0 deg F',bit:'2021/11/15  20:29:11  Io4K  Plus',drv:'16.2.0b113',sdk:'16.2.0 b113',fan:'Med',bank:1,lg:{},
+ fmt:'UHDp29.97',src:'SDI 4x4K',sd:'q4',sigs:['none','hd1','hd2','q4','s12'],cons:[['ok','Works'],['off','No power'],['tb','No Thunderbolt connection']],led:{ok:'green',off:'off',tb:'yellow'},
+ // heights in the block diagram, half the size of the pictures in the manual
+ ys:[51,102,153,203.5],yh:255,yr:306,yg:324,fh:298,vh:355,
+ fmts:['525i29.97','625i25','720p50','720p59.94','720p60','1080i25','1080i29.97','1080i30','1080sf23.98','1080sf24','1080sf25','1080sf29.97','1080sf30','1080p23.98','1080p24','1080p25','1080p29.97','1080p30','1080p50','1080p59.94','1080p60','2Ksf23.98','2Ksf24','2Ksf25',...['2K','UHD','4K'].flatMap(r=>[23.98,24,25,29.97,30,...(r=='UHD'?[]:[47.95,48]),50,59.94,60].map(f=>`${r}p${f}`))],
+ P:{win:[14,15,16],app:[15,16,17],control:[24,25,26],def:24,pat:25,lock:[25,26],format:[27,28,55],follow:28,pix:[27,28],input:[28,29],vin:29,ain:[29,30],sdi:[30,31],ssel:30,scs:[30,31],s3g:31,s4k:[21,22,31],hdmi:[32,33],hsel:[31,32],hswap:33,hin:[33,34],hdr:[34,35,36],hcap:[35,36],hpb:[35,36],video:[37,38],quad:38,asetup:[39,40],amon:39,aio:40,mixer:[40,41,42,43,44],mcap:42,mpb:43,host:44,gain:44,key:[45,46],kmode:45,kset:46,lut:[[47,48,49],48,49],tc:50,ub:51,presets:51,reset:[18,52],fw:53,info:54}};
+const IO4KP_X=()=>IO_X(IO4KP_D),IO4KP_SIM=X=>IO_SIM(X,IO4KP_D);

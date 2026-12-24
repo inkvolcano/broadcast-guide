@@ -101,10 +101,12 @@ function build(k) {
 
   /* ---- rear, from the rear drawing: 1890 px = 229 mm, top edge at y 1405 ---- */
   const q2 = 229 / 1890, r = b.panel(null, 'right', 1990 * q2, 0, q2, 0, HI + 1405 * q2, Z0 - .02);
-  r.print(110, 1425, 1880, 1630, clear, (g, L) => { const t = (a, x, y, z = 14) => L.t(a, x, y, z, INK); t('USB AUDIO', 795, 1504); t('DC IN', 932, 1554); t('BEHRINGER', 1582, 1560, 24); L.usb(877, 1480, 20, INK); box(L, 346, 1470, 468, 1592, 20, 2.6); L.area(354, 1478, 460, 1584, '#222224', 16); t('F', 407, 1532, 1); L.t('F', 407, 1532, 46, '#dcdce0'); }, 12).material.transparent = true;
-  r.screws([[202, 1597], [659, 1597], [1330, 1597], [1787, 1597]], 2.6, '#2b2b2b');
-  r.one('usb', 795, 1565, lift(b.usbB(), -.2), SK);
-  const hole = b.shapeMesh([[-3.9, .3], [-3.9, 1.3], [3.9, 1.3], [3.9, .3], [2.9, -1.35], [-2.9, -1.35]], .1, pl('#050505')); r.one('dcin', 932, 1601, [{ ...S(hole), flat: 1 }, S(b.frame(7.5, 2.4, .5, .35, .8, metal('#b9bcbd', .4))), { ...S(b.box(4, .6, .1, pl('#3a3a3a')), .12, 0, .2), flat: 1 }], { zoom: 4 });
+  r.print(110, 1425, 1880, 1630, clear, (g, L) => { const t = (a, x, y, z = 14) => L.t(a, x, y, z, INK); t('USB AUDIO', 795, 1504); t('DC IN', 932, 1554); t('BEHRINGER', 1582, 1560, 24); L.usb(877, 1480, 20, INK); box(L, 346, 1470, 468, 1592, 20, 2.6); L.area(354, 1478, 460, 1584, '#8b8b8f', 16); t('F', 407, 1532, 1); L.t('F', 407, 1532, 46, '#dcdce0'); }, 12).material.transparent = true;
+  /* no photo shows the rear, so its parts are plain gray: a darker gray only marks an opening */
+  const G1 = pl('#8b8b8f'), G2 = pl('#5d5d61'), G3 = pl('#77777b'), gray = (ls, ms) => ls.map((l, i) => ({ ...l, mat: ms[i] }));
+  r.many(null, [[202, 1597], [659, 1597], [1330, 1597], [1787, 1597]], [S(b.cyl(2.6, 1.1, G1, 2.1)), { ...S(b.box(2.6, .57, .06, G2), 1.14), flat: 1 }, { ...S(b.box(.57, 2.6, .06, G2), 1.14), flat: 1 }]);
+  r.one('usb', 795, 1565, gray(lift(b.usbB(), -.2), [G1, G2, G3]), SK);
+  const hole = b.shapeMesh([[-3.9, .3], [-3.9, 1.3], [3.9, 1.3], [3.9, .3], [2.9, -1.35], [-2.9, -1.35]], .1, pl('#050505')); r.one('dcin', 932, 1601, gray([{ ...S(hole), flat: 1 }, S(b.frame(7.5, 2.4, .5, .35, .8, metal('#b9bcbd', .4))), { ...S(b.box(4, .6, .1, pl('#3a3a3a')), .12, 0, .2), flat: 1 }], [G2, G1, G3]), { zoom: 4 });
   const seam = b.box(W * 2, .25, .06, pl('#6a6a6e')); r.put(seam, 995, 1633, 0);
 }
 /* 5 x 7 dot letters for the menu screen */

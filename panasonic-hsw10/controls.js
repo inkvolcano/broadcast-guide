@@ -53,7 +53,7 @@ window.HSW_CONTROLS=[
  {id:'phones',n:'Headphone connector',g:'front',what:'For headphones, to hear programme, preview, clean, AUX 1 or AUX 2.',spec:[['Connector','3.5 mm stereo mini jack']],go:L('Ancillary/Audio','Analog OUT','Assign'),p:[23,85],k:'audio monitor listen jack'},
  {id:'level',n:'LEVEL dial',label:'LEVEL',g:'front',what:'Sets the volume of the headphones.',go:L('Ancillary/Audio','Analog OUT','Volume'),p:[23,85],k:'volume knob loudness'}
 ];
-const T=(n,k,steps,c,p,go)=>({n,k,steps,c,p,...(go?{go}:{})});
+const T=(n,say,steps,c,p,go)=>({n,say,steps,c,p,...(go?{go}:{})});
 window.HSW_JOBS=[
  T('Show the menu on a monitor','osd, open menu, no menu, settings screen, menu tonen',['Connect a monitor to HDMI OUT or SDI OUT 2. SDI OUT 1 never shows the menu.','Hold MENU down until it lights.','No menu? Press MENU and SHIFT together. That sends the menu to all outputs that can show it.'],['menu','shift','hdmiout','sdiout'],[24,26],L('Config','Operate','Menu Out')),
  T('Change to another camera','cut, take, switch source, camera wisselen',['Press the button of the next picture in the PST row. It turns green.','Press CUT to change at once, or AUTO for a transition.'],['pstrow','cut','auto'],[32,33]),

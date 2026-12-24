@@ -1,0 +1,9 @@
+/* AJA Io X3: what belongs to this model in AJA Control Panel, from its manual v18.0. The screens and rules are in aja-shared/iopanel.js. */
+const IOX3_D={id:'iox3',k4:0,title:'Io X3',dev0:'IoX3',dev:'IoX3 - 1',ver:'2021/09/13',hw:'IoX3  (0x10920600)  S10920600',temp:'58.1 deg C / 136.5 deg F',bit:'2021/09/13  14:11:57  IoX3  Main',drv:'16.2.0b64',sdk:'16.2.0 b64',fan:'Low',bank:0,lg:{ty:46,zy:332,gh:237,x0:125,xw:317},
+ fmt:'1080i29.97',src:'SDI 1',sd:'hd1',sigs:['none','hd1','hd2','hd4','dl'],cons:[['ok','Works'],['off','No power'],['tb','Thunderbolt is off'],['pci','Device not allowed'],['drv','AJA driver missing']],led:{ok:'green',off:'off',tb:'amber',pci:'amber',drv:'green'},
+ // the example values of the picture on p. 32
+ hvals:{rx:.708,ry:.29199,gx:.17,gy:.79699,bx:.13099,by:.046,wx:.3127,wy:.32899,mmin:.0049,mmax:10000,cll:0,fall:0},
+ ys:[52,103,154,205],yh:256.5,yl:307,yr:358.5,yg:376.5,fh:298,vh:389,
+ fmts:['525i29.97','625i25','720p50','720p59.94','720p60','1080i25','1080i29.97','1080i30','1080sf23.98','1080sf24','1080sf25','1080sf29.97','1080sf30','1080p23.98','1080p24','1080p25','1080p29.97','1080p30','1080p50','1080p59.94','1080p60','2Ksf23.98','2Ksf24','2Ksf25',...[23.98,24,25,29.97,30,47.95,48,50,59.94,60].map(f=>`2Kp${f}`)],
+ P:{win:[14,15,16],app:[15,16,17],control:[22,23],def:22,pat:23,lock:23,format:[24,25,51],follow:25,pix:[24,25],input:[25,26],vin:26,ain:26,sdi:[27,28],ssel:27,scs:[27,28],s3g:28,hdmi:[29,30],hsel:[29,30],hswap:30,hin:[30,31],hdr:[31,32,33],hcap:[32,33],hpb:[32,33],video:[34,35],asetup:[35,36],amon:35,aio:36,mixer:[36,37,38,39,40],mcap:38,mpb:39,host:40,gain:40,key:[41,42],kmode:42,kset:42,lut:[[43,44,45],[43,44],45],tc:46,ub:47,presets:[47,48],reset:[18,19,48],fw:49,info:50}};
+const IOX3_X=()=>IO_X(IOX3_D),IOX3_SIM=X=>IO_SIM(X,IOX3_D);
