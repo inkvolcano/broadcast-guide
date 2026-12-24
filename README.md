@@ -1,6 +1,6 @@
 # Broadcast gear guide
 
-Interactive guides to 727 broadcast and camera products from 28 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
+Interactive guides to 729 broadcast and camera products from 28 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
 
 These are independent guides, not made or approved by the makers. Product names belong to their owners. The explanations are written in our own words; the manuals are linked, not included. Each guide says what could not be confirmed. "Known quirks" are user reports from other sources, kept apart from the manual content.
 
@@ -226,6 +226,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Canon EOS C400](canon-c400/)
 - [Canon EOS C50](canon-c50/)
 - [Canon EOS C70](canon-c70/)
+- [Canon EOS C700 series](canon-c700/)
 - [Canon EOS C80](canon-c80/)
 - [Canon EOS R5 C](canon-r5c/)
 - [Canon KJ13x6B (KRSD, KTS)](canon-kj13/)
@@ -776,6 +777,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Sony BRC-AM7](sony-brc-am7/)
 - [Sony BRC-X1000](sony-brc-x1000/)
 - [Sony BRC-X400](sony-brc-x400/)
+- [Sony BURANO](sony-burano/)
 - [Sony BVM-HX310](sony-bvm-hx310/)
 - [Sony HDC-2500 / 2400 / 2570 / 2550](sony-hdc2500/)
 - [Sony HDC-3100](sony-hdc3100/)
