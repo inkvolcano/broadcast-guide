@@ -1,6 +1,6 @@
 /* Canon EOS C300 Mark III and EOS C500 Mark II guide. Controls: controls.js. Settings: menus.js, practice screen: menu.html and lcd.js. Model: model.js. */
 {const UM="https://gdlp01.c-wss.com/gds/5/0300042345/10/eosc300mk3-500mk2-im15-en.pdf";
-const menus=frame=>({frame,title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.",
+const menus=frame=>({frame,title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.",
   tabs:window.C300_MENUS.map(t=>({...t,items:t.items.map(x=>({...x,opts:x.fn?"one of the assignable functions on pages 130 to 132":x.opts}))}))});
 Guide({title:"Canon EOS C300 Mark III and C500 Mark II",maker:"Canon",example:"set the white balance with a card",
  intro:"Two cinema cameras with an EF lens mount in the same body: the C300 Mark III with a Super 35 mm sensor and the C500 Mark II with a full-frame sensor. Turn the model, tap a button, lamp or connector to read what it does, and try its screen and menus.",
@@ -356,6 +356,7 @@ Guide({title:"Canon EOS C300 Mark III and C500 Mark II",maker:"Canon",example:"s
  controls:window.C300_CONTROLS,
  menus:menus("menu.html?c300"),
  gaps:[
+  "Browser Remote (manual p. 187 to 193): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.",
  "The outside follows the drawings in the manual, its sizes (p. 243) and Canon’s product photos. Judged by eye: the depth behind the terminal covers, the inside of the card and battery compartments, the pins of the special connectors, how the camera grip curves at the rear, the shape of the grip belt, the way the monitor cable runs and the colours of the battery.",
  "The two cameras have the same body in the manual. The model changes only the size of the sensor and the name on the card cover.",
  "The maker’s name is left off the model and the HDMI logo is written as plain text.",

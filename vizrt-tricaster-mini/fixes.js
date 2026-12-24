@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["TriCaster Mini User Guide (PDF)", "https://www.adorama.com/col/productManuals/NETCM4KP180W.pdf", "Version 8-4, June 2025. This copy is on the site of Adorama, a shop"]], "items": [
+{"id": "f1", "n": "The stream can't be seen from another computer", "p": [217], "do": [["", "Send a ping to the other computer. If it gets no answer, the network connection has a problem, such as a bad cable."]], "k": "streaming network offline"},
+{"id": "f2", "n": "The stream stutters", "p": [217], "do": [["The upload speed is too low for the bitrate", "Do a speed test."]], "k": "streaming lag buffering"},
+{"id": "f3", "n": "The stream has sync, frame rate or sound problems", "p": [217], "do": [["", "Save the stream as a file on the system and check that file. With the same problem in the file, the cause is the encoding. If the file is fine, the cause is after the encoder, such as the network or the streaming provider."]], "k": "popping audio drops"}]});

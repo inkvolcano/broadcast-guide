@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AV-HS410 operating instructions (PDF)", "https://pro-av.panasonic.net/manual/pdf/AV-HS410N_Operations(VQT3U71A-3(E))_E.pdf", ""]], "items": [
+{"id": "f1", "n": "ALARM ! Fan Stop, Power Failure or Temperature", "msg": 1, "p": [107], "do": [["A fan stopped, a power supply failed, or it is too hot inside", "Press OK to close the message, and contact your dealer at once. System menu, Alarm shows which one it is."]], "k": "ventilator voeding temperatuur te heet power fan"},
+{"id": "f2", "n": "System menu is locked", "msg": 1, "p": [136], "do": [["The system menu is locked", "Unlock it."]], "k": "menu vergrendeld lock"}]});

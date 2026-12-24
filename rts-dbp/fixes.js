@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DBP Digital Beltpack Technical Manual", "https://products.rtsintercoms.com/binary/F01U380825.pdf", "F.01U.380.825 revision 04, June 2024"]], "items": [
+{"id": "f1", "n": "An error shows when you save an IP address or netmask", "p": [51, 52], "do": [["The address is not valid", "Correct it. You can change it only while DHCP is off."]], "k": "netwerk ip adres dhcp"},
+{"id": "f2", "n": "The Bluetooth headset does not connect: a red failed message", "p": [89], "do": [["The connection can fail now and then", "Try again."]], "k": "bluetooth headset verbinden mislukt"},
+{"id": "f3", "n": "Mic Kill does not turn off a microphone", "p": [72], "do": [["Hot Mic is on, or the talk key is set to Always On", ""], ["The other beltpack is an analog Clear-Com", "Mic Kill does not work on it."]], "k": "microfoon blijft open mic kill"}]});

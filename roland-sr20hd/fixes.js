@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["SR-20HD Reference Manual (version 2.1 and later)", "https://static.roland.com/assets/media/pdf/SR-20HD_reference_eng07_W.pdf", "4 February 2025"]], "items": [
+{"id": "f1", "n": "Streaming or recording does not work", "p": [73], "do": [["There is no SD card, or it is locked", "Put the card in right and unlock it."], ["The card was not formatted in the SR-20HD", "Format it in the SR-20HD."], ["The card is full", "Delete files or use another card."]], "k": "stream, does not record"},
+{"id": "f2", "n": "There is no picture on an input", "p": [73], "do": [["The source is copy-protected (HDCP)", "HDCP video can't be used. Take another source."]], "k": "no video"},
+{"id": "f3", "n": "Video from a computer flickers or tears", "p": [73], "do": [["Fast moving video from a computer can go out of sync. This is called \"tearing\"", "This is not a fault."]], "k": "laptop"},
+{"id": "f4", "n": "There is no picture on the output", "p": [73], "do": [["The display is not connected right", "If the LCD of the unit shows video, the outputs do too. Check the cable to the display."]], "k": "no video"},
+{"id": "f5", "n": "A still image or audio file can't be played", "p": [73], "do": [["It was not imported right", "Import the file again."]]},
+{"id": "f6", "n": "There is no or too little sound", "p": [73], "do": [["The volume is down", "Turn up each input and the output."], ["The sound is muted", "Turn muting off."], ["A condenser microphone has no phantom power", "Set \"Audio Input\" > \"AUDIO IN 1-4\" > \"Phantom +48 V\" to \"On\"."]], "k": "audio"},
+{"id": "f7", "n": "A USB flash drive can't be used", "p": [73], "do": [["It is not formatted right", "Format it on a computer as FAT32."]]}]});

@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AV-HS6000 operating instructions (PDF)", "https://pro-av.panasonic.net/manual/pdf/AV-HS6000(VQT5J51A-8(E)).pdf", ""]], "items": [
+{"id": "f1", "n": "ALARM! Fan Stop or Power Failure", "msg": 1, "p": [156], "do": [["A fan stopped, or a power supply failed", "Press OK to close the message, and contact your dealer at once."]], "k": "ventilator voeding power fan"},
+{"id": "f2", "n": "The fader does not finish the transition", "p": [157], "do": [["The control panel was moved", "Press MAINTENANCE, then Boot, then Fader Initial and OK. Move the lever all the way back and forth once."]], "k": "fader hendel overgang transition t-bar"},
+{"id": "f3", "n": "Your dealer asks for a log", "p": [157], "do": [["", "Press MAINTENANCE, then Alarm, then Log File, and save it."]], "k": "logbestand storing service"}]});

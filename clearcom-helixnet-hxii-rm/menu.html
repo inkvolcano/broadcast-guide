@@ -20,7 +20,7 @@ button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #9fd0ff
 <div class="f"><button data-a="mic">Mic On</button><button data-a="hset">HSet</button><button data-a="menu">Menu</button><button data-a="sa">SA</button><button data-a="all">All Talk</button><button data-a="opt">Opt</button></div></div>
 <div class="q"><button data-a="role" aria-pressed="false">Role with RMK on Opt</button><button data-a="port" aria-pressed="false">Connected with network cable</button></div>
 <div id="say" aria-live="polite"></div><small id="src"></small></div>
-<script src="screen.js"></script><script src="hxmenu.js"></script><script src="menus.js"></script>
+<script src="web.js"></script><script src="ccm.js"></script><script src="screen.js"></script><script src="hxmenu.js"></script><script src="menus.js"></script>
 <script>
 const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x)),WHO=['first','second','third','fourth'];
 $('#ks').innerHTML=[0,1,2,3].map(i=>`<div class="k"><div class="s" id="s${i}"></div><div class="n"><button data-a="k${i}-" aria-label="Knob ${i+1}, turn left">&#8630;</button><button class="p" data-a="p${i}">Push</button><button data-a="k${i}+" aria-label="Knob ${i+1}, turn right">&#8631;</button></div><div class="c"><button data-a="c${i}">Call</button><button data-a="t${i}">Talk</button></div></div>`).join('');

@@ -1,4 +1,4 @@
-/* AW-HE145: the wireless remote control, how-to steps and the web page, as extra tabs. Pages of the operating instructions. */
+/* AW-HE145: the wireless remote control, how-to steps, as an extra tab. Pages of the operating instructions. */
 window.HE145_MORE=[
 {n:'How to',p:28,what:'The basic jobs, step by step, with the wireless remote control.',items:[
  ['Turn the camera on','Give it power, press the CAMERA button of the camera, then hold ON/STANDBY for 2 seconds. The lamp turns green. Starting takes up to 30 seconds.',29,'power start'],
@@ -23,13 +23,6 @@ window.HE145_MORE=[
  ['1 to 12','Recall presets 1 to 12.',23],['PRESET/LIMIT','Hold it and press a number to store a preset. Also used for the movement limits.',23],['Arrows and 〇','Pan and tilt the camera, or operate the menu when it is open.',24],
  ['FOCUS F, N','Focus far or near, when focus is on manual.',24],['FOCUS AUTO, MANU','Automatic or manual focus.',24],['OPT ON, OFF','Night mode on or off. The picture is black and white and the iris is fully open; white balance and the ND filter cannot be used.',24,'infrared'],['HOME','Hold for 2 seconds to return to the reference position.',24],
  ['ZOOM T, W','Zoom in or out.',24],['FAST, SLOW','Speed of pan, tilt, zoom and focus. Hold the button for an even faster or slower speed, tap for the normal one.',24],['IRIS AUTO, MANU','Automatic or manual iris.',24],['IRIS +, −','Open or close the iris, when it is on manual.',24]
-]},
-{n:'Web page',p:77,what:'The camera has its own web page for control, streaming and network settings. These are its main screens.',items:[
- ['Live','Shows the picture and has the power, pan, tilt, zoom, focus, iris, gain, white balance, scene and preset controls.',[80,81,82,83,84],'browser control'],
- ['Setup, Basic: System','Frequency, format, genlock, wireless control, fans, outputs, colour bars, audio, tally, and pan and tilt settings. Mostly the same settings as the camera menu.',[87,88,89,90,91]],['Setup, Basic: Date & time','Clock and time zone.',92],['Setup, Basic: Live page','Settings for the live screen.',93],
- ['Setup, Image/Audio: Video over IP','Streaming mode and the settings for JPEG, H.264, H.265, RTMP, SRT, NDI|HX V2 and MPEG2-TS.',[93,94,95,96,98,99,100,101,102],'stream ndi srt rtmp'],['Setup, Image/Audio: Audio','Audio settings.',103],['Setup, Image/Audio: Image adjust','Exposure, colour, detail, gamma and matrix.',[104,111]],['Setup, Image/Audio: Lens','Focus, zoom and stabiliser.',111],['Setup, Image/Audio: Preset position','Presets, and the movement limits.',[112,113]],
- ['Setup, Linkage: Tracking Data Output','Where tracking data is sent.',[114,115],'virtual studio free-d'],['Setup, Linkage: Cloud Server','Connection to a cloud server.',116],['Setup, User management','User accounts and which computers may connect.',[117,118],'password'],['Setup, Network','Address and other network settings, NTP, HTTPS, RTSP, SNMP and mDNS.',[119,122,128],'ip dhcp'],
- ['Setup, Maintenance','Logs, versions, firmware upgrade, reset and backup of the settings.',[134,135,136,137],'firmware update log'],['Screen for touch panels','A separate pan, tilt and zoom screen for a computer with a touch panel.',138]
 ]}].map(t=>({...t,items:t.items.map(([n,what,p,k])=>({n,what,p,k}))}));
 /* jobs for the search by task */
 window.HE145_TASKS=[

@@ -23,9 +23,10 @@ Guide({title:'Canon XF605',maker:'Canon',example:'set the white balance with a c
   {n:"Lock several cameras to the same time code",say:"timecode, sync, multi camera, tijdcode, synchroniseren",steps:["Set TC In/Out to In.", "Set Time Code Mode to Preset and Time Code Run to Free Run.", "Connect the time code signal to the TIME CODE terminal. It must fit the frame rate."],c:["timecode"],go:"sys|TC In/Out",p:[93, 90]},
   {n:"Change what a button does",say:"assign button, custom key, knop toewijzen, functieknop",steps:["Hold MENU and press the assignable button.", "Choose the function in the list."],c:["menu", "assign11"],go:"btn|Camera 11",p:[121]}],
  controls:window.XF605_CONTROLS,
- menus:{frame:'menu.html',title:'Practice screen and menus',intro:'This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the switches under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.',
+ menus:{frame:'menu.html',title:'Practice screen and menus',intro:'This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the switches under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.',
   tabs:window.XF605_MENUS.map(t=>({n:t.n,p:t.p,what:t.what,items:t.items.map(x=>({...x,opts:x.fn?'one of the assignable functions on pages 122 to 125':x.opts}))}))},
  gaps:[
+  'Browser Remote (manual p. 186 to 192): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.',
  "The 3D model follows the dimension drawings in the manual (p. 244 and 245). They show the outside only. The depth of the parts behind the covers, the card slots, the hinge of the open card door, the details of the microphone holder and the belt were judged by eye from the maker's photos.",
  "The marks 50, 70 and 124.5 on the zoom ring were placed by eye from photos.",
  "The maker's name is left off the model and the HDMI logo is written as plain text. The battery shown is the BP-A30.",

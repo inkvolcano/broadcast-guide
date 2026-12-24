@@ -1,0 +1,18 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BTR-80N, TR-80N, TR-82N User Instructions", "https://products.rtsintercoms.com/binary/F01U195915.pdf", "Rev. 11, April 2024"]], "items": [
+{"id": "f1", "n": "Sound is distorted at medium to high levels", "p": [79], "do": [["", "Lower the microphone gain in the software."]]},
+{"id": "f2", "n": "Hiss on the system", "p": [79], "do": [["The gain may be too low or too high", "Check it on all beltpacks and the base."], ["", "Check that you are well within range of the base station."]]},
+{"id": "f3", "n": "The sound level is low", "p": [79], "do": [["The gain may be too low", "Check it on the beltpacks and the base."]]},
+{"id": "f4", "n": "Squeal or howl when you move around with loudspeakers on", "p": [79], "do": [["The gain may be too high", "Lower it on the beltpacks and the base."], ["In 2-wire mode, the intercom channel may be unloaded", "Check the channel."]]},
+{"id": "f5", "n": "Sound drops out in some places", "p": [79], "do": [["", "Check that both antennas on the base and beltpack are connected, and follow the advice on where to place them."], ["", "Move the base and its antennas, or stay out of the bad spots."]]},
+{"id": "f6", "n": "Other signals are heard on the system", "p": [79], "do": [["A beltpack is off, or a receiver on the base is not used", "Turn the beltpacks on. Turn off the sound of unused receivers with their Portable Station Connect button."], ["It stays with the beltpack on", "Change the group, and check that base and beltpack match after each change of group or channel."]]},
+{"id": "f7", "n": "No sound from the base or beltpack headsets", "p": [79], "do": [["", "Check the transmitter setting on the base and beltpack."], ["", "Check that the talk light is on."], ["", "Check the beltpack batteries."]]},
+{"id": "f8", "n": "Base and beltpack show different frequencies", "p": [79], "do": [["", "Set both to the right group and channels."], ["Units with three bands in the US", "Switch the base station to the US channel map (see page 86 as printed)."]]},
+{"id": "f9", "n": "The sound is distorted", "p": [79], "do": [["The microphone gain is too high", "Lower the microphone gain."]], "k": "audio"},
+{"id": "f10", "n": "You hear a hiss", "p": [79], "do": [["The gain is too low or too high", "Check the gain of all beltpacks and the base, and stay within range."]], "k": "audio, noise"},
+{"id": "f11", "n": "The sound is too soft", "p": [79], "do": [["The gain is too low", "Check the gain of the beltpacks and the base."]], "k": "audio"},
+{"id": "f12", "n": "You hear a squeal or howl in some places", "p": [79], "do": [["The gain is too high", "Lower the gain of the beltpacks and the base."]], "k": "audio"},
+{"id": "f13", "n": "The signal drops out in some places", "p": [79], "do": [["", "Check that both antennas are connected on the base and beltpack. Move the base and antennas."]], "k": "range"},
+{"id": "f14", "n": "You hear other signals", "p": [79], "do": [["A beltpack is off, so its receiver picks up other signals", "Turn all beltpacks on, or deselect the unused ones with the Portable Station Connect buttons. Else choose another group on the base and beltpacks."]], "k": "noise"},
+{"id": "f15", "n": "The headsets give no sound", "p": [79], "do": [["", "Check the transmitter switch of the base and beltpack, the talk LED and the batteries."]], "k": "audio, silent"},
+{"id": "f16", "n": "The frequencies of base and beltpack don't match", "p": [79], "do": [["", "Set the same group and channels. In the US, set a three-band base station to the US channel map."]]}]});

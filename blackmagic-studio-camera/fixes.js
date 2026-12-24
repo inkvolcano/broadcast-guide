@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Blackmagic Studio Cameras manual", "https://documents.blackmagicdesign.com/UserManuals/BlackmagicStudioCameraManual4k.pdf", "March 2025"]], "items": [
+{"id": "f1", "n": "A flashing \"!\" on the record button", "msg": 1, "p": [44], "do": [["The camera drops frames: the card or drive is too slow for the chosen codec and resolution", "Use a card or drive from the maker's list of recommended media for that codec and frame size."], ["The recording must not go on with missing frames", "Set the camera to stop recording when it drops frames."]], "k": "dropped frames slow card"},
+{"id": "f2", "n": "A 3D LUT can't be imported", "p": [85], "do": [["All LUT slots in the camera are full", "Delete a few LUTs."]], "k": "colour color"}]});

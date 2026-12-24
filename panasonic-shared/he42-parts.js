@@ -54,15 +54,4 @@ const tasks=[
  {n:'Give each camera its own number for the remote',say:'remote id, several cameras, cam1 cam2',steps:['Open System, Others in the menu and go to IR ID.','Choose CAM1, CAM2, CAM3 or CAM4, a different one for each camera.','The button with the same name on the wireless remote now chooses that camera.'],go:'Others 2/4|IR ID',c:['window'],p:[Q(45,24),P(50,60,47)]},
  {n:'Put the menu back to the factory settings',say:'reset, factory defaults, initialize, fabrieksinstellingen',steps:['Open Maintenance, Initialize in the menu.','Choose Initialize Menu settings and answer O.K.','Format, Frequency, Priority Mode and the network settings stay as they are.'],go:'Initialize|Initialize Menu settings',p:P(53,63,51)}
 ];
-const w=(n,at,what,p,x={})=>({n,at,what,p,...x});
-const more=[{n:'Web page',p:P(65,75,63),what:'Settings that are only on the web page of the camera. This guide explains them in words; the manual pictures the screens.',items:[
- w('User authentication','User mng.',H4?'Asks for a name and password before anyone can see or control the camera. It is Off from the factory; the maker advises On with Digest.':'Asks for a name and password before anyone can see or control the camera.',P(91,101,87),{k:'password security login'}),
- w('Recording format','Basic, SD card','Size, frame rate and bit rate of the recording on the memory card.',P(69,79,67),{k:'mp4 bitrate'}),
- w('Record tally','Basic, SD card','Lights the tally lamp while the card records. Off from the factory.',P(69,79,67),{opts:'On, Off. Factory setting: Off'}),
- w('Format card','Basic, SD card','Prepares the memory card.',P(69,79,67),{warn:'Everything on the card is erased. Do not switch the camera off while it runs.',k:'erase initialize'}),
- w('Camera title','Basic, Live page','The name that the Live page shows, up to 20 characters. The factory name is the model number.',P(68,78,66)),
- w('Date and time','Basic, Date&Time','Sets the clock from the computer, from a time server or by hand.',P(67,77,65),{k:'ntp clock'}),
- w('Default reset','Maintenance','Puts the settings back, except the clock, format and frequency, multi-screen, users, network and maintenance. The camera restarts and is busy for about a minute.',P(111,121,106),{k:'factory reset reboot'}),
- w('Backup','Maintenance','Saves the camera or network settings to the computer, or loads them again.',P(112,122,107),{k:'save settings copy'}),
- w('System log','Maintenance','A list of the last 100 events and the last 32 errors.',P(109,119,104),{k:'error fault'})]}];
-return {controls,tasks,more}};
+return {controls,tasks}};

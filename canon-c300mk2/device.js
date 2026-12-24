@@ -435,9 +435,10 @@ Guide({title:"Canon EOS C300 Mark II",maker:"Canon",example:"record a small copy
  }
 ],
  controls:window.C3M2_CONTROLS,
- menus:{frame:"menu.html",title:"Practice screen, rear panel and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.",
+ menus:{frame:"menu.html",title:"Practice screen, rear panel and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.",
   tabs:window.C3M2_MENUS.map(t=>({...t,items:t.items.map(x=>({...x,opts:x.dyn=="fn"?"one of the assignable functions on pages 136 and 137":x.opts}))}))},
  gaps:[
+  "Browser Remote (manual p. 125 to 134): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.",
  "The outside follows the drawings in the manual (p. 14-22), its sizes (p. 219-221) and Canon’s product photos. Judged by eye: the depth behind the covers, the inside of the card slots and battery compartment, the pins of the round connectors, the curve of the thumb rest, the shape of the belt, how the monitor cables run and the smaller parts of the monitor unit.",
  "This guide is about the model with the EF lens mount. The same manual file is also meant for the version with a PL lens mount, but its pages do not describe that one.",
  "Not in the 3D model: the large eye cup, the viewfinder cap, the shoulder strap, the 1/4-inch tripod base and the bracket for a GPS receiver or transmitter.",

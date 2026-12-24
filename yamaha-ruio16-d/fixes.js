@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["RUio16-D owner's manual (PDF)", "https://data.yamaha.com/files/download/other_assets/3/1502603/RUio16-D_owners_manual_En_B0.pdf", ""]], "items": [
+{"id": "f1", "n": "SYSTEM lamp flashes red, two times", "p": [20], "do": [["There is an internal fault", "Contact your Yamaha dealer."]], "k": "led error"},
+{"id": "f2", "n": "SYSTEM lamp flashes red, three times", "p": [20], "do": [["The MAC address is damaged, so the unit can't communicate", ""]], "k": "led error network"},
+{"id": "f3", "n": "SYSTEM lamps: green and red are lit", "p": [21], "do": [["The settings were changed in Dante Controller and do not match the real Dante settings. Device Lock may be on", "Turn Device Lock off in Dante Controller."]], "k": "led error"},
+{"id": "f4", "n": "SYSTEM lamps: green is lit and red flashes three times", "p": [21], "do": [["The internal memory is damaged", "Turn the power off and on. If that does not help, contact your Yamaha dealer."]], "k": "led error"},
+{"id": "f5", "n": "SYNC lamp flashes orange, two times", "p": [21], "do": [["The Dante network is not connected", "Check that the network cables are connected and not damaged."]], "k": "led warning"},
+{"id": "f6", "n": "SYNC lamps: green is lit or flashes and orange is lit", "p": [21], "do": [["A device without gigabit is connected", "Use gigabit equipment for Dante."]], "k": "led warning"},
+{"id": "f7", "n": "SYNC lamps: green is lit or flashes and orange flashes", "p": [21], "do": [["The unit runs on the [SECONDARY] connector", "Check the network on [PRIMARY]."], ["Orange flashes twice each time: there is a fault on [SECONDARY]", "Check the network on [SECONDARY]."]], "k": "led warning redundant"},
+{"id": "f8", "n": "SYNC lamp is orange", "p": [21], "do": [["The unit is synchronizing with the Dante network. This can take up to 45 seconds", "Wait."]], "k": "led start"}]});

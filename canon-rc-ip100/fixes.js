@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["RC-IP100 User Manual (PDF)", "https://gdlp01.c-wss.com/gds/5/0300041525/06/rcip100-140-um-en.pdf", "firmware 1.40"]], "items": [
+{"id": "f1", "n": "The unit does not turn on and does not react to taps", "p": [18], "do": [["", "Turn the power switch on the back off and on again. If it still does not start, stop using it, unplug the power cord from the outlet and contact the dealer or a service center."]]}]});

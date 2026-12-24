@@ -294,9 +294,10 @@ Guide({title:"Canon EOS C80",maker:"Canon",example:"set the white balance with a
  }
 ],
  controls:window.C80_CONTROLS,
- menus:{frame:"menu.html",title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.",
+ menus:{frame:"menu.html",title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.",
   tabs:window.C80_MENUS.map(t=>({n:t.n,p:t.p,what:t.what,items:t.items.map(x=>({...x,opts:x.fn?"one of the assignable functions on pages 127 to 129":x.opts}))}))},
  gaps:[
+  "Browser Remote (manual p. 189 to 194): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.",
  "The outside of the model follows the dimension drawings in the manual (p. 254) and Canon’s product photos. The depth behind the terminal covers, the inside of the card slots and of the battery compartment, the hidden parts of the underside, the thickness of the grip belt and the colours of the battery were judged by eye.",
  "The maker’s name is left off the model and the HDMI logo is written as plain text.",
  "The model does not show the screen turning over or the fan running.",

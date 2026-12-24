@@ -60,6 +60,7 @@ const controls=[
 {id:'hand',n:'Handles',g:'pow',what:'Protect the connectors, and help you slide the recorder in and out of the optional camera frame (Exo-skeleton).',p:18},
 {id:'vents',n:'Ventilation openings',g:'pow',what:'Let air through for cooling.',warn:'Do not block them.',p:[19,25],go:'70.3'}];
 const tabs=[{n:'Status and alarms',p:43,what:'Press STATUS.',items:[{n:'Status pages',what:'Input, recording format, timecode and alarms.',go:'status',p:[43,44]},...KR_AL.map(a=>({n:a[0],what:a[1],p:a[2]}))]},...KR_TABS.map(([n,m,q])=>{const L=KR.filter(p=>p.m==m&&q.some(x=>p.id.startsWith(x)));return {n,p:[].concat(L[0].p)[0],what:m=='media'?'Press MEDIA, then SELECT.':'Press CONFIG, then SELECT.',items:L.map(p=>({n:p.id+' '+p.n,what:p.w+(p.x?' '+p.x:''),go:p.id,p:p.p,...(p.o&&p.o.length<16?{o:p.o.map((o,i)=>o+(p.h?': '+p.h[i]:'')+(i==p.d&&!p.nd?' (factory setting)':''))}:{})}))}})];
+tabs.push(AJA_WEB_TAB(74));
 const tasks=[
 {n:'Record a clip',say:'start recording, opnemen, opname starten',steps:['Press STATUS and check the input and the recording format.','Press the red record button. The green light flashes.','Press STOP to end it.'],c:['status','rec','stop'],p:42,go:'status'},
 {n:'Play a clip',say:'playback, watch, afspelen, terugkijken',steps:['Press STOP to see the clips.','Find the clip with SELECT.','Press PLAY.'],c:['selup','play','stop'],p:[42,43]},
@@ -94,7 +95,7 @@ Guide({
  groups:[{id:'panel',n:'Display and menu buttons'},{id:'tr',n:'Recording and playing'},{id:'st',n:'Storage'},{id:'st2',n:'Sound on the front'},{id:'vid',n:'Back: video'},{id:'snd',n:'Back: sound'},{id:'syn',n:'Back: timecode and control'},{id:'net',n:'Back: network and computer'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the recorder. Tap a button or connector to read what it does. The buttons also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the size on p. 106 of the manual, the drawings on p. 10, 14 and 26 and the photos on p. 1, 19 to 23, 27 and 33.',
  gaps:[
   'The manual shows the display only as sketches (p. 40, 41, 44 and 45), plus a photo of the status page on the cover. The letters here follow that photo. The drawings on p. 36 and 37 show three lines; the photo and p. 17 show two. In the menus, the unit may shorten long names.',
@@ -111,7 +112,7 @@ Guide({
   'Dropped Frames and Interval Time have no factory setting in the manual. The serial number, MAC addresses, software version and addresses you did not set stay empty.',
   'The clips, the space left, the clock, the sound levels, the camera and the card in slot 1 are practice values.',
   'The left side and the underside are not in the manual’s pictures, so they are plain here, and the thread holes for the camera frame are left out. How far parts stick out, and the depth of the storage bay, are measured from drawings in perspective.',
-  'The web page of the recorder (p. 73 to 96) is not copied here. It has mostly the same settings, plus playlists, preset names, copying clips and controlling several Ki Pros together.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.'
  ]
 });
 }

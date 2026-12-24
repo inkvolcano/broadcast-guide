@@ -78,6 +78,7 @@ const tabs=[
  I('Live-stream format','The way the video is sent.',[238,239],{opts:'RTMP, RTSP, HLS',k:'protocol'}),
  I('Resolution, frame rate, bitrate','Choose what your platform asks for.',239,{opts:'Up to 3840 x 3840',use:'For viewers on a phone, 4 Mbps is recommended.',k:'lag quality'}),
  I('URL and Stream Key','The address and key of your live platform. For Custom Rtmp Server.',239,{k:'youtube facebook key'})]}];
+const APP=IPAPP('pro2');
 const tasks=[
 {n:'Take a photo without the app',say:'shoot, picture, foto maken',steps:['Choose Photo on the home screen and press the power button.','Wait until the display says Ready.','Press up or down to choose the size.','Press the power button and step back. The camera counts down 5 seconds.'],c:['power-button','switch-button'],go:'photo',p:[59]},
 {n:'Record video without the app',say:'film, start, stop, opnemen',steps:['Choose Video on the home screen and press the power button.','Wait until the display says Ready.','Press up or down to choose the size.','Press the power button to start. Press it again to stop.'],c:['power-button','switch-button'],go:'video',p:[134]},
@@ -101,7 +102,7 @@ Guide({title:'Insta360 Pro 2',maker:'Insta360',intro:'A 360-degree camera with s
  extras:[{id:'antennas',n:'Antennas',on:true},{id:'base',n:'Base',on:true}],
  views:{front:{n:'Front',az:-20,el:8,d:21,open:0},left:{n:'Audio side',az:-90,el:22,d:20,open:0},right:{n:'USB side',az:90,el:22,d:20,open:0},back:{n:'Back',az:200,el:8,d:21,open:0},top:{n:'Top',az:0,el:66,d:20,open:0},bottom:{n:'Bottom',az:0,el:-62,d:19,open:0},opened:{n:'Hatch open',az:218,el:12,d:21,open:1}},
  groups:[{id:'controls',n:'Display and buttons',zoom:9,open:0},{id:'around',n:'Around the camera',zoom:12,open:0},{id:'top',n:'Top',zoom:10,open:0},{id:'hatch',n:'Battery hatch',zoom:9,open:0},{id:'back',n:'Behind the hatch',zoom:12,open:1},{id:'bottom',n:'Bottom',zoom:9,open:0},{id:'base',n:'Base',zoom:12,open:0}],
- controls,tasks,menus:{title:'Display and app settings',intro:'Try the display screens that the manual shows. Settings without a picture, and the settings of the app, are listed and not drawn.',frame:'menu.html',tabs},
+ controls,tasks,menus:{title:'Display and phone app',intro:'Try the display of the camera and the phone app, drawn after the pictures in the manual. Settings without a picture are listed and not drawn.',frame:'menu.html',tabs:[...APP.link(tabs),PHONE.tab(APP)]},
  unsure:['The length of the battery is estimated from an angled drawing.','How deep the battery hatch goes, and how far the hatch opens, are estimated from angled drawings.','The manual has only line drawings and one small photo, so the colors and the finish of the small parts are approximate.'],
  gaps:['The manual says the camera has openings for cooling, but its drawings do not show them. They are not on the model.','The manual gives no function for the Return and Setting buttons, and does not say how to switch the camera off.','The pictures of the settings list do not all match. In one, Calibrate Stitching stands where another has RAW Photo. The manual does not say why.','Farsight, the separate long-range transmitter, and the rubber lens cover are not on the model.'],
  modelNote:'Size: a sphere of 143 mm, as published. All other sizes are measured from the drawings in the manual.',

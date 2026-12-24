@@ -14,15 +14,19 @@ const face=(p,n,w)=>`@font-face{font-family:"${n}";font-weight:${w};src:url(data
 const FONT=face('@fontsource/barlow','Barlow',400)+face('@fontsource/barlow','Barlow',600)+face('@fontsource/barlow-semi-condensed','Barlow Semi Condensed',600);
 const sha=b=>crypto.createHash('sha1').update(b).digest('hex'),warn=[];
 
-const LIVE=path.join(__dirname,'published.json'),PENDING=path.join(path.dirname(OUT),'broadcast-site-hashes.json');
+const LIVE=path.join(__dirname,'published.json'),PENDING=path.join(path.dirname(OUT),'broadcast-site-hashes.json'),COPIED=path.join(path.dirname(OUT),'broadcast-site-copied.txt');
 /* after a publish: remember what is live */
-if(args.includes('--published')){fs.copyFileSync(PENDING,LIVE);global.window={};require(path.resolve(OUT,'catalog.js'));fs.writeFileSync(path.join(__dirname,'LIVE.md'),'# In the combined site\n\nMade by site/build.cjs --published, last update '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC. The site takes in every folder with a site.json. Changes saved after that time come with the next batch.\n\n'+window.CATALOG.map(c=>'- '+c.id+': '+c.name).join('\n')+'\n');console.log('noted as published');process.exit()}
+if(args.includes('--published')){fs.copyFileSync(PENDING,LIVE);global.window={};require(path.resolve(OUT,'catalog.js'));fs.writeFileSync(path.join(__dirname,'LIVE.md'),'# In the combined site\n\nMade by site/build.cjs --published, last update '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC, with the guides as they were at '+fs.readFileSync(COPIED,'utf8')+' UTC. The site takes in every folder with a site.json. Changes saved after that second time come with the next batch.\n\n'+window.CATALOG.map(c=>'- '+c.id+': '+c.name).join('\n')+'\n');console.log('noted as published');process.exit()}
 
 /* 1. copy the guides */
+fs.writeFileSync(COPIED,new Date().toISOString().slice(0,16).replace('T',' '));
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
-const SKIP=/^(kit|check|_build|thumbs|node_modules|site|site\.json|.*\.(md|sh|py|cjs|mjs|png|psd|pdf|zip))$/,entries=[],dirs=[];
+/* sixteen folders at a time: one after the other takes ten minutes on the shared drive */
+{const no=['kit','check','_build','thumbs','node_modules','site','site.json','*.md','*.sh','*.py','*.cjs','*.mjs','*.png','*.psd','*.pdf','*.zip'].map(n=>`--exclude='*/${n}'`).join(' ');
+ require('child_process').execFileSync('bash',['-c',`set -o pipefail;cd "$0"&&find . -mindepth 1 -maxdepth 1 -type d ! -name kit ! -name site -printf '%P\\0'|xargs -0 -P 16 -I{} bash -c 'set -o pipefail;tar cf - ${no.replace(/'/g,'"')} "$1"|tar xf - -C "$2"' _ {} "$1"`,SRC,OUT],{stdio:'inherit'})}
+const entries=[],dirs=[];
 for(const d of fs.readdirSync(SRC).sort()){const p=path.join(SRC,d);if(!fs.statSync(p).isDirectory()||/^(kit|site)$/.test(d))continue;
- fs.cpSync(p,path.join(OUT,d),{recursive:true,filter:s=>s==p||!SKIP.test(path.basename(s))});dirs.push(d);
+ dirs.push(d);
  const j=path.join(p,'site.json');if(!fs.existsSync(j)){if(fs.existsSync(path.join(p,'index.html')))warn.push(`${d}: has a page but no site.json, so it is not in the site`);continue}
  try{for(const e of [].concat(JSON.parse(fs.readFileSync(j,'utf8')))){const id=e.id||d;if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))throw Error('bad id '+id);if(!e.name||!e.maker)throw Error('name or maker is missing');if(e.class&&e.class!='consumer')throw Error('unknown class '+e.class);e.type={controller:'panel'}[e.type]||e.type;if(!TYPES.includes(e.type))throw Error('unknown type '+e.type);if(entries.some(x=>x.id==id))throw Error('id used twice: '+id);
   entries.push({...e,id,dir:d,pages:(e.pages||[['','']]).map(([v,n])=>({v,n,url:d+(v?'/'+v:'')+'/index.html'}))})}}catch(x){warn.push(`${d}/site.json: ${x.message}`)}}
@@ -30,9 +34,11 @@ fs.cpSync(path.join(SRC,'kit'),path.join(OUT,'kit'),{recursive:true});fs.copyFil
 for(const f of ['index.html','site.css','site.js'])fs.copyFileSync(path.join(__dirname,f),path.join(OUT,f));
 /* known quirks: kit/quirks.js and the quirks.js of the guide's folder, or of the folder above it */
 const quirk=(f,h,up)=>{if(/kit\/quirks\.js/.test(h)||!fs.existsSync(path.join(OUT,'kit/quirks.js')))return '';const q=['quirks.js','../quirks.js'].find(x=>{const p=path.resolve(path.dirname(f),x);return path.dirname(p)!=OUT&&fs.existsSync(p)});return q?`<script src="${up}kit/quirks.js"></script><script src="${q}"></script>`:''};
+/* problem solver: kit/fixes.js and the fixes.js of the guide's folder, or of the folder above it */
+const fixes=(f,h,up)=>{if(/kit\/fixes\.js/.test(h)||!fs.existsSync(path.join(OUT,'kit/fixes.js')))return '';const q=['fixes.js','../fixes.js'].find(x=>{const p=path.resolve(path.dirname(f),x);return path.dirname(p)!=OUT&&fs.existsSync(p)});return q?`<script src="${up}kit/fixes.js"></script><script src="${q}"></script>`:''};
 /* one kit for all: fix the path and add the task search, the bridge and the quirks */
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(f=>f.isDirectory()?walk(path.join(d,f.name)):[path.join(d,f.name)]);
-for(const f of walk(OUT))if(/index\.html$/.test(f)&&path.dirname(f)!=OUT){const up=path.relative(path.dirname(f),OUT).split(path.sep).join('/')+'/';let h=fs.readFileSync(f,'utf8').replace(/(src|href)="(?:\.\.\/)*kit\//g,`$1="${up}kit/`);h=h.replace(/<script src="[^"]*kit\/kit\.js"><\/script>/,m=>m+`<script src="${up}kit/ask.js"></script><script src="${up}kit/bridge.js"></script>`+quirk(f,h,up));fs.writeFileSync(f,h)}
+for(const f of walk(OUT))if(/index\.html$/.test(f)&&path.dirname(f)!=OUT){const up=path.relative(path.dirname(f),OUT).split(path.sep).join('/')+'/';let h=fs.readFileSync(f,'utf8').replace(/(src|href)="(?:\.\.\/)*kit\//g,`$1="${up}kit/`);h=h.replace(/<script src="[^"]*kit\/kit\.js"><\/script>/,m=>m+`<script src="${up}kit/ask.js"></script><script src="${up}kit/bridge.js"></script>`+quirk(f,h,up)+fixes(f,h,up));fs.writeFileSync(f,h)}
 
 /* put each page's own scripts and styles inside it, so that a device is a few files and not ten. The sources stay in the guide folders. */
 const gone={};for(const f of walk(OUT))if(/\.html$/.test(f)&&path.dirname(f)!=OUT){const at=u=>path.resolve(path.dirname(f),u.split('?')[0]),own=u=>!/^(https?:|data:|\/\/)/.test(u)&&!at(u).startsWith(path.join(OUT,'kit')+path.sep);
@@ -79,13 +85,16 @@ function shot(){const c=document.querySelector('#gl'),t=document.createElement('
   cat.push({id:e.id,name:e.name,maker:e.maker,type:e.type,...(e.class=='consumer'?{consumer:1}:{}),dir:e.dir,multi,variants,n:list.filter(r=>r[8].t!='quirk').length,pic:e.pic,intro:D.intro,man:Object.values(mans),main:[...new Set(pages.map(p=>p.data.man[0]))]});search.push([e.id,list])}
  cat.sort((a,b)=>a.maker.localeCompare(b.maker)||TYPES.indexOf(a.type)-TYPES.indexOf(b.type)||a.name.localeCompare(b.name));
  /* card pictures: one file per maker, and one with those the home page starts with. One version of the site may hold 512 files at most. */
- {const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),b64=c=>'data:image/webp;base64,'+fs.readFileSync(path.join(CACHE,c.id+'.webp')).toString('base64'),home=new Set,shelf=[],pro=cat.filter(c=>!c.consumer);
+ {const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),b64=c=>'data:image/webp;base64,'+fs.readFileSync(path.join(CACHE,c.id+'.webp')).toString('base64'),home=new Set;
   for(const m of new Set(cat.map(c=>c.maker)))home.add(cat.filter(c=>c.maker==m).sort((a,b)=>b.n-a.n)[0]);
-  for(const t of ['switcher','camera','audio','recorder','camera','panel','router']){const n=c=>shelf.filter(b=>b.maker==c.maker).length,l=pro.filter(c=>c.type==t&&!shelf.includes(c)).sort((a,b)=>n(a)-n(b)||b.n-a.n);if(l[0]&&shelf.length<5)shelf.push(l[0])}
-  shelf.forEach((c,i)=>{c.shelf=i+1;home.add(c)});fs.rmSync(path.join(OUT,'pics'),{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'pics'));
+  fs.rmSync(path.join(OUT,'pics'),{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'pics'));
   const put=(n,l)=>{if(l.length)fs.writeFileSync(path.join(OUT,'pics',n+'.json'),JSON.stringify(Object.fromEntries(l.map(c=>[c.id,b64(c)]))))};put('_home',[...home]);for(const m of new Set(cat.map(c=>c.maker)))put(slug(m),cat.filter(c=>c.maker==m&&!home.has(c)));for(const c of home)c.home=1}
  const putCatalog=()=>fs.writeFileSync(path.join(OUT,'catalog.js'),'/* Made by site/build.cjs from the site.json files. Do not edit. */\nwindow.CATALOG=[\n'+cat.map(c=>JSON.stringify(c).replace(/</g,'\\u003c')).join(',\n')+'\n];\n');
  putCatalog(); /* so that it is in the list of files; written again below with the packs */
+ /* the problems view: the makers' fixes per device, from each fixes.js. [device, manuals, note when there is nothing, fixes] */
+ {const vm=require('vm'),l=[];for(const c of cat){const f=path.join(SRC,c.dir,'fixes.js');if(!fs.existsSync(f))continue;let F=null;try{vm.runInNewContext(fs.readFileSync(f,'utf8'),{Fixes:x=>F=x})}catch(x){warn.push(`${c.dir}/fixes.js: ${x.message}`)}if(!F)continue;
+   const vs=c.variants.map(v=>v[0]),items=F.items.filter(x=>!x.m||!c.multi||x.m.some(m=>vs.includes(m)));l.push([c.id,F.man.map(m=>m[0]),F.none||'',items.map(({id,n,msg,m,k,do:d})=>({id,n,do:d,...(msg?{msg}:{}),...(m?{m}:{}),...(k?{k}:{})}))])}
+  fs.writeFileSync(path.join(OUT,'problems.json'),'[\n'+l.map(x=>JSON.stringify(x)).join(',\n')+'\n]');console.log(`problem solver: ${l.length} devices, ${l.reduce((n,x)=>n+x[3].length,0)} fixes`)}
  fs.writeFileSync(path.join(OUT,'search.json'),'[\n'+search.map(s=>JSON.stringify(s)).join(',\n')+'\n]');
  /* only files of guides that are in the site, or that such a guide loads */
  const used=new Set(cat.map(c=>c.dir)),deps=new Set;for(const j of jobs)if(j.p.data)for(const f of j.p.deps)deps.add(f);
@@ -104,7 +113,7 @@ function shot(){const c=document.querySelector('#gl'),t=document.createElement('
    for(const [c,f] of l){const h=fs.readFileSync(f.path,'utf8');if(cur&&(cur.n>=8||cur.size+h.length>2.5e6))flush();cur??={name:maker.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+ ++n,pages:{},n:0,size:0};cur.pages[c.dir]=h;cur.n++;cur.size+=h.length;c.pack=cur.name;packed.add(f.as)}flush()}
   putCatalog()}
  const files=[...listed.filter(f=>!packed.has(f.as)),...packs].sort((a,b)=>a.as<b.as?-1:1);
- for(const f of ['index.html','site.js','site.css','catalog.js','search.json','kit/kit.js'])if(!files.some(x=>x.as==f))throw Error(f+' is missing from the list of files');
+ for(const f of ['index.html','site.js','site.css','catalog.js','search.json','problems.json','kit/kit.js'])if(!files.some(x=>x.as==f))throw Error(f+' is missing from the list of files');
  if(files.length>500)warn.unshift(`${files.length} files: a version of the site may hold 512`);
  /* what differs from the last publish */
  const live=fs.existsSync(LIVE)?JSON.parse(fs.readFileSync(LIVE)):{},next=Object.fromEntries(files.map(f=>[f.as,sha(fs.readFileSync(f.path))]));

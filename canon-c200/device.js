@@ -1,6 +1,6 @@
 /* Canon EOS C200 and EOS C200B guide. Controls: controls.js. Settings: menus.js, practice screen: menu.html and lcd.js. Model: model.js. */
 {const UM="https://gdlp01.c-wss.com/gds/1/0300032721/05/eosc200-200b-im11-en.pdf";
-const menus=frame=>({frame,title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.",
+const menus=frame=>({frame,title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.",
   tabs:window.C200_MENUS.map(t=>({...t,items:t.items.map(x=>({...x,opts:x.dyn=="fn"?"one of the assignable functions on pages 126 to 128":x.opts}))}))});
 Guide({title:"Canon EOS C200 and C200B",maker:"Canon",example:"set the white balance with a card",
  intro:"Two cinema cameras with a Super 35 mm sensor and an EF lens mount. The C200 comes with a viewfinder, monitor, handle and grip. The C200B is the bare body. Turn the model, tap a button, lamp or connector to read what it does, and try its screen and menus.",
@@ -396,6 +396,7 @@ Guide({title:"Canon EOS C200 and C200B",maker:"Canon",example:"set the white bal
  controls:window.C200_CONTROLS,
  menus:menus("menu.html?c200"),
  gaps:[
+  "Browser Remote (manual p. 171 to 181): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.",
  "The outside follows the drawings in the manual (p. 12-19), its sizes (p. 227-228) and Canon’s product photos. Judged by eye: the depth behind the terminal covers, the inside of the card slots and battery compartment, the pins of the special connectors, the curve of the grip, the shape of the belt, how the monitor cable runs and the colours of the battery.",
  "The C200B comes without viewfinder, monitor, handle and grip. In this guide you can switch the optional parts on. A rear plate takes the place of the viewfinder.",
  "The large eye cup and the cap of the viewfinder are not in the model.",

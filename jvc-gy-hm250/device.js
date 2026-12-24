@@ -93,7 +93,7 @@ const controls=[
 /* ---------- underside ---------- */
 {id:'tripod',n:'Tripod screw holes',g:'base',what:'Two holes for a tripod plate. Use the one that suits the tripod.',spec:[['Thread','1/4-20 UNC']],warn:'Use screws no longer than 5 mm.',p:[20,28],k:'plate mount'}
 ];
-const frame=m=>({frame:'menu.html#m='+m,title:'Menus',intro:'This is a working copy of the camera\'s menu. Use the keys under the picture, or pick a setting from the list to jump to it. The screen on the model follows along.',tabs:menuTabs()});
+const frame=m=>({frame:'menu.html#m='+m,title:'Menus',intro:'This is a working copy of the camera\'s menu. Use the keys under the picture, or pick a setting from the list to jump to it. On the GY-HM250, the switch above the menu shows the web page of the camera. The screen on the model follows along.',tabs:menuTabs().filter(t=>m=='250'||!/^Web:/.test(t.n))});
 const spec=(id,n,title,intro)=>({id,n,over:{title,intro,menus:frame(id)}}),I250='Small 4K camcorder with 12x zoom, XLR inputs, SDI output and live streaming. Pick a part to see what it does.';
 Guide({
  title:'JVC GY-HM250',maker:'JVC',intro:I250,example:'white balance',
@@ -129,7 +129,12 @@ Guide({
   {n:'Set the time code',say:'tc preset, timecode instellen, reset time code',steps:['Set TC Generator to Rec Run or Free Run.','Press TC/2.','Pick digits with left and right, and change them with up and down. C.REVIEW/4 puts them at zero.','Press Set.'],c:['tc2','cross','creview'],go:'TC/UB>TC Generator',p:[69,71]},
   {n:'Give a button another function',say:'assign user button, custom button, knop toewijzen',steps:['In the menu open Camera Function, User Switch Set.','Pick USER1 to USER9, or a direction of the cross-shaped button, and choose a function.'],c:['menu'],go:'Camera Function>User Switch Set>USER1',p:[39,100]},
   {n:'Stream live over the network',say:'live streaming, rtmp, youtube, facebook, zixi',m:N,steps:['With the camera switched off, put a network adapter in HOST.','In the menu set System, Network to On and set up the connection with Settings, Connection Setup.','Pick a record format that can be streamed. 4K, High-Speed, HD+Web, 24p and 50M(YUV422) cannot.','Set the server under Live Streaming Set, Streaming Server, and pick it under Server.','Set Live Streaming to On.'],c:['host','menu'],go:'System>Network>Settings>Live Streaming Set>Live Streaming',p:[150,177,178]},
-  {n:'Go back to the factory settings',say:'reset, default, fabrieksinstellingen',steps:['In the menu open System and pick Reset All. Date, time and time zone stay as they are.'],c:['menu'],go:'System>Reset All',p:[116]}],
+  {n:'Go back to the factory settings',say:'reset, default, fabrieksinstellingen',steps:['In the menu open System and pick Reset All. Date, time and time zone stay as they are.'],c:['menu'],go:'System>Reset All',p:[116]},
+  {n:"Open the web page of the camera",say:"log in, browser, web interface, phone, tablet, password, ip address, inloggen, telefoon",steps:["Set up the network connection of the camera first.", "Press STATUS and go left or right to the Network screen. Read the IP address there.", "Type that address in the browser of a phone, tablet or computer, with http:// in front.", "Log in as jvc. The first password is 0000."],go:"web|main|home",p:[158, 159],m:["250"]},
+  {n:"Work the camera from a browser",say:"remote control, camera control, phone app, control iris gain shutter from phone, op afstand, bedienen met telefoon",steps:["Open the web page of the camera.", "Open Camera Control.", "Open a line, for example CAMERA for iris, gain, shutter and white balance."],go:"web|cc|camera",p:[169],m:["250"]},
+  {n:"Store a zoom position from the browser",say:"zoom preset, preset zoom, save zoom, zoomstand opslaan, web page",steps:["Open the web page of the camera and go to View Remote.", "Press Preset.", "Zoom to the position you want.", "Press A, B or C."],go:"web|view|preset",p:[167],m:["250"]},
+  {n:"Upload clips from the browser",say:"ftp upload, send clips, transfer files, clips versturen, web page",steps:["Open the web page of the camera and go to Clip List.", "Press Change when it asks for Remote Edit Mode.", "Pick Upload and click the clips you want.", "Press Actions and pick what to upload.", "Pick the server. The upload starts."],go:"web|clips|upl",p:[161, 164, 165],m:["250"]},
+  {n:"Change the title of a clip from the browser",say:"metadata, edit clip, ok mark, titel wijzigen, rename title, web page",steps:["Open the web page of the camera and go to Clip List.", "Press Change when it asks for Remote Edit Mode.", "Click the clip and change its fields.", "Press Save and confirm with OK."],go:"web|clip|title1",p:[161, 162],m:["250"]}],
  start:{n:'Pick a part',what:'Drag to turn the camera. Tap a button, switch or connector to read what it does. "Open the LCD" shows the card slots and the buttons behind the screen.'},
  unsure:['How far the battery sticks out, and how deep the battery bay is.','The exact place of the tripod holes, the visibility lever and the small print on the body. The manual shows them only in small sketches.','The rest of the underside. It is not shown anywhere and is left plain.','A round window on the front of the grip side is on the model because the drawing shows it, but the manual does not name it.','JVC does not show the grip side of the GY-HM180 without its HOST terminal, so that spot is left plain.'],
  gaps:[
@@ -138,7 +143,7 @@ Guide({
   'Readings such as battery time, date, focus distance and the measured colour temperature are the examples printed in the manual, not live values.',
   'The manual does not say how far AE LEVEL goes. The working menu stops at 6 because that is the highest value shown.',
   'Where the manual does not mark a factory setting, the working menu leaves the value empty and says so.',
-  'Media mode, the web browser pages and network set-up are not covered button by button. See pages 84 to 92 and 150 to 178 of the manual.'],
+  "The web page of the camera is drawn from the pictures in the manual, with the values in those pictures. Pages without a picture stay a list. Media mode and network set-up are not covered button by button. See pages 84 to 92 and 150 to 178 of the manual."],
  build:(k,id)=>buildCam(k,id)
 });
 }

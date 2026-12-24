@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["MCP 450 User's Guide", "https://cdn-docs.av-iq.com/other/MCP%20450_Manual.pdf", "version 1.0, November 2014, software 1.0.4.0"]], "items": [
+{"id": "f1", "n": "The camera or base station does not react", "p": [36, 37], "do": [["", "Open the Diagnostics screen. Yes means contact, a highlighted No means that this part has no contact: Camera Comm., Basestation Comm. or OCP Comm."]], "k": "geen verbinding no connection diagnose"},
+{"id": "f2", "n": "The camera has no sync", "p": [36], "do": [["", "Look at Gen. Lock and Ref Available on the Diagnostics screen. A highlighted No means that there is no reference signal at the base station."]], "k": "sync genlock referentie"},
+{"id": "f3", "n": "You want to know if the cable is good", "p": [37], "do": [["", "Look at Cable (triax) or at FibCable and FibSignal (fiber) on the Diagnostics screen. They show the state and the quality."]], "k": "kabel triax fiber kwaliteit"}]});

@@ -64,6 +64,7 @@ const tabs=[
  {n:'Video outputs',p:81,what:'Press VIDEO OUTPUT.',items:mk('VOUT')},
  {n:'Sound level',p:83,what:aw,items:ST(1)},{n:'Sound phase',p:84,what:aw,items:ST(2)},{n:'Sound delay',p:84,what:aw,items:ST(0)},{n:'Mix down',p:86,what:aw,items:mk('AUDIO',p=>N0(p)>27)},{n:'Sound outputs',p:88,what:'Press AUDIO OUTPUT.',items:mk('AOUT')},
  {n:'System',p:59,items:mk('SYSTEM')},{n:'Remote and GPI',p:51,items:mk('REMOTE')},{n:'Config',p:54,items:mk('CONFIG')},{n:'Presets',p:58,items:mk('PRESET')}];
+tabs.push(AJA_WEB_TAB(92));
 const tasks=[
  {n:'Convert the picture to another format',say:'change output format, 720p, 1080i, upconvert, downconvert, formaat omzetten',steps:['Press VIDEO PROC.','Turn SELECT to 1.1 Video 1 Input and choose the input with ADJUST.','Turn SELECT to 2 Output Format and choose the format with ADJUST.'],c:['bvideo','sel','adj'],go:'VIDEO/2',p:[64,65]},
  {n:'Raise or lower the gain',say:'brighter, darker, video level, helderder, donkerder, gain lager, gain hoger',steps:['Press VIDEO PROC.','Turn SELECT to 12.0 ProcAmp and turn ADJUST to On.','Turn SELECT one click to 12.1 ProcAmp Gain and set it with ADJUST.'],c:['bvideo','sel','adj'],go:'VIDEO/12.1',p:[46,72]},
@@ -85,7 +86,7 @@ Guide({
  groups:[{id:'panel',n:'Display and knobs'},{id:'btn',n:'Menu buttons'},{id:'led',n:'Lights'},{id:'vid',n:'Back: video'},{id:'sync',n:'Back: sync'},{id:'snd',n:'Back: sound'},{id:'net',n:'Back: network and contacts'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the unit. Tap a button or connector to read what it does. The buttons and knobs also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  sources:[{n:'AJA photo of the front',url:'https://d26ddnfpy9hzf8.cloudfront.net/aja-web/public/assets/products/img/77/fs_1_x_3600px.png'},{n:'AJA photo of the back',url:'https://www.aja.com/images/products/misc/fs1-x-back-large.png'}],
  modelNote:'The 3D model follows the case size in the manual (p. 117) and AJA’s product photos of the front and the back, linked under Sources.',
  gaps:[
@@ -100,7 +101,7 @@ Guide({
   'The MADI connectors have no In or Out on the unit, and the manual does not say which is which.',
   'Practice signals: a 1080i 59.94 picture on SDI 1, a 1080i 59.94 reference, a network and contact input 1. There is no fibre module. The frame rate converter is an option, so you can switch it on or off under the panel.',
   'The manual gives the depth only with knobs and connectors, 406.5 mm. The case itself is drawn 377 mm deep, an estimate. The manual names side vents but does not show them, so the top, sides and underside are plain here. AJA’s logo is left off on purpose.',
-  'The web page of the unit is not copied here. Most settings there are the same as on the front panel.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.'
  ]
 });
 }

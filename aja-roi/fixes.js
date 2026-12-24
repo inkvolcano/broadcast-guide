@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ROI series manual (PDF)", "https://www.aja.com/support/item-download/9786/AJA_ROI-Series_Manual_v1.10.pdf", "version 1.10, July 2024"]], "items": [
+{"id": "f1", "n": "Exceeds max rate (and the SDI output is full red)", "msg": 1, "p": [7, 26], "do": [["The pixel clock of the incoming video is too high for the ROI", "Choose another format on the source."]], "k": "red screen picture signal"},
+{"id": "f2", "n": "Processing Limit Exceeded", "msg": 1, "p": [7], "do": [["This combination of input, output, region, de-interlacing, rotation or flip is too much for the converter. It turns off some functions by itself and shows them in red", ""]], "k": "message"},
+{"id": "f3", "n": "Rotation, frame delay or flip does not work", "p": [28], "do": [["The converter can't do the chosen processing. The real state of each setting is shown in red", ""]], "k": "off"}]});

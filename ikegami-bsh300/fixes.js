@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BSH-300 Operation Manual (PDF)", "https://www.ikegami.com/dl/_en/f7c37321a0f736d4d96298c7680f6dee", "May 2014, 2nd edition"]], "items": [
+{"id": "f1", "n": "All devices in the network fail at the same time", "p": [43], "do": [["An IP address is used twice", "Check that every device has its own IP address."], ["One device is faulty", "Take devices off the network one by one to find it. OCP-200 and MCP-200 can be taken off by opening their update screen."]], "k": "ocp, mcp"},
+{"id": "f2", "n": "[FILE ERROR] during an update", "msg": 1, "p": [32], "do": [["The file is not an update file for the BSH-300", "Choose the right file."]], "k": "firmware"}]});

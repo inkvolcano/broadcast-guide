@@ -58,6 +58,7 @@ const tabs=[
  {n:'Input and format',p:59,what:vw,items:VT(1,2,3,4,5)},{n:'Conversion',p:60,what:vw,items:VT(6,7,8,9,10)},{n:'Color',p:65,what:vw,items:VT(11,12,16)},{n:'Size and region',p:67,what:vw,items:VT(13,14)},{n:'Timing',p:70,what:vw,items:VT(15)},{n:'AFD and captions',p:71,what:vw,items:VT(17,18,19,20)},{n:'Test and freeze',p:75,what:vw,items:VT(21,22)},
  {n:'Sound input',p:76,what:aw,items:AT(1,2,3,4)},{n:'Sound delay',p:79,what:aw,items:AT(6)},{n:'Sound level and phase',p:80,what:aw,items:AT(7,8)},{n:'Dolby framer',p:81,what:aw,items:AT(9)},
  {n:'System',p:49,items:mk('SYSTEM')},{n:'Outputs',p:56,items:mk('OUTPUT')},{n:'Remote and GPI',p:42,items:mk('REMOTE')},{n:'Config',p:44,items:mk('CONFIG')},{n:'Presets',p:48,what:'Press REG.',items:mk('PRESET')}];
+tabs.push(AJA_WEB_TAB(84));
 const tasks=[
  {n:'Convert the picture to another format',say:'change output format, 720p, 1080i, upconvert, downconvert, formaat omzetten',steps:['Press VIDEO 1 or VIDEO 2.','Turn SELECT to 1 Video Input and choose the input with ADJUST.','Turn SELECT to 2 Output Format and choose the format with ADJUST.'],c:['bvideo1','sel','adj'],go:'VIDEO/2',p:[21,59]},
  {n:'Raise or lower the gain',say:'brighter, darker, video level, helderder, donkerder, gain lager, gain hoger',steps:['Press VIDEO 1 or VIDEO 2.','Turn SELECT to 11.0 ProcAmp and turn ADJUST to On.','Turn SELECT one click to 11.1 ProcAmp Gain and set it with ADJUST.'],c:['bvideo1','sel','adj'],go:'VIDEO/11.1',p:[38,66]},
@@ -77,7 +78,7 @@ Guide({
  groups:[{id:'panel',n:'Display and knobs'},{id:'btn',n:'Menu buttons'},{id:'led',n:'Lights'},{id:'vid',n:'Back: video'},{id:'sync',n:'Back: sync'},{id:'snd',n:'Back: sound'},{id:'net',n:'Back: network and contacts'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the unit. Tap a button or connector to read what it does. The buttons and knobs also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the case size in the manual (p. 107) and its photos of the front (p. 13) and the back (p. 19).',
  gaps:[
   'The display follows figure 9 (p. 36) and the examples on p. 37 to 39. The manual gives the other menu names and choices as text; the unit may shorten some of them, as it does with Pwr Supply Alarm and ProcAmp.',
@@ -92,7 +93,7 @@ Guide({
   'Factory Preset keeps the user preferences (p. 48). The manual does not say which settings those are, so on the practice panel nothing in Config and Remote Control changes.',
   'Practice signals: a 1080i 59.94 picture on SDI 1, a 1080i 59.94 reference, a network and contact input 1. There is no Dolby card and no fibre module.',
   'The manual photos show the front and the back. The top, sides and underside are plain here. Depth of the knobs, buttons and connectors is estimated from the photos. AJA’s logo is left off on purpose.',
-  'The web page of the unit (chapter 5) is not copied here. Most settings there are the same as on the front panel.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.'
  ]
 });
 }

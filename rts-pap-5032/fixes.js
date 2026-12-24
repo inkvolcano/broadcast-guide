@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["PAP-5032 Technical Manual", "https://products.rtsintercoms.com/download/100142", "F.01U.363.451 revision 01, May 2019"]], "items": [
+{"id": "f1", "n": "Asterisks (****) stay in all key displays", "msg": 1, "p": [30], "do": [["The panel has no contact with the intercom system (matrix)", "Check the cable between the panel and the matrix."], ["If the contact is lost later, the asterisks appear after about 30 seconds", ""]], "k": "no connection disconnected offline"},
+{"id": "f2", "n": "The panel does not start normally after a firmware problem", "p": [65], "do": [["The firmware is damaged", "The panel can go to the bootloader by itself. If it does not, force it into the bootloader and load the firmware again."]], "k": "update dead upgrade"},
+{"id": "f3", "n": "Not a PAP Port!!!", "msg": 1, "p": [30], "do": [["The panel is connected to an intercom port that is not set up for a PAP-5032", "Configure that port as a PAP-5032 port, or use another port."]], "k": "message"},
+{"id": "f4", "n": "N/A instead of a volume bar", "msg": 1, "p": [40], "do": [["The IFB has no output port configured", ""]], "k": "volume gain"}]});

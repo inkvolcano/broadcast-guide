@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["RCP-3100 operating instructions (PDF)", "https://www.avbroadcast.fr/media/productfile/s/o/sony-rcp-3100-manual.pdf", "Sony, 2018, 5-001-747-11 (1). This copy is hosted by AV Broadcast, a dealer"]], "items": [
+{"id": "f1", "n": "The SLS, SHUTTER or ECS button does not light", "p": [8], "do": [["The camera has no electronic shutter", ""]], "k": "does not work"},
+{"id": "f2", "n": "The ND filter buttons do not light", "p": [8], "do": [["The camera has control of the ND filter", "Press the top or bottom button once to take control."], ["The camera has no filter servo or no ND filter", ""]], "k": "does not work"}]});

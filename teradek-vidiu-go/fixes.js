@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["VidiU Go reference guide (PDF)", "https://www.lensrentals.com/product-assets/4d9c611f-9f14-4da3-8caa-56c8758156e4/Teradek_VidiU_Go_Reference_Guide_v1.0_0619.pdf", ""]], "items": [
+{"id": "f1", "n": "The firewall or router blocks the RTMP stream", "p": [30], "do": [["The ports are closed", "Allow the ports that Teradek lists on its support page."]], "k": "streaming network"},
+{"id": "f2", "n": "The stream is choppy", "p": [30], "do": [["The resolution and bit rate do not go together", "Lower the quality. The manual gives a starting point per resolution, such as 12 Mbps for Full HD."]], "k": "stutter bitrate"},
+{"id": "f3", "n": "The stream suddenly gets choppy over Ethernet", "p": [30], "do": [["A Wi-Fi connection that comes and goes can disturb it", "Turn Wi-Fi Client mode off in Network Settings."]], "k": "stutter"},
+{"id": "f4", "n": "YouTube says that the bit rate is too low", "p": [30], "do": [["The adaptive bit rate follows your connection. This is normal", ""]], "k": "bitrate message"},
+{"id": "f5", "n": "VidiU Go does not start with normal firmware", "p": [23], "do": [["", "Use Recovery Mode: put the firmware file on a card or USB drive, and hold the factory reset button while you press the power button."]], "k": "firmware update"}]});

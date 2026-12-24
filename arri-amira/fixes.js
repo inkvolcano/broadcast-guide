@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AMIRA user manual (PDF)", "https://www.lensrentals.com/product-assets/217fbbfa-118d-411e-be2b-5aa224e5ae6c/AMIRA_SUP_6.1_-_User_Manual.pdf", "SUP 6.1, 18 November 2020"]], "items": [
+{"id": "f1", "n": "Camera status light flashes red and green", "msg": 1, "p": [45], "do": [["The camera is in an error state", ""]], "k": "led indicator"},
+{"id": "f2", "n": "Camera status light is off (can't record)", "msg": 1, "p": [45], "do": [["The CFast card is full, not valid, or not in the camera", ""]], "k": "led indicator won't record"},
+{"id": "f3", "n": "Card status light solid red", "msg": 1, "p": [23], "do": [["Not ready to record: the card is full or not valid", ""]], "k": "led indicator cfast"},
+{"id": "f4", "n": "The card shows as full although there is space left", "msg": 1, "p": [81], "do": [["A CFast 2.0 card can hold at most 400 clips", "Use another card, or copy the clips and erase the card."]], "k": "media storage"},
+{"id": "f5", "n": "Alert about the card after the power was lost", "msg": 1, "p": [81], "do": [["The camera lost power while it was writing to the CFast 2.0 card", "Follow the instructions in the alert. The card may have to be formatted again."]], "k": "cfast corrupt"},
+{"id": "f6", "n": "The fan gets louder although it is set to Low Noise", "p": [106], "do": [["With data rates above 100 MB/s the camera makes the fan faster by itself, to keep the cards from getting too hot", ""]], "k": "noise overheat cooling"}]});

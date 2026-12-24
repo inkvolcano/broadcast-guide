@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["PIVOTCam-SE User Manual (PDF)", "https://documentation.rossvideo.com/files/Manuals/Camera%20Motion%20Systems/PIVOTCam/PIVOTCam-SE-User-Manual%285000DR-304%29.pdf", "5000DR-304-01, January 2020"]], "items": [
+{"id": "f1", "n": "A grinding noise near the end positions", "p": [40], "do": [["The camera has lost its position reference", "Turn the camera off and on, or use PT Reset."]], "k": "pan tilt sound limit"}]});

@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HELO Plus manual (PDF)", "https://www.aja.com/support/item-download/10154/AJA_HELO-Plus_Manual_v2.1r3.pdf", "version 2.1r3"]], "items": [
+{"id": "f1", "n": "The update failed or the software is damaged", "p": [20], "do": [["", "Hold the Record button on the front while you turn the unit on. It starts with the safeboot software and shows a red Safeboot warning on the web page."], ["", "Then install the software again with the web page or eMini-Setup."]], "k": "firmware brick does not start"},
+{"id": "f2", "n": "Stream Failed", "msg": 1, "p": [31], "do": [["The stream was cut off and Auto-Recover Streaming is off, so the unit does not reconnect", "Turn on Auto-Recover Streaming."]], "k": "streaming stops disconnect"},
+{"id": "f3", "n": "Stream Failed, Retrying", "msg": 1, "p": [31], "do": [["The stream was cut off and the unit tries to reconnect. The alarm goes away when the stream is back", ""]], "k": "streaming disconnect"}]});

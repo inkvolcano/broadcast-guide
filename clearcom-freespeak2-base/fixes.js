@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: FreeSpeak II user guide, base station version (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/FreeSpeakII_v2.1/FreeSpeakII_UserGuide-399G184A.pdf", "part 399G184A"]], "items": [
+{"id": "f1", "n": "There is an echo when you talk to an analog partyline", "p": [41], "do": [["The microphone gain is too high, or the partyline reflects the sound", "Auto null the partyline, set a VOX level on it that is above the reflections, and don't set the microphone gain too high."]], "k": "audio"}]});

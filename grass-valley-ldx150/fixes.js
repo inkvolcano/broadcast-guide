@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LDX 150 User Guide", "https://www.manualslib.com/manual/2958095/Grass-Valley-Ldx-150.html", "document 13-00126-000, 15 November 2022, read from the copy on ManualsLib"]], "items": [
+{"id": "f1", "n": "The light of the network module is yellow", "p": [65], "do": [["The module is in place, but it has no network link", "Check the cable and the other end. Green means that the link works."]], "k": "netwerk link sfp lampje geel no connection"}]});

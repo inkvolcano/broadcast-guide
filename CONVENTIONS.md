@@ -163,6 +163,13 @@ Every device gets a section with its quirks, from forums and similar places. Thi
 - Facts only: every item has a source that was opened and read, with a link to it. The wording does not go further than the source. Nothing from memory, no advice of our own, no user names, no guesses about the cause. Nothing found: leave the list empty and set `searched:true`.
 - New device: add the two script tags and the `quirks.js` above.
 
+## Problem solver (the maker's own fixes)
+Search by symptom, get the maker's fix. Kept apart from Known quirks, which holds user reports.
+
+- Data: `<device>/fixes.js`. Display and search: `kit/fixes.js`.
+- Nothing to add to index.html: the site build adds the script tags when the folder has a fixes.js.
+- Only from the troubleshooting, error message, alarm and FAQ parts of the maker's manual, in our own words, each with its PDF page. A manual without such a part gets an empty list, and the guide says so.
+
 ## Look
 - Colours: colour-bar cyan stage, white panels, near-black ink, tally red only for the selected part and recording. Dark theme is the same at night. All in `kit.css` variables.
 - Type: Barlow Semi Condensed 600 for headings, Barlow for text.

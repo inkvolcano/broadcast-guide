@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["KP-832 User Manual", "https://products.rtsintercoms.com/download/98188", "F.01U.293.266 revision 20"]], "items": [
+{"id": "f1", "n": "Asterisks (****) stay in all key displays", "msg": 1, "p": [23], "do": [["The panel has no contact with the intercom system (matrix)", "Check the cable between the panel and the matrix."], ["If the contact is lost later, the asterisks appear after about 30 seconds", ""]], "k": "no connection disconnected offline"},
+{"id": "f2", "n": "The talk light flashes red and the display alternates", "msg": 1, "p": [27, 80], "do": [["You can't talk now: the IFB is used by a panel with a higher priority, or there is no free trunk to the other system", ""]], "k": "busy led"},
+{"id": "f3", "n": "The talk light of a telephone key flashes red", "msg": 1, "p": [31], "do": [["There is an incoming telephone call", "Press the key to answer."]], "k": "led tif"}]});

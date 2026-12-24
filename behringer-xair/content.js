@@ -37,12 +37,12 @@ const CONTROLS = [
 ];
 const item = g => ([n, what, p, k]) => ({ n, what, p, k });
 const MENUS = {
-  title: 'Control app', frame: 'menu.html', intro: 'These mixers have no screen or faders of their own. You mix in an app. This is a working copy of X AIR EDIT, the app for Windows, Mac and Linux, redrawn from the pictures in the manual with the names and values of those pictures.',
-  tabs: [...AGROUPS.map(g => ({ n: g.n, p: g.p, what: g.what, items: g.s.flatMap(s => [{ n: s.n, p: s.p, what: s.what, go: s.id, k: s.k }, ...s.items.map(([n, what, p]) => ({ n, what, p: p || s.p, go: s.id, at: s.n, k: s.k }))]) })), ...AGROUPS2.map(g => ({ n: g.n, p: g.p, what: g.what, items: g.items.map(item(g)) }))],
+  title: 'Control apps', frame: 'menu.html', intro: 'These mixers have no screen or faders of their own. You mix in an app. These are working copies of X AIR EDIT for Windows, Mac and Linux, and of the iPad and Android apps, redrawn from the pictures in the manual with the names and values of those pictures.',
+  tabs: [...AGROUPS.map(g => ({ n: g.n, p: g.p, what: g.what, items: g.s.flatMap(s => [{ n: s.n, p: s.p, what: s.what, go: s.id, k: s.k }, ...s.items.map(([n, what, p]) => ({ n, what, p: p || s.p, go: s.id, at: s.n, k: s.k }))]) }))],
 };
 const GAPS = [
   'The app is redrawn from the pictures in the manual, which show an XR18. Every page has the example values of its own picture, so pages do not always agree with each other. Curves, spectrum bars and the small pictures of effects are drawn roughly.',
-  'The In/Out (routing) window of X AIR EDIT is not shown in the manual, so it is not drawn. The iPad and Android apps are described in words only.',
+  'The In/Out (routing) window of X AIR EDIT is not shown in the manual, so it is not drawn. Of the iPad and Android apps, the manual does not show every page: the other routing pages of the iPad, the lists behind the buttons with a down arrow, and the simple Android pages are missing.',
   'The manual says that the Utility button did not work yet when it was written. It does describe the RTA, Buses and DCA windows.',
   'Pages 35 to 42 of the manual list all effects and their settings. They are not copied here.',
   { m: XR, t: 'The clip on the front fits the antenna. The manual does not mention it.' },

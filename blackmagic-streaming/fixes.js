@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Blackmagic Streaming Processors manual (PDF)", "https://documents.blackmagicdesign.com/UserManuals/BlackmagicStreamingManual.pdf", "March 2026"]], "items": [
+{"id": "f1", "n": "The \"on air\" indicator flashes red and white", "msg": 1, "p": [11], "do": [["The stream was interrupted", ""]], "k": "streaming"},
+{"id": "f2", "n": "The cache fills up during a stream", "p": [17], "do": [["The internet connection is too slow for the video stream, so frames are stored for a while", ""]], "k": "streaming buffer bandwidth"},
+{"id": "f3", "n": "No Internet Access", "msg": 1, "p": [23], "do": [["The Streaming Decoder can't reach the internet", "Check the network settings and the internet connection."]], "k": "offline"},
+{"id": "f4", "n": "Port Forwarding Error, or UPnP error", "msg": 1, "p": [23], "do": [["The Decoder could not set up port forwarding on the internet router, so it can't be reached from outside", "Set up port forwarding on the router by hand, or ask your network administrator."]], "k": "firewall"}]});

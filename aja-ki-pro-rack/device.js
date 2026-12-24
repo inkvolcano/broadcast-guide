@@ -49,6 +49,7 @@ const controls=[
 {id:'ears',n:'Rack ears',g:'pow',what:'For mounting in a 19 inch rack. The recorder is one rack unit high.',use:'For use on a desk there are four rubber feet in the box.',p:[18,19,82]},
 {id:'vents',n:'Ventilation holes',g:'pow',what:'Let air through both sides.',warn:'Do not block them.',p:18}];
 const tabs=[{n:'Status and alarms',p:28,what:'Press STATUS.',items:[{n:'Status pages',what:'Input, recording format, timecode and alarms.',go:'status',p:[28,29]},...KR_AL.map(a=>({n:a[0],what:a[1],p:a[2]}))]},...KR_TABS.map(([n,m,q])=>{const L=KR.filter(p=>p.m==m&&q.some(x=>p.id.startsWith(x)));return {n,p:[].concat(L[0].p)[0],what:m=='media'?'Press MEDIA, then SELECT.':'Press CONFIG, then SELECT.',items:L.map(p=>({n:(p.no||p.id)+' '+p.n,what:p.w+(p.x?' '+p.x:''),go:p.id,p:p.p,...(p.o&&p.o.length<12?{o:p.o.map((o,i)=>o+(p.h?': '+p.h[i]:'')+(i==p.d&&!p.nd?' (factory setting)':'')).concat(p.o2?p.o2.map((o,i)=>o+': '+p.h2[i]):[])}:{})}))}})];
+tabs.push(AJA_WEB_TAB(57));
 const tasks=[
 {n:'Record a clip',say:'start recording, opnemen, opname starten',steps:['Press STATUS and check the input and the recording format.','Press the red record button.','Press STOP to end it.'],c:['status','rec','stop'],p:26,go:'status'},
 {n:'Play a clip',say:'playback, watch, afspelen, terugkijken',steps:['Press STOP to see the clips.','Find the clip with SELECT.','Press PLAY.'],c:['selup','play','stop'],p:27},
@@ -77,7 +78,7 @@ Guide({
  groups:[{id:'panel',n:'Display and menu buttons'},{id:'tr',n:'Recording and playing'},{id:'st',n:'Storage'},{id:'st2',n:'Sound on the front'},{id:'vid',n:'Back: video'},{id:'snd',n:'Back: sound'},{id:'syn',n:'Back: sync and timecode'},{id:'net',n:'Back: network and control'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the recorder. Tap a button or connector to read what it does. The buttons also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the size on AJA’s product page and the photos in the manual (p. 1, 9, 13 and 24).',
  gaps:[
   'The manual shows the display only as sketches (p. 24, 25, 28 and 29), plus a photo of the status page (p. 9). The letters here follow that photo. In the menus, the unit may write names in capitals or shorten them.',
@@ -91,7 +92,7 @@ Guide({
   'Rollover, Dropped Frames and Interval Time have no factory setting in the manual. The serial number, MAC address and software version stay empty.',
   'The clips, the space left, the clock and the 1080i 29.97 picture on SDI are practice values. HDMI, component and reference have no signal here, and there is no DHCP server on the practice network.',
   'The underside and the screws on the lid are not in the photos, or not clear, so they are left out. How far parts stick out is estimated from the photos.',
-  'The web page of the recorder (p. 56 to 79) is not copied here. It has mostly the same settings, plus playlists, preset names, copying clips and controlling several Ki Pros together.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.'
  ]
 });
 }

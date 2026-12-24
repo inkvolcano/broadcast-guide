@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["OCP-100 Operation Manual (PDF)", "https://www.ikegami.com/dl/_en/13cb5610c96abc3b2f195f2e198d0a2f", "September 2012, 1st edition"]], "items": [
+{"id": "f1", "n": "The ALARM lamp flashes", "p": [37], "do": [["The self-diagnosis of the BS found a fault in the BS or the camera", "Look at the diagnosis on the picture monitor. It shows for 20 seconds. Set [PM IND/PAGE] to ON to see it again."]], "k": "warning light"}]});

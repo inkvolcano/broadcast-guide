@@ -1,0 +1,21 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BSX-100 (4K Standard) Operation Manual (PDF)", "https://www.ikegami.com/dl/_en/0d6e0744916b9d95f02081cbf8a334ff", "April 2021, 1st edition"]], "items": [
+{"id": "f1", "n": "The ALARM lamp on the OCP flashes", "p": [47], "do": [["The camera or the BS found a fault in itself", "Look at the self-diagnostic information on the picture monitor. Press PM IND/PAGE twice to show it."]], "k": "warning light"},
+{"id": "f2", "n": "The OPTICAL RX LEVEL lamp is yellow or red", "p": [50], "do": [["An optical connector is dirty", "Clean the connector on the unit or the cable."]], "k": "fiber"},
+{"id": "f3", "n": "The CABLE OPEN lamp is lit", "p": [50], "do": [["The camera cable is not connected or is broken", "Check the cable, and replace it if it is broken."]], "k": "no picture"},
+{"id": "f4", "n": "The CABLE SHORT lamp is lit", "p": [50], "do": [["The cable is damaged, or there is water in the optical connector", "Check both. Dry a wet connector and then clean it."]]},
+{"id": "f5", "n": "The FAN ALARM lamp is lit", "p": [50], "do": [["The cooling fan has stopped", "Check the fan, and replace it if it is faulty or worn out."]], "k": "overheating"},
+{"id": "f6", "n": "The TEMP ALARM lamp is lit", "p": [50], "do": [["It is too hot inside the BS", "Check that the air holes at the front and rear are free and not dusty. Keep it out of direct sunlight."]], "k": "overheating, buzzer"},
+{"id": "f7", "n": "The COMM ALARM lamp is lit", "p": [50], "do": [["The commands between camera and BS don't come through", "Check the connection between the camera and the BS."]]},
+{"id": "f8", "n": "Self diagnosis: fan of the camera shows NG", "p": [48], "do": [["A fan of the camera has stopped", ""]], "k": "alarm, overheating"},
+{"id": "f9", "n": "Self diagnosis: temperature of the camera shows NG", "p": [48], "do": [["It is far too hot in the camera, or at least 25 °C hotter than outside", ""]], "k": "alarm, overheating"},
+{"id": "f10", "n": "Self diagnosis: camera memory shows NG", "p": [48], "do": [["The data in the memory of the camera is damaged", ""]], "k": "alarm"},
+{"id": "f11", "n": "Self diagnosis: fan of the BS/CCU shows NG", "p": [48], "do": [["A cooling fan in the unit has stopped", ""]], "k": "alarm, overheating"},
+{"id": "f12", "n": "Self diagnosis: temperature of the BS/CCU shows NG", "p": [48], "do": [["It is far too hot in the unit, or at least 25 °C hotter than outside", ""]], "k": "alarm, overheating"},
+{"id": "f13", "n": "Self diagnosis: memory of the BS/CCU shows NG", "p": [48], "do": [["The data in the memory is damaged", ""]], "k": "alarm"},
+{"id": "f14", "n": "Self diagnosis: OPT Level shows ATTEN, WARN or NG", "p": [48], "do": [["ATTEN: less light comes in. WARN: much less. NG: no light at all", "Clean the optical connectors and check the camera cable."]], "k": "alarm, fiber"},
+{"id": "f15", "n": "Self diagnosis: Comm Status shows NG", "p": [48], "do": [["No commands come through between camera and unit, or there is a CPU error", ""]], "k": "alarm"},
+{"id": "f16", "n": "Self diagnosis: SDI Status shows NG", "p": [48], "do": [["The SDI format is wrong or there is a CRC error", ""]], "k": "alarm"},
+{"id": "f17", "n": "Self diagnosis: Cable Connection shows OPEN or SHORT", "p": [48], "do": [["OPEN: the cable is not connected or is broken. SHORT: there is a short circuit in the cable", ""]], "k": "alarm, camera cable"},
+{"id": "f18", "n": "Self diagnosis: Safety signal or Head/Camera ID shows NG", "p": [48], "do": [["The signal does not come in, or this camera does not work with this unit", ""]], "k": "alarm"},
+{"id": "f19", "n": "Self diagnosis: Genlock shows UNKNOWN", "p": [49], "do": [["A sync signal comes in, but the unit does not sync to it", ""]], "k": "reference, sync"}]});

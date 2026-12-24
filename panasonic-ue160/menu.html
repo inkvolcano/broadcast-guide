@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AW-UE160 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2}
+#tp{display:flex;flex-wrap:wrap;gap:6px;padding:12px}#tp button{font:500 14px Barlow,Arial,sans-serif;min-height:38px;padding:4px 10px;border:1px solid #59646a;border-radius:5px;background:#1d1f21;color:#eef2f2;cursor:pointer}#tp button[aria-pressed=true]{background:#0a5d66;border-color:#6fc7cb}
+#ls{padding:0 12px 12px}h2{font:600 16px Barlow,Arial,sans-serif;margin:14px 0 6px;color:#aebabd}
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);gap:8px;align-items:center;border-top:1px solid #3d4447;padding:4px 0}.r.on{background:#2f3a3c;box-shadow:-4px 0 #6fc7cb}
+.r>button{font:500 15px Barlow,Arial,sans-serif;text-align:left;background:none;border:0;color:inherit;min-height:38px;padding:4px 6px;cursor:pointer;overflow-wrap:anywhere}
+.r select,.r input{font:15px Barlow,Arial,sans-serif;min-height:36px;width:100%;background:#1d1f21;color:#eef2f2;border:1px solid #59646a;border-radius:5px;padding:4px 6px}.n{display:flex;gap:6px;align-items:center;overflow-wrap:anywhere;font-size:14px}.n input{flex:1 1 70px;min-width:0}
+.r p{grid-column:1/-1;margin:0;padding:2px 6px 8px;font-size:15px;color:#d3dada}#nt{margin:0;padding:0 12px 12px;font-size:14px;color:#c0c9cb}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6fc7cb;outline-offset:1px}
+</style></head><body>
+<div id="tp" role="group" aria-label="Main menu"></div><div id="ls"></div>
+<p id="nt">The manual has no picture of this menu, so this is a plain list and not the look of the camera screen. Tap a name to read what it does.</p>
+<script src="../panasonic-shared/tools.js"></script><script src="menus.js"></script><script src="../panasonic-shared/webpage-text.js"></script><script src="../panasonic-shared/ptz-web.js"></script><script src="../panasonic-shared/ue160-web.js"></script><script>window.WEBP=UE160_WEB('ue160')</script><script src="../panasonic-shared/webpage.js"></script>
+<script>
+/* Plain list of the camera menu: names, choices and factory settings from the manual (pages 58 to 112). No drawn screen, because the manual pictures none. */
+const M=window.UE160_MENU,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),val=new Map;let t=0,sel=null;
+const get=x=>val.has(x)?val.get(x):x.d??(x.v=='on'?'ON':x.v=='off'?'OFF':Array.isArray(x.v)?x.v[0]:'');
+const ctl=(x,i)=>{const o=x.v=='on'||x.v=='off'?['OFF','ON']:Array.isArray(x.v)?x.v:null,a=`data-i="${i}" aria-label="${esc(x.n)}"`;
+ if(o)return `<select ${a}>${o.map(y=>`<option${String(y)==String(get(x))?' selected':''}>${esc(y)}</option>`).join('')}</select>`;
+ if(x.v&&x.v.r)return `<span class="n"><input type="number" ${a} min="${x.v.r[0]}" max="${x.v.r[1]}" step="${x.v.r[2]||1}" value="${esc(get(x))}">${esc(x.v.u||'')}</span>`;return ''};
+function draw(){$('#tp').innerHTML=M.map((m,i)=>`<button data-t="${i}" aria-pressed="${i==t}">${esc(m.n)}</button>`).join('');let h='';
+ $('#ls').innerHTML=M[t].items.map((x,i)=>{const at=x.at||M[t].n,H=at!=h?`<h2>${esc(h=at)}</h2>`:'';return H+`<div class="r${sel==i?' on':''}"><button data-s="${i}" aria-expanded="${sel==i}">${esc(x.n)}</button><div>${ctl(x,i)}</div>${sel==i?`<p>${esc(x.what)}${x.warn?' '+esc(x.warn):''}${x.opts?'<br>'+esc(x.opts):''}</p>`:''}</div>`}).join('');post()}
+function post(){parent.postMessage({sim:{h:document.documentElement.offsetHeight+4,state:{t:M[t].n,sel:sel==null?null:M[t].items[sel].n,v:sel==null?null:get(M[t].items[sel])}}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('#tp button,#ls button');if(!b)return;if(b.dataset.t){t=+b.dataset.t;sel=null}else{const i=+b.dataset.s;sel=sel==i?null:i}const q=b.dataset.t?`[data-t="${b.dataset.t}"]`:`[data-s="${b.dataset.s}"]`;draw();$(q).focus({preventScroll:true})});
+document.addEventListener('change',e=>{const i=e.target.dataset?.i;if(i==null)return;const x=M[t].items[i];let v=e.target.value;if(x.v.r){v=Math.min(x.v.r[1],Math.max(x.v.r[0],parseFloat(v)));if(isNaN(v))v=get(x);e.target.value=v}val.set(x,v);post()});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g?.go)return;const a=M.findIndex(m=>m.items.some(x=>x.go==g.go));if(a<0)return;t=a;sel=M[a].items.findIndex(x=>x.go==g.go);draw();const r=$('.r.on');scrollTo(0,Math.max(0,r.getBoundingClientRect().top+scrollY-120))});
+addEventListener('resize',()=>{if(!$('#wcam')?.hidden)post()});document.fonts?.ready.then(draw);draw();
+</script><script>WEBP_SIM()</script></body></html>

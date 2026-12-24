@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Bolero 3.3 user manual (PDF, Japanese edition)", "https://hibino-saleshub.com/media/files/_u/manual/file/RIEDEL_Bolero_3_3_manual_202502.pdf", ""]], "items": [
+{"id": "f1", "n": "The light of a slot is steady red", "p": [206], "do": [["Charging failed: it is too cold or too hot", "Let the beltpack or battery reach a normal temperature."]], "k": "laden lukt niet accu temperatuur charging"},
+{"id": "f2", "n": "The light of a slot blinks red", "p": [206], "do": [["The battery is below 20%, and is charging", "Wait."], ["It blinks fast: a fault, the battery can't be charged", "The manual names no fix here."]], "k": "laden lukt niet accu batterij kapot charging"},
+{"id": "f3", "n": "The system light is off", "p": [206], "do": [["There is no power", "Check the power supply."]], "k": "voeding lampje uit no power"}]});

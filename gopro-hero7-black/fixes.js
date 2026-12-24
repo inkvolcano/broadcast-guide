@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HERO7 Black User Manual", "https://static.gopro.com/content/dam/help/hero7-black/manuals/HERO7Black_UM_ENG_REVC.pdf", "revision C, © 2018"]], "items": [
+{"id": "f1", "n": "The camera does not turn on", "p": [44], "do": [["The battery is empty", "Charge the camera."], ["Charging does not help", "Restart the camera."]], "k": "power, dead"},
+{"id": "f2", "n": "The camera does not respond", "p": [37], "do": [["", "Hold the Mode button for 10 seconds. The camera restarts and keeps your settings."]], "k": "freeze, hangs, locked, reset, button"},
+{"id": "f3", "n": "Playback on the computer is choppy", "p": [44], "do": [["The file is usually fine", ""], ["The computer or player can't handle HEVC", "Use the newest GoPro software for your computer."], ["The computer does not meet the requirements for playback", "Check the requirements of the playback software."]], "k": "stutter, slow"},
+{"id": "f4", "n": "You forgot the user name or password of the camera", "p": [44], "do": [["", "Swipe down on the screen and look under Preferences or Connections at the camera or name and password page."]], "k": "wifi, login"},
+{"id": "f5", "n": "Temperature icon / CAMERA IS TOO HOT", "msg": 1, "p": [36], "do": [["The camera is too hot and may turn itself off", "Let it cool down before you use it again."], ["", "Use a lower resolution and frame rate. High settings heat up the camera faster."]], "k": "overheating, turns off"},
+{"id": "f6", "n": "File repair icon", "msg": 1, "p": [37], "do": [["The last recording was damaged", "Wait while the camera repairs the file."]], "k": "corrupt"},
+{"id": "f7", "n": "SD card full", "msg": 1, "p": [37], "do": [["There is no space on the card", "Delete files or use another card."]], "k": "stops recording"}]});

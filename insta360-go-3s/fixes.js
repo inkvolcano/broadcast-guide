@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Insta360 GO 3S User Manual", "https://res.insta360.com/static/d70a8e271d0c8e5a4b14a658777c1e31/GO%203S_UserManual_EN.pdf", "V1.0, June 2024"]], "items": [
+{"id": "f1", "n": "The camera does not connect to the Insta360 app", "p": [30], "do": [["", "In the phone's Wi-Fi settings, choose the camera, enter its password and go back to the app."], ["", "Check that the app has the Network, Bluetooth and Local Network permissions."], ["", "Check that Wi-Fi is on in the camera."], ["", "Put the camera close to the phone."]], "k": "pairing phone wifi verbinding"},
+{"id": "f2", "n": "The firmware update fails", "p": [35], "do": [["", "Put the camera close to the phone."], ["", "Keep the app open on the screen."], ["", "Check that the phone has a stable network."]], "k": "upgrade software bijwerken"},
+{"id": "f3", "n": "Camera light solid yellow", "msg": 1, "p": [28], "do": [["There is not enough storage space", ""]], "k": "led indicator full"},
+{"id": "f4", "n": "Camera light flashes yellow three times", "msg": 1, "p": [28], "do": [["The camera is too hot", ""], ["Repeated every 5 seconds: the battery is low", ""]], "k": "led indicator overheat"},
+{"id": "f5", "n": "The camera and Action Pod do not charge at the same time", "p": [8], "do": [["A USB port of a computer or a power bank gives too little power", "Use a charger."]], "k": "power battery"}]});

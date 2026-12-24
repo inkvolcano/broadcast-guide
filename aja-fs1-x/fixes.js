@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["FS1-X manual (PDF)", "https://www.aja.com/support/item-download/8961/AJA_FS1-X_Manual_v1.1r4.pdf", "version 1.1r4"]], "items": [
+{"id": "f1", "n": "The ALARM light is red", "p": [23], "do": [["A power supply is not connected or has failed, another hardware failure, video formats that do not go together, or no reference signal", "Press STATUS to see which one it is."]], "k": "led indicator"},
+{"id": "f2", "n": "No Ref", "msg": 1, "p": [23], "do": [["Genlock Source is set to \"Reference\", but there is no reference signal", "Check the cable on the reference input."]], "k": "genlock sync black burst alarm"},
+{"id": "f3", "n": "Incompat (video input)", "msg": 1, "p": [23], "do": [["The input format can't be converted to the chosen output format", ""], ["Input and output have frame rates of different families, such as 59.94 and 50", ""]], "k": "format alarm no picture"},
+{"id": "f4", "n": "Incompat (reference)", "msg": 1, "p": [23], "do": [["The reference signal does not fit the output format, for example 50 Hz with an output of 59.94 Hz", ""]], "k": "genlock sync alarm"},
+{"id": "f5", "n": "Alarms about the reference signal", "p": [57], "do": [["The reference signal is not stable or has no proper termination", "Put a 75 ohm terminator on the free loop connector, or on the last device of the chain."]], "k": "genlock sync"},
+{"id": "f6", "n": "A power supply alarm with one power cord", "p": [56], "do": [["The unit has two power supplies and expects both to have power", "Set the power supply alarm to Suppress if you use one cord on purpose."]], "k": "psu led"}]});

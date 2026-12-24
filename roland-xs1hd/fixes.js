@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["XS-1HD Owner’s Manual, second edition", "https://static.roland.com/assets/media/pdf/XS-1HD_eng02_W.pdf", "October 2017"]], "items": [
+{"id": "f1", "n": "There is no picture on an input", "p": [28], "do": [["The source is copy-protected (HDCP)", "Turn \"HDCP\" on in the menu."], ["The cross-point button is not lit: the format is not supported", "Feed video in a supported format. The button lights when the video is valid."]], "k": "no image, no video, black"},
+{"id": "f2", "n": "The picture shows \"snow\" noise", "p": [28], "do": [["The HDMI signal does not come through right", "Connect the HDMI cable again."]], "k": "noise"},
+{"id": "f3", "n": "Colors are wrong", "p": [28], "do": [["The color space of the output and the display don't match", "Change \"COLOR SPACE\" of that output in the menu, or change it on the display."]], "k": "colour"},
+{"id": "f4", "n": "The edges of the picture are cut off", "p": [28], "do": [["The display uses overscan", "Change the settings of the display."]]},
+{"id": "f5", "n": "A still image can't be loaded", "p": [28], "do": [["The format or resolution is not supported", "Use an image the unit supports."], ["The file name is not right", "Use the kind of name and extension the manual gives."]], "k": "photo, picture"},
+{"id": "f6", "n": "There is no or too little sound", "p": [28], "do": [["The volume is turned down, on the unit or on the connected amplifier", "Turn up the inputs, the output and the amplifier."], ["The sound is muted", "Turn muting off."]], "k": "audio"},
+{"id": "f7", "n": "A USB flash drive is not read", "p": [28], "do": [["It was not formatted on this unit", "Format it on the unit. This erases the drive."]], "k": "memory"},
+{"id": "f8", "n": "A monitor on VIDEO OUTPUT 4 shows nothing", "p": [28], "do": [["In switcher mode this output is always 1080p/60 Hz", "Connect a monitor that supports 1920 x 1080/60 Hz."]], "k": "no picture"},
+{"id": "f9", "n": "There is no picture in matrix mode", "p": [28], "do": [["\"XPT Assign\" limits the outputs", "Set it to \"XPT 1\" to \"XPT 4\"."]], "k": "no video"}]});

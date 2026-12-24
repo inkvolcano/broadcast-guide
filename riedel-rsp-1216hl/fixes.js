@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["1200-SmartPanels manual (online)", "https://manuals.riedel.net/en/1200/2.1/rsp-1216hl-smartpanel", "version 2.1, read on 23 December 2026"]], "items": [
+{"id": "f1", "n": "The ring under a knob flashes red", "u": ["Maker's page on this", "https://manuals.riedel.net/en/1200/2.1/status-leds"], "do": [["The speaker or microphone is muted", "Turn the mute off. The red knob is for the speaker, the gray knob for the microphone."]], "k": "geen geluid no sound mute rood knipperen microfoon"},
+{"id": "f2", "n": "The network LED at the back is off", "u": ["Maker's page on this", "https://manuals.riedel.net/en/1200/2.1/status-leds"], "do": [["There is no link", "Check the cable and the switch."]], "k": "netwerk verbinding led offline no connection"}]});

@@ -12,7 +12,7 @@
 .k button:focus-visible,#vf:focus-visible{outline:3px solid #0a6f73;outline-offset:2px}#say{margin:0;min-height:2.8em}
 @media(prefers-color-scheme:dark){body{color:#eef2f2}.k button{background:#22292b;color:#eef2f2}}
 body{background:#26282b;color:#eef2f2;padding-bottom:10px}#say{padding:0 12px}#vf{border-radius:0}.k{padding:0 10px}
-</style></head><body>
+</style></head><body><script src="../panasonic-shared/webpage-text.js"></script><script src="../panasonic-shared/studio-web.js"></script><script>window.WEBP=STUDIO_WEB("hc3900")</script><script src="../panasonic-shared/webpage.js"></script>
 <div id="vf" tabindex="0" aria-label="Viewfinder menu"></div>
 <div class="k"><button data-a="menu">MENU</button><button data-a="up">Turn SELECT up</button><button data-a="down">Turn SELECT down</button><button data-a="press">Press SELECT</button></div>
 <p id="say" aria-live="polite"></p>
@@ -57,4 +57,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),l=e.t
 $('#vf').addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',Enter:'press',Escape:'menu'}[e.key];if(a){e.preventDefault();act(a)}});
 addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
 addEventListener('resize',draw);document.fonts?.ready.then(draw);act('menu');
-</script></body></html>
+</script><script>WEBP_SIM()</script></body></html>

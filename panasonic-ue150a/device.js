@@ -1,4 +1,4 @@
-/* Panasonic AW-UE150A guide. Web page forms: web.js and ../panasonic-ue150/webform.js. Explanations: operating instructions DPQP1621WA (PDF page = printed page). Model: model.js. Menus: menus.js, menu.html and ../panasonic-ue150/sim.js. */
+/* Panasonic AW-UE150A guide. Web page: ../panasonic-ue150/pages.js, with the forms of web.js and ../panasonic-ue150/webform.js. Explanations: operating instructions DPQP1621WA (PDF page = printed page). Model: model.js. Menus: menus.js, menu.html and ../panasonic-ue150/sim.js. */
 {
 const c=(id,n,g,p,what,x={})=>({id,n,g,p,what,...x}),press=(t,a)=>({try:[[t,a]]});
 const CAM=[
@@ -63,7 +63,7 @@ Guide({
  extras:[{id:'remote',n:'Wireless remote'},{id:'bracket',n:'Mount bracket',floor:-4.68}],
  models:[{id:'white',n:'White (W)'},{id:'black',n:'Black (K)'}],
  controls:[...CAM,...REM],
- menus:{frame:'menu.html',title:'Practice remote, camera menu and web page',intro:'The remote works as on page 49: hold MENU for 2 seconds to open the menu, move with the arrows and confirm with the centre button. The screens are laid out as in the manual, and all camera menu settings on the list are in them. The second button above the picture opens a copy of the setup page in the web browser.',tabs:window.UE150_TABS},
+ menus:{frame:'menu.html',title:'Practice remote, camera menu and web page',intro:'The remote works as on page 49: hold MENU for 2 seconds to open the menu, move with the arrows and confirm with the centre button. The screens are laid out as in the manual, and all camera menu settings on the list are in them. The second button above the picture opens a copy of the web page of the camera, with the Live page, all setup pages and Auto Tracking. The third shows how you make the first account.',tabs:window.UE150_TABS},
  tasks:[
   {n:'Set the gain',say:'raise gain, lower gain, less noise, brighter, darker, versterking, ruis',steps:['Press OFF, LOW or HI under GAIN on the remote. LOW and HI add more gain than OFF.','For finer steps, use Gain in the camera menu.','Press AUTO under GAIN to go back to automatic.'],c:['rgain'],go:'br2|0',p:[42]},
   {n:'Open or close the iris by hand',say:'aperture, exposure, brighter, darker, diafragma',steps:['Press IRIS MANU.','Press IRIS + to open the iris, or IRIS – to close it.','Press IRIS AUTO to go back to automatic.'],c:['rmi','rip','rim','rai'],p:[42]},
@@ -75,7 +75,7 @@ Guide({
   {n:'Open the camera menu and change a setting',say:'osd, settings, instellingen, menu openen',steps:['Press the CAMERA 1 to 4 button of your camera.','Hold MENU for about 2 seconds.','Move with the arrows to a menu and press the centre button.','Move to the setting and press the centre button. The value starts to blink.','Change it with the arrows and press the centre button to confirm.','Hold MENU for about 2 seconds to leave the menu.'],c:['rmenu','rpad','rcam'],p:[49]},
   {n:'Limit how far the camera turns',say:'pan limit, tilt limit, limiter, begrenzen',steps:['Press the CAMERA 1 to 4 button of your camera.','Turn the camera to the position that must be the limit.','Tap MENU briefly.','Hold down PRESET and press the arrow for that side for 2 seconds. The tally lamp blinks once when the limit is set.','Do the last two steps again to release it. The tally lamp then blinks twice.'],c:['rmenu','rpreset','rpad'],p:[182]},
   {n:'Put the camera in standby',say:'turn off, power off, sleep, uitzetten',steps:['Press the CAMERA 1 to 4 button of your camera.','Press ⏻/I for about 2 seconds. The status lamp turns orange.'],c:['ron','rcam'],p:[36]}],
- gaps:['The practice web page has the forms for network, streaming, sound, users and maintenance. The pages System, Image adjust, Lens, UHD Crop and Preset position are not repeated, because most of their settings are also in the camera menu. The live screen and the auto tracking page are explained in the list, without a practice copy.',
+ gaps:['The practice web page shows every screen that has a picture in the manual, with the values in that picture. Those are not always the factory settings. Buttons on the Live page only explain themselves, they do not move the 3D camera. The manual shows the product information of another firmware version, with the model name made unreadable.',
   'On the web page, the manual prints two different subnet values for NDI|HX V2 (page 128 and 129).',
   'The manual contradicts itself about the GAIN buttons. Page 27 says LOW is 6 dB and HI is 12 dB. Page 42 says 9 and 18 dB.',
   'The manual gives numbered screens, such as Picture 1/8, but does not say how you go to the next one. The practice menu has separate buttons for that, below the picture. It also does not say which arrow raises a value.',

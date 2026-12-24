@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AV-HSW10 Operating Instructions, DVQP3077UA", "https://pro-av.panasonic.net/manual/pdf/AV-HSW10PJ.EJ_full(DVQP3077UA)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "ALARM ! Fan Stop, Power Stop or High temperature", "msg": 1, "p": [101], "do": [["The fan stopped, the supply voltage dropped, or it is too hot inside", "The menu [13] System > Alarm shows which part it is. OK only removes the message."]], "k": "overheating, alarm"}]});

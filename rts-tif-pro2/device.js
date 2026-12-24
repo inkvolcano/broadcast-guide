@@ -52,7 +52,7 @@ const GAPS=[
  'Many menu screens are not pictured. The practice copy then gives only the name and the choices from the menu tree in the manual, and says so. The names and numbers in the phone book are made up for practice.',
  'The manual calls the RS485 and TTL/RELAY connectors 8-pole, but its tables and the photo show nine pins.',
  'The manual gives 50 kΩ for the analog outputs on page 15 and 50 Ω in the technical data on page 95.',
- 'The PC software (pages 39 to 89) is not in this guide, apart from the settings that belong to a connector on the unit.'];
+ 'In the copy of the PC program, two pages have no picture and are not drawn: POTS Interface : Outside Lines and GPIO: Ember+ Output. For most sliders the manual gives no lowest and highest value, so you type a number there. The window for keypad tones and the ACCEPT state of the main window are only described.'];
 Guide({title:'RTS TIF-PRO2 telephone interface',maker:'RTS',example:'answer a call',
  manual:{url:MAN,name:'TIF-PRO2 Technical Manual',date:'F.01U.401.276 version 01, September 2021',size:'100 pages'},
  sources:[{n:'TIF-PRO2 flyer with a photo of the back',url:FLY}],
@@ -62,5 +62,5 @@ Guide({title:'RTS TIF-PRO2 telephone interface',maker:'RTS',example:'answer a ca
  views:{hero:{n:'Front',az:-24,el:22,d:21},front:{n:'Straight on',az:0,el:0,d:14.5,t:[0,0,5]},keys:{n:'Keys',az:12,el:14,d:8.6,t:[2.9,0,5]},back:{n:'Back',az:180,el:0,d:14.5,t:[0,0,-5]},backt:{n:'Back, from above',az:155,el:24,d:21}},
  groups:[{id:'front',n:'Front panel',zoom:7},{id:'back',n:'Back panel',zoom:7},{id:'case',n:'Case',zoom:14}],
  extras:[{id:'rack',n:'Rack wings'}],controls:CONTROLS,tasks:TASKS,gaps:GAPS,
- menus:{title:'Practice front panel',intro:'Press the keys as on the real unit: answer a call, use the phone book, or walk through the menus.',frame:'menu.html',tabs:TP_TABS},
+ menus:{title:'Practice front panel and PC program',intro:'Press the keys as on the real unit: answer a call, use the phone book, or walk through the menus. The program for a Windows computer is there too, drawn after the pictures in the manual.',frame:'menu.html',tabs:[...TP_TABS,...HSWEB.map(WEBUI.tab)]},
  build(k){TIFPro2Model(k)}});

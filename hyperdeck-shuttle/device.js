@@ -63,8 +63,8 @@ Guide({
  manual:{name:'HyperDeck Shuttle manual (PDF)',url:'https://documents.blackmagicdesign.com/UserManuals/HyperDeckShuttleHDManual.pdf',date:'September 2025',size:'111 MB'},
  sources:[{n:'Maker’s tech specs: sizes, drawings and connectors',url:SHAPE+'/techspecs'},{n:'Maker’s product page: pictures used for the shape of the 3D models',url:SHAPE}],
  models:[
-  {id:'shd',n:'Shuttle HD',over:{floor:-1.21,menus:{title:'Menu on the HDMI output',intro:'The picture below is what comes out of HDMI OUT. Press the buttons, or choose a setting to jump to it.',frame:'menu.html#shd',tabs:hdTabs},views:{front:{n:'Overview',az:-24,el:34,d:13.5,t:[0,-.1,0]},top:{n:'From above',az:0,el:83,d:16.5,t:[0,.3,0]},side:{n:'Side',az:90,el:4,d:15,t:[0,0,0]},back:{n:'Back',az:180,el:-2,d:11,t:[0,-.2,-3]}}}},
-  {id:'s4k',n:'Shuttle 4K Pro',over:{floor:-.93,menus:{title:'Touchscreen',intro:'A working copy of the screen. Tap anything on it, or choose a setting to jump to it. What you do here also shows on the 3D model.',frame:'menu.html#s4k',tabs:dashTabs},views:{front:{n:'Overview',az:-20,el:36,d:17,t:[0,-.1,0]},top:{n:'From above',az:0,el:83,d:17,t:[0,.3,0]},side:{n:'Side',az:90,el:4,d:14,t:[3,0,0]},backl:{n:'Back, power and control',az:180,el:-2,d:8.5,t:[2.3,-.15,-2.3]},backr:{n:'Back, video',az:180,el:-2,d:8.5,t:[-2.3,-.15,-2.3]},under:{n:'Underneath',az:180,el:-62,d:18,t:[0,-.6,0]}}}}],
+  {id:'shd',n:'Shuttle HD',over:{floor:-1.21,menus:{title:'Menu on the HDMI output',intro:'The picture below is what comes out of HDMI OUT. Press the buttons, or choose a setting to jump to it.',frame:'menu.html#shd',tabs:[...hdTabs,...HDSETUP.tabs('shd')]},views:{front:{n:'Overview',az:-24,el:34,d:13.5,t:[0,-.1,0]},top:{n:'From above',az:0,el:83,d:16.5,t:[0,.3,0]},side:{n:'Side',az:90,el:4,d:15,t:[0,0,0]},back:{n:'Back',az:180,el:-2,d:11,t:[0,-.2,-3]}}}},
+  {id:'s4k',n:'Shuttle 4K Pro',over:{floor:-.93,menus:{title:'Touchscreen',intro:'A working copy of the screen. Tap anything on it, or choose a setting to jump to it. What you do here also shows on the 3D model.',frame:'menu.html#s4k',tabs:[...dashTabs,...HDSETUP.tabs('s4k')]},views:{front:{n:'Overview',az:-20,el:36,d:17,t:[0,-.1,0]},top:{n:'From above',az:0,el:83,d:17,t:[0,.3,0]},side:{n:'Side',az:90,el:4,d:14,t:[3,0,0]},backl:{n:'Back, power and control',az:180,el:-2,d:8.5,t:[2.3,-.15,-2.3]},backr:{n:'Back, video',az:180,el:-2,d:8.5,t:[-2.3,-.15,-2.3]},under:{n:'Underneath',az:180,el:-62,d:18,t:[0,-.6,0]}}}}],
  groups:[{id:'transport',n:'Record and play'},{id:'search',n:'Search dial'},{id:'menu',n:'Menu buttons and lights'},{id:'screen',n:'Screen and speaker'},{id:'media',n:'Cards and drives'},{id:'video',n:'Back: video and sound'},{id:'sync',n:'Back: sync and timecode'},{id:'power',n:'Back: power, network and control'}],
  start:{n:'Tap any control',what:'Drag to turn the recorder. Tap a button, slot or connector to read what it does. Many buttons can also be pressed: the screen and lights react.'},
  controls,build,
@@ -79,7 +79,7 @@ Guide({
   {t:'The manual does not show the windows for the camera choice, the server password and the white balance calibration. Those are left out.',m:K4},
   'Where the manual does not list every choice of a setting, the working menu has only the ones it shows.',
   'Clips, pictures, meter levels, times left and the teleprompter script are sample content.',
-  'The recorder can also be set up from a computer with HyperDeck Setup, through a web page and by network commands. Those are not covered here yet.'
+  'The setup program and the web page are drawn after the pictures in the manual, which mix the Shuttle HD and the 4K Pro. The windows for a signing request and for deleting a file are described but not pictured, so they are left out. Network commands are not covered here.'
  ]
 });
 }

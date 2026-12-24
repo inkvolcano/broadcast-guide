@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["UDC-4K manual (PDF)", "https://www.aja.com/support/item-download/10341/AJA_UDC-4K_Manual_v1.4r1.pdf", "version 1.4r1"]], "items": [
+{"id": "f1", "n": "The update failed or the software is damaged", "p": [31], "do": [["", "Hold ENTER on the front for five seconds right as you turn the unit on. The display shows AJA SAFEBOOT."], ["", "Then install the firmware again with AJA Mini-Config, and turn the power off and on."]], "k": "firmware no picture brick"}]});

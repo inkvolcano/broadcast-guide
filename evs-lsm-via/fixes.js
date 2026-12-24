@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LSM-VIA User Manual (EVS)", "https://download.evs.com/product-version/f5f76dc1-9b7a-f111-b337-000d3abb0518", "version 1.12, July 2026"]], "items": [
+{"id": "f1", "n": "Server XX disconnected from XNet", "msg": 1, "p": [343], "do": [["The server is gone from the XNet network, but still on the PC network", "The picture stays, but you can't choose its recorder channels. Check the server's XNet connection."]], "k": "verbinding xnet netwerk server"},
+{"id": "f2", "n": "Source not available", "msg": 1, "p": [343, 344], "do": [["The server is gone from the PC network", "Check its network connection."], ["There is a problem with the stream", ""]], "k": "geen beeld no picture server verbinding"},
+{"id": "f3", "n": "Image not available or outside record train", "msg": 1, "p": [344], "do": [["You browse to a moment that is no longer there", "Choose a moment within the recording."]], "k": "geen beeld no picture"}]});

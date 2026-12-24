@@ -1,0 +1,23 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Ki Pro Ultra 12G manual (PDF)", "https://www.aja.com/support/item-download/10107/AJA_Ki_Pro_Ultra_12G_Manual_v2.7r3.pdf", "version 2.7r3, 19 November 2025"]], "items": [
+{"id": "f1", "n": "Warning: Loss of Video Event", "msg": 1, "p": [33], "do": [["The signal was lost or changed while recording. The recording stops, unless the Loss of Video menu setting says to continue", ""]]},
+{"id": "f2", "n": "Warning: No Video Input", "msg": 1, "p": [33], "do": [["There may be no video at the input. Nothing is recorded", ""]]},
+{"id": "f3", "n": "Warning: Input Error", "msg": 1, "p": [33], "do": [["The format or frame rate coming in is not supported, or one link of a dual or quad link signal is missing. Nothing is recorded", ""]]},
+{"id": "f4", "n": "Warning: Dropped Frames", "msg": 1, "p": [33], "do": [["The media can't keep up with the data rate. A recording stops", "Back up your recordings and format the media. For playback, try again."]]},
+{"id": "f5", "n": "Warning: Media Low", "msg": 1, "p": [33], "do": [["The media has 15% left. At 10%, \"Warning: Media Full\" appears", "Change the media before it reaches 10%."]]},
+{"id": "f6", "n": "Warning: Media in Use", "msg": 1, "p": [33], "do": [["Another operation is still using the media", "Wait until it is done and try again, or press STOP."]]},
+{"id": "f7", "n": "Warning: Media Not Present", "msg": 1, "p": [34], "do": [["The SLOT button was pressed, but the media has been taken out", ""]]},
+{"id": "f8", "n": "Warning: Media Unformatted", "msg": 1, "p": [34], "do": [["The file system on the SSD is not recognized, or it was never formatted", ""]]},
+{"id": "f9", "n": "Warning: Storage Removed", "msg": 1, "p": [34], "do": [["The media was taken out without pressing SLOT first. Clips may show as \"N/A\" and recording may not work", "Mount the media on an Apple computer with macOS, eject it and put it back. If it still does not read properly, format it."]]},
+{"id": "f10", "n": "Warning: Please Reboot", "msg": 1, "p": [34], "do": [["The media was taken out without the SLOT button and the unit can't go on", "Reboot the unit."]]},
+{"id": "f11", "n": "Warning: Backup and Reformat", "msg": 1, "p": [34], "do": [["The media can't be mounted well. It may be read-only: clips show \"N/A\" or \"Loading\", or recording does nothing", "Copy the media to another drive, then format it."]]},
+{"id": "f12", "n": "Warning: Rollover Not Empty", "msg": 1, "p": [34], "do": [["The rollover media still holds recordings", "Use empty media for rollover."]]},
+{"id": "f13", "n": "Warning: Rollover Media Unformatted", "msg": 1, "p": [34], "do": [["The rollover media is not formatted or not recognized", ""]]},
+{"id": "f14", "n": "Warning: Name in Use", "msg": 1, "p": [34], "do": [["The clip name is already on the media. This happens after take 999", "Delete the clip or choose a new name."]]},
+{"id": "f15", "n": "Warning: No Clip Name", "msg": 1, "p": [34], "do": [["Group mode uses a custom clip name that does not exist", ""]]},
+{"id": "f16", "n": "Warning: Genlock Missing", "msg": 1, "p": [34], "do": [["6.1 Genlock is set to \"Input\" or \"Ref In\", but no genlock is found there", ""]]},
+{"id": "f17", "n": "Warning: 2 Channel Format", "msg": 1, "p": [34], "do": [["2.3 Audio Channels is eight, but the audio input has only two channels", ""]]},
+{"id": "f18", "n": "Warning: Invalid Selection", "msg": 1, "p": [34], "do": [["The menu settings for input, record type, encode type or captions do not go together", ""]]},
+{"id": "f19", "n": "Warning: Media does not support A/V format", "msg": 1, "p": [34], "do": [["The media can't keep up with the format, frame rate and number of audio channels that are set", ""]]},
+{"id": "f20", "n": "Warning: Rollover media does not support A/V format", "msg": 1, "p": [34], "do": [["The rollover media can't keep up with the current settings. If you change them after the media was scanned, the unit may only notice at rollover, and the recording stops", ""]]},
+{"id": "f21", "n": "Warning: Interval Record Enabled", "msg": 1, "p": [34], "do": [["Interval Record is switched on. This is only a reminder", ""]]}]});

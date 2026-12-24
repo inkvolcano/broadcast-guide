@@ -468,9 +468,10 @@ Guide({title:"Canon EOS C700 series",maker:"Canon",example:"film in slow motion"
  }
 ],
  controls:window.C7_CONTROLS,
- menus:{frame:"menu.html",title:"Practice display and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons around the display like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.",
+ menus:{frame:"menu.html",title:"Practice display and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons around the display like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.",
   tabs:window.C7_MENUS.map(t=>({...t,items:t.items.map(x=>({...x,opts:x.dyn=="fn"?"one of the assignable functions on pages 128 and 129":x.opts}))}))},
  gaps:[
+  "Browser Remote (manual p. 171 to 181): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.",
  "The outside follows the drawings (p. 13-19) and sizes (p. 242-243) in the manual and Canon’s product photos. Judged by eye: the exact sizes of the handle, microphone holder and clamp base, the inside of the module bay and card slots, the pins of the round connectors and the depth behind the covers.",
  "One guide for five models. The C700 and C700 FF have the EF mount. The C700 PL, C700 GS PL and C700 FF PL have the PL mount. The rest of the body is drawn once for all five.",
  "Not in 3D: the optional viewfinder EVF-V70, remote operation unit OU-700, remote controller RC-V100, shoulder grip SG-1, shoulder support SU-15, transmitters WFT-E6 and WFT-E8, GPS receiver GP-E1, mount adapters MO-4E and MO-4P and recorder CDX-36150.",

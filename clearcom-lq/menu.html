@@ -18,7 +18,7 @@ button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border:0;bo
 </style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev"><div id="scr"><canvas width="768" height="396" role="img"></canvas><div id="txt" hidden></div></div><div id="kp"></div></div>
 <div id="bt"><button data-a="menu3">Hold middle key 3 s</button><button data-a="all4">All four arrows</button><button data-a="psu"></button></div>
 <div id="say" aria-live="polite"></div><ul id="ls"></ul><small id="src"></small></div>
-<script src="screen.js"></script><script src="menus.js"></script>
+<script src="web.js"></script><script src="ccm.js"></script><script src="screen.js"></script><script src="menus.js"></script>
 <script>
 const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
 const M=LQN[location.hash.slice(1)]?location.hash.slice(1):'lq2w2',TREE=LQMENU(M),R=M[0]=='r';

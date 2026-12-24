@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Blackmagic URSA manual (PDF)", "https://documents.blackmagicdesign.com/UserManuals/BlackmagicURSAManual.pdf", "Blackmagic Design, August 2019"]], "items": [
+{"id": "f1", "n": "The red record icon flashes, or a \"!\" flashes in the URSA Viewfinder", "msg": 1, "p": [13, 34, 39], "do": [["The camera drops frames: the CFast card is too slow", "Check that the card is on the list of recommended media for your codec and frame size."], ["With CinemaDNG RAW", "Turn on dual card mode."]], "k": "dropped frames"}]});

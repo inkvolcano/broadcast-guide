@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC DT-3D24G1 instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LCT2655-001A-H.pdf", "36 pages, LCT2655-001A-H"]], "items": [
+{"id": "f1", "n": "There is power but no picture", "p": [30], "do": [["The wrong input is chosen", "Choose the right input."], ["The cable is loose", "Connect it firmly."], ["The source is off or its output is set wrongly", "Check the source."], ["The monitor does not support the signal", "Check the list of formats in the manual."]], "k": "black screen"},
+{"id": "f2", "n": "There is no sound", "p": [30], "do": [["The volume is down", "Turn it up."], ["The sound is muted", "Turn muting off."], ["The cable is loose, or the source is off", "Check both."]], "k": "no audio"},
+{"id": "f3", "n": "Out of range", "msg": 1, "p": [30], "do": [["The monitor does not support this signal", "Check the list of formats in the manual."]], "k": "no picture"},
+{"id": "f4", "n": "No Sync", "msg": 1, "p": [30], "do": [["The wrong input is chosen or the cable is loose", "Check both."], ["The source sends no picture", "Turn it on and check its output."]], "k": "no picture, no signal"},
+{"id": "f5", "n": "The colors are wrong or missing", "p": [30], "do": [["The picture settings were changed", "Reset the picture adjustments."], ["COLOR OFF or SCREENS CHECK is on", "Turn it off."], ["The white balance is wrong", "Adjust or reset it."]], "k": "black and white"},
+{"id": "f6", "n": "The picture is blurred or unnatural", "p": [30], "do": [["The contrast or brightness is off", "Adjust it."]]},
+{"id": "f7", "n": "The picture has the wrong position or size", "p": [30], "do": [["The aspect or 1:1 setting is not right", "Check it."], ["", "Adjust the size and position in the menu. Some signals can't fill the screen."]]},
+{"id": "f8", "n": "The buttons on the monitor do not work", "p": [30], "do": [["\"Control Lock\" is on", "Set it to \"Off\"."], ["External control, such as MAKE, controls the monitor", "Turn external control off."]], "k": "locked"},
+{"id": "f9", "n": "Some items are missing in the menu", "p": [30], "do": [["They do not apply to this input or signal", "Change the input or signal."]]}]});

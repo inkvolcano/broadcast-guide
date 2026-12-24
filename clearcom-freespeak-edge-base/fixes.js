@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: FreeSpeak Edge Base Station user guide, version 4.1 (PDF)", "https://www.clearcom.com/downloadcenter/manuals/FreeSpeakEdge_Base_v4.1/FreeSpeak_Edge_Base_UserGuide-PUB-00113-21H.pdf", "PUB-00113-21H"]], "items": [
+{"id": "f1", "n": "Error on the Status page: the wireless regions do not match", "msg": 1, "p": [64], "do": [["The region in the CCM differs from that of the transceiver", "Set it in Hardware, Host, Wireless, Wireless Region."]], "k": "no connection beltpack"}]});

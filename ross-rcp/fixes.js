@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["RCP-ME User Guide (PDF)", "https://documentation.rossvideo.com/files/Manuals/Routers/RCP/RCP-ME%20User%20Guide%282201DR-200%29.pdf", "2201DR-200-06, v6 rev 2, 28 August 2024"]], "items": [
+{"id": "f1", "n": "A menu on the panel has no way back", "p": [84], "do": [["No return loop was set up for that menu", "Go back to the Home menu with DashBoard."]], "k": "stuck"},
+{"id": "f2", "n": "The RCP-ME does not respond to DashBoard", "p": [84], "do": [["The information stored in the panel is damaged", "Reset the RCP-ME."], ["", "Send the default configuration file to it."], ["", "Load the factory defaults with DashBoard."]], "k": "hangs offline"},
+{"id": "f3", "n": "The RCP-ME does not switch correctly", "p": [84], "do": [["The NK Series devices are not set up for working with or without virtual routing", "Set virtual routing on or off for them in DashBoard."]], "k": "routing wrong source"},
+{"id": "f4", "n": "PROT BRKWY ERR", "msg": 1, "p": [84], "do": [["You pressed Protect, but at least one crosspoint in the breakaway does not exist", "Find the level that causes it. Connect the equipment so that the crosspoint works, or remove the level from the breakaway."]], "k": "protect"},
+{"id": "f5", "n": "The upgrade fails", "p": [85], "do": [["", "Check the network settings, the network cable, and that the file is the right one for this panel."]], "k": "firmware update"}]});

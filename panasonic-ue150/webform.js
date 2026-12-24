@@ -1,7 +1,8 @@
 /* Practice copy of the camera's web setup forms, shared by the AW-UE150 and AW-UE150A guides. The data is web.js in each guide.
+   The forms show inside the web page of pages.js (../panasonic-shared/webpage.js puts this block on its pages with slot:'menu name' and calls window.__web).
    A form: { id, nav: page of the setup menu, t: title bar, p: manual page, set: 0 = no Set button, x(api) = reason why the form cannot be used, rows }
    A row: { n: name, y: 'r' choice buttons | 's' list | 't' text box | 'k' box you type a name or password in, kept empty here | 'b' buttons | 'h' heading | 'v' text,
-            o: options (list or function), d: value from the factory, w: explanation, p, rg: range beside the box, sub: indent, if: [name, values...] = only works when } */
+            o: options (list or function), d: value from the factory, w: explanation, p, rg: range beside the box, sub: indent, win: page of pages.js that button number j opens, if: [name, values...] = only works when } */
 {
 const X=window.UE150_WEB,esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const tx=v=>Array.isArray(v)?v.join(', '):v,fac=r=>r.fac||(r.y=='r'||r.y=='s'?`Factory setting: ${typeof r.d=='function'?'depends on the frequency':r.d}.`:r.y=='t'&&r.d?`Factory setting: ${r.d}.`:'');
@@ -30,17 +31,14 @@ const el=document.querySelector('#web');if(el){
   return`<input data-w="${id}" ${L} value="${esc(r.y=='k'?'':v)}"${r.y=='k'?' readonly':''}${D} autocomplete="off" spellcheck="false">${r.rg?`<i>${r.rg}</i>`:''}`};
  const F1=f=>{const no=f.x?.(api());return`<section id="f-${f.id}"><h2>${esc(f.t)} <a data-p="${f.p}">p. ${f.p}</a></h2>${no?`<p class="no">${esc(no)}</p>`:''}${f.rows.map((r,i)=>`<div class="r${r.sub?' sub'+(r.sub>1?2:''):''}${sel==f.id+'|'+i?' on':''}" data-r="${f.id}|${i}"><button class="nm" data-s="${f.id}|${i}">${esc(r.n)}</button><div class="vl">${box(f,r,i)}</div></div>${sel==f.id+'|'+i?say():''}`).join('')}${f.set===0?'':`<div class="r"><span></span><div class="vl"><button data-set="${f.id}"${no?' disabled':''}>Set</button></div></div>${sel=='set:'+f.id?say():''}`}</section>`};
  const say=()=>`<p class="wi" role="status">${esc(info())}</p>`,info=()=>{if(msg)return msg;const[id,i]=sel.split('|'),f=form(id),r=f.rows[i];return(r.w||'')+(on(f,r)?'':cond(r))+(r.y=='k'?' In this copy the box stays empty.':'')};
- function draw(){if(at(nav).every(f=>f.id!=one))one=at(nav)[0].id;el.innerHTML=`<p class="wn">${X.note}</p><nav aria-label="Setup menu">${X.menu.map(([g,L])=>`<div><span>${g}</span>${L.map(n=>`<button data-n="${n}" aria-pressed="${n==nav}"${names.includes(n)?'':' disabled'}>${n}</button>`).join('')}</div>`).join('')}</nav>${many()?`<div class="fm" role="group" aria-label="Forms on this page">${at(nav).map(f=>`<button data-f="${f.id}" aria-pressed="${f.id==one}">${esc(f.t)}</button>`).join('')}</div>`:''}<p class="wn">Tap a name to read what it does.</p>${at(nav).filter(f=>!many()||f.id==one).map(F1).join('')}`;post()}
+ function draw(){if(at(nav).every(f=>f.id!=one))one=at(nav)[0].id;el.innerHTML=`${many()?`<div class="fm" role="group" aria-label="Forms on this page">${at(nav).map(f=>`<button data-f="${f.id}" aria-pressed="${f.id==one}">${esc(f.t)}</button>`).join('')}</div>`:''}${at(nav).filter(f=>!many()||f.id==one).map(F1).join('')}`;post()}
  const post=()=>parent.postMessage({sim:{h:document.documentElement.offsetHeight+4}},'*');
- const show=w=>{el.hidden=!w;document.querySelector('#rem').hidden=w;document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v=='web')==w));post()};
  const keep=(fn)=>{const y=scrollY,a=document.activeElement?.dataset||{},k=['w','s','x','set','n','f'].find(q=>a[q]!=null),v=k&&a[k],rv=document.activeElement?.value;fn();if(k)[...el.querySelectorAll(`[data-${k}]`)].find(e=>e.dataset[k]==v&&(e.type!='radio'||e.value==rv))?.focus({preventScroll:true});scrollTo(0,y)};
- document.querySelector('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v=='web')});
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;msg='';
-  if(d.n){nav=d.n;sel=null}else if(d.f){one=d.f;sel=null}else if(d.s)sel=d.s;else if(d.set){const f=form(d.set);sel='set:'+d.set;msg=f.done?.(api())||`${f.t}: Set confirms these settings.`}
-  else if(d.x){const[id,i,j]=d.x.split('|'),r=form(id).rows[i];sel=id+'|'+i;msg=r.do?.[j]||r.w}else return;keep(draw)});
+  if(d.f){one=d.f;sel=null}else if(d.s)sel=d.s;else if(d.set){const f=form(d.set);sel='set:'+d.set;msg=f.done?.(api())||`${f.t}: Set confirms these settings.`}
+  else if(d.x){const[id,i,j]=d.x.split('|'),r=form(id).rows[i];if(r.win?.[j])return __webp.go(r.win[j]);sel=id+'|'+i;msg=r.do?.[j]||r.w}else return;keep(draw)});
  el.addEventListener('change',e=>{const w=e.target.dataset.w;if(!w)return;const[id,i]=w.split('|'),r=form(id).rows[i];let v=e.target.value;msg='';
   if(r.y=='t'){const m=/^\((\d+) ?- ?(\d+)\)$/.exec(r.rg||'');if(m&&!(/^\d+$/.test(v)&&+v>=+m[1]&&+v<=+m[2])){msg=`${r.n} must be a number from ${m[1]} to ${m[2]}.`;v=get(id,r.n)}else if(r.even&&(v%2||v=='10670')){msg='Only even numbers are allowed, and not 10670.';v=get(id,r.n)}else if(r.busy&&X.busy(+v,r)&&v!=String(def(r))){msg='The camera uses this port number itself, so it cannot be set.';v=get(id,r.n)}}
   val[id+'/'+r.n]=v;sel=w;keep(draw)});
- addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;const q=g.go?.split('|');if(q?.[0]!='web')return show(false);const f=form(q[1]);nav=f.nav;one=f.id;sel=q[1]+'|'+q[2];msg='';show(true);draw()});
- draw();show(false);window.__web={get,form,draw,go:(n,f)=>{nav=n;one=f||null;sel=null;draw()},post}
+ window.__web={el,X,get,form,draw,page:n=>{if(n!=nav){nav=n;one=null;sel=null;msg=''}draw()},pick:(id,i)=>{const f=form(id);nav=f.nav;one=id;sel=id+'|'+i;msg='';draw()},go:(n,f)=>{nav=n;one=f||null;sel=null;draw()},post};draw()
 }}

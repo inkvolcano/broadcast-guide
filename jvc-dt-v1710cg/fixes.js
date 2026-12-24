@@ -1,0 +1,12 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC DT-V1710CG instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LCT2014-001A-EN.pdf", "28 pages, 2006"]], "items": [
+{"id": "f1", "n": "The monitor does not turn on", "p": [23], "do": [["The plug is loose", "Push it in firmly."], ["The main power switch is off", "Turn it on."]], "k": "no power, dead"},
+{"id": "f2", "n": "There is power but no picture", "p": [23], "do": [["The wrong input is chosen", "Choose the right input."], ["The cable is loose", "Connect it firmly."], ["The source is off or its output is set wrongly", "Check the source."], ["The monitor does not support the signal", "Check the list of formats in the manual."]], "k": "black screen"},
+{"id": "f3", "n": "There is no sound", "p": [23], "do": [["The volume is down", "Turn it up."], ["The cable is loose, or the source is off", "Check both."]], "k": "no audio"},
+{"id": "f4", "n": "The colors are wrong or missing", "p": [23], "do": [["The picture settings were changed", "Reset the picture adjustments."], ["COLOR OFF or SCREENS CHECK is on", "Turn it off."], ["The white balance is wrong", "Adjust or reset it."]], "k": "black and white"},
+{"id": "f5", "n": "The picture is blurred or unnatural", "p": [23], "do": [["The contrast or brightness is off", "Adjust it."]]},
+{"id": "f6", "n": "The buttons on the monitor do not work", "p": [24], "do": [["\"Control Lock\" is on", "Set it to \"Off\"."], ["External control, such as MAKE, controls the monitor", "Turn external control off."]], "k": "locked"},
+{"id": "f7", "n": "Some items are missing in the menu", "p": [24], "do": [["They do not apply to this input or signal", "Change the input or signal."]]},
+{"id": "f8", "n": "The screen goes blank and input lamps flash", "p": [23], "do": [["The monitor found a fault itself", "Note which lamps flash, turn the monitor off and give that to your dealer."], ["You turned it on again too soon", "Turn it off and wait at least 10 seconds."]], "k": "blinking"},
+{"id": "f9", "n": "The picture shakes", "p": [23], "do": [["A motor, transformer or other magnetic field is near", "Move the monitor away, or use another outlet."]], "k": "flicker"},
+{"id": "f10", "n": "Patches with wrong colors", "p": [23], "do": [["A speaker or magnet is near, or the monitor was moved while it was on", "Move the device away and press DEGAUSS. Wait 30 minutes between presses."]]}]});

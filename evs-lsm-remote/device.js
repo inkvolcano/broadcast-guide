@@ -54,7 +54,7 @@ Guide({
   {n:'Lock or unlock the remote',say:'keys do not work, block keys, vergrendelen',steps:['Press CLEAR, then MENU within 2 seconds.','Press ENTER to lock. Only this remote is locked.','To unlock, press CLEAR, then MENU within 2 seconds.'],c:['clear','menu','enter'],go:'lock',p:[11]},
   {n:'Restart the server from the remote',say:'reboot, crash, frozen, herstarten',steps:['Only if it is needed: up to one minute of recording that is not in a clip can be lost.','Press PLAY, Last Cue and Mark, one after the other. RECORD blinks green and Page blinks red.','Press Page to restart, or RECORD to stop.'],c:['play','lastcue','mark','prvctl','record'],p:[22]}
  ],
- menus:{title:'Display',frame:'menu.html',intro:'The display and the keys that change it. Choose a screen from the list, or press the keys as on the real remote. The display on the 3D model changes with it.',tabs:[
+ menus:{title:'Display and monitor',frame:'menu.html',intro:'The display and the keys that change it. The second button at the top shows the screens on the monitor of the server. Choose a screen from the list, or press the keys as on the real remote. The display on the 3D model changes with it.',tabs:[
   {n:'Modes',p:[12,24],items:[
    {n:'Main menu',go:'main',at:'SHIFT + MENU',what:'Choose how you work, and reach the setup menus.',p:[12,14],k:'start home'},
    {n:'PGM+PRV mode',go:'prv',at:'main menu, A',what:'One program output with a preview. You can chain cameras with a mix, a wipe or a cut.',warn:'Needs at least two playback channels.',p:[24,25],k:'program preview'},
@@ -103,11 +103,12 @@ Guide({
    {n:'Work with another server',go:'netmain',what:'The display shows the name of the server. The number behind a clip, such as /04, is its server.',p:[189,190],k:'remote clip'},
    {n:'Goto TC',go:'goto',at:'SHIFT + Goto TC',what:'Type a timecode to jump to.',p:[19,20],k:'timecode jump'},
    {n:'Lock the remote',go:'lock',at:'CLEAR, then MENU',what:'Protects this remote against accidental presses. All other keys light red and only beep.',p:11,k:'unlock protect'},
-   {n:'Setup menus on the remote',at:'main menu: SHIFT + D, or F0 for the technical part',what:'An F key chooses a setting, the jog dial changes it and ENTER confirms. F10 and F9 go to the next and previous page, SHIFT + F key to another section, and MENU leaves.',warn:'EVS does not show these screens, so they are not drawn here.',p:['C225','C226','C227'],k:'settings configuration options'}]}
+   {n:'Setup menus on the remote',at:'main menu: SHIFT + D, or F0 for the technical part',what:'An F key chooses a setting, the jog dial changes it and ENTER confirms. F10 and F9 go to the next and previous page, SHIFT + F key to another section, and MENU leaves.',warn:'EVS does not show these screens, so they are not drawn here.',p:['C225','C226','C227'],k:'settings configuration options'}]},
+  ...EVSVGA.tabs('lsm')
  ]},
  gaps:['The back of the remote. The manuals only say that it uses RS422; they show no connectors or power supply.',
   'The setup screens on the remote. EVS lists the settings in the XT-VIA configuration manual, but shows no picture of them on this display.',
-  'The keyboard and monitor screens for clips, playlists and keywords (the VGA part of the manual) are not in this guide.',
+  'The monitor screens show one page of the example system in the manual. Other pages, the question windows for a new name or a clip number, and the second page of keywords have no picture.',
   'Hypermotion cameras differ from model to model. The manual has a section for each camera (pages 215 to 226); this guide shows only what they share.',
   'The display while a timeline plays. The manual describes it, but shows no picture of it on the remote.',
   'Some displays differ a little from page to page in the manual, for example which boxes are filled. The practice copy names the page it follows.'],

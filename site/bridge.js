@@ -1,5 +1,5 @@
 /* Runs inside every guide when it is shown in the site. The build adds it after kit.js and ask.js; guides never load it themselves.
-   Address of the frame: index.html#~<model>~<target>~<light or dark>. A target is a control id, menu:<tab>|<item>, task:<name> or quirk:<id>. */
+   Address of the frame: index.html#~<model>~<target>~<light or dark>. A target is a control id, menu:<tab>|<item>, task:<name>, quirk:<id> or fix:<id>. */
 (()=>{
 const kitGuide=window.Guide,[,model,target,shade]=decodeURIComponent(location.hash).split('~'),tell=m=>parent!==window&&parent.postMessage({site:m},'*'),$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');let first=true,D=null,rows=[];
 document.documentElement.classList.add('in-site');if(shade)document.documentElement.dataset.theme=shade;
@@ -19,6 +19,7 @@ window.Guide=async(d,want)=>{
 };
 function open(t){
  if(t.startsWith('task:'))return task(rows.find(r=>r.id==t));
+ if(t.startsWith('fix:'))return window.FIX?.open(t.slice(4));
  if(t.startsWith('quirk:')){let n=0;const go=()=>{const e=document.getElementById('quirk-'+t.slice(6));if(e)e.scrollIntoView({block:'start'});else if(n++<20)setTimeout(go,150)};return go()}
  if(!t.startsWith('menu:')){[...document.querySelectorAll('.list [data-id]')].find(b=>b.dataset.id==t)?.click();return}
  const [tab,item]=t.slice(5).split('|');[...document.querySelectorAll('[data-tab]')].find(b=>b.textContent==tab)?.click();
@@ -35,8 +36,9 @@ function search(){
  const plain=q.oninput;q.oninput=()=>q.value.trim()?look(q.value):(plain?.call(q),start());
  const T=rows.filter(r=>r.kind=='task').map(r=>r.n);hints=[...T,...STARTERS.filter(s=>(ASK.rank(s,rows)[0]?.s||0)>=5.4)].slice(0,T.length>5?8:5);start()}
 function start(){const c=$('#card');if(!c||c.querySelector('.pg,.res,.how')||!hints.length)return;c.insertAdjacentHTML('beforeend',`<div class="how"><b>Say what you want to do</b><div class="try">${hints.map(h=>`<button data-ask="${esc(h)}">${esc(h)}</button>`).join('')}</div></div>`)}
-function look(text){const r=ASK.read(text),l=ASK.best(r,rows,r.plain?40:12);
- $('#card').innerHTML=l.length?`${r.title?`<h3>${esc(r.title)}</h3>`:''}<div class="res">${l.map(({row:x,tip})=>`<button ${x.kind=='menu'?`data-item="${x.item}"`:x.kind=='part'?`data-id="${esc(x.id)}"`:`data-open="${esc(x.id)}"`}><b>${esc(x.n)}</b><small>${esc(x.g)}</small>${tip&&x.kind!='quirk'?esc(tip):`<span>${esc(x.what)}</span>`}</button>`).join('')}</div>`:'<p>Nothing found. Try other words, or the word printed on the device.</p>'}
+function look(text){const r=ASK.read(text),l=ASK.best(r,rows,r.plain?40:12),fx=window.FIX&&window.__fixes?FIX.find(text,FIX.mine()).filter(y=>y.s>=3.5).slice(0,4):[];
+ /* the maker's own fix for a problem comes first */
+ $('#card').innerHTML=l.length||fx.length?`${fx.length?`<div class="res">${fx.map(({x})=>`<button data-open="fix:${esc(x.id)}"><b>${esc(x.n)}</b><small>Problem solver</small><span>${esc(x.do[0].filter(Boolean).join(': '))}</span></button>`).join('')}</div>`:''}${l.length?`${r.title?`<h3>${esc(r.title)}</h3>`:''}<div class="res">${l.map(({row:x,tip})=>`<button ${x.kind=='menu'?`data-item="${x.item}"`:x.kind=='part'?`data-id="${esc(x.id)}"`:`data-open="${esc(x.id)}"`}><b>${esc(x.n)}</b><small>${esc(x.g)}</small>${tip&&x.kind!='quirk'?esc(tip):`<span>${esc(x.what)}</span>`}</button>`).join('')}</div>`:''}`:'<p>Nothing found. Try other words, or the word printed on the device.</p>'}
 const url=p=>D.manual.page?D.manual.page(p):D.manual.url+'#page='+(p+(D.manual.offset||0));
 function task(r){if(!r)return;const t=r.src,c=[].concat(t.c||[]).map(i=>rows.find(x=>x.id==i)).filter(Boolean),m=t.go&&rows.find(x=>x.kind=='menu'&&(D.menus?.tabs||[]).some(b=>b.items.some(i=>i.go==t.go&&i.n==x.n&&x.id=='menu:'+b.n+'|'+i.n)));
  const man=(D.models||[]).find(x=>x.id==now())?.over?.manual;const u=p=>man?(man.page?man.page(p):man.url+'#page='+(p+(man.offset||0))):url(p);

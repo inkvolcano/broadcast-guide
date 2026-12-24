@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["MulticamLSM Operation Manual (EVS)", "https://download.evs.com/documentation/1ad77e32-a03c-f011-a5f1-000d3a43f535", "release 21.3, June 2026"]], "items": [
+{"id": "f1", "n": "Clip creation failed, Server full", "msg": 1, "p": [77], "do": [["The server holds its maximum number of clips (5,400 in the manual's example)", "Delete clips you no longer need. !CLP in the on-screen display warns you when the limit is close."]], "k": "vol clip maken lukt niet cannot create clip full"}]});

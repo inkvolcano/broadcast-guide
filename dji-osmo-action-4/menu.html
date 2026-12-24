@@ -48,4 +48,4 @@ let s0=null,sw=0;$('#s').addEventListener('pointerdown',e=>s0=[e.clientX,e.clien
 addEventListener('click',e=>{if(Date.now()-sw<350&&$('#s').contains(e.target)){e.stopPropagation();e.preventDefault()}},true);
 addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.go){st.power=true;by[g.go]?item(g.go):go(g.go)}else go(g.act);ui()});
 new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(ui);ui();
-</script></body></html>
+</script><script src="../webui-shared/phone.js"></script><script src="../webui-shared/dji-mimo.js"></script><script>PHONE.mount(MIMO('action-4'))</script></body></html>

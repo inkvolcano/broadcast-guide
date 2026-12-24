@@ -1,0 +1,17 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["VR-50HD MK II Reference Manual, Version 2.0 and later", "https://static.roland.com/assets/media/pdf/VR-50HD-MK2_reference_eng02_W.pdf", ""]], "items": [
+{"id": "f1", "n": "There is no picture on an input", "p": [63], "do": [["The source is copy-protected (HDCP)", "Turn \"HDCP\" on in the menu."]], "k": "no image, no video, black"},
+{"id": "f2", "n": "Video from a computer flickers or tears", "p": [63], "do": [["Fast moving video from a computer can go out of sync. This is called \"tearing\"", "This is not a fault."]], "k": "laptop, distorted, skewed"},
+{"id": "f3", "n": "There is no picture on the output", "p": [63], "do": [["The [OUTPUT FADE] button is lit", "Press it so that it goes dark."], ["The display does not support copy protection (HDCP)", "Connect a display that supports HDCP."]], "k": "no image, no video, black"},
+{"id": "f4", "n": "SDI OUT gives no picture", "p": [63], "do": [["\"HDCP\" is on. Then video only goes to HDMI", "If your source is not copy-protected, turn \"HDCP\" off."]], "k": "no image, no video"},
+{"id": "f5", "n": "The picture shows \"snow\" noise", "p": [63], "do": [["The HDMI signal does not come through right", "Connect the HDMI cable again."]], "k": "noise"},
+{"id": "f6", "n": "Colors are wrong", "p": [63], "do": [["The color space of the output and the display don't match", "Change \"COLOR SPACE\" of that output in the menu, or change it on the display."]], "k": "colour"},
+{"id": "f7", "n": "The edges of the picture are cut off", "p": [63], "do": [["The display uses overscan", "Change the settings of the display."]]},
+{"id": "f8", "n": "A still image can't be loaded", "p": [63], "do": [["The format or resolution is not supported", "Use an image the unit supports."], ["The file name is not right", "Use the kind of name and extension the manual gives."]], "k": "photo, picture"},
+{"id": "f9", "n": "There is no or too little sound", "p": [63], "do": [["The volume is turned down, on the unit or on the connected amplifier", "Turn up the inputs, the output and the amplifier."], ["The sound is muted", "Turn muting off."], ["A condenser microphone has no phantom power", "Turn on phantom power for that input."], ["The USB output has its own volume", "Turn up the USB output."]], "k": "audio"},
+{"id": "f10", "n": "The headphones only play one source", "p": [63], "do": [["Solo is on", "Turn solo off."]], "k": "audio"},
+{"id": "f11", "n": "A USB flash drive is not read", "p": [63], "do": [["It was not formatted on this unit", "Format it on the unit. This erases the drive."]], "k": "memory"},
+{"id": "f12", "n": "The computer does not see the unit over USB", "p": [63], "do": [["It is connected through an extension cable or USB hub", "Connect it straight to the computer."]]},
+{"id": "f13", "n": "USB 3.0 does not connect, or the video is jerky", "p": [63], "do": [["", "Press [MENU], System <USB Streaming> and touch <Reset>."], ["A USB 2.0 cable is used", "Use a USB 3.0 cable for HD video."]], "k": "streaming, stutter"},
+{"id": "f14", "n": "The LCD screen misses a dot", "p": [63], "do": [["This can happen in rare cases with these screens", ""]], "k": "pixel"},
+{"id": "f15", "n": "The unit gets very hot", "p": [63], "do": [["An external power source is not within DC 12 V to 16 V", "Stop using it and use the included AC adaptor."]], "k": "overheating"}]});

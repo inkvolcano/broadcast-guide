@@ -1,5 +1,5 @@
 /* What each window of X AIR EDIT (the control app for Windows, Mac and Linux) does, in our own words, with the page of the X AIR user manual.
-   Every screen here has a drawing with the same id in app-ui.js. items: [name, what it does, page if different]. AGROUPS2: the tablet and phone apps, words only. */
+   Every screen here has a drawing with the same id in app-ui.js. items: [name, what it does, page if different]. AAPPS: the tablet and phone apps, drawn in apps.js. */
 const AMAN = 'https://cdn-media.empowertribe.com/ffe0de45e14541f797928d639a8933b2/M_BE_0605-AAA_X-AIR_EN.pdf';
 const AGROUPS = [
 { id: 'main', n: 'Main window', p: 25, what: 'The window of X AIR EDIT. The tabs at the top change the upper part. The faders and the panel on the right stay visible.', s: [
@@ -37,12 +37,55 @@ const AGROUPS = [
   { id: 'buses', n: 'Buses', p: 30, what: 'The strips of all six buses and the main mix at the same time.', k: 'bus master aux level' },
   { id: 'dca', n: 'DCAs', p: 30, what: 'The four DCA groups at the same time.', k: 'group fader' }] },
 ];
-const AGROUPS2 = [
-{ n: 'iPad app', p: 16, what: 'X AIR for iPad, from the App Store. Described in words only: these screens are not drawn here.', items: [
-  ['Main Screen', 'Shows 16 channel faders, Aux and FX. Swipe the strips to see all 21 faders. Touch the top of a strip to edit the channel.', 16, 'faders solo mute'], ['Fader Bank buttons', 'Main, Aux and Effects: choose what the faders set.', 16, 'monitor mix sends'], ['Input', 'Link, phase, Mic/USB switch, Mic Gain, USB Trim, HPF and phantom power.', 16, 'gain 48v'], ['Sends', 'Sends of one channel to the 6 aux outputs and 4 effects.', 16], ['Gate and Dynamics', 'A simple page with presets, or an Advanced page with everything.', 17, 'compressor'], ['Channel EQ', 'Drag a band button to change frequency and gain. The RTA shows the spectrum.', 18], ['Insert, Presets and Output', 'Pick an effect for the channel, save channel presets, and set the pan.', 18],
-  ['Meters', 'All levels on one page.', 18], ['Shows', 'Save shows, with snapshots inside them.', 18, 'save scene'], ['Routing', 'Pick a group of inputs or outputs, then press the block you want to change.', 19], ['Effects', 'Four slots. Press Edit to pick another effect.', 19], ['Setup', 'Channel order, names and colors, network, Audio/MIDI and Initialize Mixer.', 19, 'scribble strip factory reset'], ['Main EQ', 'PEQ, GEQ or TEQ for the main mix and the buses.', 19]] },
-{ n: 'Android app', p: 20, what: 'X AIR for Android, from Google Play, for tablets and phones. Described in words only: these screens are not drawn here.', items: [
-  ['Main View', 'Channel faders 1-8 or 9-16, Aux/FX, buses and Main LR.', 20, 'faders solo mute'], ['Fine', 'Faders move in smaller steps.', 20], ['Mutes', 'Four mute groups, Mute All and Mute Lock. Hold a group to choose its channels.', 20, 'mute group'], ['Sends on Faders', 'The faders set the sends to one bus. The button below it picks the bus.', 20, 'monitor mix'], ['Config', 'Phase, Link, phantom power (press and hold), gain, insert, source and Low Cut.', 21, 'gain 48v input'], ['Gate, EQ and Dynamics', 'The S/E button shows a simple or full page.', 21, 'compressor'], ['Graphic EQ', 'PEQ, GEQ or TEQ for the main mix and aux buses.', 22], ['Sends and Main', 'Bus sends, main mix, DCA, mute group and Auto Mix with Weight.', 22],
-  ['Meters and Effect Rack', 'All levels, and the four effect slots.', 23], ['Snapshots', 'Save and recall with a choice of what changes. Hold a slot to save.', 23, 'scene save'], ['Scenes and Shows', 'Save complete scenes. Channel safes protect channels.', 23], ['Routing', 'Tap an empty box in the grid to move the orange dot.', 23], ['Setup', 'Preferences, Audio/MIDI, network, layers and scribble strips.', 24, 'names colors']] },
+/* The tablet and phone apps. Their drawings are in apps.js, with the same ids. app: which of the three apps (the PC groups have none). */
+const AAPPS = [
+{ n: 'iPad app', app: 'iPad app', p: 16, what: 'X AIR for iPad, from the App Store. Every page is redrawn from its own picture in the manual.', s: [
+  { id: 'ip-main', n: 'Main Screen', p: 16, what: '16 channel faders, Aux in and the main fader. Touch the top part of a strip to edit that channel.', k: 'faders solo mute', items: [['Swipe', 'Swipe the strips to see all 21 faders.', 16], ['Fader bank buttons', 'Main, Bus and Effect: choose what the faders set.', 16], ['Solo Clear', 'Turns off all solos.', 16], ['Channel width', 'The button with the two arrows makes the strips narrow, so all 16 channels fit.', 16]] },
+  { id: 'ip-input', n: 'Input', p: 16, what: 'Link, phase, the Mic or USB switch, Mic Gain, USB Trim, the high-pass filter and phantom power.', k: 'gain 48v phantom hpf low cut', items: [] },
+  { id: 'ip-sends', n: 'Sends', p: 16, what: 'What this channel sends to the 6 aux outputs and the 4 effects.', k: 'monitor mix aux bus' },
+  { id: 'ip-gate', n: 'Gate', p: 17, what: 'The simple page: switch the gate on and set the threshold. Press Advanced for everything.', k: 'noise' },
+  { id: 'ip-gate2', n: 'Gate, advanced', p: 17, what: 'Type, threshold, range, attack, hold and release.', k: 'noise ducker expander' },
+  { id: 'ip-gate3', n: 'Gate, key filter', p: 17, what: 'The filter and the source of the key signal. The button under KEY switches between this page and the times.', k: 'side chain' },
+  { id: 'ip-dyn', n: 'Dynamics', p: 17, what: 'The simple page: switch the compressor on and set the threshold. Press Advanced for everything.', k: 'compressor' },
+  { id: 'ip-dyn2', n: 'Dynamics, advanced', p: 17, what: 'Compressor or expander, threshold, knee, ratio, wet and dry mix, gain and times.', k: 'compressor expander' },
+  { id: 'ip-dyn3', n: 'Dynamics, key filter', p: 17, what: 'The filter and the source of the key signal.', k: 'side chain compressor' },
+  { id: 'ip-eq', n: 'Channel EQ', p: 18, what: 'Drag a band button to change frequency and gain. RTA shows the spectrum. The round arrow resets the band.', k: 'tone equalizer' },
+  { id: 'ip-insert', n: 'Insert', p: 18, what: 'Scroll through the effect blocks to pick one for this channel. The button on the left switches it on.', k: 'effect' },
+  { id: 'ip-presets', n: 'Presets', p: 18, what: 'Save the settings of a channel and load them again.', k: 'save recall' },
+  { id: 'ip-output', n: 'Output', p: 18, what: 'The pan of the channel, between left and right.', k: 'pan balance' },
+  { id: 'ip-meters', n: 'Meters', p: 18, what: 'All levels on one page, also USB, effects, gate and dynamics.', k: 'level' },
+  { id: 'ip-shows', n: 'Shows', p: 18, what: 'Save shows, with snapshots inside them. The page button makes a new one, the pencil edits or deletes.', k: 'save scene snapshot' },
+  { id: 'ip-routing', n: 'Routing', p: 19, what: 'Pick a group of inputs or outputs, then press the block you want. The manual shows only the Inputs page.', k: 'patch' },
+  { id: 'ip-fx', n: 'Effects', p: 19, what: 'Four effect slots. Press Edit to pick another effect, or the picture to change its settings.', k: 'reverb delay' },
+  { id: 'ip-setup', n: 'Setup, General', p: 19, what: 'Channel order, names and colors, and Initialize Mixer, which sets the mixer back to factory settings.', k: 'scribble strip factory reset' },
+  { id: 'ip-net', n: 'Setup, Network', p: 19, what: 'Ethernet, Wifi Client and Access Point settings.', k: 'wifi ip address' },
+  { id: 'ip-audio', n: 'Setup, Audio/MIDI', p: 19, what: 'Sample rate, RTA, mute at power on, link options, MIDI and the solo bus.', k: '48 khz 44.1 pfl afl dim' },
+  { id: 'ip-meq', n: 'Main EQ, PEQ', p: 19, what: 'The EQ of the main mix and buses, with 6 bands. The tabs on the right choose the type.', k: 'equalizer master' },
+  { id: 'ip-geq', n: 'Main EQ, GEQ', p: 19, what: 'The graphic EQ, with one slider per tone. The TEQ type looks the same.', k: 'graphic equalizer master' }] },
+{ n: 'Android app', app: 'Android app', p: 20, what: 'X AIR for Android, from Google Play, for tablets and phones. Every page is redrawn from its own picture in the manual.', s: [
+  { id: 'an-main', n: 'Main View', p: 20, what: 'The channel faders. The buttons on the far right choose channels 1-8 or 9-16, Aux and FX, buses or the main mix.', k: 'faders solo mute', items: [['Fine', 'The faders move in smaller steps.', 20], ['Snd->Fader', 'Sends on Faders: the faders set the sends to one bus. The button below it picks the bus.', 20], ['Bus Master', 'Shows the master faders of the buses.', 20]] },
+  { id: 'an-mutes', n: 'Mute Groups', p: 20, what: 'Four mute groups, Mute All and Mute Lock. Hold a group to choose its channels.', k: 'mute group' },
+  { id: 'an-over', n: 'Channel overview', p: 20, what: 'One channel on one page. The buttons at the top open the full pages.', k: 'overview input' },
+  { id: 'an-ch', n: 'Config', p: 21, what: 'Phase, Link, phantom power (press and hold), gain, trim, insert, source and Low Cut.', k: 'gain 48v phantom input' },
+  { id: 'an-gate', n: 'Gate', p: 21, what: 'The full gate page. S/E switches between a simple and a full page.', k: 'noise' },
+  { id: 'an-eq', n: 'EQ', p: 21, what: 'Drag a band left, right, up or down. Pinch or spread to change the width. The blue bars are the live spectrum.', k: 'equalizer tone rta' },
+  { id: 'an-eqtype', n: 'PEQ type', p: 21, what: 'The list that opens with the PEQ button when one of the four bands is selected.', k: 'shelf cut veq' },
+  { id: 'an-geq', n: 'Graphic EQ', p: 22, what: 'The EQ of the main mix and aux buses as sliders. The picture shows the first 18 tones.', k: 'geq teq equalizer master' },
+  { id: 'an-dyn', n: 'Dynamics', p: 22, what: 'The full compressor page, with threshold, ratio, knee, times, gain and mix.', k: 'compressor expander' },
+  { id: 'an-sends', n: 'Sends', p: 22, what: 'What this channel sends to the 6 buses and 4 effects.', k: 'monitor mix aux' },
+  { id: 'an-chmain', n: 'Main', p: 22, what: 'Main mix, pan, DCA group, mute group and Auto Mix. Weight makes a channel stronger or weaker in Auto Mix.', k: 'dca mute group automix' },
+  { id: 'an-meters', n: 'Meters', p: 23, what: 'All levels on one page.', k: 'level' },
+  { id: 'an-fx', n: 'Effect Rack', p: 23, what: 'The four effect slots. Tap a slot to pick an effect and change its settings.', k: 'reverb delay chorus insert' },
+  { id: 'an-snap', n: 'Snapshots', p: 23, what: 'Save and recall, with a choice of the channels and settings that change. Hold a slot to save or load.', k: 'scene save recall' },
+  { id: 'an-show', n: 'Show and scenes', p: 23, what: 'Save complete scenes and shows. Channel safes protect channels from a recall.', k: 'save scene' },
+  { id: 'an-routing', n: 'Routing', p: 23, what: 'Tap an empty box in the grid to move the dot. The picture shows the Ultranet part.', k: 'patch p16 usb' },
+  { id: 'an-outputs', n: 'Routing, Outputs', p: 23, what: 'The sources of Main LR, Phones, Aux and P16.', k: 'patch headphones aux out' },
+  { id: 'an-setup', n: 'Setup menu', p: 24, what: 'The menu in the top right corner of the Main View.', k: 'settings' },
+  { id: 'an-audio', n: 'Solo and monitor', p: 24, what: 'Solo before or after the fader, solo level, dimmer, mono and the monitor source.', k: 'pfl afl headphones dim' },
+  { id: 'an-midi', n: 'Audio and MIDI', p: 24, what: 'MIDI, hard mutes, mute through DCA groups, sample rate, USB interface, Initialize and link options.', k: '48 khz 44.1 factory reset' },
+  { id: 'an-net', n: 'Network', p: 24, what: 'Network cable, Wifi Client and Access Point settings, and the name of the mixer.', k: 'wifi ip address' },
+  { id: 'an-layers', n: 'Layers', p: 24, what: 'The order of channels and buses, and how many you see at once.', k: 'custom fader' },
+  { id: 'an-scribble', n: 'Scribble Strip', p: 25, what: 'A name and a color for each channel, bus, effect and DCA group.', k: 'names colors' }] },
 ];
+AGROUPS.push(...AAPPS);
 AGROUPS.forEach(g => g.s.forEach(s => { s.items = s.items || []; }));

@@ -1,0 +1,14 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AW-RP200G / AW-RP200GJ Operating Instructions, DPQP1748YA", "https://pro-av.panasonic.net/manual/pdf/AW-RP200GJ_full(DPQP1748YA)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "The unit does not turn on", "p": [148], "do": [["The external DC power supply does not work, or its plug is loose", "Check both."]]},
+{"id": "f2", "n": "A message pops up the first time you turn it on", "p": [148], "do": [["The unit first wants to know the frequency of the pictures", "Set the frequency."]]},
+{"id": "f3", "n": "[RP]PoE POWER", "msg": 1, "p": [147, 148], "do": [["The network switch gives less power than the unit needs", "Use a PoE++ injector or switch."]], "k": "alarm lamp red"},
+{"id": "f4", "n": "The ALARM lamp is red and the main LCD shows nothing", "p": [148], "do": [["The network switch or injector is not PoE++", "Use a PoE++ injector or switch."]]},
+{"id": "f5", "n": "[RP]FWUP FAIL", "msg": 1, "p": [147], "do": [["An update failed, for example because the power went off", "Update the firmware again."]], "k": "firmware"},
+{"id": "f6", "n": "[RP]FAN", "msg": 1, "p": [147], "do": [["The fan of the unit has an error", "Contact your dealer."]]},
+{"id": "f7", "n": "[RP]H.TEMP", "msg": 1, "p": [147], "do": [["The unit is too hot", "Use it in a cooler place."]], "k": "overheating"},
+{"id": "f8", "n": "[RP]VIDEO FMT", "msg": 1, "p": [147], "do": [["The unit does not support the picture format that comes in, or [VIDEO FREQ] differs from it", "Set [VIDEO FREQ] to match the pictures."]], "k": "no picture"},
+{"id": "f9", "n": "[CAM]FAN, H.TEMP, LENS, PAN/TILT or TEMP SEN", "msg": 1, "p": [147], "do": [["The connected camera reports a problem with its fan, temperature, lens, pan and tilt, or temperature sensor", "See the manual of the camera."]]},
+{"id": "f10", "n": "A remote camera can't be controlled", "p": [148], "do": [["", "Check that the camera has power and is connected correctly."], ["", "Check the connection settings."], ["The camera is in standby", "Turn the camera on."], ["The wrong camera is selected", "Select the right one."], ["The ENABLE button is not lit", "Check it."], ["The camera asks for a login", "Set the camera's user name and password in this unit when you connect it."]]},
+{"id": "f11", "n": "The camera moves the wrong way with the R-joystick", "p": [148], "do": [["The installation setting of the camera does not match", "Set desktop or hanging on the camera."], ["The direction setting on the unit is wrong", "Check it."]]},
+{"id": "f12", "n": "The camera moves the wrong way with the L-rocker or the FOCUS dial", "p": [148], "do": [["The direction setting on the unit is wrong", "Check it."]]}]});

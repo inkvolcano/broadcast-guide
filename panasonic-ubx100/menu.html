@@ -19,6 +19,7 @@ button:focus-visible,#vf:focus-visible{outline:3px solid #6fc7cb;outline-offset:
 <div class="k"><button data-a="menu">MENU</button><button data-a="up">Turn dial up</button><button data-a="down">Turn dial down</button><button data-a="press">Press dial</button><button data-a="back">Go back (for this practice menu)</button></div>
 <p id="say" aria-live="polite"></p>
 <script src="menus1.js"></script><script src="menus2.js"></script><script src="osd.js"></script>
+<script src="../panasonic-shared/webpage-text.js"></script><script src="../panasonic-shared/ptz-web.js"></script><script src="../panasonic-shared/ue160-web.js"></script><script>window.WEBP=UE160_WEB('ubx100')</script><script src="../panasonic-shared/webpage.js"></script>
 <script>
 /* Practice copy of the camera menu: MENU opens and closes it, the jog dial turns and presses (manual p. 30). */
 const M=window.UBX_MENUS,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),ROWS=11;
@@ -55,4 +56,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),l=e.t
 $('#vf').addEventListener('keydown',e=>{if(e.target!=$('#vf'))return;const a={ArrowUp:'up',ArrowDown:'down',Enter:'press',Escape:'menu',Backspace:'back'}[e.key];if(a){e.preventDefault();act(a)}});
 addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
 window.__sim={act,go};addEventListener('resize',draw);document.fonts?.ready.then(draw);act('menu');
-</script></body></html>
+</script><script>WEBP_SIM()</script></body></html>

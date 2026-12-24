@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["OCP 400 User's Guide", "https://cdn-docs.av-iq.com/other/OCP%20400.pdf", "version 11.0, February 2013, software status 25"]], "items": [
+{"id": "f1", "n": "The panel has no contact with the camera or the network", "p": [20], "do": [["", "Open the Diagnostics menu. Camera shows No camera when there is no contact, and Link State shows whether the network is connected."]], "k": "geen verbinding no connection netwerk"},
+{"id": "f2", "n": "You want to know if the camera cable is good", "p": [20], "do": [["", "Open the Diagnostics menu and look at Cable. It shows the state of the triax line, such as No camera or Short."]], "k": "kabel triax kortsluiting"},
+{"id": "f3", "n": "The WHITE BALANCE button does nothing", "p": [29], "do": [["It works only if the color temperature is on a preset", "Choose that first."]], "k": "witbalans knop"}]});

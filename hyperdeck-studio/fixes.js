@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HyperDeck manual (PDF)", "https://documents.blackmagicdesign.com/UserManuals/HyperDeckHDManual.pdf", "February 2026"]], "items": [
+{"id": "f1", "n": "The timecode on the display turns red and the stop button flashes", "msg": 1, "p": [9], "do": [["Less than 3 minutes left on the card or SSD, and no second disk to continue on", "Insert a disk with free space. The flashing then stops."]], "k": "full media record"},
+{"id": "f2", "n": "A media slot light is orange", "msg": 1, "p": [13], "do": [["The disk is not formatted correctly, or it does not work", "Check the format, and check if the disk works with a computer."]], "k": "led indicator ssd sd card"}]});

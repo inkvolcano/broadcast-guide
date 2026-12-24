@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ADAM-M System Installation Guide", "https://products.rtsintercoms.com/binary/F01U216986.PDF", "F.01U.216.986 revision 11, February 2016"]], "items": [
+{"id": "f1", "n": "Red FAIL light on a card", "msg": 1, "p": [27], "do": [["During start-up it goes off after 15 to 30 seconds", "Wait."], ["", "Press the reset button on the card briefly and wait 15 to 30 seconds."], ["The light stays on after that", "Replace the card."]], "k": "led fault"}]});

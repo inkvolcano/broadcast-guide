@@ -48,6 +48,7 @@ const tabs=[
  {n:'Input and format',p:46,what:vw,items:VT(1,2,3,4,5,10,19)},{n:'Conversion',p:50,what:vw,items:VT(8,9,23,24,25)},{n:'Color',p:52,what:vw,items:VT(7,11,12,13,16)},{n:'Size and region',p:53,what:vw,items:VT(14,15)},{n:'Timing',p:48,what:vw,items:VT(6)},{n:'AFD and captions',p:57,what:vw,items:VT(17,18,20)},{n:'Test and freeze',p:59,what:vw,items:VT(21,22)},
  {n:'Sound level',p:63,what:aw,items:ST(1)},{n:'Sound phase',p:64,what:aw,items:ST(2)},{n:'Sound delay',p:64,what:aw,items:ST(0)},{n:'Mix down',p:65,what:aw,items:AT0(13,15)},{n:'Sound outputs',p:67,what:aw,items:AT0(16,22)},
  {n:'System',p:44,items:mk('SYSTEM')},{n:'Remote and GPI',p:37,items:mk('REMOTE')},{n:'Config',p:40,items:mk('CONFIG')},{n:'Presets',p:43,items:mk('PRESET')}];
+tabs.push(AJA_WEB_TAB(72));
 const tasks=[
  {n:'Convert the picture to 4K',say:'upconvert to UHD, HD to 4K, change output format, naar 4K omzetten, formaat omzetten',steps:['Press VIDEO PROC.','Turn SELECT to 1 Input and choose the input with ADJUST.','Turn SELECT to 2 Video Output Format and choose UHD or 4K1080p with the frame rate you need.','Turn SELECT to 3 Output Scan Format and choose what the next device expects.'],c:['bvideo','sel','adj','l2si'],go:'VIDEO/2',p:[46,47]},
  {n:'Choose how many cables carry the 4K picture',say:'quad link, dual link, single link, level A, level B, aantal kabels',steps:['Press VIDEO PROC.','For 50 or 59.94 frames, turn SELECT to 10.1 and choose level A or B. It is always four cables.','For 23.98 to 29.97 frames, turn SELECT to 10.2 and choose Quad 1.5G or Dual 3G.'],c:['bvideo','sdiout'],go:'VIDEO/10.2',p:[50,51]},
@@ -72,7 +73,7 @@ Guide({
  groups:[{id:'panel',n:'Display and knobs'},{id:'btn',n:'Menu buttons'},{id:'led',n:'Lights'},{id:'vid',n:'Back: video'},{id:'sync',n:'Back: sync'},{id:'net',n:'Back: network and contacts'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the unit. Tap a button or connector to read what it does. The buttons and knobs also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  sources:[{n:'AJA photo of the FS3',url:'https://d26ddnfpy9hzf8.cloudfront.net/aja-web/public/assets/products/img/100/fs_3_1140x465.png'}],
  modelNote:'The 3D model follows the case size in the manual (p. 92), its photos of the front (p. 12), the back (p. 18) and the right side (p. 7), and AJA’s product photo, linked under Sources.',
  gaps:[
@@ -86,7 +87,7 @@ Guide({
   'A preset stores System, Video, Audio and most Config settings (p. 43). The manual does not say which Config settings, so on the practice panel Config stays as it is.',
   'Practice signals: a 1080i 59.94 picture on SDI 1, a 1080i 59.94 reference, a network and contact input 1. There is no fibre module.',
   'Depth 406.5 mm is taken as including knobs and connectors, as AJA does for the FS1-X, so the case itself is drawn 377 mm deep, an estimate. The photos do not show the left side, so it is plain here. The size and number of side slots are measured in a photo taken at an angle.',
-  'The web page of the unit (p. 71 to 85) is not copied here. Most settings there are the same as on the front panel.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.'
  ]
 });
 }

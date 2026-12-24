@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AV-UHS500 Operating Instructions, DVQP2118PA", "https://pro-av.panasonic.net/manual/pdf/AV-UHS500P.E_full(DVQP2118PA)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "ALARM ! Fan Stop, Power Stop or High temperature", "msg": 1, "p": [141], "do": [["The fan stopped, the supply voltage dropped, or it is too hot inside", "Contact your dealer immediately. OK only removes the message. The Alarm sub menu shows which part it is."]], "k": "overheating, alarm"}]});

@@ -24,12 +24,8 @@ window.HE130_MORE=[
  ['FOCUS F, N','Focus far or near, when focus is on manual.',21],['A/FOCUS, M/FOCUS','Automatic or manual focus.',21],['OPT ON, OFF','Night mode on or off. The picture is black and white and the iris is fully open; white balance and the ND filter cannot be used.',21,'infrared'],['HOME','Hold for 2 seconds to return to the reference position.',21],
  ['ZOOM T, W','Zoom in or out.',21],['FAST, SLOW','High or low speed for pan, tilt, zoom and focus.',21],['A/IRIS, M/IRIS','Automatic or manual iris.',21],['IRIS +, −','Open or close the iris, when it is on manual.',21]
 ]},
-{n:'Web page',p:63,what:'The camera has its own web page for control, streaming and network settings. The factory login is admin with password 12345; change it. These are its main screens.',items:[
- ['Live','Shows the picture of one camera, or of several, with controls for the camera.',[65,66,69],'browser control'],
- ['Setup, Basic','Name, date and time, time zone and installing the viewer software.',[70,71]],['Setup, Image: Video over IP','JPEG and H.264 streaming, with size, quality and bit rate.',[72,73,74],'stream h264'],['Setup, Image: Audio','Sound in the stream.',76],
- ['Setup, Image: Image adjust','Exposure, white balance, detail, gamma and matrix. Mostly the same settings as the camera menu.',[77,79,80,81]],['Setup, Image: Preset position','Presets, zoom, focus and movement settings.',[81,82]],['Setup, Image: System','Format and outputs, tally and wireless control.',[83,84,85]],
- ['Setup, Multi-Screen','Shows pictures of several cameras on one page.',86],['Setup, User management','User accounts, which computers may connect, and a priority stream.',[87,88],'password'],['Setup, Network','Address, line speed, mail, NTP, UPnP, HTTPS, SNMP and Diffserv.',[89,91,92,93],'ip dhcp'],
- ['Setup, Maintenance','Log, versions, firmware update, status, reset and backup of the settings.',[101,102,103],'firmware update log'],['Phone or tablet','A simple page with picture, pan, tilt, zoom, presets, iris and focus, at the address of the camera followed by /mobile/.',104,'iphone android ipad']
+{n:'Phone page',p:104,what:'The camera also has a simple page for phones and tablets. The factory login of the web page is admin with password 12345; change it.',items:[
+ ['Phone or tablet','A simple page with picture, pan, tilt, zoom, presets, iris and focus, at the address of the camera followed by /mobile/.',104,'iphone android ipad']
 ]}].map(t=>({...t,items:t.items.map(([n,what,p,k])=>({n,what,p,k}))}));
 /* jobs for the search by task */
 window.HE130_TASKS=[

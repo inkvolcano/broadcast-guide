@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Blackmagic PYXIS manual", "https://documents.blackmagicdesign.com/UserManuals/BlackmagicPYXISManual.pdf", "August 2026"]], "items": [
+{"id": "f1", "n": "A flashing \"!\" on the record button", "msg": 1, "p": [75], "do": [["The camera drops frames: the card or drive is too slow for the chosen codec and resolution", "Use a card or drive from the maker's list of recommended media for that codec and frame size."], ["The recording must not go on with missing frames", "Set the camera to stop recording when it drops frames."]], "k": "dropped frames slow card"},
+{"id": "f2", "n": "The camera does not pair with the iPad", "p": [123], "do": [["The camera shows an error message", ""], ["", "Try to connect again."]], "k": "bluetooth app"},
+{"id": "f3", "n": "Footage is damaged after you take out the card", "p": [212], "do": [["The card was removed without ejecting it on the camera or computer", "Always eject the card first."]], "k": "corrupt media card"},
+{"id": "f4", "n": "A 3D LUT can't be imported", "p": [131], "do": [["All LUT slots in the camera are full", "Delete a few LUTs."]], "k": "colour color"},
+{"id": "f5", "n": "The focus square turns red", "msg": 1, "p": [57], "do": [["The camera lost focus, for example because the subject is closer than the shortest focus distance of the lens", ""]], "k": "autofocus unsharp"}]});

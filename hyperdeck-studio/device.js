@@ -64,7 +64,7 @@ const SDI={'4kpro':['12G-SDI, BNC','2160p60'],hdpro:['6G-SDI','2160p30'],hdplus:
 const X='4K Pro',big={front:{n:'Front',az:-12,el:12,d:18.5,t:[-.2,0,-.4]},left:{n:'Media slots',az:0,el:5,d:8,t:[-2.6,0,0]},right:{n:'Controls',az:0,el:5,d:7.4,t:[2.7,0,0]},back:{n:'Back',az:168,el:12,d:18.5,t:[0,0,-4.6]},backl:{n:'Power and control',az:180,el:5,d:6.6,t:[3.4,0,-5.1]},backr:{n:'Video and sync',az:180,el:5,d:6.6,t:[-.4,0,-5.1]}};
 const sml=(w,z)=>({front:{n:'Front',az:-24,el:16,d:w*2.05,t:[-w*.06,-.1,-w*.25]},face:{n:'Straight on',az:0,el:0,d:w*1.5},back:{n:'Back',az:156,el:16,d:w*2.05,t:[w*.06,-.1,z+w*.25]},backf:{n:'Back, straight on',az:180,el:0,d:w*1.5,t:[0,0,z]}});
 const tabs=HD_MENUS.map(g=>{const ms=o=>o.need?Object.keys(HD_MODELS).filter(i=>HD_MODELS[i][o.need]):null;let sec='';return {n:g.n,p:g.p,...(ms(g)?{m:ms(g)}:{}),items:g.items.flatMap(i=>{if(i.h){sec=i.h;return []}const r={n:i.n,what:i.what,p:i.p,go:g.id+'.'+i.id};if(sec)r.at=sec;const op=i.optsText||(i.o?i.o.join(', '):'');if(op)r.opts=op;if(ms(i))r.m=ms(i);return [r]})}});
-const over=(id,v,floor)=>({views:v,floor,controlsNote:id,menus:{title:'Menus on the screen',intro:'A working copy of the front panel. Press the buttons, or choose a setting to jump to it. What you do here also shows on the 3D model.',frame:'menu.html#'+id,tabs}});
+const over=(id,v,floor)=>({views:v,floor,controlsNote:id,menus:{title:'Menus on the screen',intro:'A working copy of the front panel, the setup program for a computer and the web page. Press the buttons, or choose a setting to jump to it. What you do here also shows on the 3D model.',frame:'menu.html#'+id,tabs:[...tabs,...HDSETUP.tabs(id)]}});
 controls.filter(c=>c.id=='sdiin').forEach(c=>{const i=controls.indexOf(c);controls.splice(i,1,...Object.keys(SDI).map(m=>({...c,m:[m],spec:[['Type',SDI[m][0]],['Up to',SDI[m][1]]]})))});
 Guide({
  title:'HyperDeck Studio',intro:'Blackmagic Design disk recorders. Turn the model, tap a control and try it out.',maker:'Blackmagic Design',example:'loop, codec, REF IN',
@@ -82,7 +82,7 @@ Guide({
   'Clips, pictures, meter levels and times left in the simulator are sample content, not real recordings.',
   {t:'The maker’s tech specs list no HDMI input for the HD Mini, so the input setting is left out here.',m:MINI},
   'Shape, sizes and positions were measured from the maker’s own front, back and side pictures. The top and bottom are not shown there, so screws on the top and the exact place of the feet are not confirmed. The maker’s logo is left off on purpose.',
-  'The recorder can also be set up from a computer with HyperDeck Setup (manual p.45) and by network and RS-422 commands (p.59). Those are not covered here yet.'
+  'The setup program and the web page are drawn after the pictures in the manual, which are of the 4K Pro. The windows for a signing request and for deleting a file are described but not pictured, so they are left out. The LUTs page is left out for the HD Mini, because the manual gives it only for models with a monitor output. Network and RS-422 commands (p.59) are not covered here.'
  ]
 });
 }

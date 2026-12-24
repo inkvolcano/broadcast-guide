@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["KAIROS Operating Guide, DVQP2366PB", "https://pro-av.panasonic.net/manual/pdf/Kairos_guide(DVQP2366PB)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "A yellow or red warning triangle is on the screen", "p": [164], "do": [["Something needs your attention", "Hold the pointer on it to read it, or click it for the list."], ["You hid a warning and want it back", "Choose Show all warnings in the menu of Core-1 or Core-2."]], "k": "driehoek waarschuwing warning gpu"}]});

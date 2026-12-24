@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["SE-650 Instruction Manual (Datavideo)", "https://www.fullcompass.com/common/files/30893-DatavideoCorporationSE650VideoSwitcherManual.pdf", "September 2017 (date of the file)"]], "items": [
+{"id": "f1", "n": "The buttons react slowly", "p": [56], "do": [["The menu was opened and closed right after the start", "Wait about 10 seconds. It does not happen once the switcher has been on for 30 seconds."]], "k": "delay lag"}]});

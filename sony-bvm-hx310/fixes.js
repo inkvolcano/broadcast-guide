@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BVM-HX310 operating instructions (PDF)", "https://www.adorama.com/col/productManuals/SOBVMHX310.pdf", ""]], "items": [
+{"id": "f1", "n": "The monitor does not react to its buttons", "p": [38], "do": [["The key protection is on", "Hold KEY INHIBIT for more than two seconds to switch it off."], ["The function button has a function that does not work now", "With no menu on the screen, press the SELECT/ENTER knob to see what the function buttons do."]]},
+{"id": "f2", "n": "There are black bars at the top and bottom or at the sides", "p": [38], "do": [["The signal has another picture shape than the panel. This is not a fault", ""]]},
+{"id": "f3", "n": "The colors are wrong", "p": [38], "do": [["A signal or color setting does not fit", "Check the Interface Format or Signal Format, the Color Temp. and the Color Space."]]},
+{"id": "f4", "n": "A look file (User LUT) does not load", "p": [37], "do": [["The file has a format the monitor can't load. Its name then does not appear and loading stops", "Use a .cube file with 17 or 33 points."]]}]});

@@ -1,6 +1,6 @@
 # Broadcast gear guide
 
-Interactive guides to 729 broadcast and camera products from 28 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
+Interactive guides to 737 broadcast and camera products from 31 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
 
 These are independent guides, not made or approved by the makers. Product names belong to their owners. The explanations are written in our own words; the manuals are linked, not included. Each guide says what could not be confirmed. "Known quirks" are user reports from other sources, kept apart from the manual content.
 
@@ -120,6 +120,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 
 ### ARRI
 
+- [ARRI ALEXA 35](arri-alexa-35/)
 - [ARRI ALEXA Mini](arri-alexa-mini/)
 - [ARRI ALEXA Mini LF](arri-alexa-mini-lf/)
 - [ARRI AMIRA](arri-amira/)
@@ -566,6 +567,10 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [JVC RM-P210](jvc-rm-p210/)
 - [JVC RM-P2580](jvc-rm-p2580/)
 
+### LiveU
+
+- [LiveU LU600](liveu-lu600/)
+
 ### Lumens
 
 - [Lumens VS-KB30](lumens-vs-kb30/)
@@ -787,12 +792,15 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Sony HDCU2000 / HDCU2500](sony-hdcu2000/)
 - [Sony HDCU3100](sony-hdcu3100/)
 - [Sony ILME-FR7](sony-ilme-fr7/)
+- [Sony ILME-FX3](sony-ilme-fx3/)
 - [Sony ILME-FX6](sony-ilme-fx6/)
 - [Sony LMD-A240, A220 and A170](sony-lmd-a/)
 - [Sony MSU-1000 / MSU-1500](sony-msu-1500/)
 - [Sony MVS-3000](sony-mvs-3000/)
 - [Sony MVS-6500 series](sony-mvs-6500/)
 - [Sony PVM-X1800 / X2400 / X3200](sony-pvm-x/)
+- [Sony PXW-FS5](sony-pxw-fs5/)
+- [Sony PXW-FS7](sony-pxw-fs7/)
 - [Sony PXW-FX9](sony-pxw-fx9/)
 - [Sony PXW-X400](sony-pxw-x400/)
 - [Sony PXW-Z190](sony-pxw-z190/)
@@ -806,6 +814,15 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Sony RCP-3500 / RCP-3501](sony-rcp-3500/)
 - [Sony RM-IP10](sony-rm-ip10/)
 - [Sony RM-IP500](sony-rm-ip500/)
+- [Sony VENICE](sony-venice/)
+
+### Teradek
+
+- [Teradek VidiU Go](teradek-vidiu-go/)
+
+### TVU Networks
+
+- [TVU One](tvu-one/)
 
 ### Vizrt
 

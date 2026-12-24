@@ -34,7 +34,7 @@ li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{
 <div class="row" id="med" role="group" aria-label="Cards and drives"></div>
 <h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
 </div>
-<script src="models.js"></script><script src="menus.js"></script><script src="../hyperdeck-studio/sim.js"></script><script src="../hyperdeck-shuttle/shuttle.js"></script><script src="../hyperdeck-shuttle/touch.js"></script><script src="build.js"></script><script src="ctl.js"></script><script src="tasks.js"></script>
+<script src="models.js"></script><script src="menus.js"></script><script src="../hyperdeck-studio/sim.js"></script><script src="../hyperdeck-shuttle/shuttle.js"></script><script src="../hyperdeck-shuttle/touch.js"></script><script src="build.js"></script><script src="ctl.js"></script><script src="tasks.js"></script><script src="../blackmagic-shared/setupwin.js"></script><script src="../blackmagic-shared/hdsetup.js"></script>
 <script>{
 try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
 const M=HD_MODELS[location.hash.slice(1)]||HD_MODELS.x8k,S=M.touch?touchSim(M):ctlSim(M),$=i=>document.getElementById(i),cv=$('lcd');cv.width=M.touch?1280:1000;cv.height=M.touch?800:420;if(M.ctl)$('dev').className='ctl';cv.setAttribute('aria-label',M.touch?'Touchscreen':'Time display, dial lights and the state of three sample decks');const g=cv.getContext('2d');
@@ -46,7 +46,7 @@ const N=[1,2,3,4,5,6,7,8],K=M.touch?[['rem','REM'],['lut','3D LUT'],['rew','â—€â
 const kid=k=>'k-'+k.replace(':','').replace('+','p').replace('-1','m1');
 $('keys').innerHTML=K.map(k=>k.big?`<b>${k}</b>`:`<button id="${kid(k[0])}" data-k="${k[0]}" class="${k[2]||''}"${k[3]?` style="grid-column:span ${k[3]}"`:''}>${k[1]}</button>`).join('');
 const TK=TASKS[M.id],T=$('task');T.innerHTML=TK.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
-let task,done=0,last='',sent=0,seen='',sig='';
+let HS,task,done=0,last='',sent=0,seen='',sig='';
 function start(i){task=TK[i];done=0;S.ev={};S.t0={count:S.count,codec:S.val['rec.codec']};steps()}
 const steps=()=>{$('steps').innerHTML=task.steps.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.steps.length?'<li class="done">Done. Pick another task above.</li>':'')};
 function act(a){const [k,v]=a.split(':');if(k=='dial')S.dial(+v);else if(v&&k=='in')S.insert(v);else if(v&&k=='out')S.eject(v);else S.press(a);update(1)}
@@ -68,8 +68,8 @@ $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)a
 $('med').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(m)act((isOn(m)?'out:':'in:')+m)});
 addEventListener('keydown',e=>{if(e.target==T||e.target.type=='range')return;const k={ArrowLeft:'dial:-1',ArrowRight:'dial:1',}[e.key];if(k&&M.ctl){e.preventDefault();act(k)}});
 T.onchange=()=>{start(+T.value);update(1)};
-addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update(1)}if(m.act)act(m.act)});
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go&&!HS.go(m.go)){S.open(m.go);update(1)}if(m.act){HS.main();act(m.act)}});
 start(0);update(1);document.fonts?.ready.then(()=>update(1));
 let p=performance.now(),still=0;setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const live=S.moving()||M.touch&&(Object.keys(S.check).length||S.view=='input'||S.ui.win);S.tick(dt);if(longI>=0)S.hits[longI]?.long?.(dt);if(document.hidden)return;if(live||still<2){still=live?0:still+1;update()}},M.touch?130:90);
-new ResizeObserver(post).observe($('w'));
+HS=HDSETUP.mount(M.id,$('w'),post);new ResizeObserver(post).observe($('w'));
 }</script></body></html>

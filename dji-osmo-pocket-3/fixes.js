@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Osmo Pocket 3 User Manual v1.0 (PDF)", "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/pocket-3/DJI_Osmo_Pocket_3_User_Manual_v1.0_en.pdf", "March 2024"]], "items": [
+{"id": "f1", "n": "Battery handle light blinks red twice", "msg": 1, "p": [8], "do": [["The battery handle is too hot or too cold", "Wait until the temperature is back to normal."]], "k": "led indicator"},
+{"id": "f2", "n": "Battery handle light blinks yellow", "msg": 1, "p": [8], "do": [["Its firmware update failed", "Attach it to the camera and try again."]], "k": "led indicator upgrade"},
+{"id": "f3", "n": "Battery handle light blinks red three times when you press the button", "msg": 1, "p": [7], "do": [["The battery handle is empty", "Charge it."]], "k": "led power"},
+{"id": "f4", "n": "Status light blinks red three times quickly", "msg": 1, "p": [22], "do": [["The camera turns off, or is about to turn off because of a low battery", ""]], "k": "led indicator power"},
+{"id": "f5", "n": "An Android phone does not see the camera on the USB cable (OTG)", "p": [27], "do": [["", "On the camera, swipe down from the top, tap Settings, OTG Connection, and use the Type-C to Type-C cable."]], "k": "phone usb transfer"},
+{"id": "f6", "n": "The camera stops shooting because it is too hot", "p": [38], "do": [["The camera stops shooting when it overheats", "Do not cover the ventilation area."]], "k": "overheat heat temperature warm"}]});

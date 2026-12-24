@@ -1,0 +1,13 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["OMS OMNEO Main Station Technical Manual", "https://products.rtsintercoms.com/binary/OMS_OM_F01U380820_EN.pdf", "F.01U.380.820 revision 07, September 2023"]], "items": [
+{"id": "f1", "n": "Lost contact with keypanel", "msg": 1, "p": [159], "do": [["The keypanel is off, its cable is loose, or it is in another subnet", "Check these three."]], "k": "alarm, network"},
+{"id": "f2", "n": "Control Port Ethernet link down", "msg": 1, "p": [159], "do": [["A cable is bad or loose, or a switch in the network is down", "Check the cable and the switch."]], "k": "alarm, network"},
+{"id": "f3", "n": "OMNEO RJ45 Link A Ethernet link down", "msg": 1, "p": [159], "do": [["One of the redundant OMNEO links went down", "Check for a bad or loose cable, or a problem with the switch."]], "k": "alarm, network"},
+{"id": "f4", "n": "Excessive power-ups for keypanel", "msg": 1, "p": [159], "do": [["A keypanel connects again and again", "Turn the device or the OMS off and on, and check the cables."]], "k": "alarm"},
+{"id": "f5", "n": "OMNEO audio link failed", "msg": 1, "p": [159], "do": [["The device is off, its cable is loose, or it is in another subnet", "Check these three."]], "k": "alarm, audio"},
+{"id": "f6", "n": "Keypanel is babbling", "msg": 1, "p": [159], "do": [["A keypanel sends key presses very fast", "Turn the keypanel off and on."]], "k": "alarm"},
+{"id": "f7", "n": "Excessive communication errors", "msg": 1, "p": [159], "do": [["The data link of the keypanel has many errors", "Turn the device or the OMS off and on, and check the cables."]], "k": "alarm"},
+{"id": "f8", "n": "Keypanel FPGA mismatch", "msg": 1, "p": [160], "do": [["The OMNEO and RVON firmware of the keypanel don't match", "Load the right Audinate image with the Firmware Upload Tool: RVON if the version ends in \"R\", else OMNEO."]], "k": "alarm, firmware"},
+{"id": "f9", "n": "Temperature above recommended operating conditions", "msg": 1, "p": [160], "do": [["The OMS is too hot", "Give it more air and space around it, move heat sources away, or use another room."]], "k": "alarm, overheating"},
+{"id": "f10", "n": "Temperature below recommended operating conditions", "msg": 1, "p": [160], "do": [["The OMS is too cold", "Move it to a warmer place."]], "k": "alarm"},
+{"id": "f11", "n": "2-Wire and RVON channels not available", "msg": 1, "p": [160], "do": [["The second CPU does not work", "Turn the OMS off and on, or load an older firmware version."]], "k": "alarm"}]});

@@ -1,6 +1,6 @@
 /* Panasonic AW-UE20 and AW-HE20: page set-up. Parts are in controls.js, the menu in menus.js and sim.js, the 3D model in model.js. */
 {const man=he=>he?{url:'https://pro-av.panasonic.net/manual/pdf/AW-HE20KP_WP_KE_WE_KED_WED_Operation(DVQP2730VA)_E.pdf',name:'AW-HE20 Operations Manual, DVQP2730VA',size:'PDF, 126 pages'}:{url:'https://pro-av.panasonic.net/manual/pdf/AW-UE20P_E_ED_Operation(DVQP2657TA)_E.pdf',name:'AW-UE20 Operations Manual, DVQP2657TA',size:'PDF, 126 pages'},
- menus=he=>({title:'Camera menu',intro:'This is a working copy of the menu that the camera puts on your monitor. Hold MENU, move with the arrows and press 〇. It starts with the factory settings of the 59.94 Hz models. The screens follow the pictures in the manual.',frame:he?'menu-he20.html':'menu.html',tabs:[...UE20_TABS(he),...UE20_MORE]}),
+ menus=he=>({title:he?'Camera menu':'Camera menu and web page',intro:'This is a working copy of the menu that the camera puts on your monitor. Hold MENU, move with the arrows and press 〇. It starts with the factory settings of the 59.94 Hz models. The screens follow the pictures in the manual.'+(he?'':' The button Web page opens a drawn copy of the page that you see in a browser, with the values from the pictures in the manual.'),frame:he?'menu-he20.html':'menu.html',tabs:[...UE20_TABS(he),...UE20_MORE.filter(t=>he||t.n!='Web page'),...(he?[]:WEBP_TABS())]}),
  model=(id,n,about)=>({id,n,over:{title:'Panasonic '+n,intro:about+' Every part, connector and menu setting is explained from the official manual, with a camera menu you can practise on.',manual:man(id=='he20'),menus:menus(id=='he20')}}),
  link=(n,f)=>({n,url:'https://pro-av.panasonic.net/'+f});
 Guide({title:'Panasonic AW-UE20',maker:'Panasonic',example:'webcam',manual:man(false),
@@ -20,6 +20,6 @@ Guide({title:'Panasonic AW-UE20',maker:'Panasonic',example:'webcam',manual:man(f
   {t:'The pictures of the SYSTEM menu come from different software versions. Only the newer ones have USB Auto Active, and there the lines move down by one. This guide follows the newer pictures and the table on page 67.',m:['ue20']},
   {t:'The basic manual of the AW-HE20 was used only as a source for the accessories. The page numbers under Underside are those of the AW-UE20 basic manual.',m:['he20']},
   'The version numbers and addresses in the MAINTENANCE menu are the examples printed in the manual.',
-  'The web page of the camera is explained in text only, by screen. The manual pictures its screens on pages 69 to 112.',
+  {t:'The web page is drawn after the pictures on pages 70 to 112 of the manual. The window for the first account is not drawn. R Gain and B Gain are greyed out in every picture, and the manual gives no range for them there.',m:['ue20']},{t:'The web page of the AW-HE20 is explained in text only, by screen.',m:['he20']},
   'Not checked on the model: the glass inside the lens, the inside of the connectors, and the exact height of the raised parts of the mount bracket. The rear label repeats the PoE warning in Chinese; the model leaves that line out.'],
  build:UE20_BUILD});}

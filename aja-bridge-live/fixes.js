@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BRIDGE LIVE family manual (PDF)", "https://www.aja.com/support/item-download/10507/AJA_BRIDGE_LIVE_Family_Manual_v1.20.pdf", "version 1.20"]], "items": [
+{"id": "f1", "n": "The stream runs, but no data arrives", "p": [115], "do": [["Probably a network problem on the way", "Check that the source, BRIDGE LIVE and the receiver can reach each other, and that the firewall does not block the ports."]], "k": "no picture output"},
+{"id": "f2", "n": "Frames are dropped", "p": [116], "do": [["The input is damaged by losses in the network, or is not compatible", ""], ["The unit is too busy (CPU, GPU, network)", "Stop some streams and look again."], ["The video bit rate varies too much for the total bit rate", "Give Total bit rate more room above Video bit rate in the pipeline."]], "k": "drops stutter"},
+{"id": "f3", "n": "... is not producing any data", "msg": 1, "p": [116], "do": [["No video is output. This is normal while the stream starts. After that there can be a problem", ""]], "k": "no picture"},
+{"id": "f4", "n": "Some video frames are being dropped", "msg": 1, "p": [116], "do": [["A frame could not be processed in time, because of a damaged picture or a long delay", ""]]},
+{"id": "f5", "n": "... wasn't detected in source stream", "msg": 1, "p": [116], "do": [["Size, frame rate or standard in the settings do not match the incoming stream", ""]]},
+{"id": "f6", "n": "Video is being encoded at a lower frame rate than required", "msg": 1, "p": [116], "do": [["Too many streams are being encoded", "Lower the number of encoding streams."]]},
+{"id": "f7", "n": "Video is being decoded at lower frame rate than required", "msg": 1, "p": [116], "do": [["Too much is being decoded", "Lower the number of input streams."]]},
+{"id": "f8", "n": "Support asks for the log files", "p": [115], "do": [["", "Choose Diagnostics & Support in the Setup menu and click Create and download diagnostic report."]], "k": "report"}]});

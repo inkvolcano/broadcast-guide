@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ADAM 2 Technical Manual", "https://products.rtsintercoms.com/binary/F01U388223.PDF", "F.01U.388.223 version 01, November 2020"]], "items": [
+{"id": "f1", "n": "Red FAIL light on a card", "msg": 1, "p": [18], "do": [["", "Press the reset button on the card briefly and wait 15 to 30 seconds."], ["The light stays on after that", "Replace the card."]], "k": "led fault"},
+{"id": "f2", "n": "Red FAIL lights stay on after start-up", "msg": 1, "p": [17], "do": [["During start-up they go off after 15 to 30 seconds. If not, the card slot is not configured correctly", "Configure the slot with AZedit."]], "k": "led fault"},
+{"id": "f3", "n": "The alarm sounds when you turn the power on", "p": [17], "do": [["", "Put the alarm override switch in the on position, then turn on the power supply. The alarm then stops."]], "k": "beep noise"}]});

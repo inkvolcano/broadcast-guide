@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["XHub3 Technical Reference Manual (EVS)", "https://download.evs.com/documentation/73d77e32-a03c-f011-a5f1-000d3a43f535", "version 4.01, February 2019"]], "items": [
+{"id": "f1", "n": "A branch light is steady red", "p": [11], "do": [["There is no signal at that SDTI IN connector. This happens when the server's SDTI IN is connected there in place of its SDTI OUT", "Connect the server's SDTI OUT to the SDTI IN of the hub."]], "k": "rood lampje netwerk xnet tak geen signaal no signal"},
+{"id": "f2", "n": "A branch light flashes red", "p": [11], "do": [["The signal on that connector is not valid, or the branch is open", "Check the cables of that branch."]], "k": "rood knipperen lampje netwerk xnet"},
+{"id": "f3", "n": "The speed light is red", "p": [10], "do": [["There is no network", "Check whether the servers are connected and on."]], "k": "rood lampje netwerk xnet no network"}]});

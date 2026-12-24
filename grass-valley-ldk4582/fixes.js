@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LDK 4582 User's Guide v1.0, pages 72 and 73 (its outputs)", "https://archive.org/details/manualzilla-id-6856532", ""]], "items": [
+{"id": "f1", "n": "The Camera Test light is red", "p": [42], "do": [["Steady: a short circuit in the cable, or a broken core", "Replace or repair the cable."], ["Blinking: no camera is connected", "Check the cable."]], "k": "rood lampje kabel geen beeld no picture camera fiber"},
+{"id": "f2", "n": "The camera has no power", "p": [42], "do": [["Camera Test is yellow: the camera was switched off with the OCP 400, the MCP 400 or the base station menu", "Switch it on there."], ["Only Camera Connected is green: the switch on the camera is off", "Switch it on."]], "k": "camera gaat niet aan geel lampje no power"}]});

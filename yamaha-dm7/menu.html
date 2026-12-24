@@ -11,6 +11,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 #scr{background:#22282b;border-radius:6px;overflow:hidden}
 #scr header{display:flex;align-items:center;gap:10px;background:#59646a;padding:4px 4px 4px 12px}#scr header h1{font-size:20px;flex:1}#scr header small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:#e3e9eb}#scr header button{background:#2f373b;min-width:44px;font-size:20px}
 .sib{display:flex;flex-wrap:wrap;gap:4px;padding:8px 8px 0}.sib button{font-size:14px;background:#363d41;color:#cfd6d9;font-weight:500}.sib [aria-current=true]{background:#1391b8;color:#fff}
+.sib.vw{padding-bottom:8px}.vw button{border:1px solid #6d777c}
 .lead{padding:10px 12px 0;color:#cfd8da}.rows{padding:8px;display:grid;gap:4px}
 .row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(130px,1.2fr);gap:8px;align-items:center;background:#2f373b;border:2px solid transparent;border-radius:5px;padding:4px 6px}.row.on{border-color:#e833c9}
 .row>button.nm{background:none;text-align:left;padding:4px;line-height:1.2}.row select{width:100%;min-height:44px;background:#12181b;border:1px solid #6d777c;border-radius:5px;padding:0 8px}
@@ -29,7 +30,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 <section id="scr" hidden></section>
 <div id="msg" role="status"></div>
 </main>
-<script src="screens.js"></script><script src="menus.js"></script><script src="layouts.js"></script><script src="control.js"></script><script src="content.js"></script>
+<script src="screens.js"></script><script src="menus.js"></script><script src="layouts.js"></script><script src="shots.js"></script><script src="control.js"></script><script src="content.js"></script>
 <script>
 {
 /* Working DM7 screens. The bay picture is drawn by screens.js; all other screens are built from the records in menus.js. */
@@ -47,7 +48,7 @@ const KEYS=[['HOME','home'],['IN','bank:0'],['OUT','bank:1'],['DCA/DAW','bank:2'
 const say=()=>{const f=focusOf();return f.b!=null?`Band ${f.b+1} ${['Q','frequency','gain'][f.j]}`:NM[f.k]+(f.i!=st.sel?' of '+SCREEN.label(st,f.i):'')};
 const pages=p=>'Manual: '+[].concat(p).map(n=>`<a href="${MANUAL}#page=${n}" target="_blank" rel="noopener">page ${n}</a>`).join(' ');
 /* a value that also lives on the bay picture reads and writes the channel */
-const first={};for(const id in LAYOUTS){const L=LAYOUTS[id],F=first[id]={};for(const k in L.set){const[i,q]=k.split('#');val[id+'/'+k]=L.set[k];if(q&&!(i in F))F[i]=q}}
+const first={};for(const id in LAYOUTS){const F=first[id]={};for(const L of LAYOUTS[id].views||[LAYOUTS[id]])for(const k in L.set){const[i,q]=k.split('#');val[id+'/'+k]??=L.set[k];if(q&&!(i in F))F[i]=q}}
 const key=(s,i,q)=>{q??=cur==s&&open==i&&sub||first[s.id]?.[i]||'';return s.id+'/'+i+(q?'#'+q:'')},read=(s,i,q)=>{const t=s.it[i],o=t[4]||{},v=t[2];if(v===undefined)return val[key(s,i,q)];if(o.bind){const x=ch(q?+q:st.sel)[o.bind];return typeof v=='object'||typeof v=='string'&&v.includes('|')?x:!!x}const k=key(s,i,q);if(k in val)return val[k];if(typeof v!='string'&&!v.r)return;if(v=='sw!')return true;if(typeof v=='object')return v.d;return v.includes('|')?v.split('|').find(x=>x[0]=='*')?.slice(1):undefined};
 const write=(s,i,x)=>{const o=s.it[i][4]||{};if(o.bind)setV(o.bind,typeof x=='boolean'?+x:x);else val[key(s,i)]=x};
 const show=(v,x)=>x==null?'not set':(Math.abs(x)<1e-9?0:v.r[0]==-138&&x<=-138?'-∞':+x.toFixed(2))+v.u;
@@ -63,27 +64,32 @@ function extra(s,i){const o=s.it[i][4]||{},v=s.it[i][2];let h='';
  if(o.grid){h+='<div class="grid"><span></span>'+Array.from({length:8},(_,c)=>`<span>OMNI ${c+1}</span>`).join('');for(let r=0;r<8;r++){h+=`<span>ch ${r+1}</span>`;for(let c=0;c<8;c++)h+=`<button data-g="${r*8+c}" aria-label="Input ${c+1} to channel ${r+1}" aria-pressed="${grid.has(r*8+c)}"></button>`}h+='</div>'}
  if(open==i)h+=`<div class="ex"><p>${esc(s.it[i][1])}</p>${o.warn?`<p class="w"><b>Watch out.</b> ${esc(o.warn)}</p>`:''}${v===undefined&&/level|gain|time|offset|brightness|contrast|weight|tempo|balance/i.test(s.it[i][0])?'<small>The manual gives no range on this page.</small>':''}<div>${pages(s.it[i][3])}</div></div>`;return h}
 /* drawn screens: elements of layouts.js as SVG */
-const NAV=id=>id&&(id=='close'||by[id]);
-function pic(s){const L=LAYOUTS[s.id],E=typeof L.e=='function'?L.e(st):L.e,c=ch();
+const NAV=id=>id&&(id=='close'||by[id.split('~')[0]]);
+const LUM=c=>{const n=parseInt(c.slice(1),16);return .3*(n>>16)+.59*(n>>8&255)+.11*(n&255)};
+/* a screen can have more than one picture: LAYOUTS[id].views */
+const vw={},LY=s=>{const L=LAYOUTS[s.id];return L&&L.views?L.views[vw[s.id]||0]:L};
+function pic(s,L=LY(s)){const VW=L.w||748,E=typeof L.e=='function'?L.e(st):L.e,c=ch();
  const txt=(x,y,t,z,f,a='middle',w)=>{const l=String(t).split('\n'),m=Math.max(...l.map(q=>q.length));if(w)z=Math.min(z,(w-3)/m/.53,99);return l.map((q,i)=>`<text x="${x}" y="${(y+(i-(l.length-1)/2)*z*1.08+z*.35).toFixed(1)}" font-size="${z.toFixed(1)}" fill="${f}" text-anchor="${a}" font-weight="600">${esc(q)}</text>`).join('')};
  const box=(x,y,w,h,f,o='#14181a',r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${o}"/>`;
- return `<div class="pic"><svg viewBox="0 0 748 ${L.h}" role="group" aria-label="${esc(s.n)} screen">${box(0,0,748,L.h,L.f||'#24282b','none',0)}${E.map(([k,x,y,w,h,t,r='',o={}])=>{let g='',on=o.on,name=o.a||String(t).replace(/\n/g,' '),z=o.z||10;
+ return `<div class="pic"><svg viewBox="0 0 ${VW} ${L.h}" ${VW<600?`style="max-width:${VW*1.2}px;min-width:0;margin:auto"`:''} role="group" aria-label="${esc(L.n?s.n+', '+L.n:s.n)} screen">${box(0,0,VW,L.h,L.f||'#24282b','none',0)}${E.map(([k,x,y,w,h,t,r='',o={}])=>{let g='',on=o.on,name=o.a||String(t).replace(/\n/g,' '),z=o.z||10;
   const foc=r[0]=='f'&&r[1]==':',nav=r[0]=='@',m=/^(\d+)(?:#([^=]*))?(?:=(.*))?$/.exec(r),it=m&&s.it[m[1]],v=it&&it[2],cx=x+w/2,cy=y+h/2;
-  if(m&&!o.nolit&&k!='v'){const x=m[3]!=null?read(s,+m[1],m[2])==m[3]:(typeof v=='string'&&v.slice(0,2)=='sw'||v===undefined&&m[2]!=null)&&read(s,+m[1],m[2]);on=x?o.on||(m[3]!=null?'#1391b8':1):0}else if(m&&k!='tab')on=0;
-  if(k=='p')g=box(x,y,w,h,o.f||'#3b4044',o.s||'none',3);
+  if(m&&!o.nolit&&k!='v'&&(k!='tab'||m[3]!=null)){const x=m[3]!=null?read(s,+m[1],m[2])==m[3]:(typeof v=='string'&&v.slice(0,2)=='sw'||v===undefined&&m[2]!=null)&&read(s,+m[1],m[2]);on=x?o.on||(m[3]!=null?'#1391b8':1):0}else if(m&&k!='tab')on=0;
+  if(k=='p')g=box(x,y,w,h,o.f||'#3b4044',o.s||'none',o.r||3);
   else if(k=='path')g=`<path transform="translate(0 0)" d="${t}" fill="${o.f||'none'}" stroke="${o.s||'none'}" stroke-width="${o.w||1.5}"/>`;
-  else if(k=='t')g=txt(x,y,t,z,o.c||'#d5dadd',o.r?'end':o.l?'start':'middle');
+  else if(k=='t')g=txt(x,y,t,z,o.c||'#d5dadd',o.r?'end':o.l?'start':'middle',o.w&&o.w+4),g=o.up?`<g transform="rotate(-90 ${x} ${y})">${g}</g>`:g;
+  else if(k=='n'){g=box(x,y,w,h,'#050606');for(let q=0;q<12;q++)g+=`<path d="M${(x+w*(q+1.5)/14).toFixed(1)} ${(y+h*.36).toFixed(1)}v${(h*.56).toFixed(1)}" stroke="${(o.q||'').includes(q)?o.b||'#33d17a':o.b2||'#3b4043'}"/>`;g+=txt(cx,y+h*.18,t,6.5,o.c||'#e6eaec','middle',w)}
   else if(k=='m'){g=box(x,y,w,h,'#0b0d0e');for(let q=1;q<9;q++)g+=`<path d="M${x+4} ${y+h*q/9}h${w-8}" stroke="#3a4044"/>`}
-  else if(k=='k')g=box(x,y,w,h,o.f||'#08090a',o.s||'#15191b')+(o.bar?`<rect x="${x}" y="${y+h-2}" width="${w}" height="2" fill="${o.bar}"/>`:'')+txt(cx,cy,t,z,'#eef2f3','middle',w);
+  else if(k=='k')g=box(x,y,w,h,o.f||'#08090a',o.s||'#15191b')+(o.bar?`<rect x="${x}" y="${y+h-2}" width="${w}" height="2" fill="${o.bar}"/>`:'')+txt(cx,cy,t,z,o.c||'#eef2f3','middle',w);
   else if(k=='ball')g=`<circle cx="${x}" cy="${y}" r="9" fill="${o.c||'#ff8a1e'}" stroke="#000"/>`+txt(x,y,t,8,'#111')+txt(x,y+16,o.v,8,'#e5e9eb');
   else if(k=='cap')g=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#d9dcde"/><path d="M${x} ${y+h/2}h${w}" stroke="#333" stroke-width="2"/>`;
   else if(k=='tab'){const c2=on?'#2b6675':'#33393d';g=box(x,y,w,h,c2)+`<rect x="${x}" y="${o.up?y:y+h-3}" width="${o.up?0:w}" height="3" fill="${on?'#2cc3ee':'#59616a'}"/>`+(o.up?`<g transform="rotate(-90 ${cx} ${cy})">${txt(cx,cy,t,9,'#e6eaec','middle',h)}</g>`:txt(cx,cy-1,t,z,'#e6eaec','middle',w))}
   else if(k=='graph'){const X=f=>x+w*Math.log(f/20)/Math.log(1000),Y=d=>y+h/2-d*h/40;let d='';for(let q=0;q<=120;q++){const f=20*1000**(q/120);d+=(q?'L':'M')+X(f).toFixed(1)+' '+Math.max(y,Math.min(y+h,Y(SCREEN.eqDb(c,f)))).toFixed(1)}
    g=box(x,y,w,h,'#050606','#444')+[50,100,200,500,1e3,2e3,5e3,1e4].map(f=>`<path d="M${X(f)} ${y}v${h}" stroke="#2d3235"/>`).join('')+[-10,0,10].map(q=>`<path d="M${x} ${Y(q)}h${w}" stroke="#3a4044"/>`).join('')+[20,50,100,200,500,'1k','2k','5k','10k','20k'].map(f=>txt(X(String(f).endsWith('k')?parseFloat(f)*1e3:f),y+h+7,f,7,'#aeb6ba')).join('')+[20,10,0,-10,-20].map(q=>txt(x-8,Y(q),Math.abs(q),7,'#aeb6ba')).join('')+`<path d="${d}L${x+w} ${Y(0)}L${x} ${Y(0)}Z" fill="#28b45a33"/><path d="${d}" fill="none" stroke="#7be08f" stroke-width="1.5"/>`+txt(x+w/2,y+16,SCREEN.name(st,st.sel),24,'#7a8387')+c.b.map((b,i)=>`<g data-l="f:b${i}2" role="button" tabindex="0" aria-label="Band ${i+1}"><circle cx="${X(b[1])}" cy="${Y(b[2])}" r="16" fill="transparent"/><circle cx="${X(b[1])}" cy="${Y(b[2])}" r="7" fill="${['#ff4a4a','#ff9a2b','#f3e23a','#38d06a'][i]}"/>${txt(X(b[1]),Y(b[2]),i+1,8,'#111')}</g>`).join('')}
   else if(k=='v'){let q=o.v||'';if(foc){const f=r.slice(2);q=f[0]=='b'&&f.length==3?(j=>j==1?SCREEN.hz(c.b[f[1]][1]):c.b[f[1]][j].toFixed(1))(+f[2]):SCREEN.hz(c[f])}else if(v&&v.r){const x=read(s,+m[1],m[2]);if(x!=null)q=+x.toFixed(2)}name+=' '+q;
-   g=box(x,y,w,h,'#070809',foc&&st.focus==r.slice(2)||m&&open==m[1]&&sub==(m[2]||'')&&cur==s?'#e833c9':o.w?'#e8ecee':'#15191b')+txt(cx,y+h*.27,t,Math.min(9,h*.34),'#e3e8ea','middle',w)+txt(cx,y+h*.66,q,Math.min(13,h*.42),'#fff','middle',w)}
-  else{const q=m&&v&&typeof v=='string'&&v.includes('|')&&k=='c'?read(s,+m[1],m[2]):'',lit=on?(o.lit&&on===1?o.lit:typeof on=='string'?on:'#9fe0fb'):0,dark=lit&&!['#1391b8','#2f6bff','#2f5bd0','#d2442f'].includes(lit);if(k=='c')name=(t||it[0])+': '+(q||'not set');
-   g=box(x,y,w,h,lit||o.f||(r?'#5f6871':'#444b50'),'#1a1e20')+(o.bar?`<rect x="${x}" y="${y+h-3}" width="${w}" height="2" fill="${o.bar}"/>`:'')+(k=='c'?txt(cx-2,cy,[t,q||(t&&t.includes('OMNI')?'':'not set')].filter(Boolean).join('\n'),9,'#f2f5f6','middle',w-6)+`<path d="M${x+w-8} ${y+4}l2.5 2.5l2.5 -2.5" stroke="#fff" fill="none"/>`:txt(cx,cy,t,z,o.c||(dark?'#0b1b24':'#f2f5f6'),'middle',w))}
+   g=box(x,y,w,h,'#070809',foc&&st.focus==r.slice(2)||m&&open==m[1]&&sub==(m[2]||'')&&cur==s?'#e833c9':o.w?'#e8ecee':'#15191b')+txt(cx,y+h*.27,t,Math.min(9,h*.34),'#e3e8ea','middle',w)+txt(cx,y+h*(t?.66:.52),q,o.z&&!t?o.z:Math.min(13,h*.42),'#fff','middle',w)}
+  else{const q=m&&v&&typeof v=='string'&&v.includes('|')&&k=='c'?read(s,+m[1],m[2]):'',lit=on?(o.lit&&on===1?o.lit:typeof on=='string'?on:'#9fe0fb'):0,dark=lit&&LUM(lit)>140;if(k=='c')name=(t||it[0])+': '+(q||'not set');
+   g=box(x,y,w,h,lit||o.f||(r?'#5f6871':'#444b50'),!lit&&o.f=='#ffffff01'?'none':'#1a1e20')+(o.bar?`<rect x="${x}" y="${y+h-3}" width="${w}" height="2" fill="${o.bar}"/>`:'')+(k=='c'?txt(cx-2,cy,[t,q||(t&&t.includes('OMNI')?'':'not set')].filter(Boolean).join('\n'),9,'#f2f5f6','middle',w-6)+`<path d="M${x+w-8} ${y+4}l2.5 2.5l2.5 -2.5" stroke="#fff" fill="none"/>`:txt(cx,cy,t,z,lit&&(dark||!o.on)?dark?'#0b1b24':'#f2f5f6':o.c||'#f2f5f6','middle',w))}
+  if(o.dn)g+=`<path d="M${x+w-8} ${y+3.5}l2.5 2.5l2.5 -2.5" stroke="#fff" fill="none"/>`;if(o.nw)g+=`<path d="M${x+w-6} ${y+2.5}h3.5v3.5h-3.5z" fill="#fff"/>`;
   if(!r||nav&&!NAV(r.slice(1)))return g;const sw=m&&typeof v=='string'&&v.slice(0,2)=='sw'||m&&m[3]!=null;
   return `<g data-l="${esc(r)}" role="button" tabindex="0" aria-label="${esc(name)}"${sw?` aria-pressed="${!!on}"`:''}>${g}</g>`}).join('')}</svg></div>`}
 function tapPic(r){const s=cur;msg='';if(r=='@close'){cur=null;info='';return draw()}if(r[0]=='@'){sub='';show2(r.slice(1));return draw()}
@@ -93,21 +99,23 @@ function tapPic(r){const s=cur;msg='';if(r=='@close'){cur=null;info='';return dr
  else if(typeof v=='string'&&v[0]=='>'){show2(v.slice(1));return draw()}else if(typeof v=='string'&&v[0]=='!'){msg=t[0]+': pressed. '+t[1];if((t[4]||{}).act=='flat')ch().b.forEach(q=>q[2]=0);if(/Clear All/.test(t[0]))for(const k in val)if(k.startsWith(s.id+'/6#'))delete val[k]}
  draw()}
 for(const ev of['click','keydown'])document.addEventListener(ev,e=>{if(ev=='keydown'&&e.key!='Enter'&&e.key!=' ')return;const g=e.target.closest?.('[data-l]');if(!g||!cur)return;e.preventDefault();const r=g.dataset.l,sl=$('.pic')?.scrollLeft;tapPic(r);if($('.pic')){$('.pic').scrollLeft=sl;document.querySelector(`[data-l="${CSS.escape(r)}"]`)?.focus({preventScroll:true})}});
+const views=s=>{const V=LAYOUTS[s.id].views;return V&&V.length>1?`<nav class="sib vw" aria-label="Pictures of this screen">${V.map((v,i)=>`<button data-v="${i}" aria-current="${i==(vw[s.id]||0)}">${esc(v.n)}</button>`).join('')}</nav>`:''};
 function draw(){
  const sib=cur&&SCR.filter(x=>x.g==cur.g&&x.g!='main');paint();
  $('#keys').innerHTML=KEYS.map(([n,a])=>{const[k,x]=a.split(':'),on=k=='bank'?st.bank==x:k=='sof'?st.sof:k=='enc'?st.enc:null;return `<button data-k="${a}" ${on===null?'':`aria-pressed="${!!on}"`}>${n}</button>`}).join('');
  $('#info').innerHTML=info||(cur?'':`<p><b>${by[st.home?'selected':'overview'].n}</b>. ${esc(by[st.home?'selected':'overview'].what)}</p><p>The pink frame is on <b>${say()}</b>. Change it with Turn − and Turn +, which stand for the TOUCH AND TURN knob. Tap a field twice for its own screen.</p>`);
  $('#scr').hidden=!cur;
- if(cur){const s=cur;$('#scr').innerHTML=`<header><div style="flex:1"><h1>${esc(s.n)}</h1><small>${s.at?esc(s.at)+'. ':'The manual does not say how to open it. '}${s.g=='ch'?'Channel: '+SCREEN.label(st,st.sel):'Page '+[].concat(s.p).join(', ')}</small></div><button data-k="close" aria-label="Close this screen">×</button></header>${sib.length>1?`<nav class="sib" aria-label="Screens in this menu">${sib.map(x=>`<button data-o="${x.id}" aria-current="${x==s}">${esc(x.n)}</button>`).join('')}</nav>`:''}<p class="lead">${esc(s.what)}</p>${LAYOUTS[s.id]?pic(s):''}<p class="lead"><small>${LAYOUTS[s.id]?`Drawn after the manual\'s picture. ${LAYOUTS[s.id].live?'Values are those of the channel you work on.':'It starts with the settings in that picture; values that belong to a channel are those of the channel you work on.'}`:'This is a list of the parts, not the layout of the screen.'} ${pages(LAYOUTS[s.id]?.p||s.p)}</small></p><div class="rows">${s.it.map((t,i)=>[t,i]).sort((a,b)=>LAYOUTS[s.id]?(b[1]==open)-(a[1]==open):0).map(([t,i])=>`<div class="row ${open==i?'on':''}" id="r${i}"><button class="nm" data-n="${i}" aria-expanded="${open==i}">${esc(t[0])}</button>${cell(s,i)}${extra(s,i)}</div>`).join('')}</div>`}
+ if(cur){const s=cur;$('#scr').innerHTML=`<header><div style="flex:1"><h1>${esc(s.n)}</h1><small>${s.at?esc(s.at)+'. ':'The manual does not say how to open it. '}${s.g=='ch'?'Channel: '+SCREEN.label(st,st.sel):'Page '+[].concat(s.p).join(', ')}</small></div><button data-k="close" aria-label="Close this screen">×</button></header>${sib.length>1?`<nav class="sib" aria-label="Screens in this menu">${sib.map(x=>`<button data-o="${x.id}" aria-current="${x==s}">${esc(x.n)}</button>`).join('')}</nav>`:''}<p class="lead">${esc(s.what)}</p>${LAYOUTS[s.id]?views(s)+pic(s):''}<p class="lead"><small>${LAYOUTS[s.id]?`Drawn after the manual\'s picture. ${LY(s).live?'Values are those of the channel you work on.':'It starts with the settings in that picture; values that belong to a channel are those of the channel you work on.'}`:'This is a list of the parts, not the layout of the screen.'} ${pages(LY(s)?.p||s.p)}</small></p><div class="rows">${s.it.map((t,i)=>[t,i]).sort((a,b)=>LAYOUTS[s.id]?(b[1]==open)-(a[1]==open):0).map(([t,i])=>`<div class="row ${open==i?'on':''}" id="r${i}"><button class="nm" data-n="${i}" aria-expanded="${open==i}">${esc(t[0])}</button>${cell(s,i)}${extra(s,i)}</div>`).join('')}</div>`}
  $('#msg').textContent=msg;post()}
 function post(){parent.postMessage({sim:{h:$('main').offsetHeight+2,state:{L:{...st,v:st.v},scr:cur&&cur.id}}},'*')}
-function show2(id,i=-1){if(id=='overview'||id=='selected'){st.home=+(id=='selected');cur=null;info=i>=0?rec(by[id],i):'';return}cur=by[id];open=i;sub='';info=''}
+const REFS=L=>typeof L.e=='function'?[]:L.e.map(e=>+/^\d+/.exec(e[6]||'')?.[0]);
+function show2(id,i=-1){let n;[id,n]=id.split('~');const V=LAYOUTS[id]?.views;if(V){if(n)vw[id]=n-1;else if(i<0)vw[id]=0;else if(!REFS(V[vw[id]||0]).includes(i))vw[id]=Math.max(0,V.findIndex(v=>REFS(v).includes(i)))}if(id=='overview'||id=='selected'){st.home=+(id=='selected');cur=null;info=i>=0?rec(by[id],i):'';return}cur=by[id];open=i;sub='';info=''}
 const rec=(s,i)=>{const t=s.it[i],o=t[4]||{};return `<p><b>${esc(t[0])}</b>. ${esc(t[1])}</p>${o.warn?`<p>Watch out: ${esc(o.warn)}</p>`:''}<div>${pages(t[3])}</div>${typeof t[2]=='string'&&t[2][0]=='>'?`<button data-o="${t[2].slice(1)}">Open ${esc(by[t[2].slice(1)].n)}</button>`:''}`};
 function act(a){const[k,x]=a.split(':');msg='';
  if(k=='home'){if(cur)cur=null;else st.home=1-st.home;info='';st.focus=st.home?'ag':'ag'+st.sel}
  else if(k=='bank'){st.bank=+x;info='';cur=null;if(+x)msg='The faders now control this bank. The sources do not show its channel names, so they are empty here.'}else if(k=='sof'){st.sof=1-st.sof;msg=st.sof?'SENDS ON FADER is on: the faders now set the level to a bus.':'SENDS ON FADER is off: the faders set the channel level again.'}
  else if(k=='enc'){st.enc=1-st.enc;msg=st.enc?'Channel encoder: each encoder sets one value of its own channel.':'Screen encoder: the encoders set the values on the touchscreen.'}
- else if(k=='turn'){turn(+x);if(!cur||!LAYOUTS[cur.id]?.live)cur=null;info=''}else if(k=='sel'){st.sel=+x;st.focus=st.home?'ag':'ag'+x;info=''}
+ else if(k=='turn'){turn(+x);if(!cur||!(cur&&LY(cur)?.live))cur=null;info=''}else if(k=='sel'){st.sel=+x;st.focus=st.home?'ag':'ag'+x;info=''}
  else if(k=='on'||k=='cue'){const c=ch();c[k]=1-c[k];msg=`${SCREEN.label(st,st.sel)}: ${k=='on'?'channel':'cue'} ${c[k]?'on':'off'}.`}
  else if(k=='open')show2(x);else if(k=='close'){cur=null;info=''}draw()}
 /* taps on the bay picture */
@@ -124,13 +132,13 @@ cv.addEventListener('pointerdown',e=>{const p=at(e);down={p,b:-1};if(st.home){co
 cv.addEventListener('pointermove',e=>{if(!down||down.b<0)return;const p=at(e),c=ch(),b=c.b[down.b];if(Math.hypot(p[0]-down.p[0],p[1]-down.p[1])<6&&!down.m)return;down.m=1;b[1]=clamp(Math.round(20*1000**((p[0]-136)/694)),20,20000);b[2]=clamp(Math.round((381-p[1])/5.65*2)/2,-20,20);st.focus='b'+down.b+'2';paint();post()});
 cv.addEventListener('pointerup',e=>{const d=down;down=null;if(!d)return;if(d.b>=0){st.focus='b'+d.b+'2';info='';draw();return}const p=at(e);if(Math.hypot(p[0]-d.p[0],p[1]-d.p[1])<14)tap(...p)});cv.addEventListener('pointercancel',()=>down=null);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;msg=d.k?msg:'';const s=cur;let f=null;if(!s&&!d.k&&!d.o)return;
- if(d.k)return act(d.k);if(!d.d&&!d.t&&!d.a&&!d.c&&!d.g)sub='';if(d.o){show2(d.o)}else if(d.n){open=open==d.n?-1:+d.n;f=`[data-n="${d.n}"]`}
+ if(d.k)return act(d.k);if(!d.d&&!d.t&&!d.a&&!d.c&&!d.g)sub='';if(d.v){vw[s.id]=+d.v;open=-1;f=`[data-v="${d.v}"]`}else if(d.o){show2(d.o)}else if(d.n){open=open==d.n?-1:+d.n;f=`[data-n="${d.n}"]`}
  else if(d.t){const i=+d.t;write(s,i,!read(s,i));open=i;f=`[data-t="${i}"]`}else if(d.d){const[i,n]=d.d.split(':').map(Number),v=s.it[i][2],big=(v.r[1]-v.r[0])/v.r[2]>400?10:1;write(s,i,clamp(+((read(s,i)??v.r[0])+n*v.r[2]*big).toFixed(3),v.r[0],v.r[1]));open=i;f=`[data-d="${d.d}"]`}
  else if(d.a){const i=+d.a,o=s.it[i][4]||{};msg=s.it[i][0]+': pressed. '+s.it[i][1];open=i;if(o.act=='flat')ch().b.forEach(q=>q[2]=0);if(o.act=='clearpatch')grid.clear();if(o.act=='clearchans')chans[s.id]=[];if(o.act=='clearcue')for(const q in st.v)st.v[q].cue=0;f=`[data-a="${i}"]`}
  else if(d.c){const m=chans[s.id],i=m.indexOf(+d.c);i<0?m.push(+d.c):m.splice(i,1);f=`[data-c="${d.c}"]`}else if(d.g){const n=+d.g;if(grid.has(n))grid.delete(n);else{for(let c=0;c<8;c++)grid.delete((n/8|0)*8+c);grid.add(n)}f=`[data-g="${n}"]`}else return;draw();if(f)$(f)?.focus({preventScroll:true})});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.s){write(cur,+d.s,e.target.value);open=+d.s;draw();$(`[data-s="${d.s}"]`)?.focus({preventScroll:true})}else if(d.r){open=+d.r;draw();$(`[data-r="${d.r}"]`)?.focus({preventScroll:true})}});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.r){write(cur,+d.r,+e.target.value);e.target.parentNode.querySelector('b').textContent=show(cur.it[d.r][2],+e.target.value);paint();post()}});
-addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)act(g.act);if(g.go){const[a,i]=g.go.split('/');if(by[a]){msg='';show2(a,+i);draw()}}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)act(g.act);if(g.go){const[a,i]=g.go.split('/');if(by[a]){msg='';show2(a,i==null?-1:+i);draw()}}});
 addEventListener('resize',post);document.fonts?.load('600 20px "Barlow Semi Condensed"').then(draw,draw);document.fonts?.ready.then(draw);draw();
 }
 </script></body></html>

@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["MGX series User Guide (PDF)", "https://data.yamaha.com/download/files/2926942", "11/2026"]], "items": [
+{"id": "f1", "n": "There is no sound", "p": [197, 198], "do": [["A cable or speaker is not connected right, or is off", "Check the cables and turn the speakers on."], ["The input source or output patch is wrong", "Check the INPUT screen and the Output Patch menu."], ["The gain or output level is too low, or [ON] is off", "Raise it and press [ON]."], ["A condenser microphone has no phantom power", "Set [+48V] on the INPUT screen to on."]], "k": "audio, silent"},
+{"id": "f2", "n": "There is no sound from the computer", "p": [197, 198], "do": [["The driver is not installed", "Install TOOLS for MGX/URX."], ["The buffer is too small", "Raise the buffer size in the Yamaha Steinberg USB Driver."], ["The audio settings or routing of the DAW are wrong", "Choose the Yamaha driver and check the routing."], ["The volume in the streaming software is low", "Turn it up."]], "k": "usb, daw, audio"},
+{"id": "f3", "n": "Audio Format is Unmixable (Mac)", "msg": 1, "p": [198], "do": [["Cubase did not close normally", "Press [Revert to Mixable] in the driver control panel."]]},
+{"id": "f4", "n": "The sound is distorted", "p": [199], "do": [["The connected devices are too loud", "Turn them down."], ["The gain is wrong", "Adjust it on the INPUT screen."]], "k": "audio"},
+{"id": "f5", "n": "The display is too dark", "p": [200], "do": [["", "Change Screen and Panel in the [Brightness] menu."]]},
+{"id": "f6", "n": "Recordings on microSD have the wrong date or time", "p": [200], "do": [["The clock battery is worn out (\"Low Battery\" or \"No Battery\")", "Have a service center replace the battery."]]},
+{"id": "f7", "n": "The firmware can't be updated", "p": [200], "do": [["The update failed", "Press [Retry], or [OK] to stop."]]},
+{"id": "f8", "n": "The mixer turns itself off", "p": [200], "do": [["Auto power off is on", "Change it in the [Power Management] menu."]], "k": "power"},
+{"id": "f9", "n": "Audio files can't be put on the sound pads, or the software does not link", "p": [200], "do": [["", "Close Device Center completely and start it again."]]}]});

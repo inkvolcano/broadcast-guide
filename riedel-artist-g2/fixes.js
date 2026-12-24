@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Artist Installation Guide", "https://interstage.dk/_arkiv/Sider/Produkter/Brochure_manual/Riedel/Riedel_Artist_man.pdf", "version 4.04, 2007"]], "items": [
+{"id": "f1", "n": "The red LED on a card is on", "p": [34], "do": [["The card reports a fault", "Riedel's table reads the lit red LED as ERROR. The green LED helps to narrow it down."], ["A client card's green LED flashes", "The card has no contact with the CPU card."], ["A client card's yellow LED is on", "The card has no configuration, or its firmware does not match."]], "k": "rood lampje led fout cpu client card"},
+{"id": "f2", "n": "A GPI card's yellow LED is on", "p": [34], "do": [["The card is not configured", "Configure it. When the green LED is on, the card is configured."]], "k": "geel lampje led gpi"}]});

@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ULTRIX-FR12 Installation Guide (PDF)", "https://documentation.rossvideo.com/files/Manuals/Routers/Ultrix/Installation%20Guides/ULTRIX-FR12%20Installation%20Guide%20%282101DR-603%29.pdf", "2101DR-603, v5 rev 9, October 2026"]], "items": [
+{"id": "f1", "n": "The ALARM port gives an alarm", "msg": 1, "p": [31], "do": [["Router matrix", "A fan failed, it is too hot, or its power failed."], ["Input or output blade", "It is too hot, or its power failed."], ["Power supply", "It failed, or it was removed."]], "k": "fan overheat psu"}]});

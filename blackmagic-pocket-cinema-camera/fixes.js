@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Blackmagic Pocket Cinema Camera manual", "https://documents.blackmagicdesign.com/UserManuals/BlackmagicPocketCinemaCameraManual.pdf", "March 2025"]], "items": [
+{"id": "f1", "n": "A flashing \"!\" on the record button", "msg": 1, "p": [60], "do": [["The camera drops frames: the card or drive is too slow for the chosen codec and resolution", "Use a card or drive from the maker's list of recommended media for that codec and frame size."], ["The recording must not go on with missing frames", "Set the camera to stop recording when it drops frames."]], "k": "dropped frames slow card"},
+{"id": "f2", "n": "The camera does not pair with the iPad", "p": [91], "do": [["The camera shows an error message", ""], ["", "Try to connect again."]], "k": "bluetooth app"},
+{"id": "f3", "n": "Footage is damaged after you take out the card", "p": [150], "do": [["The card was removed without ejecting it on the camera or computer", "Always eject the card first."]], "k": "corrupt media card"},
+{"id": "f4", "n": "A 3D LUT can't be imported", "p": [98], "do": [["All LUT slots in the camera are full", "Delete a few LUTs."]], "k": "colour color"},
+{"id": "f5", "n": "The screen gets darker by itself", "p": [38], "do": [["It is 35 °C or warmer. The camera lowers the brightness so that it does not get too hot", ""]], "k": "display dim overheat"}]});

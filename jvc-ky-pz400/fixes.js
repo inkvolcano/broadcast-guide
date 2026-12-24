@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC KY-PZ400N and PZ200 instructions (PDF)", "https://manuals.jvckenwood.com/download/files/B5A-4107-10.pdf", "B5A-4107-10, IM 2.10, 52 pages"]], "items": [
+{"id": "f1", "n": "No picture on the monitor", "p": [45], "do": [["The camera has no good power", "Check the power supply and its voltage. The POWER lamp must stay on."], ["The camera did not start up fully", "Restart it."], ["The video format or the monitor cable is wrong", "Check both."]], "k": "black screen"},
+{"id": "f2", "n": "The picture drops out now and then", "p": [45], "do": [["The video format or the monitor cable is not right", "Check both."]], "k": "shaking"},
+{"id": "f3", "n": "The picture is blurry when zoomed in", "p": [45], "do": [["The camera is not mounted firmly, or something near it vibrates", "Mount it on a stable spot."]]},
+{"id": "f4", "n": "No picture in the web browser", "p": [45], "do": [["", "The manual advises the VLC media player to receive the picture and sound."]]},
+{"id": "f5", "n": "The camera does not open in the browser", "p": [45], "do": [["The network does not work", "Test it with a computer."], ["The addresses do not match", "Check the IP address, subnet mask and gateway of the camera and the computer."], ["Another device has the same MAC address or uses the HTTP port", "Check that."]], "k": "web page"},
+{"id": "f6", "n": "You forgot the IP address or password", "p": [45], "do": [["", "Reset the camera to its factory settings. The manual on this page lists the default address, user name and password."]]},
+{"id": "f7", "n": "The remote control does not work", "p": [45], "do": [["The batteries are empty", "Replace them."], ["The camera is in the wrong mode, or the camera number on the remote does not match", "Check both."]]},
+{"id": "f8", "n": "Serial control does not work", "p": [45], "do": [["The protocol or address does not match", "Make them the same on both sides."], ["The cable is loose", "Check it."]], "k": "rs-422, rs-232"},
+{"id": "f9", "n": "The stream has a distorted picture or sound", "p": [45], "do": [["With H.264 or H.265", "Change the [Bit Rate]."], ["With MJPEG", "Change the [Qfactor]."]], "k": "streaming"}]});

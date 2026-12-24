@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["OGX-FR Series User Guide (PDF)", "https://documentation.rossvideo.com/files/Manuals/Signal%20Processing/openGear/OGX_FR.pdf", "8322DR-204-03, v3.0, May 2024"]], "items": [
+{"id": "f1", "n": "The cards get no reference signal, or the network settings are lost", "p": [26], "do": [["The GFC-8322 card is not seated properly", "Check that it is fully in its slot and that the metal latch is pushed down."]], "k": "genlock ip default connection"}]});

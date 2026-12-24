@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Blackmagic Micro Studio Camera 4K G2 manual", "https://documents.blackmagicdesign.com/UserManuals/BlackmagicMicroStudioCamera4KG2Manual.pdf", "August 2026"]], "items": [
+{"id": "f1", "n": "A flashing \"!\" on the record symbol", "msg": 1, "p": [26], "do": [["The camera drops frames: the USB-C flash disk is too slow for the chosen codec and resolution", "Use a faster disk or a lower data rate."], ["The recording must not go on with missing frames", "Set the camera to stop recording when it drops frames."]], "k": "dropped frames slow"}]});

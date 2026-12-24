@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AV-HS7300 Operating Instructions, DVQP1793XA", "https://pro-av.panasonic.net/manual/pdf/AV-HS7300E(DVQP1793XA)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "ALARM! Fan Stop, Power Failure or Temperature", "msg": 1, "p": [163], "do": [["The fan stopped, the power supply has a problem, or it is too hot inside", "Contact your dealer immediately. [OK] only removes the message. <SYS> > [MAINTENANCE] > [Alarm] shows which part it is."]], "k": "overheating, alarm"},
+{"id": "f2", "n": "A transition does not finish although the fader is pushed all the way", "p": [164], "do": [["The fader lever is out of adjustment", "Choose <SYS> > [MAINTENANCE] > [Boot] > [Fader Initial], choose [OK], then move the lever back and forth once."]]}]});

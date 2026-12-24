@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ALEXA Mini user manual (PDF)", "https://www.lensrentals.com/product-assets/4a748184-ad24-43b7-8d92-ef2421a85003/ccp%20manual.pdf", "SUP 6.1, 18 November 2020"]], "items": [
+{"id": "f1", "n": "Camera status light flashes red and green", "msg": 1, "p": [37], "do": [["The camera is in an error state", ""]], "k": "led indicator"},
+{"id": "f2", "n": "Camera status light is off (can't record)", "msg": 1, "p": [37], "do": [["The CFast card is full, not valid, or not in the camera", ""]], "k": "led indicator won't record"},
+{"id": "f3", "n": "Card status light solid red", "msg": 1, "p": [20], "do": [["Not ready to record: the card is full or not valid", ""]], "k": "led indicator cfast"},
+{"id": "f4", "n": "The card shows as full although there is space left", "msg": 1, "p": [73], "do": [["A CFast 2.0 card can hold at most 400 clips", "Use another card, or copy the clips and erase the card."]], "k": "media storage"},
+{"id": "f5", "n": "Alert about the card after the power was lost", "msg": 1, "p": [73], "do": [["The camera lost power while it was writing to the CFast 2.0 card", "Follow the instructions in the alert. The card may have to be formatted again."]], "k": "cfast corrupt"},
+{"id": "f6", "n": "EXT sync: none of the cameras is ready to record", "p": [98], "do": [["One camera in the group is not ready, so all cameras go idle", "Open the EXT sync info screen to see which one it is."]], "k": "multicam cluster won't record"},
+{"id": "f7", "n": "The fan gets louder although it is set to Low Noise", "p": [102], "do": [["With data rates above 100 MB/s the camera makes the fan faster by itself, to keep the cards from getting too hot", ""]], "k": "noise overheat cooling"}]});

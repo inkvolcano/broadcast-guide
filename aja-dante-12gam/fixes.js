@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DANTE-12GAM Series manual (PDF)", "https://www.aja.com/support/item-download/10117/AJA_DANTE-12GAM-Manual_v1.0r1.pdf", "version 1.0r1"]], "items": [
+{"id": "f1", "n": "The unit does not respond", "p": [26], "do": [["", "Turn the power off and on."], ["That does not help", "Unplug the PoE+ network cable and the power supply. Hold the Enter button while you connect the power supply again: the unit starts in Safeboot mode."]], "k": "hangs frozen"},
+{"id": "f2", "n": "Fan alarm", "msg": 1, "p": [21], "do": [["A fan fault. It can lead to overheating", "Clear the alarm on the web page. If it keeps coming back, contact AJA Support."]], "k": "temperature"}]});

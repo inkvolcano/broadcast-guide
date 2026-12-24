@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["PTZOptics G2 user manual (PDF)", "https://www.adorama.com/col/productManuals/PT30XSDIGYG2.pdf", ""]], "items": [
+{"id": "f1", "n": "There is no picture", "p": [57], "do": [["The camera has no power", "Check the power cord, the voltage and the POWER lamp."], ["The camera does not start right", "See whether it makes a short pan and tilt tour after power-on."], ["The cable is loose, or the screen shows another input", "Check the HDMI or SDI cable and choose the right input."]], "k": "no image"},
+{"id": "f2", "n": "The picture looks wrong", "p": [57], "do": [["The resolution is not supported by your software", "Set the rotary dial on the back to one that is."]]},
+{"id": "f3", "n": "The picture shakes", "p": [57], "do": [["The camera does not stand firm, or the building vibrates", "Check the mount and the furniture. A ceiling mount often shakes more than a wall mount. It is easier to see when you zoom in."]]}]});

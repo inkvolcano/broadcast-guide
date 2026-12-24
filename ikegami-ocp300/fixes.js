@@ -1,0 +1,21 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["OCP-300 Operation Manual (PDF)", "https://www.ikegami.com/dl/_en/4be2983bcdbc986c2b7bf6773f4709bf", "July 2014, 1st edition"]], "items": [
+{"id": "f1", "n": "The ALARM lamp flashes", "p": [247], "do": [["The BS/CCU found a fault in itself or in the camera", "Press the ALARM switch while it blinks for a simple diagnosis, or press [PM IND/PAGE] for the full one on the picture monitor."]], "k": "warning light"},
+{"id": "f2", "n": "The OPT lamp blinks amber or red", "p": [39], "do": [["The optical signal is weak", "Clean the optical connector. Check for too many connectors in a row and for a bent fiber cable."]], "k": "fiber"},
+{"id": "f3", "n": "The panel does not respond or hangs", "p": [248], "do": [["", "Hold the [STANDARD] switch for about 5 seconds, until the screen and lamps go off. Repeat it if needed. If that does not help, turn the unit that powers the OCP off and on."]], "k": "freeze, reset, locked"},
+{"id": "f4", "n": "RAM Data Break", "msg": 1, "p": [250], "do": [["The data in the memory is damaged", "The panel loads the user data or factory data itself. Press [OK] when it is ready."]]},
+{"id": "f5", "n": "FILE ALREADY EXIST", "msg": 1, "p": [129], "do": [["The memory card already has data with this name", "Press \"Yes\" to overwrite it."]], "k": "save"},
+{"id": "f6", "n": "DIFFERENT CAMERA CODE", "msg": 1, "p": [129], "do": [["The file was made by another camera", "Press \"Yes\" to load it anyway."]], "k": "load"},
+{"id": "f7", "n": "DIFFERENT FILE DATA", "msg": 1, "p": [129], "do": [["The file holds another type of data", ""]], "k": "load"},
+{"id": "f8", "n": "NO DATA LOAD", "msg": 1, "p": [130], "do": [["The file on the card has another data type and can't be loaded", ""]]},
+{"id": "f9", "n": "FILE NOT FOUND", "msg": 1, "p": [130], "do": [["There is no file on the memory card", ""]]},
+{"id": "f10", "n": "FILE SYSTEM ERROR", "msg": 1, "p": [130], "do": [["Something is wrong with the memory card system", ""]]},
+{"id": "f11", "n": "DIFFERENT TYPE DATA", "msg": 1, "p": [130], "do": [["The data format is different", ""]]},
+{"id": "f12", "n": "DATA NOT FOUND", "msg": 1, "p": [131], "do": [["There is no proper data on the memory card", ""]]},
+{"id": "f13", "n": "FILE BROKEN", "msg": 1, "p": [131], "do": [["The file on the memory card is broken", ""]]},
+{"id": "f14", "n": "FILE CANNOT CREATE", "msg": 1, "p": [131], "do": [["No file can be made on the memory card", ""]], "k": "save"},
+{"id": "f15", "n": "FILE NAME ERROR", "msg": 1, "p": [131], "do": [["The name of the file is not supported", ""]]},
+{"id": "f16", "n": "SYSTEM ERROR", "msg": 1, "p": [132], "do": [["COMMAND TROUBLE: the communication fails", ""], ["CAMERA DATA NOT FOUND: the camera does not have the data to save", ""], ["FILE CLEAR: the old file was lost while it was overwritten", ""]]},
+{"id": "f17", "n": "WRITE PROTECT", "msg": 1, "p": [132], "do": [["The memory card is locked", "Move the switch on the card out of [LOCK]."]], "k": "save"},
+{"id": "f18", "n": "CAMERA HEAD POWER OFF", "msg": 1, "p": [132], "do": [["The camera is off", "Turn the camera on before you save or load."]]},
+{"id": "f19", "n": "SCENE FILE ON", "msg": 1, "p": [132], "do": [["A scene file is on", "Turn the scene file off first."]]}]});

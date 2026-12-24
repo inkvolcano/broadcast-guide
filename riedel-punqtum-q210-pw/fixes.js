@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Q210 PW user manual (PDF)", "https://hibino-saleshub.com/media/files/_u/manual/file/RIEDEL_punQtum_Q210-PW_User_Manual_202502.pdf", "firmware 2.2, Japanese edition of the Riedel manual, on the site of distributor Hibino"]], "items": [
+{"id": "f1", "n": "The sound of the whole system stops after a while", "p": [10], "do": [["Two or more network switches are used, one of them filters multicast (IGMP snooping), and no switch acts as IGMP querier", "Set up one IGMP querier, usually on one of the switches."]], "k": "geen geluid no audio no sound netwerk switch"}]});

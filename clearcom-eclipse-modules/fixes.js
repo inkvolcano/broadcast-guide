@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: interface frames (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/Eclipse/Clear-Com_Interface_Frames_Manual.pdf", "by Clear-Com"]], "items": [
+{"id": "f1", "n": "PSU-101: a green power light is off", "msg": 1, "p": [14], "do": [["That power output failed, so the audio stops or is distorted", "Pull out the fuse holder of that output on the front and check the fuse. Spare fuses are in the holder."]], "k": "led dead no sound"},
+{"id": "f2", "n": "PSU-101: the alarm does not sound when the power fails", "p": [14], "do": [["The internal alarm runs on the +8 volt output. If that output fails, there is no alarm unless you use two units", ""]]}]});

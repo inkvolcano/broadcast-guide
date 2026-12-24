@@ -1,4 +1,4 @@
-/* AW-UE100: the wireless remote control, how-to steps and the web page, as extra tabs. Pages of the operating instructions. */
+/* AW-UE100: the wireless remote control, how-to steps, as an extra tab. Pages of the operating instructions. */
 window.UE100_MORE=[
 {n:'How to',p:34,what:'The basic jobs, step by step, with the wireless remote control.',items:[
  ['Turn the camera on','Give it power, press the CAM button of the camera, then hold ON/STANDBY for 2 seconds. The lamp turns green. Starting takes up to 30 seconds.',35,'power start'],
@@ -22,13 +22,6 @@ window.UE100_MORE=[
  ['1 to 12','Recall presets 1 to 12.',28],['PRESET/LIMIT','Hold it and press a number to store a preset. Also used for the movement limits.',28],['Arrows and 〇','Pan and tilt the camera, or operate the menu when it is open.',29],
  ['FOCUS F, N','Focus far or near, when focus is on manual.',29],['A/FOCUS, M/FOCUS','Automatic or manual focus.',29],['OPT ON, OFF','Night mode on or off.',29,'infrared'],['HOME','Hold for 2 seconds to point the camera straight ahead.',29],
  ['ZOOM T, W','Zoom in or out.',29],['FAST, SLOW','Speed of pan, tilt, zoom and focus. Hold the button for an even faster or slower speed, tap for the normal one.',29],['A/IRIS, M/IRIS','Automatic or manual iris.',29],['IRIS +, −','Open or close the iris, when it is on manual.',29]
-]},
-{n:'Web page',p:97,what:'The camera has its own web page for control, streaming and network settings. These are its main screens.',items:[
- ['Live','Shows the picture and has the pan, tilt, zoom, focus, iris, gain, white balance and preset controls.',[97,98,99,100,101],'browser control'],
- ['Setup, System','Frame rate, format, genlock, fan, outputs, and pan and tilt settings. Mostly the same settings as the camera menu.',[104,105]],['Setup, Date & Time','Clock, time server and time zone.',111],['Setup, Live page','Camera title and how the live picture is shown.',111],
- ['Setup, Video over IP','Streaming mode and the settings for H.264, H.265, JPEG, NDI, SRT, RTMP and MPEG2-TS.',112,'stream ndi srt rtmp'],['Setup, Audio','Audio input and network audio.',123],['Setup, Image adjust','Exposure, colour, detail and matrix.',124],['Setup, Lens','Focus, zoom and stabiliser.',131],['Setup, UHD Crop','Crop frames and outputs.',132],
- ['Setup, Tracking Data Output','Where free-d tracking data is sent.',139,'virtual studio'],['Setup, Cloud Server','Connection to a cloud server.',140],['Setup, User management','User accounts and which computers may connect.',[141,142],'password'],['Setup, Network','Address, DHCP and other network settings.',[143,146],'ip dhcp'],
- ['Setup, Maintenance','System log and product information, including the firmware version.',[158,159],'firmware update log']
 ]}].map(t=>({...t,items:t.items.map(([n,what,p,k])=>({n,what,p,k}))}));
 /* jobs for the search by task */
 window.UE100_TASKS=[

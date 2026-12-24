@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Insta360 EVO online manual", "https://onlinemanual.insta360.com/evo/en-us/camera/standaloneuse", "web pages, read December 2026"]], "items": [
+{"id": "f1", "n": "The EVO does not react", "u": ["Maker's page on this", "https://onlinemanual.insta360.com/evo/en-us/faq/camera"], "do": [["The battery is empty", "Charge it."], ["The camera hangs", "Hold the power button for 15 seconds."]], "k": "reageert niet vastgelopen start niet op freeze"},
+{"id": "f2", "n": "The light flashes blue", "u": ["Maker's page on this", "https://onlinemanual.insta360.com/evo/en-us/faq/camera"], "do": [["A fault with the microSD card", "Check that there is a card, that it is not full and that its format is right. Without a card this is normal."]], "k": "blauw knipperen led kaart"}]});

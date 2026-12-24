@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Insta360 Ace User Manual", "https://res.insta360.com/static/50c84159b9ed9c43cb6b7ad66177f717/Ace_UserManual_EN.pdf", ""]], "items": [
+{"id": "f1", "n": "The camera does not connect to the Insta360 app", "p": [39], "do": [["", "In the phone's Wi-Fi settings, choose the camera, enter its password and go back to the app."], ["", "Check that the app has the Network, Bluetooth and Local Network permissions."], ["", "Check that Wi-Fi is on in the camera."], ["", "Put the camera close to the phone."]], "k": "pairing phone wifi verbinding"},
+{"id": "f2", "n": "The firmware update fails", "p": [40], "do": [["", "Put the camera close to the phone."], ["", "Keep the app open on the screen."], ["", "Check that the phone has a stable network."]], "k": "upgrade software bijwerken"}]});

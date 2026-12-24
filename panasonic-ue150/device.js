@@ -1,4 +1,4 @@
-/* Panasonic AW-UE150 guide. Web page forms: web.js and webform.js. Explanations: operating instructions DVQP1812YA (PDF page = printed page). Model: model.js. Menus: menus.js and menu.html. */
+/* Panasonic AW-UE150 guide. Web page: pages.js, with the forms of web.js and webform.js. Explanations: operating instructions DVQP1812YA (PDF page = printed page). Model: model.js. Menus: menus.js and menu.html. */
 {
 const c=(id,n,g,p,what,x={})=>({id,n,g,p,what,...x}),press=(t,a)=>({try:[[t,a]]});
 const CAM=[
@@ -66,7 +66,7 @@ Guide({
  extras:[{id:'remote',n:'Wireless remote'},{id:'bracket',n:'Mount bracket',floor:-5.5}],
  models:[{id:'w',n:'White (W)'},{id:'k',n:'Black (K)'}],
  controls:[...CAM.map(({x,...r})=>x?{...r,x}:r),...REM],
- menus:{frame:'menu.html',title:'Practice remote, camera menu and web page',intro:'The remote works as on page 41: hold MENU for 2 seconds to open the menu, move with the arrows and confirm with M. The screens are laid out as in the manual, and all camera menu settings on the list are in them. The second button above the picture opens a copy of the setup page in the web browser.',tabs:window.UE150_TABS},
+ menus:{frame:'menu.html',title:'Practice remote, camera menu and web page',intro:'The remote works as on page 41: hold MENU for 2 seconds to open the menu, move with the arrows and confirm with M. The screens are laid out as in the manual, and all camera menu settings on the list are in them. The second button above the picture opens a copy of the web page of the camera, with the Live page and all setup pages. The third shows how you make the first account.',tabs:window.UE150_TABS},
  tasks:[
   {n:'Set the gain',say:'raise gain, lower gain, less noise, brighter, darker, versterking, ruis',steps:['Press OFF, LOW or HI under GAIN on the remote. LOW and HI add more gain than OFF.','For finer steps, use Gain in the camera menu.','Press AUTO under GAIN to go back to automatic.'],c:['rgain'],go:'br2|0',p:[34]},
   {n:'Open or close the iris by hand',say:'aperture, exposure, brighter, darker, diafragma',steps:['Press M/IRIS.','Press IRIS + to open the iris, or IRIS – to close it.','Press A/IRIS to go back to automatic.'],c:['rmi','rip','rim','rai'],p:[34]},
@@ -78,7 +78,7 @@ Guide({
   {n:'Open the camera menu and change a setting',say:'osd, settings, instellingen, menu openen',steps:['Press the CAM1 to CAM4 button of your camera.','Hold MENU for about 2 seconds.','Move with the arrows to a menu and press the M button.','Move to the setting and press the M button. The value starts to blink.','Change it with the arrows and press the M button to confirm.','Hold MENU for about 2 seconds to leave the menu.'],c:['rmenu','rpad','rcam'],p:[41]},
   {n:'Limit how far the camera turns',say:'pan limit, tilt limit, limiter, begrenzen',steps:['Press the CAM1 to CAM4 button of your camera.','Turn the camera to the position that must be the limit.','Tap MENU briefly.','Hold down PRESET and press the arrow for that side for 2 seconds. The tally lamp blinks once when the limit is set.','Do the last two steps again to release it. The tally lamp then blinks twice.'],c:['rmenu','rpreset','rpad'],p:[137]},
   {n:'Put the camera in standby',say:'turn off, power off, sleep, uitzetten',steps:['Press the CAM1 to CAM4 button of your camera.','Press ON/STANDBY for about 2 seconds. The status lamp turns orange.'],c:['ron','rcam'],p:[28]}],
- gaps:['The practice remote follows the button order on page 22. The blue marking and the row of buttons to hold are ours.','The practice web page has the forms for network, streaming, sound, users and maintenance. The pages System, Image adjust, Lens, UHD Crop and Preset position are not repeated, because most of their settings are also in the camera menu. The live screen is explained in the list, without a practice copy.',
+ gaps:['The practice remote follows the button order on page 22. The blue marking and the row of buttons to hold are ours.','The practice web page shows every screen that has a picture in the manual, with the values in that picture. Those are not always the factory settings. Buttons on the Live page only explain themselves, they do not move the 3D camera.',
   'For RTMP streaming, page 98 contradicts itself on when the Stream key box appears: a note says with Type1, the explanation and the picture say with Type2.',
   'Page 40 shows a Horizontal Phase Step setting that is missing from the menu list on pages 54 and 70, so it is left out here.',
   'The manual gives numbered screens, such as Picture 1/8, but does not say how you go to the next one. The practice menu has separate buttons for that, below the picture. It also does not say which arrow raises a value.',

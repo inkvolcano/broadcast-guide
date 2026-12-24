@@ -69,6 +69,7 @@ const controls=[
 {id:'fan',n:'Fan cover',g:'bod',what:'The fan is below this plate.',warn:'Keep it open.',p:13,go:'70.3'},
 {id:'vents',n:'Air openings',g:'bod',what:'Openings with small holes at the front and on both sides.',unsure:['The manual shows them but does not name them.'],p:[9,10,12]}];
 const tabs=[{n:'Status and alarms',p:64,what:'Press STATUS.',items:[{n:'Status pages',what:'Recording or playback, timecode, time-lapse and alarms.',go:'status',p:64},...CAL.map(a=>({n:a[0],what:a[1],p:a[2]}))]},...CTABS.map(([n,m,q])=>{const L=q.map(i=>CM.find(p=>p.id==i)),S=new CionSim;return {n,p:[].concat(L[0].p)[0],what:`Press ${m.toUpperCase()}, then turn the knob.`,items:L.map(p=>{const o=p.o||(p.id=='14.1'?CPR:null);return {n:p.id+' '+p.n,what:p.w+(p.x?' '+p.x:''),go:p.id,p:p.p,...(o&&o.length<16?{o:o.map(x=>x+(p.h?.[x]?': '+p.h[x]:'')+(x==p.d&&!p.nd?' (factory setting)':''))}:p.h?{o:Object.keys(p.h).map(x=>x+': '+p.h[x])}:{})}})}})];
+tabs.push(AJA_WEB_TAB(66));
 const tasks=[
 {n:'Record a clip',say:'start recording, opnemen, opname starten',steps:['Check the picture size and frame rate under FPS, and the quality in 14.1 under MEDIA.','Press the red button. It lights up.','Press it again to stop.'],c:['rec','fps','media'],p:29,go:'23.1'},
 {n:'Play a clip',say:'playback, watch, afspelen, terugkijken',steps:['Press stop.','Turn the knob to the clip.','Press play. Press stop twice for the live picture.'],c:['knob','play','stop'],p:[30,31]},
@@ -108,7 +109,7 @@ Guide({
  groups:[{id:'op',n:'Screen and menu buttons'},{id:'tr',n:'Recording and playing'},{id:'st',n:'Memory'},{id:'snd',n:'Sound'},{id:'vid',n:'Video outputs'},{id:'con',n:'Sync, network and control'},{id:'pow',n:'Power'},{id:'len',n:'Lens and focus'},{id:'han',n:'Top handle'},{id:'bod',n:'Body and mounting'}],
  start:{n:'Tap any control',what:'Drag to turn the camera. Tap a button or connector to read what it does. The buttons also work: the screen and lights react.'},
  controls,build,tasks,
- menus:{title:'Working screen and buttons',intro:'A copy of the screen and buttons you can operate. Turn and push the knob, or choose a setting in the list to jump to it. The screen on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working screen and buttons',intro:'A copy of the screen and buttons you can operate. Turn and push the knob, or choose a setting in the list to jump to it. The screen on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the drawings with sizes on p. 92 to 96 of the manual and the photos on p. 7 to 17, 24 and 29.',
  gaps:[
   'The manual shows the screen with a clip and with one setting (photos on p. 11 and 30), and the text over the monitor picture (p. 39). The letters are close to those photos, not exact. How a setting looks while you change it is only described.',
@@ -124,7 +125,7 @@ Guide({
   'The text of 17.2 calls the take setting 17.8. The list calls it 17.6.',
   'The serial number, software version, MAC address and playlist stay empty. The clips, space left, light, sound, battery and clock are practice values.',
   'The drawings do not show how deep the openings are, or what is inside the lens mount and behind the doors. The depth of the connector opening is an estimate from the photo on p. 19.',
-  'The web page of the camera (p. 66 to 80) is not copied here. It has the same settings, plus playlists, preset names, several cameras together, copying clips and updates.',
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.',
   'AJA also sold loose accessories: baseplates, arms, a viewfinder mount and a handgrip (p. 81 to 88). They are not in the model.'
  ]
 });

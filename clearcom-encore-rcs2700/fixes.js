@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: RCS-2700 instruction manual (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/Encore/Clear-Com_RCS-2700_Manual.pdf", "part 810500Z, Rev. 1, 2007"]], "items": [
+{"id": "f1", "n": "The fault light stays on after the start and the expansion light blinks", "p": [43], "do": [["The system configuration is wrong", "Turn the power of the system off and check that the address switches are set to the right unit numbers."]]},
+{"id": "f2", "n": "A destination does not go to the source you choose", "p": [43], "do": [["The input power is wrong", "Keep it at 27 to 33 V. A separate 30 V DC power supply is possible."]], "k": "power"}]});

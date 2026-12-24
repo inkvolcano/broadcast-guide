@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LU600 user guide (PDF)", "https://uploads-ssl.webflow.com/5d0a7be36c1bd549a83695f9/5dcfc9b099141d661e5f6f3f_liveu-lu600-user-guide-v75x--7may2019.pdf", ""]], "items": [
+{"id": "f1", "n": "The LU600 does not connect to the internet", "p": [95], "do": [["There is no mobile coverage", ""], ["There is no SIM card, or it is not active or has no data plan", "Check the SIM cards."], ["A modem is loose", "Check the USB ports inside."], ["The APN of a modem is wrong", "Set it."]], "k": "network cellular modem"},
+{"id": "f2", "n": "You want to know whether the LU600 is online", "p": [95], "do": [["", "Look at the Connections screen. A connected interface has a green mark. Also check that the unit is not set to offline."]]},
+{"id": "f3", "n": "You hear nothing in the earphones (IFB)", "p": [96], "do": [["The earphones were connected after the stream started", "Connect them first, or turn on IFB Always On in LiveU Central."], ["IFB is not set up on the LU2000 server", "Set it up there."]], "k": "audio headphones"},
+{"id": "f4", "n": "The APN is not set by itself", "p": [94], "do": [["", "Set the APN by hand. See the LiveU Central user guide."]], "k": "sim modem"}]});

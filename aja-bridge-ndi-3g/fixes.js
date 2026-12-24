@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BRIDGE NDI 3G manual (PDF)", "https://www.aja.com/support/item-download/10409/AJA_BRIDGE-NDI-3G_Manual_v1.10.pdf", "version 1.10"]], "items": [
+{"id": "f1", "n": "The unit gives trouble or drops frames", "p": [78], "do": [["", "Click Refresh App on the System Settings screen. It clears problems, resets all channels and sets the counters for dropped frames to zero. The output stops for a few seconds."]], "k": "drops hang"},
+{"id": "f2", "n": "There is no network connection", "p": [78], "do": [["", "Look at Network 1 and Network 2 on the Status screen to see if the link is up."]], "k": "ndi offline"}]});

@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LDK 8300 High-speed HD camera User's Guide", "https://archive.org/details/manualzilla-id-6922204", "version 4.0, June 2011, document 3922 496 31001, read from the copy on archive.org"]], "items": [
+{"id": "f1", "n": "Precondition fail", "msg": 1, "p": [60], "do": [["No white balance memory is chosen", "Choose FL50, FL60, AW1 or AW2 first."]], "k": "witbalans white balance mislukt"},
+{"id": "f2", "n": "Light level too low", "msg": 1, "p": [61], "do": [["There is too little light for the white balance", "Give more light."]], "k": "witbalans white balance donker mislukt"},
+{"id": "f3", "n": "The circuit breaker switches the power off", "p": [44], "do": [["It draws too much current", "Look for a faulty unit before you press the breaker button again."]], "k": "zekering stroom uit no power"},
+{"id": "f4", "n": "BATT lights in the viewfinder", "p": [44], "do": [["The power from outside is below 11.5 V", "Charge or change the battery, or check the power supply."]], "k": "accu batterij leeg zoeker"},
+{"id": "f5", "n": "You get error messages that are not true", "p": [10], "do": [["The connectors were not pushed in well", "Connect them in one quick, firm move."]], "k": "foutmelding kabel connector false error"}]});

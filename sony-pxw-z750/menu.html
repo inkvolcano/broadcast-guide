@@ -21,6 +21,8 @@ button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
 <div class="sw"><span>REC START</span><div><button id="rec">REC</button></div></div></div>
 <div class="row" id="set"></div>
 </div>
+<script src="../webui-shared/webui.js"></script>
+<script src="../webui-shared/sony-camcorder.js"></script>
 <script src="menus.js"></script>
 <script>
 /* Every screen here follows a drawing in the manual: menu p. 88, status screens p. 13 to 15, viewfinder p. 16.
@@ -205,6 +207,7 @@ document.onkeydown=e=>{if(e.target.tagName=='BUTTON'&&e.key=='Enter')return;cons
 /* go: "Page name|item number" or "act:name" */
 function go(t){if(t.startsWith('act:')){const a=t.slice(4);if(a=='open'){s.open=true;s.lv=0;s.stat=-1;return show()}return run(a)}const[n,i]=t.split('|'),m=MENUS.findIndex(x=>x!='User'&&(MENU[x]||[]).some(p=>p.t==n));if(m<0)return;s.open=true;s.stat=-1;s.m=m;s.pi=MENU[MENUS[m]].findIndex(p=>p.t==n)+1;s.f1=s.f2=0;s.lv=i==null?1:2;s.si=(+i||0)+1;show()}
 addEventListener('message',e=>{if(e.source!=parent)return;const m=e.data?.guide;if(!m)return;if(m.act)run(m.act);if(m.go)go(m.go)});
+const WEB=WEBUI.mount({host:$('wrap'),main:'Viewfinder menu',specs:SONYWEB('z750','https://www.adorama.com/col/productManuals/SOPXWZ750.pdf'),post:()=>show(1)});
 document.fonts?.ready.then(()=>show(1));addEventListener('resize',()=>show(1));show();
 window.__sim={s,st,turn,push,cancel,esc,run,go,get,page,VF};
 }

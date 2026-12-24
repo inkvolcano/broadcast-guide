@@ -1,0 +1,14 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["The same manual as a PDF, at Adorama (used for the page links)", "https://www.adorama.com/col/productManuals/GPHERO13A.pdf", ""]], "items": [
+{"id": "f1", "n": "The camera does not turn on", "p": [56], "do": [["The battery is empty", "Charge it."], ["Charging does not help", "Restart the camera: hold the Mode button for 10 seconds."]], "k": "won't power on gaat niet aan accu batterij"},
+{"id": "f2", "n": "The camera does not react to a button", "p": [56, 48], "do": [["", "Hold the Mode button for 10 seconds. This restarts it, and your settings stay."]], "k": "vastgelopen freeze reageert niet"},
+{"id": "f3", "n": "Camera is too hot", "msg": 1, "p": [47], "do": [["The camera reached its limit", "Let it cool down. Next time, choose a lower resolution and frame rate."]], "k": "te heet oververhitting overheating"},
+{"id": "f4", "n": "SD card error", "msg": 1, "p": [47], "do": [["The camera found a problem with the card", "Restart the camera. It tries to repair damaged files by itself."]], "k": "sd kaart fout geheugenkaart"},
+{"id": "f5", "n": "Memory card full", "msg": 1, "p": [48], "do": [["", "Move or delete files."]], "k": "sd kaart vol geheugenkaart"},
+{"id": "f6", "n": "A message says that the SD card is rated too low", "p": [48], "do": [["The card is too slow, or worn", "Use a card rated A2 V30, UHS-3 or higher."]], "k": "sd kaart traag langzaam slow card"},
+{"id": "f7", "n": "The File Repair icon shows", "p": [48], "do": [["The camera lost power while recording, or the file was not saved well", "Wait. The camera repairs the file and tells you when it is done."]], "k": "bestand beschadigd damaged file"},
+{"id": "f8", "n": "Battery low, powering off", "msg": 1, "p": [48], "do": [["The battery is below 10%", "Charge it. When it runs out, the camera saves the video first."]], "k": "accu leeg batterij"},
+{"id": "f9", "n": "Playback on the computer is choppy", "p": [56], "do": [["The computer can't handle HEVC files", "Use the newest GoPro Player."], ["The computer is too slow for your player", "Check what the player needs."]], "k": "afspelen hapert schokkerig"},
+{"id": "f10", "n": "You forgot the user name or password of the camera", "p": [56], "do": [["", "Swipe down, swipe left, then tap Preferences, Connections, Camera Info."]], "k": "wachtwoord vergeten wifi"},
+{"id": "f11", "n": "You can't find the camera", "p": [56], "do": [["", "Tap Locate Camera in the GoPro Quik app. The camera beeps if it is in Bluetooth range."]], "k": "kwijt zoeken lost"},
+{"id": "f12", "n": "You want all settings back to the start", "p": [49], "do": [["", "Swipe down, swipe left, then tap Preferences, Reset, Factory Reset. Your files stay on the card."]], "k": "fabrieksinstellingen reset"}]});

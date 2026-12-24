@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: FreeSpeak II Base II user guide (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/FreeSpeakII_BaseII_v1.5.2/FSII-BASE-II_UserGuide-399G169F.pdf", "January 2021"]], "items": [
+{"id": "f1", "n": "The reception is poor while the signal is strong (high FER)", "p": [43], "do": [["Another radio device is in the area", "Check with a band monitor or a spectrum analyzer."], ["Surfaces reflect the signal", "Place the transceivers elsewhere. Clear-Com can advise you."]], "k": "bereik storing ruis interference range dropouts"},
+{"id": "f2", "n": "There is interference in an area", "p": [34], "do": [["", "Use one beltpack fewer for each transceiver."]], "k": "storing bereik interference beltpack"}]});

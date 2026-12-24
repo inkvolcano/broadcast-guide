@@ -11,10 +11,10 @@ const models=c=>c.variants.length>1?count(c.variants.length,'model','models')+',
 const sd=$('#sd'),dd=$('#dd');
 
 /* ---------- home ---------- */
-const best=C.filter(c=>c.shelf).sort((a,b)=>a.shelf-b.shelf);
-$('#shelf').innerHTML=best.map(c=>`<a href="#${c.id}" style="--r:${(Math.sqrt(c.pic[0]/c.pic[1])).toFixed(2)}">${pic(c)}${esc(c.name)}</a>`).join('');
 $('#big span').textContent=`Search ${total.toLocaleString('en')} parts and menus`;
-$('#tries').innerHTML=['Lower the gain','Picture too dark','Set white balance','Fade to black','Add phantom power'].map(t=>`<button data-try="${t}">${t}</button>`).join('');
+/* the questions on the home page: each one opens the search with these words */
+const FAQ=['Lower the gain','Picture too dark','Set white balance','Fade to black','Add phantom power'];
+$('#faq ul').innerHTML=FAQ.map(t=>`<li><button data-try="${esc(t)}">${esc(t)}</button></li>`).join('');
 $('#mk').innerHTML=makers.map(m=>{const l=C.filter(c=>c.maker==m);return `<a href="#maker-${slug(m)}" data-m="${slug(m)}">${pic([...l].sort((a,b)=>b.n-a.n)[0])}<b>${esc(m)}</b><span>${count(l.length,'device','devices')}</span></a>`}).join('');
 $('#ml').innerHTML=makers.map(m=>{const s=new Map;for(const c of C.filter(c=>c.maker==m))for(const [u,n,d] of c.man)if(c.main.includes(u)&&!s.has(u))s.set(u,[n,d]);return `<section><h3>${esc(m)}</h3><ul>${[...s].map(([u,[n,d]])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>${d?`<small>${esc(d)}</small>`:''}</li>`).join('')}</ul></section>`}).join('');
 function gear(maker,type){
@@ -61,14 +61,47 @@ $('#variant').onchange=e=>go(now,e.target.value);
 /* ---------- search over every device ---------- */
 let S=null,wait=null,fm='',all=null;const q=$('#q');
 const load=()=>wait??=fetch('search.json').then(r=>r.json()).then(d=>{S=d.map(([id,l])=>({c:by[id],l:l.map(r=>({n:r[0],label:r[1],g:r[2],what:r[3],id:r[4],k:r[5],v:r[6],also:r[7],kind:r[8].t,pos:r[8].pos,steps:r[8].steps}))})).filter(x=>x.c);look()}).catch(e=>{console.error(e);wait=null;$('#sr').innerHTML='<p>The search list did not load. Close this and try again.</p>'});
-function find(text){if(text!=null)q.value=text;all=null;if(!sd.open)sd.showModal();q.focus();q.select();look();load()}
+/* the same window searches parts and menus, or problems and the makers' fixes */
+let prob=false,P=null,pwait=null;
+const loadP=()=>pwait??=fetch('problems.json').then(r=>r.json()).then(d=>{P=d.map(([id,man,none,l])=>({c:by[id],man,none,l})).filter(x=>x.c);look()}).catch(e=>{console.error(e);pwait=null;$('#sr').innerHTML='<p>The list of fixes did not load. Close this and try again.</p>'});
+const setMode=p=>{prob=p;document.querySelectorAll('#sm button').forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.sm==p));q.placeholder=p?'What goes wrong?':'What do you want to do?';fm='';all=null;p?loadP():load()};
+function find(text,p=false){if(text!=null)q.value=text;setMode(p);if(!sd.open)sd.showModal();q.focus();q.select();look()}
+$('#sm').onclick=e=>{const b=e.target.closest('button');if(b){setMode(!!b.dataset.sm);look();q.focus()}};
 const names=c=>c._d??=(c.name+' '+c.maker+' '+c.variants.map(v=>v[1]).join(' ')).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1&&!/^(and|control|panel|panels|camera|cameras|studio|monitoring|first|generation|converter|converters|broadcast|design|cinema)$/.test(x));
+const flat=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+/* a model as people type it: V-1HD, v1hd and V1 HD are the same. An exact name wins; otherwise the start or a part of a name will do, but never half a number: x32 is not X3200 */
+const parts=c=>c._p??=[c.name,...c.variants.map(v=>v[1])].map(n=>n.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+const exact=(c,x,f)=>names(c).includes(x)||f.length>2&&parts(c).some(t=>t.some((_,i)=>{let k='';for(let j=i;j<t.length&&k.length<f.length;j++)k+=t[j];return k==f}));
+const loose=(c,x,f)=>x.length>3&&flat(c.maker).replace(/\d+$/,'')==f||x.length>3&&/\d/.test(x)&&names(c).some(n=>n.startsWith(x)&&!(/\d$/.test(x)&&/\d/.test(n[x.length])))||/\d/.test(x)&&/[a-z]/.test(x)&&f.length>2&&parts(c).some(t=>{const n=t.join('');for(let i=n.indexOf(f);i>-1;i=n.indexOf(f,i+1))if(!(/\d/.test(f[0])&&/\d/.test(n[i-1]))&&!(/\d$/.test(f)&&/\d/.test(n[i+f.length])))return true});
+const inNames=w=>new Map(w.map(x=>{const f=flat(x),e=C.filter(c=>exact(c,x,f));return[x,e.length?e:C.filter(c=>loose(c,x,f))]}));
+const chipRow=l=>`<div class="ch">${l.map(t=>`<button data-say="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+/* problems: the symptom, and if you like a brand or model. An open guide is searched first. */
+/* a word such as "media" is in some model names, but in a question about a problem it is part of the message */
+const common=x=>{if(/\d/.test(x)||makers.some(m=>m.toLowerCase().split(/\W+/).includes(x)))return false;let n=0;for(const p of P)if(p.l.some(y=>y.n.toLowerCase().split(/\W+/).includes(x))&&++n>9)return true;return false};
+function lookP(){
+ const text=q.value.trim(),w=text.toLowerCase().split(/\s+/).filter(Boolean),out=$('#sr');$('#sf').innerHTML='';
+ if(!P){out.innerHTML='<p>Loading the list…</p>';return}
+ const n=P.filter(x=>x.l.length).length;
+ if(!w.length){const here=now&&P.find(x=>x.c==now);out.innerHTML=`<p>${here?.l.length?`Say what goes wrong with the ${esc(short(now))}, or type the message it shows.`:'Say what goes wrong, or type the message you see. Add the name of your device, such as “no picture V-1HD”.'} The fixes come from the makers' manuals, for ${count(n,'device','devices')} so far.</p>${chipRow(here?.l.length?FIX.chips(here.l):FIX.SYM.slice(0,14).map(s=>s.n))}`;return}
+ const m=inNames(w),devW=w.filter(x=>m.get(x).length&&m.get(x).length<C.length*.75&&!FIX.read(x).sy.length&&!common(x)),rest=w.filter(x=>!devW.includes(x)).join(' '),hits=[],bare=[];
+ const most=Math.max(0,...C.map(c=>devW.filter(x=>m.get(x).includes(c)).length));
+ for(const x of P){const d=devW.filter(k=>m.get(k).includes(x.c)).length;if(most&&d<most&&x.c!=now)continue;
+  const r=rest?FIX.find(rest,x.l):x.l.map(y=>({x:y,s:1}));if(!r.length){if(d&&d==most)bare.push(x);continue}hits.push({...x,r,s:d*30+r[0].s+(x.c==now&&!most?40:0)-(x.c.consumer?.5:0)})}
+ /* nothing for the device in the question: say so first, then show the same problem on other devices */
+ const other=!hits.length;if(other)for(const x of P){const r=FIX.find(most&&rest||text,x.l);if(r.length)hits.push({...x,r,s:r[0].s+(x.c==now?40:0)})}
+ const top=Math.max(0,...hits.map(h=>h.s));hits.sort((a,b)=>b.s-a.s||b.r.length-a.r.length);const keep=hits.filter(h=>h.c==now||h.s>=top*(top>=30?.1:.6)),ms=[...new Set(keep.map(h=>h.c.maker))].sort();if(!ms.includes(fm))fm='';
+ if(ms.length>1)$('#sf').innerHTML=['',...ms].map(m=>`<button data-fm="${esc(m)}" aria-pressed="${m==fm}">${esc(m||'All makers')}</button>`).join('');
+ const l=keep.filter(h=>!fm||h.c.maker==fm),un=most?C.filter(c=>devW.filter(x=>m.get(x).includes(c)).length==most&&!P.some(x=>x.c==c)):[],some=a=>a.length<7?a.map(c=>esc(c.name)).join(', '):a.slice(0,5).map(c=>esc(c.name)).join(', ')+` and ${a.length-5} more`;
+ const non=bare.filter(x=>!x.l.length),had=bare.filter(x=>x.l.length),first=!most||!other?'':(had.length?`<h3>${had.length==1?esc(had[0].c.name):'The device you named'}</h3><p>${had.length==1?'Its':'The'} manual${had.length==1?' has':'s have'} no fix for ${rest?`“${esc(rest)}”`:'this'}${had.length==1?'':': '+some(had.map(x=>x.c))}.</p>${had.slice(0,3).map(x=>`<button class="row more" data-c="${x.c.id}" data-v="" data-t="fix:${esc(x.l[0].id)}">See the problems it does cover${had.length>1?': '+esc(x.c.name):''}</button>`).join('')}`:'')+(non.length==1?`<h3>${esc(non[0].c.name)}</h3><p>${esc(non[0].none||'We found no troubleshooting section and no list of error messages in its manual ('+non[0].man.join('; ')+').')}</p>`:non.length?`<p>We found no troubleshooting section and no list of error messages in the manuals of: ${some(non.map(x=>x.c))}.</p>`:'')+(un.length?`<p>We have not gone through the manual${un.length>1?'s':''} for problems yet of: ${some(un)}.</p>`:'')+(l.length&&rest?`<h2>The same problem on other devices</h2><p>These fixes are for other devices and may not fit yours.</p>`:'');
+ out.innerHTML=first+(l.length>5&&!most?'<p>Many devices have this problem. Add the name of yours to see its own fix.</p>':'')+l.slice(0,30).map(({c,r})=>{const k=all==c.id?300:l.length==1?12:2;return `<h3>${esc(c.name)}</h3>${r.slice(0,k).map(({x})=>`<button class="row" data-c="${c.id}" data-v="${esc(x.m?.find(i=>c.variants.some(v=>v[0]==i))||'')}" data-t="fix:${esc(x.id)}"><b>${esc(x.n)}</b>${x.msg?'<small class="pl">Message</small>':''}${x.do.slice(0,3).map(([a,b])=>`<span class="do">${a?`<i>${esc(a)}${b?': ':'.'}</i>`:''}${esc(b)}</span>`).join('')}${x.do.length>3?`<small>and ${count(x.do.length-3,'more cause','more causes')}</small>`:''}</button>`).join('')}${r.length>k?`<button class="row more" data-all="${c.id}">Show all ${r.length} in this device</button>`:''}`}).join('')
+  ||'<p>No fix found. Try other words, or type the message exactly as it shows.</p>'}
 function look(){
+ if(prob)return lookP();
  const text=q.value.trim(),w=text.toLowerCase().split(/\s+/).filter(Boolean),out=$('#sr');
  if(!w.length){$('#sf').innerHTML='';out.innerHTML='<p>Say it in your own words, such as “I want to lower the gain” or “picture too dark”. Or type the word printed on the device. You can add a device or brand name.</p>';return}
  if(!S){out.innerHTML='<p>Loading the list…</p>';return}
  /* a brand or model in the question narrows it down; the rest is what to look for */
- const inName=new Map,hits=[];for(const x of w)inName.set(x,C.filter(c=>names(c).includes(x)||x.length>3&&/\d/.test(x)&&names(c).some(n=>n.startsWith(x))));
+ const inName=inNames(w),hits=[];
  const devW=w.filter(x=>inName.get(x).length&&inName.get(x).length<C.length*.75),rest=w.filter(x=>!devW.includes(x)).join(' '),full=ASK.read(text),part=ASK.read(rest);
  for(const {c,l} of S){const d=devW.filter(x=>inName.get(x).includes(c)).length,r0=ASK.best(d?part:full,l,300),whole=d==w.length||d&&!part.words.length;
   if(!whole&&!r0.length)continue;hits.push({c,d,whole,r:whole&&!rest?[]:r0,s:d*30+(whole?20:0)+(r0[0]?.s||0)+(c==now?12:0)-(c.consumer?.5:0)})}
@@ -76,11 +109,13 @@ function look(){
  const named=hits.some(h=>h.d),keep=hits.filter(h=>named?h.d:h.s>=Math.min(top*.5,top-3)||h.s>4.5),ms=[...new Set(keep.map(h=>h.c.maker))].sort();if(!ms.includes(fm))fm='';
  $('#sf').innerHTML=ms.length>1?['',...ms].map(m=>`<button data-fm="${esc(m)}" aria-pressed="${m==fm}">${esc(m||'All makers')}</button>`).join(''):'';
  const l=keep.filter(h=>!fm||h.c.maker==fm),title=(devW.length?part:full).title;
- out.innerHTML=l.length?(title?`<h2>${esc(title)}</h2>`:'')+l.slice(0,40).map(({c,whole,r})=>{const m=all==c.id?300:l.length==1?12:3;return `<h3>${esc(c.name)}</h3>${whole?`<button class="row" data-c="${c.id}"><b>Open the guide</b><span>${models(c)}${c.n.toLocaleString('en')} explanations</span></button>`:''}${r.slice(0,m).map(({row:x,tip})=>`<button class="row" data-c="${c.id}" data-v="${esc(x.v)}" data-t="${esc(x.id)}"><b>${esc(x.n)}</b>${x.kind=='quirk'?'<small class="pl">User report</small>':x.label&&x.label.toLowerCase()!=x.n.toLowerCase()?`<small class="pl">${esc(x.label.replace(/\n/g,' '))}</small>`:''} <small>${esc(x.g)}${x.v?', '+esc(c.variants.find(v=>v[0]==x.v)?.[1]||''):''}${x.also>1?' and '+count(x.also-1,'other model','other models'):''}</small><span>${esc(x.what)}</span>${tip&&tip!=x.what?`<span class="tip">${esc(tip)}</span>`:''}</button>`).join('')}${r.length>m?`<button class="row more" data-all="${c.id}">Show all ${r.length} in this device</button>`:''}`}).join(''):'<p>Nothing found. Try other words, or the text printed on the device.</p>'}
+ const go2=/\b(no|not|wont|won't|doesn't|doesnt|can't|cant|geen|niet|error|alarm|fout)\b/i.test(text)?`<button class="to" data-prob="1">Something not working? Look for “${esc(text)}” in the problem solver</button>`:'';
+ out.innerHTML=go2+(l.length?(title?`<h2>${esc(title)}</h2>`:'')+l.slice(0,40).map(({c,whole,r})=>{const m=all==c.id?300:l.length==1?12:3;return `<h3>${esc(c.name)}</h3>${whole?`<button class="row" data-c="${c.id}"><b>Open the guide</b><span>${models(c)}${c.n.toLocaleString('en')} explanations</span></button>`:''}${r.slice(0,m).map(({row:x,tip})=>`<button class="row" data-c="${c.id}" data-v="${esc(x.v)}" data-t="${esc(x.id)}"><b>${esc(x.n)}</b>${x.kind=='quirk'?'<small class="pl">User report</small>':x.label&&x.label.toLowerCase()!=x.n.toLowerCase()?`<small class="pl">${esc(x.label.replace(/\n/g,' '))}</small>`:''} <small>${esc(x.g)}${x.v?', '+esc(c.variants.find(v=>v[0]==x.v)?.[1]||''):''}${x.also>1?' and '+count(x.also-1,'other model','other models'):''}</small><span>${esc(x.what)}</span>${tip&&tip!=x.what?`<span class="tip">${esc(tip)}</span>`:''}</button>`).join('')}${r.length>m?`<button class="row more" data-all="${c.id}">Show all ${r.length} in this device</button>`:''}`}).join(''):'<p>Nothing found. Try other words, or the text printed on the device.</p>')}
 q.oninput=()=>{all=null;look();$('#sr').scrollTop=0};q.onkeydown=e=>{if(e.key=='Enter')$('#sr .row')?.click()};
-$('#sr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){all=b.dataset.all;return look()}sd.close();go(by[b.dataset.c],b.dataset.v,b.dataset.t)};
+$('#sr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.say){q.value=b.dataset.say+(now?'':' ');look();return q.focus()}if(b.dataset.prob){setMode(true);return look()}if(b.dataset.all){all=b.dataset.all;return look()}sd.close();go(by[b.dataset.c],b.dataset.v,b.dataset.t)};
 $('#sf').onclick=e=>{const b=e.target.closest('button');if(b){fm=b.dataset.fm;look()}};
-$('#find').onclick=()=>find();$('#big').onclick=()=>find();$('#tries').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.try)};
+$('#stries').innerHTML=FIX.SYM.slice(0,8).map(s=>`<button data-try="${esc(s.n)}">${esc(s.n)}</button>`).join('');$('#stries').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.try,true)};$('#sbig').onclick=()=>find('',true);
+$('#find').onclick=()=>find();$('#big').onclick=()=>find();$('#faq').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.try)};
 addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();find()}});
 
 /* ---------- device list ---------- */

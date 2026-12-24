@@ -160,4 +160,5 @@ $('#one').addEventListener('change',e=>{if(e.target.id!='val'||e.target.value===
 addEventListener('message',e=>{const m=e.data?.guide;if(e.source!=parent||!m)return;if(m.go){open(m.go);draw()}if(m.act)act(m.act)});
 let w0=0;const fit=()=>{if(innerWidth==w0)return;w0=innerWidth;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(Math.max(640,w0)*d);cv.height=Math.round(cv.width*360/640);draw()};new ResizeObserver(fit).observe(document.documentElement);document.fonts?.load('500 15px Barlow').then(()=>draw(1));fit();
 window.__sim={act,open,draw,S,v,all,set,opts,no,get msg(){return msg}}}
-</script></body></html>
+</script>
+<script src="remote.js"></script></body></html>

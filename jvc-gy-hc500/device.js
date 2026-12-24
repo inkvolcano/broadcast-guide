@@ -108,7 +108,7 @@ const controls=[
 {id:'tripod',n:'Tripod screw holes',g:'base',what:'Two threads for a tripod plate, plus a hole for a pin that stops the camera turning.',spec:[['Threads','3/8-16 UNC and 1/4-20 UNC']],warn:'Use screws no longer than 5 mm.',p:[26,33],k:'plate mount'}
 ];
 /* the simulator only knows menu paths, so the reference and the working menu share menus.js */
-const frame=m=>({frame:'menu.html#m='+m,title:'Menus',intro:'This is a working copy of the camera\'s menu. Use the keys under the picture, or pick a setting from the list to jump to it. The screen on the model follows along.',tabs:menuTabs()});
+const frame=m=>({frame:'menu.html#m='+m,title:'Menus',intro:'This is a working copy of the camera\'s menu. Use the keys under the picture, or pick a setting from the list to jump to it. The switch above the menu shows the web page of the camera. The screen on the model follows along.',tabs:menuTabs()});
 const spec=(id,n,title,intro)=>({id,n,over:{title,intro,menus:frame(id)}});
 Guide({
  title:'JVC GY-HC500',maker:'JVC',intro:'Handheld 4K camcorder with a 1-inch sensor, 20x zoom and live streaming. Pick a part to see what it does.',example:'white balance',
@@ -135,7 +135,12 @@ Guide({
   {n:'Show zebra stripes',say:'overexposed, too bright, zebra pattern, overbelicht',steps:['In the menu open LCD/VF, Shooting Assist and set Zebra to On.','Set the brightness range with Top and Bottom.','Press the ZEBRA button to show the stripes.'],c:['zebra'],go:'LCD/VF>Shooting Assist>Zebra',p:[82]},
   {n:'Format a card',say:'erase card, initialize sd card, kaart formatteren, wipe card',steps:['In the menu open System, Media, Format Media.','Pick the slot of the card and press Set.','Pick Format and press Set. Everything on the card is erased.'],c:['menu','cross'],go:'System>Media>Format Media',p:[51,147]},
   {n:'Record on the other card',say:'switch card, change slot, slot b, andere kaart',steps:['Press SLOT SEL. It does not work while you record or play.'],c:['slotsel'],p:[51]},
-  {n:'Go back to the factory settings',say:'reset, default, fabrieksinstellingen',steps:['In the menu open System and pick Reset All. Date, time and time zone stay as they are.'],c:['menu'],go:'System>Reset All',p:[148]}],
+  {n:'Go back to the factory settings',say:'reset, default, fabrieksinstellingen',steps:['In the menu open System and pick Reset All. Date, time and time zone stay as they are.'],c:['menu'],go:'System>Reset All',p:[148]},
+  {n:"Open the web page of the camera",say:"log in, browser, web interface, phone, tablet, password, ip address, inloggen, telefoon",steps:["Set up the network connection of the camera first.", "Press STATUS and go left or right to the Connection Setup screen. Read the IP address there.", "Type that address in the browser of a phone, tablet or computer, with http:// in front.", "The status screen shows the user name and the password."],go:"web|main|home",p:[186]},
+  {n:"Work the camera from a browser",say:"remote control, camera control, phone app, control iris gain shutter from phone, op afstand, bedienen met telefoon",steps:["Open the web page of the camera.", "Open Camera Control.", "Open a line, for example CAMERA for iris, gain, shutter and white balance."],go:"web|cc|camera",p:[196]},
+  {n:"Store a zoom position from the browser",say:"zoom preset, preset zoom, save zoom, zoomstand opslaan, web page",steps:["Open the web page of the camera and go to View Remote.", "Press Preset.", "Zoom to the position you want.", "Press A, B or C."],go:"web|view|preset",p:[194, 195]},
+  {n:"Upload clips from the browser",say:"ftp upload, send clips, transfer files, clips versturen, web page",steps:["Open the web page of the camera and go to Clip List.", "Press Change when it asks for Remote Edit Mode.", "Pick Upload and click the clips you want.", "Press Actions and pick what to upload.", "Pick the server. The upload starts."],go:"web|clips|upl",p:[188, 189, 191, 192]},
+  {n:"Change the title of a clip from the browser",say:"metadata, edit clip, ok mark, titel wijzigen, rename title, web page",steps:["Open the web page of the camera and go to Clip List.", "Press Change when it asks for Remote Edit Mode.", "Click the clip and change its fields.", "Press Save and confirm with OK."],go:"web|clip|title1",p:[188, 189, 190]}],
  start:{n:'Pick a part',what:'Drag to turn the camera. Tap a button, switch or connector to read what it does. "Open the LCD" shows the audio panel behind the screen.'},
  unsure:['The exact position of the speaker and the tripod holes. The manual shows them only in small sketches (pages 26 and 33).','The rest of the underside. It is not shown anywhere and is left plain.','The depth of the battery mount.'],
  gaps:[
@@ -146,7 +151,7 @@ Guide({
   'The readings on the camera screen are the example values in the figures of the manual (pages 64, 68, 71 and 159). Readings the manual does not show stay empty, such as the focus distance in metres and the automatic gain in dB. The iris moves in whole F-stops here; on the camera it turns without steps. The picture behind the readings is our own drawing.',
   'The four streaming servers and the four return servers have identical settings, so each set is shown once.',
   'The manual covers the U (American) and E (European) versions. This guide follows the U version. The E version has MP4 instead of Exchange, more menu languages and other date and time zone settings.',
-  'Playback in Media mode, the web browser pages and the smartphone functions (pages 98 to 106 and 184 to 203) are not in this guide yet.',
+  "The web page of the camera is drawn from the pictures in the manual, with the values in those pictures. Pages without a picture stay a list. Media mode and the smartphone functions are not covered button by button. See pages 98 to 106 and 184 to 203 of the manual.",
   'The photos show a small ribbed pad beside the handle zoom lever and a dark window below the front microphone. The manual does not explain them, so they are on the model but cannot be picked.',
   'One product photo shows the word AV on a rubber cover. The manual names no such connector, so the model uses the names on page 30.',
   {t:'The photos of this model do not show the antenna sockets clearly, so they are left out here.',m:['500','spc']}],

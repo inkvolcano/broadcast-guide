@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["KUMO manual (PDF)", "https://www.aja.com/support/item-download/9966/AJA_KUMO_Series_Manual_v4.9.pdf", "version 4.9"]], "items": [
+{"id": "f1", "n": "The KUMO is frozen by damaged firmware", "p": [54], "do": [["", "Turn the power off. On a router, hold the button in the reset slot at the rear with a paper clip. On a control panel, hold SHIFT SRC and SHIFT DEST."], ["", "Turn the power on, wait at least 5 seconds and release. Then install the latest firmware with the web page."]], "k": "hangs safeboot not responding"},
+{"id": "f2", "n": "KUMO alarms", "msg": 1, "p": [54], "do": [["Power Supply: a redundant power supply is off", ""], ["Reference: no valid video reference signal is found", ""], ["Over Temperature: the unit is too hot", ""]], "k": "led overheat genlock"}]});

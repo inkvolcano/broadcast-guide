@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: SB-704 instruction manual (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/Encore/Clear-Com_SB-704_Manual.pdf", "part 810346Z, revision 3, 2013"]], "items": [
+{"id": "f1", "n": "A channel has no power for a while", "p": [20], "do": [["There is a short circuit or overload on the channel", "Remove it. The power supply then switches the channel on again by itself, within 0.5 to 20 seconds."]], "k": "party line beltpacks dead"},
+{"id": "f2", "n": "Talk and Listen on channels B, C and D do nothing", "p": [12], "do": [["The channels are linked to channel A: the Link button is amber", "Press Link to separate them."]], "k": "does not work"}]});

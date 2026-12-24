@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ARNI G2 manual (PDF)", "https://products.rtsintercoms.com/download/99558", ""]], "items": [
+{"id": "f1", "n": "The ARNI G2 must go back to its factory state", "p": [54], "do": [["", "Turn it off, put the supplied USB drive in the front and turn it on. This installs the system again and can take up to 20 minutes. Then take the drive out and turn it on."]], "k": "restore reinstall"},
+{"id": "f2", "n": "The settings of the ARNI G2 must go back to default", "p": [54, 55], "do": [["", "In the ACT software choose File, Reset ARNI to factory settings, enter the IP address and click Reset."], ["", "Or put the supplied USB drive in USB port 3 while the unit is on. It turns itself off after 10 to 20 seconds."]], "k": "ip address reset"}]});

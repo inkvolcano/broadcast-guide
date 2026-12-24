@@ -47,6 +47,7 @@ const controls=[
 {id:'mount',n:'Mounting holes',g:'pow',what:'Screw threads in the four corners on both sides, for the optional stand or the mounting plate for a camera.',spec:[['Thread','1/4-20 UNC'],['Distance','87.99 x 136.98 mm']],p:[20,21,91]},
 {id:'vents',n:'Ventilation openings',g:'pow',what:'On the top and the underside, for cooling.',warn:'Do not block them.',p:[19,91],go:'70.3'}];
 const tabs=[{n:'Status and alarms',p:41,what:'Press STATUS.',items:[{n:'Status pages',what:'Input, recording format, timecode and alarms.',go:'status',p:[37,41]},...KR_AL.map(a=>({n:a[0],what:a[1],p:a[2]}))]},...KR_TABS.map(([n,m,q])=>{const L=KR.filter(p=>p.m==m&&q.some(x=>p.id.startsWith(x)));return {n,p:[].concat(L[0].p)[0],what:m=='media'?'Press MEDIA, then SELECT.':'Press CONFIG, then SELECT.',items:L.map(p=>({n:p.id+' '+p.n,what:p.w+(p.x?' '+p.x:''),go:p.id,p:p.p,...(p.o&&p.o.length<16?{o:[...p.o.map((o,i)=>o+(p.h?': '+p.h[i]:'')+(i==p.d&&!p.nd?' (factory setting)':'')),...(p.o2||[]).map((o,i)=>o+': '+p.h2[i]+' (when 14.0 is DNxHD)')]}:{})}))}})];
+tabs.push(AJA_WEB_TAB(65));
 const tasks=[
 {n:'Record a clip',say:'start recording, opnemen, opname starten',steps:['Press STATUS and check the input and the recording format.','Press the red record button. The light of the card flashes.','Press STOP to end it.'],c:['status','rec','stop'],p:39,go:'status'},
 {n:'Play a clip',say:'playback, watch, afspelen, terugkijken',steps:['Press STOP to see the clips.','Find the clip with SELECT.','Press PLAY.'],c:['selup','play','stop'],p:40},
@@ -79,7 +80,7 @@ Guide({
  groups:[{id:'panel',n:'Display and menu buttons'},{id:'tr',n:'Recording and playing'},{id:'st',n:'Cards'},{id:'st2',n:'Sound on the front'},{id:'vid',n:'Back: video'},{id:'snd',n:'Back: sound'},{id:'syn',n:'Back: timecode and camera control'},{id:'net',n:'Back: network'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the recorder. Tap a button or connector to read what it does. The buttons also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the dimension drawing in the manual (p. 91), the photos in the manual (p. 6, 17 and 20 to 22) and the photo on AJA’s product page.',
  gaps:[
   'The start screen follows AJA’s photo: clip and slot, reel and space left, timecode. The drawing on p. 37 puts the slot and the space one line lower. The three lines of a menu follow p. 25 and 38. The letters are redrawn, and long names are made narrower here; the manual says that some words are cut off.',
@@ -98,7 +99,7 @@ Guide({
   'Which slot on the top is number 1 is not printed. The model follows the order of the two lights on the front. How far a card stands out is not shown either, so that is a guess.',
   'The left side has a label in the drawing on p. 91. Its text is not in any photo, so it is blank here.',
   'The drawing on p. 91 prints 11.06 mm and 4.62 mm. With the inches next to them, it must be 110.6 mm and 46.2 mm.',
-  'The web page of the recorder (p. 64 to 88) is not copied here. It has mostly the same settings, plus playlists, preset names and copying clips.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.'
  ]
 });
 }

@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: TW-12C system interface (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/Encore/Clear-Com_TW-12C_Manual.pdf", "2007"]], "items": [
+{"id": "f1", "n": "You can't get a complete null", "p": [13], "do": [["R is fully to the left", "The line is terminated twice, or carries too much load."], ["R is fully to the right", "The line has no termination."], ["L is fully to one side", "There is most likely a problem in the intercom line on that side."], ["C is fully to the right", "The line is too long, over 5,000 feet."]], "k": "echo null nul brom intercom"},
+{"id": "f2", "n": "One side of the unit switches off", "p": [9], "do": [["Its intercom line is disconnected", "Connect it again."]], "k": "uit side power"}]});

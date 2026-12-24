@@ -22,7 +22,7 @@ button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #ffb3b6
 </style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev"><div id="ks"></div>
 <div class="f"><button data-a="hdst">HDST</button><button data-a="mode">MODE</button><button data-a="menu">MENU</button><button data-a="sa">SA</button><button data-a="all">ALL TALK</button><button data-a="rmk">RMK</button></div></div>
 <div id="say" aria-live="polite"></div><small id="src"></small><div id="pl"></div></div>
-<script src="screen.js"></script><script src="menus.js"></script>
+<script src="web.js"></script><script src="ccm.js"></script><script src="screen.js"></script><script src="menus.js"></script>
 <script>
 const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
 $('#ks').innerHTML=[0,1,2,3].map(i=>`<div class="k"><div class="s"><canvas id="c${i}" width="512" height="256" role="img"></canvas><div class="nd" id="n${i}"></div></div><div class="n"><button data-a="k${i}-" aria-label="Knob ${i+1}, turn left">&#8630;</button><button class="p" data-a="p${i}">Push</button><button data-a="k${i}+" aria-label="Knob ${i+1}, turn right">&#8631;</button></div><div class="c"><button data-a="c${i}">Call</button><button data-a="t${i}">Talk</button></div></div>`).join('');

@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["IPTR-10G2 series manual (PDF)", "https://www.aja.com/support/item-download/10377/AJA_IPTR-10G2-Series_Manual_v2.6.pdf", "version 2.6, June 2026"]], "items": [
+{"id": "f1", "n": "The firmware is damaged", "p": [54], "do": [["", "Unplug the power. Hold the safeboot button next to the Control LAN port with a paper clip, connect the power and hold on for three more seconds. \"Safeboot\" appears under Alarms."], ["", "Then install the firmware again."]], "k": "update fails does not start brick"},
+{"id": "f2", "n": "Link/Act light red", "msg": 1, "p": [15], "do": [["The SFP+ module is in place, but there is no link", ""]], "k": "led network"},
+{"id": "f3", "n": "Link/Act light off", "msg": 1, "p": [15], "do": [["There is no SFP+ module", ""]], "k": "led network"},
+{"id": "f4", "n": "Lock light red or off", "msg": 1, "p": [15], "do": [["Red: a PTP error", ""], ["Off: no PTP is found", ""], ["", "After the start, locking can take 5 minutes or more. The output already works during that time."]], "k": "led ptp sync"}]});

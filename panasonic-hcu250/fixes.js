@@ -1,0 +1,13 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AK-HCU250 Operating Instructions, DVQP2430UA", "https://pro-av.panasonic.net/manual/html/AK-HCU250P.PJ.PS.PSJ.E.EJ.ES.ESJ(DVQP2430UA)_E/AK-HCU250PJ.PSJ.EJ.ESJ_full(DVQP2430UA)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "It does not turn on", "p": [80], "do": [["The power cable is not in the outlet properly", "Push it in."]], "k": "dead, no power"},
+{"id": "f2", "n": "The remote operation panel does not control it", "p": [80], "do": [["It is off: its power lamp or display is dark", "Turn it on."], ["The IP address is not valid, or the panel has selected another camera", "Check both."], ["The panel is not connected correctly", "Check the cable and the panel's own manual."], ["The panel may need newer software", "Contact your dealer."]], "k": "rop, remote, no control"},
+{"id": "f3", "n": "CAM RCV LVL NG, CCU RCV LVL NG", "msg": 1, "p": [25], "do": [["The camera or the CCU gets too little light through the fiber cable", "Check the fiber cable. The manual names the problem, not a fix."]], "k": "fiber, optical"},
+{"id": "f4", "n": "CAM FAN NG, CCU FAN NG", "msg": 1, "p": [25], "do": [["The fan of the camera or the CCU has a problem", "Do not go on using it for long. The device can get too hot."]], "k": "overheating"},
+{"id": "f5", "n": "CAM HIGH TEMP, CCU HIGH TEMP", "msg": 1, "p": [25], "do": [["The camera or the CCU is far too hot", "Let it cool. If you go on, the camera power may stop as protection."]], "k": "overheating, hot"},
+{"id": "f6", "n": "CAM OVER TEMP", "msg": 1, "p": [25], "do": [["The camera turned itself off because it was too hot", "Let it cool down."]], "k": "overheating"},
+{"id": "f7", "n": "OVER LOAD", "msg": 1, "p": [25], "do": [["The camera side uses more than 90% of the power supply", "Use less equipment on the camera."]]},
+{"id": "f8", "n": "POWER CONT ERROR", "msg": 1, "p": [25], "do": [["The circuit that powers the camera has a problem", "The manual gives no fix here."]]},
+{"id": "f9", "n": "CABLE OPEN", "msg": 1, "p": [25], "do": [["The camera cable is not connected", "Connect it."]]},
+{"id": "f10", "n": "CABLE SHORT", "msg": 1, "p": [25], "do": [["The cable is shorted, the power dipped, or the camera failed to start. The camera power then stops", "Turn the unit off at once, find the cause, and only then turn it on again."]]},
+{"id": "f11", "n": "FORMAT NG", "msg": 1, "p": [25], "do": [["The camera and the CCU are set to different modes", "Set both to the same mode."]]}]});

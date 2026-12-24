@@ -47,6 +47,7 @@ const mk=(...n)=>{const done=new Set,o=[];for(const p of F1_PARAMS.filter(q=>n.i
 const tabs=[
  {n:'Status pages',p:[19,22],what:'Press Status for the next page.',items:S0.pages().map(q=>({n:q.n,what:q.w,p:q.k=='form'||q.k=='side'?[19,22]:19,go:'@'+q.k}))},
  {n:'Outputs and input',p:[45,46],items:mk(1,2)},{n:'Signal types',p:51,items:mk(3)},{n:'Sound',p:52,items:mk(4)},{n:'Conversion',p:55,items:mk(5)},{n:'Sync and timing',p:61,items:mk(6)},{n:'Side bars',p:62,items:mk(7)},{n:'Color',p:63,items:mk(10)},{n:'Loss, freeze, test',p:75,items:mk(11,40,41)},{n:'Sound levels',p:65,items:mk(20,21)},{n:'Captions',p:68,items:mk(30,31)},{n:'Remote and GPI',p:70,items:mk(35,36,37)},{n:'Network',p:76,items:mk(50,51)},{n:'Alarms',p:81,items:mk(60)},{n:'Display and unit',p:83,items:mk(70,80,90)},{n:'Presets and reset',p:84,items:mk(91,92,99)}];
+tabs.push(AJA_WEB_TAB(87));
 const sa=['selu','adju'],tasks=[
  {n:'Convert the picture to another format',say:'change output format, 720p, 1080i, upconvert, downconvert, formaat omzetten',steps:['Press Select until you see 2.1 Video Input and choose the input with Adjust.','Go to 1.1 Output Format and choose the format with Adjust.'],c:sa,go:'1.1',p:[20,45,46]},
  {n:'Raise or lower the gain',say:'brighter, darker, video level, helderder, donkerder, gain lager, gain hoger',steps:['Go to 10.1 Proc Amp with Select and choose On.','Go to 10.2 Proc Amp Gain.','Set the gain with Adjust. 1.00 is normal.'],c:[...sa,'proc'],go:'10.2',p:[63,64]},
@@ -72,7 +73,7 @@ Guide({
  groups:[{id:'panel',n:'Display and buttons'},{id:'led',n:'Lights'},{id:'vid',n:'Back: video'},{id:'sync',n:'Back: sync'},{id:'snd',n:'Back: sound'},{id:'net',n:'Back: network and contacts'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the unit. Tap a button or connector to read what it does. The buttons also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the case size in the manual (p. 33 and 116), AJA’s product photo of the front, linked under Sources, and the photo of the back on p. 24.',
  gaps:[
   'The letters on the display follow AJA’s product photo. The names of the settings are the headings in the manual, which says they are the same (p. 44). A name that is too long for the display is squeezed here; how the unit shows it is not known.',
@@ -91,7 +92,7 @@ Guide({
   'The names of presets, and what the display shows at 4.6, 80.1, 80.2, 50.6 and 99.0, are not in the manual, so they stay empty or show only a number.',
   'Practice signals: a 1080i 59.94 picture on SDI 1, a 525i 59.94 picture on Composite, a 1080i 59.94 reference and two contacts. The other inputs are empty, and there is no DHCP server.',
   'The top, sides and underside are not in the photos, so they are plain here. How far parts stick out is estimated.',
-  'The web page of the unit (p. 87 to 112) is not copied here. It has the same settings, plus names for presets and saving settings on a computer.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture.'
  ]
 });
 }

@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LMD-A series operating instructions (PDF)", "https://www.adorama.com/col/productManuals/SOLMDA240.pdf", ""]], "items": [
+{"id": "f1", "n": "The monitor does not react to its buttons", "p": [38], "do": [["The key protection is on", "Set [Key Inhibit] to [Off] in the [Security] menu."], ["The function button has a function that does not work now", "With no menu on the screen, press the menu knob to see what the function buttons do."]]},
+{"id": "f2", "n": "There are black bars at the top and bottom or at the sides", "p": [38], "do": [["The signal has another picture shape than the panel. This is not a fault", ""]]},
+{"id": "f3", "n": "A setting can't be changed", "p": [38], "do": [["It is not possible with this input signal or in this state", "See the list of settings per input signal on page 12."]]},
+{"id": "f4", "n": "The screen goes dark and the monitor turns off", "p": [38], "do": [["It is too hot inside", "Contact Sony service."], ["There was no signal for 60 minutes and the monitor turned itself off", "Press the power switch, or turn the power off and on. You can change this at [Auto Power Down] in [System Setting]."]]}]});

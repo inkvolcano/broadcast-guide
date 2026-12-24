@@ -13,7 +13,7 @@ small{display:block;font-weight:500}p{margin:6px 0;color:#c9cccf;font-size:14px}
 <div class="k five f" id="f" role="group" aria-label="F keys"></div>
 <div class="k five" role="group" aria-label="Other keys"><button data-a="record"><small>Return</small>RECORD</button><button data-a="plst"><small>Loop</small>PLST</button><button data-a="in">IN</button><button data-a="take">TAKE</button><button data-a="page" data-s="1">Page</button><button data-a="net" data-s="1">Network</button><button data-a="goto" data-s="1">Goto TC</button></div>
 <p id="s"></p><p>Network, Goto TC and Page are upper functions, so press SHIFT first on the real remote. Clip names, server names and times are the examples of the manual.</p>
-<script src="lcd.js"></script><script>
+<script src="../evs-shared/vga.js"></script><script src="lcd.js"></script><script>
 const $=i=>document.getElementById(i),g=$('c').getContext('2d');let S=LCD.init();
 $('pg').innerHTML=Object.entries(LCD.screens).map(([k,s])=>`<option value="${k}">${s.n}</option>`).join('');
 $('ab').innerHTML=[...'ABCD'].map(x=>`<button data-a="${x}"></button>`).join('');$('f').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(i=>`<button data-a="f${i}">F${i}</button>`).join('');
@@ -28,4 +28,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){L
 $('pg').onchange=e=>{LCD.act(S,'go:'+e.target.value);ui()};
 addEventListener('message',e=>{const d=e.data?.guide;if(!d||e.source!=parent)return;if(d.go)LCD.act(S,'go:'+d.go);else if(d.act=='reset')S=LCD.init();else if(d.act)LCD.act(S,d.act);ui()});
 addEventListener('resize',post);if(location.hash.length>1)LCD.act(S,'go:'+location.hash.slice(1));ui();
-</script></body></html>
+</script><script>window.EVSLCD=()=>S;EVSVGA.mount("go")</script></body></html>

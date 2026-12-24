@@ -2,7 +2,7 @@
 {const M=window.HE42_ID,P=(a,b,c)=>M=='ue70'?a:M=='he42'?b:c,N=P('AW-UE70','AW-HE42','AW-HE40'),E0=M=='he40',X=HE42_TEXT(M),SITE='https://pro-av.panasonic.net/',PDF=SITE+'manual/pdf/',isB=p=>/^b/.test(p),
  OPS=PDF+P('AW-UE70P.E_full(SQT1079-1)_E.pdf','AW-HE42P.PJ.E.EJ_full(DVQP1997YA)_E.pdf','AW-HE40P.E_full(SQW0456-1)_E.pdf'),BAS=P('https://www.adorama.com/col/productManuals/PCAWUE70WPJ.pdf',PDF+'AW-HE42P.PJ.E.EJ_simple(DVQX1917ZA)_E.pdf',PDF+'AW-HE40PE_Basics(SQW0459)_E.pdf'),bn=P('Basics','Install','Basics');
 window.HE42_CONTROLS=X.controls;
-const menus=(id,frame)=>({title:'Camera menu',intro:'This is a working copy of the menu that the '+N+' puts on your monitor. Move with the arrows, press 〇, and see what each setting does. It starts with the factory settings of the 59.94 Hz models. The screens follow the pictures in the manual. Dimming lines that have no effect at that moment is our own addition.',frame,tabs:[...PTZ_TABS(HE42(id)),...X.more]});
+const menus=(id,frame)=>({title:'Camera menu and web page',intro:'This is a working copy of the menu that the '+N+' puts on your monitor. Move with the arrows, press 〇, and see what each setting does. It starts with the factory settings of the 59.94 Hz models. The screens follow the pictures in the manual. Dimming lines that have no effect at that moment is our own addition. The button Web page opens a drawn copy of the page that you see in a browser, with the values from the pictures in the manual.',frame,tabs:[...PTZ_TABS(HE42(id)),...WEBP_TABS()]});
 const mod=(id,n,m,white,frame='menu.html')=>({id,n,over:{build:k=>HE42_BUILD(k,{id:m,white}),menus:menus(m,frame)}});
 Guide({title:'Panasonic '+N,maker:'Panasonic',example:'white balance',
  intro:P('4K PTZ camera with 20 times zoom, HDMI, SDI, USB and network video.','Full HD PTZ camera with 20 times zoom, HDMI, SDI, USB, NDI HX and network video.','Full HD PTZ camera with 30 times zoom, USB and network video. The AW-HE40H has HDMI, the AW-HE40S has SDI.')+' Every part, connector and menu setting is explained from the official manuals, with a camera menu you can practise on.',
@@ -21,6 +21,6 @@ Guide({title:'Panasonic '+N,maker:'Panasonic',example:'white balance',
   ...(M=='ue70'?['The English Basics manual we found has a few sentences in Japanese and some missing sizes in inches. We left those out.']:[]),
   ...(M=='he42'?['The colours come from photos of the AW-UE70, which has the same body and the same two finishes.']:[]),
   ...(E0?['The maker has no dimension drawing of the AW-HE40 on its site. We checked its size drawing in the Basics manual, page 26, against the drawings we used.']:[]),
-  'The web page of the camera is explained in text only. The manual pictures its screens.',
+  'The web page: the login window, the certificate windows of Internet Explorer and the pages for phones are not drawn. The manual prints a room in the camera picture; the copy shows a grey area there.',
   'Estimated on the model: the depth inside the lens, the inside of the connectors, the surface grain, and the raised middle of the mount bracket. The picture behind the menu is our own illustration.'],
  build:k=>HE42_BUILD(k,{id:E0?'he40h':M,white:0})});}

@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["URSA Cine manual, September 2026 (only for controls that both cameras share)", "https://documents.blackmagicdesign.com/UserManuals/BlackmagicURSACineManual.pdf", ""]], "items": [
+{"id": "f1", "n": "A Windows computer can't log in to the media dock", "p": [51], "do": [["The dock can belong to a Windows workgroup", "Use workgroup\\guest as the user name and guest as the password."]], "k": "network share password"},
+{"id": "f2", "n": "A warning symbol on the record indicator", "msg": 1, "p": [73, 116], "do": [["The camera drops frames", "Use the setting \"If Card Drops Frame\" to choose if the camera only warns you or stops recording."]], "k": "dropped frames slow media"},
+{"id": "f3", "n": "The iris changes although shutter was set for auto exposure, or the other way around", "p": [95, 96], "do": [["The shutter or iris reached its highest or lowest value, so the camera uses the other one to keep the exposure", ""]], "k": "exposure aperture"}]});

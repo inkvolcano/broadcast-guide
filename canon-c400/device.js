@@ -337,9 +337,10 @@ Guide({title:"Canon EOS C400",maker:"Canon",example:"set the white balance with 
  }
 ],
  controls:window.C400_CONTROLS,
- menus:{frame:"menu.html",title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.",
+ menus:{frame:"menu.html",title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.",
   tabs:window.C400_MENUS.map(t=>({n:t.n,p:t.p,what:t.what,items:t.items.map(x=>({...x,opts:x.fn?"one of the assignable functions on pages 136 to 139":x.opts}))}))},
  gaps:[
+  "Browser Remote (manual p. 206 to 211): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.",
  "The outside of the model follows the dimension drawings in the manual (p. 285 and 286) and product photos. Judged by eye: the depth behind the terminal covers, the inside of the card and battery compartments, how the camera grip curves at the rear, the shape of the grip belt, the way the monitor cable runs and the colours of the battery.",
  "The maker’s name is left off the model and the HDMI logo is written as plain text.",
  "The grip, monitor and arm stand as in the maker’s drawing. The model does not show them turning, or the fan running.",

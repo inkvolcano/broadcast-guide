@@ -1,0 +1,12 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HERO Session User Manual", "https://static.gopro.com/content/dam/help/hero-session/manuals/UM_HEROSession_ENG_REVC_Web.pdf", "revision C"]], "items": [
+{"id": "f1", "n": "The camera does not turn on", "p": [50], "do": [["The battery is empty", "Charge the camera."], ["Charging does not help", "Restart the camera."]], "k": "power, dead"},
+{"id": "f2", "n": "The camera does not react to a button", "p": [50], "do": [["", "Hold the Shutter/Select button for about 8 seconds until the camera turns off. Your files and settings are kept."]], "k": "freeze, hangs, locked, reset"},
+{"id": "f3", "n": "Playback on the computer is choppy", "p": [52], "do": [["The file is usually fine", ""], ["The player can't handle H.264", "Use the newest GoPro software for your computer."], ["The computer does not meet the requirements for playback", "Check the requirements of the playback software."]], "k": "stutter, slow"},
+{"id": "f4", "n": "You forgot the user name or password of the camera", "p": [51], "do": [["", "Look up or reset the name and password in the menu of the camera, as in the manual."]], "k": "wifi, login"},
+{"id": "f5", "n": "The camera is off but the blue light still blinks", "p": [52], "do": [["The wireless connection is still on", "Turn wireless off."]], "k": "wifi"},
+{"id": "f6", "n": "Temperature icon / CAMERA IS TOO HOT", "msg": 1, "p": [42], "do": [["The camera is too hot and may turn itself off", "Let it cool down before you use it again."]], "k": "overheating, turns off"},
+{"id": "f7", "n": "File repair icon", "msg": 1, "p": [42], "do": [["The last recording was damaged", "Wait while the camera repairs the file."], ["", "When it is done, press any button to go on."]], "k": "corrupt"},
+{"id": "f8", "n": "SD card full", "msg": 1, "p": [41], "do": [["There is no space on the card", "Delete files or use another card."]], "k": "stops recording"},
+{"id": "f9", "n": "NO SD", "msg": 1, "p": [41], "do": [["There is no card in the camera", "Insert a microSD, microSDHC or microSDXC card."]], "k": "card"},
+{"id": "f10", "n": "SD ERR / SD ERROR", "msg": 1, "p": [41], "do": [["The camera can't read the format of the card", "Format the card in the camera. This deletes everything on it."]], "k": "card"}]});

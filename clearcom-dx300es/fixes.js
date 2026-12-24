@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DX300ES operating instructions (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/DX300ES/DX300ES_Operating_Instructions.pdf", ""]], "items": [
+{"id": "f1", "n": "The power light of the base station stays off", "p": [28], "do": [["", "Check the power cords at the base station, the power supply and the outlet."]], "k": "power"},
+{"id": "f2", "n": "The lights of the beltpack do not turn green, or you hear \"out of range\"", "p": [28], "do": [["The base station is off, or you are too far away", "Check that the base station is on, and move closer. Turn both off and on."]], "k": "no connection, range"}]});

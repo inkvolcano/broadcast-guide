@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["MediorNet 7.0 manual (Japanese)", "https://hibino-saleshub.com/media/files/_u/manual/file/RIEDEL_MediorNet_7_0_manual_202404.pdf", "April 2024"]], "items": [
+{"id": "f1", "n": "The fan LED is orange", "p": [25], "do": [["The fan can't reach full speed", "The manual gives this check for the same LED on its other frames: is the dust filter dirty, and can air flow freely?"]], "k": "ventilator lampje led oranje warm"},
+{"id": "f2", "n": "The LED of a power supply is red", "p": [25], "do": [["That power supply has a fault", "The manual names no fix. A power supply LED that is off means that the unit is starting."]], "k": "rood lampje voeding led psu"},
+{"id": "f3", "n": "The sync master LED is red or orange", "p": [25], "do": [["Red: the sync signal is not valid, or has too much jitter", "Check the sync source."], ["Orange: the frame is still locking to the sync signal", ""]], "k": "sync genlock led rood"}]});

@@ -95,7 +95,7 @@ const J=[
  ['Set in and out points',81,[['Press PLAYER. Use SHUTTLE to get close and JOG to find the frame.',81],['Press ENTRY and IN together for the start, and ENTRY and OUT together for the end.',81],['To correct a point, press IN or OUT and then TRIM − or +.',81]]],
  ['Copy a tape to a HyperDeck',83,[['Connect the video output of the deck to the recorder, and one reference signal to all.',76],['Set the points on the player and recorder, then press EDIT. EDIT flashes while it records.',83],['For a simple copy: press RECORDER, then REC and PLAY together.',82]]]];
 const ctabs=[{n:'How to',p:73,items:J.flatMap(j=>j[2].map((s,i)=>({n:j[0]+' '+(i+1),what:s[0],p:s[1]})))}];
-const rec=id=>({floor:-2.38,menus:{title:'Touchscreen',intro:'A working copy of the screen and front buttons. Tap anything on it, or choose a setting to jump to it. What you do here also shows on the 3D model.',frame:'menu.html#'+id,tabs:tabs(HD_MODELS[id].dash)},views:{front:{n:'Front',az:-8,el:5,d:13.4,t:[0,-.3,4]},over:{n:'Overview',az:-32,el:20,d:23.5,t:[0,-.6,0]},side:{n:'Side',az:90,el:4,d:20,t:[0,-.4,0]},back:{n:'Back',az:180,el:3,d:12.6,t:[0,-.3,-4.8]},backl:{n:'Back, left half',az:180,el:3,d:8.8,t:[1.7,-.3,-4.8]},backr:{n:'Back, right half',az:180,el:3,d:8.8,t:[-1.7,-.3,-4.8]},under:{n:'Underneath',az:0,el:-58,d:21,t:[0,-.6,0]}}});
+const rec=id=>({floor:-2.38,menus:{title:'Touchscreen',intro:'A working copy of the screen and front buttons, the setup program for a computer and the web page. Tap anything on it, or choose a setting to jump to it. What you do here also shows on the 3D model.',frame:'menu.html#'+id,tabs:[...tabs(HD_MODELS[id].dash),...HDSETUP.tabs(id)]},views:{front:{n:'Front',az:-8,el:5,d:13.4,t:[0,-.3,4]},over:{n:'Overview',az:-32,el:20,d:23.5,t:[0,-.6,0]},side:{n:'Side',az:90,el:4,d:20,t:[0,-.4,0]},back:{n:'Back',az:180,el:3,d:12.6,t:[0,-.3,-4.8]},backl:{n:'Back, left half',az:180,el:3,d:8.8,t:[1.7,-.3,-4.8]},backr:{n:'Back, right half',az:180,el:3,d:8.8,t:[-1.7,-.3,-4.8]},under:{n:'Underneath',az:0,el:-58,d:21,t:[0,-.6,0]}}});
 Guide({
  title:'HyperDeck Extreme',intro:'Blackmagic Design broadcast decks. Turn the model, tap a control and try it out.',maker:'Blackmagic Design',example:'timecode, LUT, XLR',
  manual:{name:'HyperDeck Extreme manual (PDF)',url:'https://documents.blackmagicdesign.com/UserManuals/HyperDeckExtremeManual.pdf',date:'August 2025',size:'51 MB'},
@@ -118,7 +118,9 @@ Guide({
   'Clips, pictures, meter levels, connected decks and times are sample content.',
   {t:'The manual does not explain the DELETE button, so it does nothing in the simulator. It gives no speeds for shuttle or rewind either: how fast the time runs here is not a real figure.',m:CTL},
   {t:'On the real panel you hold M or ENTRY while you press another button. In the simulator you press them one after the other.',m:CTL},
-  'The rack mount kit (manual p.96) is not drawn yet. Setup from a computer, the web page and network commands are not covered here.'
+  'The rack mount kit (manual p.96) is not drawn yet. Network commands are not covered here.',
+  {t:'The setup program and the web page are drawn after the pictures in the manual, which are of the 8K HDR. The windows for a signing request and for deleting a file are described but not pictured, so they are left out.',m:REC},
+  {t:'The Control connects to HyperDeck Setup for updates, but the manual shows no setup window for it.',m:CTL}
  ]
 });
 }

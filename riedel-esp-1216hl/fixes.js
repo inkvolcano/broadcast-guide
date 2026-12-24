@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["1200-SmartPanels manual (online)", "https://manuals.riedel.net/en/1200/2.1/esp-1216hl-smartpanel", "version 2.1, read on 23 December 2026"]], "items": [
+{"id": "f1", "n": "The Expansion I/O LED at the back is off", "u": ["Maker's page on this", "https://manuals.riedel.net/en/1200/2.1/status-leds-3"], "do": [["There is no link", "Check the cable to the other panel."]], "k": "verbinding led uitbreiding no connection"}]});

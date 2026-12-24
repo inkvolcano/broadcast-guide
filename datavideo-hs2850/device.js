@@ -72,7 +72,7 @@ Guide({title:'Datavideo HS-2850',maker:'Datavideo',intro:'Switcher in a carrying
  views:{hero:{n:'Front',az:-24,el:30,d:23,t:[0,.8,0]},top:{n:'Top',az:0,el:88,d:15.5,t:[0,-2,1.2]},ed:{n:'Menu, wipes and titles',az:0,el:62,d:8.4,t:[.6,-1.6,-.4]},rows:{n:'Rows and T-bar',az:0,el:62,d:9.4,t:[.6,-2,2.2]},strip:{n:'Intercom and monitor',az:0,el:46,d:9.2,t:[0,-1,-2.2]},scr:{n:'Screen',az:0,el:8,d:12.5,t:[0,2.6,-3]},rear:{n:'Connections',az:180,el:6,d:14.5,t:[0,-2,-4]},rv:{n:'Video inputs',az:180,el:6,d:7.4,t:[2.2,-2.8,-4]},rp:{n:'Sound, power, control',az:180,el:6,d:7.4,t:[-2.8,-2.6,-4]},side:{n:'Left side',az:-90,el:8,d:17,t:[0,.4,0]}},
  groups:[{id:'mix',n:'Switching',zoom:7.5},{id:'fx',n:'Wipes and freeze',zoom:6},{id:'key',n:'Small pictures, titles and logos',zoom:6},{id:'set',n:'Menu and sources',zoom:6},{id:'com',n:'Intercom and listening',zoom:6},{id:'mon',n:'Built-in monitor',zoom:6},{id:'vin',n:'Video inputs',zoom:6},{id:'vout',n:'Video outputs',zoom:6},{id:'aud',n:'Sound connectors',zoom:6},{id:'ctl',n:'Intercom, tally and control',zoom:6},{id:'pow',n:'Power and case',zoom:6.5}],
  controls,
- menus:{frame:'menu.html',title:'Practice panel and menu',intro:'A working copy of the buttons, the multiview and the on-screen menu. The menu is a plain list with the names, order and ranges of the tables on pages 20 to 24, because the manual has no picture of the screen. Tap a setting in the list to open it.',tabs},
+ menus:{frame:'menu.html',title:'Practice panel, menu and programs',intro:'A working copy of the buttons, the multiview and the on-screen menu. The menu is a plain list with the names, order and ranges of the tables on pages 20 to 24, because the manual has no picture of the screen. Tap a setting in the list to open it. The programs for a Windows computer are there too, drawn after the pictures in the manual.',tabs:[...tabs,...HSWEB.map(WEBUI.tab)]},
  gaps:['The manual gives the menu as tables and has no picture of it. How the menu looks on the screen is therefore not known. The practice panel shows it as a plain list with the names and ranges of the manual.',
   'The manual gives few factory values. Where it gives none, the practice panel starts with a value of our choice and says so.',
   'How the arrow buttons move through the menu comes from the steps on page 62. The manual advises to choose the input first, because a press on a row closes the menu.',
@@ -85,7 +85,7 @@ Guide({title:'Datavideo HS-2850',maker:'Datavideo',intro:'Switcher in a carrying
   'The colours of the button lights come from photos and from the manual where it names them. Buttons whose light colour is in neither of the two light up in plain gray in this guide.',
   'The two small buttons between LCD and INTERCOM and the page behind ZOOM are not explained in the manual.',
   'The manual gives no factory network address. Its example uses 192.168.0.101.','The still pictures, logos and connected cameras in the practice panel are stand-ins. Sound settings change no sound here.',
-  'The programs SEConfig and SE Remote run on a Windows computer. Pages 24 to 54 describe them; they are not copied here.',
+  'In the copies of SEConfig and SE Remote, most settings have no value, because the pictures show only a few. The tab Regional Mode, the editor for a moving logo and the file windows have no picture. SE Remote shows the panel itself; practise that in the first tab.',
   'The manual does not give the power use.','The Datavideo logo is left off the model on purpose. The name is in plain letters.'],
  build(k){buildHS2850(k)}});
 }

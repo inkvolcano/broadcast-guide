@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["TouchDrive and Carbonite Black Control Panel User Manual, 4880DR-110-04, June 2026", "https://documentation.rossvideo.com/files/Manuals/Production%20Switchers/TouchDrive/Manuals/TouchDrive-Manual%284880DR-110%29.pdf", ""]], "items": [
+{"id": "f1", "n": "The on-screen keyboard can't be opened", "p": [43], "do": [["The DashBoard title bar is hidden", "Turn it on: Configuration, Touchscreen Configuration, DashBoard Title Bar, Enable."]], "k": "toetsenbord touch keyboard"},
+{"id": "f2", "n": "The touch screen pages draw slowly (hardware 01 and 02)", "p": [43], "do": [["", "Turn on the GPU acceleration patches under Configuration, Touchscreen Configuration."]], "k": "traag slow scherm"}]});

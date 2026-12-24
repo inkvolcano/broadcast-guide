@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HMM-1850 user manual", "https://www.ikegami.com/dl/_en/646691aa1b3938919339528c15478270", "no date printed in it"]], "items": [
+{"id": "f1", "n": "The screen is black", "p": [20], "do": [["The light blinks orange: there is no input signal", "Check the source and the cable."], ["The light is steady orange: it sleeps, because there was no signal for more than 15 seconds", ""], ["The light is red: the monitor is off", "Switch it on."]], "k": "geen beeld zwart scherm no picture no signal"}]});

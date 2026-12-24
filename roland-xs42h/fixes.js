@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["XS-42H / VP-42H Reference Manual, Version 1.3 and later", "https://static.roland.com/assets/media/pdf/XS-42H_VP-42H_reference_v13_eng03_W.pdf", "May 2024"]], "items": [
+{"id": "f1", "n": "There is no picture on an input", "p": [32], "do": [["The source is copy-protected (HDCP)", "Turn \"HDCP\" on in the menu."], ["The cross-point button is not lit: the format is not supported", "Feed video in a supported format. The button lights when the video is valid."]], "k": "no image, no video, black"},
+{"id": "f2", "n": "Video from a computer flickers or tears", "p": [32], "do": [["Fast moving video from a computer can go out of sync. This is called \"tearing\"", "This is not a fault."]], "k": "laptop, distorted, skewed"},
+{"id": "f3", "n": "The picture shows \"snow\" noise", "p": [32], "do": [["The HDMI signal does not come through right", "Connect the HDMI cable again."]], "k": "noise"},
+{"id": "f4", "n": "Colors are wrong", "p": [32], "do": [["The color space of the output and the display don't match", "Change \"COLOR SPACE\" of that output in the menu, or change it on the display."]], "k": "colour"},
+{"id": "f5", "n": "The edges of the picture are cut off", "p": [32], "do": [["The display uses overscan", "Change the settings of the display."]]},
+{"id": "f6", "n": "A still image can't be loaded", "p": [32], "do": [["The format or resolution is not supported", "Use an image the unit supports."], ["The file name is not right", "Use the kind of name and extension the manual gives."]], "k": "photo, picture"},
+{"id": "f7", "n": "There is no or too little sound", "p": [32], "do": [["The volume is turned down, on the unit or on the connected amplifier", "Turn up the inputs, the output and the amplifier."], ["The sound is muted", "Turn muting off."]], "k": "audio"},
+{"id": "f8", "n": "A USB flash drive is not read", "p": [32], "do": [["It was not formatted on this unit", "Format it on the unit. This erases the drive."]], "k": "memory"}]});

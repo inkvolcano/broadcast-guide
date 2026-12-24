@@ -43,6 +43,7 @@ const controls=[
 {id:'mount',n:'Mounting holes',g:'pow',what:'Screw threads in the four corners on both sides, for the optional stand or the mounting plate for a camera.',spec:[['Thread','1/4-20 UNC'],['Distance','88.01 x 136.98 mm']],p:[21,22,84]},
 {id:'vents',n:'Ventilation openings',g:'pow',what:'For the fan, on the top and the underside.',warn:'Do not block them.',p:[20,84],go:'70.3'}];
 const tabs=[{n:'Status and alarms',p:29,what:'Press STATUS.',items:[{n:'Status pages',what:'Input, recording format, timecode and alarms.',go:'status',p:[29,32]},...KR_AL.map(a=>({n:a[0],what:a[1],p:a[2]}))]},...KR_TABS.map(([n,m,q])=>{const L=KR.filter(p=>p.m==m&&q.some(x=>p.id.startsWith(x)));return {n,p:[].concat(L[0].p)[0],what:m=='media'?'Press MEDIA, then SELECT.':'Press CONFIG, then SELECT.',items:L.map(p=>({n:p.id+' '+p.n,what:p.w+(p.x?' '+p.x:''),go:p.id,p:p.p,...(p.o&&p.o.length<12?{o:p.o.map((o,i)=>o+(p.h?': '+p.h[i]:'')+(i==p.d&&!p.nd?' (factory setting)':''))}:{})}))}})];
+tabs.push(AJA_WEB_TAB(60));
 const tasks=[
 {n:'Record a clip',say:'start recording, opnemen, opname starten',steps:['Press STATUS and check the input and the recording format.','Press the red record button.','Press STOP to end it.'],c:['status','rec','stop'],p:30,go:'status'},
 {n:'Play a clip',say:'playback, watch, afspelen, terugkijken',steps:['Press STOP to see the clips.','Find the clip with SELECT.','Press PLAY.'],c:['selup','play','stop'],p:31},
@@ -74,7 +75,7 @@ Guide({
  groups:[{id:'panel',n:'Display and menu buttons'},{id:'tr',n:'Recording and playing'},{id:'st',n:'Storage'},{id:'st2',n:'Sound on the front'},{id:'vid',n:'Back: video'},{id:'snd',n:'Back: sound'},{id:'syn',n:'Back: sync and timecode'},{id:'net',n:'Back: network and computer'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the recorder. Tap a button or connector to read what it does. The buttons also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working front panel',intro:'A copy of the front panel you can operate. Press the buttons, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the dimension drawing in the manual (p. 84) and the photos in the manual (p. 12 and 16) and on AJA’s product page.',
  gaps:[
   'The manual shows the text of the display only as black strips with two lines (p. 28, 29 and 32), never as a photo of the screen. This guide shows those same strips. Where the text stands on the real screen, and how it goes together with the picture, is not shown.',
@@ -90,7 +91,7 @@ Guide({
   'Which opening on the top is slot 1 is not printed. The model follows the order of the two lights on the front.',
   'The left side has a label in the drawing on p. 84. Its text is not in any photo, so it is blank here.',
   'On p. 83 the numbers for width and depth are the other way round than in the drawing on p. 84. The model follows the drawing.',
-  'The web page of the recorder (p. 59 to 80) is not copied here. It has mostly the same settings, plus loading LUTs, playlists, preset names and copying clips.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture. Loading LUTs has no picture, so it is not shown.'
  ]
 });
 }

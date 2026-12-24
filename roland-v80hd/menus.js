@@ -375,7 +375,7 @@ ${L(1,2,i=>`- Service ${i} Setup|ENTER|Where stream ${i} goes.|138|Type=RTMP
 + Passphrase|ENTER|Must match the receiving device.|139|Encryption=AES-128,AES-192,AES-256
 + Use Web Application|ENTER|Lets you fill in these settings in a web app.|139${ENC(139,'Type=SRT Out').replace(/\n- (Target Bitrate: \w+|Video Rec|Browse Video Files|Audio Rec|Browse Audio Files|Encode Profile|Encode Mode|Safety Delay|Import Still Image|File Name)\|/g,(m,a)=>'\n- '+a+' (SRT)|')}
 = 16|Scene Memory|140|Saves and recalls 32 complete setups.
-- Save/Load|ENTER|Opens a screen of its own (pages 76 to 78).|140
+- Save/Load|ENTER|Opens the screen with the 32 memories: recall, save, clear and rename.|140
 - Start Up|Last Memory,${MEM}|What the switcher starts with. Last Memory is the state just before it was turned off.|140
 - Priority|Memory,Panel|Whether a recalled memory or the present position of the controls counts.|140
 - Memory Protect|${OF}|Prevents saving and clearing. A factory reset still erases everything.|140
@@ -391,8 +391,8 @@ ${L(1,24,i=>`+ MEMORY ${i} Button|${d(MEM,`${i}: MEMORY${i}`)}|Memory under this
 - Fade: DSK|${OO}|Fades the DSK in when you recall a memory.|140
 ${LOADP.map(([n,w])=>`- Load Parameters: ${n}|${OO}|${w?`Recalls this too: ${w[0].toLowerCase()+w.slice(1)}.`:`Recalls the ${n} settings too.`}|${/^Audio (F|Auto)/.test(n)?141:140}`).join('\n')}
 = 17|Macro|141|Records a row of button presses and plays it back.
-- Execute|ENTER|Opens a screen of its own.|141
-- Edit|ENTER|Opens a screen of its own.|141
+- Execute|ENTER|Opens the screen where you choose a macro to run.|141
+- Edit|ENTER|Opens the screen where you make and change macros.|141
 - Load From Storage|ENTER|Loads macros from an SD card or USB drive.|141
 - Save To Storage|ENTER|Saves all macros to an SD card or USB drive.|141
 - Button Assign|ENTER|Which macro sits under which button.|141

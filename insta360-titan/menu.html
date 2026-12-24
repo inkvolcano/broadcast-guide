@@ -72,4 +72,4 @@ $('k').innerHTML='<div class="keys" role="group" aria-label="Buttons on the came
 $('k').addEventListener('click',v=>{const b=v.target.closest('[data-k]');if(!b)return;const i=b.dataset.k;if(i=='power'&&ON[S])return to(ON[S]);const q=KEYS[i];$('x').innerHTML=`<h2>${q[0]} button</h2><p>${q[1]}</p>`+((i=='up'||i=='down')&&EXTRA[S]?list(S):'')+`<p>Manual: ${q[2].map(n=>`<a href="${PDF}#page=${n}" target="_blank" rel="noopener">page ${n}</a>`).join(', ')}.</p>`;post()});
 addEventListener('message',v=>{const m=v.data?.guide;if(!m)return;const [s,p]=String(m.go||m.act||'').split('.');to(s,p)});
 new ResizeObserver(post).observe(document.body);document.fonts?.ready.then(ui);ui();
-</script></body></html>
+</script><script src="../webui-shared/phone.js"></script><script src="../insta360-pro/app.js"></script><script>PHONE.mount(IPAPP('titan'))</script></body></html>

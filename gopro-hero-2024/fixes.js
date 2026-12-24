@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HERO User Manual", "https://www.lensrentals.com/product-assets/5a3186f0-7963-4c66-855e-4bddaa6fc373/HERO_UM_en-US_REVB.pdf", "revision B, © 2024"]], "items": [
+{"id": "f1", "n": "The camera does not turn on", "p": [30], "do": [["The battery is empty", "Charge the camera."], ["Charging does not help", "Restart the camera."]], "k": "power, dead"},
+{"id": "f2", "n": "The camera does not respond", "p": [24], "do": [["", "Hold the Mode button for 10 seconds. The camera restarts and keeps your settings."]], "k": "freeze, hangs, locked, reset, button"},
+{"id": "f3", "n": "Playback on the computer is choppy", "p": [30], "do": [["The file is usually fine", ""], ["The computer or player can't handle HEVC", "Use the newest GoPro software for your computer."], ["The computer does not meet the requirements for playback", "Check the requirements of the playback software."]], "k": "stutter, slow"},
+{"id": "f4", "n": "Temperature icon / CAMERA IS TOO HOT", "msg": 1, "p": [23], "do": [["The camera is too hot and may turn itself off", "Let it cool down before you use it again."], ["", "Use a lower resolution and frame rate. High settings heat up the camera faster."]], "k": "overheating, turns off"},
+{"id": "f5", "n": "File repair icon", "msg": 1, "p": [23], "do": [["The last recording was damaged", "Wait while the camera repairs the file."]], "k": "corrupt"},
+{"id": "f6", "n": "SD card full", "msg": 1, "p": [23], "do": [["There is no space on the card", "Delete files or use another card."]], "k": "stops recording"},
+{"id": "f7", "n": "SD CARD ERROR", "msg": 1, "p": [23], "do": [["There is a problem with the card", "Restart the camera. It tries to repair damaged files. If the message comes back, back up the card and format it, or use another card."]], "k": "card"},
+{"id": "f8", "n": "SD card rating", "msg": 1, "p": [23], "do": [["The card is too slow, or has become slower with age", "Use a card of class V30, UHS-3 or faster."]], "k": "card"},
+{"id": "f9", "n": "BATTERY LOW, POWERING OFF", "msg": 1, "p": [23], "do": [["The battery is under 10%. If it runs out, the camera saves the video and turns off", "Charge the battery."]], "k": "power"}]});

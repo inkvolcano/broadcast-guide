@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AK-HRP1010G Operating Instructions, DVQP2583WA", "https://pro-av.panasonic.net/manual/html/AK-HRP1010G(DVQP2583WA)_E/content/manual/hrp1010/90_appendix/AK-HRP1010G_full(DVQP2583WA)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "The iris does not follow the lever", "p": [117], "do": [["The position of the lever and the iris of the camera do not match", "Move the IRIS lever to the iris position of the camera."], ["Several panels control the camera", "Set PRIORITY to Serial or LAN if this panel must be leading."]], "k": "jump"}]});

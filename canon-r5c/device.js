@@ -341,9 +341,10 @@ Guide({title:"Canon EOS R5 C",maker:"Canon",example:"set the white balance with 
  }
 ],
  controls:window.R5C_CONTROLS,
- menus:{frame:"menu.html",title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks.",
+ menus:{frame:"menu.html",title:"Practice screen and menus",intro:"This copy follows the pictures and menu tables in the manual: the same menus, names and order. Use the buttons under the screen like those on the camera, or tap the 3D model. Settings start at the factory values that the manual marks. With the button Browser Remote web page at the top you see the page that the camera shows in a browser.",
   tabs:window.R5C_MENUS.map(t=>({n:t.n,p:t.p,what:t.what,items:t.items.map(x=>({...x,opts:x.fn?"one of the assignable functions on pages 130 to 132":x.opts}))}))},
  gaps:[
+  "Browser Remote (manual p. 185 to 191): the copy of the web page shows only the screens and values that the manual pictures. The live picture is an empty frame, and lists that the manual does not picture are left out or shown as plain buttons below the page.",
  "The outside of the model follows the dimension drawings in the manual (p. 251) and Canon’s product photos. The depth behind the terminal covers, the inside of the card slots and of the battery compartment, the parts behind the screen, the colours of the battery and the way the opened covers stand were judged by eye.",
  "The inside of the remote control terminal is not pictured, so its cover stays closed.",
  "The maker’s name is left off the model and the HDMI logo is written as plain text.",

@@ -25,14 +25,14 @@ li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{
 <div class="row" id="med" role="group" aria-label="Cards and drives"></div>
 <h3><label for="task">Practice</label></h3><select id="task"></select><ol id="steps"></ol>
 </div>
-<script src="models.js"></script><script src="menus.js"></script><script src="sim.js"></script>
+<script src="models.js"></script><script src="menus.js"></script><script src="sim.js"></script><script src="../blackmagic-shared/setupwin.js"></script><script src="../blackmagic-shared/hdsetup.js"></script>
 <script>{
 try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
 const M=HD_MODELS[location.hash.slice(1)]||HD_MODELS['4kpro'],S=new HyperSim(M),$=i=>document.getElementById(i),g=$('lcd').getContext('2d');
 const K=[['menu','MENU'],['dial:-1','◀ Dial'],['dial:1','Dial ▶'],['set','SET'],['prev','SKIP ◀','g'],['rec','REC'],['next','SKIP ▶','g'],['stop','STOP'],...(M.input?[['rew','REW','g'],['play','PLAY','g'],['ffwd','F FWD','g'],['input','INPUT','g']]:[['play','PLAY','g'],['search','SEARCH']]),...(M.input?[['search','SEARCH']]:[]),...(M.panel=='rack'?[['jog','JOG'],['stl','STL'],['scr','SCR']]:[]),...(M.speaker?[['spk','Speaker'],['rem','REM']]:[])];
 $('keys').innerHTML=K.map(k=>`<button id="k-${k[0].replace(':','')}" data-k="${k[0]}" class="${k[2]||''}">${k[1]}</button>`).join('');
 const T=$('task');T.innerHTML=HD_TASKS.map((t,i)=>`<option value="${i}">${t.n} (manual p. ${t.p})</option>`).join('');
-let task,done=0,last='',sent=0,seen='';
+let HS,task,done=0,last='',sent=0,seen='';
 function start(i){task=HD_TASKS[i];done=0;S.ev={};if(task.start=='low')S.low();S.t0={count:S.count,codec:S.val['rec.codec'],f:S.f};steps()}
 const steps=()=>{$('steps').innerHTML=task.steps.map((s,i)=>`<li class="${i<done?'done':i==done?'now':''}">${s[0]}</li>`).join('')+(done==task.steps.length?'<li class="done">Done. Pick another task above.</li>':'')};
 function act(a){const [k,v]=a.split(':');if(k=='dial')S.dial(+v);else if(k=='hold')S.hold(v);else if(k=='in')S.insert(v);else if(k=='out')S.eject(v);else S.press(a);update(1)}
@@ -49,8 +49,8 @@ $('med').addEventListener('click',e=>{const m=e.target.closest('button')?.datase
 $('lcd').addEventListener('wheel',e=>{if(!S.stack.length)return;e.preventDefault();act('dial:'+(e.deltaY>0?1:-1))},{passive:false});
 addEventListener('keydown',e=>{if(e.target==T)return;const k={ArrowLeft:'dial:-1',ArrowRight:'dial:1',ArrowUp:'dial:-1',ArrowDown:'dial:1',Escape:'menu'}[e.key];if(k){e.preventDefault();act(k)}});
 T.onchange=()=>{start(+T.value);update(1)};
-addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go){S.open(m.go);update(1)}if(m.act)act(m.act)});
+addEventListener('message',e=>{const m=e.source==parent&&e.data?.guide;if(!m)return;if(m.go&&!HS.go(m.go)){S.open(m.go);update(1)}if(m.act){HS.main();act(m.act)}});
 start(0);update(1);document.fonts?.ready.then(()=>update(1));
 let p=performance.now(),still=0;setInterval(()=>{const n=performance.now(),dt=Math.min(.25,(n-p)/1000);p=n;const live=S.moving()||S.stack.length||S.vol>0||S.flash>0||Object.keys(S.check).length||S.view=='input';S.tick(dt);if(document.hidden)return;if(live||still<2){still=live?0:still+1;update()}},90);
-new ResizeObserver(post).observe($('w'));
+HS=HDSETUP.mount(M.id,$('w'),post);new ResizeObserver(post).observe($('w'));
 }</script></body></html>

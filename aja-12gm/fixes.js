@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["12GM manual (PDF)", "https://www.aja.com/support/item-download/9586/AJA_12GM_Manual_v1.16.pdf", "version 1.16"]], "items": [
+{"id": "f1", "n": "Timing error message on the Timing tab (quad 3G to 12G)", "msg": 1, "p": [17], "do": [["One of the four SDI links comes later than the others", "Find what delays that link in the signal chain. The difference with link 1 must be less than 400 ns."]], "k": "sync delay quad link"}]});

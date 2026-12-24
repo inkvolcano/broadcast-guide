@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC RM-LP100 instructions (PDF)", "https://manuals.jvckenwood.com/download/files/B5A-1936-00.pdf", "B5A-1936-00, 24 pages"]], "items": [
+{"id": "f1", "n": "The unit does not turn on and does not react to taps", "p": [22], "do": [["", "Turn the power switch on the back off and on again. If it still does not start, stop using it, unplug the power cord from the outlet and contact the dealer or a JVC service center."]]}]});

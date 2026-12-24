@@ -62,6 +62,7 @@ const tabs=[
  {n:'Sound system',p:68,what:'Press AUDIO in the SYSTEM group.',items:mk('AUDIO')},{n:'Sound level',p:117,what:'Press EMBED or AES, then LEVEL.',items:mk('LEVEL')},{n:'Sound delay',p:119,what:'Press EMBED or AES, then DELAY.',items:mk('DELAY')},{n:'Sound routing',p:121,what:'Press EMBED, then MAP.',items:[...mk('MAP'),{n:'AES and MADI outputs',at:'AES, MAP',what:'Works the same way for the AES and MADI outputs. The manual says only that EMBED and AES use the same buttons; it gives no menu names or numbers.',p:117}]},
  {n:'Remote and GPI',p:59,items:mk('REMOTE')},{n:'Config',p:64,items:mk('CONFIG')},{n:'Presets',p:72,items:mk('PRESET')}];
 // jobs for the search by task; every step is on the manual page in p
+tabs.push(AJA_WEB_TAB(128));
 const tasks=[
  {n:'Turn SDR into HDR (HLG)',say:'sdr to hdr, hdr conversion, hdr maken',steps:['Choose the channel, press FORMAT and choose the output format.','Press COLOR and turn SELECT to 3.0 Transform. Choose Colorfront Engine-Live.','Set 3.1 to the type of the incoming picture.','Set 3.2 to Hybrid Log Gamma BT.2100.'],c:['vid','sel','adj'],go:'COLOR/3.2',p:[49,50]},
  {n:'Convert the picture to another format',say:'change output format, 720p, 1080i, 4k, upconvert, formaat omzetten',steps:['Choose the channel with VID 1 to VID 4.','Press FORMAT.','On 1 Output Format, choose the format with ADJUST.'],c:['vid','adj'],go:'FORMAT/1',p:[16,101]},
@@ -82,7 +83,7 @@ Guide({
  groups:[{id:'panel',n:'Display and knobs'},{id:'sys',n:'SYSTEM buttons'},{id:'chan',n:'CHANNEL SELECT'},{id:'vidm',n:'VIDEO buttons'},{id:'aud',n:'AUDIO buttons'},{id:'led',n:'Lights'},{id:'sdi',n:'Back: video'},{id:'sync',n:'Back: sync'},{id:'snd',n:'Back: sound'},{id:'net',n:'Back: network and contacts'},{id:'pow',n:'Power and case'}],
  start:{n:'Tap any control',what:'Drag to turn the unit. Tap a button or connector to read what it does. The buttons and knobs also work: the display and lights react.'},
  controls,build,tasks,
- menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs},
+ menus:{title:'Working menus',intro:'A copy of the front panel you can operate. Press the buttons and turn the knobs, or choose a setting in the list to jump to it. The display on the 3D model follows along. The Web page button opens a copy of the page that you see in a browser.',frame:'menu.html',tabs},
  modelNote:'The 3D model follows the case size in the manual (p. 159) and AJA’s photos of the front and the back (p. 18 and 25, and larger ones of the FS4, which has the same case).',
  gaps:[
   'The four display lines follow figures 3 and 4 of the manual (p. 20) and AJA’s photo of the same display on the FS4. The photo on p. 18 shows a menu, 7.1 Conversion, that this version of the manual does not have. The manual gives the menu names and choices as text; the unit may shorten some of them, such as UHD2160p5994 for an output format (p. 45).',
@@ -97,7 +98,7 @@ Guide({
   'A preset leaves some Config settings alone. The manual does not say which, so on the practice panel a preset changes nothing in Config.',
   'The manual says the unit has vents in its sides, but shows no picture of them. They are not on the model. The top, sides and underside are plain here because no photo shows them well.',
   'Depth of the knobs, buttons and connectors is estimated from photos. The AJA and Colorfront logos are left off on purpose.',
-  'The web page of the unit (chapter 5) and SNMP monitoring (chapter 6) are not copied here. Most settings there are the same as on the front panel.'
+  'The web page only shows screens that the manual pictures, with the values in those pictures. Lists offer the choices of the front panel menu where the setting has the same name. A list without a match only has the value from the picture. SNMP monitoring (chapter 6) is not copied here.'
  ]
 });
 }

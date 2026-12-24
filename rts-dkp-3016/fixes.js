@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DKP-3016 and DKP-3016W Technical Manual", "https://products.rtsintercoms.com/binary/F01U331632.pdf", "F.01U.331.632 revision 02, September 2020"]], "items": [
+{"id": "f1", "n": "Asterisks (****) stay in all key displays", "msg": 1, "p": [19], "do": [["The panel has no contact with the intercom system (matrix)", "Check the cable between the panel and the matrix."], ["If the contact is lost later, the asterisks appear after about 30 seconds", ""]], "k": "no connection disconnected offline"},
+{"id": "f2", "n": "The panel does not start normally after a firmware problem", "p": [68], "do": [["The firmware is damaged", "The panel can go to the bootloader by itself. If it does not, force it into the bootloader and load the firmware again."]], "k": "update dead upgrade"}]});

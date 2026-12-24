@@ -1,0 +1,21 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC GY-HM790 instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LST1108-001A.pdf", "144 pages"]], "items": [
+{"id": "f1", "n": "TURN BACK ON LATER", "msg": 1, "p": [138], "do": [["There is a system error. The tally lamp blinks and a tone sounds", "Turn the camera off and on. If the error stays, contact your JVC dealer."]]},
+{"id": "f2", "n": "INCORRECT MEDIA", "msg": 1, "p": [138], "do": [["The card is not an SDHC card of Class 6 or 10", "Use such a card."]]},
+{"id": "f3", "n": "INVALID MEDIA", "msg": 1, "p": [138], "do": [["The card is faulty", "Replace it."]]},
+{"id": "f4", "n": "FORMATTING REQUIRED", "msg": 1, "p": [138], "do": [["The card was not formatted in this camera", "Format it in the camera."]]},
+{"id": "f5", "n": "RESTORE MEDIA", "msg": 1, "p": [138], "do": [["The last recording did not finish well, for example because the power failed", "Repair the card in this camera."]]},
+{"id": "f6", "n": "NO MEDIA", "msg": 1, "p": [138], "do": [["There is no SDHC card", "Put one in."]]},
+{"id": "f7", "n": "CLOSE SLOT COVER", "msg": 1, "p": [138], "do": [["The cover of the card slot is open", "Close it."]]},
+{"id": "f8", "n": "EXT-RECORDER POWER ?", "msg": 1, "p": [139], "do": [["The external recorder is off", "Turn it on."]]},
+{"id": "f9", "n": "The camera does not turn on", "p": [140], "do": [["The AC adapter is not connected properly, or the battery is empty", "Check both."], ["You turned it on right after turning it off", "Wait at least 5 seconds."]], "k": "dead, no power"},
+{"id": "f10", "n": "Recording does not start", "p": [140], "do": [["The lock switch of the record button on the handle is on", "Turn it off."], ["The card is write-protected", "Turn the switch off."], ["The camera is not in Camera mode", "Press [CAM/MEDIA] until the mode light is blue or purple."]], "k": "does not record"},
+{"id": "f11", "n": "No camera picture on the LCD or in the viewfinder", "p": [140], "do": [["The camera is not in Camera mode", "Press [CAM/MEDIA] until the mode light is blue or purple."]], "k": "no picture, black screen"},
+{"id": "f12", "n": "The picture on the LCD or in the viewfinder is dark or blurred", "p": [140], "do": [["The brightness is low", "Adjust it."], ["The [ND FILTER] switch is on 1/16, the iris is closed or the shutter is too fast", "Check them."], ["The viewfinder cable is loose", "Check it."], ["[GENLOCK/AUX] is on AUX (U model)", "Change the switch."]]},
+{"id": "f13", "n": "A clip does not play", "p": [140], "do": [["It has another video format than the camera is set to", "Set the camera to the same format."]]},
+{"id": "f14", "n": "HDV or DV signals do not come in", "p": [140], "do": [["The camera is not in IEEE1394 Input mode, whose light is orange", "Switch to that mode."], ["[System Definition] in [Record Format] is wrong", "Check it."]]},
+{"id": "f15", "n": "The audio level knobs do not work", "p": [140], "do": [["The channel is on AUTO, or [FULL AUTO] is ON", "Change the switches."]], "k": "sound level"},
+{"id": "f16", "n": "The SDHC card can't be formatted", "p": [140], "do": [["The card is write-protected", "Turn the switch off."]]},
+{"id": "f17", "n": "No picture on the component outputs", "p": [141], "do": [["[Output Terminal] in the [A/V Out] menu is wrong", "Check it."]], "k": "no picture"},
+{"id": "f18", "n": "The FireWire connection does not work", "p": [141], "do": [["The mode, the [INT/EXT] switch or [System Definition] is wrong", "Check them."], ["", "Unplug the cable and plug it in again, or restart both devices."]], "k": "ieee1394"},
+{"id": "f19", "n": "The tally lamp blinks", "p": [139], "do": [["Slowly: the battery is low or less than 3 minutes are left on the card", "Replace them."], ["Four times a second: the card is full or the camera has an error", "Replace the card or read the message."]]}]});

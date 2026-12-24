@@ -55,7 +55,7 @@ lan(ND,', NDI|HX'),lan(NN,''),
 {id:'r-focus',n:'FOCUS buttons',g:'remote',x:'remote',what:'Choose auto or manual focus, and focus by hand.',pos:[['AUTO','Auto focus'],['FAR','Focus further away, in manual focus'],['NEAR','Focus closer, in manual focus'],['MANUAL','Manual focus'],['*, #, MANUAL','Resets the IP address']],p:[18,19],k:'sharp blurry autofocus',go:'P/T/Z>AF-Zone'}
 ];
 const A4='4K remote camera that pans, tilts and zooms, with a 12x lens and NDI|HX.',A2='HD remote camera that pans, tilts and zooms, with a 20x lens';
-const menus=v=>({frame:'menu.html?'+v,title:'Menus',intro:'The first tabs are the on-screen menu, with a copy you can click through. The tabs that start with "Web" explain the camera\'s web page.',tabs:menuTabs(v)});
+const menus=v=>({frame:'menu.html?'+v,title:'Menus',intro:'The first tabs are the on-screen menu, with a copy you can click through. The tabs that start with "Web" explain the camera\'s web page. The switch above the menu copy shows that page.',tabs:menuTabs(v)});
 const model=(id,n,intro)=>({id,n,over:{title:'JVC '+n.split(' (')[0],intro,menus:menus(id.slice(0,3))}});
 Guide({
  title:'JVC KY-PZ400N and PZ200',maker:'JVC',intro:A4,example:'store a preset',
@@ -73,16 +73,17 @@ Guide({
   {n:'Store a camera position',say:'save preset, store preset, preset opslaan, positie opslaan',steps:['Press PRESET on the remote control.','Then press a number from 1 to 9.'],c:['r-preset'],p:[18]},
   {n:'Delete a stored position',say:'erase preset, remove preset, preset wissen',steps:['Press RESET on the remote control.','Then press the number of the preset.'],c:['r-reset'],p:[18]},
   {n:'Show the IP address',say:'find ip address, ip adres, what is the ip',c:['r-star','r-hash','r-number'],steps:['Press *, then #, then 4 on the remote control. The address shows on the HDMI or SDI picture.'],p:[19,24]},
-  {n:'Open the web page of the camera',say:'log in, browser, web interface, password, inloggen',steps:['Type the IP address of the camera in a web browser. The factory address is 192.168.0.10.','Log in as jvc. The first password is 0000.','Choose a new password when the camera asks for it.'],c:['lan'],p:[25]},
+  {n:'Open the web page of the camera',say:'log in, browser, web interface, password, inloggen',steps:['Type the IP address of the camera in a web browser. The factory address is 192.168.0.10.','Log in as jvc. The first password is 0000.','Choose a new password when the camera asks for it.'],c:['lan'],go:'web|live|live',p:[25]},
   {n:'Set the gain by hand',say:'lower gain, raise gain, less gain, more gain, gain verlagen',steps:['Press MENU and open Exposure.','Set Mode to Manual.','Set Gain.'],go:'Exposure>Gain',p:[39,40]},
   {n:'Set the iris by hand',say:'open iris, close iris, aperture, diafragma',steps:['Press MENU and open Exposure.','Set Mode to Manual or AAE.','Set Iris.'],go:'Exposure>Iris',p:[39,40]},
   {n:'Set the white balance from the light in the room',say:'awb, one push, witbalans, wrong colour',steps:['Press MENU and open Color.','Set WB Mode to OnePush.','Press HOME.'],go:'Color>WB Mode',p:[41]},
-  {n:'Go back to the factory settings',say:'reset, default, fabrieksinstellingen',steps:['Press MENU and open Restore Default.','Set Restore? to Yes.','Press HOME.'],go:'Restore Default>Restore?',p:[44]}],
+  {n:'Go back to the factory settings',say:'reset, default, fabrieksinstellingen',steps:['Press MENU and open Restore Default.','Set Restore? to Yes.','Press HOME.'],go:'Restore Default>Restore?',p:[44]},
+  {n:"Store a camera position from the web page",say:"save preset, preset in browser, more presets, preset opslaan",steps:["Open the web page of the camera and turn the camera to the position you want.", "Type a number from 1 to 255 in Preset.", "Press Set. Call goes back to that position."],go:"web|live|pset",p:[27]}],
  start:{n:'Pick a part',what:'Drag to turn the camera. Tap a part of the camera or a button on the remote control to read what it does.'},
  unsure:['The rear of the PZ400N head has slots. JVC shows them from the side only, so they are left out and the model is plain there.','Whether the PZ400N rear panel has a cover or a gap where the PZ200 has its USB 3.0 connector. It is left plain.','Exact places of the screw holes and small holes on the underside.','The curve of the side walls behind the round part. It follows the slanted drawing on page 22.','The exact place of the small print beside the front window. It follows the photos.','The parts inside the connectors and the lens.'],
  gaps:[
   'JVC shows only one page of the on-screen menu, the main menu. It is drawn like the picture. The other pages are a plain list, with the names, order and values from the manual.',
-  'The settings on the web page are explained in the list but not acted out.',
+  'The manual pictures only the first page of the web page, so only that page is drawn. The others are explained in the list.',
   'How far the camera moves with one press is not in the manual. In the working menu each press turns the 3D model by a fixed step of our own.',
   'The manual gives the range for Saturation, but not the size of a step.',
   'The manual does not say what the USB 2.0 connector is for.',

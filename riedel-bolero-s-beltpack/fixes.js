@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Bolero 3.3 user manual (PDF, Japanese edition)", "https://hibino-saleshub.com/media/files/_u/manual/file/RIEDEL_Bolero_3_3_manual_202502.pdf", ""]], "items": [
+{"id": "f1", "n": "The status light stays red", "p": [189], "do": [["The beltpack is starting up", "Wait."], ["It is not registered, or not connected", "Register it."]], "k": "geen verbinding aanmelden rood lampje no connection pairing"},
+{"id": "f2", "n": "The status light blinks red", "p": [189], "do": [["Slowly: the battery is below 8%", "Charge it."], ["Fast: a serious error, and the beltpack does not work", "The manual names no fix here."]], "k": "accu leeg batterij rood knippert battery low"},
+{"id": "f3", "n": "The status light blinks in two colors", "p": [189, 190], "do": [["Orange and red: not registered, charging, below 90%", ""], ["Green and red: not registered, charging, above 90%", ""], ["", "Register the beltpack."]], "k": "knippert lampje laden charging"}]});

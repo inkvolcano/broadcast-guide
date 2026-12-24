@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["RMio64-D Owner's Manual (PDF)", "https://data.yamaha.com/files/download/other_assets/2/332662/rmio64d_en_om_e1.pdf", "01/2023"]], "items": [
+{"id": "f1", "n": "A mixer does not see the RMio64-D", "p": [17], "do": [["The [UNIT ID] is used twice", "Give each device its own ID."], ["The network switch has a problem", "Turn it off and on."], ["The cable is faulty", "Replace it."]], "k": "dante, network"},
+{"id": "f2", "n": "The sound cuts out or distorts", "p": [17], "do": [["The MADI input frequency is wrong", "Choose the right one."], ["The word clock source is [MADI] or [WCLK IN]", "Set it to [DANTE], or make the unit clock leader of the Dante network."]], "k": "audio, clicks"},
+{"id": "f3", "n": "The firmware can't be updated", "p": [17], "do": [["Antivirus software or a firewall blocks it", "Turn them off during the update."]]},
+{"id": "f4", "n": "The mixer gets no signal from the RMio64-D", "p": [18], "do": [["The Dante patch is wrong", "Check it in Dante Controller."], ["The mixer is not patched to Dante, or uses another word clock", "Check both on the mixer."]], "k": "audio"},
+{"id": "f5", "n": "Firmware mismatch", "msg": 1, "p": [18], "do": [["The devices have versions that don't fit", "Update them to compatible versions."]]}]});

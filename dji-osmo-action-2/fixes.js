@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DJI Action 2 User Manual v1.6 (PDF)", "https://dl.djicdn.com/downloads/DJI_Action_2/20220630UM/DJI_Action_2_User_Manual_V1.6_EN.pdf", "June 2022"]], "items": [
+{"id": "f1", "n": "The camera unit does not work properly", "p": [11], "do": [["", "Hold the power/record button for 20 seconds to restart the camera unit."]], "k": "freeze stuck frozen reset"},
+{"id": "f2", "n": "Status light off while the camera is on", "msg": 1, "p": [15], "do": [["No microSD card, or not enough space on the card", ""]], "k": "led indicator sd card full"},
+{"id": "f3", "n": "Status light blinks red three times and goes off when you press the button", "msg": 1, "p": [15], "do": [["The battery is at 0 to 5%", "Charge the camera unit."]], "k": "led power empty"},
+{"id": "f4", "n": "The firmware update fails", "p": [18], "do": [["", "Turn Bluetooth and Wi-Fi on the phone off and on again, and restart the phone."], ["", "Restart DJI Mimo and connect the camera unit. The update then starts."], ["The battery is below 15%", "Charge it first."], ["It still fails", "Contact DJI Support."]], "k": "upgrade software bijwerken"}]});

@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: FreeSpeak II splitter FSII-SPL, quick start guide (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/FreeSpeakII_BaseII_v1.5.2/FreeSpeakII_Splitter_QuickStartGuide-399G182D.pdf", "21 January 2021"]], "items": [
+{"id": "f1", "n": "The lights of a base station blink", "p": [1], "do": [["Steady: it gets its sync from the base", ""], ["Two flashes: it uses its own sync", ""], ["Fast flashes: there is no DECT sync, which is a fault", "The manual names no fix here."]], "k": "knippert sync lampje dect"}]});
