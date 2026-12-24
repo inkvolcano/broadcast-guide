@@ -14,7 +14,7 @@ const sd=$('#sd'),dd=$('#dd');
 $('#big span').textContent=`Search ${total.toLocaleString('en')} parts and menus`;
 /* the questions on the home page: each one opens the search with these words */
 const FAQ=['Lower the gain','Picture too dark','Set white balance','Fade to black','Add phantom power'];
-$('#faq ul').innerHTML=FAQ.map(t=>`<li><button data-try="${esc(t)}">${esc(t)}</button></li>`).join('');
+const fill=(id,l)=>$(id+' ul').innerHTML=l.map(t=>`<li><button data-try="${esc(t)}">${esc(t)}</button></li>`).join('');fill('#faq',FAQ);
 $('#mk').innerHTML=makers.map(m=>{const l=C.filter(c=>c.maker==m);return `<a href="#maker-${slug(m)}" data-m="${slug(m)}">${pic([...l].sort((a,b)=>b.n-a.n)[0])}<b>${esc(m)}</b><span>${count(l.length,'device','devices')}</span></a>`}).join('');
 $('#ml').innerHTML=makers.map(m=>{const s=new Map;for(const c of C.filter(c=>c.maker==m))for(const [u,n,d] of c.man)if(c.main.includes(u)&&!s.has(u))s.set(u,[n,d]);return `<section><h3>${esc(m)}</h3><ul>${[...s].map(([u,[n,d]])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>${d?`<small>${esc(d)}</small>`:''}</li>`).join('')}</ul></section>`}).join('');
 function gear(maker,type){
@@ -114,7 +114,7 @@ function look(){
 q.oninput=()=>{all=null;look();$('#sr').scrollTop=0};q.onkeydown=e=>{if(e.key=='Enter')$('#sr .row')?.click()};
 $('#sr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.say){q.value=b.dataset.say+(now?'':' ');look();return q.focus()}if(b.dataset.prob){setMode(true);return look()}if(b.dataset.all){all=b.dataset.all;return look()}sd.close();go(by[b.dataset.c],b.dataset.v,b.dataset.t)};
 $('#sf').onclick=e=>{const b=e.target.closest('button');if(b){fm=b.dataset.fm;look()}};
-$('#stries').innerHTML=FIX.SYM.slice(0,8).map(s=>`<button data-try="${esc(s.n)}">${esc(s.n)}</button>`).join('');$('#stries').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.try,true)};$('#sbig').onclick=()=>find('',true);
+fill('#sfaq',FIX.SYM.slice(0,8).map(s=>s.n));$('#sfaq').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.try,true)};$('#sbig').onclick=()=>find('',true);
 $('#find').onclick=()=>find();$('#big').onclick=()=>find();$('#faq').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.try)};
 addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();find()}});
 
