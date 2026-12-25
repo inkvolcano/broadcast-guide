@@ -1,5 +1,5 @@
 /* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
-Quirks({checked:'23 Dec 2026',items:[
+Quirks({checked:'24 Dec 2026',items:[
  {
   "id": "adat",
   "n": "No SINGLE mode over ADAT at 88.2 and 96 kHz",

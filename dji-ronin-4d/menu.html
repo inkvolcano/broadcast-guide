@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ronin 4D main monitor, practice copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#m{background:#3a3c3f;border-radius:14px;padding:4px 10px;display:grid;grid-template-columns:54px 1fr;gap:4px 8px}.r{grid-column:2;display:grid;grid-template-columns:6.5% repeat(4,1fr) 6.5%;gap:4px}.r button:first-child{grid-column:2}
+.r button,.sd button{min-height:44px;border:1px solid #6b7072;border-radius:5px;background:#222426;font-size:12px;line-height:1.1;font-weight:600;padding:2px}.sd{display:flex;flex-direction:column;gap:6px;justify-content:center}.sd button{min-width:44px}
+#s{position:relative;aspect-ratio:1000/562;background:#000;border-radius:4px;overflow:hidden;user-select:none}
+#s canvas{width:100%;height:100%;display:block}#hot button{position:absolute;background:none;border:0;border-radius:4px;padding:0}#hot button:hover{background:#ffffff1c}
+#no{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10%;background:#000;color:#dfe6e6}
+.b,.v{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button,.v button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600}.v button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0}#p small{color:#b9c5c5;font-size:14px}[hidden]{display:none!important}
+input[type=range]{width:min(320px,100%);height:44px;accent-color:#86d3d1}
+@media(max-width:480px){#w{padding:8px}#m{padding:3px 5px;grid-template-columns:1fr}.r{grid-column:1;grid-template-columns:repeat(4,1fr)}.r button:first-child{grid-column:1}.sd{flex-direction:row}.sd button{flex:1}.r button{font-size:11px}}
+</style></head><body><div id="w">
+<div id="m"><div class="r" id="k1"></div><div class="sd"><button data-a="home">HOME</button><button data-a="play" aria-label="Playback">▶</button></div>
+<div id="s"><canvas width="1000" height="562" role="img" aria-label="Screen of the main monitor"></canvas><div id="hot"></div><div id="no" hidden></div></div><div class="r" id="k2"></div></div>
+<div class="b"><button data-a="rec"></button><button data-a="power"></button></div>
+<div id="p" aria-live="polite"></div></div>
+<script src="menus.js"></script><script src="ui.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),U=R4D_UI,by=U.by,K=[['ei','EI'],['iris','Aperture'],['shutter','Shutter'],['fps','Frame rate'],['nd','ND'],['wb','White bal.'],['tc','Timecode'],['res','Resolution']];
+const st={on:true,view:'live',tab:1,sel:null,rec:false,val:U.first()};
+const firstOf=t=>U.tabs.findIndex(q=>q.tab==t);
+function item(id){const x=by[id];if(!x)return;st.sel=id;if(x.live)st.view='live';else{st.view='menu';st.tab=x.ti}}
+function set(x,v){st.val[x.id]=v;const V=st.val;
+ if(x.one&&v===true)for(const i of ['zebra','wform','false'])if(i!=x.id)V[i]=false;
+ if(x.id=='gm'&&v!='Custom'){V.pf=v!='Lock';V.tf=v=='Pan & Tilt Follow'||v=='FPV';V.rf=v=='FPV'}
+ if(['pf','tf','rf'].includes(x.id))V.gm=V.pf&&V.tf&&V.rf?'FPV':V.pf&&V.tf?'Pan & Tilt Follow':V.pf&&!V.tf&&!V.rf?'Pan Follow':!V.pf&&!V.tf&&!V.rf?'Lock':'Custom';
+ if(x.id=='fs'&&v!='Custom')V.ps=V.ts=V.rs={Slow:'25',Medium:'50',Fast:'100'}[v];
+ if(x.id=='jspeed')for(const i of ['jud','jlr','jth'])V[i+'-max']={Slow:'25',Medium:'50',Fast:'100'}[v]}
+function step(x,d){let v=st.val[x.id];if(x.step=='az')v=String.fromCharCode(65+(v.charCodeAt()-65+d+26)%26);else v=String(Math.max(1,Math.min(999,+v+d))).padStart(3,'0');st.val[x.id]=v}
+function act(a){
+ if(a=='power'){st.on=!st.on;st.rec=false;st.view='live';st.sel=null;return}
+ if(!st.on)st.on=true;
+ if(a=='home'||a=='menu'){st.view=st.view=='live'||a=='menu'?'menu':'live';st.sel=null}
+ else if(a=='live'){st.view='live';st.sel=null}
+ else if(a=='rec'){st.rec=!st.rec;st.view='live'}
+ else if(a=='play'){st.view=st.view=='play'?'live':'play';st.sel=null}
+ else if(a=='x'){st.view='menu'}
+ else if(/^K\d/.test(a)){const i=+a[1];if(st.view=='live'||st.view=='play')item(K[i][0]);else{st.view='menu';st.tab=firstOf(i);st.sel=null}}
+ else if(/^T\d/.test(a)){st.tab=firstOf(+a[1]);st.sel=null}
+ else if(/^S\d/.test(a)){st.tab=+a.slice(1);st.sel=null}
+ else if(by[a]){const x=by[a],again=st.sel==a;item(a);if(!x.dim&&!(x.need&&!st.val[x.need])){if(typeof st.val[a]=='boolean')set(x,!st.val[a]);else if(x.open&&again)st.view=x.open}}}
+function ui(){const s=st;U.draw($('canvas').getContext('2d'),1000,562,s);
+ $('#no').hidden=s.on&&s.view!='play';$('#no').textContent=s.on?'The manual describes playback, but does not show the screen.':'Off';
+ $('#hot').innerHTML=U.hot(s).map(([i,n,x,y,w,h])=>`<button data-a="${i}" aria-label="${esc(n)}" title="${esc(n)}" style="left:${x/10}%;top:${y/5.62}%;width:${w/10}%;height:${h/5.62}%"></button>`).join('');
+ const L=s.view=='menu'?[...U.TOP,...U.BOT]:K.map(k=>k[1]);for(const j of [0,1])$('#k'+(j+1)).innerHTML=L.slice(j*4,j*4+4).map((n,i)=>`<button data-a="K${j*4+i}">${esc(n)}</button>`).join('');
+ $('.b [data-a=rec]').textContent=s.rec?'Stop recording':'Start recording';$('.b [data-a=power]').textContent=s.on?'Power off':'Power on';
+ const x=by[s.sel],t=U.tabs[s.tab];let h='';
+ if(x){const v=s.val[x.id],d=x.dim||x.need&&!s.val[x.need];h=`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.</small><p>${esc(x.what)}</p>`;
+  if(x.need&&d)h+=`<p>Turn on ${esc(by[x.need].n)} first.</p>`;
+  else if(x.v)h+=`${x.vn?`<small>${esc(x.vn)}</small>`:''}<div class="v" role="group" aria-label="${esc(x.n)}">${x.v.map(q=>`<button data-v="${esc(q)}" aria-pressed="${v==q}">${esc(q)}</button>`).join('')}</div>`;
+  else if(typeof v=='boolean'&&!d)h+=`<div class="v"><button data-v="on" aria-pressed="${v}">On</button><button data-v="off" aria-pressed="${!v}">Off</button></div>`;
+  else if(x.sl)h+=x.sl[2]?`<input type="range" min="${x.sl[0]}" max="${x.sl[1]}" step="${x.sl[2]}" value="${v}" aria-label="${esc(x.n)}">`:`<small>The manual does not give the steps, so you cannot move this slider here.</small>`;
+  else if(x.step)h+='<div class="v"><button data-d="-1" aria-label="Previous">◀</button><button data-d="1" aria-label="Next">▶</button></div>';
+  else if(x.open)h+=`<div class="v"><button data-o="${x.open}">Open the screen</button></div>`;
+  if(x.range)h+=`<p>${esc(x.range)}.</p>`;if(x.def)h+=`<p>Default in the manual: ${esc(x.def)}.</p>`;if(x.warn)h+=`<p><b>Watch out:</b> ${esc(x.warn)}</p>`}
+ else h=s.view=='menu'?`<h2>${esc(t.n)}</h2><p>Tap a tile to read what it does. HOME goes back to the camera view.</p>${t.items.filter(q=>!q.t&&!q.special).map(q=>`<div class="v"><button data-a="${q.id}">${esc(q.n)}</button></div>`).join('')}`:s.view=='live'?'<h2>Camera view</h2><p>Tap a value, or use the buttons around the screen. HOME opens the menu. The gray field stands for the picture.</p>':'';
+ $('#p').innerHTML=h;send()}
+const send=()=>parent.postMessage({sim:{h:$('#w').offsetHeight,state:{on:st.on,view:st.view,tab:st.tab,sel:st.sel,rec:st.rec,val:{...st.val}}}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=by[st.sel],D=b.dataset;if(D.v!=null)set(x,typeof st.val[x.id]=='boolean'?D.v=='on':D.v);else if(D.d)step(x,+D.d);else if(D.o)st.view=D.o;else act(D.a);ui()});
+document.addEventListener('input',e=>{if(e.target.type=='range'){st.val[st.sel]=+e.target.value;U.draw($('canvas').getContext('2d'),1000,562,st);send()}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.go){st.on=true;item(g.go)}else act(g.act);ui()});
+new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>

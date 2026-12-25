@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["SHOGUN CONNECT User Manual (PDF)", "https://www.lensrentals.com/product-assets/7974bd1c-49ad-41b4-a2c8-60c629f83747/SHOGUN-CONNECT-USER-MANUAL-160922.pdf", "AtomOS 10.8, September 2022"]], "items": [
+{"id": "f1", "n": "The unit does not react after a firmware update", "p": [28], "do": [["The update file was damaged or not complete", "Hold the power button for 10 seconds. The unit goes back to its factory condition; then try the update again."]], "k": "frozen dead brick upgrade"}]});

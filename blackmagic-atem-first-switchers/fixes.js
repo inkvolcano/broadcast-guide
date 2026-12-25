@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ATEM Operation Manual (PDF)", "https://www.markertek.com/Attachments/ATEM_Operation_Manual_Nov_2013.pdf", "November 2013"]], "items": [
+{"id": "f1", "n": "Control Panel Not Connected", "msg": 1, "p": [21], "do": [["The panel cannot find the switcher", "Check the network cable and that the switcher is on. Then check that the IP address in the panel is the one of the switcher."]], "k": "panel, network, IP address"},
+{"id": "f2", "n": "A television shows no picture from the switcher", "p": [11], "do": [["The TV does not support 1080 59.94i, the standard the switcher starts with", "Change the video standard in the settings, or use another screen."]], "k": "no picture, monitor, HDMI"}]});

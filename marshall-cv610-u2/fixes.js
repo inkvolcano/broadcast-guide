@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Marshall CV610-U2 / CV610-UB Operating Instructions V3.6 (PDF, copy kept by Full Compass)", "https://www.fullcompass.com/common/files/62773-CV610U2UserGuide.pdf", "September 2020"]], "items": [
+{"id": "f1", "n": "The camera answers a VISCA command with an error", "p": [6], "do": [["60 02: the command or its parameters are wrong", "Check the command."], ["61 41: the command can't be carried out now. An example is manual focus while autofocus is on", ""]], "k": "visca control serial"}]});

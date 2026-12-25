@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["CR-X500 Instruction Manual (PDF)", "https://gdlp01.c-wss.com/gds/9/0300042269/05/cr-x500-im-en.pdf", "PUB. DIE-0557-000E, June 2022"]], "items": [
+{"id": "f1", "n": "You cannot reach or control the camera", "p": [19], "do": [["A cable is loose or broken", "Check all cables of the pan-tilt head and the camera, also for broken wires."], ["The pan-tilt head has no power", "Check its power."]], "k": "no communication, controller"},
+{"id": "f2", "n": "There is no picture, but pan and tilt work", "p": [19], "do": [["The video cable is broken", "Check the wires. Take the BNC cable off and test the video at the pan-tilt head."]], "k": "no video, SDI"},
+{"id": "f3", "n": "The pan-tilt head does not move", "p": [19], "do": [["Strong wind or something in the way stops it", "Take the obstacle away and try again."]], "k": "stuck, PTZ"},
+{"id": "f4", "n": "You cannot choose the custom picture settings from the controller", "p": [19], "do": [["Activate Other Settings was turned off", "Turn the camera off and on again."]], "k": "CP"}]});

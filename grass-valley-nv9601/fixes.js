@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["NV9601 X-Y Control Panel Instruction Manual (NVISION)", "https://www.parrismilly.com/sites/mactech/manuals/NVison%20Guide%20NV9601pdf.pdf", "MI9601-00, issue C, May 2001"]], "items": [
+{"id": "f1", "n": "The panel does not work right", "p": [66], "do": [["", "Disconnect the power and connect it again, then do the same with the network cable. If that does not help, set up the panel again."]], "k": "frozen dead"},
+{"id": "f2", "n": "The display stays on ACQ IP or ACQ SVR for more than 30 seconds", "p": [66, 67], "do": [["ACQ IP: the panel gets no IP address. ACQ SVR: it can't reach the NV9000 server", "Check the network and the server."]], "k": "offline start"},
+{"id": "f3", "n": "DUPL ID", "msg": 1, "p": [67], "do": [["Another panel already uses this Panel ID", "Change the ID."]], "k": "error message"},
+{"id": "f4", "n": "NO CONFIG", "msg": 1, "p": [67], "do": [["The Panel ID is not in the database", "Add it in the NV9000 Configuration Manager."]], "k": "error message"},
+{"id": "f5", "n": "BAD CONFIG", "msg": 1, "p": [67], "do": [["The panel type in the database is wrong, or the configuration file is missing or damaged", "Correct it in the NV9000 Configuration Manager."]], "k": "error message"},
+{"id": "f6", "n": "You want to test the lights, display and buttons", "p": [69], "do": [["", "Press Page Up during the start for the Firmware Menu, or start with the network cable disconnected, and choose Test."]], "k": "check defect"}]});

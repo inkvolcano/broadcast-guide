@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC TM-A210G instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LCT1357-002A-H_EN.pdf", "20 pages, LCT1357-002A-H"]], "items": [
+{"id": "f1", "n": "The monitor does not turn on", "p": [16], "do": [["The plug is loose", "Push it in firmly."], ["The main power switch is off", "Turn it on."]], "k": "no power, dead"},
+{"id": "f2", "n": "There is power but no picture", "p": [16], "do": [["The wrong input is chosen", "Choose the right input."], ["The cable is loose", "Connect it firmly."], ["The source is off or its output is set wrongly", "Check the source."], ["The monitor does not support the signal", "Check the list of formats in the manual."]], "k": "black screen"},
+{"id": "f3", "n": "There is no sound", "p": [16], "do": [["The volume is down", "Turn it up."], ["The cable is loose, or the source is off", "Check both."]], "k": "no audio"},
+{"id": "f4", "n": "The buttons on the monitor do not work", "p": [10], "do": [["\"Control Lock\" is on", "Set it to \"Off\"."], ["External control, such as MAKE, controls the monitor", "Turn external control off."]], "k": "locked"},
+{"id": "f5", "n": "The picture shakes", "p": [16], "do": [["A motor, transformer or other magnetic field is near", "Move the monitor away, or use another outlet."]], "k": "flicker"},
+{"id": "f6", "n": "The picture shakes", "p": [16], "do": [["A strong magnetic field is close by", "Move that device away from the monitor."]], "k": "unstable, wobble"},
+{"id": "f7", "n": "There are patches of wrong color, or the picture is distorted", "p": [16], "do": [["A speaker, magnet or motor is close by", "Move it away, turn the monitor off, wait at least 30 minutes and turn it on again."]], "k": "magnetic, purity"},
+{"id": "f8", "n": "There are dark bars above and below, and the picture is squeezed", "p": [16], "do": [["The aspect ratio is set to 16:9", "Set it to 4:3."]], "k": "aspect ratio, letterbox"}]});

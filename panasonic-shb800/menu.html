@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AK-SHU800 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;color:#111;background:transparent}
+#vf{background:#1c2427;color:#f4f7f7;border-radius:8px;padding:14px 16px;font:500 15px/1.65 ui-monospace,Menlo,Consolas,monospace;min-height:270px}
+#vf h1{font:inherit;margin:0 0 8px}#vf ol{list-style:none;margin:0;padding:0}
+#vf li{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:4px;cursor:pointer}#vf li span:last-child{text-align:right;overflow-wrap:anywhere;max-width:190px}
+#vf .fl{animation:f 1s steps(2) infinite}@keyframes f{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){#vf .fl{animation:none;text-decoration:underline}}
+#off{color:#aebabd}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#fff;color:#111;cursor:pointer}
+.k button:focus-visible,#vf:focus-visible{outline:3px solid #0a6f73;outline-offset:2px}#say{margin:0;min-height:2.8em}
+@media(prefers-color-scheme:dark){body{color:#eef2f2}.k button{background:#22292b;color:#eef2f2}}
+body{background:#26282b;color:#eef2f2;padding-bottom:10px}#say{padding:0 12px}#vf{border-radius:0}.k{padding:0 10px}
+</style></head><body>
+<div id="vf" tabindex="0" aria-label="Viewfinder menu"></div>
+<div class="k"><button data-a="menu">MENU</button><button data-a="up">Turn SELECT dial up</button><button data-a="down">Turn SELECT dial down</button><button data-a="press">Press SELECT dial</button></div>
+<p id="say" aria-live="polite"></p>
+<script>window.UC_DIAL='the SELECT dial';window.UC_ROWS=7;window.UC_CANCEL=1;window.UC_INDENT=1;window.UC_BACK=2;window.UC_TITLES=['MAIN MENU','%','&>%']</script><script src="../panasonic-shu800/menus.js"></script>
+<script src="../panasonic-shared/uc-sim.js"></script></body></html>

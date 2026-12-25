@@ -1,0 +1,87 @@
+/* Roland (EDIROL) V-1 guide. All texts are from the Owner's Manual (page numbers in p). */
+{
+const OM='https://static.roland.com/assets/media/pdf/v1_manual_e3.pdf',nr=q=>[1,2,3,4].map(i=>[String(i),q+i]),BL=[['On','This input is chosen'],['Slow blinking','The picture is changing in the time that you set with TIME'],['Fast blinking','This is the picture on top, with P in P or superimpose']];
+const controls=[
+{id:'abus',n:'Input buttons A, 1 to 4',label:'A 1 to 4',g:'mix',what:'Choose the picture for row A.',pos:BL,use:'With the fader at A, the output changes when you press a button.',p:[10,17],try:nr('a'),k:'input select source channel upper row'},
+{id:'bbus',n:'Input buttons B, 1 to 4',label:'B 1 to 4',g:'mix',what:'Choose the picture for row B.',pos:BL,use:'With the fader at B, the output changes when you press a button.',p:[10,17],try:nr('b'),k:'input select source channel lower row'},
+{id:'fader',n:'Video fader',g:'mix',what:'Goes from the picture on A to the picture on B. With P in P and superimpose it sets how solid the picture on top is.',use:'Nothing changes if A and B have the same input.',p:[10,16,28],try:[['A','sl:fp=0'],['Halfway','sl:fp=0.5'],['B','sl:fp=1']],k:'t-bar tbar slider crossfader'},
+{id:'ind',n:'Video fader indicator',g:'mix',what:'Shows where the fader is.',pos:[['One green light','The fader is all the way at A or B'],['One red light','The fader is in between'],['Green and red lights','P in P or superimpose: green is the side of the background']],p:[10,16],k:'lights led'},
+{id:'mix',n:'MIX button',g:'mix',what:'One picture fades into the other.',p:[10,18],try:[['Press it','mix']],k:'dissolve crossfade'},
+{id:'wipe',n:'WIPE/PinP button',g:'mix',what:'Uses the choice of the PATTERN knob: a wipe, or a small picture on top of the other one.',p:[10,18,19],try:[['Press it','wipe']],k:'picture in picture pip effect'},
+{id:'pattern',n:'PATTERN knob',g:'fx',what:'The left half chooses a wipe, the right half the place of the small picture.',pos:[['Left half','Horizontal or vertical wipe, each with a hard or a soft (S) edge'],['Right half','P in P: upper right, lower right, lower left, upper left']],use:'It works together with WIPE/PinP.',p:[10,18,19],try:V1.N.map((n,i)=>[n,'pat:'+i]),k:'transition pattern wipe shape pip corner'},
+{id:'time',n:'TIME knob',g:'fx',what:'Sets how long a change takes when you press an input button, from 0 to 4 seconds.',use:'It only works with the fader all the way at A or B. It does nothing with P in P or superimpose.',p:[10,17,28],try:[['0 seconds','sl:tm=0'],['2 seconds','sl:tm=2'],['4 seconds','sl:tm=4']],k:'transition speed duration'},
+{id:'sup',n:'SUPERIMPOSE button',g:'fx',what:'Cuts the dark parts out of input 4 and lays the rest over the other picture.',pos:[['On','Input 4 is chosen in one row'],['Blinking','It waits, because neither row has input 4']],use:'White text on black works best. It only works with input 4.',p:[10,20],try:[['Press it','sup'],['Input 4 on B','b4']],k:'key luma title overlay text logo'},
+{id:'level',n:'KEY LEVEL knob',g:'fx',what:'Sets how much of the dark part of input 4 is cut out.',p:[10,20],try:[['Lower','sl:lv=0.3'],['Higher','sl:lv=0.8']],k:'superimpose level threshold'},
+{id:'out',n:'OUTPUT button',g:'fx',what:'Makes the output black. Press again to bring the picture back.',pos:[['On','The picture is on the output'],['Blinking','The output is black']],p:[10,21,28],try:[['Press it','out']],k:'fade to black ftb no picture'},
+{id:'vlink',n:'V-LINK indicator',g:'fx',what:'Lights when a V-LINK instrument controls the V-1.',use:'You switch V-LINK on at the instrument, not here.',p:[10,23],k:'light led midi remote'},
+{id:'vin',n:'VIDEO INPUT 1 to 4',label:'VIDEO 1 to 4',g:'in',what:'Composite video from a camera, video recorder, DVD player or computer. RCA sockets.',use:'For a very long cable, choose composite instead of S-video.',p:[11,13,29],k:'cvbs rca phono yellow'},
+{id:'sin',n:'S-VIDEO INPUT 1 to 4',label:'S-VIDEO 1 to 4',g:'in',what:'S-video from your sources. It looks better than composite.',use:'If both sockets of a channel are in use, S-video wins.',p:[11,13,28,29],k:'y/c mini din'},
+{id:'vout',n:'VIDEO OUTPUT 1 and 2',g:'outs',what:'The final picture as composite video, for a screen, projector or recorder.',use:'Output 2 also shows the start screen with the system settings.',p:[11,12,14,29],k:'cvbs rca program monitor'},
+{id:'sout',n:'S-VIDEO OUTPUT',g:'outs',what:'The final picture as S-video.',p:[11,12,29],k:'y/c mini din program'},
+{id:'midi',n:'MIDI OUT',g:'ctl',what:'Sends a message for every button and knob that you use. A sequencer can record them.',p:[11,24],k:'control remote automation'},
+{id:'midin',n:'MIDI IN',g:'ctl',what:'Lets an instrument, a sequencer or an EDIROL P-1 control the V-1.',use:'The factory setting is MIDI channel 1.',p:[11,23,24,26],k:'v-link remote control p-1'},
+{id:'power',n:'POWER button',g:'pw',what:'Switches the V-1 on and off. It is ready after about five seconds.',use:'Hold certain buttons while you switch it on to change a system setting.',p:[11,14,22,28],try:[['Press it','pow'],['With SUPERIMPOSE','on:lock'],['With OUTPUT and MIX','on:fmt']],k:'on off start'},
+{id:'dc',n:'DC IN',g:'pw',what:'For the supplied adaptor, 9 volts.',use:'The print on the back says: use the Roland PSB-1U adaptor only.',p:[11,12,29],k:'power supply adapter psu'},
+{id:'hook',n:'Power cable hook',g:'pw',what:'Holds the power cable, so that it cannot be pulled out by accident.',p:[11,13],k:'cord clamp strain relief'},
+{id:'gnd',n:'Ground terminal',g:'pw',what:'Connect it to an external ground if the case feels gritty from static electricity.',use:'Never use a gas pipe, water pipe, lightning rod or telephone ground. Some ground connections disturb the picture.',p:[11,14],k:'earth static'},
+{id:'sec',n:'Security slot',g:'pw',what:'For a Kensington lock against theft.',p:[11],k:'kensington theft'}
+];
+const I=(n,what,opts,p,go)=>({n,at:'',what,opts,p:[].concat(p),...(go?{go}:{})});
+const tabs=[
+{n:'While you switch it on',p:[22,28],what:'The V-1 has no menu. Hold these buttons and press POWER.',items:[
+ I('Lock mode: hold SUPERIMPOSE','Keeps the picture stable by blocking actions that can disturb it: input buttons, MIX and WIPE/PinP only work with the fader at A or B, and input 4 does not switch while SUPERIMPOSE blinks. Do the same again to leave it.','On or off',22),
+ I('NTSC or PAL: hold OUTPUT and MIX','Changes the video format for the next time you switch it on.','NTSC, PAL',22),
+ I('Factory settings: hold B 4 and MIX','Puts the factory settings back.','',28)]},
+{n:'Through MIDI only',p:[25,26],what:'These settings can only be changed with MIDI messages from another device.',items:[
+ I('Note Mode','Lets MIDI notes switch the inputs. How hard you play sets the transition time.','OFF, 49Keys Mode, Assign Mode, Note Assign. Factory setting: OFF',[25,26]),
+ I('MIDI Rx Channel','The MIDI channel that the V-1 listens to.','1 to 16, OFF. Factory setting: 1',[25,26]),
+ I('MIDI Tx Channel','The MIDI channel that the V-1 sends on.','Factory setting: 1',26),
+ I('Transition Time','Which message sets the time.','Range 0.0 to 4.0 seconds. Factory setting: control change 7',26),
+ I('Superimpose','Which message switches superimpose and sets the level.','Factory setting: control change 4',26),
+ I('Transition Pattern','Which message chooses MIX or WIPE/P in P.','Factory setting: control change 1',26),
+ I('Output','Which message fades the output to black or white.','Black, on, white. Factory setting: control change 2',26),
+ I('Video Fader','Which message moves the fader.','A to B. Factory setting: control change 11',26)]}];
+const T=(n,say,steps,c,p)=>({n,say,steps,c,p});
+Guide({title:'Roland V-1 (EDIROL)',maker:'Roland',intro:'A small mixer from Roland’s EDIROL brand for four older video sources: composite or S-video, NTSC or PAL. Turn the model and tap any button, knob or connector. On the practice panel below you can mix, wipe, show a small picture and lay text over a picture.',example:'put text over the picture',
+ manual:{name:'V-1 Owner’s Manual',url:OM,offset:0},
+ sources:[{n:'V-1 product page (photos, used for shape, colours and printing)',url:'https://proav.roland.com/global/products/v-1/'}],
+ tasks:[
+ T('Switch to another picture','change camera, cut, overschakelen',['Put the fader all the way at A.','Press an A button.','With TIME at 0 the picture changes at once.'],['abus','fader','time'],[17,28]),
+ T('Fade from one picture to the other','mix, dissolve, crossfade, overvloeien',['Press MIX.','Choose the first picture in A and the next one in B.','Move the fader from A to B.'],['mix','abus','bbus','fader'],[16,18]),
+ T('Fade with one button','automatic transition, auto, time',['Press MIX, or WIPE/PinP with a wipe chosen.','Put the fader all the way at A or B.','Set the seconds with TIME.','Press another input button in that row.'],['time','abus','bbus'],[17,18]),
+ T('Wipe to the next picture','transition, effect, overgang, soft edge',['Press WIPE/PinP.','Turn PATTERN to a wipe in the left half. S means a soft edge.','Move the fader, or use an input button with TIME.'],['wipe','pattern','fader'],[18]),
+ T('Show a small picture in the corner','picture in picture, pip, inset, beeld in beeld',['Put the fader at A.','Choose the large picture in A and the small one in B.','Press WIPE/PinP. The B button blinks fast.','Turn PATTERN to a corner in the right half.','Move the fader to B. The small picture appears.'],['wipe','pattern','abus','bbus','fader'],[19]),
+ T('Put text over the picture','title, name, superimpose, key, titel, ondertitel',['Connect the text to input 4. White text on black works best.','Put the fader at A and choose the background, 1 to 3, in A.','Press SUPERIMPOSE. It blinks.','Press B 4. SUPERIMPOSE now stays on.','Move the fader to B.','Set KEY LEVEL until only the text is left.'],['sup','bbus','level','fader'],[20]),
+ T('Make the output black','fade to black, hide picture, zwart beeld',['Press OUTPUT. It blinks.','Press it again to bring the picture back.'],['out'],[21]),
+ T('Fix: no picture on the screen','black, blue screen, geen beeld',['If OUTPUT blinks, press it.','A blue screen means that no video comes in: check the cable and the source.','Check the input of your TV or projector.','Check that the V-1 and your sources use the same format, NTSC or PAL.'],['out','vin','sin','vout','power'],[15,28]),
+ T('Fix: the wrong source is shown','composite, s-video priority',['Look if both VIDEO and S-VIDEO of that channel are connected.','Remove one. S-video always wins.'],['vin','sin'],[13,28]),
+ T('Fix: the fader does nothing','t-bar no change',['Look at the lit buttons in A and B.','If they are the same, choose another input in one row.'],['fader','abus','bbus'],[28]),
+ T('Fix: TIME does nothing','no transition',['Put the fader all the way at A or B.','Switch SUPERIMPOSE off, and choose MIX or a wipe instead of P in P.','Do not leave TIME near 0.'],['time','fader','sup'],[17,28]),
+ T('Fix: the picture is garbled for a moment','distorted, glitch, storing',['Only press input buttons when a green fader light is on.','Or use Lock mode, which blocks the risky actions.'],['ind','abus','bbus','power'],[17,22,28]),
+ T('Lock the risky actions','lock mode, stable picture, vergrendelen',['Switch the V-1 off.','Hold SUPERIMPOSE and press POWER. VIDEO OUTPUT 2 shows LOCK MODE.','Do the same again to leave it.'],['sup','power','vout'],[22]),
+ T('Change between NTSC and PAL','video format, europe, 50 hz, 60 hz',['Switch the V-1 off.','Hold OUTPUT and MIX and press POWER. VIDEO OUTPUT 2 shows the new format.','Switch it off and on once more. Now it uses that format.'],['out','mix','power','vout'],[22]),
+ T('Go back to the factory settings','factory reset, fabrieksinstellingen',['Switch the V-1 off.','Hold B 4 and MIX and press POWER.'],['bbus','mix','power'],[28]),
+ T('Connect sources and screens','cables, aansluiten, hook up',['Switch everything off first.','Connect each source to VIDEO or S-VIDEO of its own channel.','Connect the screen, projector or recorder to an output.','Connect the adaptor and lead its cable through the hook.','Send the sound straight to your audio system: the V-1 has no audio.'],['vin','sin','vout','sout','dc','hook'],[12,13]),
+ T('Check each input','test, line check, controleren',['Put the fader at A.','Start your sources.','Press A 1 to 4 one by one and look at the screen.'],['abus','fader','vout'],[15]),
+ T('Control it from a musical instrument','v-link, keyboard, vj, midi',['Connect MIDI OUT of the instrument to MIDI IN.','Switch V-LINK on at the instrument. The V-LINK light goes on.'],['midin','vlink'],[23]),
+ T('Switch inputs with MIDI notes','note mode, keyboard notes',['Connect the MIDI device to MIDI IN.','Send the message for Note Mode on page 25.','Play a note for each input. The table is on the same page.'],['midin'],[25,26]),
+ T('Record your moves','sequencer, automation, midi record',['Connect MIDI OUT to a MIDI sequencer.','Record while you use the buttons, knobs and fader.','Send it back to MIDI IN to play it.'],['midi','midin'],[24]),
+ T('Add stills or titles from a P-1','edirol p-1, photo, presenter',['Connect the P-1 to an input. S-video looks best.','Connect MIDI as shown on page 24.'],['sin','midin'],[24]),
+ T('Fix: the case feels gritty','static electricity, tingling, aarding',['Connect the ground terminal to an external ground.','Read page 14 first for what you must not use.'],['gnd'],[14])
+ ],
+ modelNote:'Built from Roland’s straight photos of the panel and the back, compared with the drawings in the Owner’s Manual (pages 10 and 11). The width and depth are from the specifications: 282 x 209 mm. The slope and the heights were measured in Roland’s photo at an angle.',
+ unsure:['There is no dimension drawing. The slope of 8.7 degrees, the heights at the front and the back and the lean of the back were measured in one photo, so they can be a few millimetres off.','Heights of the knobs, keys and fader come from the same photo. The depth of the sockets is estimated.','Only the left side is pictured. The right side is a mirror image.','The bottom and any feet are not pictured, so they are left out. The approval marks are left out too.'],
+ dist:11,center:[0,-.1,0],floor:-.65,
+ views:{hero:{n:'Overview',az:-28,el:44,d:10.5,t:[0,-.1,0]},top:{n:'From above',az:0,el:80,d:9.6,t:[0,.2,0]},in:{n:'Inputs and fader',az:0,el:66,d:6.8,t:[0,0,.7]},fx:{n:'Knobs',az:0,el:66,d:5.6,t:[.7,.3,-.7]},rear:{n:'Back',az:180,el:10,d:8.6,t:[0,.1,-1.9]},ri:{n:'Input sockets',az:180,el:10,d:4,t:[-1.9,.2,-1.9]},ro:{n:'Outputs and power',az:180,el:10,d:4.4,t:[1.7,.1,-1.9]},side:{n:'Side',az:-90,el:6,d:7,t:[-2.8,.05,0]},fr:{n:'Front',az:0,el:14,d:8.4,t:[0,-.1,2]}},
+ groups:[{id:'mix',n:'Choosing and mixing',zoom:4.4},{id:'fx',n:'Effects and output',zoom:3.8},{id:'in',n:'Video inputs',zoom:3.6},{id:'outs',n:'Video outputs',zoom:3.6},{id:'ctl',n:'MIDI',zoom:3.6},{id:'pw',n:'Power and case',zoom:3.8}],
+ controls,
+ menus:{frame:'menu.html',title:'Practice panel and settings',intro:'A working copy of the panel, with the pictures on the outputs. The V-1 has no menu; its few settings are listed next to the panel.',tabs},
+ gaps:['The manual does not say which inputs and effect are chosen when you switch the V-1 on. The practice panel starts with the settings that page 23 gives for V-LINK: A 1, B 2, MIX, time 0 and output on.',
+  'The size of the small picture, the direction of a wipe and how fast the lights blink are not described. The practice panel shows an example. The size follows the pictures printed around PATTERN.',
+  'What superimpose and P in P do at the same time is not described. Here superimpose goes first.',
+  'What KEY LEVEL cuts out at each position is not described. The change on the practice panel is only a rough imitation.',
+  'The manual disagrees with itself on the MIDI message of TIME: page 24 prints B0 04, the same as superimpose, and page 26 gives control change 7. For V-LINK it is control change 5.',
+  'The colour of a lit V-LINK light is not known. Here it never lights.',
+  'The start screen is drawn after the pictures on pages 14 and 22. All other pictures are drawings that stand in for your own sources. MIDI and V-LINK do nothing here.'],
+ build(k){buildV1(k)}});
+}

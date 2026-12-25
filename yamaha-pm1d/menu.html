@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PM1D display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:#2a2c2f}body{color:#eef2f2;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px;display:grid;gap:10px;max-width:1000px;margin:0 auto}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:6px;background:#4a5257;min-height:44px;padding:4px 8px;font-weight:600;font-size:14px;line-height:1.15}
+:focus-visible{outline:3px solid #7fdedb;outline-offset:2px}a{color:#8fe3e0}p{margin:0}
+label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}select{width:100%;min-height:44px;background:#12181b;border:1px solid #6d777c;border-radius:6px;padding:0 8px}
+.lcd{background:#000;border:8px solid #17191b;border-radius:8px;overflow-x:auto}canvas{display:block;width:100%;aspect-ratio:4/3;cursor:pointer}
+.keys{display:grid;gap:10px;font-size:13px}.g{display:grid;gap:4px}.g span{color:#c4ced0}.g div{display:grid;gap:4px;grid-template-columns:repeat(8,1fr)}.g button{font-size:12px;padding:2px;line-height:1.1}.ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+[aria-pressed=true]{background:#19c98d;color:#08160f}
+#info{background:#33393c;border-radius:6px;padding:12px;display:grid;gap:6px;min-height:118px}#info small{color:#b7c2c5}#info .w{color:#ffd58a}
+details{background:#22282b;border-radius:6px;padding:2px 12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.li{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:10px}.li button{font-weight:500;background:#3b4346}
+@media(max-width:640px){canvas{min-width:640px}.g div{grid-template-columns:repeat(4,1fr)}.ctl{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<label><b>Screen</b><select id="pick"></select></label>
+<div class="lcd" id="w" tabindex="0" aria-label="Display. Scroll sideways on a narrow screen"><canvas id="c" width="1600" height="1200" role="img"></canvas></div>
+<section id="info" aria-live="polite"></section>
+<div class="keys"><div class="ctl"><button data-k="turn-">↺ Turn DATA left</button><button data-k="turn+">Turn DATA right ↻</button><button data-k="back">Back</button><button data-k="menu">Function menu</button></div><div id="keys" class="keys"></div></div>
+<details><summary>Everything on this screen</summary><div class="li" id="li"></div></details>
+</main><script src="screens.js"></script><script>
+{
+/* Working PM1D display. screens.js draws it; this page handles taps and keys. */
+const $=i=>document.getElementById(i),B='https://usa.yamaha.com/files/download/other_assets/',URL0={'':B+'8/335608/cs1d_en_om_r41.pdf',A:B+'8/333988/pm1dv2_en.pdf',B:'https://ca.yamaha.com/files/download/other_assets/6/322396/PM1DV14E.pdf',C:B+'1/335611/pm1d_en_ss_v15.pdf',D:B+'1/320651/PM1DV16E.pdf'},DOC={'':'CS1D manual',A:'version 2 supplement',B:'version 1.4 supplement',C:'version 1.5 supplement',D:'version 1.6 supplement'},{spec,groups,first,GD,items,say}=PM1,head=()=>PM1.HEAD[PM1.gen(st.id)],hsay=()=>PM1.DATA.head[PM1.gen(st.id)],esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+let st=PM1.start(),msg='',mp=null;
+const top=()=>PM1.top(st),page=t=>{const m=/^([A-D]?)(\d+)$/.exec(t);return`<a href="${URL0[m[1]]}#page=${m[2]}" target="_blank" rel="noopener">${DOC[m[1]]}, page ${m[2]}</a>`};
+const gname=g=>GD[g]?GD[g][1]+': '+GD[g][2]:g=='menu'?'Function menu':'Start menu';
+function show(id){if(!spec[id])return;if(id!=st.id){st.hist.push(st.id);if(st.hist.length>8)st.hist.shift()}st.id=id;st.pop=[];st.sel=st.hs=null}
+function open(id){if(!spec[id])return;msg='';mp=null;if('par'in spec[id]){if(!spec[id].par){st.pop=[id];st.sel=null;return}st.sel=st.hs=null;if(top()!=id){if(!st.pop.length&&st.id!=spec[id].par&&spec[spec[id].par].g==spec[id].g&&id!='18360'&&id!='18359'&&id!='17188')show(spec[id].par);st.pop=[id]}}else show(id)}
+function close(){st.sel=null;if(st.pop.length){st.pop=[];return true}return false}
+function back(){st.id=st.hist.pop()||'16071';st.pop=[];st.sel=st.hs=null}
+function hact(i){const h=head()[i],a=h[5];st.hs=i;st.sel=null;msg='';mp=null;const g=PM1.gen(st.id),keep=()=>{st.hs=PM1.gen(st.id)==g?i:null};
+ if(a=='menu'){if(st.id=='menu'){back();msg='Back to the function.'}else{show('menu');msg='The function menu shows all functions.'}}else if(a=='eng'){st.eng=1-st.eng;msg='Engine '+'AB'[st.eng]+' is chosen. This only works in mirror mode, with two engines.'}else if(a=='flip'){st.flip=1-st.flip;msg='Module flip is '+(st.flip?'on.':'off.')}else if(a=='ff'){st.ff=1-st.ff;msg='Fader flip is now '+(st.ff?'CH.':'MIX.')}else if(a=='nm'){st.nm=1-st.nm;msg='The names are now '+(st.nm?'channel names.':'unit names.')}else if(a=='ud'){st.ud=1;msg='The eight boxes stand for the USER DEFINE switches. They are empty here.'}else if(a=='cs'){st.ud=0;st.stat=0}else if(a=='st+'||a=='st-'){st.stat=(st.stat+(a=='st+'?1:3))%4;if(st.stat)msg='The eight boxes stand for the eight '+['','USER DEFINE switches','GPI IN ports of the console','GPI IN ports of the engine'][st.stat]+'. They are empty here.'}keep()}
+function act(id,i,d,x,y){const it=items(id)[i];if(!it)return;st.sel=i;st.hs=null;msg='';mp=null;const a=it[5]||'';
+ if(a=='>none'){const q=/^Tab (.*)$/.exec(it[4]);msg=/PAIR MODE/.test(q&&q[1])?'The manuals describe this screen in words only.':'The manuals do not picture this screen. '+(/^EFFECT|\d/.test(q&&q[1])||/STEREO A/.test(q&&q[1])?'It works like the screen next to it, for other channels or modules.':'');return}
+ if(a[0]=='>'){open(a.slice(1));return}
+ if(a=='x'){close();msg='The window is closed.';return}if(a=='back'){back();return}
+ if(a=='off'){msg='This button is gray here: it does nothing at the moment.';return}
+ if(a=='m'){msg=it[4]+(/^(RECALL|STORE|UNDO|CLEAR|ALL CLEAR|DELETE|ALL DELETE)/.test(it[4])?' works on the console right away or after a question.':' does its job at once.')+' This copy stays the same.';return}
+ if(a=='g'){if(x==null){msg='Click a square on the screen.';return}const s=PM1.light(id,[x,y]);if(!s){msg='Click a square in the grid.';return}const k=s[1]+'-'+s[2],G=st.grid[id]=st.grid[id]||{},had=PM1.shapes(id).some(q=>q!==s&&q[3]*q[4]<200&&q[1]>s[1]+1&&q[1]+q[3]<=s[1]+s[3]&&q[2]>s[2]+1&&q[2]+q[4]<=s[2]+s[4]),v=k in G?!G[k]:!had;G[k]=v;msg=v?'Connected.':'Removed.';return}
+ if(a=='k'){const j=PM1.kn(id,it);if(j<0)return;const r=PM1.range(id,j),k=id+'.'+i;let v=st.val[k];if(v==null)v=r.f;if(d){v=Math.max(0,Math.min(1,v+d/20));st.val[k]=v}msg=(d&&r.t?'Set to '+r.t(v)+'. ':d?'Turned. The picture gives no other values for this knob. ':'Chosen. Turn the [DATA] encoder to change it. ')+(r.r?'Scale on the screen: '+r.r+'. ':'')+(d&&r.t?'This copy moves in rough steps.':'');return}
+ if(a=='t'){const k=id+'.'+i,v=d?d>0:!PM1.isOn(st,id,i);st.on[k]=v;msg=(it[4]||'This button')+(/\b(ON|OFF)$/.test(it[4])?': now ':' is ')+(v?'on.':'off.');return}
+ if(a.startsWith('r:')){items(id).forEach((o,j)=>{if(o[5]==a)st.on[id+'.'+j]=j==i});msg=(it[4]||'This place')+' is chosen.';return}}
+function key(k){mp=null;msg='';let m;
+ if(k=='back'){if(close())msg='The window is closed.';else if(st.hist.length){back();msg='The screen before.'}else msg='There is no earlier screen yet.'}else if(k=='menu')hact(head().findIndex(h=>h[6]=='P'));
+ else if(k=='turn+'||k=='turn-'){const id=top(),it=st.sel!=null?items(id)[st.sel]:null;if(it&&/^[kt]$/.test(it[5]))act(id,st.sel,k=='turn+'?1:-1);else{msg='First click a knob or a button on the screen.';mp=null}}
+ else if(m=/^fn:(\w+)$/.exec(k)){const g=m[1],L=Object.keys(spec).filter(i=>spec[i].g==g&&!('par'in spec[i])),n=spec[st.id].g==g?L[(L.indexOf(st.id)+1)%L.length]:first[g];show(n);msg='Press the same key again for the next screen of this function.';mp=339}
+ else if(m=/^go:(\w+)$/.exec(k))open(m[1]);
+ else if(m=/^say:(\d+):(.+)$/.exec(k)){msg=m[2];mp=+m[1]}
+ draw()}
+$('keys').innerHTML='<b>LCD FUNCTION ACCESS keys</b>'+['GLOBAL','OUTPUT','INPUT'].map(b=>`<div class="g"><span>${b}</span><div>${groups.filter(g=>g[1]==b).map(g=>`<button data-k="fn:${g[0]}">${g[2].replace('/','/<wbr>')}</button>`).join('')}</div></div>`).join('');
+$('pick').innerHTML=['menu',...groups.map(g=>g[0]),'start'].map(g=>`<optgroup label="${gname(g)}">${Object.entries(spec).filter(([i,s])=>s.g==g).sort((a,b)=>('par'in a[1])-('par'in b[1])||a[1].n.localeCompare(b[1].n)||a[1].v.localeCompare(b[1].v)).map(([i,s])=>`<option value="${i}">${esc(s.n)}${s.v?' · version '+s.v:''}</option>`).join('')}</optgroup>`).join('');
+const VN=s=>'par'in s||s.g=='menu'?'':s.v?`Picture from software version ${s.v}.`:'Picture from the main manual.',GN={CANCEL:'Closes the window. Nothing changes.',OK:'Carries it out and closes the window.',STORE:'Stores it.',SAVE:'Writes the file.',EXIT:'Closes the window.',PASTE:'Puts the copied text here.',COPY:'Copies the text.',INS:'Adds a space at the cursor.',DEL:'Removes the letter at the cursor.',CLEAR:'Removes the whole text.',SPACE:'Adds a space.','CAPS LOCK':'Capital letters.'};
+function text(id,it){if(it[6][0]=='!')return it[6].slice(1);if('par'in spec[id]&&GN[it[4]]&&!spec[id].s)return GN[it[4]];const s=spec[id],q=say[s.s]&&say[s.s][it[6]];if(it[7]=='t')return'A tab: opens another screen of this function.';if(it[7]=='f')return'Opens this function.';if(q)return(q[0]!=it[4]&&it[7]!='c'?q[0]+': ':'')+q[1];return'par'in s?'Part of this window.':'The manual names no separate explanation for this part.'}
+function info(){const id=top(),s=spec[id],h=st.hs!=null?head()[st.hs]:null,it=st.sel!=null?items(id)[st.sel]:null;const pg=[...new Set([it||h?null:s.p,it?(say[s.s]&&say[s.s][it[6]]||[])[2]||s.p:null,h?hsay()[h[6]][2]:null,mp].filter(Boolean))];
+ $('info').innerHTML=(h?`<b>${esc(h[4])}</b><p>${esc(hsay()[h[6]][1])}</p>`:it?`<b>${esc(it[4]||'Part of the screen')}</b><p>${esc(text(id,it))}</p>`:`<b>${esc((GD[s.g]?GD[s.g][2]+': ':'')+s.n)}</b><p>${esc(s.w)}</p>${s.v!==undefined&&VN(s)?`<small>${VN(s)}${s.v=='2'?'':' The manual prints this screen in gray, so it is gray here too.'}</small>`:''}`)+(msg?`<p class="w">${esc(msg)}</p>`:'')+`<small>Manual: ${pg.map(page).join(', ')}</small>`}
+let sig='';function draw(){PM1.draw($('c').getContext('2d'),1600,1200,st);info();const t=top();$('pick').value=t;$('c').setAttribute('aria-label','Display: '+spec[t].n);if(sig!=t){sig=t;const seen=new Set;$('li').innerHTML=items(t).map((i,j)=>{const n=i[4]||'';if(!n||seen.has(n+i[6]))return'';seen.add(n+i[6]);return`<button data-i="${j}">${esc(n)}</button>`}).join('')}
+ for(const b of document.querySelectorAll('[data-k^="fn:"]'))b.setAttribute('aria-pressed',b.dataset.k=='fn:'+spec[st.id].g);
+ parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+4,state:JSON.parse(JSON.stringify(st))}},'*')}
+$('c').addEventListener('click',e=>{const r=$('c').getBoundingClientRect(),X=(e.clientX-r.left)/r.width*800,Y=(e.clientY-r.top)/r.height*600,h=PM1.hit(st,X,Y);msg='';mp=null;if('head'in h){if(h.head>=0)hact(h.head)}else if(h.i>=0)act(h.id,h.i,0,h.x,h.y);else st.sel=st.hs=null;draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-i]');if(!b)return;if(b.dataset.i!=null){act(top(),+b.dataset.i,0);draw()}else key(b.dataset.k)});
+$('pick').onchange=e=>{open(e.target.value);draw()};
+document.addEventListener('keydown',e=>{if(document.activeElement!=$('w'))return;const k={ArrowUp:'turn+',ArrowDown:'turn-',Escape:'back'}[e.key];if(k){e.preventDefault();key(k)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act&&!/^model-/.test(g.act))key(g.act);if(g.go){const at=g.go.split('/');open(at[0]);if(at[1]!=null&&items(top())[+at[1]])st.sel=+at[1];draw()}});
+addEventListener('resize',draw);draw();if(document.fonts)Promise.all(['500','600'].map(w=>document.fonts.load(w+' 20px "Barlow Semi Condensed"'))).then(draw,()=>{});
+}
+</script></body></html>

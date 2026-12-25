@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CellCom beltpack menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#2a313b;border:8px solid #15191f;border-radius:30px;padding:14px;display:grid;gap:12px}
+#row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+canvas{display:block;width:100%;height:auto;border:8px solid #0b0d10;border-radius:6px;background:#05060a}
+.tk{display:grid;gap:10px}
+button{font:600 16px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;padding:6px 8px;color:#eef1f2;background:#1d2022;user-select:none;-webkit-user-select:none}
+.tk button{width:52px;height:52px;border-radius:50%;font-size:20px;padding:0}
+button:active{transform:translateY(1px)}button.on{background:#e8edf0;color:#111}
+:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+.kn,.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kn>div{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;background:#24282b;border-radius:8px;color:#dfe6e8;text-align:center;font-size:14px;font-weight:600;line-height:1.15}.kn button{font-size:24px;background:#3a4145}
+small{display:block;font-size:13px;font-weight:500;color:#c3cdd0}#src{color:var(--mut)}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px}
+canvas{image-rendering:auto}.bt{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px}.bt button,.hd button{background:#33498a}.lt{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;color:#dfe6e8;font-size:14px;font-weight:600}.lt span{display:flex;gap:6px;align-items:center}.lt i{width:13px;height:13px;border-radius:3px;background:#5c5a50}.lt i.g{background:#46e04a}.lt i.r{background:#ff2a20}.lt i.y{background:#ffb21e}.lt i.bl{animation:bl 1s steps(2,jump-none) infinite}@keyframes bl{to{background:#5c5a50}}.hd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kn>div{grid-template-columns:46px minmax(0,1fr) 46px}.kn .t{font-size:16px;background:#4a525e}#lw{position:relative}#nd{position:absolute;inset:8px;display:grid;place-content:center;text-align:center;color:#e6ecee;font-size:15px;line-height:1.3;padding:6px}
+#pl{display:grid;gap:6px}#pl h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0}#pl p{margin:0;font-size:14px;color:var(--mut)}
+#pl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}#pl li{display:grid}
+#pl li button{background:none;color:inherit;border:2px solid var(--mut);text-align:left;min-height:44px;padding:6px 10px;font-weight:500}#pl li button[aria-current=true]{border-color:var(--ink);background:var(--soft);font-weight:600}
+#pl li.t{border-left:3px solid var(--mut);padding:4px 10px}
+#pl label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#pl input[type=range]{flex:1;min-width:160px;min-height:44px}#pl input[type=text]{font:inherit;width:7em;min-height:44px;padding:4px 10px;background:var(--bg);color:inherit;border:2px solid var(--mut);border-radius:4px}#pl .ok{background:var(--ink);color:var(--bg);justify-self:start;padding:6px 16px}
+@media(max-width:420px){body{padding:8px}#dev{padding:10px}.tk button{width:46px;height:46px}.fr{grid-template-columns:1fr 1fr}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="dev">
+<div class="lt" id="lt"></div>
+<div class="kn"><div><button data-a="A-" aria-label="Turn Talk A down">&#8630;</button><button class="t" data-a="A">Talk A</button><button data-a="A+" aria-label="Turn Talk A up">&#8631;</button></div><div><button data-a="B-" aria-label="Turn Talk B down">&#8630;</button><button class="t" data-a="B">Talk B</button><button data-a="B+" aria-label="Turn Talk B up">&#8631;</button></div></div>
+<canvas id="c" width="1024" height="264" role="img" aria-label="Beltpack display"></canvas>
+<div class="bt"><button data-a="L" aria-label="Left scroll button">&#9664;<small>scroll</small></button><button data-a="E">Enter<small>answer</small></button><button data-a="R" aria-label="Right scroll button">&#9654;<small>scroll</small></button></div>
+<div class="hd"><button data-a="LR">Both scroll buttons<small>hold 3 seconds</small></button><button data-a="power">Power<small>hold 3 seconds</small></button></div></div>
+<div id="say" aria-live="polite"></div><div id="pl"></div><small id="src"></small></div>
+<script src="lcd.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),cv=$('#c');
+/* path: menu places from outside to inside, each {id,sel}. Empty: the normal display. old: value before a slider was opened */
+let d=CB.fresh(),path=[],pg=1,on=true,msg='',old,ans=0,call=0;const talk={A:0,B:0},vol={A:5,B:5};
+const cur=()=>path[path.length-1],pages=p=>{const l=[].concat(p).filter(Boolean);return l.length?'Manual page '+l.join(', ')+'.':''};
+const part=id=>{const [a,b]=id.split(':');return a=='s'?CB.S[b]:a=='i'?CB.I[b]:CB.M[id]};
+const range=q=>q.st!=null;
+function view(){if(!on)return {k:'off'};const p=cur();return p?CB.view(p.id,d,p.sel,pg):CB.view('home',d,0,pg)}
+function open(id){old=id[1]==':'&&id[0]=='s'?d[id.slice(2)]:undefined;path.push({id,sel:0});const m=CB.M[id];if(m?.box){const i=m.it(d).findIndex(q=>q.set===d[m.box]);if(i>0)cur().sel=i}}
+function up(){path.pop()}
+function enter(){const p=cur(),{id}=p;if(id=='warn'){path=path.slice(0,-2);msg='All settings are back to the factory settings.';return}
+ if(id[1]==':'){if(id[0]=='s'&&range(part(id)))msg='Saved: '+part(id).t+' '+part(id).v(d[id.slice(2)])+'.';return up()}
+ const m=CB.M[id],q=m.it(d)[p.sel];if(q.back)return up();if(q.go){if(q.go=='warn'){const pd=d.pd;d=CB.fresh();d.pd=pd}return open(q.go)}
+ if(q.step){d[q.step[0]]=(d[q.step[0]]+1)%q.step[1];const n=m.it(d);p.sel=Math.min(p.sel,n.length-1);msg='Now: '+(n[p.sel].t1||n[p.sel].t)+'.'}
+ else if('set'in q){d[m.box]=q.set;msg='Saved: '+q.t1+(m.box=='off'?' '+['-6','-12','-18','-70'][q.set]:'')+'. The box moves to it.'}}
+function move(x){const p=cur();if(p.id=='warn')return enter();if(p.id[1]==':'){const q=part(p.id),k=p.id.slice(2);if(p.id[0]=='s'){if(range(q))d[k]=Math.max(q.lo,Math.min(q.hi,d[k]+x*q.st));else msg='The manual does not give the range of this slider, so it does not move here.'}return}
+ const n=CB.M[p.id].it(d).length;p.sel=(p.sel+x+n)%n}
+function act(a){msg='';if(a=='power'){on=!on;path=[];ans=call=talk.A=talk.B=0;pg=d.page?pg:1;return draw()}if(!on)return draw();const p=cur(),c=a[0];
+ if(a=='call'){call=1;ans=0;path=[];msg='Someone who is not on this page calls you. The green Answer light flashes. Press the large button to answer.'}
+ else if(a=='LR'){if(p){if(p.id[0]=='s'&&p.id[1]==':'&&old!==undefined)d[p.id.slice(2)]=old;path=[];msg='You left the menu without saving the last change.'}else open('main')}
+ else if(a=='L'||a=='R'){const x=a=='L'?-1:1;if(p)move(x);else if(d.page)msg='The page is locked. Allow page changes again under Page Options.';else{pg=(pg+x+2)%3+1;msg=`Page ${pg}. You hear ${pg} beep${pg>1?'s':''} in the headset.`+(pg==2?' The manual has no picture of page 2, so its names stay empty here.':'');talk.A=talk.B=0}}
+ else if(a=='E'){if(p)enter();else if(call){call=0;ans=1;msg='You talk to the caller. Both Answer lights stay on until you press the button again.'}else if(ans){ans=0;msg='The conversation is closed.'}else msg='In normal use this button answers a caller who is not on your page. No one is calling now.'}
+ else if(a[1]){const v=vol[c]=Math.max(0,Math.min(10,vol[c]+(a[1]=='+'?1:-1)));msg=`Volume ${c}: `+(v>=10?'highest. Only the red light is on.':v>3?'medium. The green and yellow lights are on.':'low. Only the green light is on.')}
+ else{talk[c]=talk[c]?0:1;msg=talk[c]?`Talk ${c} is latched: you talk hands-free. Tap again to release it. Hold the knob to talk only while you hold it.`:`Talk ${c} is off.`}
+ draw()}
+function hint(){if(!on)return 'The beltpack is off. Hold the power button on the back for about 3 seconds.';const p=cur();if(!p)return 'Normal display. Tap a Talk knob to talk, use the scroll buttons to change page, or hold both scroll buttons for 3 seconds to open the menu.';if(p.id=='warn')return 'Press any key.';return part(p.id).say}
+let shown='';
+function panel(){const p=cur();if(!on||!p||!CB.M[p.id])return '';const m=CB.M[p.id],it=m.it(d);return '<h2>Icons in this menu</h2><ul>'+it.map((q,i)=>`<li><button data-i="${i}" aria-current="${i==p.sel}">${H(q.t1||(q.back?'Back':q.t))}${m.box=='off'&&'set'in q?' '+['-6','-12','-18','-70'][q.set]:''}</button></li>`).join('')+'</ul>'+(p.id=='buttons'?`<label><input type="checkbox" id="pd"${d.pd?' checked':''}> Show the extra icon of the PD2202 beltpack with PTT switch</label>`:'')}
+function draw(){const s=view();cbDraw(cv.getContext('2d'),cv.width,cv.height,s);const L=(c,x,b)=>`<i class="${on&&x?c:''}${on&&x&&b?' bl':''}"></i>`,V=v=>L('g',v<10)+L('y',v>3&&v<10)+L('r',v>=10);
+ $('#lt').innerHTML=`<span>${L('g',talk.A)}${L('r',talk.A)} Talk A</span><span>${L('g',ans||call,call)}${L('r',ans)} Answer</span><span>${L('g',talk.B)}${L('r',talk.B)} Talk B</span><span>${V(vol.A)} Vol A</span><span></span><span>${V(vol.B)} Vol B</span>`;
+ for(const k of 'AB')$(`[data-a="${k}"]`).classList.toggle('on',on&&!!talk[k]);
+ const h=panel();if(h!=shown){const f=document.activeElement?.dataset?.i;$('#pl').innerHTML=shown=h;if(f!=null)$(`#pl [data-i="${f}"]`)?.focus()}
+ $('#say').textContent=msg||hint();const p=cur();$('#src').textContent=!on?'':p?p.id=='warn'?pages(130):pages(part(p.id).p):pages(CB.PG[pg].pp);
+ cv.setAttribute('aria-label','Beltpack display. '+(!on?'Off':s.k=='icons'?s.t||'Back':s.k=='slide'?s.t+' '+s.v:s.k=='info'?s.t+' '+s.l.map(q=>q[0]).join(', '):s.k=='main'?'Page '+s.p+': '+s.l.join(', '):s.k=='warn'?'Factory Defaults Restored, Press Any Key':s.l.map(q=>q[0]).join(', ')));
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:{scr:s,pwr:on?1:0,talk:{...talk},vol:{...vol},ans,call}}},'*')}
+/* the way to each menu, found by walking the tree */
+const way={};(function f(id,w){if(way[id])return;way[id]=w;const m=CB.M[id];if(m)for(const D of [{...CB.fresh(),pd:1},{...CB.fresh(),loud:2}])m.it(D).forEach((q,i)=>q.go&&f(q.go,[...w,q.go]))})('main',['main']);
+function go(id){on=true;msg='';path=[];if(id!='home'&&way[id]){if(id=='pttm')d.pd=1;if(id=='s:bass'||id=='s:treb')d.loud=2;else if(id=='s:limiter'&&d.loud==1)d.loud=0;way[id].forEach((k,n)=>{if(k=='warn')return;open(k);const nx=way[id][n+1],i=nx?CB.M[k].it(d).findIndex(q=>q.go==nx):-1;if(i>=0)cur().sel=i})}draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)return act(b.dataset.a);const i=+b.dataset.i;msg='';if(cur().sel==i)enter();else cur().sel=i;draw()});
+document.addEventListener('change',e=>{if(e.target.id=='pd'){d.pd=e.target.checked?1:0;cur().sel=0;draw();$('#pd')?.focus()}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

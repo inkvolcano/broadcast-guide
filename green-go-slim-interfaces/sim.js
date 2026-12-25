@@ -1,0 +1,13 @@
+/* Practice interface: works like the section The setup menu says. Button 1 and 2 open the menu; there 1 confirms, 2 goes back, 3 and 4 move. */
+(()=>{const mk=dev=>{const S=SI0(dev),t=SITREE(dev),E=GGMenu(t,S);
+ const user=()=>S.vals['User/Select User']||SIN[dev],sync=()=>{S.list=S.scr=='menu'?{title:S.path.length?E.title():user(),rows:E.lines(),sel:S.sel}:null},home=()=>{S.scr='main';S.first=0;S.msg=null},open=()=>{S.scr='menu';S.first=0;S.path=[];S.sel=0;S.edit=null;S.msg=null};
+ const act=a=>{a={up:'b3',left:'b3','l-':'b3',down:'b4',right:'b4','l+':'b4',ok:'b1',pull:'b1',back:'b2'}[a]||a;if(a=='home')return home();const n=+a[1];S.msg=S.scr=='menu'?S.msg:null;
+  if(S.scr=='menu'){if(n==1){if(!E.ok())home()}else if(n==2){if(!E.back())home()}else E.turn(n==3?-1:1);return}
+  if(n<3){if(S.first&&S.first!=n)return open();S.first=n;S.scr='setup';return}home();S.msg=['Button '+n,'The manual gives this button no job outside the setup menu.','front-panel']};
+ const line=()=>dev=='si4wr'&&user()=='Line In/Out';
+ const say=()=>S.scr=='menu'?E.say():S.scr=='setup'?['Opening the setup menu',`Now press button ${3-S.first} to open the setup menu.`,'the-setup-menu']:S.msg||['Main screen',line()?'The device is in Line In/Out mode: the group for the input and the group for the output.':`The user, then the channels that are open with the level from the ${{si2wr:'2-wire system',si4wr:'line input',rdx:'radio'}[dev]}, then the channels you receive with the level that goes to it.`,'the-user-interface'];
+ return {w:1056,h:704,max:420,key:dev,label:'Display of the interface',arrows:1,S,color:'#16191b',url:GGURL(dev),say,act,draw:(c,W,H)=>{sync();siDraw(c,W,H,S)},
+  go(g){if(g=='home')return home();S.scr='menu';S.first=0;if(dev=='si4wr'){if(/^(In|Out)\//.test(g))S.vals['User/Select User']='Line In/Out';else if(/^User\/[^/]+\//.test(g))delete S.vals['User/Select User']}E.go(g)},
+  note:'Drawn after the pictures in the manual, with the same example names. How a setting looks while you change it is not pictured: here the value changes in its line.'+(dev=='si4wr'?' The manual gives no start values for the SI4WR: the values here are those of the same lines on other Green-GO devices. The screen in Line In/Out mode follows the words in the product photo.':''),
+  keys:()=>{const m=S.scr=='menu',l=m?['OK, open','Back','Up','Down']:['With 2: setup','With 1: setup','Only in the menu','Only in the menu'],b=i=>`<button data-a="b${i+1}" class="${i>1?'r':''}"><span class="k">${i+1}</span><span class="l" style="background:${SILED}"></span><span>${l[i]}</span></button>`;return `<div class="pads">${b(0)}${b(2)}${b(1)}${b(3)}</div>`}}};
+ const D={};for(const d of Object.keys(SIN))D[d]=mk(d);GGSim({devs:D})})();

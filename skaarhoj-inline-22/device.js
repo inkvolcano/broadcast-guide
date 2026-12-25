@@ -1,0 +1,62 @@
+/* SKAARHOJ Inline 22. Facts: the maker's user manual of 15 November 2026. p = printed page, PDF page = p + 1.
+   e = parts measured on the hardware diagram and the cover photo, 10 pixels per mm (see ../skaarhoj-air-fly/auto.js) */
+{
+const D = { name: "Inline 22", sku: "INLINE-22-V2B", case: "large", w: 134, cx: 722.5, s: 0.05, size: "132 x 178 mm, 80 mm high with the encoders", date: "15 November 2026", mb: "5 MB", usb: true, pg: {"d": 0, "feat": 8, "tab": 13, "dia": 12, "draw": 11, "earth": [10, 11]},
+ intro: "A control panel with four encoders and three rows of six four-way buttons, all with displays. It is made for camera control and can also control switchers and other devices. It weighs 718 g.",
+ parts: [
+  { id: "enc", n: "Encoders", what: "Four rotary controls with a ring of light. On the cover photo they set exposure, iris, shutter and gain.", ids: "25 to 28", k: "knob rotary iris shutter gain exposure knop diafragma" },
+  { id: "oledenc", n: "Encoder displays", what: "Show the function and value of the encoder below them.", spec: [["Size", "112 x 32 pixels"]], k: "screen value scherm" },
+  { id: "row1", n: "Upper buttons", what: "Six four-way buttons. On the cover photo five open pages with settings (Home, Exposure, White Bal, Focus, Exposure 2) and the sixth changes the page.", ids: "19 to 24", k: "menu page white balance focus exposure layer" },
+  { id: "row2", n: "Middle buttons", what: "Six four-way buttons. On the cover photo five are color presets of a camera and the sixth changes the page.", ids: "7 to 12", k: "preset color page" },
+  { id: "row3", n: "Lower buttons", what: "Six four-way buttons. On the cover photo four choose a camera, the first locks the panel and the last changes the page.", ids: "1 to 6", k: "camera select lock panel page kiezen" },
+  { id: "oled", n: "Button displays", what: "18 small OLED displays with the label of the button below them. One of the displays shows the IP address after the panel connects to the network.", spec: [["Size", "64 x 32 pixels"]], k: "screen oled label scherm ip address", p: [8, 13, 17] }
+ ],
+ e: [
+  ["o", "oledenc", 223, 294, 217, 72, null, "*Exposure|Full Auto"],
+  ["o", "oledenc", 483, 294, 217, 72, null, "*Iris|F6.2"],
+  ["o", "oledenc", 744, 294, 217, 72, null, "*Shutter|1/90"],
+  ["o", "oledenc", 1004, 294, 217, 72, null, "*Gain|-3 dB"],
+  ["o", "oled", 223, 669, 130, 72, null, "Settings|Home"],
+  ["o", "oled", 397, 669, 130, 72, null, "Settings|Exposure"],
+  ["o", "oled", 571, 669, 130, 72, null, "Settings|White Bal"],
+  ["o", "oled", 744, 669, 130, 72, null, "Settings|Focus"],
+  ["o", "oled", 918, 669, 130, 72, null, "Settings|Exposure 2"],
+  ["o", "oled", 1092, 669, 130, 72, null, "*Menu Page|1-5"],
+  ["o", "oled", 223, 1018, 130, 72, null, "Sony BRC-X4|Color Pre 1"],
+  ["o", "oled", 397, 1018, 130, 72, null, "Sony BRC-X4|Color Pre 2"],
+  ["o", "oled", 571, 1018, 130, 72, null, "Sony BRC-X4|Color Pre 3"],
+  ["o", "oled", 744, 1018, 130, 72, null, "Sony BRC-X4|Color Pre 4"],
+  ["o", "oled", 918, 1018, 130, 72, null, "Sony BRC-X4|Color Pre 5"],
+  ["o", "oled", 1092, 1018, 130, 72, null, "*Preset Page|Prs 1-5"],
+  ["o", "oled", 223, 1301, 130, 72, null, "*Lock Panel|Open"],
+  ["o", "oled", 397, 1301, 130, 72, null, "Cam 1|CR-N500"],
+  ["o", "oled", 571, 1301, 130, 72, null, "Cam 2|Sony BRC-X4"],
+  ["o", "oled", 744, 1301, 130, 72, null, "Cam 3|AW-UE100"],
+  ["o", "oled", 918, 1301, 130, 72, null, "Cam 4|BirdDog P4K"],
+  ["o", "oled", 1092, 1301, 130, 72, null, "*Cam. Page|Cam 1-4"],
+  ["b", "row1", 216, 794, 144, 124, "#c5d7e9"],
+  ["b", "row1", 390, 794, 144, 124, "#b8dafc"],
+  ["b", "row1", 564, 794, 144, 124, "#c5d7e8"],
+  ["b", "row1", 737, 794, 144, 124, "#c3d6e8"],
+  ["b", "row1", 911, 794, 144, 124, "#c8daeb"],
+  ["b", "row1", 1085, 794, 144, 124, "#b0e7e8"],
+  ["b", "row2", 216, 1142, 144, 94, "#a4bfee"],
+  ["b", "row2", 390, 1142, 144, 94, "#a7c1f1"],
+  ["b", "row2", 564, 1142, 144, 94, "#a7c1f1"],
+  ["b", "row2", 737, 1142, 144, 94, "#a5bff0"],
+  ["b", "row2", 911, 1142, 144, 94, "#a5bff0"],
+  ["b", "row2", 1085, 1142, 144, 94, "#b6eeee"],
+  ["b", "row3", 216, 1425, 144, 94, "#f1f1f1"],
+  ["b", "row3", 390, 1425, 144, 94, "#efefce"],
+  ["b", "row3", 564, 1425, 144, 94, "#fbfcbd"],
+  ["b", "row3", 737, 1425, 144, 94, "#f0f0cf"],
+  ["b", "row3", 911, 1425, 144, 94, "#f0f0cf"],
+  ["b", "row3", 1085, 1425, 144, 94, "#b7efef"],
+  ["c", "enc", 267, 441, 130, 130, "#cd9a69"],
+  ["c", "enc", 527, 441, 130, 130, "#c69466"],
+  ["c", "enc", 788, 441, 130, 130, "#d09e6f"],
+  ["c", "enc", 1048, 441, 130, 130, "#ce9560"]
+ ]
+ };
+Guide(SkPage(D));
+}

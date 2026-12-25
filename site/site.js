@@ -1,11 +1,11 @@
 /* The site around the guides. The list of devices is catalog.js, made by build.cjs. */
 {
 const C=window.CATALOG||[],$=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const TYPE={camera:'Cameras',switcher:'Switchers',panel:'Control panels',recorder:'Recorders',router:'Routers',converter:'Converters',audio:'Audio mixers',monitor:'Monitors',streaming:'Streaming',graphics:'Graphics',intercom:'Intercom',accessory:'Accessories'};
+const TYPE={camera:'Cameras',lens:'Lenses and lens control',support:'Tripods, gimbals and robotics',prompter:'Prompters',switcher:'Switchers',panel:'Control panels',recorder:'Recorders',router:'Routers',converter:'Converters',audio:'Audio',wireless:'Wireless audio',intercom:'Intercom',monitor:'Monitors',measure:'Measuring gear',streaming:'Encoders and streaming',link:'Live links and wireless video',graphics:'Graphics',accessory:'Accessories'};
 const by=Object.fromEntries(C.map(c=>[c.id,c])),makers=[...new Set(C.map(c=>c.maker))].sort((a,b)=>C.filter(c=>c.maker==a).every(c=>c.consumer)-C.filter(c=>c.maker==b).every(c=>c.consumer)||a.localeCompare(b)),count=(n,a,b)=>n.toLocaleString('en')+' '+(n==1?a:b),TITLE=document.title,total=C.reduce((n,c)=>n+c.n,0);
 const pic=c=>`<img data-p="${c.id}" width="${Math.round(c.pic[0])}" height="${Math.round(c.pic[1])}" alt="">`,short=c=>c.name.replace(/^Blackmagic /,'');
 /* pictures come in one file per maker, fetched when the first of them comes near the window */
-const packs={},pack=n=>packs[n]??=fetch('pics/'+n+'.json').then(r=>r.json()).catch(()=>({})),near=new IntersectionObserver(l=>{for(const {target:i,isIntersecting:v} of l)if(v){near.unobserve(i);const c=by[i.dataset.p];pack(c.home?'_home':slug(c.maker)).then(p=>{if(p[c.id])i.src=p[c.id]})}},{rootMargin:'500px'}),lazy=()=>document.querySelectorAll('img[data-p]:not([src])').forEach(i=>near.observe(i));
+const packs={},pack=n=>packs[n]??=fetch('pics/'+n+'.json').then(r=>r.json()).catch(()=>({})),near=new IntersectionObserver(l=>{for(const {target:i,isIntersecting:v} of l)if(v){near.unobserve(i);const c=by[i.dataset.p];pack(c.home?'_home':c.p).then(p=>{if(p[c.id])i.src=p[c.id]})}},{rootMargin:'500px'}),lazy=()=>document.querySelectorAll('img[data-p]:not([src])').forEach(i=>near.observe(i));
 const models=c=>c.variants.length>1?count(c.variants.length,'model','models')+', ':'';
 
 const sd=$('#sd'),dd=$('#dd');
@@ -59,12 +59,16 @@ new MutationObserver(()=>{if(chosen&&root.dataset.theme!=chosen)root.dataset.the
 $('#variant').onchange=e=>go(now,e.target.value);
 
 /* ---------- search over every device ---------- */
-let S=null,wait=null,fm='',all=null;const q=$('#q');
-const load=()=>wait??=fetch('search.json').then(r=>r.json()).then(d=>{S=d.map(([id,l])=>({c:by[id],l:l.map(r=>({n:r[0],label:r[1],g:r[2],what:r[3],id:r[4],k:r[5],v:r[6],also:r[7],kind:r[8].t,pos:r[8].pos,steps:r[8].steps}))})).filter(x=>x.c);look()}).catch(e=>{console.error(e);wait=null;$('#sr').innerHTML='<p>The search list did not load. Close this and try again.</p>'});
+let fm='',all=null;const q=$('#q');
+/* the list comes in parts of about 5 MB, with the devices of a maker together. A question with a device or brand in it only gets the parts it needs; any other question gets them all, and shows what it has while the rest comes in. */
+const S=[],got=new Set,asked=new Map,nParts=Math.max(...C.map(c=>c.s))+1;let queue=[],busy=0,failed=false,redraw=0;
+const next=()=>{while(busy<4&&queue.length){const n=queue.shift();busy++;asked.set(n,1);fetch('find/'+n+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{for(const [id,l] of d)if(by[id])S.push({c:by[id],l:l.map(r=>({n:r[0],label:r[1],g:r[2],what:r[3],id:r[4],k:r[5],v:r[6],also:r[7],kind:r[8].t,pos:r[8].pos,steps:r[8].steps}))});got.add(n)}).catch(e=>{console.error(e);asked.delete(n);failed=true}).finally(()=>{busy--;next();clearTimeout(redraw);redraw=setTimeout(()=>{if(sd.open&&!prob)look()},queue.length||busy?250:0)})}};
+const need=l=>{const w=l.filter(n=>!asked.has(n)&&!queue.includes(n));if(w.length){queue=[...w,...queue];next()}else{queue=[...l.filter(n=>queue.includes(n)),...queue.filter(n=>!l.includes(n))]}};
+let later2=0;const needAll=()=>{clearTimeout(later2);later2=setTimeout(()=>{const l=[...Array(nParts).keys()];if(now)l.unshift(...l.splice(now.s,1));need(l)},250)};
 /* the same window searches parts and menus, or problems and the makers' fixes */
 let prob=false,P=null,pwait=null;
 const loadP=()=>pwait??=fetch('problems.json').then(r=>r.json()).then(d=>{P=d.map(([id,man,none,l])=>({c:by[id],man,none,l})).filter(x=>x.c);look()}).catch(e=>{console.error(e);pwait=null;$('#sr').innerHTML='<p>The list of fixes did not load. Close this and try again.</p>'});
-const setMode=p=>{prob=p;document.querySelectorAll('#sm button').forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.sm==p));q.placeholder=p?'What goes wrong?':'What do you want to do?';fm='';all=null;p?loadP():load()};
+const setMode=p=>{prob=p;document.querySelectorAll('#sm button').forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.sm==p));q.placeholder=p?'What goes wrong?':'What do you want to do?';fm='';all=null;failed=false;if(p)loadP()};
 function find(text,p=false){if(text!=null)q.value=text;setMode(p);if(!sd.open)sd.showModal();q.focus();q.select();look()}
 $('#sm').onclick=e=>{const b=e.target.closest('button');if(b){setMode(!!b.dataset.sm);look();q.focus()}};
 const names=c=>c._d??=(c.name+' '+c.maker+' '+c.variants.map(v=>v[1]).join(' ')).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1&&!/^(and|control|panel|panels|camera|cameras|studio|monitoring|first|generation|converter|converters|broadcast|design|cinema)$/.test(x));
@@ -73,6 +77,9 @@ const flat=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const parts=c=>c._p??=[c.name,...c.variants.map(v=>v[1])].map(n=>n.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
 const exact=(c,x,f)=>names(c).includes(x)||f.length>2&&parts(c).some(t=>t.some((_,i)=>{let k='';for(let j=i;j<t.length&&k.length<f.length;j++)k+=t[j];return k==f}));
 const loose=(c,x,f)=>x.length>3&&flat(c.maker).replace(/\d+$/,'')==f||x.length>3&&/\d/.test(x)&&names(c).some(n=>n.startsWith(x)&&!(/\d$/.test(x)&&/\d/.test(n[x.length])))||/\d/.test(x)&&/[a-z]/.test(x)&&f.length>2&&parts(c).some(t=>{const n=t.join('');for(let i=n.indexOf(f);i>-1;i=n.indexOf(f,i+1))if(!(/\d/.test(f[0])&&/\d/.test(n[i-1]))&&!(/\d$/.test(f)&&/\d/.test(n[i+f.length])))return true});
+const PLAIN=new Set(window.PLAIN||[]);
+/* a brand can be an everyday word too: "no sound" is not about Sound Devices, "zoom in" not about Zoom. The full name of a brand of two words does count. */
+const brand=(x,text)=>makers.some(m=>{const k=m.toLowerCase();return /\s/.test(k)&&k.split(/\s+/).includes(x)&&text.toLowerCase().includes(k)}),makerWord=new Set(makers.flatMap(m=>m.toLowerCase().split(/[^a-z0-9]+/)));
 const inNames=w=>new Map(w.map(x=>{const f=flat(x),e=C.filter(c=>exact(c,x,f));return[x,e.length?e:C.filter(c=>loose(c,x,f))]}));
 const chipRow=l=>`<div class="ch">${l.map(t=>`<button data-say="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
 /* problems: the symptom, and if you like a brand or model. An open guide is searched first. */
@@ -83,7 +90,7 @@ function lookP(){
  if(!P){out.innerHTML='<p>Loading the list…</p>';return}
  const n=P.filter(x=>x.l.length).length;
  if(!w.length){const here=now&&P.find(x=>x.c==now);out.innerHTML=`<p>${here?.l.length?`Say what goes wrong with the ${esc(short(now))}, or type the message it shows.`:'Say what goes wrong, or type the message you see. Add the name of your device, such as “no picture V-1HD”.'} The fixes come from the makers' manuals, for ${count(n,'device','devices')} so far.</p>${chipRow(here?.l.length?FIX.chips(here.l):FIX.SYM.slice(0,14).map(s=>s.n))}`;return}
- const m=inNames(w),devW=w.filter(x=>m.get(x).length&&m.get(x).length<C.length*.75&&!FIX.read(x).sy.length&&!common(x)),rest=w.filter(x=>!devW.includes(x)).join(' '),hits=[],bare=[];
+ const m=inNames(w),devW=w.filter(x=>m.get(x).length&&m.get(x).length<C.length*.75&&(brand(x,text)||!FIX.read(x).sy.length&&!common(x)&&!(PLAIN.has(x)&&makerWord.has(x)))),rest=w.filter(x=>!devW.includes(x)).join(' '),hits=[],bare=[];
  const most=Math.max(0,...C.map(c=>devW.filter(x=>m.get(x).includes(c)).length));
  for(const x of P){const d=devW.filter(k=>m.get(k).includes(x.c)).length;if(most&&d<most&&x.c!=now)continue;
   const r=rest?FIX.find(rest,x.l):x.l.map(y=>({x:y,s:1}));if(!r.length){if(d&&d==most)bare.push(x);continue}hits.push({...x,r,s:d*30+r[0].s+(x.c==now&&!most?40:0)-(x.c.consumer?.5:0)})}
@@ -99,19 +106,27 @@ function look(){
  if(prob)return lookP();
  const text=q.value.trim(),w=text.toLowerCase().split(/\s+/).filter(Boolean),out=$('#sr');
  if(!w.length){$('#sf').innerHTML='';out.innerHTML='<p>Say it in your own words, such as “I want to lower the gain” or “picture too dark”. Or type the word printed on the device. You can add a device or brand name.</p>';return}
- if(!S){out.innerHTML='<p>Loading the list…</p>';return}
- /* a brand or model in the question narrows it down; the rest is what to look for */
- const inName=inNames(w),hits=[];
- const devW=w.filter(x=>inName.get(x).length&&inName.get(x).length<C.length*.75),rest=w.filter(x=>!devW.includes(x)).join(' '),full=ASK.read(text),part=ASK.read(rest);
- for(const {c,l} of S){const d=devW.filter(x=>inName.get(x).includes(c)).length,r0=ASK.best(d?part:full,l,300),whole=d==w.length||d&&!part.words.length;
-  if(!whole&&!r0.length)continue;hits.push({c,d,whole,r:whole&&!rest?[]:r0,s:d*30+(whole?20:0)+(r0[0]?.s||0)+(c==now?12:0)-(c.consumer?.5:0)})}
- const top=Math.max(0,...hits.map(h=>h.s));hits.sort((a,b)=>b.s-a.s||b.r.length-a.r.length);
- const named=hits.some(h=>h.d),keep=hits.filter(h=>named?h.d:h.s>=Math.min(top*.5,top-3)||h.s>4.5),ms=[...new Set(keep.map(h=>h.c.maker))].sort();if(!ms.includes(fm))fm='';
+ /* a brand or model in the question narrows it down; the rest is what to look for. An everyday word that is also in some model name, such as "white" or "focus", only counts as a model next to a real one: "ursa mini", but not "white balance". */
+ const inName=inNames(w),hits=[],dev=x=>inName.get(x).length&&inName.get(x).length<C.length*.75,sure=w.filter(x=>dev(x)&&(!PLAIN.has(x)||brand(x,text))),both=C.filter(c=>sure.length&&sure.every(x=>inName.get(x).includes(c)));
+ const devW=w.filter(x=>sure.includes(x)||dev(x)&&both.some(c=>inName.get(x).includes(c))),score=c=>devW.reduce((n,x)=>n+inName.get(x).includes(c),0),most=Math.max(0,...C.map(score)),mine=devW.length?C.filter(c=>score(c)==most):[];clearTimeout(later2);
+ const every=[...Array(nParts).keys()],want=mine.length?[...new Set(mine.map(c=>c.s))]:every;let left=want.filter(n=>!got.has(n)).length;if(left&&!failed)mine.length?need(want):needAll();
+ const rest=w.filter(x=>!devW.includes(x)).join(' '),full=ASK.read(text),part=ASK.read(rest);
+ for(const {c,l} of S){const d=mine.includes(c);if(mine.length&&!d)continue;const whole=d&&(!rest||!part.words.length),r0=whole&&!rest?[]:ASK.best(d?part:full,l,300);
+  if(whole||r0.length)hits.push({c,d,whole,r:r0,s:(whole?20:0)+(r0[0]?.s||0)+(!d&&w.includes(c.maker.toLowerCase())?3:0)+(c==now?12:0)-(c.consumer?.5:0)})}
+ /* the device in the question has nothing: say so, and look at the others */
+ const none=!!mine.length&&!left&&!hits.length;if(none){left=every.filter(n=>!got.has(n)).length;if(left&&!failed)needAll();for(const {c,l} of S){if(mine.includes(c))continue;const r=ASK.best(part,l,300);if(r.length)hits.push({c,r,s:r[0].s+(c==now?12:0)-(c.consumer?.5:0)})}}
+ const named=mine.length&&!none,top=Math.max(0,...hits.map(h=>h.s));hits.sort((a,b)=>b.s-a.s||b.r.length-a.r.length);
+ const keep=hits.filter(h=>named||h.s>=Math.min(top*.5,top-3)||h.s>4.5);
+ /* only everyday words: a device with just that name comes first */
+ if(!mine.length){const l=C.filter(c=>w.every(x=>names(c).includes(x)&&c.name.toLowerCase().split(/[^\p{L}\p{N}]+/u).includes(x)));if(l.length<9)keep.unshift(...l.map(c=>({c,whole:true,r:[]})))}
+ const ms=[...new Set(keep.map(h=>h.c.maker))].sort();if(!ms.includes(fm))fm='';
  $('#sf').innerHTML=ms.length>1?['',...ms].map(m=>`<button data-fm="${esc(m)}" aria-pressed="${m==fm}">${esc(m||'All makers')}</button>`).join(''):'';
- const l=keep.filter(h=>!fm||h.c.maker==fm),title=(devW.length?part:full).title;
+ const l=keep.filter(h=>!fm||h.c.maker==fm),title=(devW.length?part:full).title,no=none?`<p>Nothing found for “${esc(rest)}” in the ${mine.length==1?esc(mine[0].name):'devices you named'}.${l.length?' These are other devices.':''}</p>`:'';
  const go2=/\b(no|not|wont|won't|doesn't|doesnt|can't|cant|geen|niet|error|alarm|fout)\b/i.test(text)?`<button class="to" data-prob="1">Something not working? Look for “${esc(text)}” in the problem solver</button>`:'';
- out.innerHTML=go2+(l.length?(title?`<h2>${esc(title)}</h2>`:'')+l.slice(0,40).map(({c,whole,r})=>{const m=all==c.id?300:l.length==1?12:3;return `<h3>${esc(c.name)}</h3>${whole?`<button class="row" data-c="${c.id}"><b>Open the guide</b><span>${models(c)}${c.n.toLocaleString('en')} explanations</span></button>`:''}${r.slice(0,m).map(({row:x,tip})=>`<button class="row" data-c="${c.id}" data-v="${esc(x.v)}" data-t="${esc(x.id)}"><b>${esc(x.n)}</b>${x.kind=='quirk'?'<small class="pl">User report</small>':x.label&&x.label.toLowerCase()!=x.n.toLowerCase()?`<small class="pl">${esc(x.label.replace(/\n/g,' '))}</small>`:''} <small>${esc(x.g)}${x.v?', '+esc(c.variants.find(v=>v[0]==x.v)?.[1]||''):''}${x.also>1?' and '+count(x.also-1,'other model','other models'):''}</small><span>${esc(x.what)}</span>${tip&&tip!=x.what?`<span class="tip">${esc(tip)}</span>`:''}</button>`).join('')}${r.length>m?`<button class="row more" data-all="${c.id}">Show all ${r.length} in this device</button>`:''}`}).join(''):'<p>Nothing found. Try other words, or the text printed on the device.</p>')}
-q.oninput=()=>{all=null;look();$('#sr').scrollTop=0};q.onkeydown=e=>{if(e.key=='Enter')$('#sr .row')?.click()};
+ const more=!left?'':failed?'<p>Part of the search list did not load. Close this and try again.</p>':`<p>${l.length?'Still searching':'Searching'} ${mine.length&&!none?'':'the other devices'}…</p>`;
+ out.innerHTML=go2+no+(l.length?more:'')+(l.length?(title?`<h2>${esc(title)}</h2>`:'')+l.slice(0,40).map(({c,whole,r})=>{const m=all==c.id?300:l.length==1?12:3;return `<h3>${esc(c.name)}</h3>${whole?`<button class="row" data-c="${c.id}"><b>Open the guide</b><span>${models(c)}${c.n.toLocaleString('en')} explanations</span></button>`:''}${r.slice(0,m).map(({row:x,tip})=>`<button class="row" data-c="${c.id}" data-v="${esc(x.v)}" data-t="${esc(x.id)}"><b>${esc(x.n)}</b>${x.kind=='quirk'?'<small class="pl">User report</small>':x.label&&x.label.toLowerCase()!=x.n.toLowerCase()?`<small class="pl">${esc(x.label.replace(/\n/g,' '))}</small>`:''} <small>${esc(x.g)}${x.v?', '+esc(c.variants.find(v=>v[0]==x.v)?.[1]||''):''}${x.also>1?' and '+count(x.also-1,'other model','other models'):''}</small><span>${esc(x.what)}</span>${tip&&tip!=x.what?`<span class="tip">${esc(tip)}</span>`:''}</button>`).join('')}${r.length>m?`<button class="row more" data-all="${c.id}">Show all ${r.length} in this device</button>`:''}`}).join(''):more||no&&' '||'<p>Nothing found. Try other words, or the text printed on the device.</p>')}
+/* wait for a short pause in the typing: going through every device takes a phone a moment */
+let typing=0;const typed=()=>{clearTimeout(typing);typing=0;all=null;look();$('#sr').scrollTop=0};q.oninput=()=>{clearTimeout(typing);typing=setTimeout(typed,150)};q.onkeydown=e=>{if(e.key=='Enter'){if(typing)typed();$('#sr .row')?.click()}};
 $('#sr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.say){q.value=b.dataset.say+(now?'':' ');look();return q.focus()}if(b.dataset.prob){setMode(true);return look()}if(b.dataset.all){all=b.dataset.all;return look()}sd.close();go(by[b.dataset.c],b.dataset.v,b.dataset.t)};
 $('#sf').onclick=e=>{const b=e.target.closest('button');if(b){fm=b.dataset.fm;look()}};
 fill('#sfaq',FIX.SYM.slice(0,8).map(s=>s.n));$('#sfaq').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.try,true)};$('#sbig').onclick=()=>find('',true);

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RS-601 beltpack</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#b5c4c3,#3b5054)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}#w{display:grid;gap:12px;max-width:760px;margin:auto}
+#pn{background:#20263a;color:#eef1f4;border-radius:22px;padding:16px;display:grid;gap:12px 16px;grid-template-columns:auto 1fr auto;align-items:center}
+button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;min-width:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:8px 12px;color:var(--ink);background:var(--soft)}:focus-visible{outline:3px solid #0b6b68;outline-offset:2px}#pn :focus-visible{outline-color:#fff}
+#pn button{background:#2b3f9c;color:#fff}#pn .big{min-height:54px;font-size:17px}.kn{display:grid;gap:6px;justify-items:center;font-size:14px}.kn i{width:54px;height:54px;border-radius:50%;background:#121110;border:2px dotted #4d5268;position:relative;display:block}.kn i:after{content:"";position:absolute;left:23px;top:5px;width:4px;height:15px;background:#d8dbe0;border-radius:2px}.kn div{display:flex;gap:6px}
+.md{display:grid;gap:8px}.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.r>button{flex:1 1 96px}.l{flex:none;width:18px;height:18px;border-radius:4px;border:1px solid #0b0d12;background:#6c6d62}.l.t.on{background:#3df25a;box-shadow:0 0 10px #3df25a}.l.c{height:34px;border-radius:4px 4px 9px 9px;background:#a9aaa4}.l.c.on{background:#ff3328;box-shadow:0 0 12px #ff3328}.l.p{width:30px;height:12px;border-radius:50%}.l.p.on{background:#f6f3df;box-shadow:0 0 8px #f6f3df}
+.dw{display:grid;gap:8px;justify-items:center;font-size:13px}canvas{width:60px;height:86px;border-radius:5px;background:#0a0b0d}.dw div{display:flex;gap:7px;align-items:center}#su{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}#su button{flex:1 1 150px}
+#out{display:flex;flex-wrap:wrap;gap:8px}#out button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:80px;overflow-wrap:anywhere}#say p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-top:1px solid var(--ln);padding:5px 6px;text-align:left;vertical-align:top}th{font-weight:600;width:52%}#src{font-size:13px;color:var(--mut)}
+@media(max-width:480px){body{padding:8px}#pn{padding:12px 10px;gap:10px}.kn i{width:46px;height:46px}.kn i:after{left:19px}.kn button{padding:6px;min-width:44px}.kn div{flex-direction:column}canvas{width:50px;height:72px}}</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="pn"></div><div id="out"></div><div id="say" aria-live="polite"></div><table><tbody id="st"></tbody></table><small id="src">After pages 7 to 13 and 22 to 32 of the manual. It works without sound. All functions start as off and mode 1 is active; the manual does not list the factory settings one by one, so that is an example. Here the 5 seconds only pass when you press the button for it.</small></div>
+<script src="seg.js"></script><script>
+const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FN={2:['Latch disable','Talk no longer stays on after two quick taps.','Two quick taps keep Talk on.'],3:['Talk disable','The Talk button does nothing: you can only listen.','The Talk button works.'],4:['Call on talk','Every time you press Talk you also send a call.','Talk sends no call.'],5:['Electret microphone','The headset connector gives power to an electret microphone.','The headset connector is set for a dynamic microphone.'],6:['Call tone in the earphone','You also hear a tone when somebody calls.','A call only lights the call light.'],7:['Electret microphone high or low','High gain.','Low gain, useful in noisy places.'],L:['Lockout','You can only look at the functions, not change them.','You can change the functions on the beltpack.']};
+const none=()=>({2:0,3:0,4:0,5:0,6:0,7:0,L:0}),Z=()=>({pwr:1,vol:5,talk:0,hold:0,call:0,inc:0,pc:0,mode:1,f:[0,1,2,3].map(none),set:null});let s=Z(),say='',wk=1,rt=0;
+/* set: null outside setup, {at:'P'|1|2..7|'L'|'F', m: mode number shown, f: copy that is saved with Setup} */
+const F=()=>s.f[s.mode-1],on=()=>s.pwr&&!s.set&&!F()[3]&&(s.talk||s.hold)?1:0,cl=()=>s.pwr&&(s.call||s.inc||(on()&&F()[4]))?1:0,win=()=>!s.pwr||!s.set?'':s.set.at==1&&s.set.m?(wk||calm?String(s.set.m):''):String(s.set.at),tl=()=>!s.pwr?0:s.set?(FN[s.set.at]&&s.set.f[s.set.at]?1:0):on();
+const st=()=>({pwr:s.pwr,tl:tl(),cl:cl(),d:win(),vol:s.vol}),send=()=>{if(parent!=window)parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:st()}},'*')};
+const lamps=()=>{$('.l.t')?.classList.toggle('on',!!tl());$('.l.c')?.classList.toggle('on',!!cl());$('.l.p')?.classList.toggle('on',!!s.pwr);const v=$('canvas');if(v){const c=v.getContext('2d');c.fillStyle='#0a0b0d';c.fillRect(0,0,120,172);seg7(c,24,22,72,128,win(),'#efece0','#26272a')}};
+if(!calm)setInterval(()=>{if(s.pwr&&s.set&&s.set.at==1&&s.set.m){wk^=1;lamps();send()}else wk=1},167);
+const B=(a,t,p,c)=>`<button data-a="${a}"${c?` class="${c}"`:''}${p==null?'':` aria-pressed="${!!p}"`}>${t}</button>`;
+function draw(){const fo=document.activeElement?.dataset?.a,q=s.set;
+ $('#pn').innerHTML=`<div class="kn"><i style="transform:rotate(${(s.vol-5)*27}deg)"></i><span>Volume</span><div>${B('vol:-','&minus;')}${B('vol:+','+')}</div></div><div class="md"><div class="r"><span class="l t"></span>${q?B('talk','Talk',null,'big'):B('hold','Hold Talk',null,'big')+B('tap2','Tap Talk twice',null,'big')+B('talk','Press Talk once',null,'big')}</div><div class="r"><span class="l c"></span>${B('call','Call',null,'big')}</div></div><div class="dw"><canvas width="120" height="172" role="img" aria-label="Setup window: ${win()||'dark'}"></canvas><div><span class="l p"></span>PWR</div></div><div id="su">${q?B('setup','Setup: save and stop')+(q.at=='P'?B('reset','Hold Call and press Setup'):'')+B('wait','Wait 5 seconds'):B('setup','Hold Setup for 3 seconds')}</div>`;
+ $('#out').innerHTML=B('inc','Somebody calls',s.inc)+B('pc','Computer cable plugged in',s.pc)+B('pwr','Power from the line',s.pwr);
+ const f=q?q.f:F();$('#st').innerHTML=`<tr><th>Your microphone</th><td>${on()?'On the line':q?'Off during setup in this copy':'Off'}</td></tr><tr><th>Mode in use</th><td>${s.mode}</td></tr>`+Object.entries(FN).map(([k,v])=>`<tr><th>${k} ${v[0]}</th><td>${k==7?(f[k]?'On (high)':'Off (low)'):f[k]?'On':'Off'}</td></tr>`).join('');
+ $('#say').innerHTML=`<p>${say||(s.pwr?'The beltpack has power. Press a button.':'No power. Plug the beltpack into a powered line.')}</p>`;lamps();if(fo)$(`[data-a="${fo}"]`)?.focus({preventScroll:true});send()}
+const fsay=k=>`${k} ${FN[k][0]}: ${s.set.f[k]?'on':'off'}. The talk light is ${s.set.f[k]?'on':'off'}. ${FN[k][s.set.f[k]?1:2]}`;
+function act(a){const [k,v]=a.split(':');clearTimeout(rt);s.hold=0;s.call=0;
+ if(k=='pwr'){s.pwr^=1;s.talk=0;s.set=null;say=s.pwr?'The line has power, so the PWR light is on.':'No power from the line. All lights are off.';return draw()}
+ if(k=='pc'){s.pc^=1;if(s.pc)s.set=null;say=s.pc?'A computer is connected for the V-Pack program. Unplug it before you use the setup button.':'The computer is not connected.';return draw()}
+ if(k=='vol'){s.vol=Math.max(0,Math.min(10,s.vol+(v=='+'?1:-1)));say=s.vol==10?'The volume is at its highest here. A limiter keeps the sound at a safe level.':v=='+'?'You hear the line louder.':'You hear the line softer.';return draw()}
+ if(!s.pwr){say='No power. The buttons do nothing.';return draw()}
+ if(k=='inc'){s.inc^=1;say=s.inc?'Somebody calls: the call light is red'+(F()[6]?' and you hear a tone.':'.'):'The call has stopped.';return draw()}
+ const q=s.set;
+ if(q){const L=F().L;
+  if(k=='wait'){s.set=null;say='Nothing pressed for 5 seconds: setup stops and nothing is changed.';return draw()}
+  if(k=='setup'){if(q.m)s.mode=q.m;const l=q.f.L&&!L;if(!q.m)s.f[s.mode-1]=q.f;s.set=null;say=q.m?`Mode ${s.mode} is in use now.`:'Saved. The beltpack works normally again.'+(l?' Lockout is on, so from now on you can only look.':'');return draw()}
+  if(k=='reset'){if(q.at!='P')return draw();s.f=[0,1,2,3].map(none);q.at='F';q.m=0;say='You hold Call, the window goes from 1 to 2, and you press Setup. F shows for a moment: all four modes have their factory settings again.';draw();rt=setTimeout(()=>{if(s.set!=q)return;s.set=null;s.mode=1;draw()},2500);return}
+  if(k=='call'){const o=['P',1,2,3,4,5,6,7,'L'],i=o.indexOf(q.at);q.m=0;if(q.at=='L'){say='L is the last function. The manual does not say what Call does after it.';return draw()}q.at=o[i+1]??1;say=q.at==1?'1 Mode select. Press Talk to see the mode in use, or Call to go on.':fsay(q.at);return draw()}
+  if(q.at=='P'||q.at==1){if(L){say='Lockout is on: the beltpack does not tell which mode is in use.';return draw()}q.at=1;q.m=q.m?q.m%4+1:s.mode;say=`${q.m} winks three times a second: ${q.m==s.mode?'this mode is in use now':'press Setup to use this mode'}. Talk goes to the next one.`;return draw()}
+  if(!FN[q.at])return draw();
+  if(L){say=`Lockout is on: you can see that ${q.at} is ${q.f[q.at]?'on':'off'}, but not change it. Only the factory reset or the V-Pack program opens it again.`;return draw()}
+  q.f[q.at]^=1;say=fsay(q.at);return draw()}
+ if(k=='setup'){if(s.pc){say='First unplug the computer. The setup button is for a beltpack that is not connected to one.';return draw()}s.talk=0;s.set={at:'P',m:0,f:{...F()}};say='The window shows P: let go of Setup. Press Talk to choose a mode, or Call to go to a function.';return draw()}
+ if(k=='wait'||k=='reset'){return draw()}
+ if(k=='call'){s.call=1;say='You send a call. The red call light is on here and at the others on the line.';draw();rt=setTimeout(()=>{s.call=0;draw()},2200);return}
+ if(F()[3]){say='Function 3, talk disable, is on. Talk does nothing.';return draw()}
+ const ct=F()[4]?' It also sends a call.':'';
+ if(k=='talk'&&s.talk){s.talk=0;say='Talk is off again.';return draw()}
+ if(k=='tap2'){if(F()[2]){say='Function 2, latch disable, is on. Two taps do not keep Talk on. Hold it instead.';return draw()}s.talk=1;say='Two quick taps: Talk stays on and the green light is on.'+ct+' Press once to turn it off.';return draw()}
+ if(k=='talk'||k=='hold'){s.talk=0;s.hold=1;say='You talk for as long as you hold the button. The green light is on.'+ct;draw();rt=setTimeout(()=>{s.hold=0;say='You let go, so nobody hears you now.';draw()},k=='hold'?2200:700)}
+}
+document.addEventListener('click',e=>{const a=e.target.closest('#w [data-a]')?.dataset.a;if(a)act(a)});
+const to=k=>{act('setup');s.set.at=k;say=fsay(k)},GO={ok(){},hold(){act('hold')},latch(){act('tap2')},call(){act('call')},inc(){act('inc')},setup(){act('setup')},f1(){act('setup');act('talk')},f2(){to(2)},f3(){to(3)},f4(){to(4)},f5(){to(5)},f6(){to(6)},f7(){to(7)},fl(){to('L')},reset(){act('setup');say='Hold Call until the window goes from 1 to 2. Keep holding it and press Setup.'},off(){act('pwr')}};
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null&&GO[g.go]){clearTimeout(rt);s=Z();say='';GO[g.go]();draw()}});
+let rw=0;addEventListener('resize',()=>{if(innerWidth!=rw){rw=innerWidth;send()}});document.fonts?.ready.then(send);draw();
+</script></body></html>

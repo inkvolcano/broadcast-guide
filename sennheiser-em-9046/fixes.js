@@ -1,0 +1,14 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Digital 9000 system manual", "https://assets.sennheiser.com/download/assets/Digital_9000_Manual_06_2017_EN.pdf/2233eeeae7b511f0ae307aeaa9c3764a", "06/2017"]], "items": [
+{"id": "f1", "n": "The receiver shows no sign of life", "p": [111], "do": [["There is no mains power, or the ON/OFF switch is on 0", "Check the mains cable and set the switch to 1."]], "k": "no power dead"},
+{"id": "f2", "n": "There is no RF signal", "p": [111], "do": [["Transmitter and receiver work in different frequency ranges", "Scan for a frequency and synchronize the transmitter and the receiver."], ["The distance is too large", "Bring them closer together."]], "k": "no sound link"},
+{"id": "f3", "n": "The frequency can't be sent to the transmitter", "p": [111], "do": [["The transmitter is not in front of the infrared interface", "Hold it about 10 to 20 cm in front of it."], ["The receiver is still scanning", "Keep the transmitter in front of the interface."], ["The transmitter has another frequency range", "Use a transmitter that matches the receiver."]], "k": "sync infrared"},
+{"id": "f4", "n": "The sound has a lot of background noise", "p": [111], "do": [["The gain is too low", "Set the input gain of the transmitter or the output level of the receiver correctly."]], "k": "hiss"},
+{"id": "f5", "n": "The sound is distorted", "p": [111], "do": [["The gain is too high", "Set the input gain of the transmitter or the output level of the receiver correctly."]], "k": "clip"},
+{"id": "f6", "n": "The display does not switch on", "p": [111], "do": [["The receiver is in standby", "Press the jog dial."]], "k": "screen dark black"},
+{"id": "f7", "n": "A button seems to do nothing", "p": [111], "do": [["The wrong operating mode is on", "Choose \"live\" or \"ch\" first, then press the button."]]},
+{"id": "f8", "n": "Error: Transmitter fw update failed", "msg": 1, "p": [76], "do": [["", "Hold the infrared interface of the transmitter in front of the receiver's interface and update again without interrupting it."]], "k": "firmware"},
+{"id": "f9", "n": "Modules missing", "msg": 1, "p": [73], "do": [["An audio module is missing from the hardware setup", "Look in the \"hw setup\" menu which slot says \"missing\"."]]},
+{"id": "f10", "n": "RF-IN: no booster connected", "msg": 1, "p": [71], "do": [["A booster is missing or was removed", "Connect it. \"System check\" keeps showing the message until then."]]},
+{"id": "f11", "n": "Frequency out of booster range", "msg": 1, "p": [55], "do": [["The frequency lies outside the range of the booster", ""]]},
+{"id": "f12", "n": "low bat.", "msg": 1, "p": [20], "do": [["The battery of the transmitter is almost empty", ""]], "k": "power"}]});

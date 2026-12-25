@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RS 3 Mini practice screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#s{position:relative;max-width:360px;aspect-ratio:1;background:#000;border-radius:14px;overflow:hidden;border:10px solid #0c0d0e;touch-action:none;user-select:none}
+#s canvas{width:100%;height:100%;display:block}#s button{position:absolute;background:none;border:0;border-radius:12px}#s button:hover{background:#ffffff26}#s button.on{box-shadow:inset 0 0 0 3px #86d3d1}
+#no{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10%;background:#000c;color:#dfe6e6}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button,.l button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600}.b button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0}#p small{color:#b9c5c5;font-size:14px}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}.l button{text-align:left}#p ul{margin:8px 0;padding-left:20px}[hidden]{display:none!important}
+</style></head><body><div id="w">
+<div id="s"><canvas width="960" height="960" role="img" aria-label="Touchscreen of the RS 3 Mini"></canvas><div id="hot"></div><div id="no" hidden></div></div>
+<div class="b" id="g"><button data-a="home">Home</button><button data-a="down">Swipe down</button><button data-a="up">Swipe up</button></div>
+<div class="b" id="t"><button data-a="btn">Buttons</button><button data-a="power"></button></div>
+<div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),all=MENUS.tabs.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x]));
+const st={on:true,scr:'home',tab:0,item:null},pick={},NAV={home:0,down:1,up:3,btn:4},face=()=>({off:!st.on||st.scr=='other',scr:st.scr,mode:pick.mode,speed:pick.speed});
+const show=i=>{st.tab=i;st.item=null;st.scr=MENUS.tabs[i].scr;if(st.scr=='btn')st.scr='home';st.on=true};
+function act(a){if(a=='power'){st.on=!st.on;st.scr='home';st.tab=0;st.item=null}
+ else if(a in NAV){show(NAV[a])}
+ else if(by[a]){const x=by[a],s=x.scr||MENUS.tabs[x.ti].scr,again=st.item==a;st.on=true;st.item=a;st.tab=x.ti;st.scr=s=='btn'?'home':s;if(again&&x.to){st.scr=x.to;st.item=null}if(again&&x.list){show(x.list)}}
+ else if(a.startsWith('to:')){st.scr=a.slice(3);st.item=null}else if(a.startsWith('li:'))show(+a.slice(3))}
+function ui(){const x=by[st.item],T=MENUS.tabs[st.tab],drawn=st.on&&st.scr!='other';RS3M_UI.draw($('canvas').getContext('2d'),960,960,face());
+ $('#no').hidden=drawn;$('#no').textContent=st.on?'The manual describes this screen in words only. See below.':'Gimbal off';
+ $('#hot').innerHTML=!drawn?'':RS3M_UI.hot[st.scr].map(([i,x,y,w,h])=>{const q=by[i],n=q?q.n:'Next page';return 1?`<button data-a="${i}" class="${st.item==i?'on':''}" aria-label="${esc(n)}" title="${esc(n)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button>`:''}).join('');
+ $('#t [data-a=power]').textContent=st.on?'Power off':'Power on';for(const b of document.querySelectorAll('.b [data-a]'))if(b.dataset.a in NAV)b.setAttribute('aria-pressed',NAV[b.dataset.a]==st.tab);
+ let h='';if(x)h=`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.</small><p>${esc(x.what)}</p>${x.opts?`<ul>${x.opts.split('. ').map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}${x.v?`<div class="b" role="group" aria-label="${esc(x.n)}">${x.v.map(v=>`<button data-v="${esc(v)}" aria-pressed="${pick[x.id]==v}">${esc(v)}</button>`).join('')}</div>${x.exp&&pick[x.id]?`<p>${esc(x.exp[pick[x.id]])}</p>`:''}<small>${x.def?'Default in the manual: '+esc(x.def)+'.':'The manual does not say which one is set at first.'}</small>`:''}${x.to?`<div class="b"><button data-a="to:${x.to}">Go on</button></div>`:''}${x.list?`<div class="b"><button data-a="li:${x.list}">Open settings</button></div>`:''}`;
+ else h=`<h2>${esc(T.n)}</h2><p>${esc(T.what)}</p>`;
+ h+=`<div class="l">${T.items.filter(q=>q.id!=st.item).map(q=>`<button data-a="${q.id}">${esc(q.n)}</button>`).join('')}</div>`;$('#p').innerHTML=h;send()}
+const send=()=>parent.postMessage({sim:{h:$('#w').offsetHeight,state:face()}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sw)return;if(b.dataset.v)pick[st.item]=b.dataset.v;else act(b.dataset.a);ui()});
+let s0=null,sw=false;$('#s').addEventListener('pointerdown',e=>{s0=[e.clientX,e.clientY];sw=false});addEventListener('pointerup',e=>{if(!s0||!st.on)return s0=null;const x=e.clientX-s0[0],y=e.clientY-s0[1];s0=null;if(Math.max(Math.abs(x),Math.abs(y))<40)return;sw=true;setTimeout(()=>sw=false,60);const d=Math.abs(y)>Math.abs(x)?(y>0?'down':'up'):x>0?'right':'left';act(st.scr=='home'&&d in NAV?d:'home');ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;act(g.go||g.act);ui()});
+new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>

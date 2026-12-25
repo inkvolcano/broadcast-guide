@@ -1,0 +1,22 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["PXW-FS7M2 Operating Instructions (PDF)", "https://www.lensrentals.com/product-assets/7f5c4cf3-c89b-4198-9bd2-8a4c65e5d2b3/Manual.pdf", "Sony, 2016, document 4-690-048-12(1)"]], "items": [
+{"id": "f1", "n": "Media Life End / Media Reached Rewriting Limit", "msg": 1, "p": [88], "do": [["The memory card has reached the end of its life", "Make a backup and replace the card at once. If you go on, the card may not record or play."]]},
+{"id": "f2", "n": "E + error code", "msg": 1, "p": [87], "do": [["There is a fault in the camera. Recording stops, even if REC is still shown", "Turn the camera off and check connected devices, cables and cards. If the error stays when you turn it on again, contact Sony service."], ["", "If it does not turn off with the switch, take away the power source."]], "k": "recording stops, error"},
+{"id": "f3", "n": "Battery Near End", "msg": 1, "p": [87], "do": [["The battery pack is getting low", "Charge it as soon as you can."]]},
+{"id": "f4", "n": "Battery End", "msg": 1, "p": [87], "do": [["The battery pack is empty and recording is not possible", "Stop and replace the battery pack."]], "k": "power"},
+{"id": "f5", "n": "Temperature High", "msg": 1, "p": [87], "do": [["The camera is hot inside", "Turn it off and let it cool down before you use it again."]], "k": "overheating"},
+{"id": "f6", "n": "Voltage Low", "msg": 1, "p": [87], "do": [["The DC IN voltage is low (level 1)", "Check the power source."]], "k": "power"},
+{"id": "f7", "n": "Insufficient Voltage", "msg": 1, "p": [87], "do": [["The DC IN voltage is too low (level 2). Recording is not possible", "Connect another power source."]], "k": "power, does not record"},
+{"id": "f8", "n": "Media Near Full", "msg": 1, "p": [87], "do": [["There is little space left on the memory card", "Replace it as soon as you can."]]},
+{"id": "f9", "n": "Media Full", "msg": 1, "p": [87], "do": [["The memory card is full. Clips can't be recorded or copied", "Replace the card."]], "k": "does not record"},
+{"id": "f10", "n": "Battery Error, Please Change Battery", "msg": 1, "p": [87], "do": [["A fault was found in the battery pack", "Replace it with a good battery pack."]]},
+{"id": "f11", "n": "Backup Battery End, Please Change", "msg": 1, "p": [87], "do": [["The backup battery is low", "Charge the backup battery."]], "k": "clock, date, time"},
+{"id": "f12", "n": "Unknown Media, Please Change", "msg": 1, "p": [87], "do": [["The card is partitioned, or holds more clips than the camera can handle", "The card can't be used. Replace it."]]},
+{"id": "f13", "n": "Cannot Use Media, Unsupported File System", "msg": 1, "p": [87], "do": [["The card has another file system or is not formatted", "Replace the card, or format it in the camera."]]},
+{"id": "f14", "n": "Media Needs to be Restored", "msg": 1, "p": [87], "do": [["An error occurred on the card", "Restore the memory card."]]},
+{"id": "f15", "n": "Media Error, Cannot Record to Media", "msg": 1, "p": [87], "do": [["The card may be damaged and can no longer record", "Playback may still work, so make a copy and replace the card."]], "k": "does not record"},
+{"id": "f16", "n": "Media Error, Cannot Use Media", "msg": 1, "p": [88], "do": [["The card may be damaged and can no longer record or play", "Replace the card."]]},
+{"id": "f17", "n": "Media Error, Recording Halted, Playback Halted", "msg": 1, "p": [88], "do": [["Recording and playback stopped because of an error while the card was in use", "If it keeps happening, replace the card."]], "k": "recording stops"},
+{"id": "f18", "n": "Built-in fan stopped", "msg": 1, "p": [88], "do": [["The fan has stopped", "Don't use the camera in heat, disconnect the power and contact Sony service."]], "k": "overheating"},
+{"id": "f19", "n": "Invalid setting value was reset: Clip Naming", "msg": 1, "p": [88], "do": [["An invalid ALL file was loaded, so the Clip Naming format was reset", "Set the format you want and save the ALL file again."]]},
+{"id": "f20", "n": "The ND filter dial does not move", "p": [80], "do": [["", "Turn the camera off and take the round cap off the bottom. Turn a screwdriver of 2.4 mm or thinner in the hole counterclockwise until the filter is at Clear. Set PRESET/VARIABLE to PRESET and the dial to Clear. Then have the camera repaired by Sony."]], "k": "filter stuck jammed"}]});

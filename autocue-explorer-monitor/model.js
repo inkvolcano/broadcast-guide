@@ -1,0 +1,32 @@
+/* 3D models of the Autocue Explorer prompter monitors, 17 and 19 inch. Millimetres, 1 mm = .022 units.
+   19 inch: size from the Specifications in the manual. 17 inch: the manual prints two different depths (356 and 365 mm), and in the maker's photos the housing is about 360 x 308 mm, so the model follows the photos.
+   Places of buttons, sockets, slots, screws and mounting holes: measured in the product photos P7010-0950 and P7010-0951 with tools/cam.py of autoscript-control-net (error below .3 image pixel). The box is the same in both sizes; the front drawing in the manual shows it in the middle.
+   x is counted from the left end, y down from the top, f from the front edge (the edge with the buttons) */
+const EXPLORER = { 19: { w: 400, d: 339, h: 55, sw: 376, sd: 301, sf: 20, logo: 41, side: [86, 254.4] }, 17: { w: 360, d: 308, h: 57, sw: 338, sd: 270, sf: 19.1, logo: 37, side: [75, 234.5] } };
+function EXPLORERMON(k, size) {
+  const T = k.T, s = .022, P = HDParts(k, s), Q = IPParts(k, P), { cy, rg, bx, rb, put, pl, HOLE } = P, M = EXPLORER[size], { w, d, h } = M, F = 22.5, all = new T.Group; k.scene.add(all); all.position.y = h / 2 * s;
+  const BODY = P.dark('#1c2022', .6), LOW = P.dark('#171a1c', .66), INK = '#e6e9ea', GLASS = new T.MeshPhysicalMaterial({ color: '#07090b', roughness: .2, metalness: 0, clearcoat: .5, clearcoatRoughness: .15 }), zf = d / 2, bw = 247, bd = 207, bf = zf - (d - bd) / 2 + (size == 19 ? 1 : 0), X = x => x - w / 2;
+
+  /* frame with the opening of the picture */
+  const t = 1.6, top = new T.Group, sy = -zf + M.sf + M.sd / 2; top.rotation.x = -Math.PI / 2; top.position.y = -t * s; all.add(top); put(top, P.holed(P.shape(P.rr(w, d, .6)), [P.rr(M.sw, M.sd, .3, 0, sy).reverse()], t, BODY, .12));
+  { const g = new T.Group; g.add(rb(M.sw + 1, M.sd + 1, .6, .2, GLASS)); put(top, g, 0, sy, -1.4); k.part('screen', g, { zoom: 15, at: [-M.sw * .27 * s, M.sd * .15 * s, .7 * s] }); }
+  { const g = new T.Group; g.rotation.x = Math.PI / 2; g.position.y = -(t - .05) * s; g.add(P.holed(P.shape(P.rr(w - .1, d - .1, .6)), [P.rr(w - 6, d - 6, .3).reverse()], F - t, BODY, .1)); all.add(g); put(all, bx(w - 5, F - 8, d - 5, LOW), 0, -(F + 6) / 2 - .4, 0); }
+  const f = k.face(all, 'left', 0, 0, zf * s), at = (o, x, y, z = 0) => { put(f, o, X(x), -y, z); return o; }, screw = (r = 2.6, m = P.dark('#33393b', .4)) => { const g = new T.Group; g.add(rg(r + .4, r, .12, HOLE)); g.add(cy(r, .35, m)); put(g, bx(.6, r * 1.25, .1, HOLE), 0, 0, .36); put(g, bx(r * 1.25, .6, .1, HOLE), 0, 0, .36); return g; };
+  at(P.text('Autocue', 7.4, { color: '#f2f4f4', w: 600 }), M.logo, 11.8, .25);
+  const CAP = P.dark('#0b0c0d', .4); ['POWER', 'AUTO', 'UP', 'DOWN', 'MENU'].forEach((n, i) => { const id = n.toLowerCase(), x = w / 2 + (i - 2) * 17.9, g = new T.Group, q = new T.Group; g.add(rg(4.5, 4, .2, BODY)); g.add(cy(4.1, .1, HOLE)); q.add(cy(3.75, 2, CAP, { seg: 48 })); put(q, rg(3.75, 3, .35, CAP), 0, 0, 2); g.add(q); at(g, x, 12.1); k.part(id, g, { zoom: 5 }); k.screens.push(S => { q.position.z = (S.key == id ? -1.4 : 0) * s; }); at(P.text(n, 2.1, { color: INK, w: 500 }), x, 4.2, .25); });
+
+  /* box under the frame, with rounded upper edges */
+  { const L = (e, y) => { const a = bw / 2 - e, b = bd / 2 - e, z = bf - bd / 2; return [[-a, y, z + b], [a, y, z + b], [a, y, z - b], [-a, y, z - b]]; }, R = [L(9, -F + .2)]; for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; R.push(L(9 * (1 - Math.sin(a)), -F - 9 * (1 - Math.cos(a)))); } R.push(L(0, -h)); const g = new T.Group; g.add(Q.skin(R.reverse(), BODY)); all.add(g); k.part('box', g, { zoom: 13, n: [0, -1, 0], at: [0, -h * s, (bf - bd / 2) * s] }); }
+  { const g = new T.Group; for (const x of [-50, 50]) for (const z of [-50, 50]) { const o = new T.Group; o.rotation.x = Math.PI / 2; o.position.set(x * s, -h * s, (bf - bd / 2 + z) * s); o.add(cy(2.1, .15, HOLE)); o.add(rg(2.7, 2.1, .2, P.dark('#2a2f32', .5))); g.add(o); } all.add(g); k.part('mount', g, { zoom: 8, n: [0, -1, 0], at: [50 * s, -h * s, (bf - bd / 2 + 50) * s] }); }
+  { const g = new T.Group; for (let i = 0; i < 18; i++) put(g, rb(3.4, 17, .15, 1.7, HOLE), -bw / 2 + 37.3 + i * 10.36, -38.7, 0); g.position.z = bf * s; all.add(g); k.part('vents', g, { zoom: 8, at: [40 * s, -38.7 * s, .2 * s] }); }
+
+  /* left end of the frame, and the sockets on the left wall of the box. q = distance from the front wall of the box */
+  { const e = k.face(all, 'front', -w / 2 * s, 0, 0); for (const q of M.side) put(e, screw(), zf - q, -11.8, 0); }
+  const e = k.face(all, 'front', -bw / 2 * s, 0, 0), on = (o, q, y, z = 0) => { put(e, o, bf - q, -y, z); return o; }, part = (id, o, q, y) => { on(o, q, y); k.part(id, o, { zoom: 5.5 }); }, tx = (a, q, y) => on(P.text(a, 2.9, { color: INK, w: 600 }), q, y, .25), sc = P.dark('#4a5053', .35);
+  part('bnc', P.bnc(15), 163, 39.1); tx('SDI IN', 163, 50.2);
+  { const g = new T.Group; g.add(rb(16, 8.2, .12, .8, HOLE)); g.add(P.holed(P.shape(P.rr(15.2, 7.4, .9)), [P.rr(13.6, 5.8, .5).reverse()], 1.6, P.CHR, .2)); g.add(rb(13.8, 6, .15, .4, HOLE)); put(g, rb(11.6, 2, 1.1, .2, k.mat('#17181a')), 0, 1.4, .1); for (let i = 0; i < 4; i++) put(g, bx(1, .15, .9, P.GOLD), -3.6 + i * 2.4, .35, .3); part('usb', g, 116.8, 38.8); tx('USB', 117.2, 47); } on(screw(2.1, sc), 133.4, 38.6); on(screw(2.1, sc), 99.9, 38.5);
+  part('hdmi', P.hdmi(), 80.7, 39); on(screw(1.9, sc), 80.8, 33.5); tx('HDMI', 80.2, 47.1);
+  { const ds = (a, b, q, r) => [[-a / 2 + r, b / 2], [a / 2 - r, b / 2], [a / 2, b / 2 - r], [a / 2 - q, -b / 2 + r], [a / 2 - q - r, -b / 2], [-a / 2 + q + r, -b / 2], [-a / 2 + q, -b / 2 + r], [-a / 2, b / 2 - r]], g = new T.Group; g.add(P.holed(P.shape(ds(18.4, 10.2, 1.6, 2)), [ds(16.4, 8.4, 1.3, 1.5).reverse()], 5, P.CHR, .3)); g.add(pl(ds(16.6, 8.6, 1.3, 1.5), 4.4, k.mat('#2d63c8', { roughness: .5, metalness: 0 }))); [[1.95, 0], [0, -1.1], [-1.95, 0]].forEach(([y, o]) => { for (let i = 0; i < 5; i++) put(g, cy(.55, .1, HOLE, { seg: 16 }), (i - 2) * 2.2 + o, y, 4.4); }); for (const x of [-1, 1]) { put(g, cy(2.6, 4.4, P.NI, { seg: 6 }), x * 12.4, 0, 0); put(g, cy(1.3, .1, HOLE), x * 12.4, 0, 4.4); } part('vga', g, 45.4, 39); tx('VGA', 47, 47.1); }
+  { const g = new T.Group; g.add(rb(9.4, 11, .9, .3, P.BLK)); put(g, rg(3.6, 2.9, .3, P.dark('#24282a', .5)), 0, .6, .9); put(g, cy(2.9, .08, HOLE), 0, .6, .9); put(g, cy(1, .9, P.NI), 0, .6, .95); part('dcin', g, 19.2, 37.4); tx('PWR 12W', 19.2, 47); }
+  P.backlight(k.scene); P.finish(all);
+}

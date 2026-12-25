@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MGP32X and MGP24X display</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#17191c}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#e8ecee}
+main{max-width:760px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.p{background:#23262a;border:1px solid #3d4248;border-radius:10px;padding:14px;display:grid;gap:14px}
+canvas{width:min(100%,540px);aspect-ratio:132/68;display:block;margin:0 auto;border-radius:4px;border:8px solid #0b0c0d;box-sizing:content-box;max-width:calc(100% - 16px)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #6b727a;background:#33383e;border-radius:6px;min-height:46px}button:hover{background:#464d55}button:focus-visible{outline:3px solid #9cc6ff;outline-offset:2px}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.n{display:grid;grid-template-columns:1fr 78px 1fr;gap:6px;align-items:center;justify-items:center}.n button{width:100%}.n .c{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a4f55,#1d1f22);border:2px solid #8d949b;font-size:13px}.n small{grid-column:1/-1;font-size:13px;color:#c8ced3}
+.f{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.f button{font-size:13px;padding:2px}
+.t{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.t button{font-size:13px}.t .on{border-color:#7ee08c;box-shadow:inset 0 0 0 1px #7ee08c}.t .r{border-color:#ff6a5e;box-shadow:inset 0 0 0 1px #ff6a5e}
+.m{padding:12px;border-radius:8px;background:#23262a;border:1px solid #3d4248;display:grid;gap:4px;min-height:112px;align-content:start}.m .y{color:#ffd257}.m small{font-size:13px;color:#c8ced3}
+.h{display:flex;flex-wrap:wrap;gap:8px}.h p{width:100%;margin:0;font-size:13.5px;color:#c8ced3}.h button{padding:6px 12px;font-size:14px;min-height:44px}
+@media(max-width:520px){.p{padding:8px}.k{gap:6px}.n{grid-template-columns:1fr 60px 1fr;gap:4px}.n .c{width:60px;height:60px;font-size:12px}.n button{padding:0}.f{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main>
+<div class="p" role="group" aria-label="Display section">
+<canvas id="c" width="1056" height="544" role="img"></canvas>
+<div class="k" id="k"></div>
+<div class="f" id="f"></div>
+<div class="t" id="t"></div></div>
+<div class="m" id="m" aria-live="polite"></div>
+<div class="h"><p>Hold, or press two together</p><button data-k="fx12">FX1 and FX2 together</button><button data-k="k1hold">Hold Knob 1</button><button data-k="k2hold">Hold Knob 2</button><button data-k="k12">Knob 1 and Knob 2 together</button></div>
+<div class="h"><p>Around the display</p><button data-k="stick" id="st"></button><button data-k="on1" id="o1"></button><button data-k="on2" id="o2"></button><button data-k="tap">TAP</button></div>
+<div class="h"><p>Start again</p><button data-k="power">Start this copy again</button><button data-k="reset">Switch on with FX1 and SETUP held</button></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let s=MGP.fresh('mgp32x'),bl=0;
+$('k').innerHTML=[1,2].map(n=>`<div class="n"><button data-k="k${n}ccw" aria-label="Knob ${n} left">↺</button><button class="c" data-k="k${n}" aria-label="Press Knob ${n}">Knob ${n}<br>press</button><button data-k="k${n}cw" aria-label="Knob ${n} right">↻</button><button data-k="k${n}ccw10" style="grid-column:1" aria-label="Knob ${n} left, 10 steps">−10</button><button data-k="k${n}cw10" style="grid-column:3" aria-label="Knob ${n} right, 10 steps">+10</button></div>`).join('');
+$('f').innerHTML=['home','fx1','fx2','geq','comp','usb','setup'].map(k=>`<button data-k="${k}">${k.toUpperCase()}</button>`).join('');
+function paint(){MGP.lcd($('c').getContext('2d'),1056,544,s,bl)}
+function draw(){paint();const f=MGP.info(s);
+ $('t').innerHTML=[['rew','REW'],['play','PLAY',s.play?'on':''],['fwd','FWD'],['rec','REC',s.rec?'r':'']].map(([k,n,c])=>`<button data-k="${k}" class="${c||''}">${n}</button>`).join('');
+ $('st').textContent=s.stick?'Take out the USB device':'Plug in a USB device';[0,1].forEach(i=>$('o'+(i+1)).textContent=`FX${i+1} RTN switch: ${s.on[i]?'ON':'OFF'}`);
+ $('m').innerHTML=`<b>${esc(f.n)}</b>`+(s.note?`<span class="y">${esc(s.note)}</span>`:'')+`<span>${esc(f.t)}</span><small>Manual page ${[].concat(f.p).join(', ')}.</small>`;
+ $('c').setAttribute('aria-label','Display: '+f.n);parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+function key(a){if(a.startsWith('model:')){if(s.m!=a.slice(6)){s=MGP.fresh(a.slice(6))}}else MGP.key(s,a);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k,f=b.parentNode.id=='t';key(k);if(f)document.querySelector(`#t [data-k="${k}"]`).focus()}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go)MGP.go(s,g.go);draw()});addEventListener('resize',draw);draw();
+setInterval(()=>{if(s.play=='play'||s.rec){s.t=Math.min(330,s.t+1);paint()}else if(s.pend){bl^=1;paint()}else if(bl){bl=0;paint()}},1000);
+</script></body></html>

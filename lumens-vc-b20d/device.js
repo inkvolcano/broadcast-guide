@@ -1,0 +1,69 @@
+/* Facts of the Lumens VC-B20D. Everything comes from the maker's manual (February 2017). p = printed page; the PDF page is one higher. The optical data come from the maker's data sheet. */
+{
+const I = (n, go, p, w) => ({ n, go, p, w }), T = (n, say, steps, x) => ({ n, say, steps, ...x });
+const osd = (name, ...pages) => ({ n: name, p: LUM.menu[pages[0]].p, items: pages.flatMap(g => LUM.menu[g].rows.map(r => I(r.n, `m:${g}:${r.n}`, r.p || LUM.menu[g].p, r.w))) });
+Guide({
+ title: 'Lumens VC-B20D', maker: 'Lumens',
+ intro: 'A Full HD conference camera that turns, tilts and zooms by remote control. It sends video over DVI. Turn the 3D model, tap a part to read what it does, or practise with the remote below.',
+ example: 'save a preset',
+ manual: { url: LUM.url, name: 'Lumens VC-B20D Installation Manual, English (PDF)', date: 'February 2017', offset: 1, note: 'The page numbers here are the printed ones. The page in the PDF is one higher.' },
+ sources: [{ n: 'Lumens, data sheet of the VC-B20D, January 2015 (lens, colour photos of the camera and the rear)', url: 'https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Lumens-VC-B20D-Data-Sheet.pdf' }, { n: 'Lumens, manual of the VC-B30U (size drawings of the same body)', url: 'https://www.mylumens.com/Download/VC-B30U-Installation%20Manual-English-2023-0214.pdf' }],
+ dist: 17, center: [0, 0, 0], floor: -3.85,
+ views: { main: { n: 'Camera', az: 28, el: 10, d: 17 }, front: { n: 'Front', az: 0, el: 0, d: 17 }, right: { n: 'Side', az: 90, el: 0, d: 15 }, rear: { n: 'Rear', az: 180, el: 0, d: 17 }, conn: { n: 'Connections', az: 180, el: 3, d: 6.6, t: [3.1, -3, -1.5] }, reara: { n: 'Rear angled', az: 208, el: 20, d: 17 }, under: { n: 'Underside', az: 0, el: -88, d: 16 } },
+ groups: [{ id: 'cam', n: 'Camera', zoom: 11 }, { id: 'front', n: 'Front lights', zoom: 6 }, { id: 'rear', n: 'Video', zoom: 5 }, { id: 'ctl', n: 'Control and power', zoom: 5 }, { id: 'under', n: 'Underside', zoom: 9 }],
+ controls: [
+  { id: 'lens', n: 'Camera lens', label: 'Full High Definition 1080p Video, F2.8 Super fine lens', g: 'cam', what: 'The lens with 5 times optical zoom and up to 12 times digital zoom.', spec: [['Focal length', '4 to 20 mm'], ['Aperture', 'F2.8 to F3.9'], ['View', '70 degrees wide'], ['Closest distance', '5 cm wide, 1 m zoomed in'], ['Sensor', '1/2.8 inch CMOS, 2 million pixels']], use: 'The manual advises more than 1 meter to the subject.', p: [7, 12], go: 'k:zf+', k: 'zoom iris focus objectief wide tele', try: [['Zoom in', 'zf+'], ['Zoom out', 'zf-']] },
+  { id: 'head', n: 'Camera head', label: 'No label', g: 'cam', what: 'Holds the lens and tilts up and down.', spec: [['Tilt', '-30 to +30 degrees']], warn: 'Do not turn the head by hand and do not hold the camera by it. That can break the camera.', p: [9, 21], go: 'k:up', k: 'tilt kantelen motor', try: [['Tilt up', 'up'], ['Tilt down', 'down']] },
+  { id: 'headvents', n: 'Slots in the head', label: 'No label', g: 'cam', what: 'Open rings at the back of the head. The safety notes say that slots and openings must stay free, so that the camera does not get too hot.', p: 4, k: 'ventilation cooling air ventilatie' },
+  { id: 'arms', n: 'Turning part', label: 'No label', g: 'cam', what: 'Turns the camera left and right.', spec: [['Pan', '100 degrees to each side'], ['Presets', '128. The remote reaches 0 to 9'], ['Size', '267.69 wide, 155.6 high, 123 mm deep'], ['Weight', '1.3 kg']], p: [10, 21, 23], go: 'k:right', k: 'pan rotate draaien size weight gewicht', try: [['Turn left', 'left'], ['Turn right', 'right']] },
+  { id: 'window', n: 'Dark front', label: 'No label', g: 'front', what: 'The shiny front of the foot, with the two lights. The manual draws two receivers for the remote behind it, left and right. A VISCA command switches them on and off for IR Out.', p: 14, k: 'infrared ir receiver sensor out remote ontvanger' },
+  { id: 'ledpower', n: 'Power light', label: 'Power', g: 'front', what: 'Green when the camera works and off when it is off. It flashes every half second when the camera receives a signal from the remote.', p: 8, go: 'k:pw', k: 'led on aan stroom flicker knippert' },
+  { id: 'standby', n: 'Standby light', label: 'Standby', g: 'front', what: 'Orange in standby. Off when the camera works.', p: 8, go: 'k:pw', k: 'led sleep slaapstand' },
+  { id: 'dvi', n: 'DVI output', label: 'DVI Out', g: 'rear', what: 'Sends video to a monitor or TV over a DVI cable. The socket is of the type DVI-I.', spec: [['Pictures', '1080p or 720p at 60, 50, 30 or 25 frames']], p: [7, 13, 22], go: 'm:System:Output Mode', k: 'dvi-i video output monitor tv no image hdmi' },
+  { id: 'rs232in', n: 'Camera control', label: 'Camera Control', g: 'ctl', what: 'RS-232 input for a control panel. The sign above the label shows OIO, the usual sign for a serial port.', use: 'The manual shows the Lumens Compact Camera Controller on this socket.', p: [7, 13], k: 'serial joystick visca controller din rs-232 vs-k20 rs232' },
+  { id: 'dc', n: 'Power input', label: 'DC in 12V', g: 'ctl', what: 'For the 12 V power adapter from the box. Plus is in the middle.', p: [6, 7], k: 'adapter psu voeding stroom' },
+  { id: 'feet', n: 'Feet', label: 'No label', g: 'under', what: 'Feet for a flat desk. The manual does not picture the underside. For a wall there is the bracket VC-AC03.', p: [7, 9, 10], k: 'rubber voetjes wall muur bracket ac03' }
+ ],
+ tasks: [
+  T('Set the video format', 'resolution frame rate 1080p 720p 50 60 format resolutie beeldformaat instellen output', ['Press [Menu] and open System.', 'Choose Output Mode and the format.', 'Press [Menu] to close.'], { p: [22, 23], go: 'm:System:Output Mode' }),
+  T('Save a preset', 'save position store shot preset number positie opslaan', ['Turn and zoom the camera to the shot.', 'Hold [Preset] and press a number from 0 to 9.', 'VISCA control can save positions 0 to 127.'], { p: [15, 23], go: 'k:preset,1', note: 'The manual does not say which buttons of the remote go back to a preset.' }),
+  T('Delete a preset', 'delete clear erase preset wissen', ['Hold [Reset] and press the number.'], { p: [15, 23], go: 'k:preset,1,reset,1' }),
+  T('Use one remote for several cameras', 'more cameras multiple wrong camera moves remote id ir select dip meerdere camera', ['Switch the camera off.', 'Set the DIP switch IR SELECT. Number 1: switches 1 and 2 off. Number 2: only switch 1 on. Number 3: only switch 2 on.', 'Press the same number under Camera select on the remote.'], { p: [23, 27], go: 'ir:2', note: 'The manual does not show where this switch is on the camera.' }),
+  T('The remote does not work', 'remote control dead no reaction afstandsbediening werkt niet', ['Check that Camera select on the remote has the same number as the DIP switch of the camera.', 'Keep the camera out of direct sun and away from energy-saving lamps and infrared touch screens.', 'Use one remote at a time.'], { p: [27, 28], part: 'window', go: 'k:c2,up' }),
+  T('Control the camera with a panel', 'visca rs-232 joystick controller besturen', ['Connect the panel to Camera Control on the rear with an RS-232 cable.'], { p: 13, part: 'rs232in' }),
+  T('Move the camera and go back to the middle', 'pan tilt reset center turn draaien midden', ['Press the arrows [Pan] and [Tilt] to turn the camera.', 'Press [Pan/Tilt Reset] to go back to the middle.'], { p: 24, go: 'k:right,up,pt' }),
+  T('Left and right are the wrong way round', 'pan direction reversed mirrored links rechts omgekeerd', ['Press [L/R Direction Set] on the remote.'], { p: 26, go: 'k:lr,right' }),
+  T('Make the picture brighter', 'too dark exposure brighter backlight tegenlicht donker lichter', ['Press [Menu] and open Exposure.', 'Set Exposure Comp. to On and choose a higher Exposure Comp. Level.', 'With a bright window behind the subject, press [Back Light] on the remote.'], { p: [16, 23], go: 'm:Exposure:Exposure Comp.:On' }),
+  T('Set the exposure by hand', 'manual exposure iris shutter gain too bright belichting handmatig', ['Press [Menu] and open Exposure.', 'Set Mode to Manual.', 'Set Manual Gain, Manual Speed and Manual Iris.'], { p: [16, 17, 18], go: 'm:Exposure:Mode:Manual' }),
+  T('Lower the gain', 'gain noise grain noisy picture iso ruis versterking', ['Press [Menu] and open Exposure.', 'Set Gain Limit to a lower number. The factory setting is 30 dB.'], { p: 19, go: 'm:Exposure:Gain Limit:16 dB' }),
+  T('Get the colours right', 'white balance wrong color blue orange skin kleuren witbalans', ['Press [Menu] and open White Balance.', 'Set Mode to One Push WB.', 'Choose One Push Trigger and press the middle button.'], { p: 19, go: 'm:White Balance:Mode:One Push WB' }),
+  T('Focus by hand', 'manual focus blurry sharp hunting focus onscherp scherpstellen', ['Press [Manual] under Focus.', 'Press [Far] or [Near] until the picture is sharp.', 'Press [Auto] to go back to autofocus.'], { p: [15, 24], go: 'k:mf,far' }),
+  T('Make the autofocus calmer or faster', 'autofocus hunting slow fast dark focus speed sensitivity scherpstelling', ['Press [Menu] and open Auto Focus.', 'For fast subjects, set AF Sensitivity to High or Middle. In the dark or in changing light, set it to Low.', 'With AF speed on Normal the picture may not flicker.'], { p: [21, 24, 25], go: 'm:Auto Focus:AF Sensitivity' }),
+  T('Hold the picture still', 'freeze still image stop bevriezen', ['Press [Freeze] on the remote.'], { p: 25, go: 'k:freeze' }),
+  T('Mirror or flip the picture', 'upside down ceiling mirror flip omgekeerd spiegelen', ['Press [Mirror] until the picture is right.'], { p: 26, go: 'k:mirror' }),
+  T('Reset the camera', 'factory reset default restore fabrieksinstellingen', ['Press [Menu] and open System.', 'Set Factory Reset to On and press the middle button.'], { p: 22, go: 'm:System:Factory Reset:On' }),
+  T('There is no picture', 'no image black screen output geen beeld zwart', ['Check the power.', 'Check that the screen can show the format of the camera.', 'Try another cable.'], { p: 28, part: 'dvi', go: 'm:System:Output Mode' }),
+  T('The picture is late', 'delay latency lag slow image vertraging', ['Use 1080p or 720p at 60 or 50 frames, not 25 or 30.'], { p: 28, go: 'm:System:Output Mode:1920x1080/60p' }),
+  T('See the software version', 'firmware version status info versie codec cannot control', ['Press [Menu] and open Status.', 'Go to page 5, System.'], { p: 28, go: 'm:Status:Status' })
+ ],
+ menus: { title: 'Remote control and menu', intro: 'A working copy of the remote control. The manual lists the settings of the camera menu but does not picture that menu, so it is a plain list here.', frame: 'menu.html', tabs: [
+  osd('Exposure', 'Exposure'), osd('White balance', 'White Balance'), osd('Picture', 'Picture', 'D-Effect'), osd('Pan, tilt, zoom', 'Pan Tilt Zoom'), osd('Focus', 'Auto Focus'), osd('System', 'System', 'Status'),
+  { n: 'Remote control', p: 15, items: [I('[Power]', 'k:pw', 15, 'Switches between on and standby.'), I('[Camera select]', 'k:c2', 23, 'Chooses camera 1, 2 or 3.'), I('[Preset] and a number', 'k:preset,1', 23, 'Saves the position.'), I('[Reset] and a number', 'k:preset,1,reset,1', 23, 'Deletes the preset.'), I('[Back Light]', 'k:bl', 23, 'Switches back light compensation on or off.'), I('[Pan/Tilt Reset]', 'k:right,pt', 24, 'Turns the camera back to the middle.'), I('[Picture]', 'k:picture', 25, 'Off, negative or black and white.'), I('[Freeze]', 'k:freeze', 25, 'Holds the picture still.'), I('[Mirror]', 'k:mirror', 26, 'Mirrors or flips the picture.'), I('[Info]', 'k:info', 26, 'Shows the status of the camera.'), I('[L/R Direction Set]', 'k:lr', 26, 'Reverses the left and right buttons.')] } ] },
+ modelNote: 'Built from the manual of its sister camera VC-B30U, which has size drawings of this same body with the same measurements, and from the front and rear on page 7 of this manual. The colours follow the photos in the maker’s data sheet.',
+ unsure: ['The foot and the arms are round in ways that the drawings do not fully show. Their outline follows the size drawings and their shape the photos.', 'The lens elements behind the front glass are a simple stand-in.'],
+ gaps: [
+  'The manual shows the DIP switch IR SELECT and its positions, but not where it sits on the camera. It is not on the model.',
+  'The manual does not picture the underside. It and the photo show only the left part of the rear with connectors. The VC-B30U has a second recess on the right; whether this camera has one is not known, so the model has none.',
+  'The manual does not picture the camera menu, the status screen or the information that [Info] shows.',
+  'The menu table marks some factory settings with the letters A and C and does not explain them. Those settings do not change in the copy.',
+  'Page 15 gives other choices for the button [Picture] (Disable, Film, Black&White) than page 25 (Off, Neg, B&W). The copy follows page 25 and the menu.',
+  'The data sheet also names 1080i at 50 and 60 frames. The menu table has no such choice.',
+  'The picture in the copy is a practice pattern. Settings such as Contrast do not change it.',
+  'The maker’s name on the body is left out of the model. The remote is not in 3D because its size is not given.'
+ ],
+ build: k => LumensB30(k, { text: ['Full High Definition 1080p Video', 'F2.8 Super fine lens'],
+  mods: [['dcr', 'dc', -96.4, 18.6], ['dinm', 'rs232in', -77.8, 19], ['dvi', 'dvi', -45.7, 17, { white: 1 }]],
+  labels: [['DC in 12V⎓', -96, 6.2], ['OIO', -77.8, 8.6, 2], ['Camera Control', -77.8, 5.2], ['DVI Out', -45.7, 5.2]],
+  sym(R, H) { const g = new H.T.Group, W = H.P.ink('#d8dadb'), b = (w, h, x, y) => H.put(g, H.P.bx(w, h, .05, W), x, y); b(2.6, .25, 0, 1); b(2.6, .25, 0, -1); b(.25, 2.2, -1.2, 0); b(.25, 2.2, 1.2, 0); b(.25, 2.2, -2.1, 0); b(.25, 2.2, 2.1, 0); H.put(R, g, -45.7, 8.6, .1); } })
+});
+}

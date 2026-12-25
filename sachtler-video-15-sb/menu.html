@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Balance practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.two{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}
+svg{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}svg text{font:13px Barlow,Arial,sans-serif;fill:#c0c6c7}
+label{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px;min-height:36px}label output{text-align:end;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#86d3d1;min-height:28px}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b button{min-height:42px;min-width:46px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.b button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+.b output{align-self:center;min-width:3.5em;text-align:center;font-variant-numeric:tabular-nums}
+#lcd{min-width:62px;min-height:42px;padding:4px 8px;background:#a9b3a4;color:#14180f;border-radius:4px;font:700 24px/34px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+#say{margin:0;padding:11px 14px;min-height:4.6em;background:#1f2324;border-radius:4px;font-size:15px}#say b{font-weight:600}
+.n{margin:0;font-size:14px;color:#aab1b3}
+@media(max-width:560px){main{padding:12px}label{grid-template-columns:7.5em minmax(0,1fr) 4.6em}.row{grid-template-columns:1fr;gap:5px}}
+</style></head><body><main><p id="say" aria-live="polite"></p><div class="two"><section id="left"></section><section class="rows" id="right"></section></div><p class="n" id="note"></p></main>
+<script>
+const VSB=(n,lo,hi,N,sec,f)=>({name:'Video '+n+' SB',kg:Math.round((lo+hi)/2.4),kmin:0,kx:hi+4,steps:{min:1,max:N},drag:{min:0,max:7},tilt:f?[90,75]:[90,90],range:X=>[lo,hi],
+ verdict:(S,X,z)=>S.kg<lo?`${S.kg} kg is below the ${lo} kg where the range of this head starts.`+(n=='20'?' A Sachtler dealer can change the range to 2 to 20 kg.':''):S.kg>hi?`${S.kg} kg is more than the ${hi} kg this head may carry.`:`${S.kg} kg is within the range of this head: ${lo} to ${hi} kg.`,
+ w:{tb:'Vertical brake',pb:'Horizontal brake',td:'Vertical drag',pd:'Horizontal drag',bal:'Counterbalance step',more:'Set a higher step.',less:'Set a lower step.',centred:f?'Centred over the axis. Turn the red wing screw clockwise to lock the balance plate.':'Centred over the axis. Pull the red lever back to lock the balance plate.',turn:'A higher step takes effect after the head passes level. A lower step works at once.',tbT:['','The vertical brake holds the tilt.'],pbT:['The head can pan.','The horizontal brake holds the pan.'],drag:{td:'Always stop at an indexed position, with an arrow on the dot. Tilt slowly to engage it.',pd:'Always stop at an indexed position, with an arrow on the dot. Pan slowly to engage it.'}},
+ lit:{b:'Tap the bubble',s:sec,t:`The bubble lights up for up to ${sec} seconds.`,o:'The light of the bubble went out.'},
+ start:'Vertical brake on, vertical drag at 0, counterbalance at 1. Release the brake, tilt, let go, and raise the step until the camera stays.',
+ note:`The payload range, ${N} counterbalance steps, tilt range and the drag numbers come from the manual. Which step fits which weight, and the speed of the movement, are our own simple reckoning: the manual gives no figures for them.`,
+ go:{bal:'Raise the step until the camera stays at any angle.',td:'Change the vertical drag here.',pd:'Change the horizontal drag here.'}});
+const HEADS={v15:VSB('15',1,12,12,20,1),v18:VSB('18',2,18,10,30),v20:VSB('20',7,25,12,30)};
+
+/* Practice panel for a pan and tilt head. How a head reacts follows the manual; the point where it is in balance is our own simple reckoning. */
+{const $=q=>document.querySelector(q),id=new URLSearchParams(location.search).get('m'),H=HEADS[id]||Object.values(HEADS)[0],C=H.curve,st=H.steps;
+const X={day:0,ang:0,pan:0,tb:1,pb:1,td:H.drag?.min??0,pd:H.drag?.min??0,bal:st?st.min:0,cl:0,sl:0,lit:0,hi:0,sf:0,sp:0,wl:0},S={kg:H.kg,cg:H.cg||0,off:0};let msg=H.start,run=0,litT=0,cal='',dT=0;
+const at=(cg)=>{let i=1;while(i<C.length-1&&C[i][0]<cg)i++;const a=C[i-1],b=C[i],t=(cg-a[0])/(b[0]-a[0]);return a.map((v,j)=>v+(b[j]-v)*t)};
+const zone=()=>{if(!C){const r=H.range(X);return S.kg<r[0]?'low':S.kg>r[1]?'high':0}const l=at(S.cg);return S.kg<l[1]?'low':S.kg<=l[2]?0:S.kg<=l[3]?1:S.kg<=l[4]?2:'high'};
+const lim=()=>{const z=zone();return C?H.tilt[z]??H.tilt[z=='low'?0:2]:H.tilt};
+/* 0 to 100: how much counterbalance this load asks for */
+const need=()=>{if(H.need)return H.need(S,X);if(C){const l=at(S.cg);return (S.kg-l[1])/(l[4]-l[1])*100}const r=H.range(X);return st.min+(S.kg-r[0])/(r[1]-r[0])*(st.max-st.min)};
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+/* ---- drawing ---- */
+const W=460,HH=330,L=48,B=44,Tt=14,R=12,px=v=>L+v/H.kx*(W-L-R),py=v=>HH-B-(v-C[0][0])/(C.at(-1)[0]-C[0][0])*(HH-B-Tt);
+const col=['#ef5a2a','#f28a48','#f6b98e'];
+if(C){const band=j=>'M'+C.map(r=>px(r[j]).toFixed(1)+' '+py(r[0]).toFixed(1)).join('L')+'L'+[...C].reverse().map(r=>px(r[j+1]).toFixed(1)+' '+py(r[0]).toFixed(1)).join('L')+'Z';let g='';
+ for(let v=0;v<=H.kx;v+=H.kt)g+=`<path d="M${px(v)} ${Tt}V${HH-B}" stroke="#3b4144"/><text x="${px(v)}" y="${HH-B+18}" text-anchor="middle">${v}</text>`;for(let v=C[0][0];v<=C.at(-1)[0];v+=25)g+=`<path d="M${L} ${py(v)}H${W-R}" stroke="#3b4144"/><text x="${L-7}" y="${py(v)+4}" text-anchor="end">${v}</text>`;
+ $('#left').innerHTML=`<h2>Balance graph, ${H.name}</h2><svg id="ch" viewBox="0 0 ${W} ${HH}" role="img" aria-label="Balance graph: payload against height of the centre of gravity"><rect x="${L}" y="${Tt}" width="${W-L-R}" height="${HH-B-Tt}" fill="#202426"/>${[1,2,3].map((j,i)=>`<path d="${band(j)}" fill="${col[i]}"/>`).join('')}${g}${[0,1,2].filter(i=>H.tilt[i]).map(i=>{const r=C[Math.round(C.length*(i==0?.72:i==1?.4:.55))];const x=i==2?px(r[4])+22:(px(r[i+1])+px(r[i+2]))/2;return `<text x="${x}" y="${py(r[0])+4}" text-anchor="middle" style="fill:${i==2?'#e8ebea':'#141617'};font-weight:600">±${H.tilt[i]}°</text>`}).join('')}<text x="${(W+L)/2}" y="${HH-6}" text-anchor="middle">Payload (kg)</text><text transform="translate(13 ${(HH-B)/2}) rotate(-90)" text-anchor="middle">C of G height (mm)</text><path id="hx" stroke="#fff" stroke-dasharray="4 4" fill="none"/><circle id="pt" r="9" fill="#fff" stroke="#141617" stroke-width="3"/></svg>
+ <label>Payload<input type="range" id="kg" min="0" max="${H.kx}" step="0.1"><output id="okg"></output></label><label>C of G height<input type="range" id="cg" min="${C[0][0]}" max="${C.at(-1)[0]}" step="1"><output id="ocg"></output></label>`;
+ const ch=$('#ch'),drag=e=>{const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*HH;S.kg=Math.max(0,Math.min(H.kx,Math.round((x-L)/(W-L-R)*H.kx*10)/10));S.cg=Math.max(C[0][0],Math.min(C.at(-1)[0],Math.round(C[0][0]+(HH-B-y)/(HH-B-Tt)*(C.at(-1)[0]-C[0][0]))));load()};
+ ch.onpointerdown=e=>{ch.setPointerCapture(e.pointerId);drag(e);ch.onpointermove=drag};ch.onpointerup=ch.onpointercancel=()=>ch.onpointermove=null}
+else $('#left').innerHTML=`<h2>The camera on the head</h2><label>Payload<input type="range" id="kg" min="${H.kmin||0}" max="${H.kx}" step="0.5"><output id="okg"></output></label>${H.left||''}`;
+$('#kg').oninput=e=>{S.kg=+e.target.value;load()};if(C)$('#cg').oninput=e=>{S.cg=+e.target.value;load()};
+const seg=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,v])=>`<button data-a="${k}:${v}">${t}</button>`).join('')}</div></div>`,stp=(n,k,a,b)=>`<div class="row"><span>${n}</span><div class="b"><button data-a="${k}-" aria-label="${n}: ${a}">${a}</button><output id="o_${k}"></output><button data-a="${k}+" aria-label="${n}: ${b}">${b}</button></div></div>`;
+$('#right').innerHTML=(H.extra||[]).map(e=>seg(...e)).join('')+seg(H.w.tb,'tb',[['Released',0],['Applied',1]])+seg(H.w.pb,'pb',[['Released',0],['Applied',1]])+stp(H.w.td,'td','Less','More')+stp(H.w.pd,'pd','Less','More')+stp(H.w.bal,'bal','Less','More')+seg('Camera on the plate','off',[['Too far forward',-1],['Centred',0],['Too far back',1]])+`<div class="row"><span>Tilt and let go</span><div class="b"><button data-a="tilt:1">Forward</button><button data-a="level">Level</button><button data-a="tilt:-1">Back</button></div></div>`+`<div class="row"><span>Pan</span><div class="b"><button data-a="pan:-1">Left</button><button data-a="pan:1">Right</button></div></div>`+(H.lit?`<div class="row"><span>Level bubble</span><div class="b"><button data-a="light">${H.lit.b}</button>${H.lit2?`<button data-a="light2">${H.lit2.b}</button>`:""}</div></div>`:'')+(H.disp?`<div class="row"><span>${H.disp.n}</span><div class="b"><output id="lcd" aria-label="Digital display">&nbsp;</output><button data-a="press">Press</button><button data-a="hold">Hold for 8 seconds</button></div></div><div class="row"><span>Balance knob to its stop</span><div class="b"><button data-a="stop:0">Minimum</button><button data-a="stop:100">Maximum</button></div></div>`:'');
+$('#note').textContent=H.note;
+const verdict=()=>{const z=zone();if(!C)return H.verdict(S,X,z);const l=at(S.cg);return z=='low'?`${f1(S.kg)} kg at ${S.cg} mm is left of the shaded area. The load is too light to balance. Raise the weight or the centre of gravity.`:z=='high'?`${f1(S.kg)} kg at ${S.cg} mm is right of the shaded area. The load is too heavy to balance. Lower the weight or the centre of gravity.`:`${f1(S.kg)} kg at ${S.cg} mm can be balanced over ±${H.tilt[z]}°.`+(z?` For ±${H.tilt[0]}° at this height, stay below about ${f1(l[2])} kg.`:'')};
+let last='';const show=()=>{$('#kg').value=S.kg;$('#okg').textContent=f1(S.kg)+' kg';if(C){$('#cg').value=S.cg;$('#ocg').textContent=S.cg+' mm';$('#pt').setAttribute('cx',px(S.kg));$('#pt').setAttribute('cy',py(S.cg));$('#hx').setAttribute('d',`M${px(S.kg)} ${HH-B}V${py(S.cg)}H${L}`)}
+ for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(v!=null&&(k in X||k=='off')&&k!='pan')b.setAttribute('aria-pressed',String(k=='off'?S.off:X[k])==v)}
+ for(const k of ['td','pd'])$('#o_'+k).textContent=H.drag?X[k]:['Least','Low','Medium','High','Most'][X[k]];$('#o_bal').textContent=st?X.bal:Math.round(X.bal)+'%';
+ $('#say').textContent=msg||verdict();X.sl=S.off;if(H.disp){X.disp=X.lit?cal||rd():'';$('#lcd').textContent=X.disp||'\u00a0';X.lit=X.disp?(X.day?0.001:1):0}const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:{...X}}}},'*')}};
+const load=()=>{msg='';stop();settle();show()},stop=()=>{cancelAnimationFrame(run);run=0};
+const glide=(to,then,sp=1)=>{stop();const a0=X.ang,t0=performance.now(),T=(300+Math.abs(to-a0)*11*(1+X.td*(H.drag?.18:.32)))/sp;if(matchMedia('(prefers-reduced-motion:reduce)').matches){X.ang=to;then?.();return show()}const f=t=>{const q=Math.min(1,(t-t0)/T);X.ang=Math.round((a0+(to-a0)*(q*q*(3-2*q)))*10)/10;if(q>=1){run=0;then?.()}else run=requestAnimationFrame(f);show()};run=requestAnimationFrame(f)};
+/* digital display: reading, light for 15 seconds, calibration */
+const rd=()=>X.bal>=100?'HI':String(Math.round(X.bal)).padStart(2,'0'),wake=()=>{clearTimeout(dT);X.lit=1;dT=setTimeout(()=>{const c=cal;X.lit=0;cal='';msg=c&&c!='00'?'More than 15 seconds went by. The system shuts down and keeps its earlier calibration.':'The display went dark after about 15 seconds.';show()},15000)};
+const press=h=>{const D=H.disp;if(h){if(Math.abs(X.ang)>2||!(X.tb||X.sf)){msg=D.level;return show()}cal='CA';wake();msg='The display shows CA. Release the switch.';show();setTimeout(()=>{if(cal=='CA'){cal='HI';msg='Released: the display shows HI. Turn the balance knob to its maximum stop, and press the switch.';show()}},1800);return}
+ if(cal=='HI'){if(X.bal<100){wake();msg='The balance knob is not at its maximum stop yet.'}else{cal='LO';wake();msg='The display shows LO. Turn the balance knob to its minimum stop, and press the switch.'}}
+ else if(cal=='LO'){if(X.bal>0){cal='Er';wake();msg='Er: the calibration failed. Press the switch again, or wait 15 seconds, to go back to the earlier setting.'}else{cal='00';wake();msg='00: the calibration worked. Now balance the head again.'}}
+ else{const e=cal=='Er';cal='';wake();msg=e?'Back to the earlier setting. You can calibrate again.':D.on}show()};
+/* what the head does when nobody holds it */
+const settle=()=>{if(X.tb||X.sf)return;const z=zone(),n=need(),d=X.bal-n,tol=st?.6:4,mx=C?H.tilt[typeof z=='number'?z:z=='low'?0:2]:null,F=mx??H.tilt[0],K=mx??H.tilt[1];
+ if(S.off){msg=S.off<0?'The camera sits too far forward: the front drops. Apply the '+H.w.tb.toLowerCase()+', release the clamp and slide the camera back.':'The camera sits too far back: the rear drops. Apply the '+H.w.tb.toLowerCase()+', release the clamp and slide the camera forward.';if(d<tol*4)glide(S.off<0?F:-K);return}
+ if(d<-tol){if(Math.abs(X.ang)>2){msg='It falls away. '+(z=='high'?'This load is too heavy for the head, so more counterbalance does not cure it.':H.w.more);glide(X.ang>0?F:-K)}else msg='Level, but not balanced: a small push and it falls away. '+H.w.more}
+ else if(d>tol){if(Math.abs(X.ang)>2){msg='It springs back to level. '+(z=='low'?'This load is too light for the head, so less counterbalance does not cure it.':H.w.less);glide(0,null,1.2)}else msg='Level. Tilt and let go to see if it stays.'}
+ else msg=Math.abs(X.ang)>2?'It stays where you left it: the head is balanced.':'Level, and in balance. Tilt it to check.'};
+const act=a=>{const [k,v]=a.split(':');
+ if(k=='level'||k=='tilt'){if(X.sf){msg=H.w.sf;return show()}if(X.tb){msg='The '+H.w.tb.toLowerCase()+' is applied, so the head does not tilt. Release it first, and steady the camera with the pan bar.';return show()}const z=zone(),m=C?H.tilt[typeof z=='number'?z:z=='low'?0:2]:null,to=k=='level'?0:v>0?Math.min(40,m??H.tilt[0]):-Math.min(40,m??H.tilt[1]);msg='';glide(to,()=>{setTimeout(()=>{settle();show()},260)});return}
+ if(k=='pan'){if(X.pb){msg='The '+H.w.pb.toLowerCase()+' is applied, so the head does not pan. Release it first.';return show()}X.pan+=v*30;msg='Panned 30° to the '+(v>0?'right':'left')+'. '+(H.w.pan||'');return show()}
+ if(k=='light'||k=='light2'){const l=k=='light2'?H.lit2:H.lit;clearTimeout(litT);if(H.lit2&&X.lit){X.lit=0;msg=H.lit.x;return show()}X.lit=k=='light2'?2:1;msg=l.t;litT=setTimeout(()=>{X.lit=0;if(msg==l.t)msg=l.o;show()},l.s*1000);return show()}
+ if(k=='press'||k=='hold')return press(k=='hold');
+ if(k=='stop'){X.bal=+v;if(X.lit)wake();msg='The balance knob is at its '+(+v?'maximum':'minimum')+' stop.';if(!cal)settle();return show()}
+ if(k=='sf'&&+v&&H.sfLevel&&Math.abs(X.ang)>2){msg=H.sfLevel;return show()}
+ if(k=='off'){if(+v!=S.off){S.off=+v;msg=S.off?'':H.w.centred;settle()}return show()}
+ if(k=='cl'){X.cl=+v;msg=H.w.cl?.[X.cl]||'';return show()}
+ const s=k.at(-1);if(s=='+'||s=='-'){const q=k.slice(0,-1),u=s=='+'?1:-1;if(q=='bal'){const o=X.bal;if(st)X.bal=Math.max(st.min,Math.min(st.max,X.bal+u));else X.bal=Math.max(0,Math.min(100,X.bal+u*5));if(X.lit&&H.disp)wake();msg=X.bal==o?(u>0?'Already at the most.':'Already at the least.'):H.w.turn||'';if(X.bal!=o&&(!st||u<0||Math.abs(X.ang)<2))settle()}
+  else{const lo=H.drag?.min??0,hi=H.drag?.max??4;X[q]=Math.max(lo,Math.min(hi,X[q]+u));msg=(H.w.drag||{})[q]||''}return show()}
+ if(k in X){X[k]=+v;msg=(H.w[k+'T']||[])[X[k]]||'';if(k=='tb'){if(X.tb)stop();else settle()}else if(H.reset?.includes(k))settle();return show()}};
+const go=g=>{const [k]=g.split('|');msg=(H.go||{})[k]||'';show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,go,X,S,show,zone,need}}
+</script></body></html>

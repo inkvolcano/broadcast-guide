@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set the camera height</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,Arial,sans-serif}#w{max-width:640px}button,input{font:inherit;color:inherit}p{margin:10px 0}.s{color:var(--soft);font-size:14px}
+#k{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#k button{min-height:52px;text-align:left;background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}#k small{display:block;color:var(--soft)}#k .on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}#k button:hover{border-color:var(--ink)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.hi{outline:3px solid #ff6a3d!important;outline-offset:1px}
+#r{display:flex;gap:28px;margin:18px 0 6px}#r div{font-size:14px;color:var(--soft)}#r b{display:block;font-size:34px;line-height:1.1;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}input{width:100%;accent-color:var(--ac);height:32px}label{display:block;margin-top:14px;font-weight:600}</style></head>
+<body><div id="w"><div id="k" role="group" aria-label="Camera"></div><div id="r" aria-live="polite"><div><b id="v"></b>Vertical, on the height scale</div><div><b id="c"></b>Camera plate</div></div>
+<label for="i">Another camera: distance from the bottom of the camera to the middle of the lens, in mm</label><input id="i" type="range" min="130" max="240" step=".5"><p id="t"></p><p class="s">The numbers for the seven cameras are the table on page 10 of the manual. The slider covers the numbers on the scale, 130 to 240.</p></div>
+<script>
+/* Practice part of the PTZ enclosures: pick a camera, the arm in the 3D model goes to that height. go(id) marks a camera, act(id) sets it. */
+try { const t = parent.document.documentElement.dataset.theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+const CAM = [['fr7', 'Sony', 'ILME-FR7', 238, 21], ['x1000', 'Sony', 'BRC-X1000', 190, -5], ['am7', 'Sony', 'BRC-AM7', 182, 10], ['ue160', 'Panasonic', 'AW-UE160', 224, 22], ['n700', 'Canon', 'CR-N700', 223.5, 1], ['n300', 'Canon', 'CR-N300', 138, -5], ['pz200', 'JVC', 'KY-PZ200NWU', 130, -10]];
+const $ = q => document.querySelector(q), S = { cam: 'pz200', v: 130, hi: '' }, num = n => String(n).replace('-', '\u2212'); let lh = 0;
+const size = () => { const h = Math.ceil($('#w').getBoundingClientRect().height) + 30; if (Math.abs(h - lh) > 1) { lh = h; parent.postMessage({ sim: { h } }, '*'); } };
+$('#k').innerHTML = CAM.map(c => `<button data-k="${c[0]}"><small>${c[1]}</small>${c[2]}</button>`).join('');
+function draw() { const c = CAM.find(c => c[0] == S.cam); document.querySelectorAll('#k button').forEach(b => { b.classList.toggle('on', b.dataset.k == S.cam); b.classList.toggle('hi', S.hi == b.dataset.k); b.setAttribute('aria-pressed', b.dataset.k == S.cam); }); $('#i').classList.toggle('hi', S.hi == 'other'); $('#v').textContent = S.v; $('#c').textContent = c ? num(c[4]) : '\u2013'; $('#i').value = S.v;
+  $('#t').textContent = c ? `Set the height scale to ${S.v} and the camera plate to ${num(c[4])}. Then lock both knobs and put in the safety pin.` : `Set the height scale to ${S.v}. The manual gives no camera plate number for other cameras.`; parent.postMessage({ sim: { state: { v: S.v, cam: S.cam } } }, '*'); size(); }
+function act(a) { const c = CAM.find(c => c[0] == a); if (!c) return false; S.cam = a; S.v = c[3]; S.hi = ''; draw(); return true; }
+function go(a) { if (a == 'other') { S.hi = a; draw(); return true; } if (!act(a)) return false; S.hi = a; draw(); return true; }
+$('#k').addEventListener('click', e => { const b = e.target.closest('button'); if (b) act(b.dataset.k); }); $('#i').addEventListener('input', e => { S.v = +e.target.value; S.cam = ''; S.hi = ''; draw(); });
+addEventListener('message', e => { const m = e.data && e.data.guide; if (!m) return; if (m.go != null) go(m.go); if (m.act != null) act(m.act); }); addEventListener('resize', size);
+window.__sim = { go, act, S }; draw(); document.fonts?.ready.then(size);
+</script></body></html>

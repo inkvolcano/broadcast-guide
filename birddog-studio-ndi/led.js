@@ -1,0 +1,4 @@
+/* The 35 x 5 LED display. The two words follow the drawings on page 5 of the manual, dot by dot. */
+const STLED = { cam1: ['.###..##..#...#...#', '#....#..#.##.##..##', '#....####.#.#.#...#', '#....#..#.#...#...#', '.###.#..#.#...#...#'], start: ['.###.#####.##..###.#####..#..#.###.', '#......#..#..#.#..#..#....#..#.#..#', '.##....#..####.###...#....#..#.###.', '...#...#..#..#.#.#...#....#..#.#...', '###....#..#..#.#..#..#.....##..#...'] };
+function STDRAW(c, w, h, S) { const m = S.led || 'cam1', px = w / 35, py = h / 5, r = Math.min(px, py) * .42, on = S.dim ? '#8c1d19' : '#ff2f28'; c.fillStyle = '#101113'; c.fillRect(0, 0, w, h);
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 35; x++) { const lit = m == 'red' || m == 'green' || (STLED[m] && STLED[m][y][x] == '#'); c.fillStyle = !lit ? '#33312e' : m == 'green' ? '#1fd964' : on; c.beginPath(); c.arc((x + .5) * px, (y + .5) * py, r, 0, 7); c.fill(); } }

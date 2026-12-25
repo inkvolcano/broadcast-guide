@@ -1,0 +1,2 @@
+/* The articles of Teradek's online manual that this guide uses. */
+const PAGE = { qs: ['Ace 750 Quick Start Guide', '1800473-ace-750-quick-start-guide'], spec: ['ACE 750 TX and RX System', '1777167-ace-750-tx-and-rx-system'], mic: ['Ace Micro TX, technical specifications', '2105866-ace-micro-tx'], store: ['Ace Micro TX at the Teradek store', 'https://store.teradek.com/products/ace-micro-tx'] }, PAGE_URL = k => /^http/.test(PAGE[k][1]) ? PAGE[k][1] : 'https://guide.teradek.com/a/' + PAGE[k][1];

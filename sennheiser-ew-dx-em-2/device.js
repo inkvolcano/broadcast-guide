@@ -1,0 +1,8 @@
+emGuide({title:'Sennheiser EW-DX EM 2',intro:'A two-channel digital receiver for wireless microphones, half a rack wide. Turn it around and tap any part to see what it does.',
+ spec:ewdSpec('EW-DX EM 2','EW-DX_EM2_Product_Specification_v1.5_EN.pdf/416ea7d6e7b611f088db768ee8e97aea'),
+ views:{front:{n:'Front',az:-20,el:14},straight:{n:'Front, straight on',az:0,el:0,d:19},rear:{n:'Back',az:180,el:0,d:19},rears:{n:'Back, from above',az:155,el:20},top:{n:'Top',az:0,el:80}},
+ front:[135,136],tech:543,off:'To switch it off completely, unplug the power supply or the PoE network cable.',
+ rear:[...emAudio([[2,'unbal2','bal2'],[1,'unbal1','bal1']],{p:137,a:144,tech:543}),...emHalf({p2:137,ant:142,pw:138,tech:543}),
+  {id:'lan',n:'PoE / Ethernet socket',label:'I / PoE Ethernet',g:'pwr',what:'Connects the receiver to a network, to control it from a computer. It can also power the receiver.',use:'Works with the Sennheiser Wireless Systems Manager (WSM) and Control Cockpit software. For power it needs a PoE network switch.',spec:[['Connector','RJ-45, CAT5e cable or better'],['Speed','10 or 100 Mbit/s'],['Power','PoE IEEE 802.3af, class 0']],p:[136,140,141,543],k:'network lan control cockpit wsm',go:'s.2'}],
+ gaps:['The back marks the antenna inputs A and B, while the text of the manual calls them ANT 1 and ANT 2.','The manual gives the unbalanced output no level of its own; the +12 dBu comes from the print on the back.'],
+ note:'The model follows the dimension drawing of Sennheiser: 212.1 x 44.2 x 169 mm, without the knobs and connectors that stick out. The manual gives a depth of 206 mm, which includes them.',build:k=>buildEM2(k)});

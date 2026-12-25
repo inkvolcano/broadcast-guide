@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC VF-HP900G instructions (PDF)", "https://manuals.jvckenwood.com/download/files/B5A-3500-20.pdf", "28 pages, B5A-3500-20"]], "items": [
+{"id": "f1", "n": "The viewfinder does not turn on", "p": [20], "do": [["The VF cable or power cable is loose", "Push them in firmly."], ["The camera is off", "Turn it on."], ["The power switch on the back of the viewfinder is off", "Turn it on."]], "k": "no power, dead"},
+{"id": "f2", "n": "There is no picture in the viewfinder", "p": [20], "do": [["The VF cable is loose", "Push it in firmly."], ["The camera is off or not set for it", "Turn it on and check its settings."]], "k": "black screen, EVF"}]});

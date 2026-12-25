@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["AK-HC1800 operating instructions (PDF, seven languages)", "https://pro-av.panasonic.net/manual/pdf/AK-HC1800G(VQTB0321-6)_EGFISRJ.pdf", "document VQTB0321-6"]], "items": [
+{"id": "f1", "n": "The pedestal and some other items can't be set in the menu", "p": [38], "do": [["The AK-HRP150G is connected. These items can't be operated from the menu then", "Set them on the AK-HRP150G."]], "k": "black level locked remote"}]});

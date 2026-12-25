@@ -1,0 +1,13 @@
+/* Epiphan Pearl-2 (portable, Rackmount, Rackmount Twin): what this device has. The pages are in ../encoder-shared/pearl.js, the touch screen in pearl-touch.js. Facts: Pearl-2 User Guide, release 4.24.6 */
+const PEARL2_UI = () => PEARL_UI({
+  name: 'Pearl-2', touch: 1, outs: ['HDMI 1', 'HDMI 2'], outDef: ['Channel: Auto A', 'Channel: Auto B'], outTouch: 'Output port', edgeName: 'Epiphan Cloud™', pages: PEARL_PAGES,
+  inputs: [['HDMI-A', 'video'], ['HDMI-B', 'video'], ['HDMI4K-A', 'video'], ['HDMI4K-B', 'video'], ['SDI4K-A', 'video'], ['SDI4K-B', 'video'], ['USB-A', 'video'], ['USB-B', 'video'], ['HDMI4K-A Audio', 'dig'], ['HDMI4K-B Audio', 'dig'], ['HDMI-A Audio', 'dig'], ['HDMI-B Audio', 'dig'], ['SDI4K-A Audio', 'dig'], ['SDI4K-B Audio', 'dig'], ['Analog-A Audio', 'xlr'], ['Analog-B Audio', 'xlrb']],
+  chans: [['Auto A', 'HDMI-A', 'HDMI-A Audio'], ['Auto B', 'HDMI-B', 'HDMI-B Audio']], sigs: ['HDMI-A', 'HDMI-B', 'HDMI4K-A', 'HDMI4K-B', 'SDI4K-A', 'SDI4K-B'], sigp: 'Front and back view of Pearl-2',
+  grid: ['1x2', '2x2', '2x3'], res: ['640x360', '640x480', '960x540', '1024x768', '1280x720', '1280x960', '1360x768', '1400x1050', '1920x1080', '1920x1200', '2560x1440', '3840x2160', '4096x2160'],
+  xlr: 'XLR', xlrb: ['XLR B and RCA', ['XLR+RCA', 'XLR', 'RCA']], gain: [0, 30], gainNote: 'Up to 30 dB. Not more than 12 dB on RCA. A microphone needs a preamp first.',
+  ndi: 'Connect an NDI source', ndiName: 'NDI', ndiOut: 'Start and stop an NDI stream', chroma: 'Set up chroma key for a green screen video source', dante: 'About Dante on Pearl-2', addon: 'Current list of Pearl-2 add-ons', rpin: 'Set a Reset PIN', fan: 'Adjust the fan speed', serial: 'Pearl-2 tech specs|Flow control', rs232: 'For the RS-232 port on the rear.',
+  usbl: [['Idle', '', 'Disable'], ['Recording', 'Red', 'Solid'], ['Streaming', 'Red', 'Solid'], ['CMS event is about to start', 'Red', 'Slow pulse'], ['CMS event is running', 'Red', 'Solid'], ['CMS event is paused', 'Red', 'Slow pulse'], ['CMS event is about to end', 'Red', 'Solid'], ['Error', 'Red', 'Solid']],
+  kbl: ['American English', 'Dutch', 'French', 'German', 'Italian', 'Netherlands', 'Norwegian (Bokmal)', 'Portuguese (European)', 'Spanish (Spain)', 'Swiss', 'Russian'],
+  wake: 'The unit is off. Press the power button twice to start it again.'
+});
+const PEARL2_TASKS = () => PEARL_TASKS({ touch: 1, line: 1, wake: 'You can also press the power button twice, quickly. Does the unit not react? Hold the button for 4 seconds. After Shutdown Now you have to press the button twice to switch it on again.', ids: { screen: 'screen', lan: 'lan', phones: 'phones', usb: 'usbf', xlr: 'xlra', rca: 'rca', out: 'out1', power: 'power', hdmi: 'hdmia' } });

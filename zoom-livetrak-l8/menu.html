@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zoom L-8 display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#26282b;color:#eef1f3;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px;display:grid;gap:12px;max-width:720px;margin:auto}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:6px;background:#4b5156;min-height:44px;padding:6px 8px;font-weight:600;font-size:15px}button:active{background:#6a7278}
+:focus-visible{outline:3px solid #7fd6e8;outline-offset:2px}h1{font:600 20px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}p{margin:0}a{color:#8fdcec}
+label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}select{width:100%;min-height:44px;background:#14181b;border:1px solid #6d767c;border-radius:6px;padding:0 8px}
+#unit{background:#17181a;border-radius:10px;padding:14px;display:grid;gap:12px}#pic{border:8px solid #0a0b0c;border-radius:6px;line-height:0;background:#e8f3f8}canvas{width:100%;display:block}
+.b{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:12px;align-items:center}.dial{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center}.dial button{font-size:20px;padding:0}#push{border-radius:50%;aspect-ratio:1;width:100%;max-width:96px;justify-self:center;background:#33383c;border:3px solid #6d767c;font-size:13px;line-height:1.1}
+.f{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.f button{font-size:14px;line-height:1.1;padding:6px 2px}.f .on{background:#d9921e;color:#1a1205}.m button{background:#5c6b80}.m .on{background:#e8b23a;color:#1a1205}.s{display:grid;grid-template-columns:auto repeat(6,1fr);gap:6px;align-items:center;font-size:14px}.s button{padding:0;min-height:40px}
+.g{display:grid;gap:12px}
+#info{background:#33383c;border-radius:6px;padding:12px;display:grid;gap:8px}#info small{color:#c3cbd0}#note{background:#e4f4f8;color:#0b1b24;border-radius:5px;padding:8px 10px;font-weight:500}
+@media(max-width:460px){.b{grid-template-columns:1fr}.dial{max-width:260px;justify-self:center;width:100%}#unit{padding:10px}}
+</style></head><body>
+<main><label><b>Screen</b><select id="pick"></select></label>
+<div id="unit"><div id="pic"><canvas width="1000" height="670" role="img" aria-label="Display of the mixer"></canvas></div><div class="b"><div class="dial" role="group" aria-label="Selection dial"><button data-a="turn-1" aria-label="Turn the dial left">◀</button><button data-a="push" id="push">Push the dial</button><button data-a="turn1" aria-label="Turn the dial right">▶</button></div><div class="g"><div class="f k" role="group" aria-label="Function buttons"></div><div class="f m" role="group" aria-label="Mode buttons"></div></div></div><div class="s" role="group" aria-label="Sound pads"><b>SOUND PAD</b></div></div>
+<section id="info" aria-live="polite"></section></main>
+<script src="lcd-data.js"></script><script src="lcd.js"></script>
+<script>
+(() => {
+  const M = ZL.make(), $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt() + ';'), PDF = 'https://zoomcorp.com/documents/182/E_L-8_02.pdf', cv = $('canvas'), g = cv.getContext('2d');
+  const MODE = [['mixer', 'MIXER'], ['effect', 'EFFECT'], ['scene', 'SCENE'], ['recorder', 'RECORDER']];
+  $('.k').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button data-a="f${n}"></button>`).join(''); $('.m').innerHTML = MODE.map(([a, l]) => `<button data-a="${a}">${l}</button>`).join(''); $('.s').insertAdjacentHTML('beforeend', [1, 2, 3, 4, 5, 6].map(n => `<button data-a="p${n}" aria-label="Sound pad ${n}">${n}</button>`).join(''));
+  const SAY = { '|◀◀': 'Back', '▶▶|': 'Forward', '■': 'Stop', '▶': 'Play', '●': 'Record' };
+  $('#pick').innerHTML = Object.values(M.S).map(s => `<option value="${s.id}">${esc(s.n)}</option>`).join('');
+  let sent = '';
+  function show(info = 1) {
+    M.draw(g, cv.width, cv.height); const s = M.S[M.st.scr], L = M.lit(), N = M.fn();
+    document.querySelectorAll('.k button').forEach((b, i) => { b.textContent = N[i]; b.title = SAY[N[i]] || N[i]; b.setAttribute('aria-label', SAY[N[i]] || N[i]); b.classList.toggle('on', L.includes(i)); b.setAttribute('aria-pressed', L.includes(i)); }); document.querySelectorAll('.m button').forEach(b => { const o = b.dataset.a == M.st.mode; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
+    if (info) {
+      $('#pick').value = s.id; const o = s.opts;
+      $('#info').innerHTML = `${M.st.note ? `<p id="note" role="status">${esc(M.st.note)}</p>` : ''}<h1>${esc(s.n)}</h1><p>${esc(s.what)}</p>${s.use ? `<p>${esc(s.use)}</p>` : ''}${o ? `<p><b>Choices:</b> ${esc(o.length > 9 ? o[0] + ' to ' + o[o.length - 1] : o.join(', '))}</p>` : ''}${s.warn ? `<p><b>Watch out.</b> ${esc(s.warn)}</p>` : ''}${s.drawn ? `<small>${esc(s.drawn)}</small>` : ''}<small>Operation Manual of the L-8: ${[].concat(s.p).map(n => `<a href="${PDF}#page=${n}" target="_blank" rel="noopener">page ${n}</a>`).join(', ')}</small>`;
+    }
+    const m = JSON.stringify({ h: Math.ceil($('main').getBoundingClientRect().height), state: M.st }); if (m != sent) { sent = m; parent != window && parent.postMessage({ sim: JSON.parse(m) }, '*'); }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { M.act(b.dataset.a); show(); } });
+  $('#pick').addEventListener('change', e => { M.go(e.target.value); show(); });
+  addEventListener('message', e => { const q = e.data && e.data.guide; if (!q) return; if (q.go) M.go(q.go); else if (q.act) M.act(q.act); show(); });
+  addEventListener('resize', () => show()); document.fonts && document.fonts.ready.then(() => show());
+  setInterval(() => { const a = M.st.tr; if (M.tick()) show(a != M.st.tr); }, 1000);
+  show(); window.__sim = { M, show };
+})();
+</script></body></html>

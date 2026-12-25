@@ -1,0 +1,74 @@
+// AJA KONA 5, 3D model. x and y are photo points of AJA's straight photo of the card (manual v18.0, p. 6); 8.085 points = 1 mm, from the length of 175.26 mm on p. 82.
+const K5_BUILD=k=>{const s=.05,S=[],add=(t,x,y,w,h,o)=>S.push({t,x,y,w,h,...o}),smd=[],r=(x,y,w,h,c)=>smd.push([x-w/2,y-h/2,w,h,c]),txt=[],T0=(t,x,y,h=9,a=0,al)=>txt.push([t,x,y,h,a,al]);
+ // upper right part
+ add('hdr',993,167,104,24,{c:6,r:1});add('so',1100,174,40,28,{n:4});add('osc',1156,184,44,60);add('osc',1027,239,42,52);add('sot',978,208,16,20);add('sot',978,239,16,20);add('box',1097,234,54,28,{z:2.2,col:'#1f5f4a'});add('box',1097,234,4,28,{z:2.25,col:'#a85a9a'});add('smc',1083,263,32,15);add('qfn',1120,311,56,40);
+ for(const [x,y] of [[1237,148],[1290,145],[1343,149],[1392,149]])add('sled',x,y,36,15,{part:'leds',zoom:4});
+ add('rbtn',1489,152,62,46,{});add('fuseh',1471,225,84,42);add('fuseh',1568,903,94,42);for(let i=0;i<5;i++)add('cap',1412+i*20,271,14,36);for(let i=0;i<4;i++)add('cap',1514+i*20.5,858,15,34);r(1508,271,8,20,1);r(1519,271,8,20,1);
+ for(const x of [1221,1268,1316])add('tant',x,279,37,58);for(const x of [1221,1268,1316]){r(x,244,20,6);r(x,313,20,6)}for(const x of [1354,1367.5,1381.5])add('led',x,240,9,16);add('atx',1660,244,110,118,{id:'atx',zoom:4});
+ add('qfn',1408,357,56,40);add('hdr',1491,355,44,28,{c:3,r:1});add('so',1627,366,54,42,{n:9});add('cap',1636,327,14,30,{r90:1});r(1567,373,10,28,1);r(1583,373,10,28,1);r(1672,374,10,28,1);
+ for(const [x,y] of [[1321,186],[1354,196],[1369,182],[1383,194]])add('tp',x,y,15,15);add('so',1275,210,20,20,{n:5});add('sot',1232,186,10,24);r(1251,192,6,14);r(1264,190,9,6,1);r(1280,190,9,6,1);r(1298,209,5,14);r(1233,208,6,12);r(1240,208,6,12);
+ // between the small board and the cover
+ add('hdr',800,166,52,27,{c:5,r:2});add('chip',763,258,51,68);add('chip',863,238,66,66);for(const x of [770,781,800,811])r(x,202,8,20);for(let i=0;i<6;i++)r(801,260+i*7.6,12,5);r(747,167,6,14,1);add('tp',744,196,14,18);add('wcon',691,255,44,74,{});r(948,202,18,9);r(948,232,18,9);r(986,261,12,6,1);r(907,257,6,14);r(947,298,5,12,1);r(953,298,5,12,1);add('box',945,321,82,10,{z:1.6,col:'#26272a'});r(1037,311,22,12);r(1066,297,10,20);r(1121,262,20,10);for(let i=0;i<7;i++)r(1166,277+i*7.6,14,5,1);r(1168,272,20,10);for(let i=0;i<3;i++)r(1137+i*8,277,5,11,1);
+ // lower left part
+ add('qfn',404,603,16,20);add('qfn',404,647,14,30);add('so',442,648,80,34,{n:16,d:'h'});add('sot',486,586,20,24);r(506,586,8,20);r(517,583,6,13,1);r(524,583,6,13,1);add('cap',540,586,17,36);add('so',626,577,28,22,{n:3});add('cap',620,606,12,24,{r90:1});r(587,598,6,12,1);for(let i=0;i<4;i++)r(438+i*7.6,588,5,14);for(let i=0;i<7;i++)r(477,625+i*7.8,14,5.4,1);r(478,686,22,9);
+ for(let i=0;i<4;i++){const x=532+i*49.6;add('sot',x,643,17,24);add('sot',x-29,672,17,13);add('so',x-2,675,18,18,{n:3});r(x-26,637,10,5);r(x-26,653,10,5);r(x-30,688,11,5);r(x-30,696,11,5);r(x+1,695,11,5,1);r(x-16,673,4,10)}
+ for(const [x,y] of [[451,787],[583,743],[451,888],[583,843]])add('flat',x,y,41,49,{col:'#46682f'});for(const y of [752,759.5,767,783,790.5,798,813])r(685,y,12,5);r(676,775,9,5,1);r(676,805,9,5,1);
+ add('so',401,967,24,20,{n:3});r(386,941,9,6,1);r(378,968,5,10,1);r(391,996,6,9);r(407,1002,11,14,1);add('cap',482,941,10,22,{r90:1});r(331,717,8,10);r(341,720,8,20);r(352,720,8,20);
+ for(const [x,y] of [[532,917],[551,911],[551,917],[532,927],[551,927],[512,938],[551,938],[576,920],[576,927],[576,938],[592,938],[624,938]])r(x,y,11,5);r(618,914,6,12,1);r(640,919,6,12,1);
+ add('qfn',1355,868,48,48);add('qfn',1454,870,48,46);r(1385,862,6,12);r(1372,905,10,14,1);r(1482,862,6,12);r(1474,905,10,14,1);add('cap',1366,928,13,36,{r90:1});r(1467,922,26,12);
+ const line=(x0,y0,x1,y1)=>[x0,y0,x1,y1];
+ T0('PWR',1236,165,8.5);T0('CFG',1289,165,8.5);T0('LED0',1343,165,8.5);T0('LED1',1392,165,8.5);T0('GND',1320,205,13);T0('GND',717,197,13);T0('+5D',1573,344,13);for(const [t,x] of [['KU_LED1',1356],['KU_LED2',1369],['KU_LED3',1382]])T0(t,x,292,9,90);['CS_N','MOSI','MISO','SPICLK'].forEach((t,i)=>T0(t,897+i*11,181,10,90));
+ for(const [t,x,y] of [['J3',763,146],['J4',1030,146],['U4',1068,188],['U8',1142,144],['U5',967,191],['U6',952,248],['Y1',1037,281],['U2',827,200],['U3',769,301],['J2',719,323],['D1',1216,158],['D2',1267,155],['D3',1318,160],['D4',1374,160],['S1',1430,191],['F1',1414,224],['J5',1541,185],['U12',1368,347],['U14',1595,333],['U9',1290,228],['Q1',1209,195],['J7',398,700],['J8',381,835],['J9',377,912],['J10',368,1013],['U17',451,695],['U29',409,938],['FD2',1587,149],['FD3',1612,938],['FD4',613,975],['J1',689,1002],['U23',1322,905],['U34',1414,884],['F2',1627,888],['D9',477,568],['D10',404,669],['U18',602,592],['C105',540,609]])T0(t,x,y,7);
+ const W=(x,y,w,h)=>[x-w/2,y-h/2,x+w/2,y+h/2],C=KONA_CARD(k,{s,q:8.085,px:[285,121],L:175.26,H:115.9,
+  outline:[[298,128],[1702,128],[1702,952],[1106,952],[1106,1052],[1100,1058],[787,1058],[786,1052],[786,994],[782,989],[774,989],[770,994],[770,1052],[769,1058],[682,1058],[676,1052],[676,972],[674,962],[667,955],[660,953],[653,955],[646,962],[644,972],[644,1023],[578,1023],[578,953],[424,953],[424,1023],[298,1023]],
+  hole:[[1674,160,14],[1680,923,14]],pads:[[1674,160,26,14],[1680,923,26,14]],fing:[[680,768,1010,1055],[788,1104,1010,1055]],fid:[[1613,150],[1633,932],[613,995]],parts:S,smd,
+  silk:{text:txt,rect:[W(802,166,90,30),W(993,167,110,30),W(1660,244,0,0),[1536,193,1605,307],W(1471,225,98,46),W(1568,903,104,48),W(1489,186,84,20),W(1408,357,62,46),W(1491,355,48,32),W(340,632,100,142),W(442,648,40,86),W(401,967,34,38),W(1156,184,52,66),W(1027,239,52,66),W(1097,234,62,36),W(691,255,46,84)],line:[]},
+  brk:{x:268,y0:165,len:120,cut:[[7.3,372,6,14.4,.8],[3.5,632,6.6,15.6,1.2]]}});
+ const {P,at,br,bt,cd,mx,my,api}=C,Q=KONA_PART(k,P),T=k.T,G=()=>new T.Group,{put,rb,cy,bx,rg,NI,NI2,GOLD,HOLE}=P,q=8.085,X=x=>x/q,Hy=y=>P.u(y);
+ // ---- connector bodies on the board
+ at(rb(X(103),X(126),6.2,.3,NI,.12),334.5,635);for(const [x,y] of [[338,612],[338,651]])at(rb(1.4,2.2,.1,.4,NI2,.03),x,y,6.2);{const g=G();for(let i=0;i<19;i++)put(g,bx(1.6,.25,.4,P.NI),0,(i-9)*.5*1.0,.4);at(g,385,632)}
+ for(const y of [788,893]){at(rb(X(80),X(100),3.2,.5,P.PLB,.1),328,y);const lo=rb(X(66),X(46),7.1,.7,NI,.3),hi=rb(X(62),X(40),14,.7,NI,.3);at(lo,324,y-24);at(hi,322,y+26)}
+ at(rb(X(62),X(62),7.2,.6,GOLD,.25),322,989);
+ // ---- small board with the breakout connector, 14 mm above the card
+ {const Z=14,g=G(),w=X(375),h=X(434),lx=x=>X(x-472.5),ly=y=>X(338-y),pc=P.paint('#0b5a37',.5);at(g,472.5,338,0);put(g,P.holed(P.rr(w,h,.4),[P.rr(4,4,2,lx(334),ly(209)),P.rr(4,4,2,lx(334),ly(528))],1.6,pc),0,0,Z);
+  const z=Z+1.6,cv=document.createElement('canvas');cv.width=1500;cv.height=1736;const c=cv.getContext('2d');c.scale(4,4);c.translate(-285,-121);c.strokeStyle='#06402e';c.lineWidth=3;c.lineJoin='round';const pathp=L=>{c.beginPath();L.forEach(p=>c.lineTo(...p));c.stroke()};
+  // printed tracks, simplified from the photo
+  for(const o of [0,6,12])pathp([[463+o*.6,136+o],[487,140+o],[525,190+o],[545,192+o],[590,226+o]]);pathp([[484,213],[498,227],[498,284],[492,290],[492,331],[402,428],[316,428],[304,416],[304,388]]);pathp([[499,300],[499,398],[518,416],[586,416]]);pathp([[376,213],[376,234],[392,246],[392,276],[374,294],[374,384],[366,398],[352,400]]);pathp([[416,372],[430,372],[464,338]]);pathp([[469,413],[469,452],[448,474],[420,474],[420,520]]);pathp([[513,265],[513,288],[538,290]]);pathp([[502,262],[510,250],[560,250],[566,243]]);
+  c.fillStyle='#06402e';for(const [x,y] of [[463,134],[467,144],[467,155],[510,133],[560,133],[584,167],[584,180],[475,195],[382,170],[376,213],[475,230],[483,230],[374,260],[383,260],[413,292],[485,280],[464,338],[415,372],[485,383],[470,384],[510,298],[530,445],[543,448],[566,388],[566,452],[438,434],[448,434],[456,440],[402,447],[410,447],[418,447],[370,457],[384,457],[443,493],[454,493],[465,493],[494,494],[469,412],[420,521],[568,500]]){c.beginPath();c.arc(x,y,4.6,0,7);c.fill()}
+  c.fillStyle=c.strokeStyle='#eef4ee';c.lineWidth=1;c.strokeRect(584,200,53,280);c.font='600 9px "Barlow Semi Condensed",Arial';c.fillText('J1',584,194);c.fillText('FD1',302,163);c.fillText('FD2',619,513);const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;const pm=new T.Mesh(new T.PlaneGeometry(P.u(w),P.u(h)),new T.MeshStandardMaterial({map:tx,transparent:true,roughness:.5}));put(g,pm,0,0,z+.03);
+  put(g,AJA_LOGO(k,P,X(94),{c:'#eef4ee'}),lx(450),ly(467),z+.06);
+  for(const y of [209,528]){put(g,rg(3.6,2,.05,GOLD),lx(334),ly(y),z+.02);const m=cy(2.9,1.8,NI,{seg:32,top:2.2});put(g,m,lx(334),ly(y),z);for(const a of [.5,.5+Math.PI/2]){const b=bx(2.6,.6,.15,HOLE);b.rotation.z=a;put(g,b,lx(334),ly(y),z+1.78)}put(g,cy(2.4,Z,NI2,{seg:6}),lx(334),ly(y),0)}
+  for(const y of [287,451])put(g,cy(1.6,.9,k.mat('#c9cbc9',{metalness:.7,roughness:.4}),{seg:20,top:1}),lx(332),ly(y),z);
+  for(let c0=0;c0<4;c0++)for(let i=0;i<(c0%2?7:6);i++)put(g,cy(.62,.6,k.mat('#d5d7d5',{metalness:.7,roughness:.4}),{seg:12,top:.4}),lx(318+c0*10.4),ly((c0%2?325:330)+i*13.4),z);
+  put(g,rb(X(24),X(276),4.4,.3,P.BLK,.1),lx(610),ly(340),z);{const l=[];for(let i=0;i<25;i++)for(const s0 of [-1,1])l.push([s0*.82,(i-12)*1.27]);for(const [x,y] of l){put(g,bx(.42,.42,.1,GOLD),lx(610)+x,ly(340)+y,z+4.42);put(g,bx(2.2,.55,.35,NI),lx(610)+x*3.4,ly(340)+y,z+.2)}}
+  put(g,rb(X(24),X(276),Z,.3,P.BLK,.1),lx(610),ly(340),0);for(const [x,y] of [[309,142],[627,529]]){put(g,cy(1.6,.04,P.dk('#5b4327',.7)),lx(x),ly(y),z+.03);put(g,cy(.6,.05,GOLD),lx(x),ly(y),z+.05)}
+  for(const [x,y,a,b] of [[540,290,8,30],[552,290,18,30],[566,308,18,6],[566,324,14,12],[566,340,12,6],[562,351,18,6]])put(g,rb(X(a),X(b),.5,.1,k.mat('#c7cac7',{metalness:.5,roughness:.5})),lx(x),ly(y),z);}
+ // ---- heat sink with cover, label and fan
+ {const al=k.mat('#87898b',{metalness:.7,roughness:.42}),hs=G(),cx=1004.5,cy0=640,lx=x=>X(x-cx),ly=y=>X(cy0-y);at(hs,cx,cy0,0);put(hs,rb(X(450),X(624),2.6,.2,al,.12),lx(922),0,1);put(hs,rb(X(165),X(624),2.6,.2,al,.12),lx(1230),0,1);
+  const n=32,fm=k.mat('#6f7274',{metalness:.7,roughness:.5});for(let i=0;i<n;i++)put(hs,bx(X(545),.55,10.6,fm),lx(985),(i-(n-1)/2)*1.9,3.5+5.3);
+  put(hs,rb(X(558),X(500),1,.3,al,.2),lx(987),0,14.2);for(const q0 of [-1,1])put(hs,bx(X(558),1,11,al),lx(987),q0*X(249),3.6+5.5);put(hs,P.flat(pr(X(533),X(474),1.2)),lx(983.5),ly(639),15.22);
+  function pr(w,h,r0){return P.pl(P.rr(w,h,r0),.06,P.ink('#3b3b41'))}
+  put(hs,AJA_LOGO(k,P,X(428),{c:'#4cc0dd',r:1}),lx(971),ly(552),15.32);{const t=P.text('KONA 5',X(40),{color:'#b9b9bc',w:700}),b=new T.Box3().setFromObject(t),W0=(b.max.x-b.min.x)/P.u(1);t.scale.x*=X(203)/W0;put(hs,P.flat(t),lx(977),ly(724),15.32)}
+  for(const [x,y] of [[795,357],[1062,357],[1187,357],[1250,357],[795,922],[1062,922],[1187,922],[1250,922]]){put(hs,cy(2.25,1.5,NI,{seg:30,top:1.7}),lx(x),ly(y),3.6);for(const a of [.6,.6+Math.PI/2]){const b=bx(2,.5,.12,HOLE);b.rotation.z=a;put(hs,b,lx(x),ly(y),5.06)}}
+  // blower: black housing, label over the hub
+  const B=P.paint('#0d0e10',.6),fx=x=>lx(x),f=G();put(hs,f,lx(1485),ly(616),0);put(f,rb(X(430),X(432),11.4,1.6,B,.3),0,0,2.8);for(const [x,y] of [[1296,425],[1677,425],[1675,803]])put(f,P.screw(1.3,.9,'#c9cbcd'),X(x-1485),X(616-y),14.2);
+  const tri=(x,y,a)=>{const m=P.flat(P.pl([[-3.4,-3],[3.4,-3],[3.4,2.4]],.05,P.ink('#1f2022')));m.rotation.z=a;put(f,m,X(x-1485),X(616-y),14.22)};tri(1660,745,0);tri(1610,800,0);tri(1330,430,Math.PI);tri(1658,470,Math.PI/2);
+  const lb=(x0,y0,x1,y1)=>put(f,P.flat(P.pl(P.rr(X(x1-x0),X(y1-y0),1.2),.05,P.ink('#4a4649'))),X((x0+x1)/2-1485),X(616-(y0+y1)/2),14.25);lb(1302,447,1650,660);lb(1302,660,1590,724);
+  const L=(t,x,y,h,w,a=0)=>{const m=P.text(t,X(h),{color:'#f2f1ef',w:600}),b=new T.Box3().setFromObject(m),W0=(b.max.x-b.min.x)/P.u(1);m.scale.x*=X(w)/W0;put(f,P.flat(m),X(x-1485)+a*X(w)/2,X(616-y),14.34)};
+  L('AJA Video Systems',1431,468,12,118);L('KONA 5',1396,486,11,48);L('180 Litton Drive,',1574,496,12,104);L('Grass Valley, CA 95945',1574,514,12,142);L('www.aja.com',1574,531,12,84);L('Made in USA',1572,548,12,80);L('ICES-003 Class B',1361,514,11,102);L('NMB-003 Classe B',1366,532,11,112);L('D35161',1332,627,9,38);L('Model Number:',1390,677,18,158);L('KONA-5-R0',1370,703,17,120);L('CE',1333,565,34,48);
+  put(f,P.outline(X(190),X(46),.4,X(1405-1485),X(616-476),.35),0,0,14.33);L('FC',1338,476,30,46);put(f,AJA_LOGO(k,P,X(122),{c:'#f2f1ef'}),X(1574-1485),X(616-468),14.33);
+  // red and black wire of the fan
+  put(cd,Q.tube([[mx(1476),my(330),5],[mx(1482),my(365),9],[mx(1496),my(400),14],[mx(1415),my(445),12]],.5,'#d1165a'),0,0,1.6);put(cd,Q.tube([[mx(1503),my(332),5],[mx(1503),my(370),9],[mx(1500),my(405),13],[mx(1440),my(450),11]],.5,'#101114'),0,0,1.6);k.part('sink',hs,{zoom:7,press:0})}
+ // ---- end plate
+ const n=(id,o,z,y,zo=3)=>{put(br,o,z,my(y),.4);k.part(id,o,{zoom:zo})},up=o=>{const g=G();o.rotation.z=-Math.PI/2;g.add(o);return g};
+ n('multi',up(Q.mdr()),7.3,372,3.4);n('hdmi',up(P.hdmi()),3.5,632);n('sdi1',Q.hdbnc(7.6),3.5,762,2.6);n('sdi2',Q.hdbnc(8.4),10.4,815,2.6);n('sdi3',Q.hdbnc(7.6),3.5,870,2.6);n('sdi4',Q.hdbnc(8.4),10.4,925,2.6);n('ref',Q.hdbnc(8.4,1),3.5,985,2.6);
+ for(const y of [768,877]){put(br,P.screw(2,1,'#a9b6c4'),9.6-1.2,my(y)-0,.9)}
+ bt('MULTI IO',7.4,505,2,{});bt('HDMI OUT',7.4,553,2);bt('1',3.2,727,2);bt('2',12.6,786,2);bt('3',3.2,836,2);bt('4',12.6,896,2);bt('R',3.2,950,2);
+ // ---- breakout cable, drawn short: AJA gives 6 feet. Order and names of the plugs from AJA's photo of the cable
+ {const hx=mx(268),cb=G();cd.add(cb);const N=[['aesin','AES Ch','1/2 In'],['aesin','AES Ch','3/4 In'],['aesin','AES Ch','5/6 In'],['aesin','AES Ch','7/8 In'],['aesout','AES Ch','1/2 Out'],['aesout','AES Ch','3/4 Out'],['aesout','AES Ch','5/6 Out'],['aesout','AES Ch','7/8 Out'],['rs422'],['ltcin','LTC In'],['ltcout','LTC Out']],xs=[0,20,40,60,80,100,120,140,173,206,226].map(x=>x-113),y0=-140,gr={};
+  // the plug that goes into MULTI IO lies free below the card
+  const py=-86,px=hx+4;{const g=G();put(cb,g,px,py,4);const h=G();h.rotation.y=-Math.PI/2;g.add(h);put(h,rb(9,30,15,1.6,P.dk('#141516',.7),.4),0,0,-15);put(h,rb(5,13,5,.5,NI2,.2),0,0,0);const c=cy(3.4,14,P.dk('#141516',.7),{seg:28,top:4.6});put(h,c,0,0,-29);for(const q0 of [-1,1])put(h,cy(2,19,NI2,{seg:22}),0,q0*9.5,-17)}
+  cb.add(Q.tube([[px+26,py,4],[px+40,py-.5,3.5],[px+52,py-1,3]],3.4));
+  N.forEach(([id,...t],i)=>{const o=id=='rs422'?Q.d9():Q.plug(t,1);o.rotation.z=Math.PI;(gr[id]??=(()=>{const g=G();cb.add(g);return g})());const hd=G();hd.add(o);hd.position.set(P.u(xs[i]),P.u(y0),0);gr[id].add(hd);{const jx=px+48,h=py-7+i*1.35;cb.add(Q.tube(xs[i]<jx?[[jx+6,py-1,3],[jx-4,h-4,2+i%2],[xs[i]+9,h-5,1],[xs[i],h-12,0],[xs[i],y0+17,0]]:[[jx,py-1,3],[(jx+xs[i])/2,h+2,3-(i%2)*2],[xs[i]-9,h,1],[xs[i],h-9,0],[xs[i],y0+17,0]],id=='rs422'?2.6:1.5))}});
+  for(const id in gr)k.part(id,gr[id],{zoom:5,press:0})}
+ return api.root};

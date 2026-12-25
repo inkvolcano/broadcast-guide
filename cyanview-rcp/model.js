@@ -1,0 +1,78 @@
+/* Cyanview RCP and RCP-J. Sizes and places from the maker's dimension drawings (CY-RCP-assembly, CY-RCP-J-assembly, all dimensions): 220 x 90 mm and 351.5 x 90 mm; print, colors and connector places measured on the maker's photos.
+   X from the left, Y from the top edge of the RCP part in millimetres; z 0 = front plate */
+function CyRcp(k, m) {
+  const J = m == 'j', s = m == 'r' ? .042 : .03, P = HDParts(k, s), T = k.T, { put, rb, bx, cy, pl, rg } = P, all = new T.Group; k.scene.add(all);
+  const H = J ? 351.5 : 220, OY = J ? 21.5 : 0, D = J ? 51 : 46, step = J ? 62 : 40.5, dev = new T.Group; all.add(dev);
+  const F = (g, X, Y, z = 0) => put(dev, g, X - 45, H / 2 - OY - Y, z), G = (g, X, Y, z = 0) => put(dev, g, X - 45, H / 2 - Y, z);
+  const BODY = P.dark('#101113', .7, { reflectivity: .12 }), FACE = P.dark('#0d0e10', .75, { reflectivity: .08 }), KN = P.dark('#131416', .7, { reflectivity: .12 }), KT = P.dark('#2a2c30', .7, { reflectivity: .1 }), HOLE = P.HOLE, ink = c => P.ink(c), WI = ink('#e8eaec');
+  const flat = (w, h, c, r = .2, d = .05) => P.flat(rb(w, h, d, r, ink(c))), txt = (t, h, o = {}) => P.text(t, h, { color: '#e8eaec', weight: 600, ...o });
+  const line = (pts, w = .45, c = WI) => { const g = new T.Group; for (let i = 0; i < pts.length - 1; i++) { const [a, b] = [pts[i], pts[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), q = P.flat(bx(l + w * .6, w, .05, c)); q.rotation.z = -Math.atan2(b[1] - a[1], b[0] - a[0]); put(g, q, (a[0] + b[0]) / 2, -(a[1] + b[1]) / 2, .05); } return g; };
+  const FL = (pts, w, c) => F(line(pts, w, c), 0, 0, 0);
+  /* case */
+  { const g = new T.Group; put(g, rb(90, H, 2, J ? 1 : .6, FACE, .15), 0, 0, -2);
+    const y0 = J ? H / 2 - 21.5 : H / 2, y1 = J ? -H / 2 + 21.5 : -H / 2, ys = H / 2 - step, W = J ? 88 : 89.4;
+    put(g, rb(W, y0 - y1, 16.8, 1, BODY, .3), 0, (y0 + y1) / 2, -18.8); put(g, rb(W, ys - y1, D - 18.4, 1, BODY, .3), 0, (ys + y1) / 2, -D);
+    put(g, P.flat(bx(W + .1, y0 - y1 - 2, .25, ink('#030304'))), 0, (y0 + y1) / 2, J ? -8 : -7.8);
+    if (J) { for (const Y of [21.5, 241.5, 330]) put(g, P.flat(bx(89.6, .35, .05, ink('#000'))), 0, H / 2 - Y, .02); for (const Y of [11.4, 340.1]) { put(g, P.flat(cy(2.5, .05, ink('#3f4448'))), 0, H / 2 - Y, .02); put(g, P.flat(cy(2.5, .05, ink('#3f4448'))), 0, H / 2 - Y, -2.08); put(g, rg(2.75, 2.5, .15, P.CHR), 0, H / 2 - Y, 0); } }
+    for (const e of [-1, 1]) (J ? [33.7, 128.4, 223, 318] : [12.1, 107, 208]).forEach(Y => { const q = new T.Group; q.add(P.cross(1.7)); q.rotation.y = e * Math.PI / 2; put(g, q, e * W / 2, H / 2 - Y, -10.8); });
+    dev.add(g); k.part('case', g, { zoom: 12, az: .9, el: .2 }); }
+  /* print */
+  { const g = []; const A = []; for (let i = 0; i <= 60; i++) { const a = -Math.PI + .74 + i / 60 * (2 * Math.PI - 1.48); A.push([23.4 + Math.cos(a) * 29.4, 147.6 + Math.sin(a) * 29.4]); }
+    FL([[.4, 123.6], [4, 127.2], ...A.slice(1, -1), [4, 168], [.4, 171.6]], 1.1); }
+  F(flat(29, 68.5, '#33363a', 3.6), 69.9, 163, .01);
+  FL([[10.8, 145.6], [10.8, 146.6], [11.8, 147.4], [34.7, 147.4], [35.7, 146.6], [35.7, 145.6]], .3); FL([[10.8, 150.4], [10.8, 149.4], [11.8, 148.6], [34.7, 148.6], [35.7, 149.4], [35.7, 150.4]], .3); FL([[2.4, 194.6], [2.4, 196.4], [3.2, 197.2], [38, 197.2], [38.8, 196.4], [38.8, 194.6]], .3);
+  const L = (t, X, Y, h = 2.2, abs) => (abs ? G : F)(txt(t, h), X, Y, .16);
+  L('LOCK', 12.9, 14.3); L('MENU', 77.1, 14.3); L('WHITE', 23.4, 144.6); F(flat(9, 2.6, '#0d0e10'), 23.4, 151.2, .07); L('BLACK', 23.4, 151.2); L('MODE', 61, 141); L('AUTO', 77.1, 141); L('EXPOSURE', 69, 165.8); F(flat(9, 2.4, '#0d0e10'), 24.3, 195.2, .06); L('BLACK', 24.3, 195.1);
+  { const q = new T.Group, c = ink('#c8382e'), r = k.ring(1.3 * s, 1.02 * s, .05 * s, c); q.add(P.flat(r)); put(q, P.flat(bx(.9, .9, .06, ink('#0d0e10'))), 0, 1.1, 0); put(q, P.flat(bx(.28, 1.4, .08, c)), 0, .9, 0); F(q, 12.9, 3.2, .06); }
+  const cap = (c, X, Y, abs) => { const g = new T.Group, mt = new T.MeshPhysicalMaterial({ color: new T.Color(c).convertSRGBToLinear(), roughness: .5, reflectivity: .2, emissive: new T.Color(c).convertSRGBToLinear(), emissiveIntensity: .15 }); put(g, rb(7.8, 7.8, .1, .6, HOLE)); put(g, rb(7, 7, 2.7, .5, mt, .35)); (abs ? G : F)(g, X, Y); return g; };
+  const BLU = '#6a61e6', WHC = '#c2c6ba', X5 = [12.9, 28.8, 44.9, 61, 77.1];
+  const grp = (id, l, o) => { const g = new T.Group; dev.add(g); l.forEach(c => { g.add(c); }); return k.part(id, g, o); };
+  k.part('lock', cap(WHC, 12.9, 8.7), { zoom: 4 }); k.part('menu', cap(WHC, 77.1, 8.7), { zoom: 4 });
+  grp('blue', X5.map(x => cap(BLU, x, 22.7)), { zoom: 6 }); grp('white', X5.map(x => cap(WHC, x, 36.7)), { zoom: 6 }); k.part('mode', cap(BLU, 61, 133.9), { zoom: 4 }); k.part('auto', cap(WHC, 77.1, 133.9), { zoom: 4 });
+  F(P.flat(cy(1.8, .05, ink('#000'))), 65.8, 7.7, .02); F(rg(2, 1.75, .12, P.dark('#1e2023', .5)), 65.8, 7.7, 0);
+  /* USB-A socket, w x h */
+  const usbA = () => { const g = new T.Group, S = k.mat('#c9ccce', { metalness: .9, roughness: .3 }); g.add(rb(13.4, 6, .12, .4, HOLE)); put(g, P.fr(13.1, 5.7, .8, .35, .5, S), 0, 0, .05); put(g, bx(11.4, 1.8, .7, P.dark('#1b1c1f', .5)), 0, 1.2, .1); for (let i = 0; i < 4; i++) put(g, bx(1, .15, .75, P.GOLD), -3.5 + i * 2.33, .25, .1); return g; };
+  { const g = new T.Group; put(g, rb(14.9, 7.4, .1, .8, HOLE)); put(g, usbA()); F(g, 51.3, 7.9, .02); k.part('usbf', g, { zoom: 4 }); }
+  /* touch screen */
+  { const g = new T.Group; put(g, rb(85.3, 55.5, .5, .6, P.dark('#040506', .7, { reflectivity: 0 }), .1)); put(g, k.screen(74 * s, 49.4 * s, 1200, (d, W, h, st) => { d.save(); d.scale(W / 480, h / 320); RcpUI.draw(d, st && st.val ? st : RcpUI.init()); d.restore(); }), .2, -.15, .56); F(g, 43.5, 70.5); k.part('screen', g, { zoom: 7 }); }
+  /* encoders: tapered rubber knob with grooves, dark cap */
+  const enc = (X, Y, ring) => { const g = new T.Group; put(g, cy(8, .15, P.dark('#050506', .8, { reflectivity: .05 }))); if (ring) put(g, P.flat(k.ring(8.5 * s, 7.8 * s, .06 * s, ink(ring))), 0, 0, .12); put(g, cy(5.4, .9, KN)); put(g, cy(5.2, 11.6, KN, { top: 4.6, seg: 36 }), 0, 0, .8); for (let i = 0; i < 10; i++) { const a = i / 10 * 2 * Math.PI, r = bx(.75, .9, 9.6, KN); r.rotation.z = a; put(g, r, Math.cos(a) * 4.85, Math.sin(a) * 4.85, 5.8); } put(g, cy(4.6, 1.6, KT, { top: 4, seg: 36 }), 0, 0, 12.4); put(g, cy(4, 1.3, KT, { top: 2.6, seg: 36 }), 0, 0, 14); F(g, X, Y); return g; };
+  grp('enc', [10.8, 33.8, 56.3, 78.7].map(x => enc(x, 109.9)), { zoom: 7, el: .3 });
+  const R1 = '#c8302c', B1 = '#3f86dc'; grp('wb', [enc(10.8, 135, R1), enc(35.7, 135, B1)], { zoom: 5, el: .3 }); grp('bb', [enc(10.8, 159.8, R1), enc(35.7, 159.8, B1)], { zoom: 5, el: .3 });
+  const oled = (w, h, X, Y, px, dr) => { const g = new T.Group; put(g, rb(w, h, .25, 1, P.dark('#04050a', .7, { reflectivity: 0 }))); put(g, k.screen((w - 1.6) * s, (h - 1.4) * s, px, (d, W, H2, st) => { d.save(); d.scale(W / 128, W / 128); d.fillStyle = '#04050c'; d.fillRect(0, 0, 128, 128); dr(d, st && st.val ? st : RcpUI.init()); d.restore(); }), 0, 0, .3); F(g, X, Y); return g; };
+  const tt = (d, t, x, y, z, c, a = 'left') => { d.font = `600 ${z}px "Open Sans",sans-serif`; d.fillStyle = c; d.textAlign = a; d.textBaseline = 'alphabetic'; d.fillText(t, x, y); }, LB = '#b8c4ff';
+  k.part('edisp', oled(22.2, 11.1, 68.7, 154.8, 512, (d, S) => { if (S.off) return; [['iris', 'f ' + RcpUI.IRIS[S.val.iris]], ['m_gain', S.val.gm.toFixed(2) + ' dB'], ['shut', '1/50']].forEach(([a, b], i) => { const q = i == S.mode; if (q) { d.fillStyle = LB; d.fillRect(0, i * 20, 128, 20); } tt(d, a, 3, 16 + i * 20, 15.5, q ? '#04050c' : LB); tt(d, b, 125, 16 + i * 20, 15.5, q ? '#04050c' : LB, 'right'); }); }), { zoom: 4 });
+  k.part('mdisp', oled(21.9, 11.3, 40.3, 186.6, 512, (d, S) => { if (S.off) return; d.fillStyle = LB; d.fillRect(64, 3, 1, 56); tt(d, String(S.val.bm), 31, 34, 33, LB, 'center'); tt(d, 'M. BLACK', 31, 53, 12, LB, 'center'); tt(d, String(S.cam).padStart(2, '0'), 97, 34, 33, LB, 'center'); tt(d, 'CAM', 97, 53, 12, LB, 'center'); }), { zoom: 4 });
+  const knob = (X, Y, r, h, t) => { const g = new T.Group; put(g, cy(r - 1, .6, HOLE)); put(g, cy(r, h - 1.2, KN, { top: r - .9, seg: 56 }), 0, 0, .5); for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * Math.PI, q = bx(.7, 1.5, h - 4, KN); q.rotation.z = a; put(g, q, Math.cos(a) * (r - .45), Math.sin(a) * (r - .45), h / 2 - .4); } put(g, cy(r - .9, .9, t, { top: r - 1.5, seg: 56 }), 0, 0, h - .7); F(g, X, Y); return g; };
+  k.part('expo', knob(68.9, 184.6, 10.8, 18.3, k.mat('#c3c7c8', { roughness: .6, metalness: 0 })), { zoom: 5, el: .35 }); k.part('mblack', knob(13.5, 187.5, 7.8, 14.3, P.dark('#3f4247', .7, { reflectivity: .1 })), { zoom: 5, el: .35 });
+  /* three clear buttons in a frame */
+  { const f = new T.Group, S = new T.MeshPhysicalMaterial({ color: '#f4f8fa', roughness: .08, transparent: true, opacity: .42 }); put(f, rb(59.5, 15.3, 1.1, .8, P.dark('#0a0b0c', .7, { reflectivity: .05 }), .2)); F(f, 45, 210); const btn = (X, t) => { const g = new T.Group; put(g, rb(13, 13, .2, .6, HOLE), 0, 0, 1.1); put(g, rb(9.4, 9.4, 3.8, .5, k.mat('#f4f6f6', { roughness: .5, metalness: 0, emissive: '#c8ccd0', emissiveIntensity: .25 })), 0, 0, 1.1); put(g, rb(12.7, 12.7, 4.1, .9, S, .3), 0, 0, 1.2); if (t) put(g, txt(t, 1.35, { color: '#16181a' }), 0, 0, 5.4); return g; };
+    const pr = btn(0, 'PREVIEW'); F(pr, 44.9, 210); k.part('preview', pr, { zoom: 4 }); const g = new T.Group; for (const e of [-1, 1]) { const b = btn(0), t = P.flat(k.plate([[-1.4, 1.7], [-1.4, -1.7], [1.7, 0]].map(p => [p[0] * e * s, p[1] * s]).sort((a, b) => 0), .05 * s, ink('#101214'))); t.material.side = T.DoubleSide; put(b, t, 0, 0, 5.35); put(g, b, e * 22.2, 0, 0); } F(g, 44.9, 210); k.part('sel', g, { zoom: 5 }); }
+  /* connectors in the step on the rear, facing the top edge */
+  { const g = new T.Group; g.rotation.set(-Math.PI / 2, 0, Math.PI); put(dev, g, 0, H / 2 - step, 0); const z = -31.7, at = (o, X) => put(g, o, 45 - X, z, .05);
+    const dc = new T.Group; put(dc, cy(5.6, 1.8, P.CHR, { seg: 6 })); put(dc, rg(3.8, 2.9, 5.4, P.NI)); for (let i = 0; i < 4; i++) put(dc, rg(4, 3.6, .35, P.NI), 0, 0, 2.2 + i * .8); put(dc, cy(2.9, .2, HOLE), 0, 0, .4); put(dc, cy(1, 4.6, P.CHR, { top: .8 }), 0, 0, .3); at(dc, 8.2); 
+    const u = new T.Group; for (const x of [26.8, 35]) { const q = usbA(); q.rotation.z = Math.PI / 2; put(u, q, 45 - x, z, .05); } g.add(u);
+    const r = new T.Group, q = P.rj45(); q.rotation.z = Math.PI; r.add(q); const n = q.children.length, a = q.children[n - 1], b = q.children[n - 2], xx = a.position.x; a.position.x = b.position.x; b.position.x = xx; at(r, 48.7);
+    const jk = new T.Group; for (const x of [65.7, 78.1]) { const c = new T.Group; put(c, rg(3.4, 1.9, .9, P.dark('#17181b', .45, { reflectivity: .3 }))); put(c, cy(1.95, .1, HOLE)); put(c, rg(2.1, 1.8, .5, P.NI2 || P.NI)); put(jk, c, 45 - x, z, .05); } g.add(jk);
+    const o = (e, a = 0) => ({ zoom: 5, az: 0, el: 1.05, ...e }); k.part('dc', dc, { zoom: 5 }); k.part('usb', u, { zoom: 5 }); k.part('lan', r, { zoom: 5 }); k.part('jack', jk, { zoom: 5 });
+    const l = new T.Group; l.rotation.y = Math.PI; put(l, P.flat(rb(62, 15, .06, .5, ink('#d4d8da')))); const t = (s1, x, y, h) => put(l, P.text(s1, h, { color: '#2a2d30' }), x, y, .1); t('CY-RCP', -20, 3.5, 2.2); t('CE', 22, -2.6, 2.4); put(l, P.flat(rb(9, 9, .02, .1, ink('#34383b'))), -22, -4.2 + 1, .07); put(dev, l, 0, H / 2 - step + 11, -18.85); k.part('label', l, { zoom: 6, az: 0 }); }
+  if (J) {
+    /* iris joystick module, Y from the top of the whole panel */
+    G(line([[8, 250.6], [8, 249.6], [9, 248.8], [53, 248.8], [54, 249.6], [54, 250.6]], .35), 0, 0, 0); L('SCENE FILE', 31, 246, 2.3, 1); const XS = [9.7, 20.2, 30.7, 41.7, 52.2]; XS.forEach((x, i) => L(String(i + 1), x, 259.9, 1.9, 1)); grp('scene', XS.map(x => cap(BLU, x, 254.4, 1)), { zoom: 5 });
+    const tri = (X, Y, u) => { const t = P.flat(k.plate([[-1.5 * s, -1.2 * s], [1.5 * s, -1.2 * s], [0, 1.3 * s]], .05 * s, ink('#e8eaec'))); if (!u) t.rotation.z = Math.PI; G(t, X, Y, .05); };
+    for (const [id, X, Y, tx, n] of [['nd', 16.4, 269, 9.6, 'ND'], ['cc', 45, 269, 51.6, 'CC'], ['gain', 16.4, 293.9, 9.6, 'GAIN'], ['shut', 45, 293.9, 51.6, 'SHUTTER']]) { grp(id, [cap(WHC, X, Y, 1), cap(WHC, X, Y + 10.2, 1)], { zoom: 4.5 }); tri(tx, Y, 1); tri(tx, Y + 10.2, 0); L(n, n == 'SHUTTER' ? 50.5 : tx, Y + 15.6, 2, 1); }
+    k.part('jprev', cap('#8a9460', 45, 318.2, 1), { zoom: 4 }); L('PREVIEW', 45, 324.4, 2, 1); L('IRIS', 71.1, 322.5, 2.2, 1);
+    { const g = new T.Group; put(g, rb(15.5, 53.9, .25, 1.6, P.dark('#040506', .7, { reflectivity: 0 }))); put(g, k.screen(12.6 * s, 50.4 * s, 256, (d, W, h, st) => { d.save(); d.scale(W / 64, h / 256); RcpUI.jdraw(d, st && st.val ? st : RcpUI.init()); d.restore(); }), 0, 0, .3); G(g, 30.95, 293.5); k.part('jdisp', g, { zoom: 5 }); }
+    { const g = new T.Group; put(g, P.fr(25.6, 62, 1.2, 1.6, 4, P.dark('#1a1b1e', .6, { reflectivity: .12 }))); put(g, rb(23, 59.5, .1, 3, HOLE)); const n = 40, p = [], RR = 88; for (let i = 0; i <= n; i++) { const y = -28.5 + i / n * 57; p.push([y, Math.sqrt(RR * RR - y * y) - RR + 6]); } p.push([28.5, .1], [-28.5, .1]); const sh = pl(p.slice().reverse(), 14, P.dark('#1d1f22', .45, { reflectivity: .3 }), .2), q = new T.Group; put(q, sh, 0, 0, -7); q.rotation.set(Math.PI / 2, Math.PI / 2, 0); g.add(q); G(g, 71.1, 286.5); 
+      const v = new T.Group, h = new T.Group, lathe = (pts, mt) => { const o = k.mesh(new T.LatheGeometry(pts.map(([r, z]) => new T.Vector2(r * s, z * s)), 72), mt); mt.side = T.DoubleSide; o.rotation.x = Math.PI / 2; return o; }, B = P.dark('#101113', .5, { reflectivity: .18 }), B2 = P.dark('#0c0d0f', .6, { reflectivity: .2 });
+      v.rotation.x = -.087; h.add(lathe([[7, 4.5], [7, 13], [4.2, 13.2], [4.2, 15], [6, 15.4], [18, 26.2], [18, 26.6]], B)); h.add(lathe([[17.6, 35], [18.3, 35.4], [18.2, 53.6], [17, 55], [6.6, 55.2], [6.2, 54.4], [0, 54.4]], B)); for (let i = 0; i <= 26; i++) { const a = (-135 + i * 270 / 26 + 90) * Math.PI / 180, t = P.flat(bx(i % 13 ? 1.4 : 2.2, .3, .04, ink('#d8dbdd'))); t.rotation.z = a; put(h, t, Math.cos(a) * 9, Math.sin(a) * 9, 55.2); } v.add(h);
+      const r = new T.Group; put(r, cy(17.6, 8.6, B2, { seg: 72 }), 0, 0, 26.5); for (let i = 0; i < 72; i++) { const a = i / 72 * 2 * Math.PI, q2 = bx(.5, .75, 8, B2); q2.rotation.z = a; put(r, q2, Math.cos(a) * 17.7, Math.sin(a) * 17.7, 30.8); } v.add(r); const st = new T.Group; put(st, cy(5.4, 1.6, B2, { top: 5.1, seg: 48 }), 0, 0, 54.5); put(st, P.flat(bx(.4, 3, .04, ink('#d8dbdd'))), 0, 3, 56.15); v.add(st);
+      G(v, 71.1, 280); k.part('iris', h, { zoom: 6, el: .3 }); k.part('ring', r, { zoom: 6, el: .5 }); k.part('shaft', st, { zoom: 5, el: .1 }); }
+  } else if (m == 'f') {
+    /* mounting frame 355 x 94 mm with its cover, panel at the bottom (option A) */
+    const g = new T.Group, M = P.dark('#0f1012', .8, { reflectivity: .04 }), y0 = -H / 2 - 1; for (const e of [-1, 1]) put(g, bx(1.8, 312, 18, M), e * 46.1, y0 + 156, -9); for (const Y of [y0 + .2, y0 + 311]) put(g, bx(94, 1.6, 18, M), 0, Y, -9);
+    for (const [Y, c] of [[y0 - 10.7, 1], [y0 + 312 + 10.7, 1]]) { put(g, rb(94, 21.5, 2, 1, M, .2), 0, Y, -2); put(g, P.flat(cy(2.5, .05, ink('#6a7074'))), 0, Y, .02); } const c = new T.Group; put(c, rb(90, 90, 2, .6, M, .1)); put(g, c, 0, H / 2 + 45.1, -2); dev.add(g); k.part('frame', g, { zoom: 16 });
+  }
+  dev.rotation.x = -.95; P.finish(all); const bb = new T.Box3().setFromObject(dev); all.position.y -= bb.min.y;
+  document.fonts?.load('600 17px "Open Sans"').then(() => k.screens.forEach(f => f()));
+}

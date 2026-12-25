@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Intelligent Prompting Monitors User Guide (PDF)", "https://autoscript.tv/wp-content/uploads/2026/05/User-Guide-Intelligent-Prompting-Monitors-and-Accessories.pdf", "edition on the maker’s site since May 2026"]], "items": [
+{"id": "f1", "n": "The power light is off", "p": [22], "do": [["", "Check that the power supply is connected and switched on."]], "k": "dead led"},
+{"id": "f2", "n": "No picture", "p": [22], "do": [["", "Check the power supply and the signal cable, and check that the unit is on and in the right mode."], ["The display can't show this graphics mode", "Choose another one on the computer."], ["", "Look for bent pins in the plugs, and check the screen saver."]], "k": "black screen"},
+{"id": "f3", "n": "The picture is blurred or unstable", "p": [22], "do": [["", "Check that both ends of the signal cable are connected."], ["", "Use the native resolution at 60 Hz: 1280 x 1024 for 17 and 19 inch, 1024 x 768 for 15 inch."]], "k": "blurry fuzzy"},
+{"id": "f4", "n": "The picture has the wrong size or is not centred", "p": [22], "do": [["", "Set the picture position in the on-screen menu."], ["", "Check that the display supports the graphics mode."]]},
+{"id": "f5", "n": "Signal over-range", "msg": 1, "p": [22], "do": [["The display does not support this graphics mode", "Choose another mode on the computer."]], "k": "osd error"}]});

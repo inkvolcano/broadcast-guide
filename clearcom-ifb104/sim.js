@@ -1,0 +1,4 @@
+const SIM={ifb:{pn:'#2b3338',rows:[['Front',[['pwr','Power']]]],s:()=>({p:1,s1:1,s2:0,s3:0,s4:0}),on:s=>({pwr:s.p&&'g'}),
+ btn:s=>[['pwr','30 V power',s.p],...[1,2,3,4].map(n=>['s'+n,`IFB ${n}: ${s['s'+n]?'WET':'DRY'}`,s['s'+n]])],
+ act:{pwr:s=>(s.p^=1)?'The Power light is on. Outputs set to WET now carry power for the talent receiver.':'The Power light is off. Sound still goes through. Only receivers that need power from the line stop.',...Object.fromEntries([1,2,3,4].map(n=>['s'+n,s=>(s['s'+n]^=1)?`Output ${n} (J${n}03) is WET: `+(s.p?'it carries power for the receiver.':'it would carry power, but no power supply is connected.'):`Output ${n} (J${n}03) is DRY: sound only, for a receiver that needs no power.`]))},
+ go:{ok:[],nop:['pwr'],dry:['s1'],wet:['s2']},ok:'Power is connected. Output 1 is WET, the others are DRY.',src:'After pages 7, 9 and 12 of the manual (its page 12 is the circuit diagram).'}};

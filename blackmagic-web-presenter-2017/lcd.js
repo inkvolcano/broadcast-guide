@@ -1,0 +1,20 @@
+/* Screen of the Smart Panel on the Web Presenter. Layouts follow the pictures in the manual, pages 13, 14, 16 and 17. */
+window.WP_LCD=(c,W,H,L)=>{const u=W/320,h=H/u,F=(z,b=600)=>c.font=`${b} ${z*u}px Barlow,Arial,sans-serif`,R=(x,y,w,q,f)=>{c.fillStyle=f;c.fillRect(x*u,y*u,w*u,q*u)},T=(t,x,y,z,o={})=>{F(z,o.b);const q=c.measureText(t).width,m=(o.m||999)*u;if(q>m)F(z*m/q,o.b);c.textAlign=o.a||'left';c.textBaseline='middle';c.fillStyle=o.c||'#3c3f41';c.fillText(t,x*u,y*u)};
+ const blue='#1c6fb8',top=60;
+ if(L.home){
+  /* a plain shape stands for each picture: a person as in the manual for HDMI, a hill for SDI */
+  const pic=(s,a)=>{if(a<=0)return;c.save();c.globalAlpha=a;c.beginPath();c.rect(0,top*u,W,H-top*u);c.clip();if(!s)R(0,top,320,h-top,'#050505');else if(s=='HDMI'){R(0,top,320,h-top,'#747474');c.fillStyle='#cfd0d3';c.beginPath();c.ellipse(130*u,122*u,43*u,46*u,0,0,7);c.fill();c.fillRect(106*u,150*u,50*u,40*u);c.beginPath();c.moveTo(12*u,H);c.quadraticCurveTo(16*u,212*u,30*u,208*u);c.quadraticCurveTo(96*u,196*u,104*u,176*u);c.lineTo(158*u,176*u);c.quadraticCurveTo(166*u,196*u,226*u,208*u);c.quadraticCurveTo(240*u,212*u,243*u,H);c.fill()}else{R(0,top,320,h-top,'#8b9296');c.fillStyle='#d8dadb';c.beginPath();c.arc(68*u,104*u,18*u,0,7);c.fill();c.fillStyle='#4d5356';c.beginPath();c.moveTo(0,H);c.lineTo(0,205*u);c.lineTo(112*u,118*u);c.lineTo(176*u,184*u);c.lineTo(212*u,150*u);c.lineTo(320*u,226*u);c.lineTo(W,H);c.fill()}c.restore()};
+  R(0,top,320,h-top,'#050505');const f=L.fade;if(!f)pic(L.a?.src,1);else if(f.dip)f.t<.5?pic(f.from,1-2*f.t):pic(f.to,2*f.t-1);else{pic(f.from,1);pic(f.to,f.t)}
+  R(0,0,320,top,'#d6d7d8');for(const x of [75,244])R(x,0,1.6,top,'#b9bbbc');
+  [['Source',L.src,10,62],['Video Format',L.fmt,86,150],['USB','30 fps',254,60]].forEach(([a,b,x,m])=>{T(a,x,18,14,{b:500,c:'#8a8d8f',m});T(b,x,40,20.5,{b:500,m})});
+  R(255,68,52,h-76,'rgba(90,90,90,.72)');for(const x of [263,285]){const N=44,z=(h-94)/N;for(let i=0;i<N;i++){const v=1-i/N,on=v<=(L.lev||0);R(x,77+i*z,14,z-.9,v>.86?(on?'#d8322c':'#5a1717'):v>.72?(on?'#d6b02c':'#574c14'):(on?'#35cf46':'#17451c'))}}
+  return}
+ if(L.txt){R(0,0,320,h,'#33393b');c.strokeStyle='#8b9496';c.lineWidth=1.5*u;c.setLineDash([6*u,5*u]);c.strokeRect(12*u,12*u,296*u,(h-24)*u);c.setLineDash([]);T(L.t,160,h*.38,22,{a:'center',c:'#fff',m:270});T('Not shown in the manual',160,h*.56,16,{a:'center',b:500,c:'#d5dbdc',m:270});return}
+ /* a menu page: header, then room for four rows; longer pages scroll */
+ const hh=h/5;R(0,0,320,h,'#ececec');R(0,0,320,hh,'#d0d1d2');T(L.t,160,hh/2,19,{a:'center',c:'#3a3d3f'});T('›',306,hh/2-2,24,{a:'right',b:500,c:'#8d9092'});
+ c.strokeStyle='#6d7072';c.fillStyle='#6d7072';c.lineWidth=1.8*u;const B=(x,y,w,q)=>c.strokeRect(x*u,y*u,w*u,q*u),y0=hh/2;
+ if(L.ic=='v'){B(12,y0-8,18,16);B(30,y0-4,6,8);for(const y of [-3,2])R(16,y0+y,9,1.6,'#6d7072')}
+ if(L.ic=='t'){B(12,y0-9,26,18);c.beginPath();c.moveTo(14*u,(y0-7)*u);c.lineTo(36*u,(y0+7)*u);c.lineTo(36*u,(y0-7)*u);c.lineTo(14*u,(y0+7)*u);c.fill()}
+ if(L.ic=='a')[14,24,34].forEach((x,i)=>{R(x-.8,y0-11,1.6,22,'#6d7072');R(x-3.5,y0+[4,-6,2][i],7,4,'#6d7072')});
+ if(L.ic=='s'){c.beginPath();c.arc(24*u,y0*u,6.5*u,0,7);c.stroke();for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo((24+7*Math.cos(a))*u,(y0+7*Math.sin(a))*u);c.lineTo((24+11*Math.cos(a))*u,(y0+11*Math.sin(a))*u);c.lineWidth=3*u;c.stroke()}}
+ const n=L.rows.length,f=Math.max(0,Math.min(L.i-2,n-4));L.rows.slice(f,f+4).forEach((r,j)=>{const y=hh+hh*j,m=y+hh/2;if(r.h){R(0,y,320,hh,'#fafafa');T(r.h,160,m,18,{a:'center',b:500,c:'#a9acae'})}else{const on=L.list&&j+f==L.i;T(r.n,18,m,18,{b:500,m:180,c:on?blue:undefined});if(r.on){c.strokeStyle=blue;c.lineWidth=2.6*u;c.beginPath();c.moveTo(282*u,m*u);c.lineTo(289*u,(m+6)*u);c.lineTo(303*u,(m-8)*u);c.stroke()}if(r.v)T(r.v,304,m,18,{a:'right',b:500,c:blue,m:110});if(r.re){c.strokeStyle='#9a9d9f';c.lineWidth=2.2*u;c.beginPath();c.arc(293*u,m*u,8.5*u,-2.6,2.5);c.stroke();c.fillStyle='#9a9d9f';c.beginPath();c.moveTo(281*u,(m-10)*u);c.lineTo(290*u,(m-3)*u);c.lineTo(281*u,(m)*u);c.fill()}}R(0,y+hh-.8,320,.8,'#cfd1d2')})};

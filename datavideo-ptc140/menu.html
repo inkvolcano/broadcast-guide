@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PTC-140 practice remote</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ptz-shared/sim.css"><link rel="stylesheet" href="remote.css"></head><body><div id="w">
+<div><div id="tv"><canvas id="cv" width="1280" height="720" role="img" aria-label="Practice picture of the camera"></canvas><div id="osd" hidden></div></div>
+<p id="st"></p><div id="say" aria-live="polite"></div><div id="keys" role="group" aria-label="Examples"></div></div>
+<div id="rb"><svg id="rc" viewBox="0 0 10 10" role="group" aria-label="Remote control"></svg></div>
+</div><script src="../ptz-shared/art.js"></script><script src="menus.js"></script><script src="remote.js"></script><script>
+PTCREMOTE({ p: { keys: 16, sp: 17, foc: 18, pre: 16, dir: 19, menu: 19, closed: 110, blc: 19, f: 19 }, fmt: ['Video Format', 'Video Format'], blc: ['Exposure', 'BLC'], foc: ['Focus', 'Focus Mode'], fliph: ['Image', 'Flip-H'], lang: ['Language', 'Language'], langs: ['English', 'Simplified Chinese'], ip: 'User name, password and network address go back to those of a new camera: admin, admin and 192.168.5.163.',
+  codes: { '##0': '1080P60', '##1': '1080P50', '##2': '1080I60', '##3': '1080I50', '##4': '720P60', '##5': '720P50', '##6': '1080P30', '##7': '1080P25' } });</script>
+<script src="../webui-shared/webui.js"></script><script src="web.js"></script><script src="../ptz-shared/sim.js"></script><script>WEBUI.mount({host:document.getElementById("w"),main:"Remote control and camera menu",specs:PTZWEB,post})</script></body></html>

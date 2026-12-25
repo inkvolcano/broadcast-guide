@@ -1,0 +1,48 @@
+/* Draws the 96 x 64 display of the Zoom F3 pixel by pixel, from the pixels of the manual's own pictures (pix.js). vm = what to show. */
+const F3_BIT = {}; for (const k in F3_PIX.scr) { const s = atob(F3_PIX.scr[k]); F3_BIT[k] = Uint8Array.from(s, q => q.charCodeAt(0)); }
+const F3_P = (k, x, y) => F3_BIT[k][y * 12 + (x >> 3)] >> (x & 7) & 1;
+/* clock figures, 7 dots high. 8 and 9 are in no picture and follow the others */
+const F3_CLK = { 0: '.####. ##..## ##.### ###### ###.## ##..## .####.', 1: '..##.. .###.. ...##. ...##. ...##. ...##. ..####', 2: '.####. ##...# ##...# ....## ..##.. ##.... ######', 3: '.##### ...... ..##.. .#...# ....## ##..## .####.', 4: '...##. ..###. .#.##. #..##. ###### ...##. ...##.', 5: '.##### .##... .##### .....# .....# .##..# ..####', 6: '..###. .##... ##.... #####. ##..## ##..## .####.', 7: '###### ....## ....## ...##. ...##. ..##.. ..##..', 8: '.####. ##..## ##..## .####. ##..## ##..## .####.', 9: '.####. ##..## ##..## .##### ....## ...##. .###..' };
+/* small capitals and figures, 5 dots high, as in BACK, MIC and X 32 */
+const F3_SM = { 0: '### #.# #.# #.# ###', 1: '.#. ##. .#. .#. ###', 2: '### ..# ### #.. ###', 3: '### ..# .## ..# ###', 4: '#.# #.# ### ..# ..#', 5: '### #.. ### ..# ###', 6: '### #.. ### #.# ###', 7: '### ..# ..# ..# ..#', 8: '### #.# ### #.# ###', 9: '### #.# ### ..# ###', ':': '. # . # .', '-': '... ... ### ... ...', X: '#...# .#.#. ..#.. .#.#. #...#', L: '#.. #.. #.. #.. ###', I: '### .#. .#. .#. ###', N: '#..# ##.# #.## #..# #..#', E: '### #.. ### #.. ###' };
+const F3_DRAW = (c, W, H, vm) => {
+  const B = new Uint8Array(96 * 64), px = (x, y, v) => { if (x >= 0 && x < 96 && y >= 0 && y < 64) B[y * 96 + x] = v; };
+  const box = (x, y, w, h, v = 1) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(x + i, y + j, v); };
+  const blit = (k, x, y, w, h, X = x, Y = y) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(X + i, Y + j, F3_P(k, x + i, y + j)); };
+  const T = (s, x, y, v = 1, lim = 96) => { for (const ch of s) { const g = F3_PIX.font[ch] || F3_PIX.font[' ']; for (let j = 0; j < 13; j++) for (let i = 0; i < 6; i++) if (g[j] >> i & 1 && x + i < lim) px(x + i, y + j, v); x += 6; } };
+  const pat = (p, x, y, v) => { p.split(' ').forEach((r, j) => [...r].forEach((q, i) => q == '#' && px(x + i, y + j, v))); return p.indexOf(' '); };
+  const clk = (s, x, y, v) => { for (const ch of s) { if (ch == ':') { for (const j of [2, 5]) box(x, y + j - 1 + (j == 5 ? 0 : 0), 2, 1, v), box(x, y + j, 2, 1, v); x += 3; } else if (F3_CLK[ch]) { pat(F3_CLK[ch], x, y, v); x += 7; } else { box(x + 1, y + 3, 4, 1, v); x += 7; } } };
+  const sm = (s, x, y, v) => { for (const ch of s) { if (ch == ' ') { x += 2; continue; } x += pat(F3_SM[ch] || '.', x, y, v) + 1; } return x; }, smw = s => [...s].reduce((a, ch) => a + (ch == ' ' ? 2 : (F3_SM[ch] || '. ').indexOf(' ') + 1), 0);
+  const FT = { BACK: ['menu', 0], up: ['menu', 24], dn: ['menu', 48], ENTER: ['menu', 72], ok: ['ok', 72], lt: ['kb', 24], rt: ['kb', 48] };
+  const foot = a => { box(0, 56, 96, 8); for (let i = 0; i < 4; i++) { const q = FT[a[i]]; if (q) blit(q[0], q[1], 57, 23, 6, i * 24, 57); if (a[i] == 'PAUSE') blit('test', 72, 57, 20, 6, 72, 57); if (i) box(i * 24 - 1, 57, 1, 7, 0); } box(0, 56, 96, 1, 0); box(0, 57, 96, 1); };
+  const battery = () => blit('menu', 78, 1, 18, 7, 78, 1), title = s => { box(0, 0, 96, 14); T(s, Math.max(0, (80 - 6 * s.length) >> 1), 1, 0, 80); battery(); };
+  const top = (st, s, small) => { box(0, 0, 96, 9); battery(); const y = 1; if (st == 'stop') box(1, y, 7, 7, 0); if (st == 'rec') pat('..###.. .#####. ####### ####### ####### .#####. ..###..', 1, y, 0); if (st == 'play') pat('##..... ####... ######. ####### ######. ####... ##.....', 1, y, 0); if (st == 'pause') { box(1, y, 2, 7, 0); box(5, y, 2, 7, 0); } if (small) { box(9, 0, 70, 9); sm(s, 10, 2, 0); sm(small, 42, 3, 0); } else clk(s, 9, y, 0); };
+  const panel = i => { const x0 = i ? 51 : 1, x1 = i ? 94 : 46; return [x0, x1]; };
+  const home = v => {
+    const src = v.aif ? 'aif' + v.aif[0] : 'home', cy = [30, 31, 32, 33, 34].find(y => F3_P(src, 13, y)); blit(src, 0, 0, 96, 64); if (v.lr) { blit('home2', 2, 11, 5, 5, 1, 10); blit('home2', 51, 11, 5, 5, 51, 10); }
+    if (v.aif) { box(0, 58, 96, 6); } else top(v.st, v.cnt, v.tc);
+    for (const i of [0, 1]) { const [x0, x1] = panel(i), m = v.mag[i];
+      if (!v.on[i]) { for (let y = 10; y < 56; y++) for (let x = x0; x <= x1; x++) if (!(x < x0 + 5 && y < 15)) px(x, y, (x + y) & 1); }
+      else if (m != 32) { for (let x = x0; x <= x1; x++) { let a = cy, b = cy; while (a > 11 && F3_P(src, x, a - 1)) a--; while (b < 54 && F3_P(src, x, b + 1)) b++; if (b - a > 42) continue; for (let y = a; y <= b; y++) px(x, y, 0); const f = m / 32, u = Math.min(21, Math.round((cy - a) * f)), d = Math.min(21, Math.round((b - cy) * f)); for (let y = cy - u; y <= cy + d; y++) px(x, y, 1); } }
+      const X = i ? 49 : 1, W2 = i ? 47 : 47; if (v.adj == i) { box(X, 48, W2, 16); const s = 'X ' + m; sm(s, X + ((W2 - smw(s) - 2) >> 1), 50, 0); for (const [q, p] of [[0, 0], [1, 24]]) { box(X + p, 57, 22, 6, 0); box(X + p + 7, 59, 8, 2); if (q) box(X + p + 10, 57, 2, 6); } }
+      else { box(X, 56, W2, 8); box(X + 25, 57, 1, 7, 0); if (!v.aif) box(X - 1, 56, W2 + 1, 1, 1); sm('X ' + m, X + 4 - (m > 99 ? 2 : 0), 58, 0); if (v.src[i][0] == 'M') blit('home', 31, 58, 13, 5, X + 30, 58); else sm('LINE', X + 28, 58, 0); } }
+    box(47, 9, 1, 55, 0); };
+  const R = { black: () => { },
+    list(v) { title(v.title); const n = v.n ?? v.rows.length, sb = n > 3; v.rows.forEach((r, i) => { const y = 15 + 13 * i, s = i == v.sel; if (s) box(0, y, sb ? 91 : 96, 14); if (r.c) blit2(y, s); T(r.n, v.choice ? 12 : 0, y + 1, s ? 0 : 1, sb ? 91 : 96); }); if (sb) { box(93, 15, 1, 41); box(95, 15, 1, 41); const h = Math.max(5, Math.round(41 * 3 / n)); box(93, 15 + Math.round((41 - h) * v.off / (n - 3)), 3, h); } foot(v.foot); if (v.est) T(v.est, 6, 43, 1); },
+    num(v) { title(v.title); box(20, 25 - (v.tone != null ? 4 : 0), 55, 13); const y = 25 - (v.tone != null ? 4 : 0); for (const [x, q] of [[20, 0], [74, 0]]) { px(x, y, q); px(x, y + 12, q); } for (const [j, w] of [[3, 1], [4, 3], [5, 5]]) box(69 - (w >> 1), y + j - 1, w, 1, 0); for (const [j, w] of [[7, 5], [8, 3], [9, 1]]) box(69 - (w >> 1), y + j, w, 1, 0); T(v.v, 20 + ((46 - v.v.length * 6) >> 1), y, 0); if (v.tone != null) blit(v.tone ? 'toneoff' : 'tone', 0, 42, 96, 12); foot(v.foot); },
+    text(v) { blit('kb', 0, 0, 96, 57); box(0, 0, 96, 18, 0); const s = v.s.slice(-14); T(s, 2, 3); box(2 + s.length * 6 + 3, 3, 1, 12); const [x, y, w] = F3_KEY(v.sel); box(62, 46, 33, 9, 0); blit('kb', 66, 47, 26, 7); cor(x, y, w); foot(['BACK', 'lt', 'rt', 'ok']); },
+    date(v) { title('Set Date/Time'); blit('date', 0, 15, 96, 12); box(0, 28, 96, 28, 0); const p = [[6, 31, 28], [48, 31, 14], [76, 31, 14], [18, 44, 14], [45, 44, 14], [68, 41, 15]]; v.f.forEach((q, i) => { const s = i ? String(q).padStart(2, '0') : String(q), [x, y, w] = p[i], on = v.ed && v.cur == i; if (on) { box(x - 3, y - 2, w + 5, 11); for (const X of [x - 3, x + w + 1]) for (const Y of [y - 2, y + 8]) px(X, Y, 0); } clk(s, x, y, on ? 0 : 1); }); for (const x of [38, 66]) pat('....# ...## ..##. .##..', x, 33, 1); clk(':', 36, 44, 1); blit('date', 68, 41, 17, 11); if (!v.ed) { const [x, y, w] = p[v.cur]; if (v.cur == 5) cor(x, y, 17, 11); else cor(x, y - 1, w - 1, 9); } foot(['BACK', ...(v.ed ? ['up', 'dn', 'ENTER'] : ['lt', 'rt', 'ok'])]); },
+    play(v) { blit('play', 0, 0, 96, 64); top(v.st, v.cnt); box(1, 10, 20, 7, 0); if (v.lr) { sm('L', 2, 11, 1); pat('..# .#. .#. #.. #..', 6, 11, 1); pat('##. #.# ##. #.# #.#', 10, 11, 1); } else sm2(v.fmt);  },
+    info(v) { title(v.title); v.lines.forEach(([s, x, y]) => T(s, x, y)); if (v.bar) { box(93, 15, 1, 41); box(95, 15, 1, 41); box(93, 15 + v.bar[0], 3, v.bar[1]); } foot(v.foot); },
+    pic(v) { blit(v.k, 0, 0, 96, 64); },
+    home };
+  const blit2 = (y, s) => { for (let j = 0; j < 14; j++) for (let i = 0; i < 12; i++) if (!F3_P('ok', i, 28 + j)) px(i, y + j, s ? 0 : 1); };
+  const cor = (x, y, w, h = 7) => { const x0 = x - 3, x1 = x + w + 2, y0 = y - 1, y1 = y + h; for (const [X, d] of [[x0, 1], [x1, -1]]) { for (const Y of [y0, y1]) { px(X, Y, 1); px(X + d, Y, 1); } px(X, y0 + 1, 1); px(X, y1 - 1, 1); } };
+  const sm2 = f => { let x = sm(f[0], 2, 11, 1); if (f[1]) { pat('..# .#. .#. #.. #..', x, 11, 1); sm(f[2], x + 4, 11, 1); } };
+  R[vm.t](vm);
+  if (vm.msg) { const l = vm.msg; if (vm.vol != null) { blit('msg', 0, 8, 96, 50); box(2, 18, 92, 38, 0); blit('vol', 20, 21, 17, 14); T('VOLUME', 44, 20); const s = String(vm.vol); T(s, 48 - s.length * 3, 36); } else { blit('msg', 0, 8, 96, 50); box(2, 18, 92, 38, 0); l.forEach((s, i) => T(s, Math.round(48 - s.length * 3), (l.length == 1 ? 28 : l.length == 2 ? [21, 36][i] : 17 + 13 * i))); } if (vm.cancel) blit('search', 1, 52, 94, 6, 1, 52); }
+  const dark = vm.t == 'black', bg = dark || vm.dim ? '#8b968f' : '#dfe8f5', fg = dark ? bg : '#1b2130', q = W / 96; c.fillStyle = bg; c.fillRect(0, 0, W, H); c.fillStyle = fg; for (let y = 0; y < 64; y++) for (let x = 0; x < 96; x++) if (B[y * 96 + x]) { let n = 1; while (x + n < 96 && B[y * 96 + x + n]) n++; c.fillRect(x * q, y * q, n * q + .3, q + .3); x += n - 1; }
+};
+const F3_CH = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ_- ', 'abc', 'Del', '\u2190', '\u2192', 'Enter'];
+const F3_KEY = i => i < 28 ? [5 + 9 * (i % 10), [20, 29, 38][Math.floor(i / 10)], 5] : [[86, 38, 5], [5, 47, 16], [27, 47, 15], [47, 47, 5], [56, 47, 5], [66, 47, 26]][i - 28];
+const F3_REST = () => ({ t: 'home', st: 'stop', cnt: '05:36:02', mag: [32, 32], src: ['MIC', 'MIC'], on: [1, 1] });

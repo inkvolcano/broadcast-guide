@@ -1,0 +1,53 @@
+/* Evertz VUE-CUBE. Page numbers: see data.js. */
+{
+const c=(id,n,label,g,what,p,o={})=>({id,n,label,g,what,p,...o}),m=(n,what,p,go,opts)=>({n,what,p:[].concat(p),go,...(opts?{opts:[].concat(opts).join(', ')}:{})}),t=(n,say,p,cs,go,...steps)=>({n,say,p,c:cs,...(go?{go}:{}),steps}),CT=Object.keys(VC.W);
+Guide({title:'VUE-CUBE',maker:'Evertz',example:'control a router from a touch screen',
+intro:'The VUE-CUBE is a small computer for one screen. It shows IP video streams and puts touch controls on top, for routers, multiviewers and master control. Click a part, or practice below with the setup menu and the VUE screens.',
+manual:{url:VC.U(1).split('#')[0],name:'VUE-CUBE Compact Hardware Platform with VUE Visualization and Control manual, revision 1.0',date:'March 2015',note:'The number is the page of the PDF, 10 higher than the printed one. The manual is on evertz.com.',page:VC.U,label:VC.L},
+dist:18,center:[0,0,0],floor:-2.36,views:{ang:{n:'At an angle',az:-28,el:18,d:18},front:{n:'Front',az:0,el:6,d:15},f1:{n:'Front connectors',az:-8,el:8,d:7,t:[-2.2,-.6,4]},rear:{n:'Back',az:180,el:6,d:15},r1:{n:'Back connectors',az:180,el:8,d:10,t:[0,-.4,-4]},top:{n:'Top',az:0,el:70,d:17}},
+groups:[{id:'v',n:'Video and network'},{id:'k',n:'Control and sound'},{id:'h',n:'Power and case'}],
+controls:[
+c('lan','Video network','RJ45','v','The video streams come in here. In the setup menu this port is eth0.',[14,15,23],{spec:[['Speed','1 Gb/s'],['Video','one JPEG 2000 or two H.264 streams'],['Transport','TS over UDP, RTP/UDP or TCP']],try:[['Set its address','shell:net']]}),
+c('usbr','USB ports at the back','SS USB','v','Connect the USB to Ethernet adapter that comes with the VUE-CUBE here. It becomes the control network, eth1.',[14,15],{use:'The photo marks both ports together. The text says that the port with the blue box is for the adapter.',try:[['Set the address of eth1','shell:net']]}),
+c('hdmi','HDMI output','HDMI','v','For the screen, up to 1920 × 1200.',[11,14,15],{use:'Also carries the sound, up to 5.1.'}),
+c('dp','DisplayPort output',null,'v','The other output for the screen. The device has one picture output: use HDMI or this one.',[14,15]),
+c('usbf','USB ports at the front','SS USB','k','Two USB 3 ports, for example for a USB stick to save the logs.',[13,15,33],{try:[['Save the logs','shell:dbg']]}),
+c('phones','Headphones','SPDIF','k','Analog sound for headphones, 3.5 mm (1/8 inch). The label also says SPDIF for digital sound.',[13,15]),
+c('dc','Power input',null,'h','19 V DC, 7.1 A, from the mains adapter for 100 to 240 V.',[14,16]),
+c('vent','Air openings',null,'h','Two openings at the back, above and below the connectors. Keep them free.',14),
+c('lock','Lock slot',null,'h','The photo shows a slot with a padlock sign. The manual does not explain it.',14),
+c('logo','Front with VUE sign','VUE','h','The manual does not explain any light or button at the front.',13),
+c('case','Case','VUE-CUBE','h','You can fix it to a screen or a wall with a VESA mount.',16,{spec:[['Size','62 × 111.4 × 114.4 mm'],['VESA mount','75 × 75 mm and 100 × 100 mm']]})],
+menus:{title:'Setup menu and VUE screens',intro:'Ctrl + Shift + F12 opens the setup menu on the device. The other tabs show VUE, the program for the operator.',frame:'menu.html',tabs:[
+{n:'Setup menu',p:17,items:[
+m('System','Name, date, time, password, restart.',18,'shell:sys',['Host Name','Date','Time','Time Zone','NTP Servers','Password','Upgrade','Reboot','Shutdown']),
+m('Network','Addresses of eth0 (video) and eth1 (control).',[23,24,25,26,27],'shell:net',['IP Address','Netmask','Broadcast','Gateway','Multicast Interface','Create Bond','Delete Bond','Save and Apply']),
+m('Debug','Tools to find a fault.',[28,29,30,31,32,33,34,35],'shell:dbg',['Interface Status','Open Ports','Network Bandwidth','Network Traffic','Ping','Telnet','View Logs','Save Logs','View Processes','Search Processes','Terminate Process']),
+m('Version','Versions of the software.',36,'shell:ver'),m('Logout','Leaves the setup menu.',36,'shell:main')]},
+{n:'Modes and keys',p:41,items:[m('Operations Mode','You work with the widgets.',41,'ui:op'),m('Layout Edit Mode','You add, move and delete widgets.',42,'ui:edit'),m('Widget Edit Mode','You change the settings of one widget.',[43,51,52,53],'ui:widget'),m('Keyboard shortcuts','All keys on one page.',48,'keys')]},
+{n:'Sidebar',p:54,items:[m('General','Load and save layouts, set the layout keys.',[54,55],'ui:general',['Load Layout','Save Layout','Layout Hotkeys','About VUE & Licensing']),m('Widgets','The drawer with all widgets.',[47,57],'ui:widgets'),m('Sources','Video sources, also from an IP address.',56,'ui:sources',['Create Sources by Address','Add a New Source','Clone an Existing Source']),m('Systems','The devices that VUE controls.',[69,71],'ui:systems',Object.keys(VC.Y))]},
+...CT.map((k,i)=>({n:k.replace('Router Control, Multiviewing, Infrastructure','Router and multiviewer widgets').replace('Audio/Video','Video widgets').replace('Graphical Elements','Clocks and texts').replace('Master Control and Branding','Master control widgets').replace('Mediator','Mediator widgets'),p:[57,63,67,58,64][i],items:VC.W[k].map(w=>m(w[0],w[2],w[1],'list:'+w[0]))}))]},
+tasks:[
+t('Set the IP address for the video streams','network, ip address, eth0, netmask',[17,23,24],['lan'],'shell:net','Press Ctrl + Shift + F12 and log in. The manual gives the login on p. 17.','Open Network and set the address, netmask, broadcast and gateway of eth0.','Choose Save and Apply. Evertz advises not to use DHCP.'),
+t('Set the IP address for control','eth1, control network, usb adapter',[14,25,26,27],['usbr'],'shell:net','Connect the USB to Ethernet adapter at the back.','Open Network and set the values of eth1.','Choose Save and Apply.'),
+t('Show an IP stream on the screen','multicast, video, h.264, jpeg 2000',56,['lan'],'ui:sources','Press Ctrl + E and open Sources.','Choose Create Sources by Address. Choose the type and enter the address and port.','Choose Interrogate, then Create Sources.','Drag the new source to the screen.'),
+t('Control a router from the screen','routing, panel, x-y, magnum',[57,71,72],['usbr'],'ui:systems','Press Ctrl + E and open Systems. Choose Add a New System and Router Control.','Enter a name, the address and the port, and choose Save.','Wait for the green Connected icon.','Add a Router Control widget and choose this system in its settings.'),
+t('Control a multiviewer','mvp, layout, display',[57,73],['hdmi'],'ui:systems','Open Systems and add MVP Control.','Enter a name and the address. The normal port is 9680.','Add a Multiviewer widget.'),
+t('Control master control','emc, qmc, qlink, program preview',[59,74],['usbr'],'ui:systems','Open Systems and add Master Control (QLink).','Enter the address of EMC channel 0 and the QLink ID.','Add the widgets for master control. You need the +MC license.'),
+t('Add a widget','drawer, button, layout edit mode',47,['usbf'],'ui:widgets','Press Ctrl + E.','Open Widgets.','Drag a widget to the screen.'),
+t('Change how a widget looks','font, colour, rows, columns',[45,51],['usbf'],'ui:widget','Press Ctrl + E.','Tap the widget and then the tool icon at the bottom of the wheel. Or double-click the widget.','Change the values in Appearance.'),
+t('Save the layout','store, layout, file',54,['usbf'],'ui:general','Press Ctrl + S.','Enter a name and choose Save.'),
+t('Change layouts with one key','hotkey, switch, recall',55,['usbf'],'ui:general','Press Ctrl + E, open General and choose Layout Hotkeys.','Choose a place and then a layout.','In Operations Mode, press Ctrl + F1 to F12.'),
+t('Put widgets in a neat grid','align, tile, grid',[79,80,81],['usbf'],null,'Press Ctrl + E and select the widgets. Hold Shift to select more.','Press Ctrl + G and choose the size of the grid.','Choose Apply.'),
+t('Lock the screen','block touch, screen lock',68,['usbf'],'list:Screen Lock','Add a Screen Lock widget to the layout.','Tap it to lock the screen. The same widget unlocks it.'),
+t('Set the clock','time, date, time zone, ntp',[19,20],['lan'],'shell:sys','Open System in the setup menu.','Set Time Zone, Date and Time.','For automatic time, open NTP Servers and add a server.'),
+t('Find out why no video arrives','no signal, network test, ping, link',[28,30,31],['lan'],'shell:dbg','Open Debug and then Interface Status. Check if eth0 is connected.','Look at Network Bandwidth or Network Traffic: do the streams arrive?','Use Ping to test an address.'),
+t('Save the logs for support','export, log files, usb stick',33,['usbf'],'shell:dbg','Open Debug and choose Save Logs.','Enter the password and connect a USB stick.'),
+t('Update the software','firmware, upgrade, efp',[37,38],['lan'],null,'Enter the address of the VUE-CUBE in a web browser.','Open the tab Upgrade.','Choose Browse and then the file vue-cube-rootfs with the ending .efp.','Choose Install. When it is done, choose Reboot.'),
+t('Restart the device','reboot, shut down, power off',[21,22],['dc'],'shell:sys','Open System in the setup menu.','Choose Reboot or Shutdown and enter the password.'),
+t('Mount it behind a screen','vesa, wall, bracket',16,['case'],null,'Use a VESA mount of 75 × 75 mm or 100 × 100 mm.')],
+gaps:['The sides and the underside, and where the VESA plate goes. The manual has no photo of them.','The power button. The manual does not show one.','The lights of the network ports.','How the USB to Ethernet adapter looks.','The dialogs for Ping, Upgrade, Multicast Interface, Create Bond and Delete Bond, and the one for a new NTP server.','The Settings tab of most widgets, and how each widget looks on the screen.','The web page, apart from the update. Only a small photo of it is in the manual.'],
+unsure:['The photo at the back marks both USB ports with a blue box. The text speaks of one port with a blue box.','The specification on p. 15 says HDMI or DisplayPort for one output, but p. 11 only says HDMI.','The picture of the Sources sidebar on p. 56 shows eight SDI inputs. The VUE-CUBE has none. The picture is probably from another VUE product.','The text on p. 45 says that the left icon goes to Layout Edit Mode, also when you are already there. The heading above it says Operations Mode.','The main menu writes Version, the text on p. 36 calls it About.','The colors and the texture of the case are taken from two dark photos.'],
+modelNote:'The front and the back follow the photos on p. 13 and 14. The sides are plain, because no photo shows them.',
+build:VCModel});
+}

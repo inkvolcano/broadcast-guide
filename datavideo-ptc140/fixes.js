@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["PTC-140 Instruction Manual (Datavideo)", "http://resource.datavideo.com/Instruction_Manuals/PTC-140_E7_A5_EN.pdf", "E7, January 2021"]], "items": [
+{"id": "f1", "n": "There is no picture from the camera", "p": [110], "do": [["There is no power", "Check that the power LED is on."], ["The camera is off", "Turn it on."], ["The video cable is loose", "Check it."]], "k": "no video, black screen"},
+{"id": "f2", "n": "The picture shakes while zooming", "p": [110], "do": [["The camera is not fixed well", "Check the mount."], ["A machine nearby makes it vibrate", "Move the camera or the machine."]], "k": "jitter, vibration"},
+{"id": "f3", "n": "The remote control does not work", "p": [110], "do": [["The remote is set to another camera", "Set the camera to CAM1 and try again."], ["The battery is empty", "Replace it."], ["The menu is open", "Close it."]], "k": "IR remote"},
+{"id": "f4", "n": "Control over the serial port does not work", "p": [110], "do": [["The cable is not the right one", "Use the cable from Datavideo."], ["The baud rate or address is wrong", "Check both."]], "k": "RS-232, RS-422, VISCA"},
+{"id": "f5", "n": "You cannot open the web page of the camera", "p": [110], "do": [["There is no network connection", "Check the cable."], ["The IP address is wrong", "Check the network settings."]], "k": "login, browser"},
+{"id": "f6", "n": "The preview in the browser stands still or lags", "p": [111], "do": [["The page was idle for a while", "Click Configuration and then Preview, or press Ctrl+F5."], ["You use Internet Explorer", "Use Chrome, which has the shortest delay."]], "k": "web page, latency"},
+{"id": "f7", "n": "There is no preview in the browser", "p": [42], "do": [["The stream is set to H.265", "Choose H.264."]], "k": "web page, black"},
+{"id": "f8", "n": "The SRT stream to vMix does not start", "p": [111], "do": [["Both sides are in the same mode", "Set one side to Caller and the other to Listener."]], "k": "streaming, SRT"}]});

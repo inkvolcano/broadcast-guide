@@ -1,0 +1,15 @@
+/* RED DSMC2 GEMINI: the settings of this camera for ../red-shared/dsmc2menus.js, dsmc2controls.js, dsmc2device.js and dsmc2body.js.
+   Pages: PDF pages of guide 955-0169 v7.4 Rev. A, 2021. map and fix turn the pages of the DRAGON guide into those of this guide, ipp holds the image menu pages.
+   formats: resolution, shape, width, height. */
+window.DSC={cam:'GEMINI',name:'GEMINI 5K',map:'9:0 50:-1 51:-2 75:0 76:-1 77:0 78:2 111:1 113:0 122:1 148:2 190:0 195:1',fix:{75:[73],76:[76],77:[77],78:[80],108:[110],109:[110,111],110:[111],122:[122,123],147:[148,149],187:[189],189:[189]},ipp:{57:[69],58:[72],59:[73,74],60:[73,74],61:[75],62:[76],63:[77,78,79],64:[79,80],65:[80]},sens:[77],cal:[147,149],small:'5K S35',badge:'DSMC2',dTop:195,
+ tasks:[{n:'Film in the dark with less noise',say:'low light, dark scene, noise, dual sensitivity, weinig licht, donker, ruis',steps:['Open Image, ISO.','Set Sensor Sensitivity to Low Light. The ISO goes to 3200, and LL shows beside it.','Go back to Standard for normal light.'],c:['sensor'],go:'sens',p:[77]}],
+ url:'https://docs.reddigitalcinema.com/955-0169_v7.4/955-0169_V7.4-DSMC2-GEMINI-Operation-Guide.pdf',doc:'955-0169, v7.4, Rev. A, 2021',
+ intro:"Compact modular cinema camera with the GEMINI 5K S35 sensor that records RAW and has two sensitivities: Standard and Low Light.",
+ olpfs:[['Standard','790-0513'],['Skin Tone-Highlight','790-0511'],['Low Light Optimized','790-0512'],['H2O','790-0547']],
+ sensorSpec:[['Type','GEMINI, 15.4 megapixel dual sensitivity CMOS'],['Pixels','5120 x 3000'],['Size','30.72 x 18.00 mm'],['Dynamic range','16.5+ stops in both sensitivities']],sensor:[30.72,18],
+ ana:()=>['1.3x','2x'],anaAll:['Off','1.3x','2x'],
+ gaps:["The guide does not picture the list of formats, so the name 5K Full Height is the one of the table on page 110."],
+ unsure:["The top handle port: how deep its parts are is not in the drawings."],
+ fmt:'5K FF',
+ formats:"5K_Full_Height 1.7:1 5120 3000|5K_Full_Height 6:5 3600 3000|5K FF 5120 2700|5K 2:1 5120 2560|5K 2.4:1 5120 2160|5K 16:9 4800 2700|5K 4:1 5120 1280|5K 8:1 5120 640|4.5K FF 4608 2412|4.5K 2:1 4608 2304|4.5K 2.4:1 4608 1944|4.5K 16:9 4224 2376|4.5K 3:2 4320 2880|4.5K 4:1 4608 1152|4.5K 8:1 4608 576|4K FF 4096 2160|4K 2:1 4096 2048|4K 2.4:1 4096 1728|4K 16:9 3840 2160|4K 3:2 3840 2560|4K 4:3 3840 2880|4K 6:5 2592 2160|4K 4:1 4096 1024|4K 8:1 4096 512|3.5K FF 3584 1876|3.5K 2:1 3584 1792|3.5K 2.4:1 3584 1512|3.5K 16:9 3456 1944|3.5K 3:2 3360 2240|3.5K 4:3 3360 2520|3.5K 5:4 3360 2688|3.5K 4:1 3584 896|3.5K 8:1 3584 448|3K FF 3072 1620|3K 2:1 3072 1536|3K 2.4:1 3072 1296|3K 16:9 2880 1620|3K 3:2 2880 1920|3K 4:3 2880 2160|3K 5:4 2880 2304|3K 6:5 1944 1620|3K 4:1 3072 768|3K 8:1 3072 384|2.5K FF 2560 1340|2.5K 2:1 2560 1280|2.5K 2.4:1 2560 1080|2.5K 16:9 2304 1296|2.5K 3:2 2400 1600|2.5K 4:3 2400 1800|2.5K 5:4 2400 1920|2.5K 4:1 2560 640|2.5K 8:1 2560 320|2K FF 2048 1080|2K 2:1 2048 1024|2K 2.4:1 2048 864|2K 16:9 1920 1080|2K 3:2 1920 1280|2K 4:3 1920 1440|2K 5:4 1920 1536|2K 6:5 1296 1080|2K 4:1 2048 512|2K 8:1 2048 256"};
+window.DRG=DSMC2_MENUS(DSC);

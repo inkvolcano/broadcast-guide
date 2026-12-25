@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qu touchscreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="screens.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(QUSCR, { start: 'home' }), page: p => 'https://leisuretec.co.uk/cdn/shop/files/Qu_5-6-7_User_Guide.pdf#page=' + p, libPage: 103,
+  groups: { start: 'Home', proc: 'Processing', route: 'Routing', meters: 'Meters', fx: 'FX', scenes: 'Scenes', setup: 'Setup', util: 'Utility', io: 'I/O' },
+  keys: [['source2', 'Processing', 'proc'], ['rmix', 'Routing', 'route'], ['meters', 'Meters', 'meters'], ['fxsmr', 'FX', 'fx'], ['scenes', 'Scenes', 'scenes'], ['pafl', 'Setup', 'setup'], ['gassist', 'Utility', 'util'], ['patchin', 'I/O', 'io'], ['lib', 'Library'], ['turn-1', 'Touchscreen knob: left'], ['turn1', 'Touchscreen knob: right']],
+  lib: { ...Object.fromEntries(['source1', 'source2', 'gate', 'eq', 'mixpeq', 'comp', 'mixcomp'].map(k => [k, 'chlib'])), fba: 'geqlib', fbadj: 'geqlib', geq: 'geqlib', ...Object.fromEntries(Object.keys(QUSCR).filter(k => /^fx/.test(k) && k != 'fxlib').map(k => [k, 'fxlib'])) },
+  slots: {}, bar: QUSCR.$bar
+});
+</script></body></html>

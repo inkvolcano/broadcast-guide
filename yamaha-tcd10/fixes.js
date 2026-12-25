@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["TCD10 User Guide (PDF)", "https://data.yamaha.com/files/download/other_assets/0/3217570/TCD10_user_guide_En_A0.pdf", "06/2026"]], "items": [
+{"id": "f1", "n": "You forgot the password of the settings screen", "p": [15], "do": [["", "Reset the TCD10 to its factory settings: connect the network cable, and hold five fingers on the screen for 5 seconds as soon as the TCD Launcher appears."]], "k": "login lost reset"},
+{"id": "f2", "n": "You can't get into the reset mode", "p": [15], "do": [["More than 10 seconds have passed since the start", "Turn it on again and try sooner."]], "k": "dedicated mode initialize"}]});

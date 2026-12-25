@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Cube Encoder and Decoder Reference Guide (PDF)", "https://www.lensrentals.com/product-assets/3c04cdfb-9342-44d4-a87b-2fee25aa1f6f/Teradek_Cube_Reference_Guide_v5_0718.pdf", "version 5, July 2018"]], "items": [
+{"id": "f1", "n": "The Video Input Status light stays off after the start", "p": [5], "do": [["The Cube finds no video source", "Check that the source is on and connected by SDI or HDMI. The start takes about 1.5 minutes."]], "k": "led no picture"}]});

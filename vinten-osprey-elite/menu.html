@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedestal practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.two{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}h2:not(:first-child){margin-top:12px}
+svg{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}svg text{font:13px Barlow,Arial,sans-serif;fill:#c0c6c7}
+label{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;min-height:36px}label output{text-align:end;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#86d3d1;min-height:28px}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b button{min-height:42px;min-width:44px;padding:6px 12px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.b button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+.b output{align-self:center;min-width:3.9em;text-align:center;font-variant-numeric:tabular-nums}
+#say{margin:0;padding:11px 14px;min-height:4.6em;background:#1f2324;border-radius:4px;font-size:15px}
+.n{margin:0;font-size:14px;color:#aab1b3}
+@media(max-width:560px){main{padding:12px}label{grid-template-columns:7em minmax(0,1fr) 4.4em}.row{grid-template-columns:1fr;gap:5px}}
+</style></head><body><main><p id="say" aria-live="polite"></p><div class="two"><section id="left"></section><section class="rows" id="right"></section></div><p class="n" id="note"></p></main>
+<script>
+/* Practice panel for the Vinten Osprey Elite. Rules: operators guide p. 10 to 16. Balance line: p. 11. */
+{const $=q=>document.querySelector(q),MAX=13.8,MIN=3.5,need=()=>2.5+.1507*(S.kg+X.tw/2);
+const X={h:.8,p:9.8,sc:0,dr:0,tw:3,cl:0,cs:0,br:1,st:0},S={kg:47};let run=0;
+let msg='The pedestal is balanced for 47 kg and three trim weights. Change the payload, and see what the column does. Then bring it back into balance with pressure and trim weights.';
+const f1=v=>(Math.round(v*10)/10).toFixed(1),DR=['Least','Low','Medium','High','Most'];
+const W=460,HH=320,L=44,B=42,Tt=12,R=12,px=v=>L+v/80*(W-L-R),py=v=>HH-B-v/15*(HH-B-Tt);
+let g='';for(let v=0;v<=80;v+=10)g+=`<path d="M${px(v)} ${Tt}V${HH-B}" stroke="#3b4144"/><text x="${px(v)}" y="${HH-B+18}" text-anchor="middle">${v}</text>`;for(let v=0;v<=14;v+=2)g+=`<path d="M${L} ${py(v)}H${W-R}" stroke="#3b4144"/><text x="${L-7}" y="${py(v)+4}" text-anchor="end">${v}</text>`;
+$('#left').innerHTML=`<h2>Pressure graph</h2><svg id="ch" viewBox="0 0 ${W} ${HH}" role="img" aria-label="Pressure graph: payload against pressure"><rect x="${L}" y="${Tt}" width="${W-L-R}" height="${HH-B-Tt}" fill="#202426"/><rect x="${L}" y="${Tt}" width="${W-L-R}" height="${py(MAX)-Tt}" fill="#6d2620"/>${g}<path d="M${L} ${py(MAX)}H${W-R}" stroke="#ff8d7e" stroke-dasharray="7 5"/><text x="${px(2)}" y="${py(MAX)+16}">Maximum 13.8 bar</text><path d="M${px(0)} ${py(2.5)}L${px(75)} ${py(13.8)}" stroke="#f28a48" stroke-width="3.5"/><path id="hx" stroke="#fff" stroke-dasharray="4 4" fill="none"/><circle id="pt" r="9" fill="#fff" stroke="#141617" stroke-width="3"/><text x="${(W+L)/2}" y="${HH-5}" text-anchor="middle">Payload with trim weights (kg)</text><text transform="translate(12 ${(HH-B)/2}) rotate(-90)" text-anchor="middle">Pressure (bar)</text></svg>
+<label>Head and camera<input type="range" id="kg" min="10" max="80" step="1"><output id="okg"></output></label><label>Column height<input type="range" id="hh" min="0" max="77" step="1"><output id="ohh"></output></label>`;
+const seg=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,v])=>`<button data-a="${k}:${v}">${t}</button>`).join('')}</div></div>`,stp=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,a])=>`<button data-a="${a}" aria-label="${n}: ${t}">${t}</button>`).join(`<output id="o_${k}"></output>`)}</div></div>`;
+$('#right').innerHTML='<h2>Column</h2>'+seg('Safety catch','sc',[['On',1],['Released',0]])+seg('On-shot clamp','cl',[['Released',0],['Applied',1]])+`<div class="row"><span>Pressure gauge</span><div class="b"><output id="o_p" style="text-align:start"></output></div></div><div class="row"><span>Schrader valve</span><div class="b"><button data-a="p-.2">Let 0.2 bar out</button><button data-a="p+.2">Add 0.2 bar</button><button data-a="p+1">Add 1 bar</button></div></div>`+stp('Trim weights','tw',[['Fewer','tw-'],['More','tw+']])+stp('Drag control','dr',[['Less','dr-'],['More','dr+']])+'<h2>Skid</h2>'+seg('Skid setting','cs',[['Crab',0],['Steer',1]])+seg('Wheel brakes','br',[['Released',0],['Applied',1]])+`<div class="row"><span>Turn the ring</span><div class="b"><button data-a="st:-45">Left 45°</button><button data-a="st:45">Right 45°</button><button data-a="st0">Straight</button></div></div>`;
+$('#note').textContent='The balance line is the one in the manual (p. 11). How far off the pressure may be before the column moves, the weight of 0.5 kg for one trim weight (3 kg for all six), the drag steps and the speed are our own: the manual gives no figures for them.';
+const wt=()=>S.kg+X.tw/2,verdict=()=>{const n=need(),d=X.p-n,t=wt();return `${S.kg} kg with ${X.tw} trim weights asks for about ${f1(n)} bar. The gauge shows ${f1(X.p)} bar.`+(t>75?' That is more than the 75 kg this pedestal may carry.':Math.abs(d)<=.12?' That is in balance.':d<0?' Add pressure, or take a trim weight off.':' Let some air out, or add a trim weight.')};
+let last='';const show=()=>{$('#kg').value=S.kg;$('#okg').textContent=S.kg+' kg';$('#hh').value=Math.round(X.h*77);$('#ohh').textContent=Math.round(X.h*77)+' cm';const t=Math.min(80,wt());$('#pt').setAttribute('cx',px(t));$('#pt').setAttribute('cy',py(X.p));$('#hx').setAttribute('d',`M${px(t)} ${HH-B}V${py(X.p)}H${L}`);
+ for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(v!=null&&['sc','cl','cs','br'].includes(k))b.setAttribute('aria-pressed',String(X[k]==v))}
+ $('#o_p').textContent=f1(X.p)+' bar';$('#o_tw').textContent=X.tw+' of 6';$('#o_dr').textContent=DR[X.dr];$('#say').textContent=msg||verdict();
+ const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:{...X}}}},'*')}};
+const stop=()=>{cancelAnimationFrame(run);run=0},glide=(to,then,sp=1)=>{stop();const a=X.h,t0=performance.now(),T=(250+Math.abs(to-a)*1300*(1+X.dr*.3))/sp;if(matchMedia('(prefers-reduced-motion:reduce)').matches){X.h=to;then?.();return show()}const f=t=>{const q=Math.min(1,(t-t0)/T);X.h=Math.round((a+(to-a)*(q*q*(3-2*q)))*1000)/1000;if(q>=1){run=0;then?.()}else run=requestAnimationFrame(f);show()};run=requestAnimationFrame(f)};
+/* what the column does when nobody holds the ring */
+const settle=(pre='')=>{if(X.sc||X.cl)return;
+ const d=X.p-need();if(Math.abs(d)<=.12){msg=pre+'It stays at '+Math.round(X.h*77)+' cm: the pedestal is balanced.';return}
+ if(d<0){msg=pre+(X.h>0?'The column falls. ':'The column stays down. ')+'Add pressure, or take a trim weight off.';if(X.h>0)glide(0)}else{msg=pre+(X.h<1?'The column rises. ':'The column stays up. ')+'Reduce the pressure in steps of 0.15 to 0.20 bar, or add a trim weight.';if(X.h<1)glide(1,null,d>1?1.8:1)}};
+const held=()=>X.sc?'The safety catch is on, so the column cannot rise. Push down on the steering ring, then release it.':X.cl?'The on-shot clamp holds the column. Release it first.':'';
+const load=()=>{stop();msg='';settle(verdict()+' ');show()};
+$('#kg').oninput=e=>{S.kg=+e.target.value;load()};$('#hh').oninput=e=>{const h=held();if(h){msg=h;return show()}stop();X.h=e.target.value/77;msg='You hold the ring at '+e.target.value+' cm. Let go to see what it does.';show()};$('#hh').onchange=()=>{if(held())return;settle();show()};
+const ch=$('#ch'),dg=e=>{const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*HH;S.kg=Math.max(10,Math.min(80,Math.round((x-L)/(W-L-R)*80-X.tw/2)));X.p=Math.max(MIN,Math.min(MAX,Math.round(((HH-B-y)/(HH-B-Tt)*15)*10)/10));load()};ch.onpointerdown=e=>{ch.setPointerCapture(e.pointerId);dg(e);ch.onpointermove=dg};ch.onpointerup=ch.onpointercancel=()=>ch.onpointermove=null;
+const act=a=>{const [k,v]=a.split(':');
+ if(k=='sc'){if(+v&&X.h>.01){if(X.cl){msg='The on-shot clamp holds the column. Release it, and lower the column first.';return show()}msg='The catch only holds the column when it is fully down.';glide(0,()=>{X.sc=1;msg='Column fully down, safety catch on.'});return show()}X.sc=+v;msg=X.sc?'The safety catch is on.':'';if(!X.sc)settle('Safety catch released. Do not lean over the pedestal. ');return show()}
+ if(k=='cl'){X.cl=+v;if(X.cl){stop();msg='Lever fully to the left: the clamp holds the column at this height.'}else{msg='Lever fully to the right: the clamp is released.';settle('The clamp is released. ')}return show()}
+ if(k=='cs'){if(X.cs==+v)return show();const w=X.st!=0;X.st=0;X.cs=+v;msg=(w?'You turned the ring straight ahead first: only then the changeover engages. ':'')+(X.cs?'Steer: one wheel turns with the ring, the other two stay straight.':'Crab: all three wheels turn together.');return show()}
+ if(k[0]=='p'){const d=parseFloat(k.slice(1)),o=X.p;X.p=Math.max(MIN,Math.min(MAX,Math.round((X.p+d)*10)/10));msg=X.p==o?(d>0?'13.8 bar is the maximum. The red part of the gauge starts here.':'Never go below 3.5 bar: the lifting mechanism must stay in tension.'):'';if(X.p!=o&&!X.sc&&!X.cl)settle(verdict()+' ');return show()}
+ const s=k.at(-1),q=k.slice(0,-1);
+ if((q=='tw'||q=='dr')&&'+-'.includes(s)){const o=X[q];X[q]=Math.max(0,Math.min(q=='tw'?6:4,o+(s=='+'?1:-1)));if(q=='dr'){msg='Clockwise is more drag, counter-clockwise is less.'}else{msg='';if(X.tw!=o&&!X.sc&&!X.cl)settle(verdict()+' ')}return show()}
+ if(k=='br'){X.br=+v;msg=X.br?'Brakes on: you pressed the foot-buttons on the two folding legs once.':'Brakes off: you pressed the foot-buttons again.';return show()}
+ if(k=='st'||k=='st0'){X.st=k=='st0'?0:((X.st+ +v+180)%360+360)%360-180;msg=(X.st?`The ring is ${Math.abs(X.st)}° to the ${X.st>0?'right':'left'}. ${X.cs?'Only one wheel turned with it.':'All three wheels turned by the same amount.'}`:'Straight ahead. Slide the indicator on the ring to mark this position.')+(X.br?' The wheel brakes are still on.':'');return show()}
+};
+const GO={p:'Bring the pressure to the line in the graph.',dr:'Change the column drag here.',cl:'Clamp or release the column here.',cs:'Choose between crab and steer here.',tw:'Add or take off trim weights here.',st:'Turn the ring here.'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go){msg=GO[q.go.split('|')[0]]||'';show()}if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,X,S,show,need}}
+</script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lamps and switches</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#17181a}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#eceded}
+main{max-width:900px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.p{background:repeating-linear-gradient(#141415 0 9px,#2c2d2e 9px 11px);border:1px solid #55575a;border-radius:8px;padding:12px;display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.md{background:#d6d7d8;color:#141414;border-radius:8px;padding:12px;display:flex;gap:16px;align-items:center}.md ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:600;font-size:14px}.md li{display:flex;gap:8px;align-items:center}
+i{display:inline-block;width:13px;height:13px;border-radius:50%;background:#0b0c0c;border:1px solid #55585a;flex:none}i.g{background:#8df05a}i.o{background:#ff9a24}.fl i.o{animation:f 1s steps(2) infinite}@keyframes f{50%{background:#0b0c0c}}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #9cc6ff;outline-offset:2px}
+.b{background:none;border:0;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;color:#141414;padding:4px;min-width:62px}.b span{width:44px;height:44px;border-radius:6px;background:#232426;border:2px solid #000}.b:hover span{background:#45484b}
+.ports{flex:1 1 300px;display:grid;gap:10px;align-content:center}.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.pt{background:#1d1e20;border:1px solid #5b5e61;border-radius:6px;padding:5px 2px;display:grid;justify-items:center;gap:4px;min-height:80px;font-size:14px;line-height:1.1}.pt:hover{background:#34373a}.pt small{font-size:12px;color:#c8cbcd}.pt.op b{background:#eceded;color:#141414;padding:0 4px;border-radius:2px}.pt.s{border-color:#9cc6ff}
+.dip{display:grid;gap:6px;align-content:center;background:#1a1b1c;padding:8px 10px;border-radius:6px;border:1px solid #55575a}.sw{display:flex;gap:6px}.sw button{width:44px;height:64px;border-radius:5px;background:#050606;border:1px solid #6b6e71;display:grid;grid-template-rows:1fr 16px;padding:4px;font-size:12px}.sw u{display:block;width:18px;height:20px;margin:0 auto;background:var(--l,#e58a1f);border-radius:2px;align-self:end}.sw .up u{align-self:start}.dip small{font-size:12.5px;color:#d2d4d5}
+.m{padding:12px;border-radius:8px;background:#222426;border:1px solid #4d5053;display:grid;gap:4px;min-height:104px;align-content:start}.m .y{color:#ffd257}.m small{font-size:13px;color:#cfd2d4}
+.h{display:flex;flex-wrap:wrap;gap:8px}.h button{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #5b5e61;background:#26282a;font-size:14px}.h button:hover{background:#3b3e41}
+@media(prefers-reduced-motion:reduce){.fl i.o{animation:none}}
+</style></head><body><main>
+<div class="p"><div class="md"><ul id="md"></ul><button class="b" data-k="mode">LED MODE<span></span></button></div><div class="ports" id="po"></div>
+<div class="dip"><small>CONFIG 1, VLAN PRESET 2 and 3</small><div class="sw" id="sw"></div><small id="ds"></small></div></div>
+<div class="m" id="m" aria-live="polite"></div>
+<div class="h" id="h"></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let s=SW.fresh();
+function draw(){const l=SW.lamps(s),C=SW.M[s.m],f=SW.info(s),two=/swp2/.test(s.m),V={1:'VLAN 1',2:'VLAN 2',t1:'Trunk 1',t2:'Trunk 2','':''};
+ $('md').innerHTML=SW.MODES.map((n,i)=>`<li><i class="${l.mode[i]?'g':''}"></i>${n}</li>`).join('');
+ $('po').innerHTML=C.rows.map(r=>`<div class="row">${r.map(([n])=>{const L=s.link[n],o=C.opt.includes(n);return `<button class="pt${o?' op':''}${s.sel==n?' s':''}${s.mode==1&&!s.init?' fl':''}" data-k="port:${n}" aria-label="Port ${n}, ${L?L+' Mbps':'no cable'}"><b>${n}</b><i class="${l.port[n][0]}"></i>${C.one.includes(n)?'':`<i class="${l.port[n][1]}"></i>`}<small>${s.mode==2&&s.on&&!s.init?V[SW.vlan(s,n)]:L?(o?(two?'10G':'1000'):L):SW.fib(s,n)==2?'cover':'empty'}</small></button>`}).join('')}</div>`).join('');
+ $('sw').style.setProperty('--l',two?'#d9dadc':'#e58a1f');$('sw').innerHTML=s.dip.map((d,i)=>`<button class="${d?'up':''}" data-k="dip:${i+1}" aria-label="Switch ${i+1}, ${d?'up':'down'}"><u></u>${i+1}</button>`).join('');
+ const p=s.dip[1]?s.dip[2]?'NORMAL':'B':s.dip[2]?'A':'C';$('ds').textContent='Set to '+(s.dip[0]?'DANTE, '+p:'USER');
+ $('m').innerHTML=`<b>${esc(f.n)}</b>`+(s.msg?`<span class="y">${esc(s.msg)}</span>`:'')+`<span>${esc(f.t)}</span><small>Manual page ${[].concat(f.p).join(', ')}.</small>`;
+ $('h').innerHTML=`<button data-k="power">Switch ${s.on?'off':'on'}</button><button data-k="loop">Loop on the chosen port</button>${two?'':'<button data-k="reset">Hold LED MODE and switch on</button>'}<button data-k="fresh">Start again</button>`;
+ parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+function key(a){SW.key(s,a);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;key(k);document.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){SW.go(s,g.go);draw()}});addEventListener('resize',draw);draw();
+</script></body></html>

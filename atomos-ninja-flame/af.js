@@ -1,0 +1,2 @@
+/* which recorder this is; the shared files are in atomos-ninja-flame */
+window.AF = {"n": "Ninja Flame", "u": "NJAFLM", "ver": "7.03", "did": "ANJFR0GXL", "fid": "060907030207", "sdi": 0, "inp": 4, "col": "#e8452f", "left": "02:49:03", "xlr": 0, "lev": ["Line Level (-10dBu)", "Mic Level (-40dBu)"], "ltc": "", "ed": "August 2017", "doc": "https://www.lensrentals.com/product-assets/3434f63a-8076-4e16-b274-eb5d993ae334/Ninja-Flame-User-Manual.pdf", "id": "nf", "fmt": "4KUHDp24"};

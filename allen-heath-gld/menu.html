@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLD touchscreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="screens.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(GLDSCR, { start: 'home', w: 800, h: 600 }), page: p => 'https://archive.org/download/manualzz-id-1290081/1290081.pdf#page=' + p, libPage: 8,
+  groups: { home: 'Home and start', proc: 'Processing', met: 'Meters', fx: 'FX', io: 'I/O', scn: 'Scenes', gang: 'Ganging', set: 'Setup' },
+  keys: [['home', 'Home', 'home'], ['ov', 'Processing', 'proc'], ['mcust', 'Meters', 'met'], ['fxsmr', 'FX', 'fx'], ['dsn', 'I/O', 'io'], ['scm', 'Scenes', 'scn'], ['gang', 'Ganging', 'gang'], ['pafl', 'Setup', 'set'], ['turn-1', 'Screen knob: left'], ['turn1', 'Screen knob: right']],
+  lib: {}, slots: {}, bar: GLDSCR.$bar
+});
+</script></body></html>

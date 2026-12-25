@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Lumens VC-B11U Installation Manual, English (PDF)", "https://www.mylumens.com/Download/VC-B11U-Installation%20Manual-English-2020-1221.pdf", "December 2020"]], "items": [
+{"id": "f1", "n": "There is no picture from the camera", "p": [11], "do": [["", "Replace the USB cable."], ["", "Check that the computer has detected the camera and that it is connected correctly."]], "k": "no image video black screen"},
+{"id": "f2", "n": "The remote control does not work", "p": [11], "do": [["", "Connect the camera to the computer and start the video software."], ["", "Watch the LED on the camera: it flashes when it receives the remote."]], "k": "infrared"},
+{"id": "f3", "n": "The resolution is low", "p": [11], "do": [["", "Choose a higher resolution in the video conference software. Some programs, such as Skype, don't offer this."]], "k": "quality blurry"}]});

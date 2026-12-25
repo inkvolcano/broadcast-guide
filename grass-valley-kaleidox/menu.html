@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XAdmin of the Kaleido-X</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1e20;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#w{overflow-x:auto;border:6px solid #303538;border-radius:6px;background:#303538}#z{position:relative;margin:0 auto;overflow:hidden}
+#s{position:absolute;left:0;top:0;width:880px;transform-origin:0 0;background:#fff;color:#111;font:14px/16px Arial,"Liberation Sans",sans-serif;overflow:hidden}
+#s>*{position:absolute;white-space:pre}#s .hd{left:0;top:0;width:880px;height:70px;background:linear-gradient(#4a0f5c,#8d63a0 45%,#fff)}
+#s .lg{left:24px;top:20px;width:140px;height:30px;border-radius:50%;background:#54145f;color:#fff;font:700 17px/30px Arial;letter-spacing:3px;text-align:center}#s .xl{left:234px;top:14px;font:italic 700 34px/40px Arial;color:#4b1159;letter-spacing:-1px}
+#s button,#s input{font:14px Arial,"Liberation Sans",sans-serif;color:#111;margin:0}
+#s .nv{all:unset;box-sizing:border-box;position:absolute;left:0;font:700 14px/18px Arial;color:#3f0a55;cursor:pointer;padding-left:17px}#s .nv:before{content:"";position:absolute;left:3px;top:4px;width:11px;height:11px;border-radius:50%;background:#54145f}
+#s .b{height:22px;border:1px solid #888;border-radius:3px;background:linear-gradient(#f8f8f8,#d8d8d8);cursor:pointer;padding:0 4px}#s .b:disabled{color:#a0a0a0;border-color:#c5c5c5;cursor:default}
+#s h2{margin:0;font:700 15px/18px "Trebuchet MS",Arial,sans-serif;color:#7b5c93}#s .f{width:36px;height:18px;border:1px solid #c4c4c4;padding:0 2px;border-radius:0}#s .sel{height:20px;border:1px solid #c4c4c4;padding:1px 4px}#s .sel:after{content:"▾";position:absolute;right:5px;top:0}
+#s .bar{background:linear-gradient(#f0f0f0,#cfcfcf);border-bottom:1px solid #fff;font:700 13px/18px Arial}#s .ar{width:16px;height:16px;border:1px solid #999;border-radius:3px;background:#f3f3f3;font-size:9px;line-height:12px;padding:0;cursor:pointer}
+#s .ic{width:16px;height:16px;border:1px solid #999;border-radius:3px;background:#f3f3f3;font:700 11px/14px Arial;text-align:center;color:#555}#s .ic.r{color:#fff;background:#d9341f}
+#s i{display:block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#b7f08d,#3f9a1c 70%)}#s i.r{background:radial-gradient(circle at 40% 30%,#ff9a8a,#cc1a10 70%)}
+#s .c1,#s .c2{border:1px solid #555;font:700 13px/19px Arial;padding-left:10px}#s .c1{background:#efe5f5}#s .c2{background:#fff}#s .fa{opacity:.45}
+#s :focus-visible{outline:3px solid #d02090;outline-offset:1px;z-index:3}
+#msg{min-height:3em;margin:10px 0 6px;max-width:880px}#more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}#more button{font:inherit;color:inherit;background:#33393c;border:1px solid #6b7478;border-radius:5px;padding:5px 10px;cursor:pointer}#more button[aria-pressed=true]{background:#eef1f0;color:#16181a}#more button:focus-visible{outline:2px solid #ffd34d;outline-offset:2px}
+</style></head><body><div id="w"><div id="z"><div id="s"></div></div></div><p id="msg" role="status"></p><div id="more"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;'}[c]));
+const st={s:'off',sv:false,msg:'',v:{},c:{},ntp:1};let h='',acts=[],HT=600;
+const pos=(x,y,w,q)=>`left:${x}px;top:${y}px;`+(w!=null?`width:${w}px;`:'')+(q!=null?`height:${q}px;`:''),
+ T=(x,y,t,c='',w,q)=>h+=`<div class="${c}" style="${pos(x,y,w,q)}">${esc(t)}</div>`,
+ B=(x,y,w,t,f,o={})=>{acts.push(f);h+=`<button data-i="${acts.length-1}" class="${o.c||'b'}" style="${pos(x,y,w)}" ${o.a?`aria-label="${o.a}"`:''} ${o.x?'disabled':''}>${esc(t)}</button>`},
+ F=(k,x,y,w,d,a)=>h+=`<input data-v="${k}" class="f" style="${pos(x,y,w)}" value="${esc(st.v[k]??d)}" aria-label="${a}" autocomplete="off">`,
+ C=(k,x,y,d,a)=>h+=`<input type="checkbox" data-c="${k}" style="${pos(x,y,13,13)}" ${(st.c[k]??d)?'checked':''} aria-label="${a}">`,
+ dot=(x,y,r,c='')=>h+=`<i class="${r?'r ':''}${c}" style="${pos(x,y)}"></i>`,say=m=>()=>{st.msg=m},go=(s,m='')=>()=>{st.s=s;st.msg=m;st.sv=false};
+const NOP='The manual has no picture of this page, so it is not drawn here.';
+const head=()=>{h+='<div class="hd"></div><div class="lg">Miranda</div><div class="xl">XADMIN</div>';
+ [['System configuration',go('off')],['Status and options',go('status')],['Access control',say('Access control: '+NOP)],['Technical support',say('Technical support: '+NOP)]].forEach(([t,f],i)=>B(0,74+i*30,170,t,f,{c:'nv'}));
+ B(5,195,125,'Apply settings...',()=>{st.sv=false;st.msg=st.s=='off'?'The frame restarts to use the new settings (page 67).':'Frame A and Frame B now restart. If Frame B does not, restart it by hand.'},{x:!st.sv});B(5,226,125,'Log out',()=>{},{x:1})};
+const ip=(k,x,y,v,n)=>v.split('.').forEach((p,i)=>{F(k+i,x+i*40,y,36,p,n+', part '+(i+1));if(i<3)T(x+37+i*40,y+3,'.')});
+const NEXT='The manual shows this button but does not explain it.';
+function conf(o){head();const L=175,V=375;let y=71;const row=(t,d=20)=>{T(L,y+3,t);const q=y;y+=d;return q};
+ h+=`<h2 style="${pos(L,y)}">General</h2>`;y+=29;F(o.k+'name',V,row('System name:'),72,o.name,'System name');C(o.k+'50',V,row(o.hz)+2,0,'50Hz system frame rate');y+=26;h+=`<h2 style="${pos(L,y)}">Ethernet</h2>`;y+=29;
+ ip(o.k+'ip',V,row('Frame IP address:'),o.ip,'Frame IP address');ip(o.k+'nm',V,row('Network mask:'),'255.255.255.0','Network mask');const gy=row(o.late?'Default gateway:':'Gateway:');ip(o.k+'gw',V,gy,'10.5.5.1','Gateway');
+ if(o.late){B(V+156,gy,66,'Remove',say(NEXT));T(V,row('Detected link mode:')+3,'100Mbps full-duplex');T(V,row('Configured link mode:'),'Auto-negotiate','sel',150)}else C(o.k+'hd',V,row('100MB half-duplex:')+2,0,'100MB half-duplex');
+ const ey=row('Enable expansion:')+2;h+=`<input type="checkbox" data-e="1" style="${pos(V,ey,13,13)}" ${o.on?'checked':''} aria-label="Enable expansion">`;
+ for(const [t,v] of o.out){const q=row(t,21);ip(o.k+t,V,q,v,t);B(V+156,q-1,64,'Next IP',say(NEXT))}
+ y+=26;h+=`<h2 style="${pos(L,y)}">Date and Time</h2>`;y+=27;T(V,row('Current date and time:')+3,o.dt);T(V,row(o.late?'Date and time format:':'Locale:'),'English (United States)','sel',208);T(V,row('Time zone:'),'America/New_York','sel',248);
+ const n=row('NTP synchronization:');['Enabled','Disabled'].forEach((t,i)=>{h+=`<input type="radio" name="ntp" data-n="${1-i}" style="${pos(V+i*88,n+3,13,13)}" ${st.ntp==1-i?'checked':''} aria-label="NTP ${t}">`;T(V+16+i*88,n+3,t)});ip(o.k+'ntp',V+26,row('NTP server IP address:'),'10.0.2.8','NTP server');
+ y+=26;h+=`<div style="${pos(L,y+3)}">Click <b>Save</b> to save your settings and continue.</div>`;B(V+100,y,48,'Save',()=>{st.sv=true;st.msg='Saved. The changes do not work yet: click Apply settings in the side menu.'});HT=y+50}
+const A=['Output A','Output B','Output C'],FBq=A.map(t=>t+' (frame B)');
+const card=(x,y,w,t,f,o={})=>{T(x,y,'','bar '+(o.c||''),w,o.q||48);dot(x+7,y+7,0,o.c);T(x+28,y+7,t,o.c?'fa':'');h=h.replace(/<div class="(fa)?" style="([^"]*)">([^<]*)<\/div>$/,'<div class="$1" style="$2font-weight:700;font-size:13px">$3</div>');h+=`<div class="${o.c||''}" style="${pos(x+o.fx,y+26)}font-weight:700;font-size:13px">${f}</div>`;
+ T(x+w-52,y+6,'!','ic r '+(o.c||''));T(x+w-35,y+6,'⟳','ic '+(o.c||''));B(x+w-18,y+6,16,o.open?'▲':'▼',o.f||say('The manual pictures the details of INPUT A and of the expansion card only.'),{c:'ar',a:(o.open?'Close ':'Open ')+t.split(':')[0]});
+ if(o.inp){h+=`<div class="${o.c||''}" style="${pos(x+36,y+44)}font-weight:700;font-size:13px">Inputs:</div>`;for(let i=0;i<16;i++)dot(x+84+i*16,y+44,0,o.c)}};
+const bar=(x,y,w,t,c='')=>{T(x,y,'','bar '+c,w,30);h+=`<div class="${c}" style="${pos(x+17,y+7)}font-weight:700;font-size:13px">${t}</div>`;B(x+w-21,y+4,16,'▲',say('Closes this part of the list.'),{c:'ar',a:'Close '+t})};
+const top3=()=>{bar(187,74,690,'Kaleido-X (14RU)');bar(197,104,680,'Frame A');card(207,134,667,'GPI/GENLOCK: KXA-GPI-GEN (s/n 079801-39097001)','Firmware 0x37 / Safemode 0x36',{fx:116});card(207,183,667,'OPTION A: KXO-24Router (s/n 079701-18534020)','Firmware 0x40 / Safemode 0x43',{fx:92});card(207,232,667,'OPTION B: KXO-24Router (s/n 079701-18536001)','Firmware 0x40 / Safemode 0x43',{fx:91})};
+const kv=(x,y,w1,w2,k,v,c='',q=20)=>{T(x,y,k,'c1 '+c,w1+1,q+1);T(x+w1,y,typeof v=='string'?v:'','c2 '+c,w2,q+1);if(typeof v!='string')dot(x+w1+10,y+4,v,c)};
+const SC={
+off(){conf({k:'a',name:'FR7-180',hz:'50Hz system frame rate:',ip:'10.5.5.180',on:0,dt:'Sunday November 20, 2011 09:36:40 PM GMT-05:00',out:[...A.map((t,i)=>[t,'10.5.5.18'+(i+1)]),['Output D/EXP','10.5.5.184']]})},
+on(){conf({k:'a',name:'FR7-180',hz:'50Hz system frame rate:',ip:'10.5.5.180',on:1,dt:'Sunday November 20, 2011 09:38:59 PM GMT-05:00',out:[...A.map((t,i)=>[t,'10.5.5.18'+(i+1)]),...FBq.map(t=>[t,'0.0.0.0'])]})},
+later(){conf({k:'c',late:1,name:'EXP-200',hz:'50 Hz system frame rate:',ip:'10.5.5.200',on:1,dt:'Monday October 28, 2013 04:27:44 PM UTC-4',out:[...A.map((t,i)=>[t+':','10.5.5.20'+(i+1)]),...FBq.map((t,i)=>[t+':','10.5.5.20'+(i+6)])]})},
+status(){head();top3();card(207,281,667,'INPUT A: KXI-16HS3 (s/n 088915-46450016)','Firmware 0x57 / Safemode 0x3',{fx:82,inp:1,q:66,f:go('input')});card(207,348,667,'INPUT B: KXI-16HSV (s/n 079401-20529011)','Firmware 0xD7 / Safemode 0x6F',{fx:82,inp:1,q:66,c:'fa'});HT=420},
+input(){head();top3();card(207,281,667,'INPUT A: KXI-16HS3 (s/n 088915-46450016)','Firmware 0x57 / Safemode 0x3',{fx:82,inp:1,q:66,open:1,f:go('status')});
+ [['3G','A044B1D8'],['CC/XDS','798C29F4'],['Dolby E','E53E8E3B'],['Embedded audio','DA179E42'],['Loudness','E55FC837']].forEach(([t,k],i)=>{const y=347+i*26;kv(207,y,299,367,'KXI-16 - '+t+' option',0,'',26);B(537,y+2,71,'Disable...',say('Turns this option of the card off. The manual does not picture what comes next.'));T(612,y+6,'(Key: '+k+')')});
+ kv(207,477,299,367,'ABT IP address','10.5.5.251');kv(207,497,299,367,'KXI-16 - 48va Status',0,'fa');kv(207,517,299,367,'KXI-16 - 48vb Status',0,'fa');HT=545},
+exp(){card(8,8,667,'EXPANSION: KXO-EXP (s/n 079301-37493004)','Firmware 0x2B / Safemode 0xC',{fx:104,open:1,f:go('status')});
+ [['Card invalid',0],['Card model identifier','64.0'],['Card patch number','0x0'],['Card revision','0x4'],['CPLD version','0x2'],['Firmware package number','0x2B'],['Firmware version','0x10B'],['FPGA 1 version','0x124'],['FPGA 2 version','0x200'],['Frame model','2.0'],['Link: Cable 1 unplugged',0],['Link: Cable 2 unplugged',0],['Link: Cable crossed',0],['Link: Is master',1],['Link: Local clock detected',1],['Link: Lock source','0x0'],['Link: MGT link established','0x0'],['Link: Remote clock detected',1],['Link: Remote MLVDS link state','0.0'],['Normal mode',0],['Optical module fault',0],['Optical module MGT comm PLL locked','0x0'],['Optical module MGT comm status','0x0'],['Optical module present',1],['Optical module signal detected',1],['Rear model','0x0'],['Safe mode package number','0xC']].forEach(([t,v],i)=>kv(8,56+i*20,559,108,'KXO-EXP - '+t,v));
+ bar(8,598,667,'Frame B');card(8,628,667,'GPI/GENLOCK: KXA-GPI-GEN (s/n 079801-39097002)','Firmware 0x37 / Safemode 0x36',{fx:116,c:'fa'});HT=690;if(!st.msg)st.msg='For a working link, Cable crossed and both cable alarms must be green. The manual does not explain the other lines.'}
+};
+const MORE=[['off','Expansion off'],['on','Expansion on'],['later','Later software version'],['status','Status list'],['input','Input card details'],['exp','Expansion card details']];
+function draw(){const f=document.activeElement?.dataset?.i,sc=$('#w').scrollLeft;h='';acts=[];SC[st.s]();$('#s').innerHTML=h;$('#s').style.height=HT+'px';$('#msg').textContent=st.msg;
+ $('#more').innerHTML='<span>Pictures in the manual:</span>'+MORE.map(([k,t])=>`<button data-g="${k}" aria-pressed="${st.s==k}">${t}</button>`).join('');
+ const W=$('#w').clientWidth,z=Math.max(.62,Math.min(1.15,W/880));$('#s').style.transform=`scale(${z})`;$('#z').style.width=880*z+'px';$('#z').style.height=HT*z+'px';$('#w').scrollLeft=sc;if(f!=null)document.querySelector(`[data-i="${f}"]`)?.focus({preventScroll:true});parent.postMessage({sim:{h:document.body.scrollHeight+4,state:st.s}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.i!=null)acts[d.i]();else if(d.g)go(d.g)();else return;draw()});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.v)st.v[d.v]=t.value;else if(d.c)st.c[d.c]=t.checked;else if(d.n!=null)st.ntp=+d.n;else if(d.e){go(t.checked?'on':'off',t.checked?'The line for Output D/EXP is now three lines for the output cards of Frame B. Enter their addresses, then click Save and Apply settings.':'Clear this box, click Save and Apply settings to split two joined frames. First read the steps on page 67.')();draw();document.querySelector('[data-e]')?.focus({preventScroll:true})}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;const t=g.go??g.act;if(t&&SC[t]){go(t)();draw()}});
+draw();addEventListener('load',draw);addEventListener('resize',draw);
+</script></body></html>

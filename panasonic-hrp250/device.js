@@ -11,7 +11,7 @@ tabs.unshift({n:'Displays',p:20,what:'What the two number displays show while no
  {n:'Shutter',at:'SHUTTER button',what:'The shutter speed, or the synchro shutter.',p:[21,31],go:'mode|sht'},
  {n:'Camera number',at:'SELECT/EXIT, hold',what:'Which camera the panel works, 1 to 19.',p:[21,35],go:'cam'}]});
 Guide({title:'Panasonic AK-HRP250',maker:'Panasonic',intro:'Compact remote operation panel for Panasonic studio cameras, for iris, black level, colour and the other picture settings. Every part and every setting is explained from the official manual, with a working copy of the number displays you can practise on.',example:'lower the gain',
- manual:{url:'https://pro-av.panasonic.net/manual/html/AK-HRP250G(DVQP2372VA)_E/content/manual/hrp250/90_appendix/AK-HRP250G_full(DVQP2372VA)_E.pdf',name:'AK-HRP250G Operating Instructions, DVQP2372VA',size:'PDF, 62 pages'},
+ manual:{url:'https://pro-av.panasonic.net/manual/html/AK-HRP250G(DVQP2372VA)_E/content/manual/hrp250/90_appendix/AK-HRP250G_full(DVQP2372VA)_E.pdf',name:'AK-HRP250G Operating Instructions, DVQP2372VA',size:'62 pages'},
  sources:[{n:'Drawing of the AK-HRP250 (shape and places of the 3D model)',url:cad},{n:'Product page (photos: colours)',url:'https://pro-av.panasonic.net/en/products/ak-hrp250gj/'}],
  dist:19,center:[0,0,0],floor:-4.85,views:RP250_VIEWS,
  groups:[{id:'top',n:'Upper buttons and scenes',zoom:4.4},{id:'paint',n:'Paint dials',zoom:4},{id:'val',n:'Displays and values',zoom:4},{id:'iris',n:'Iris and black level',zoom:4},{id:'cam',n:'Tally, warnings, lock, card',zoom:4},{id:'conn',n:'Connections and mounting',zoom:4}],

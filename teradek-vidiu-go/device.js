@@ -6,7 +6,7 @@ Guide({
  intro: 'A small encoder that takes a camera on SDI or HDMI and sends it live over the internet: by network cable, WiFi, phone or 4G modems. With a Core or Sharelink subscription it combines these connections into one.',
  manual: { url: 'https://www.lensrentals.com/product-assets/4d9c611f-9f14-4da3-8caa-56c8758156e4/Teradek_VidiU_Go_Reference_Guide_v1.0_0619.pdf', name: 'VidiU Go Reference Guide (PDF)', date: 'version 1, June 2019', size: '8 MB', offset: 0, note: 'Page links open the maker’s own guide, in a copy that Lensrentals keeps online.' },
  dist: 11.5, center: [0, 0, 0], floor: -1.02,
- views: { main: { n: 'Front', az: 24, el: 26, d: 11.5 }, front: { n: 'Panel', az: 0, el: 0, d: 9.3 }, top: { n: 'Top', az: 0, el: 88, d: 11 }, rear: { n: 'Rear', az: 180, el: 4, d: 9.3 }, side: { n: 'Side plate', az: 90, el: 0, d: 7.5 }, wide: { n: 'With antennas', az: 24, el: 20, d: 19, t: [0, 1.6, 0] } },
+ views: { main: { n: 'Front', az: 24, el: 26, d: 11.5 }, front: { n: 'Panel', az: 0, el: 0, d: 9.3 }, top: { n: 'Top', az: 0, el: 88, d: 11 }, rear: { n: 'Rear', az: 180, el: 4, d: 9.3 }, side: { n: 'Side plate', az: 90, el: 0, d: 7.5 }, wide: { n: 'Further away', az: 24, el: 20, d: 19, t: [0, 1.6, 0] } },
  extras: [{ id: 'node', n: 'VidiU Node modems' }, { id: 'want', n: 'WiFi antennas' }],
  groups: [{ id: 'front', n: 'Front', zoom: 6 }, { id: 'top', n: 'Status lights', zoom: 5 }, { id: 'rear', n: 'Rear', zoom: 6 }, { id: 'side', n: 'Side plates', zoom: 8 }, { id: 'node', n: 'VidiU Node (sold separately)', zoom: 10, x: 'node' }],
  start: { n: 'Pick a part', what: 'Drag to turn the unit. Tap a part to read what it does. Below you can practise on a working copy of the VidiU app.' },

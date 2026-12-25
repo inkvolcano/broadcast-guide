@@ -1,0 +1,62 @@
+/* SKAARHOJ Frame Shot Plus. Facts: the maker's user manual of 15 November 2026. p = printed page, PDF page = p + 1.
+   e = parts measured on the hardware diagram and the cover photo, 10 pixels per mm (see ../skaarhoj-air-fly/auto.js) */
+{
+const D = { name: "Frame Shot Plus", sku: "FR-SHOT-PLUS-V1B", case: "large", w: 178.5, cx: 945.0, s: 0.052, size: "176 x 178 mm, 82 mm high with the encoders", date: "15 November 2026", mb: "6 MB", usb: true, pg: {"d": 0, "feat": 8, "tab": 13, "dia": 12, "draw": 11, "earth": [10, 11]},
+ intro: "A control panel with eight color displays above eight wide four-way buttons, four encoders, and eight more four-way buttons with displays on the left. The color displays can show a picture of each camera preset. SKAARHOJ calls it a sidecar for a panel like the PTZ View. It weighs 1000 g.",
+ example: "preset, encoder, camera, ip address",
+ groups: [{"id": "btn", "n": "Buttons, encoders and displays", "zoom": 8}, {"id": "rear", "n": "Connections", "zoom": 4}],
+ gaps: ["The pictures on the color displays are left out of the model. Those displays show a plain gray field."],
+ parts: [
+  { id: "enc", n: "Encoders", what: "Four rotary controls with a ring of light. On the cover photo they set auto iris, iris, gain mode and gain.", ids: "9 to 12", k: "knob rotary iris gain exposure knop diafragma draaien" },
+  { id: "oledenc", n: "Encoder displays", what: "Show the function and value of the encoder below them.", spec: [["Size", "112 x 32 pixels"]], k: "screen value scherm" },
+  { id: "preset", n: "Upper wide buttons", what: "Four wide four-way buttons. On the cover photo each one is a camera preset, with a picture on the display above it.", ids: "17 to 20", k: "preset recall store voorkeuze" },
+  { id: "camera", n: "Lower wide buttons", what: "Four wide four-way buttons. On the cover photo they choose camera 1 to 4.", ids: "13 to 16", k: "camera select kiezen" },
+  { id: "color", n: "Color displays", what: "Eight color displays with the label of the button below them. SKAARHOJ says they can show a picture that is taken when you store a preset, or your own labels in color.", spec: [["Size", "96 x 64 pixels, color"]], k: "screen thumbnail picture preset frame grab scherm kleur" },
+  { id: "left", n: "Left buttons", what: "Eight four-way buttons in two columns. On the cover photo five open settings (Home, Exposure, Color, Details, Matrix). The others are the menu page, Shift and the page of presets.", ids: "1 to 8", k: "menu page settings exposure color matrix shift" },
+  { id: "oled", n: "Button displays", what: "Eight small OLED displays with the label of the button below them. One of the displays shows the IP address after the panel connects to the network.", spec: [["Size", "64 x 48 pixels"]], k: "screen oled label scherm ip address", p: [8, 13, 17] }
+ ],
+ e: [
+  ["o", "oled", 178, 295, 150, 116, null, "Settings|Home"],
+  ["o", "oled", 398, 295, 150, 116, null, "Settings|Exposure"],
+  ["o", "oledenc", 714, 294, 217, 72, null, "*Auto Iris|Auto"],
+  ["o", "oledenc", 974, 294, 217, 72, null, "*Iris (Abstract)|213"],
+  ["o", "oledenc", 1235, 294, 217, 72, null, "*Gain Mode|Manual"],
+  ["o", "oledenc", 1495, 294, 217, 72, null, "*Gain|3.5dB"],
+  ["o", "oled", 178, 630, 150, 116, null, "Settings|Color"],
+  ["o", "oled", 398, 630, 150, 116, null, "Settings|Details"],
+  ["o", "oled", 178, 965, 150, 116, null, "Settings|Matrix"],
+  ["o", "oled", 398, 965, 150, 116, null, "*Menu Page|1-5"],
+  ["o", "oled", 178, 1300, 150, 116, null, "*Shift|Off"],
+  ["o", "oled", 398, 1300, 150, 116, null, "*Preset Page|Prs 1-8"],
+  ["b", "left", 181, 458, 144, 94, "#cbdef0"],
+  ["b", "left", 401, 458, 144, 94, "#b6dafd"],
+  ["b", "left", 181, 793, 144, 94, "#cbddef"],
+  ["b", "left", 401, 793, 144, 94, "#cbddef"],
+  ["b", "preset", 721, 978, 204, 124, "#da9ce6"],
+  ["b", "preset", 981, 978, 204, 124, "#da9ce6"],
+  ["b", "preset", 1242, 978, 204, 124, "#da9ce7"],
+  ["b", "preset", 1502, 978, 204, 124, "#da9ce6"],
+  ["b", "left", 181, 1128, 144, 94, "#cbdef0"],
+  ["b", "left", 401, 1128, 144, 94, "#cbddef"],
+  ["b", "left", 181, 1463, 144, 94, "#b7efef"],
+  ["b", "left", 401, 1463, 144, 94, "#f0f0f0"],
+  ["b", "camera", 721, 1433, 204, 124, "#e3a39a"],
+  ["b", "camera", 981, 1433, 204, 124, "#bae692"],
+  ["b", "camera", 1242, 1433, 204, 124, "#e6e6c9"],
+  ["b", "camera", 1502, 1433, 204, 124, "#f7f8bf"],
+  ["c", "enc", 758, 441, 130, 130, "#d19e71"],
+  ["c", "enc", 1018, 441, 130, 130, "#c69467"],
+  ["c", "enc", 1279, 441, 130, 130, "#cf9660"],
+  ["c", "enc", 1539, 441, 130, 130, "#ce9a6a"],
+  ["k", "color", 722, 780, 201, 133, null, "BirdDog - Prst 10|"],
+  ["k", "color", 983, 780, 201, 133, null, "BirdDog - Prst 2|"],
+  ["k", "color", 1244, 780, 201, 133, null, "BirdDog - Prst 3|"],
+  ["k", "color", 1505, 780, 201, 133, null, "BirdDog - Prst 4|"],
+  ["k", "color", 722, 1235, 201, 133, null, "Cam 1|AVER PTC500"],
+  ["k", "color", 983, 1235, 201, 133, null, "Cam 2|PTZOptics Cam"],
+  ["k", "color", 1244, 1235, 201, 133, null, "Cam 3|JVC KY-PZ400"],
+  ["k", "color", 1505, 1235, 201, 133, null, "Cam 4|BirdDog P400"]
+ ]
+ };
+Guide(SkPage(D));
+}

@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Odyssey7Q+ User Manual (PDF)", "https://www.lensrentals.com/product-assets/2bf35d79-5717-4d04-baf9-41d1b7e76a71/Odyssey7Q%20Plus%20User%20Manual%202018.03.pdf", "firmware release 2018.03, updated 20 March 2018"]], "items": [
+{"id": "f1", "n": "Yellow or red temperature text", "msg": 1, "p": [26], "do": [["The recorder gets too hot. At 61 °C it starts no new recording, at 65 °C it stops", "Let it cool down, out of the sun."]], "k": "overheating"},
+{"id": "f2", "n": "Yellow or red voltage text", "msg": 1, "p": [26], "do": [["The power is too low. At 6.5 V it starts no new recording, at 6.0 V it stops", "Change the battery."]], "k": "low battery"},
+{"id": "f3", "n": "There is a large blue bar in the recording", "p": [24], "do": [["The recording option is not activated, so it runs as a demo", "Activate the option."]], "k": "watermark"},
+{"id": "f4", "n": "The recorder does not start by itself", "p": [22], "do": [["", "Press the PWR ON button next to the power socket."]], "k": "no power, dead"},
+{"id": "f5", "n": "The SSDs show as full after a power cut", "p": [60], "do": [["The recorder protects the last recording this way", "Copy the footage first. Then you can go on recording."]], "k": "power loss, recover"},
+{"id": "f6", "n": "The recorder does not go back to normal after the source was lost", "p": [60], "do": [["The last clip was not closed", "Take the power off and turn it on again."]], "k": "error messages, hang"},
+{"id": "f7", "n": "Playback is jumpy", "p": [72], "do": [["", "Choose a point inside the clip and press PLAY. If that does not help, deselect the clip and select it again."]], "k": "RAW, stutter"},
+{"id": "f8", "n": "The recorder sees the wrong frame rate with Canon RAW", "p": [72], "do": [["It missed the change on the camera", "Go in and out of playback, or unplug SDI A and plug it in again."]], "k": "fps"},
+{"id": "f9", "n": "Error Reading Update File", "msg": 1, "p": [74], "do": [["The update could not be read", "Take the power off and on, then run the update again."]], "k": "firmware"}]});

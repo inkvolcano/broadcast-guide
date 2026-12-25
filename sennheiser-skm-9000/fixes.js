@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Digital 9000 system manual", "https://assets.sennheiser.com/download/assets/Digital_9000_Manual_06_2017_EN.pdf/2233eeeae7b511f0ae307aeaa9c3764a", "06/2017"]], "items": [
+{"id": "f1", "n": "The transmitter can't be operated and shows \"LOCK\"", "p": [112], "do": [["The lock mode is on", "Switch it off."]], "k": "locked"},
+{"id": "f2", "n": "The transmitter shows no sign of life", "p": [112], "do": [["The batteries are empty", "Replace the batteries or recharge the accupack."]], "k": "no power dead"},
+{"id": "f3", "n": "There is no RF signal at the receiver", "p": [112], "do": [["Transmitter and receiver are on different frequencies", "Scan for a frequency and synchronize them."], ["The distance is too large", "Bring the transmitter closer to the antennas."], ["The RF signal is switched off (\"RF Mute\")", "Switch it on."]], "k": "no sound link"},
+{"id": "f4", "n": "The sound is noisy or distorted", "p": [112], "do": [["The input gain is too low or too high", "Adjust the input gain."]], "k": "hiss clip"}]});

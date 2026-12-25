@@ -1,0 +1,23 @@
+/* SKAARHOJ ETH-GPI Link. Facts: the maker's user manual of 16 November 2026. p = printed page, PDF page = p + 1. Case, connection plate and page: ../skaarhoj-air-fly/box.js */
+{
+const D = { sku: 'ETH-GPI-LINK-V2', date: '16 November 2026', mb: '5 MB',
+ link: {"ip": "192.168.8.136", "mask": "255.255.248.0", "gw": "192.168.10.1", "dhcp": 1, "kind": "gpi", "ph": "e.g. My Device 1", "reset": "Hold the config button for 10 seconds. This clears everything, also the network settings.", "np": ["http"], "pg": {"signin": 19, "adv": 22, "fw": 23, "reset": 23, "serial": 24, "disco": 16, "usb": 17, "setip": 18, "clean": 50, "net": 21, "control": 28, "full": 28, "services": 29, "raw": 32, "tsl": 35, "ember": 39, "devices": 39, "http": 41, "logic": 44, "link": 46, "settings": 48}, "name": "ETH-GPI Link"},
+ name: 'ETH-GPI Link', box: 'big', dist: 16, pc: [10], pe: [11], config: 'Hold it for 10 seconds to go back to the factory settings. This clears everything, also the network settings.', erase: "A small hole that the drawing shows. This manual does not explain it. In the manuals of the ETH-B4 Link and ETH-LANC Link the hole at this place is a button that erases the firmware, so leave it alone.",
+ labels: { lan: 'Ethernet', dc: '12V(+)', usbmicro: 'Prog', status: 'Status', config: 'Config' }, prints: [['Ethernet', -10.4, 7.3, 1.9], ['12V(+)', 3.1, 7.2, 1.7], ['Prog', -24.3, -10.2, 1.4], ['Status', 2.2, -10.5, 1.3, { rot: -.6 }], ['Config', 8.1, -9.8, 1.3, { rot: -.6 }]], sources: [{ n: 'Product page, with a photo of the rear', url: 'https://www.skaarhoj.com/product/eth-gpi-link' }],
+ example: 'pinout, relay, debounce, ember, tsl',
+ intro: 'A box that connects contacts to the network: 8 inputs and 8 relay outputs, all isolated. It works with Reactor, but also directly with a video switcher, TSL and Ember+. It weighs 216 g.',
+ view: { v: { main: { n: 'Box', az: -30, el: 24, d: 16 }, front: { n: 'Front', az: 0, el: 4, d: 13 }, rear: { n: 'Rear', az: 180, el: 4, d: 13 }, top: { n: 'Top', az: -30, el: 70, d: 16 }, side: { n: 'Side', az: -90, el: 4, d: 16 } }, c: [0, 1.2, 0] },
+ parts: [
+  { id: 'db1', n: 'GPIO connector', label: 'GPIO Connections', p: [11], what: 'Has 8 inputs and 8 outputs. Connect an input to ground to turn it on. An output is a relay that connects its pin to ground.', spec: [['Inputs 1 to 8', 'Pins 10, 9, 8, 7, 6, 5, 4, 3'], ['Outputs 1 to 8', 'Pins 23, 22, 21, 20, 19, 18, 17, 16'], ['Ground', 'All other pins'], ['Relay', '30 V DC, 1 A at most'], ['Connector', 'DB25 socket']], go: 'control', k: 'pinout pins db25 sub-d gpi gpo relay contact tally aansluiting' }
+  ],
+ tasks: [{ n: 'Test an input or output', say: 'test gpi gpo relay simulate contact testen', steps: ['Open the web page of the box. The page Control opens.', 'Click an input to act as if it is closed to ground.', 'Click an output to switch its relay.'], p: [28], go: 'control', c: ['db1'] },
+  { n: 'Let an input switch an output', say: 'logic timer toggle gpi to gpo zonder software', steps: ['Open the page Logic and turn on Enable Logic.', 'In the row of the input, choose the outputs and the mode.', 'Press Save.'], p: [44], go: 'logic', c: ['db1'] },
+  { n: 'Join two boxes over the network', say: 'link extend gpio distance tally box koppelen', steps: ['Open the page Link on the box with the inputs.', 'Turn on Enable Linking and enter the IP address of the other box.', 'Leave linking off on the other box. Both must be on the same subnet.'], p: [46], go: 'link', c: ['lan'] },
+  { n: 'Stop double presses of a contact', say: 'debounce bounce flicker input dubbel', steps: ['Open the page Settings.', 'Make Input Debounce longer. It is 50 ms from the factory.', 'Press Save.'], p: [48], go: 'settings', c: ['db1'] }],
+ modelNote: 'Built from the manual: the technical drawing on page 12 (81 x 126 x 32 mm), the pin drawing on page 11 and the photo on the cover.',
+ unsure: ['The manual shows the rear plate only as an outline. The prints on it come from the photo on the product page, which shows an earlier version with a blue plate. In the model the plate is black, like the front.', 'The depth of the grooves on the side is not in the drawing.'],
+ gaps: ['The table on page 12 gives the size as 132 x 82 x 30 mm, while the drawing says 81 x 126 x 32 mm. The model follows the drawing. ', 'The look of a switched-on input or output in the copy of the web page is not from a picture, because the manual only pictures them off.', 'The page HTTP is described but not pictured, and the page About is not pictured.'],
+ parts3d: A => { SkDb25(A, 'db1', -.2, 0); A.print('GPIO Connections', 0, 7.6, 2.2); A.print('In 1-8 = Pin 10-3 / Out 1-8 = Pin 23-16 / Rest are GND', 0, -7.2, 1.1); }
+};
+Guide(SkBoxPage(D));
+}

@@ -1,0 +1,3 @@
+/* the display of the MS-812: two lines of eight characters. Shared by the 3D model and the practice screen */
+function lcd812(c,x,y,w,h,t,cur,off){c.fillStyle=off?'#23292a':'#2b3533';c.fillRect(x,y,w,h);const cw=w/8.7,ch=h/2.24,ox=x+(w-cw*8)/2,oy=y+(h-ch*2)/2;c.textAlign='center';c.textBaseline='middle';c.font=`600 ${Math.round(ch*.82)}px "DejaVu Sans Mono","Courier New",monospace`;
+ for(let r=0;r<2;r++)for(let i=0;i<8;i++){c.fillStyle=off?'#262d2d':'#303c39';c.fillRect(ox+i*cw+cw*.07,oy+r*ch+ch*.05,cw*.86,ch*.9);const a=(t[r]||'')[i];if(a&&a!=' '){c.fillStyle='#d9ecd8';c.fillText(a,ox+(i+.5)*cw,oy+(r+.54)*ch)}if(cur==r*8+i){c.fillStyle='#d9ecd8';c.fillRect(ox+i*cw+cw*.12,oy+(r+1)*ch-ch*.12,cw*.76,ch*.07)}}}

@@ -1,0 +1,39 @@
+/* Practice panel for the SAP-1626 (#a) and SAP-612 (#b). What it does comes from the manuals 98306 and 98302. */
+(()=>{const id=location.hash.slice(1)=='b'?'b':'a',big=id=='a',$=q=>document.querySelector(q),st=SAP.start(id),PG=big?[13,14,15]:[5,6],MAN='https://products.telex.com/download/'+(big?'98306#page=':'98302#page='),OFF=big?0:2;
+let sup=1,pgm=PG.map(()=>false),sel=big?['e',0,1]:['s',0,1],said=null;
+const ROW=big?[['c',6,'Camera'],['e',20,'Line']]:[['s',12,'Output']],MIN=big?0:1,MAX=big?15:6,bus=big?'channel':'bus',Bus=big?'Channel':'Bus';
+const val=(k,i,r)=>big?st[k+r][i]:st.a[i*2+r-1],put=(k,i,r,v)=>{big?st[k+r][i]=v:st.a[i*2+r-1]=v},nm=k=>ROW.find(q=>q[0]==k)[2];
+const wet=v=>big?v>0&&v<=sup*3:sup=='x'?v==1:v%2==1&&v<=sup*2-1,dead=v=>v==0,mute=v=>!big&&sup=='x'&&v==1,prog=v=>PG.includes(v)&&pgm[PG.indexOf(v)];
+const who=v=>{const o=[];for(const [k,n] of ROW)for(let i=0;i<n;i++)for(const r of [1,2])if(val(k,i,r)==v)o.push([k,i,r]);return o},lab=([k,i,r],s)=>nm(k)+' '+(i+1)+(s?'':' (channel '+r+')');
+const LIST=a=>a.length>9?a.slice(0,8).join(', ')+' and '+(a.length-8)+' more':a.join(', ');
+function explain(){if(said)return said;const [k,i,r]=sel,v=val(k,i,r),L=nm(k)+' '+(i+1)+', channel '+r,o=who(v).filter(q=>!(q[0]==k&&q[1]==i&&q[2]==r)),P=big?[19]:[9];
+ if(dead(v))return {t:L+': off',w:r==2?'On 0 this channel is connected to ground, so nothing is heard on it.':'On 0 this channel has no intercom line and no power. A beltpack that needs power from the line does not work.',how:'Turn the wheel to choose a channel.',p:[35]};
+ let w=mute(v)?'With another power source, bus 1 only gives power. You can\u2019t talk on it.':o.length?'Shares it with '+LIST(o.map(q=>lab(q)))+'. All of them hear each other.':'Nobody else is on it yet.';if(prog(v))w+=' Program '+(PG.indexOf(v)+1)+' is heard here too.';
+ let h='';if(r==1)h=wet(v)?'This '+bus+' has power, so a beltpack that takes power from the line works.':'No power on this '+bus+'. A beltpack that takes power from the line does not work here.';else h=big?'Channel 2 may be on any channel, with or without power.':'Channel 2 only carries sound, so any bus is fine.';
+ if(big&&r==1&&v>12)h='Channels 13 to 15 never have power. The manual advises against them in the upper row.';
+ return {t:L+' is on '+bus+' '+v,w,how:h,p:r==1?(big?[19,35]:[7,9]):big&&v>12?[19,21]:P}}
+const say=(t,w,p,how)=>said={t,w,p:[].concat(p),how};
+const power=()=>{if(big)return say(sup?sup+(sup>1?' power supplies':' power supply')+' connected':'No power supply connected',sup?'Channels 1 to '+sup*3+' have power. The others do not.':'No channel has power. Only stations with their own power work.',[7,35],sup<4?'Inputs without a supply need a termination plug.':'');
+ if(sup=='x')return say('Another power source on CH 1-2','Bus 1 gives power only. Set channel 1 of every beltpack to bus 1, and use the other busses to talk.',7,st.t.every(x=>x)?'All termination switches are in, as they must be.':'Push all five termination switches in for this source.');
+ return say(sup?sup+(sup>1?' RTS supplies':' RTS supply')+' connected':'No power supply connected',sup?['Bus 1 has power.','Bus 1 and 3 have power.','Bus 1, 3 and 5 have power.'][sup-1]+' A PS8 or PS15 gives power on the first channel of its connector only.':'No bus has power.',7,sup&&st.t.some(x=>x)?'Leave the termination switches out with these supplies. They have their own termination.':sup?'The termination switches are out, as they must be.':'')};
+const card=(k,n)=>Array.from({length:n},(_,i)=>`<div class="l" id="${k}${i}"><b>${i+1}</b>${[1,2].map(r=>`<div class="w" id="${k}${i}_${r}"><span></span><button data-a="st:${k}:${i}:${r}:-1" aria-label="${nm(k)} ${i+1}, channel ${r}, down">\u2212</button><button data-a="st:${k}:${i}:${r}:1" aria-label="${nm(k)} ${i+1}, channel ${r}, up">+</button></div>`).join('')}</div>`).join('');
+$('#a').innerHTML=`<div class="bar" id="pw"><label>Power supplies <select id="sup">${(big?[0,1,2,3,4]:[0,1,2,3,'x']).map(v=>`<option value="${v}"${v==1?' selected':''}>${v=='x'?'Another power source':big?v+(v?' (channels 1 to '+v*3+')':''):v+(v?' (bus '+['1','1 and 3','1, 3 and 5'][v-1]+')':'')}</option>`).join('')}</select></label>${PG.map((v,i)=>`<button data-a="pgm:${i}">Program ${i+1} on ${v}</button>`).join('')}<button data-a="clear">All to ${big?'0':'the start'}</button></div>
+${big?'':`<div class="bar" id="tm"><span>Termination switches, in or out</span>${[2,3,4,5,6].map((c,i)=>`<button data-a="tm:${i}">CH${c}</button>`).join('')}</div>`}
+<div class="p">${big?`<h2 id="ext">External user stations. Upper wheel: channel 1. Lower wheel: channel 2.</h2><div class="g">${card('e',20)}</div><h2 id="cam">Cameras</h2><div class="g six">${card('c',6)}</div>`:`<h2 id="sw">Outputs. Upper number: channel 1. Lower number: channel 2.</h2><div class="g six">${card('s',12)}</div>`}</div>
+<div class="say" id="say" aria-live="polite"></div><h2>Who is on each ${bus}</h2><div id="tb"></div><p class="note">An orange number in an upper row means: no power there for a beltpack. The number of supplies and the program sound are choices for practice.</p>`;
+let last='';
+const act_={st:x=>{const [k,i,r,d]=x.split(':'),I=+i,Q=+r;let v=val(k,I,Q)+(+d);if(v>MAX)v=big?MIN:MAX;if(v<MIN)v=big?MAX:MIN;put(k,I,Q,v);sel=[k,I,Q];said=null},
+ c:x=>big_('c',x),e:x=>big_('e',x),s:x=>{const [r,i,v]=x.split(':').map(Number);put('s',i-1,r,v);sel=['s',i-1,r];said=null},sup:x=>{sup=x=='x'?'x':+x;$('#sup').value=x;power()},pgm:x=>{pgm[+x]=!pgm[+x];const v=PG[+x];say('Program '+(+x+1)+(pgm[+x]?' connected':' taken out'),pgm[+x]?'Everyone on '+bus+' '+v+' hears it.':Bus+' '+v+' is now an extra intercom '+bus+'.',big?21:8,big?'Program goes on the lower row, because this channel has no power.':'')},
+ clear:()=>{Object.assign(st,SAP.start(id),big?{}:{t:st.t});sel=big?['e',0,1]:['s',0,1];said=null},tm:x=>{st.t[+x]^=1;power()},term:x=>{if(!big){st.t=st.t.map(()=>+x);power()}}};
+const big_=(k,x)=>{const [r,i,v]=x.split(':').map(Number);put(k,i-1,r,v);sel=[k,i-1,r];said=null};
+const act=s=>{const i=s.indexOf(':'),t=i<0?s:s.slice(0,i);(act_[t]||(()=>{}))(i<0?'':s.slice(i+1));render()};
+const goTo=g=>{if(g=='pw')power();else{said=null;sel=[g=='cam'?'c':big?'e':'s',0,1]}render();$('#'+g)?.scrollIntoView?.({block:'nearest'})};
+function render(){for(const [k,n] of ROW)for(let i=0;i<n;i++){$('#'+k+i).classList.toggle('on',!said&&sel[0]==k&&sel[1]==i);for(const r of [1,2]){const e=$(`#${k}${i}_${r}`),v=val(k,i,r);e.firstElementChild.textContent=v;e.classList.toggle('bad',r==1&&v>0&&!wet(v))}}
+ document.querySelectorAll('[data-a^="pgm"]').forEach((b,i)=>b.setAttribute('aria-pressed',pgm[i]));document.querySelectorAll('[data-a^="tm:"]').forEach((b,i)=>{b.setAttribute('aria-pressed',!!st.t[i]);b.textContent='CH'+(i+2)+(st.t[i]?' in':' out')});
+ let h='';for(let v=1;v<=MAX;v++){const o=who(v);if(!o.length)continue;h+=`<tr><th>${v}</th><td>${mute(v)?'Power only':wet(v)?'Power':'No power'}${prog(v)?', program':''}</td><td>${LIST(o.map(q=>lab(q)))}</td></tr>`}
+ $('#tb').innerHTML=h?`<table><tr><th>${Bus}</th><th>At the back</th><th>Stations</th></tr>${h}</table>`:'<p class="note">Nobody yet. Turn a wheel above.</p>';
+ const e=explain(),t=`<h3>${e.t}</h3><p>${e.w}</p>${e.how?`<p>${e.how}</p>`:''}<p><small>Manual: ${[].concat(e.p).map(n=>`<a href="${MAN}${n+OFF}" target="_blank" rel="noopener">page ${n}</a>`).join(', ')}</small></p>`;if(t!=last)$('#say').innerHTML=last=t;
+ parent.postMessage({sim:{h:Math.ceil(document.body.scrollHeight)+2,state:JSON.parse(JSON.stringify(st))}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.a)act(b.dataset.a)});$('#sup').addEventListener('change',e=>act('sup:'+e.target.value));
+addEventListener('message',e=>{const g=e.data&&e.data.guide;if(!g)return;if(g.act)act(g.act);if(g.go)goTo(g.go)});addEventListener('resize',render);
+render();window.__sim={act,goTo,explain,st}})();

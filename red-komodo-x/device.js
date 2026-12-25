@@ -3,7 +3,7 @@
 Guide({title:"RED KOMODO-X",maker:"RED",example:"lower the ISO",
  intro:"Compact 6K cinema camera with a touchscreen on top. Turn the model, tap a button, light or connector to read what it does, and use its screen and menus.",
  manual:{url:UM,name:"KOMODO-X Operation Guide (PDF)",date:"955-0218, V1.0, Rev. A, 2023",note:"This is RED’s own guide. The copy is on the site of the shop Adorama. Page numbers here are those of the PDF, which are 7 higher than the printed ones."},
- sources:[{n:"RED downloads page, for the newest guide and firmware",url:"https://www.red.com/downloads"}],
+ sources:[{n:"Newer KOMODO-X guide V2.1 on RED’s site, as web pages",url:"https://docs.reddigitalcinema.com/955-0219/955-0219_V2.1%20Rev-C%20RED%20PS,%20KOMODO-X%20Operation%20Guide%20HTML/Default.htm"},{n:"RED downloads page, for the newest guide and firmware",url:"https://www.red.com/downloads"}],
  dist:20,center:[0,0,0],floor:-3.5,
  views:{front:{n:"Front",az:-34,el:22},lcd:{n:"Touchscreen",az:180,el:72},rear:{n:"Rear",az:180,el:6},right:{n:"Power side",az:-90,el:4},media:{n:"Media side",az:90,el:4},under:{n:"Underside",az:0,el:-82}},
  groups:[{id:"lcd",n:"Touchscreen and its buttons",zoom:7},{id:"power",n:"Power, REC and right side",zoom:8},{id:"front",n:"Front and lens mount",zoom:8},{id:"media",n:"Card and left side",zoom:8},{id:"rear",n:"Connectors and battery",zoom:7},{id:"top",n:"Top",zoom:8},{id:"under",n:"Underside",zoom:9}],
@@ -30,6 +30,7 @@ Guide({title:"RED KOMODO-X",maker:"RED",example:"lower the ISO",
  {n:"Calibrate the sensor",say:"calibrate, noise, spots, dead pixels, T/E yellow, kalibreren, strepen",steps:["Let the camera warm up. This usually takes about ten minutes.","Put the mount cap on.","Open Maintenance and tap OK beside Calibrate. It takes about 30 seconds."],c:["cap"],go:"calibrate",p:[189,242]}
  ],
  gaps:[
+ "RED has a newer guide, V2.1, in English only as web pages. This guide follows V1.0, the English PDF that opened, so newer firmware can have more settings.",
  "Menus and screens follow the pictures in the guide. Start values are the ones in those pictures. Where the guide states a default, the setting list says so.",
  "Some lists are only partly pictured. Then this guide shows only the values that the guide names, and says so.",
  "The guide does not explain what up, down and SEL do on the home page, what FN beside SEL means, and which keys the button =\\< brings on the keyboard.",

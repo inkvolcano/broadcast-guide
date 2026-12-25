@@ -1,0 +1,2 @@
+/* which recorder this is; the shared files are in atomos-ninja-flame */
+window.AF = {"n": "Shogun Flame", "u": "SHOGUNFL", "ver": "7.03", "did": "ASHFR0G28", "fid": "060907030207", "sdi": "6G-SDI", "inp": 5, "col": "#e9c52a", "left": "01:30:09", "xlr": 1, "lev": ["Line Level (-10dBV)", "Mic Level (-40dBu)", "Pro Level (+24dBu)"], "ltc": "genlock", "ed": "May 2016", "doc": "https://www.fullcompass.com/common/files/28034-AtomosShogunFlameUserManual.pdf", "id": "sf", "fmt": "4KUHDp24"};

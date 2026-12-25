@@ -1,0 +1,2 @@
+/* Evertz 5782ENC and 5782DEC. Page numbers: 5782ENC manual, PDF (printed number + 10); + 1000: 5782DEC manual, PDF (printed + 10); 2001: data sheet of the 570FR. */
+const V82={U:p=>p>2000?'https://evertz.com/products/catalogue/570FR.pdf#page='+(p-2000):`https://evertz.com/resources/manuals/?id=${p>1000?254:255}#page=${p%1000}`,L:p=>p>2000?'570FR data sheet p. '+(p-2000):(p>1000?'5782DEC p. ':'5782ENC p. ')+p%1000};

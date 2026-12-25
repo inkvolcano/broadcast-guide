@@ -1,0 +1,25 @@
+/* Draws the dot displays of the Zoom recorders with a 128 x 64 display (F4 and relatives) from a description of the screen.
+   ZLCD(canvas context, width, height, vm). PICS (one per guide) holds pictures of the display from the manual, one bit per dot. */
+const ZDOT = (() => {
+  const make = (w = 128, h = 64) => { const b = new Uint8Array(w * h), D = { w, h, b,
+    p: (x, y, v = 1) => { if (x >= 0 && y >= 0 && x < w && y < h) b[y * w + x] = v; }, r: (x, y, W, H, v = 1) => { for (let j = y; j < y + H; j++) for (let i = x; i < x + W; i++) D.p(i, j, v); },
+    inv: (x, y, W, H) => { for (let j = y; j < y + H; j++) for (let i = x; i < x + W; i++) if (i >= 0 && i < w && j >= 0 && j < h) b[j * w + i] ^= 1; },
+    len: (s, f = 'b') => { let n = 0; for (const c of String(s)) n += c == ' ' ? (f == 's' ? 3 : 4) : (ZFONT[f][c] || [3])[0] + 1; return Math.max(0, n - 1); },
+    t: (s, x, y, f = 'b', al = 0) => { s = String(s); if (al) x = Math.round(x - D.len(s, f) * (al == 'c' ? .5 : 1)); for (const c of s) { if (c == ' ') { x += f == 's' ? 3 : 4; continue; } const g = ZFONT[f][c]; if (!g) { x += 4; continue; } for (let j = 1; j < g.length; j++) for (let i = 0; i < g[0]; i++) if (g[j] >> (g[0] - 1 - i) & 1) D.p(x + i, y + j - 1); x += g[0] + 1; } return x; },
+    fit: (s, W) => { s = String(s); if (D.len(s) <= W) return s; while (s && D.len(s + '...') > W) s = s.slice(0, -1); return s + '...'; },
+    pic: q => { const a = atob(q); for (let i = 0; i < w * h; i++) b[i] = a.charCodeAt(i >> 3) >> (7 - (i & 7)) & 1; },
+    arrow: (x, y) => { for (const [i, n] of [[0, 1], [1, 2], [2, 3], [3, 2], [4, 1]]) D.r(x, y + i, n, 1); },
+    title: s => { D.r(0, 0, w, 9); const n = D.len(s), x = Math.round((w - n) / 2); D.off(() => D.t(s, x, 1)); }, off: f => { const q = D.p; D.p = (x, y) => q(x, y, 0); f(); D.p = q; },
+    foot: (a, z) => { D.r(0, h - 7, w, 7); D.off(() => { if (a) D.t(a, 1, h - 6, 's'); if (z) D.t(z, w - 1, h - 6, 's', 'r'); }); } }; return D; };
+  const list = (D, vm) => { D.title(vm.title); vm.rows.forEach((r, i) => { const y = 11 + 9 * i; let x = 1; if (vm.choice) { if (r.c) [1, 3, 102, 60, 24].forEach((v, j) => { for (let q = 0; q < 7; q++) if (v >> (6 - q) & 1) D.p(2 + q, y + 1 + j); }); x = 11; } if (r.i) { D.r(2, y, 7, 7); D.r(3, y + 1, 5, 5, 0); if (r.i.endsWith('1')) [[3, 2], [4, 3], [5, 4], [6, 3], [7, 2], [8, 1], [9, 0]].forEach(([a, b]) => { D.p(a, y + b); D.p(a, y + b + 1); }); x = 11; } const sm = vm.choice && r.n.match(/^(.*?) (\([A-Z\/3 ]+\))$/); if (sm) D.t(sm[2], D.t(sm[1], x, y) + 2, y + 1, 's'); else D.t(r.n, x, y); if (r.v && !vm.choice) D.t(D.fit(r.v, Math.min(55, 108 - x - D.len(r.n))), 119, y, 'b', 'r'); if (r.a || (r.v && !r.d)) D.arrow(120, y + 1); if (i == vm.sel) D.inv(0, y - 1, 124, 9); });
+    if (vm.n > vm.max) { const H = D.h - 18, a = 10, s = Math.round(H * vm.off / vm.n), l = Math.round(H * vm.max / vm.n); D.r(125, a, 3, H); D.r(126, a, 1, H, 0); D.r(125, a + s, 3, l); } };
+  const btns = (D, vm, y) => ['Yes', 'No'].forEach((s, i) => { const c = i ? 95 : 36; D.t(s, c, y + 1, 'b', 'c'); if (i == vm.sel) { D.inv(c - 23, y, 46, 8); for (const [a, b] of [[0, 0], [45, 0], [0, 7], [45, 7]]) D.p(c - 23 + a, y + b, 0); } });
+  return { make, vm(vm, w, h, pics) { const D = make(w, h), t = vm.t; if (t == 'off') return D; if (t == 'pic') { D.pic(pics[vm.pic]); return D; }
+    if (t == 'list') list(D, vm); if (t == 'num') { D.title(vm.title); D.r(32, 27, 64, 11); for (const [a, b] of [[32, 27], [95, 27], [32, 37], [95, 37]]) D.p(a, b, 0); D.off(() => { D.t(vm.v, 62, 29, 'b', 'c'); D.p(91, 30); D.r(90, 31, 3, 1); D.r(90, 33, 3, 1); D.p(91, 34); }); }
+    if (t == 'yes') { D.title(vm.title); vm.lines.forEach((l, i) => D.t(l, 64, 13 + i * 10, 'b', 'c')); if (vm.btns) btns(D, vm, 45); }
+    if (t == 'text') { D.title(vm.title); const x = D.t(vm.s, 8, 11); D.r(x, 10, 1, 9); D.t(vm.s.length + '/' + vm.max, 127, 13, 's', 'r'); D.r(1, 20, 126, 1); D.r(0, 21, 1, 36); D.r(127, 21, 1, 36); ZK.keys(vm.m).forEach((k, i) => { const [cx, y] = ZDOT.key(i), lab = { '@m': ZK.names[vm.m], ' ': '(Space)' }[k] || k; D.t(lab, cx, y, 'b', 'c'); if (i == vm.sel) { const n = D.len(lab), a = Math.round(cx - n / 2) - 4, z = a + n + 5; for (const [q, u] of [[a, 1], [z, -1]]) { D.r(q, y, 1, 7); D.p(q + u, y); D.p(q + u, y + 6); } } }); }
+    if (vm.foot) D.foot(vm.foot2, vm.foot); vm.over?.(D); return D; },
+    key: i => i < 28 ? [10 + (i % 10) * 12, 22 + 9 * Math.floor(i / 10)] : i == 28 ? [111, 40] : [[16, 49], [59, 49], [105, 49]][i - 29] };
+})();
+/* letters: three pages, as pictured */
+const ZLCD = (c, W, H, vm, w = 128, h = 64, col = ['#e4ebee', '#15191d']) => { const D = ZDOT.vm(vm, w, h, typeof PICS == 'undefined' ? {} : PICS), k = W / w, off = vm.t == 'off', on = off ? '#6d767a' : col[0]; c.fillStyle = on; c.fillRect(0, 0, W, H); c.fillStyle = col[1]; for (let y = 0; y < h; y++) for (let x = 0, a = -1; x <= w; x++) { const v = x < w && D.b[y * w + x]; if (v && a < 0) a = x; if (!v && a >= 0) { c.fillRect(a * k, y * k, (x - a) * k - (k > 4 ? .6 : 0), k - (k > 4 ? .6 : 0)); a = -1; } } };

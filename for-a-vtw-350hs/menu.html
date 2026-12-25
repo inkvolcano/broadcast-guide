@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MBP Utility practice copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#17181a;color:#eef0f0;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}button,select,input{font:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #7cc0f0;outline-offset:2px}
+#w{display:grid;gap:14px;max-width:760px;margin:auto}.win{background:#28251f;border:2px solid #777}.bar{background:linear-gradient(90deg,#101a78,#9dbbe6);display:flex;justify-content:space-between;align-items:center;font-weight:600;padding:2px 3px 2px 10px}.bar button{background:#cfccc4;color:#111;border:1px solid #555;min-width:30px;min-height:28px;padding:0}
+nav{background:#000;padding:0 0 0 60px;display:flex}nav button{background:none;border:0;color:#8c8c8c;min-height:44px;padding:0 16px}nav button[aria-pressed=true]{color:#fff;font-weight:600}
+.pg{padding:16px 22px 26px;min-height:430px}h2{font:600 17px "Barlow Semi Condensed",sans-serif;margin:16px 0 10px;padding-bottom:7px;border-bottom:1px dotted #8a867c}h2:first-child{margin-top:0}
+.r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;border-radius:4px}.b{background:linear-gradient(#4b4b4d,#38383a);border:0;color:#e6e6e6;min-height:42px;min-width:92px;padding:0 10px}.b[aria-pressed=true]{background:linear-gradient(#8ad95a,#6cc53b);color:#0d1a05;font-weight:600}
+.st{background:#f6fbfb;color:#111;min-width:100px;min-height:32px;text-align:center;font-weight:600;padding:4px}.l{width:58px;text-align:right;padding-right:6px}input[type=number]{width:130px;height:40px;border:1px solid #888;background:#fff;color:#111;padding:0 8px}input[type=range]{flex:1 1 140px;height:40px;accent-color:#7ed14c}
+#std{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:480px}#std .b{min-width:0;padding:0 2px}canvas{width:76px;height:44px;border:2px solid #000;background:#000}.box{background:#25272a;border-radius:6px;padding:12px 14px}.box h3{font:600 18px "Barlow Semi Condensed",sans-serif;margin:0 0 8px}.box p{margin:6px 0 0;color:#c8cdd0}.box .warn{color:#ffd98a}
+#say:empty{display:none}.mk{outline:4px solid #ffb400;outline-offset:4px}ul{margin:6px 0 0;padding-left:20px}.off{display:grid;place-items:center;text-align:center;color:#c8cdd0}
+@media(max-width:480px){#std{grid-template-columns:repeat(2,1fr)}.pg{padding:14px 10px 20px}nav{padding-left:0}.b{min-width:78px}.l{width:46px}}
+</style></head><body><div id="w">
+<div class="box"><h3>The unit</h3><div class="r"><button class="b" id="pw">POWER</button><button class="b" id="fan">Fan failure</button><span id="pws"></span></div>
+<div class="r"><span>Signal in GENLOCK IN:</span><button class="b" data-ref="">none</button><button class="b" data-ref="BB">Black burst</button><button class="b" data-ref="TRI">Tri-level sync</button></div><p>These buttons stand for what you do to the real unit. They are not part of the program.</p></div>
+<div id="say" class="box" aria-live="polite"></div><div class="win" id="win"></div><div class="box" id="res"></div></div>
+<script>
+// Working copy of the FOR-A MBP Utility. Pictures: manual p. 15 (Genlock) and p. 17 (Mixer). Ranges and defaults: p. 16.
+const F={'1080/59.94i':[1100,1099,562,562],'1080/50i':[1320,1319,562,562],'720/59.94p':[825,824,375,374],'720/50p':[990,989,375,374],'525/60':[858,857,262,262],'625/50':[864,863,312,312]};
+const st={pw:0,led:0,fan:0,ref:'',open:0,tab:'Info',std:'1080/59.94i',mem:{},bar:0,mix:{PGM:'Linear',PREV:'Linear'},bg:{PGM:'OFF',PREV:'OFF'}};
+for(const f in F)st.mem[f]={ref:'BB',H:0,V:0};
+const $=s=>document.querySelector(s),B=(a,t,on)=>`<button class="b" data-a="${a}"${on===undefined?'':` aria-pressed="${!!on}"`}>${t}</button>`;let timer,mark='';
+function draw(){const m=st.mem[st.std],w=$('#win'),run=st.led&&st.open;
+ $('#pw').setAttribute('aria-pressed',!!st.pw);$('#pw').textContent=st.pw?'POWER on':'POWER off';$('#fan').setAttribute('aria-pressed',!!st.fan);
+ $('#pws').textContent=!st.pw?'POWER light: unlit.':!st.led?'Starting. The light takes about 5 seconds.':'POWER light: green.'+(st.fan?' FAN light: red.':'');
+ document.querySelectorAll('[data-ref]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ref==st.ref));
+ if(!run){w.innerHTML=`<div class="pg off"><div><p>${st.led?'The MBP Utility is closed. Exit the VTW software before you start it.':'The unit is off.'}</p>${st.led?B('open','Start FOR-A_MBP_Utility'):B('on','Turn the unit on')}</div></div>`}
+ else{const lock=!st.ref?'NONE':st.ref==m.ref?'LOCK':'UNLOCK',[hl,hh,vl,vh]=F[st.std];
+  const pages={Info:()=>`<p>This page shows information about the installed boards. The manual does not picture it, so it is not drawn here.</p>`,
+  Genlock:()=>`<h2>TV Standard</h2><div class="r" id="std">${Object.keys(F).map(f=>B('std:'+f,f,f==st.std)).join('')}</div><h2>Reference Input</h2><div class="r" id="refin">${B('ref:BB','BB',m.ref=='BB')}${B('ref:TRI','TRI',m.ref=='TRI')}<span class="st" id="lock">${lock}</span></div><h2>ColorBar</h2><div class="r" id="bar"><canvas width="152" height="88" aria-label="Color bar"></canvas>${B('bar:1','Write')}${B('bar:0','Clear')}</div><h2>Genlock Phase</h2>${[['V',vl,vh],['H',hl,hh]].map(([n,a,b])=>`<div class="r" id="ph${n}"><label class="l" for="n${n}">${n} :</label><input type="number" id="n${n}" data-p="${n}" min="${-a}" max="${b}" step="1" value="${m[n]}"><input type="range" data-p="${n}" aria-label="${n} phase slider" min="${-a}" max="${b}" step="1" value="${m[n]}">${B('unity:'+n,'Unity')}</div>`).join('')}`,
+  Mixer:()=>`<h2>Mix Mode</h2><div id="mix">${['PGM','PREV'].map(o=>`<div class="r"><span class="l">${o} :</span>${['Linear','Add'].map(v=>B(`mix:${o}:${v}`,v,st.mix[o]==v)).join('')}</div>`).join('')}</div><h2>Background (INPUT V/K)</h2><div id="bg">${['PGM','PREV'].map(o=>`<div class="r"><span class="l">${o} :</span>${['OFF','ON'].map(v=>B(`bg:${o}:${v}`,v,st.bg[o]==v)).join('')}</div>`).join('')}</div>`};
+  w.innerHTML=`<div class="bar"><span>FOR-A MBP Utility</span><button data-a="close" aria-label="Close">✕</button></div><nav>${Object.keys(pages).map(t=>`<button data-a="tab:${t}" aria-pressed="${t==st.tab}">${t}</button>`).join('')}</nav><div class="pg">${pages[st.tab]()}</div>`;
+  const c=w.querySelector('canvas');if(c){const g=c.getContext('2d');['#c0c0c0','#c0c000','#00c0c0','#00c000','#c000c0','#c00000','#0000c0'].forEach((q,i)=>{g.fillStyle=q;g.fillRect(i*22,0,22,88)})}}
+ let h='';if(run&&st.tab=='Mixer')h='<h3>What comes out</h3>'+['PGM','PREV'].map(o=>`<p><b>${o}:</b> ${st.bg[o]=='OFF'?'only the images made by the VTW, even with a signal on INPUT V or K.':st.mix[o]=='Add'?'the images of the VTW mixed with the video and key on INPUT V and K.':'<span class="warn">Background ON needs Mix Mode set to Add (manual p. 17).</span>'}</p>`).join('');
+ else if(run&&st.tab=='Genlock'){const l=!st.ref?'NONE':st.ref==m.ref?'LOCK':'UNLOCK';h=`<h3>${l}</h3><p>${{NONE:'There is no reference in GENLOCK IN. Check the signal.',LOCK:'The chosen reference is present and the unit is locked to it.',UNLOCK:'The reference in GENLOCK IN is not the kind you chose here. Check the signal.'}[l]}</p><p>H phase ${-hl(F[st.std])} to +${F[st.std][1]} clocks, V phase ${-F[st.std][2]} to +${F[st.std][3]} lines for ${st.std}. The choice and both values are kept for each format.</p>${st.bar?'<p>The color bar is being put out.</p>':''}`}
+ $('#res').innerHTML=h;$('#res').hidden=!h;
+ if(mark){const e=$(mark);e?.classList.add('mk');setTimeout(()=>e?.classList.remove('mk'),2200);mark=''}post()}
+const hl=f=>f[0];let lastH=0;
+function post(){parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:{pw:st.pw,led:st.led,fan:st.fan}}},'*')}
+function say(t){$('#say').textContent=t}
+function power(on,quick){clearTimeout(timer);st.pw=on;if(!on){st.led=0;st.open=0}else if(quick)st.led=1;else timer=setTimeout(()=>{st.led=1;draw()},5000)}
+function act(a){const [c,x,y]=a.split(':'),m=st.mem[st.std];say('');
+ if(c=='pw'||c=='on'){const on=c=='on'?1:x===undefined?+!st.pw:+x;power(on);say(on?'Switch on. The green light needs about 5 seconds.':'Shut down Windows before you use this switch. Wait at least 10 seconds before you turn it on again.')}
+ else if(c=='fan'){st.fan=x===undefined?+!st.fan:+x;if(!st.led)power(1,1);if(st.fan)say('The FAN light is red: one or more fans failed. Turn the unit off and contact the dealer.')}
+ else if(c=='sig')st.ref=x||'';
+ else if(c=='open'){st.open=1;st.tab='Info'}
+ else if(c=='close'){st.open=0;say('Now you can start the VTW software.')}
+ else{if(!st.led)power(1,1);st.open=1;
+  if(c=='tab')st.tab=x;
+  if(c=='std'){st.tab='Genlock';st.std=x}if(c=='ref'){st.tab='Genlock';m.ref=x}if(c=='bar'){st.tab='Genlock';st.bar=+x}if(c=='unity'){st.tab='Genlock';m[x]=0}
+  if(c=='mix'){st.tab='Mixer';st.mix[x]=y}if(c=='bg'){st.tab='Mixer';st.bg[x]=y}}
+ draw()}
+function go(g){const M={std:['Genlock','#std'],ref:['Genlock','#refin'],lock:['Genlock','#lock'],bar:['Genlock','#bar'],v:['Genlock','#phV'],h:['Genlock','#phH'],mix:['Mixer','#mix'],bg:['Mixer','#bg'],info:['Info','.pg']}[g];if(!M)return;if(!st.led)power(1,1);st.open=1;st.tab=M[0];mark=M[1];draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='pw')act('pw');else if(b.id=='fan')act('fan');else if(b.dataset.ref!==undefined&&!b.dataset.a)act('sig:'+b.dataset.ref);else if(b.dataset.a){const a=b.dataset.a;act(a);$(`[data-a="${a}"]`)?.focus({preventScroll:true})}});
+function phase(e){const n=e.target.dataset?.p;if(!n)return;const f=F[st.std],lo=n=='H'?-f[0]:-f[2],hi=n=='H'?f[1]:f[3],v=Math.max(lo,Math.min(hi,Math.round(+e.target.value||0)));st.mem[st.std][n]=v;document.querySelectorAll(`[data-p="${n}"]`).forEach(i=>{if(i!=e.target||e.type=='change')i.value=v})}
+document.addEventListener('input',phase);document.addEventListener('change',phase);
+addEventListener('message',e=>{const g=e.data?.guide;if(!g)return;if(g.go!=null)go(g.go);else if(g.act)act(g.act)});addEventListener('resize',post);draw();document.fonts?.ready.then(post);
+</script></body></html>

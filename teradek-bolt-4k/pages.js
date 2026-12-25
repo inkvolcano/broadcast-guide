@@ -1,0 +1,28 @@
+/* articles of Teradek's online manual that this guide uses: key: [name, address] */
+const PAGE = {
+  s4: ['Bolt 4K System', '1385409-bolt-4k-system'],
+  slt: ['Bolt 4K LT System', '1385410-bolt-4k-lt-system'],
+  shd: ['Bolt 4K LT-HDMI', '1541070-bolt-4k-lt-hdmi'],
+  op: ['Device Operation', '1385382-device-operation'],
+  pw: ['Power and Connect', '1385383-power-and-connect-bolt-4k-bolt-4k-lt'],
+  cab: ['Power Cables', '1625348-power-cables'],
+  wi: ['Wireless Configuration', '1625378-wireless-configuration'],
+  pa: ['Pairing and Unpairing', '1625380-pairing-and-unpairing'],
+  vi: ['Video Settings Configuration', '1625381-video-settings-configuration'],
+  to: ['Tools', '1625382-tools'],
+  ad: ['Advanced Settings', '1625383-advanced-settings'],
+  in: ['Info', '1625384-info'],
+  mg: ['Bolt Manager', '1625385-bolt-manager'],
+  ap: ['Bolt App', '1625386-bolt-app'],
+  an: ['Antenna Orientation', '1385389-antenna-orientation'],
+  mo: ['Device Placement', '1385390-device-placement'],
+  pan: ['Bolt Panel Antenna v.4', '1385411-bolt-panel-antenna-v-4'],
+  u6: ['6 GHz support by region', '1625408-bolt-4k-u-nii-5-6ghz-support-by-region'],
+  up6: ['How to upgrade to 6 GHz', '1624369-how-to-upgrade-your-bolt-4k-lt-hdmi-to-include-the-new-6ghz-mode'],
+  faq: ['Troubleshooting and FAQ', '1385394-troubleshooting-faq'],
+  p4: ['Specifications, Bolt 4K', '1385396-bolt-4k-system'],
+  plt: ['Specifications, Bolt 4K LT', '1469064-bolt-4k-lt-system'],
+  phd: ['Specifications, Bolt 4K LT-HDMI', '1549630-bolt-4k-lt-hdmi-system'],
+  qhd: ['Bolt 4K LT-HDMI Quick Start Guide', '1544862-bolt-4k-lt-hdmi-quick-start-guide'],
+  cc: ['Bolt 4K LT Camera Control Quick Start Guide', '1552667-bolt-4k-lt-camera-control-quick-start-guide']
+}, PAGE_URL = k => 'https://guide.teradek.com/a/' + PAGE[k][1];

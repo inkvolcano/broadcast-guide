@@ -1,0 +1,20 @@
+/* Sound Devices 833, firmware 9.20: what its menus have of its own. The rest is in sounddevices-shared/cfg8.js.
+   Pages are those of the 833 User Guide v9.20, February 2023 (page in the PDF = printed page). */
+SD8.cfg = SD8.make({
+ model: '833', N: 8, knobs: 6, mics: 6, buses: ['L', 'R', '1', '2', '3', '4'], outs: ['L', 'R', 'X1', 'X2', 'X3', 'X4'], rets: ['1', '2'], coms: 1, presets: 6, hpn: 2, exp: 'the A20-Nexus, the XL-AES and the SL-2',
+ P: { home: 11, ch: 13, src: 15, kb: 17, phr: 18, eq: 19, comp: 20, copy: 21, main: 22, pow: 23, smart: 24, chset: 25, chmore: 27, bus: 28, bus2: 29, out: 30, aes: 31, hpp: 32, lim: 33, auto: 34, met: 37, metv: 38, tcs: 39, jam: 40, tcs2: 40, rec: 41, rec2: 42, media2: 42, files: 44, folder: 45, folder2: 46, tedit: 47, flist: 48, fopt: 49, fname: 50, slate: 51, crt: 52, sl: 53, sl2o: 57, ant: 58, sys: 70, sys2: 71, time: 71, plug: 72, ns: 74, ctl: 77, ctl2: 81, cl16: 82, cl12: 84, tsa: 87, mpa: 88, quick: 108 },
+ dc: [['DC', '12V DC']], py: 110, pvis: 6, bw: 66, bh: 39, batts: [[1, 50, 'Batt1', '1.0V', 0, 'empty'], [81, 50, 'Batt2', '8.2V', 1], [162, 50, 'DC', '12.3V', 0, 'dc'], [243, 50, 'TC Batt', '4.0V', 0]],
+ src: { sy: 208, lab: [['Mic/Line', 1, 50], ['AES3/AES42', 1, 99], ['USB', 227, 99], ['XL-AES', 1, 137], ['Returns', 1, 175]], rows: [['m', ['1', '2', '3', '4', '5', '6'], 109, 41, 35, 28, 20], ['a', ['1', '2'], 109, 87.5, 53, 46, 24], ['u', ['1', '2'], 269, 87.5, 26, 19, 24], ['x', ['1', '2', '3', '4', '5', '6', '7', '8'], 109, 125.5, 26, 19, 24, 0, 0, 1], ['r', ['1', '2'], 109, 163.5, 106, 99, 24]] },
+ aes: [41, 36, 35, 40], aesg: () => [65, 112],
+ views: ['LR,1-8', 'LR,1-8,B1-2,X1-2', 'LR Out,B1-4,X1-4', '1-8 (Horizontal)', 'LR,1-8 (Horizontal)', 'LR Out,B1-4,X1-4 (Horiz)'], viewL: ['LR,1-8', 'LR,1-8,B1-2,X1-2', 'LR Out,B1-4,X1-4', '1-8 (Horizontal)', 'LR,1-8 (Horizontal)', 'LR Out,B1-4,X1-4 (Horiz)', 'LR,1-3 (Horizontal)', 'LR,Returns'],
+ sync: ['Internal', 'Word Clock', 'LTC In', 'AES 1,2 (XLR 1)'], jam: '00:22:20:07', rateT: 'The sample rate. All 12 tracks record at every rate.',
+ next: '8SeriesT10', takes: [['8SeriesT10 [next]', [['TC:', ''], ['Duration:', ''], ['Media:', 'SSD SD1 SD2'], ['Folder:', '833'], ['Scene:', '8Series'], ['Take:', '10'], ['Date:', ''], ['Notes:', '']], '#ff9414'], ...['09', '08', '07', '06', '05', '04', '03', '02', '01'].map(n => ['8SeriesT' + n, [['Folder:', '833'], ['Scene:', '8Series'], ['Take:', n]]])],
+ fold: '833', daily: '21Y03M18', folders: [['None', [['Date:', '-'], ['Time:', '-']]], ['\\833 [current]', [], '#ff9414'], ['\\21Y03M18'], ['\\Custom']],
+ files: [['\\TRASH', [['Date:', '02/05/21'], ['Time:', '09:00AM']]], ['\\FALSETAKES'], ['\\SETTINGS'], ...['1', '2', '3', '4', '5', '6'].map(n => ['8SeriesT0' + n + '.wav'])],
+ srt: { mic: [26, 216], ly: [46, 117, 154, 191], dy: 201, cells: (C, O, B) => [...SD8.row(84, 36.5, 40, 35, 31, C, 'st', { per: 4, vp: 33, s: 15 }), ...SD8.row(84, 107.5, 29, 24, 30, O, 'so', { s: 15 }), ...SD8.row(84, 144.5, 29, 24, 30, B, 'sb', { s: 15 }), ...SD8.row(84, 181.5, 58, 53, 13, ['HP-L', 'HP-R'], 'sh')] },
+ crt: (c, O, B) => [...SD8.row(84, 48.5, 29, 24, 30, O, 'co', { s: 15 }), ...SD8.row(84, 107.5, 29, 24, 30, B, 'cb', { s: 15 }), ...SD8.row(84, 166.5, 58, 53, 13, ['HP-L', 'HP-R'], 'ch')],
+ plugT: 'For the 833 there is a +4 plugin, which adds channels 9 to 12, and there are NoiseAssist and CEDAR sdnx against noise.', dRtn: ['No Action', 'No Action'], mpd: ['Power Menu', 'Channel Setup Menu', 'Channels 7-8 Menu', 'Buses Menu', 'Outputs Menu', 'Limiters Menu'],
+ name: '8SeriesT10', scene: '8Series', tc: '03:29:16:20', lr: [-34, -11], media: [['SSD', '43h24'], ['SD1', '5h33'], ['SD2', '5h33']], mediaList: [['SSD : 833 SSD', '142GB/28h04', '219GB'], ['SD1 : 833 SD1', '55.4GB/10h58', '55.5GB'], ['SD2 : 833 SD2', '56.8GB/11h14', '56.9GB']],
+ sig: [[-41, 13], [-37, 15], [-37.5, 24], [-33, 11], [-34, 11], [-33, 21], [-39, 14], [-30, 16]], returns: (tx, bx) => { tx('Rtn', 198, 232.5, 13); bx(221, 225, 99, 14, '#232323'); },
+ m: { ...Object.fromEntries([1, 2, 3, 4].map(n => ['g1-' + n, 1])), ...Object.fromEntries([5, 6, 7, 8].map(n => ['g2-' + n, 1])) }
+});

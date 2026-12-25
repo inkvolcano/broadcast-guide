@@ -1,5 +1,5 @@
 /* AJA Mini-Converters, shared 3D model parts. Q: W, D, H size of the box in mm; kind 'fold' (one folded cover around bright end plates) or 'plate' (bright metal front and ends, dark cover behind) or 'box' (12G models, one dark box; plain: ends in the same colour); endc colour of the end plates of 'fold'; dots lights in the printed side;
-   S printed sheet [x0,x1,z0,z1]; T print [text,x0,x1,z,height,italic]; height 0 keeps the letters in proportion; cs scale of the BNC and power connectors; cz length of the BNC connectors; ar size of the arrows; coat colour of the cover; A arrows [x,z,direction]; l, r connectors [kind,id,z,h,light]; top holes and screws {v:[[x,h]],s:[[x,h]]}; noseam leaves out the line in the long side; S can be left out; hole [z,h].
+   S printed sheet [x0,x1,z0,z1]; T print [text,x0,x1,z,height,italic]; height 0 keeps the letters in proportion; cs scale of the BNC and power connectors; cz length of the BNC connectors; rz length of the RCA connectors; ar size of the arrows; coat colour of the cover; A arrows [x,z,direction]; l, r connectors [kind,id,z,h,light]; top holes and screws {v:[[x,h]],s:[[x,h]]}; noseam leaves out the line in the long side; S can be left out; slot [x0,x1] dark opening in the front edges of 'plate'; hole [z,h].
    x from the left end, z from the upper long edge, h from the underside, all in mm. */
 const MC_LED={off:'#aeb8c0',green:'#35d04c',red:'#ff3b2a',amber:'#ffa21f',purple:'#a04dff',blue:'#2f6bff',on:'#f3f6ff'};
 const AJAMini=(k,Q)=>{
@@ -10,7 +10,8 @@ const AJAMini=(k,Q)=>{
  if(Q.kind=='fold'){const g=new T.Group,o=k.face(cs,'front',0,0,0);put(g,P.holed(P.rr(H,D,1.3),[P.rr(H-2.6,D-2.6,.6)],W,coat,.3),0,0,-W/2);o.add(g);
   for(const e of [-1,1]){const p=k.face(cs,e<0?'front':'rear',u(e*(W/2-IN)),0,0);put(p,rb(H-2.5,D-2.5,.8,.4,Q.endc?P.dk(Q.endc,.8):metal,.05),0,0,-.8)}}
  else if(Q.kind=='box'){put(cs,rb(W-(Q.plain?0:.6),D,H,1.1,coat,.5),0,0,-H/2);if(!Q.plain)for(const e of [-1,1])put(cs,rb(.9,D-2.6,H-2.4,.4,sheet,.2),e*(W/2-.45),0,-H/2-.2)}
- else{put(cs,rb(W-1.2,D-2,H-1,1,metal,.4),0,0,-H/2+.8);
+ else{put(cs,rb(W-1.2,D-2,H-1,1,Q.endc?P.dk(Q.endc,.8):metal,.4),0,0,-H/2+.8);
+  if(Q.slot)for(const q of [1,-1])put(F,bx(Q.slot[1]-Q.slot[0],.9,.08,HOLE),X((Q.slot[0]+Q.slot[1])/2),q*(D/2-1.35),-.12);
   // dark cover: back, top and bottom, a little wider than the metal part
   const c=new T.Group,d=H-1.4;put(cs,rb(W,D,1.2,.6,coat,.2),0,0,-H/2);for(const q of [1,-1]){const t=k.face(cs,q>0?'top':'bottom',0,u(q*D/2),0);put(t,rb(W,d,1.1,.4,coat,.2),0,q>0?.7:-.7,-1.1)}}
  if(Q.S){const [x0,x1,z0,z1]=Q.S,w=x1-x0,h=z1-z0,cx=X((x0+x1)/2),yy=Y((z0+z1)/2),r=Q.kind!='plate'?1.4:1;put(F,rb(w,h,.3,r,sheet,0),cx,yy,Q.kind!='plate'?-.15:-.05);const o=P.outline(w,h,r,cx,yy,.16);o.material.color.set('#6f7173').convertSRGBToLinear();put(F,o,0,0,Q.kind!='plate'?.17:.28)}
@@ -36,10 +37,16 @@ const AJAMini=(k,Q)=>{
   rca(){const g=new T.Group;g.add(rg(4.6,3.4,.5,NI2));put(g,rg(4.3,3.35,4.8,NI),0,0,.4);put(g,cy(3.35,3.9,P.dk('#1a1a1b',.8)),0,0,.3);put(g,rg(1.75,.95,.6,NI2),0,0,4.1);put(g,cy(.95,.05,HOLE),0,0,4.15);return g},
   hole(){return cy(1.7,.1,HOLE)}};
  const inn=Q.kind=='fold'?IN:Q.kind=='box'?0:.6;
- for(const [fc,A,d] of [[L,Q.l,1],[R,Q.r,-1]])for(const [kd,pid,z,h,lk] of A){const g=(Q.K?.[kd]||K[kd])(lk),o=new T.Group;if(Q.cs&&/^(bnc|pwr)/.test(kd))g.scale.multiplyScalar(Q.cs);if(Q.cz&&/^bnc/.test(kd))g.scale.z*=Q.cz;if(d<0)g.scale.x*=-1;o.add(g);put(fc,o,d*(h-H/2),Y(z),-inn);if(pid)part(pid,o,{zoom:kd=='lens'?3:4,press:0});else cs.add(new T.Group)}
+ for(const [fc,A,d] of [[L,Q.l,1],[R,Q.r,-1]])for(const [kd,pid,z,h,lk] of A){const g=(Q.K?.[kd]||K[kd])(lk),o=new T.Group;if(Q.cs&&/^(bnc|pwr)/.test(kd))g.scale.multiplyScalar(Q.cs);if(Q.cz&&/^bnc/.test(kd))g.scale.z*=Q.cz;if(Q.rz&&kd=='rca')g.scale.z*=Q.rz;if(d<0)g.scale.x*=-1;o.add(g);put(fc,o,d*(h-H/2),Y(z),-inn);if(pid)part(pid,o,{zoom:kd=='lens'?3:4,press:0});else cs.add(new T.Group)}
  // lights in the printed side: [id, x, z, light]
  for(const [pid,x,z,lk] of Q.dots||[]){const g=new T.Group;g.add(P.flat(cy(1.1,.05,dot(P.ink('#6c6e70'),lk))));put(F,g,X(x),Y(z),Q.kind=='plate'?.27:.18);part(pid,g,{zoom:3})}
  // DIP switch block: n rows from top to bottom with their numbers; returns the sliders
  const dips=(nums,x,y,body='#1c1e20')=>{const n=nums.length,g=new T.Group,kn=[],h=n*2.54+1.3,row=i=>((n-1)/2-i)*2.54;put(g,rb(9.6,h+1.8,.12,.6,P.dk('#0b0c0d',.8),0),0,0,.02);put(g,rb(7.6,h,.7,.3,P.dk(body,.6),.1),0,0,.05);nums.forEach((t,i)=>{put(g,bx(4.2,1.3,.04,HOLE),-.6,row(i),.76);kn.push(put(g,bx(1.9,1.1,.7,P.dk('#e8e8e4',.45)),-1.6,row(i),.7));put(g,P.flat(P.text(String(t),1.1,{color:body=='#1c1e20'?INK:'#1b2a38',w:600})),2.7,row(i),.8)});put(B,g,x,y,0);part('dip',g,{zoom:5});return {kn,row}};
+ // label right of the switches, rows in line with them: x, y middle of the switch block; rows [left, middle, right]; o {dark white on the case, sep rows with a line under them, foot lines under the model name, blank empty line for the serial number}
+ const label=(rows,model,x,y,o={})=>{const g=new T.Group,n=rows.length,c=o.dark?'#e3e5e7':'#26282b',lw=24.6,r0=(n-1)*1.27,F=o.foot||[],tx=(s,x,yy,z,mw)=>{const t=P.text(s,z,{color:c,w:700}),b=new T.Group,w=wid(t);if(w>mw)t.scale.x*=mw/w;b.add(t);put(g,P.flat(b),x,yy,.2)},line=yy=>put(g,rb(lw,.18,.05,.05,P.ink(c),0),0,yy,.17);
+  let yy=-r0-1.5;rows.forEach((r,i)=>{r.forEach((q,j)=>q&&tx(q,(j-1)*8.6,r0-i*2.54,1.35,j==1?9.2:7.4));if(o.sep?.includes(i))line(r0-i*2.54-1.27)});
+  if(model){line(yy);tx(model,0,yy-1.7,1.6,22);yy-=o.blank?6.4:3.2;if(F.length){line(yy);F.forEach((f,i)=>f&&tx(f,0,yy-2-i*2.4,1.3,22));yy-=F.length*2.4+1.4}}
+  const top=r0+1.8,h=top-yy;if(!o.dark||o.plate){const s=new T.Group;put(s,rb(lw,h,.12,1.4,P.paint(o.dark?'#2a2c2f':'#8f9599',.7),0),0,top-h/2,.03);g.add(s)}else{line(top-.2);line(yy+.3)}
+  put(B,g,x+17.1,y,0);part('dip',g,{zoom:6});return g};
  const follow=(more)=>root.add(k.screen(.001,.001,8,(g,w,h,st)=>{const S=st.L||{};for(const [m,q,off] of lights)m.color.set(S[q]&&S[q]!='off'?MC_LED[S[q]]:off||MC_LED.off).convertSRGBToLinear();more?.(st,u)}));
- P.backlight(root);return {root,P,T,u,B,F,X,Y,part,wid,dips,follow,INK,put,rb,bx}};
+ P.backlight(root);return {root,P,T,u,B,F,X,Y,part,wid,dips,label,follow,INK,put,rb,bx}};

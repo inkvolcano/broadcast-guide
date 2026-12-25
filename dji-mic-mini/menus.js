@@ -1,0 +1,14 @@
+/* Settings of the DJI Mimo app and the buttons of the DJI Mic Mini. The app pages follow photos on https://www.dji.com/mic-mini ; buttons and lights follow the user manual v1.0. p = page. */
+const MENUS={frame: "menu.html", title: "DJI Mimo app and buttons", v: "1", tabs: [
+{n: "Device Settings", c: "rx", what: "The settings of the set in the DJI Mimo app. Tap a setting to try it. The page starts as in DJI's photo.", items: [
+ {id: "a-nc", n: "Noise Cancellation", at: "DJI Mimo app", what: "How much background noise is taken away. Basic keeps the voice more natural. DJI advises it for quiet rooms.", k: "noise reduction strong basic", v: ["Strong", "Basic"], d: "Basic", p: 17, src: "From a photo on DJI's product page"}, 
+ {id: "a-ch", n: "Audio Channel", at: "DJI Mimo app", what: "Mono mixes the transmitters. Stereo gives each transmitter its own channel. You can also press the linking button of the receiver twice.", k: "mono stereo track", v: ["Mono", "Stereo"], d: "Mono", p: 17, src: "From a photo on DJI's product page"}, 
+ {id: "a-safe", n: "Safety Track", at: "DJI Mimo app", what: "Records a second track as a backup. Only in mono. You split the tracks later in an editing program.", k: "backup softer", v: ["On", "Off"], d: "Off", need: "Mono", p: 17, src: "From a photo on DJI's product page"}, 
+ {id: "a-low", n: "Low Cut", at: "DJI Mimo app", what: "Takes away deep sounds, such as rumble.", k: "bass rumble high pass", v: ["On", "Off"], d: "Off", p: 17, src: "From a photo on DJI's product page"}, 
+ {id: "a-off", n: "Auto Off", at: "DJI Mimo app", what: "Turns the receiver off after 15 minutes without a connection.", k: "power save", v: ["On", "Off"], d: "On", p: 17, src: "From a photo on DJI's product page"}, 
+ {id: "a-cam", n: "Auto on/off With Camera", at: "DJI Mimo app", what: "The receiver turns on and off together with the camera.", k: "power camera", v: ["On", "Off"], d: "On", p: 17, src: "From a photo on DJI's product page"}, 
+ {id: "a-clip", n: "Clipping Control", at: "DJI Mimo app", what: "Lowers the volume by itself when the sound gets too loud.", k: "limiter distortion auto gain", v: ["On", "Off"], d: "On", p: 17, src: "From a photo on DJI's product page"}, 
+ {id: "a-about", n: "About Devices", at: "DJI Mimo app", what: "Shows the name, the serial number and the firmware version of each device.", k: "firmware serial version", p: 17, src: "From a photo on DJI's product page"}]}, 
+{n: "Buttons and lights", c: "tpow", btn: 1, what: "What the buttons do and how the lights answer. Try them here.", items: [
+ {id: "p-tp", n: "Power button of the transmitter", at: "Side of the transmitter", c: "tpow", p: 6, what: "Press once to turn noise cancellation on or off.", k: "record noise cancellation button", act: "tp"}, 
+ {id: "p-ch", n: "Linking button of the receiver", at: "Side of the receiver", c: "rlink", p: 7, what: "Press twice to change between mono and stereo.", k: "mono stereo button", act: "ch"}]}]};

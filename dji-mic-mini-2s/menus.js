@@ -1,0 +1,12 @@
+/* Settings of the DJI Mimo app and the buttons of the DJI Mic Mini 2S. The app pages follow photos on https://www.dji.com/uk/mic-mini-2s ; buttons and lights follow the user manual v1.0. p = page. */
+const MENUS={frame: "menu.html", title: "DJI Mimo app and buttons", v: "2s", tabs: [
+{n: "More Settings of a transmitter", c: "tx", what: "More settings for a transmitter in the DJI Mimo app, as in DJI's photo. The page goes on above this part, but the photo does not show it.", items: [
+ {id: "a-start", n: "Startup Auto Recording", at: "DJI Mimo app", what: "The transmitter records from the moment you turn it on.", k: "auto record start", v: ["On", "Off"], d: "Off", p: 21, src: "From a photo on DJI's product page"}, 
+ {id: "a-loop", n: "Loop Recording", at: "DJI Mimo app", what: "When the memory is full, the oldest files are deleted to make room.", k: "overwrite full memory", v: ["On", "Off"], d: "On", p: 21, src: "From a photo on DJI's product page"}, 
+ {id: "a-rec", n: "REC Stop", at: "DJI Mimo app", what: "Lets you start and stop the recording with one press on the transmitter.", k: "record button", v: ["On", "Off"], d: "On", s: "Buttons & LED Indicators", p: 21, src: "From a photo on DJI's product page"}, 
+ {id: "a-vib", n: "Vibration", at: "DJI Mimo app", what: "The transmitter shakes when you turn it on or off, or change noise cancellation or recording.", k: "feedback haptic", v: ["On", "Off"], d: "On", p: 21, src: "From a photo on DJI's product page"}, 
+ {id: "a-led", n: "Mic LED", at: "DJI Mimo app", what: "The lights of the transmitter show its status. Turn this off to keep them dark.", k: "lights dark", v: ["On", "Off"], d: "On", p: 21, src: "From a photo on DJI's product page"}, 
+ {id: "a-off", n: "Auto Off", at: "DJI Mimo app", what: "Turns the transmitter off after 15 minutes without a connection, a recording or a press.", k: "power save", v: ["On", "Off"], d: "Off", s: "General", p: 21, src: "From a photo on DJI's product page"}]}, 
+{n: "Buttons and lights", c: "tpow", btn: 1, what: "What the buttons do and how the lights answer. Try them here.", items: [
+ {id: "p-tp", n: "Power button of the transmitter", at: "Side of the transmitter", c: "tpow", p: 6, what: "Press once to start or stop the recording. Press twice to turn noise cancellation on or off.", k: "record noise cancellation button", act: "tp"}, 
+ {id: "p-ch", n: "Linking button of the receiver", at: "Side of the receiver", c: "rlink", p: [7, 8], what: "Press twice to change between mono and stereo.", k: "mono stereo button", act: "ch"}]}]};

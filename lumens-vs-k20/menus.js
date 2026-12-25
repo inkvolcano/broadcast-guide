@@ -1,0 +1,15 @@
+/* Lumens VS-K20: the setting menu as the manual lists it on printed pages 10 to 16. Step: [name, kind, choices, start value, what it does, page]. Kinds: num, opt, time, pin, calib, yes, info. */
+const K20_URL = 'https://www.mylumens.com/Download/VS-K20-Installation%20Manual-English-2018-1210.pdf';
+const K20 = [
+  ['CAMERA SETTING', 12, [['CAMERA ID', 'num', 255, '1', 'Number of the camera, 1 to 255. The settings that follow belong to this camera. VISCA works only with 1 to 7.'], ['PROTOCOL', 'opt', ['V', 'PD'], 'V', 'V is VISCA, for camera ID 1 to 7. PD is PELCO D, for camera ID 8 to 255.'], ['BAUD RATE', 'opt', ['9600', '38400'], '9600', 'Speed of the connection. It must be the same as on the camera.'], ['ADDRESS', 'num', 255, '1', 'The address of the camera, 1 to 255. It must be the same as the ID that is set on the camera.']]],
+  ['TIME SETTING', 13, [['SET TIME', 'time', 0, '00:00:00', 'The clock, in 24 hours. The panel shows it when you do not use it for a while.']]],
+  ['TIME DISPLAY', 10, [['TIME DISPLAY', 'opt', ['ON', 'OFF'], 'ON', 'Shows the time or not.']]],
+  ['VOLUME SETTING', 13, [['VOLUME SETTING', 'opt', ['OFF', '1', '2', '3', '4', '5', '6'], 'OFF', 'Volume of the panel, from 1 (low) to 6 (high).']]],
+  ['KEYBOARD LIGHT', 13, [['KEYBOARD LIGHT', 'opt', ['AUTO', 'ON', 'OFF'], 'AUTO', 'Light behind the buttons. The text on page 13 calls this BACKLIGHT MODE.']]],
+  ['SLEEP SETTING', 14, [['SLEEP SETTING', 'opt', ['OFF', '60M', '30M', '10M', '5M', '1M', '30S'], 'OFF', 'The time after which the screen goes to sleep: minutes (M) or seconds (S).']]],
+  ['PIN SETTING', 14, [['PIN SETTING', 'pin', ['USER', 'ADMIN'], 'USER', 'Changes a code. USER is the code after switching on, ADMIN the code for this menu. An empty new code switches the protection off.']]],
+  ['JOYSTICK CALIB', 15, [['PAN LEFT', 'calib', 0, '', 'Push the joystick fully to the left, hold it and press ENTER.'], ['PAN RIGHT', 'calib', 0, '', 'Push the joystick fully to the right, hold it and press ENTER.'], ['TILT UP', 'calib', 0, '', 'Push the joystick fully up, hold it and press ENTER.'], ['TILT DOWN', 'calib', 0, '', 'Push the joystick fully down, hold it and press ENTER.'], ['ZOOM TELE', 'calib', 0, '', 'Turn the joystick fully clockwise and press ENTER.'], ['ZOOM WIDE', 'calib', 0, '', 'Turn the joystick fully counterclockwise and press ENTER.'], ['FREE STATE', 'calib', 0, '', 'Let go of the joystick and press ENTER.'], ['SAVE or CANCEL', 'yes', ['SAVE', 'CANCEL'], 'SAVE', 'Move the joystick left or right to choose, then press ENTER.']]],
+  ['SPEED SETTING', 15, [['SPEED SETTING', 'opt', ['HIGH', 'MIDDLE', 'LOW'], 'HIGH', 'Speed of the camera when you use the joystick.']]],
+  ['DEFAULT SETUP', 16, [['DEFAULT SETUP', 'yes', ['YES', 'NO'], 'YES', 'Sets the panel back to the factory settings. Move the joystick left or right to choose, then press ENTER.']]],
+  ['INFORMATION', 11, [['INFORMATION', 'info', 0, '', 'Information about the panel. The manual does not show what it says.']]]
+];

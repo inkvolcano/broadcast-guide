@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["AD600 guide (PDF)", "https://pubs.shure.com/view/guide/AD600/en-US.pdf", ""]], "items": [
+{"id": "f1", "n": "The spectrum manager does not see the other devices", "p": [22], "do": [["The firmware differs", "Install the same firmware on all devices."], ["The network icon is off", "Check the cable and the lights on the network port."], ["A device is on another subnet", "Use Util > Network > Find All to list all devices and check their IP addresses."]], "k": "network"},
+{"id": "f2", "n": "An alarm icon shows", "p": [7], "do": [["One or more hardware alarms are active", "Select the icon to see them."]]}]});

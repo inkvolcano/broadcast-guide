@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MFR-RU practice copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#17181a;color:#eef0f0;font:16px/1.45 Barlow,system-ui,sans-serif;padding:12px}button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #7cc0f0;outline-offset:1px}a{color:#8fd0ff}
+#w{display:grid;gap:12px;max-width:1240px;margin:auto}.bx{background:#25272a;border-radius:6px;padding:12px 14px}.bx p{margin:4px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row button,.row select,.fm select,.fm button{background:#3b3c3f;border:1px solid #6a6c70;border-radius:5px;min-height:44px;padding:0 14px}.row button[aria-pressed=true]{background:#eef0f0;color:#17181a;border-color:#eef0f0}.row label{display:flex;gap:8px;align-items:center}
+#sc{overflow-x:auto;border-radius:5px;background:#0e0b0d}#pn{position:relative;background:#231a1f;margin:auto;color:#c6c2c7;font:600 9px/1 "Barlow Semi Condensed",Arial,sans-serif;user-select:none}
+#pn>*{position:absolute;transform:translate(-50%,-50%)}#pn span{white-space:nowrap}#pn canvas{display:block}
+#pn button{padding:0;border:0;border-radius:3px;background:#b9c0c0;box-shadow:0 0 0 2px #0a080a,inset 0 0 0 2px #dfe5e5;display:grid;place-items:center;overflow:hidden}#pn button.k-o{background:#0c0c0e;box-shadow:0 0 0 1px #3a3b40}#pn button.dn{outline:3px solid #7cc0f0;outline-offset:1px}#pn button:active{filter:brightness(1.25)}#pn button.hole{background:#050505;border-radius:50%;box-shadow:0 0 0 1px #4a4448}#pn button.knob{border-radius:50%;background:radial-gradient(circle,#2b2b2e 55%,#0c0c0d 58%);box-shadow:0 0 0 1px #3c3a3e}
+#pn button.lb{color:#1c2024;font:600 9px/1.05 "Barlow Semi Condensed",Arial,sans-serif;white-space:pre-line;text-align:center}#pn .fr{border:1px solid #8d888e;border-radius:6px;pointer-events:none}
+#msg{min-height:3em;font-weight:500}#hl{color:#b9bcc0;font-size:15px}.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}.fm label{display:grid;gap:3px;font-size:14px;color:#c9ccd0}.fm select{width:100%;color:#eef0f0}h2{font:700 19px "Barlow Semi Condensed",Arial,sans-serif;margin:0 0 4px}details summary{cursor:pointer;min-height:30px;font-weight:600}table{border-collapse:collapse;width:100%;font-size:15px}td{border-top:1px solid #44474b;padding:5px 8px 5px 0;vertical-align:top}td:first-child{font-weight:600;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){#pn button{transition:filter .1s}}
+</style></head><body><div id="w">
+<div class="bx"><div class="row"><label>Panel <select id="sel" aria-label="Panel"></select></label><button id="t0" aria-pressed="true">Press</button><button id="t1" aria-pressed="false">Press and hold</button></div></div>
+<div id="sc" tabindex="0" aria-label="Copy of the front panel, scroll sideways"><div id="pn"></div></div>
+<div class="bx"><div class="row" id="kn"></div><p id="msg" role="status"></p><p id="hl"></p></div>
+<div class="bx" id="asg"></div><div class="bx" id="ls"></div></div>
+<script src="panels.js"></script><script src="menu.js"></script></body></html>

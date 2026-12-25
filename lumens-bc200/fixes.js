@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Lumens BC-200 User Manual, English, version 1.1 (PDF)", "https://www.mylumens.com/Download/BC-200-User%20Manual-English_1_1.pdf", "June 2026"]], "items": [
+{"id": "f1", "n": "ONVIF software can't find the camera", "p": [15], "do": [["The camera name or location has special characters or spaces", "Use only English letters and numbers."]], "k": "network discover"},
+{"id": "f2", "n": "The remote control does not work", "p": [16], "do": [["Sunlight falls on the camera", "Keep it out of direct sunlight."], ["Energy-saving lamps or infrared touch screens disturb it", "Keep them as far away as possible."]], "k": "infrared"},
+{"id": "f3", "n": "There is no power", "p": [15], "do": [["The PoE is of the wrong kind", "Check that the power supply or switch supports PoE IEEE 802.3af."]], "k": "dead does not start"},
+{"id": "f4", "n": "You can't choose a firmware file in Safari", "p": [15], "do": [["", "Use another browser, such as Google Chrome or Mozilla Firefox."]], "k": "update upgrade"},
+{"id": "f5", "n": "The settings are lost after a power cut", "p": [15], "do": [["The camera saves changes only every 30 seconds", "Wait at least 30 seconds before you cut the power, or switch off with the power button."]], "k": "forgets settings restart"}]});

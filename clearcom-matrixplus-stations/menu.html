@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Matrix Plus 3 station</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:14px;max-width:860px;margin:auto}
+#sc{overflow-x:auto;background:#4b5156;border-radius:8px;padding:12px}#pn{min-width:var(--mw);display:grid;gap:10px}
+canvas{display:block;width:100%;border:4px solid #131516;border-radius:5px}
+#ks{display:grid;gap:4px}.k{display:grid;gap:5px;justify-items:stretch;text-align:center;color:#eceeee;font:600 13px/1.2 Barlow,sans-serif}
+.ld{display:flex;justify-content:center;gap:8px;height:14px}.ld i{width:12px;height:12px;border-radius:50%;background:#401317}.ld i+i{background:#12331f}.ld i.r{background:#ff3a3a;box-shadow:0 0 8px #ff3a3a}.ld i.g{background:#3ff07a;box-shadow:0 0 8px #3ff07a}
+button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;min-width:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:8px 12px;color:var(--ink);background:var(--soft)}:focus-visible{outline:3px solid #ffd257;outline-offset:1px}
+.k button{background:#16181a;color:#eceeee;font-size:13px;padding:4px 0;width:100%}.k button:hover{background:#2a2e31}
+.o{display:flex;flex-wrap:wrap;gap:8px}.o button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h2{font:600 16px/1.3 Barlow,sans-serif;margin:0 0 6px}#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:76px;overflow-wrap:anywhere}#say p{margin:0}#say p+p{margin-top:5px}small{font-size:13px;color:var(--mut)}
+.f1{animation:b 1.2s steps(1) infinite}.f3{animation:b .3s steps(1) infinite}.fs{animation:c 1s steps(1) infinite}.fd{animation:d 1s steps(1) infinite}
+@keyframes b{50%{filter:brightness(.25);box-shadow:none}}@keyframes c{25%{filter:brightness(.25);box-shadow:none}}@keyframes d{0%,30%{filter:none}15%,45%{filter:brightness(.25);box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.f1,.f3,.fs,.fd{animation:none}}@media(max-width:420px){body{padding:8px}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"></div>
+<script src="screen.js"></script>
+<script>
+const $=q=>document.querySelector(q),id=location.hash.slice(1)||'ics2002',lcd=/2002|1802/.test(id),
+ N={ics2002:12,ics1802:12,ics2003:12,ics2110:9,ics102:10,ics92:9,ics52:5}[id],
+ PG={ics2002:'34 to 45 and 52',ics1802:'34 to 43',ics2003:'83 to 91',ics2110:'107 to 114',ics102:'61 to 68',ics92:'70 to 78',ics52:'70 to 78'}[id],
+ names=id!='ics102'&&id!='ics2003';
+const s={t:[],l:[],mic:1,spk:1,win:1,mode:''};let say='';
+const D={
+ ok:['Nothing is active','All lights are off. Press a key: up to listen, down to talk.'],
+ on:['Talk and listen','Key 1 talks and listens now. Both lights stay on.'],
+ call:['Someone calls you','The red light flashes fast. Press Talk on that key to answer. If the caller has no key, the light at Answer Back flashes or the name comes on the display.'],
+ use:['In use','Another station uses this name now. The red light flashes two times each second.'],
+ off:['Line active','The red light flashes once each second: a telephone line is off the hook, a two-way radio receives, or a station on a data line is on.'],
+ aud:['Sound on this channel','The green light flashes once each second: someone speaks there.'],
+ pri:['The place is taken','You hold the key, hear two beeps, and the light flashes fast. A caller with a higher priority uses this place.'],
+ adj:['Set the volume','The active listen lights flash. Press Listen for louder or Talk for softer. This stops 3 seconds after your last press.'],
+ csig:['Send a call signal','Press Talk on a key to send the signal. This stops after about 5 seconds.'],
+ err:['No connection to the matrix','All red lights flash slowly. The station works again by itself when the connection is back.'],
+ asg:['Assign keys','The marked name is the one that you change. Move with the arrows and press Enter. Then choose the new name.'],
+ swap:['Second set of names','The keys have other names now. The manual shows no names for the second set, so the display is empty here.']};
+const LS=[['Off','ok'],['Talk and listen','on'],['Someone calls','call'],['In use','use'],['Line active','off'],['Sound','aud'],...(/2002|1802|2110/.test(id)?[['Place taken','pri']]:[]),['No connection','err']];
+const BT=[['Listen Level, short press','adj'],['Listen Level, long press','csig'],...(id=='ics2002'?[['Assign (1)','asg'],['Swap (9)','swap']]:[])];
+const msg=()=>({adj:'Listen Level Adjust Mode',csig:'Call Signal',asg:'Assign Keys',err:'WAITING FOR SYSTEM CONNECTION'})[s.mode]||'';
+function lights(i){let r='',g='';const m=s.mode;if(s.t.includes(i))r='r';if(s.l.includes(i))g='g';if(m=='err')r='r f1';if(i==2){if(m=='call')r='r f3';if(m=='use')r='r fd';if(m=='off')r='r fs';if(m=='pri')r='r f3';if(m=='aud')g='g fs'}if(m=='adj'&&g)g='g f3';return[r,g]}
+function build(){$('#w').innerHTML=`<div id="sc" tabindex="0" role="region" aria-label="Keys of the station" style="--mw:${N*(lcd?66:52)}px"><div id="pn">${lcd?'<canvas width="1788" height="237" role="img" aria-label="Display of the station"></canvas>':''}<div id="ks" style="${lcd?'padding:0 2.7% 0 6.5%;':''}grid-template-columns:repeat(${N},1fr)"></div></div></div>
+ <div id="say" aria-live="polite"></div><div><h2>What the lights mean</h2><div class="o">${LS.map(([n,g])=>`<button data-g="${g}">${n}</button>`).join('')}</div></div><div><h2>Buttons</h2><div class="o"><button data-a="mic"></button><button data-a="spk"></button>${BT.map(([n,g])=>`<button data-g="${g}">${n}</button>`).join('')}</div></div>
+ <small>${lcd?`Names copied from the pictures on pages 34 and 35 of the operation manual.`:'The keys only have numbers here, because the manual shows no names for this station.'} How the lights work: pages ${PG}. The manual gives no exact flash times for “fast” and “slow”.</small>`;
+ $('#ks').innerHTML=Array.from({length:N},(_,i)=>`<div class="k"><div class="ld"><i></i><i></i></div><button data-l="${i}" aria-label="Listen on key ${i+1}">Listen</button><button data-t="${i}" aria-label="Talk on key ${i+1}">Talk</button><span>${i+1}</span></div>`).join('')}
+function draw(){document.querySelectorAll('.k').forEach((e,i)=>{const [r,g]=lights(i),[a,b]=e.querySelectorAll('i');a.className=r;b.className=g;const [x,y]=e.querySelectorAll('button');x.setAttribute('aria-pressed',s.l.includes(i));y.setAttribute('aria-pressed',s.t.includes(i))});
+ const st={t:s.mode=='err'?[...Array(N).keys()]:/call|use|off|pri/.test(s.mode)?[...s.t,2]:s.t,l:s.mode=='aud'?[...s.l,2]:s.l,mic:s.mic,spk:s.spk,win:s.win,asg:s.mode=='asg'?1:0,msg:msg(),ab:0};
+ if(lcd)MPS.draw($('canvas').getContext('2d'),1788,237,st);
+ const [n,w]=D[s.mode||(s.t.length+s.l.length?'on':'ok')];$('#say').innerHTML=say?`<p>${say}</p>`:`<p><b>${n}</b></p><p>${w}</p>`;
+ document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==(s.mode||(s.win==2?'swap':''))));
+ for(const [k,n] of [['mic','Microphone'],['spk','Loudspeaker']]){const b=$(`[data-a=${k}]`);b.textContent=`${n}: ${s[k]?'on':'off'}`;b.setAttribute('aria-pressed',!!s[k])}
+ requestAnimationFrame(()=>{if(parent!=window)parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+32,state:st}},'*')})}
+const flip=(a,i)=>a.includes(i)?a.filter(x=>x!=i):[...a,i],who=(i,k)=>{const v=lcd&&s.win==1?(k=='l'?MPS.L[i]:MPS.T[i].slice().reverse().join(', ')):'';return `Key ${i+1}${v?` (${v.replace(/^\. /,'')})`:''}`};
+function key(k,i){say='';if(s.mode=='err'){say='No connection to the matrix. The keys do nothing now.';return}
+ if(s.mode=='adj'){say=s.l.includes(i)?`${who(i,'l')}: a little ${k=='l'?'louder':'softer'}.`:`You do not listen on key ${i+1}, so there is no volume to set. Choose Off, then press Listen first.`;return}
+ if(s.mode=='csig'){say=k=='t'?`Call signal sent on ${who(i,'t').replace('Key','key')}.`:'Use the Talk side for a call signal.';return}
+ if(/call|pri|use|off|aud|asg/.test(s.mode)){const c=s.mode=='call'&&i==2&&k=='t';s.mode='';if(c){s.t=flip(s.t.filter(x=>x!=i),i);say='You answer the call. The red light stays on while you talk.';return}}
+ s[k]=flip(s[k],i);const on=s[k].includes(i);say=`${who(i,k)}: ${k=='l'?'listen':'talk'} is ${on?'on':'off'}.${k=='t'&&on&&!s.mic?' The microphone comes on for this call.':''}`}
+function go(g){say='';if(g=='talk')return key('t',0);if(g=='listen')return key('l',0);
+ if(g=='swap'){s.win=s.win==2?1:2;s.mode=s.win==2?'swap':'';s.t=[];s.l=[];return}
+ s.win=1;if(g=='ok'||g=='on'){s.mode='';s.t=s.l=g=='on'?[0]:[];return}
+ if(!D[g])return;s.mode=g;if(g=='adj'&&!s.l.length)s.l=[0,1]}
+function act(a){say='';if(a=='mic'||a=='spk'){s[a]=s[a]?0:1;say=a=='mic'?(s.mic?'The microphone is on. People who listen to you hear it.':'The microphone is off. It comes on by itself when you talk on a key.'):(s.spk?'The loudspeaker is on.':'The loudspeaker is off. This works only with a headset connected.')}else go(a)}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.l)key('l',+d.l);else if(d.t)key('t',+d.t);else if(d.a)act(d.a);else if(d.g)go(d.g);draw()};
+addEventListener('message',e=>{const g=e.data?.guide;if(!g)return;if(g.go)go(g.go.replace(/^l-/,''));else if(g.act)act(g.act);draw()});
+build();draw();document.fonts?.ready.then(draw);addEventListener('resize',draw);
+</script></body></html>

@@ -1,0 +1,3 @@
+/* The web page of the P400, from the user guide of March 2023 (printed page + 4 = PDF page). */
+const P400_GUIDE = 'https://birddog.tv/wp-content/uploads/2023/03/BirdDog_P400_User-Guide_230330.pdf';
+window.PTZWEB = [BIRDUI({ doc: P400_GUIDE, off: 4, p: { dash: 31, net: [31, 32], ndinet: [32, 33], sys: 33, upd: 34, av: 35, enc: [35, 36], cam: 37, exp: [38, 39], wb: [39, 40], det: [40, 41], pic: 41, gam: 42, mat: 43, sco: 44 }, formats: ['2160p29.97', '2160p25', '2160p24', '2160p23.98', '1080p60', '1080p59.94', '1080p50', '1080p30', '1080p29.97', '1080p25', '1080p24', '1080p23.98', '1080i60', '1080i59.94', '1080i50', '720p60', '720p59.94', '720p50'] })];

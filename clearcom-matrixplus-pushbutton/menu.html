@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Matrix Plus 3 push-button station</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:14px;max-width:860px;margin:auto}
+#sc{overflow-x:auto;background:#303c4f;border-radius:8px;padding:12px}#pn{min-width:var(--mw);display:flex;gap:18px;align-items:center}
+#ks{flex:1;display:grid;gap:7px 5px}#ks span{color:#eef0f0;background:#1a1f38;font:600 12px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;text-align:center;padding:4px 0;margin:0 -2.5px}
+#fn{display:grid;grid-template-columns:repeat(2,minmax(92px,120px));justify-content:center;gap:7px;background:#303c4f;border-radius:8px;padding:12px}
+button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;min-width:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:8px 12px;color:var(--ink);background:var(--soft)}:focus-visible{outline:3px solid #ffd257;outline-offset:2px}
+.b{padding:2px;font-size:13px;color:#141a26;background:#9db2c8;width:100%}.b.R{background:#a33a55}.b.Y{background:#bdb87a}.b.R.on{background:#ff4a66;box-shadow:0 0 12px #ff2145}.b.Y.on{background:#ffe23a;box-shadow:0 0 12px #ffe23a}.b.R{color:#fff}.b.R.on{color:#141a26}
+.o{display:flex;flex-wrap:wrap;gap:8px}.o button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h2{font:600 16px/1.3 Barlow,sans-serif;margin:0 0 6px}#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:76px;overflow-wrap:anywhere}#say p{margin:0}#say p+p{margin-top:5px}small{font-size:13px;color:var(--mut)}
+.f1{animation:b 1.2s steps(1) infinite}.f3{animation:b .3s steps(1) infinite}.fs{animation:c 1s steps(1) infinite}.fd{animation:d 1s steps(1) infinite}
+@keyframes b{50%{filter:brightness(.25);box-shadow:none}}@keyframes c{25%{filter:brightness(.25);box-shadow:none}}@keyframes d{0%,30%{filter:none}15%,45%{filter:brightness(.25);box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.f1,.f3,.fs,.fd{animation:none}}@media(max-width:420px){body{padding:8px}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"></div>
+<script src="keys.js"></script>
+<script>
+const $=q=>document.querySelector(q),id=location.hash.slice(1)||'ics1016',D=PBK[id],ex=id=='exp1016',n=D.n,C=i=>PBK.col(D,i),nm=i=>D.t[i<n?0:1][i%n],own=i=>ex||i%n;
+const s={on:[],mic:1,spk:1,pm:1,mode:'',sel:-1,lv:{},hold:-1};let say='';
+const Y1=[...Array(n).keys()].find(i=>own(i)&&C(i)=='Y'),R1=[...Array(n*2).keys()].find(i=>own(i)&&C(i)=='R'),FL=[...Array(n*2).keys()].filter(i=>own(i)&&C(i)=='R')[1];
+const M={ok:['All keys are off','A dim key has a name and is off. Press a key to turn it on.'],on:['Keys that are on','A bright key is on. Red is for talking, yellow is for listening.'],
+ call:['Someone calls you',ex?'The key flashes fast in red. Press it to answer.':'One key flashes fast: this caller has a key. Ans Back flashes too: this caller has no key. Press the key, or hold Ans Back.'],
+ use:['In use','Another station uses this name now. The key flashes two times each second.'],off:['Line active','The key flashes once each second: a telephone line is off the hook, a two-way radio receives, or a station on a data line is on.'],
+ adj:['Set a volume','The active listen keys flash. Press the one that you want to change. Then use A for louder or B for softer.'],csig:['Send a call signal','Press a red key to send the signal. This stops 5 seconds after your last press.'],
+ err:['No connection to the matrix','All keys flash slowly in bright red. The station works again by itself when the connection is back.'],ver:['Wrong software version','All keys flash fast in bright red. The software of the station does not fit the matrix.'],
+ ex:['Local Exclusive','This works after you give button A this job in the setup program. Press the key that you want to use alone.'],po:['Local Page Override','This works after you give button B this job in the setup program. Press a red key and speak: others hear you through their loudspeaker.']};
+const LS=[['Off','ok'],['On','on'],['Someone calls','call'],['In use','use'],['Line active','off'],['No connection','err'],['Wrong version','ver']],BT=[['Listen/Call, short press','adj'],['Listen/Call, long press','csig'],['A as Local Exclusive','ex'],['B as Local Page Override','po']];
+function build(){let k='';const cell=i=>`<button class="b" data-k="${i}" aria-label="${own(i)?nm(i)+(C(i)=='R'?', talk':', listen')+(i<n?', upper row':', lower row'):i?'Ans Back':'Clear'}">${own(i)?'':i?'Ans Back':'Clear'}</button>`;
+ for(let i=0;i<n;i++)k+=cell(i);for(let i=0;i<n;i++)k+=`<span>${D.t[0][i]}<br>${D.t[1][i]}</span>`;for(let i=n;i<2*n;i++)k+=cell(i);
+ $('#w').innerHTML=`<div id="sc" tabindex="0" role="region" aria-label="Keys of the panel" style="--mw:${n*50}px"><div id="pn"><div id="ks" style="grid-template-columns:repeat(${n},minmax(44px,1fr))">${k}</div></div></div>${ex?'':`<div id="fn">${[['mic','Mic'],['spk','Speaker'],['pm','Panel Mic'],['lc','Listen/Call'],['a','↑↑ A'],['b','↓↓ B']].map(([a,t])=>`<button class="b" data-f="${a}">${t}</button>`).join('')}</div>`}
+ <div id="say" aria-live="polite"></div><div><h2>What the lights mean</h2><div class="o">${LS.map(([t,g])=>`<button data-g="${g}">${t}</button>`).join('')}</div></div>${ex?'':`<div><h2>Buttons</h2><div class="o">${BT.map(([t,g])=>`<button data-g="${g}">${t}</button>`).join('')}</div></div>`}
+ <small>Names and colours copied from the photo in the datasheet. How the lights work: pages 127 to 133 of the operation manual. The manual gives no exact flash times for “fast” and “slow”, and does not say which red keys also listen.</small>`}
+/* class of key i */
+function look(i){const m=s.mode;if(m=='err')return'R on f1';if(m=='ver')return'R on f3';if(!own(i))return i?(m=='call'?'R on f3':s.hold==i?'R on':'R'):'Y';
+ let c=C(i)+(s.on.includes(i)?' on':'');if(m=='call'&&i==FL)c='R on f3';if(m=='use'&&i==FL)c='R on fd';if(m=='off'&&i==FL)c='R on fs';if(m=='adj'&&C(i)=='Y'&&s.on.includes(i))c=i==s.sel?'Y on':'Y on f3';if(m=='ex'&&s.hold>=0)c=i==s.hold?C(i)+' on':'';if(m=='po'&&C(i)=='Y'&&!s.on.includes(i))c='';return c}
+function fnk(){const m=s.mode,z={mic:s.mic?2:1,spk:s.spk?2:1,pm:s.pm?2:1,lc:m=='adj'||m=='csig'?2:m=='ex'||m=='po'?0:1,a:1,b:1};if(m=='adj'&&s.sel<0)z.a=z.b=0;if(m=='ex'){z.a=2;z.b=0}if(m=='po'){z.b=2;z.a=0}return z}
+function draw(){document.querySelectorAll('[data-k]').forEach((b,i)=>{b.className='b '+look(+b.dataset.k);b.setAttribute('aria-pressed',s.on.includes(+b.dataset.k))});const z=fnk();document.querySelectorAll('[data-f]').forEach(b=>{b.className='b'+['',' Y',' Y on'][z[b.dataset.f]]});
+ document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==(s.mode||(s.on.length?'on':'ok'))));
+ const [t,w]=M[s.mode||(s.on.length?'on':'ok')];$('#say').innerHTML=say?`<p>${say}</p>`:`<p><b>${t}</b></p><p>${w}</p>`;
+ const all=/err|ver/.test(s.mode),st={on:all?[...Array(2*n).keys()]:/call|use|off/.test(s.mode)?[...s.on,FL]:s.on,ans:s.mode=='call'||all||s.hold==n?2:1,...z};
+ requestAnimationFrame(()=>{if(parent!=window)parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+32,state:st}},'*')})}
+const flip=(a,i)=>a.includes(i)?a.filter(x=>x!=i):[...a,i];
+function key(i){say='';s.hold=-1;const m=s.mode;if(m=='err'||m=='ver'){say='The keys do nothing now.';return}
+ if(!own(i)){if(!i){say=m=='call'?'The caller is removed from Ans Back.':'No caller to remove.';if(m=='call')s.mode='';return}
+  if(m=='call'){s.mode='';s.hold=n;say='You talk to the caller while you hold Ans Back. Press Clear to go to the next caller.'}else say='No one without a key calls you now.';return}
+ const N=nm(i);if(m=='adj'){if(C(i)=='Y'&&s.on.includes(i)){s.sel=i;say=`${N} is chosen. Press A for louder or B for softer.`}else say='You can only set keys that you listen to now.';return}
+ if(m=='csig'){say=C(i)=='R'?`Call signal sent to ${N}.`:'Choose a red key: a call signal goes to a talk key.';return}
+ if(m=='ex'){s.hold=i;say=`While you hold ${N}, it is the only key that works. All others come back when you let go.`;return}
+ if(m=='po'){say=C(i)=='R'?`You speak through the loudspeaker of ${N}, also if it is off or soft.`:'Choose a red key.';return}
+ if(m=='call'&&i==FL){s.mode='';s.on=[...new Set([...s.on,i])];say=`You answer ${N}. The key stays bright while you talk.`;return}
+ s.mode='';s.on=flip(s.on,i);const o=s.on.includes(i);if(o&&C(i)=='R')s.mic=1;say=`${N}: ${C(i)=='R'?'talk':'listen'} is ${o?'on':'off'}.${o&&C(i)=='R'&&!ex?' The microphone is on too.':''}`}
+function go(g){say='';s.hold=-1;s.sel=-1;if(g=='talk')return key(R1);if(g=='listen')return key(Y1);if(!M[g])return;s.mode=g=='ok'||g=='on'?'':g;if(g=='ok')s.on=[];if(g=='on')s.on=[Y1,R1];if(g=='adj'&&!s.on.some(i=>C(i)=='Y'))s.on=[...s.on,Y1,Y1+1].filter(i=>C(i)=='Y'||s.on.includes(i))}
+function fn(a){say='';if(a=='mic'){s.mic^=1;say=s.mic?'The microphone is on.':'The microphone is off. It comes on when you press a talk key.'}
+ else if(a=='spk'){s.spk^=1;say=s.spk?'The loudspeaker is on.':'The loudspeaker is off. This works only with a headset connected.'}
+ else if(a=='pm'){s.pm^=1;say=s.pm?'The panel microphone is chosen.':'The headset microphone is chosen.'}
+ else if(a=='lc')s.mode=='adj'||s.mode=='csig'?(s.mode='',s.sel=-1):go('adj');
+ else if(s.mode=='adj'){if(s.sel<0)say='First press the listen key that you want to change.';else say=`${nm(s.sel)}: a little ${a=='a'?'louder':'softer'}.`}
+ else if(/ex|po/.test(s.mode))s.mode='';else say='Press Listen/Call first. Then A is louder and B is softer.'}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.k)key(+d.k);else if(d.f)fn(d.f);else if(d.g)go(d.g);draw()};
+addEventListener('message',e=>{const g=e.data?.guide;if(!g)return;if(g.go)go(g.go.replace(/^l-/,''));else if(g.act)/^(mic|spk|pm)$/.test(g.act)?fn(g.act):go(g.act);draw()});
+build();draw();document.fonts?.ready.then(draw);addEventListener('resize',draw);
+</script></body></html>

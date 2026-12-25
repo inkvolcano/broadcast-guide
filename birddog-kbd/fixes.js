@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BirdDog KBD User Manual (PDF)", "https://www.adorama.com/col/productManuals/BDKBD.pdf", "March 2025 (date of the file)"]], "items": [
+{"id": "f1", "n": "The display of the KBD shows red text", "p": [17], "do": [["The camera does not answer", "Check that the network ports are active."], ["", "Check the network cable."], ["", "Check that the camera sends and receives data over the network."]], "k": "no connection"},
+{"id": "f2", "n": "The KBD controls no camera at all", "p": [17], "do": [["The camera or the KBD is not set up correctly", "Check the network ports and the network or serial cables."], ["The addresses differ", "Give the camera and the KBD the same control address."], ["", "Check that the right control mode is on."]], "k": "no control ptz"}]});

@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC GD-463D10 instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LCT2574-001A-H.pdf", "32 pages, LCT2574-001A-H"]], "items": [
+{"id": "f1", "n": "The remote control stops working", "p": [24], "do": [["The batteries are empty", "Replace them."], ["You are too far away", "Come within 7 m."], ["MODE is not on TV", "Set it to TV."], ["The monitor hangs", "Unplug it and plug it in again after a few minutes."]], "k": "remote"},
+{"id": "f2", "n": "The monitor does not turn on", "p": [24], "do": [["The power cord is loose", "Check both ends."]], "k": "no power, dead"},
+{"id": "f3", "n": "The PC picture is off center", "p": [24], "do": [["The picture position is not right", "Adjust PC Setting."]], "k": "shifted, computer"},
+{"id": "f4", "n": "There are black or white dots on the screen", "p": [24], "do": [["A few pixels of an LCD panel may stay dark or lit. This is not a fault", ""]], "k": "dead pixel"},
+{"id": "f5", "n": "The picture is poor", "p": [24], "do": [["The colors look wrong", "Adjust Color and Backlight, and check the Color System."], ["There is noise", "Set Picture Mode to Standard and Digital VNR to On."], ["The picture is dull", "Set Picture Mode to Bright and DigiPure to On."]], "k": "noise, color, dull"},
+{"id": "f6", "n": "The aspect ratio changes by itself", "p": [24], "do": [["The monitor follows the signal", "Press the aspect button to go back."]], "k": "format, stretched"}]});

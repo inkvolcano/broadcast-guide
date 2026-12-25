@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DME7 display</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#232628}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#e8ecee}[hidden]{display:none!important}
+main{max-width:760px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.p{background:#141517;border:1px solid #3c4347;border-radius:10px;padding:16px;display:grid;gap:16px}
+canvas{width:100%;aspect-ratio:224/48;border-radius:4px;border:6px solid #0a0b0d;display:block;image-rendering:pixelated}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #6fb1ff;outline-offset:2px}
+.k{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:center}.b{display:grid;gap:5px;justify-items:center;font-size:13px}.b button{width:62px;height:52px;border-radius:7px;border:2px solid #6d787e;background:#2e3235;font-size:19px}.b button:hover,.e button:hover,.r button:hover{background:#41474b}
+.e{display:grid;grid-template-columns:48px 84px 48px;gap:8px;align-items:center}.e button{height:48px;border-radius:8px;border:1px solid #6d787e;background:#2e3235;font-size:20px}.e .c{height:84px;border-radius:50%;font-size:14px;border:2px solid #aab4b8}
+.m{margin:0;padding:12px;border-radius:8px;background:#2c3134;border:1px solid #454e52;display:grid;gap:4px;min-height:92px;align-content:start}.m b{font-weight:600}.m .n{color:#ffd257}.m small{font-size:13px;color:#cfd7da}
+.o{display:flex;flex-wrap:wrap;gap:6px}.o button{min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid #58626a;background:#24282b}.o .on{background:#e8ecee;color:#17191a}.o p{width:100%;margin:0;font-size:13.5px;color:#cfd7da}
+.r{display:flex;flex-wrap:wrap;gap:8px}.r p{width:100%;margin:0;font-size:13.5px;color:#cfd7da}.r button{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #58626a;background:#24282b;font-size:14px}
+@media(max-width:520px){.p{padding:10px}.k{gap:14px 20px}canvas{border-width:3px}}
+</style></head><body><main>
+<div class="p" role="group" aria-label="Front panel"><canvas id="c" width="1344" height="288" role="img"></canvas>
+<div class="k"><div class="b"><button data-k="fn" aria-label="Fn button"></button>Fn</div><div class="b"><button data-k="home" aria-label="MENU/HOME button"></button>MENU/HOME</div><div class="b"><button data-k="back" aria-label="Back button">↩</button>Back</div>
+<div class="e"><button data-k="left" aria-label="Turn the main knob left">↺</button><button class="c" data-k="press" aria-label="Press the main knob">Press</button><button data-k="right" aria-label="Turn the main knob right">↻</button></div></div></div>
+<div class="o" id="o" hidden></div>
+<div class="m" id="m" aria-live="polite"></div>
+<div class="r"><p>Other things that happen</p><button data-k="lock" id="lk">Hold MENU/HOME and back: lock</button><button data-k="alert">Alert</button><button data-k="sd">SD card in or out</button><button data-k="clk">Scheduler event</button><button data-k="wc">Word clock</button><button data-k="ddm">Dante domain</button></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let s=DME.fresh();
+function draw(){DME.lcd($('c').getContext('2d'),1344,288,s);const f=DME.info(s),q=DME.item(s),ed=s.edit!=null&&q&&q.o&&DME.now(s)!='uid',ul=f.p&&f.p.length?f.p.join(', '):f.p;
+ $('o').hidden=!ed;if(ed)$('o').innerHTML=`<p>Turn the knob to choose, press it to confirm. The manual names these choices, but has no picture of the display while you choose.</p>`+q.o.map((v,i)=>`<button data-o="${i}" class="${i==s.edit?'on':''}" aria-pressed="${i==s.edit}">${esc(v)}</button>`).join('');
+ $('m').innerHTML=`<b>${esc(f.n)}</b>`+(s.msg?`<span class="n">${esc(s.msg)}</span>`:'')+`<span>${esc(f.t)}${ed&&q.tip?' '+esc(q.tip):''}</span><small>Manual page ${ul}.${f.pic===false?' No picture of this screen there: drawn from the screen flowchart on page 26, like its neighbors.':''}</small>`;
+ $('lk').textContent=s.lock?'Hold MENU/HOME and back: unlock':'Hold MENU/HOME and back: lock';$('c').setAttribute('aria-label','Display: '+f.n+(q&&!s.pop?' '+DME.val(s,q).replace('gw',''):''));
+ parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(DME.now(s)=='uid'&&s.edit!=null){s.off=!s.off;DME.lcd($('c').getContext('2d'),1344,288,s)}else if(s.off){s.off=0;draw()}},450);
+function key(a){DME.key(s,a);s.off=0;draw()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){s.edit=+o.dataset.o;key('press');return}const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){DME.go(s,g.go);draw()}});addEventListener('resize',draw);draw();
+</script></body></html>

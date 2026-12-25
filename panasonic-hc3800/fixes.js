@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["AK-HC3800 operating instructions, size drawing of the same housing (page 32)", "https://pro-av.panasonic.net/manual/pdf/AK-HC3800G(VQT4Q11-4)_E.pdf", ""]], "items": [
+{"id": "f1", "n": "The optical light on the back is red", "p": [10], "do": [["There is an error in the connection with the CCU", "Turn off this camera and the CCU, and clean the optical fiber connector. If it stays red, turn off the power and contact your dealer."]], "k": "led fiber error"},
+{"id": "f2", "n": "The gain switch on the camera does nothing", "p": [12], "do": [["A CCU is connected. The switch does not work then", "Set the gain at the CCU."]], "k": "gain"},
+{"id": "f3", "n": "The camera fails when it is turned on", "p": [11], "do": [["The external power supply is too weak", "Use a power supply with enough capacity."]], "k": "no start power"}]});

@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["WVR4000 and WVR5000 User Manual (PDF)", "https://www.markertek.com/Attachments/Manuals/Tektronix/WVR5000-Manual.pdf", "077-2445-01"]], "items": [
+{"id": "f1", "n": "The status bar says that the signal or reference is missing or unlocked", "p": [20], "do": [["There is no good signal", "Check the cable, the source and the chosen input. For the reference, check the external sync."]], "k": "no signal, ref, genlock"},
+{"id": "f2", "n": "You get no alarm for an error", "p": [55], "do": [["No response was chosen for that alarm", "Choose one, such as Screen Text or Logging, under Alarms in the Configuration menu."]], "k": "notification"}]});

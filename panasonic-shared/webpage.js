@@ -8,6 +8,8 @@
    Every value shown is the one printed in the picture in the manual. */
 {
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';').replace(/»/g,'&gt;&gt;').replace(/‖/g,'|'),D=window.WEBP,pg=id=>D.pages.find(p=>p.id==id);
+/* D.pl(page): how a page number is written, for a camera with two manuals */
+const pn=p=>[].concat(p).map(x=>D.pl?D.pl(x):x).join(', ');
 const G=P=>P.set?{...D,...D.sets[P.set]}:D;
 const S=window.WEBP_TEXT||{},key=n=>n.replace(/\s*\*$/,'').replace(/\s+/g,' ').trim(),bare=n=>key(n).replace(/\(\d\)$|\s+\d+$/,'');
 const lo=n=>n.toLowerCase().replace(/\s+/g,''),Sl={};for(const k in S)if(!k.includes('|'))Sl[lo(k)]=S[k];
@@ -87,7 +89,7 @@ const cell=(P,r,i)=>{let j=-1,out='',last=0;const c=String(r[1]),tx=s=>esc(s).re
   else if(k=='b'){const[t,to]=v.split('@');out+=`<button class="cb" data-b="${i}|${esc(t)}|${to||''}"${D2}>${esc(t)}</button>`}
   else out+=slider(r,v,id,D2,L)}
  return out+tx(c.slice(last))};
-const info=(P,i,H)=>{const r=P.rows[i],x=r[2]||{};return`<p class="wi" role="status">${msg?esc(msg):`<b>${esc(x.i||key(r[0]))}.</b> ${esc(what(P,r,H[i]))}${x.f?` Factory setting: ${esc(x.f)}.`:''}${x.o?` Options: ${esc(x.o)}.`:''}${x.warn?` ${esc(x.warn)}`:''} <small>Manual p. ${[].concat(x.p||P.p).join(', ')}</small>`}</p>`};
+const info=(P,i,H)=>{const r=P.rows[i],x=r[2]||{};return`<p class="wi" role="status">${msg?esc(msg):`<b>${esc(x.i||key(r[0]))}.</b> ${esc(what(P,r,H[i]))}${x.f?` Factory setting: ${esc(x.f)}.`:''}${x.o?` Options: ${esc(x.o)}.`:''}${x.warn?` ${esc(x.warn)}`:''} <small>Manual p. ${pn(x.p||P.p)}</small>`}</p>`};
 const rowsHTML=P=>{const H=heads(P);let h='',open=0,g=0;const end=()=>{if(g){h+='</div></div>';g=0}if(open){h+='</div>';open=0}},beg=()=>{if(!open){h+='<div class="bx">';open=1}};
  P.rows.forEach((r,i)=>{if(r[0]=='#'){if(r[3]!='in')end();beg();h+=`<div class="h">${esc(r[1])}${r[2]?`<small>${esc(r[2])}</small>`:''}</div>`}else if(r[0]=='-')end();else if(r[0]=='g'){if(g)h+='</div></div>';beg();h+=`<div class="gr"><b>${esc(r[1])}</b><div>`;g=1}else if(r[0]=='/g'){if(g)h+='</div></div>';g=0}
   else if(r[0]=='='){end();h+=`<p class="tx"${r[2]?` style="color:${r[2]}"`:''}>${esc(r[1])}</p>`}else if(r[0]=='tbl'){end();h+=`<div class="tb"><table>${r[1]?`<tr>${r[1].map(x=>`<th>${esc(x)}</th>`).join('')}</tr>`:''}${r[2].map(a=>`<tr>${a.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`}
@@ -96,8 +98,8 @@ const rowsHTML=P=>{const H=heads(P);let h='',open=0,g=0;const end=()=>{if(g){h+=
 const press=on=>document.querySelectorAll('#wsw button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.wv==(on?keys.indexOf(pg(cur).set||'')+1:0)));
 function draw(){const P=pg(cur),D=G(P),main=`${P.tabs?`<div class="tabs">${P.tabs.map(([n,t,off])=>`<button class="tab" data-g="${t||''}" data-off="${esc(off||'')}" aria-current="${n==P.tab}"${off?' aria-disabled="true"':''}>${esc(n)}</button>`).join('')}</div>`:''}${P.links?`<div class="lk">${P.links.map(([n,t])=>`<button data-g="${t}" aria-current="${t==P.id}">${esc(n)}</button>`).join(' | ')}</div>`:''}${P.pop&&P.h!==0?`<p class="pt">${esc(P.h||P.n)}</p>`:''}${P.html?`<div class="${P.raw?'':'lv'}">${typeof P.html=='function'?P.html():P.html}</div>`:''}${(P.html||P.items)&&sel?.startsWith(P.id+'|')&&!/^\d+$/.test(sel.split('|')[1])?`<p class="wi" role="status">${msg?esc(msg):say(P,sel.slice(P.id.length+1))}</p>`:''}${P.rows?rowsHTML(P):''}${P.slot?'<slot></slot>':''}`;if(P.slot)__web.page(P.slot);
  const side=P.pop||!D.side?'':D.side(P,{esc,menu:D.menu});
- R.innerHTML=`<style>${css}${D.css||''}</style><p class="nt">${esc(D.note)}</p><div class="w ${D.theme}">${P.pop?'':D.top?D.top(P):`<div class="tp"><span>${D.kind?`<small>${esc(D.kind)}</small>`:''}${esc(D.name)}</span></div>`}<div class="bd${side?'':' one'}">${side?`<div class="sd">${side}</div>`:''}<div class="mn">${main}</div></div></div><p class="nt">Tap a name or button to read what it does. This picture is on ${P.src||'manual p. '+[].concat(P.p).join(', ')}.</p>`;press(1);post()}
-const say=(P,n)=>{const it=(P.items||[]).find(x=>x[0]==n);return it?`<b>${esc(it[0])}.</b> ${esc(it[1])} <small>Manual p. ${[].concat(it[2]||P.p).join(', ')}</small>`:''};
+ R.innerHTML=`<style>${css}${D.css||''}</style><p class="nt">${esc(D.note)}</p><div class="w ${D.theme}">${P.pop?'':D.top?D.top(P):`<div class="tp"><span>${D.kind?`<small>${esc(D.kind)}</small>`:''}${esc(D.name)}</span></div>`}<div class="bd${side?'':' one'}">${side?`<div class="sd">${side}</div>`:''}<div class="mn">${main}</div></div></div><p class="nt">Tap a name or button to read what it does. This picture is on ${P.src||'manual p. '+pn(P.p)}.</p>`;press(1);post()}
+const say=(P,n)=>{const it=(P.items||[]).find(x=>x[0]==n);return it?`<b>${esc(it[0])}.</b> ${esc(it[1])} <small>Manual p. ${pn(it[2]||P.p)}</small>`:''};
 const post=()=>{if(vis())parent.postMessage({sim:{h:document.documentElement.offsetHeight+4}},'*')};
 function show(w){if(only)return;host.hidden=!w;cam.hidden=!!w;press(w);w?draw():parent.postMessage({sim:{h:document.documentElement.offsetHeight+4}},'*');dispatchEvent(new Event('resize'))}
 const keep=f=>{const a=R.activeElement,at=a&&['v','n','g','b','k','z'].find(k=>a.dataset[k]!=null),v=at&&a.dataset[at],rv=a?.type=='radio'?a.value:null,y=scrollY;f();if(at)[...R.querySelectorAll(`[data-${at}]`)].find(e=>e.dataset[at]==v&&(rv==null||e.value==rv))?.focus({preventScroll:true});scrollTo(0,y)};

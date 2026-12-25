@@ -1,0 +1,21 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC GY-DV5100 instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LWT0230-001A-H.pdf", "103 pages, 2004"]], "items": [
+{"id": "f1", "n": "0201 CONDENSATION ON DRUM", "msg": 1, "p": [9], "do": [["There is moisture in the tape drive", "Leave the camera on until the message is gone."]]},
+{"id": "f2", "n": "3200 LOADING FAILURE, 3300 UNLOADING FAILURE, 4100 CASSETTE EJECT FAILURE", "msg": 1, "p": [97], "do": [["The tape can't be loaded, unloaded or ejected", "Turn the camera off and on. The tape may be damaged: contact a JVC service agent."]]},
+{"id": "f3", "n": "5605 to 5609 DEFECTIVE TAPE", "msg": 1, "p": [97], "do": [["The tape is cut", "Press EJECT and take the cassette out."]]},
+{"id": "f4", "n": "Other tape drive codes, such as 5702, 5802, 7001, 7101, 7202, 7302", "msg": 1, "p": [27], "do": [["A sensor, motor or reel of the tape drive has an error", "Turn the camera off and on. If it stays, contact a JVC service agent."]]},
+{"id": "f5", "n": "TURN BACK ON LATER.", "msg": 1, "p": [97], "do": [["There is a system error at power on", "Turn the camera off, leave it for some time and turn it on again."]]},
+{"id": "f6", "n": "REC INHIBIT", "msg": 1, "p": [27], "do": [["The cassette can't be recorded on", "Set its switch to REC."]], "k": "does not record"},
+{"id": "f7", "n": "LOW VOLTAGE", "msg": 1, "p": [27], "do": [["The battery is low", "Charge or replace it."]]},
+{"id": "f8", "n": "HEAD CLEANING REQUIRED", "msg": 1, "p": [5], "do": [["The video head is dirty", "Clean it with a special head cleaning tape."]]},
+{"id": "f9", "n": "The camera does not turn on", "p": [99], "do": [["The power supply is not connected correctly, or the battery is empty", "Check both."], ["You turned it on right after turning it off", "Wait at least 5 seconds."]], "k": "dead, no power"},
+{"id": "f10", "n": "Recording does not start", "p": [99], "do": [["The REC LOCK switch on the handle is on", "Turn it off."], ["The cassette is set to SAVE", "Set it to REC."], ["The camera is not in Camera mode", "Switch to Camera mode, so that the CAM light is on."]], "k": "does not record"},
+{"id": "f11", "n": "No camera picture on the LCD or in the viewfinder", "p": [99], "do": [["The VTR light is on, so the camera is not in Camera mode", "Switch to Camera mode."]], "k": "no picture"},
+{"id": "f12", "n": "The picture on the LCD or in the viewfinder is dark or blurred", "p": [99], "do": [["The brightness is low", "Adjust it."], ["The ND filter is on 2, the iris is closed or the shutter is too fast", "Check them."], ["The viewfinder cable is loose", "Check it."]]},
+{"id": "f13", "n": "The tape does not play", "p": [99], "do": [["The tape drive shows \"STBY\"", "Press STOP until it shows \"STOP\"."], ["PB TAPE in the VIDEO FORMAT menu is not on AUTO", "Set it to match the tape."]]},
+{"id": "f14", "n": "Noise in the playback picture", "p": [99], "do": [["The video head is dirty", "Clean it with a head cleaning tape."]]},
+{"id": "f15", "n": "No sound during playback", "p": [99], "do": [["AUDIO SELECT is on CH3/4", "Set it to CH1/2."]], "k": "no audio"},
+{"id": "f16", "n": "The front audio level control does not work", "p": [10], "do": [["The channel is on AUTO, or FULL AUTO is ON", "Change the switches."]]},
+{"id": "f17", "n": "A battery warning with a charged battery", "p": [99], "do": [["The battery is old", "Replace it."]]},
+{"id": "f18", "n": "The cassette does not come out", "p": [99], "do": [["The power supply is too weak", "Check its voltage."]]},
+{"id": "f19", "n": "The time code is not on the screen", "p": [16], "do": [["TC/UB in the LCD/VF menu is OFF", "Set it to ON."]]}]});

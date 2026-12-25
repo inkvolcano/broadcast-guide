@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Marshall CV620-BK4/WH4 Installation Guide, version 1.1 (PDF, copy kept by Full Compass)", "https://www.fullcompass.com/common/files/83491-CV620UserGuide.pdf", ""]], "items": [
+{"id": "f1", "n": "The camera does not switch on", "p": [36], "do": [["", "Check that the power cord is plugged in."]], "k": "no power dead boot"},
+{"id": "f2", "n": "There is no picture from the camera", "p": [36], "do": [["", "Check the power."], ["", "Check the DIP switch settings."], ["The display does not support the resolution", "Choose a resolution that the display can show."], ["", "Replace the cables and check that they work."]], "k": "no image video black screen"},
+{"id": "f3", "n": "The camera ignores a changed DIP switch", "p": [36], "do": [["", "Unplug the power cord and plug it in again, then switch the camera on."]]}]});

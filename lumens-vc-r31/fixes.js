@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Lumens VC-R31 User Manual, English (PDF)", "https://www.mylumens.com/Download/VC-R31-User%20Manual-English_1_0.pdf", "version VUE100"]], "items": [
+{"id": "f1", "n": "The camera does not switch on", "p": [27], "do": [["", "Check that the power cord is plugged in."], ["You use PoE", "Check that the PoE switch supplies power by IEEE 802.3af."]], "k": "no power dead boot"},
+{"id": "f2", "n": "There is no picture from the camera", "p": [27], "do": [["", "Check the power supply or the PoE supply."], ["The output is not set to streaming", "Check the streaming output."], ["The display does not support the resolution", "Choose a resolution that the display can show."], ["", "Replace the cables and check that they work."]], "k": "no image video black screen"},
+{"id": "f3", "n": "The picture is much delayed", "p": [27], "do": [["The camera sends 25 or 30 frames per second", "Use a 50 or 60 fps signal instead."]], "k": "latency lag slow"},
+{"id": "f4", "n": "RS-232 control does not work", "p": [27], "do": [["", "Check the RS-232 In and Out connections."], ["", "Set the same baud rate on the camera and the controller."]], "k": "serial controller visca"},
+{"id": "f5", "n": "The camera forgets its position and settings after a restart", "p": [27], "do": [["", "Set Initial Position to \"Last Operated Position\" in the menu or web page."]], "k": "ptz white balance reboot"}]});

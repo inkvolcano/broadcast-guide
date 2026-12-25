@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["400FR Compact High Density Balanced Audio Distribution Frame manual, revision 0.2", "https://evertz.com/resources/manuals/?id=138", "October 2010"]], "items": [
+{"id": "f1", "n": "The red Frame Status light is on", "p": [8, 11], "do": [["A power supply has a fault. Its own PSU Status light is off then", "Check that the power cord is in and the switch is on. The fuse or the rear fan can also be the cause."], ["A module reports a fault", "Look for the module with the red Local Fault light, and check the video or audio it needs."]], "k": "led alarm frame"},
+{"id": "f2", "n": "A fuse has blown", "p": [8], "do": [["", "Contact Evertz customer service about the power supply right away."]], "k": "no power dead"},
+{"id": "f3", "n": "You don't want a module to switch on the Frame Status light", "p": [11], "do": [["The module passes its fault on to the frame", "Move the Frame Status jumper on the module."]], "k": "led alarm"}]});

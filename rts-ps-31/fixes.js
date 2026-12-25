@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["PS-31 User Manual, Rev. J", "https://products.rtsintercoms.com/download/98268", "December 2007"]], "items": [
+{"id": "f1", "n": "A CHANNEL STATUS light is off and the red FAULT light flashes", "p": [9], "do": [["There is a fault on this channel, such as too much current, a short to ground, too high voltage or a bad mains dip", "Look for the cause on this channel."]], "k": "led overload beep alarm"},
+{"id": "f2", "n": "The THERMAL OVERLOAD light is on and the power is off", "p": [9], "do": [["The unit is too hot", "Let it cool; it starts again by itself. Check whether the outputs are overloaded and whether the mains voltage is set right."]], "k": "overheating hot"}]});

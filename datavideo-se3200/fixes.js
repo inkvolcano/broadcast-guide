@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["SE-3200 Instruction Manual (Datavideo)", "http://resource.datavideo.com/Instruction_Manuals/SE-3200_E13_A4_EN.pdf", ""]], "items": [
+{"id": "f1", "n": "The switcher has lost the last settings after a restart", "p": [120], "do": [["It was switched off too soon", "After you leave the menu, wait at least 10 seconds before you turn it off."]], "k": "memory, save"},
+{"id": "f2", "n": "A grabbed or loaded still picture is distorted or noisy", "p": [120], "do": [["The video standard was changed after the still was made", "Go back to that standard, or grab the picture again."]], "k": "still store, noise"},
+{"id": "f3", "n": "One source is missing in the FLEX windows", "p": [120], "do": [["The FLEX windows together are larger than a full 1080p screen", "Make the windows smaller."]], "k": "multi window, not displayed"},
+{"id": "f4", "n": "There are thin black lines around a PIP picture", "p": [120], "do": [["The picture is not at its original size", "Turn the border off, or use PIP Crop until the lines are gone."]], "k": "picture in picture, border"}]});

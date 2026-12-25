@@ -1,0 +1,15 @@
+/* AJA KONA LHe Plus and KONA LHi: what belongs to these two cards in AJA Control Panel, from the KONA LH Series manual v18.0. Screens and rules are in aja-shared/ufcpanel.js.
+   KLH_P holds the pages of that manual; the KONA LHi guide loads this file too. */
+const KLH_P={win:[20,21,22],app:[22,23],control:[26,27],def:[26,27],pat:27,lock:27,timing:27,format:[28,29],follow:29,pix:28,conv:29,cdn:29,cup:30,csd:30,input:[30,31],vin:31,ltc:31,ain:31,chmap:31,sdi:32,ssel:32,scs:32,s3g:32,hdmi:[33,34],hsel:33,hach:33,hpr:33,hcs:34,hrg:34,hin:34,ana:35,afm:35,video:36,abl:36,asetup:37,amon:37,key:[38,39],kmode:38,kset:39,lut:[[40,41,42],[40,41],[41,42]],tc:[42,43],ub:43,presets:[43,44],reset:44,fw:44,fwi:[17,18],info:45};
+const KLH_AN=[{k:'anin',n:'Analog',o:['Composite','S-Video','Comp SMPTE','Comp Beta'],d:'Comp SMPTE',w:'The kind of analog video that comes in through the breakout cable or the breakout box.',x:{Composite:'One cable. SD only.','S-Video':'Two cables, for brightness and color. SD only.','Comp SMPTE':'Three cables, YPbPr with SMPTE levels.','Comp Beta':'Three cables, YPbPr with Betacam levels. The picture in the manual writes it as Cmp-Beta.'},p:31}];
+const KLH_ACM=['1-2','3-4','5-6','7-8','9-10','11-12','13-14','15-16'];
+const KLH_BASE={P:KLH_P,dst:'Default State',win:0,vkey:0,keyer:1,lut:1,vin1:KLH_AN,asel:['SDI Ch1-8','SDI Ch9-16'],pix:['YUV-10','YUV-8','ARGB-8','RGB-10','RGB-12'],drv:'15.5.0.108',sdk:'15.5.0 b104',hpn:'level of the analog sound outputs',boot:0,led:{},lights:()=>({}),
+ lg:{old:1,ty:15,zy:185,gh:126,x0:203,xw:172}};
+const KLHE_D={...KLH_BASE,id:'klhe',title:'KONA LHe Plus',dev0:'KonaLHe+',dev:'KonaLHe+ - 0',winT:'KONA LHe+ AJA ControlPanel',hw:'KONA LHe+  (0x10352300)  S/N 00T31102  XLR Breakout Cable',temp:'56.1 deg C / 133.0 deg F',bit:'2016/03/17  07:30:43  Kona LHe+',
+ ins:[{id:'in1',n:'SDI In 1',v:'SDI 1',k:'sdi',y:53.6,l:'SDI IN'},{id:'anain',n:'Analog In',v:'Analog',k:'ana',y:104.6,l:'Analog video in'}],
+ outs:[{id:'out1',n:'SDI Out 1',k:'sdi',y:53.6,s:'s1',l:'SDI OUT 1'},{id:'out2',n:'SDI Out 2',k:'sdi',y:104.6,s:'s2',l:'SDI OUT 2'},{id:'ana',n:'Analog Out',k:'ana',y:156,s:'asl',l:'Analog video out'}],
+ ref:{y:156,gy:171,l:'the reference input'},noltc:1,ltct:'This card has no timecode input, so nothing comes in here.',nog:1,vkey:1,sdo:1,fh:146,vh:210,cfmt:'525i29.97',
+ cfw:'The converted format. When it is not the same as the device format, the outputs that use it show a green name. The KONA LHe Plus only converts HD to SD.',
+ fmts:['525i29.97','625i25','720p50','720p59.94','720p60','1080i25','1080i29.97','1080i30','1080sf23.98','1080sf24','1080sf25','1080sf29.97','1080sf30','1080p23.98','1080p24','1080p25','1080p29.97','1080p30'],
+ fwv:[['KONA LHe+','2016/03/17','Click the "Install..." button to update the KONA LHe+ firmware to the version dated 2016/03/17.']]};
+const KLHE_X=()=>UFC_X(KLHE_D),KLHE_LIST=()=>CP_LIST(KLHE_X()),KLHE_RUN=(m,go,act)=>{const X=KLHE_X();X.S=UFC_SIM(X,KLHE_D);CPUI(X);if(go)HU.go(go);if(act){HU.act(act);HU.draw()}};

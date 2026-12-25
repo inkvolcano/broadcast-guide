@@ -1,0 +1,10 @@
+{
+ "": "Types the site uses instead of the one in a guide's site.json, for guides made before these types existed. A key is a card id, or the start of one with * after it.",
+ "sennheiser-*": "wireless", "shure-*": "wireless", "lectrosonics-*": "wireless", "wisycom-*": "wireless",
+ "insta360-mic": "wireless", "insta360-mic-*": "wireless",
+ "sachtler-*": "support", "vinten-*": "support", "mrmc-*": "support", "dji-rs-*": "support", "dji-osmo-mobile-*": "support", "insta360-flow": "support", "insta360-flow-*": "support",
+ "autocue-*": "prompter", "autoscript-*": "prompter",
+ "fujinon-*": "lens", "canon-box-lenses": "lens", "canon-cj-4k": "lens", "canon-kj13": "lens", "arri-hi-5": "lens", "arri-wcu-4": "lens", "teradek-rt-lens-control": "lens",
+ "leader-*": "measure", "tektronix-*": "measure", "imagine-tvm-4dg": "measure",
+ "liveu-*": "link", "tvu-*": "link", "hollyland-cosmo-c1": "link", "hollyland-mars-4k": "link", "hollyland-pyro-h": "link", "hollyland-pyro-s": "link", "teradek-bolt-6": "link"
+}

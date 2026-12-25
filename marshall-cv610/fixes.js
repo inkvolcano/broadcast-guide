@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Marshall CV610-U3-V2 Manual (PDF, copy kept by Full Compass)", "https://www.fullcompass.com/common/files/45314-CV610U3WV2Manual.pdf", "about 2018"]], "items": [
+{"id": "f1", "n": "The camera does not switch on", "p": [36], "do": [["A power cable is not in firmly", "Push in the 12 V plug, the power cord and the mains plug."], ["", "Pull out the mains plug, wait a while and plug it in again."]], "k": "no power dead"},
+{"id": "f2", "n": "The computer shows no picture", "p": [36], "do": [["The USB cable is loose, or is not a USB 3.0 cable", "Use a USB 3.0 cable and connect it again."], ["The exposure is wrong", "Set it in the EXPOSURE menu."], ["The USB 3.0 driver is old", "Install the newest one from the maker of the chipset."], ["The wrong device is chosen in the software", "Choose USB3.0 video camera."], ["The software has not taken over a new video format", "Restart it."]], "k": "black screen usb"},
+{"id": "f3", "n": "A changed DIP switch has no effect", "p": [37], "do": [["The camera was not restarted", "Set the switch while the camera is off, then turn it on."]], "k": "setting ignored"},
+{"id": "f4", "n": "A changed video format has no effect", "p": [37], "do": [["The camera was not restarted", "Press HOME on the remote to confirm. The camera restarts."]], "k": "resolution"},
+{"id": "f5", "n": "There is no sound", "p": [37], "do": [["The wrong audio device is chosen in the software", "Choose Digital audio device, MEI CV610-U3-V2."]], "k": "no audio usb"},
+{"id": "f6", "n": "The picture is upside down", "p": [37], "do": [["", "Set the Flip function in the menu."]], "k": "ceiling mount rotate"},
+{"id": "f7", "n": "The camera pans the wrong way", "p": [37], "do": [["", "Set the L/R Direction on the remote control."]], "k": "reversed left right"}]});

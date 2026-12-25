@@ -1,0 +1,15 @@
+/* TVLogic F-10A: every line of the on-screen menu, from Operation Manual V1.0.5 (printed page = PDF page). TV_L and the lines are explained in ../tvlogic-f-7hs/rows.js. */
+const TV = {
+  name: 'F-10A', keys: 6, W: 1920, H: 1080, manual: 'https://drive.google.com/file/d/1HhmqtK5x_p0J5jPXS0Xz7T2N43fBMrym/view', inputs: ['SDI A', 'SDI B', 'HDMI'], pin: 23, pf: 23, phot: 8, barnum: 1, fc: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'],
+  tabs: [
+    { id: 'picture', n: 'PICTURE', pages: [TV_L(11, 'bright', 'contrast', 'chroma', 'sharp', 'peak', 'lock', ['lut', { p: [11, 34] }], ['sync', { p: [11, 34] }], ...[1, 2, 3].map(i => ['imp' + i, { p: [11, 34] }]))] },
+    { id: 'color', n: 'COLOR', pages: [[...TV_L(12, 'std', 'range', 'lum', 'black', 'gamut', 'temp', 'eotf', 'dimm'), ...TV_L(13, 'eetf', 'hsg', 'sg', ['tout', { p: [9, 13], t: 'The manual shows this line but does not explain it. In the manual of the F-10H the same line makes the middle SDI socket an input (OFF) or an output (ON).' }], 'cam', ['thru', { n: 'CAM LUT THR' }])], TV_L(14, ['tcp', { v: '6500K_60P', o: ['6500K_60P', '9300K', ...USER] }], 'g0', 'g1', 'g2', 'b0', 'b1', 'b2', ['copy', { v: '6500K_60P', o: ['6500K_60P'], t: TV_LIB.copy.t + ' The manual pictures only this choice.' }], 'space')] },
+    { id: 'marker', n: 'MARKER', pages: [TV_L(15, 'men', 'mark', 'cross', 'safe', 'fit', 'mat', 'mcol', 'mth', 'h1', 'h2', 'v1', 'v2')] },
+    { id: 'video', n: 'VIDEO', pages: [TV_L(16, 'scan', 'asp', 'hv', 'blue', ['uw', { p: [16, 24] }], ['uh', { p: [16, 24] }], 'g3', 'flip', ['zoom', { p: [16, 27] }], 'zs'), TV_L(17, 'tc', ['foc', { p: [17, 29] }], 'fcol', 'flev', 'tal', ['lowb', { n: 'LOW BAT DISPLAY' }], 'arri', 'lds', 'idx')] },
+    { id: 'wave', n: 'WAVEFORM', pages: [[...TV_L(18, 'wen', ['wty', { p: [18, 25] }], 'wint', 'wtr', 'wsz', ['wln', { p: [18, 26] }], ['wps', { p: [18, 26] }], ['lch', { p: [18, 28] }]), ...TV_L(19, ['lad', { p: [19, 28] }], ['rng', { p: [19, 30] }], 'ymax', 'ymin', 'cmax', 'cmin', 'ybl', 'cbl')]] },
+    { id: 'audio', n: 'AUDIO', pages: [TV_L(20, 'vol', 'al', 'ar', 'alm', 'ald', 'alr', 'als', 'pdt')] },
+    { id: 'system', n: 'SYSTEM', pages: [TV_L(21, 'def', 'blk', ['pat', { p: [21, 32] }], 'den', 'eco', ['upg', { p: [21, 33] }], 'dhcp', 'ip', 'mask', 'gate', 'port', 'app', 'mac', ['ver', { s: 1 }], 'ser'), TV_L(22, 'led', 'fan', ['pin1', { s: 1 }], 'pin2', 'pin3', 'pin4', 'pin5', 'pin6', 'pin7', 'pin8')] },
+  ],
+  hot: [['VOLUME', 'vol'], ['BRIGHT', 'bright'], ['CONTRAST', 'contrast'], ['CHROMA', 'chroma'], ['SHARPNESS', 'sharp'], ['PEAKING BOOST', 'peak']],
+  func: [['SCAN', 'scan'], ['ASPECT', 'asp'], ['MARKER', 'mark'], ['H/V DELAY', 'hv'], ['BLUE ONLY', 'blue'], ['ZOOM', 'zoom'], ['ZOOM SPLIT', 'zs'], ['FREEZE', '!frz'], ['AUDIO LVM', 'alm'], ['TIME CODE', 'tc'], ['FOCUS ASSIST', 'foc'], ['WAVEFORM', 'wty'], ['LUMA(Y`) ZONE', 'lch'], ['RANGE ERROR', 'rng'], ['H/V FLIP', 'flip'], ['MAX BRIGHTNESS', '!max'], ['CAMERA LUT', 'cam'], ['DISPLAY ENABLE', '!den'], ['INPUT SELECT', '!inp'], ['ARRI METADATA', 'arri'], ['EXTERNAL FAN', 'fan']],
+};

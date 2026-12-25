@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viper LDK 7500 viewfinder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#d{position:relative;max-width:560px;margin:0 auto;container-type:inline-size;font-family:Arial,Helvetica,sans-serif}
+#vf{position:relative;aspect-ratio:194/160;background:#808080;border:1cqw solid #000}
+#vf .b{all:unset;position:absolute;cursor:pointer;display:grid;place-items:center;width:8.8%;height:6.3%;background:#fff;color:#111;border:1px solid #000;font-size:2.7cqw;line-height:1;white-space:nowrap}
+#vf .b.on{background:#ffd23c;font-weight:700}#vf .b.w{font-size:2.35cqw}
+#vf button:focus-visible,#m button:focus-visible{outline:3px solid #0b62b5;outline-offset:1px}
+#s{position:absolute;left:4.7%;top:14.6%;width:90.6%;height:69.5%;background:#ccc;border-radius:1.6cqw;overflow:hidden}
+#s button{padding:0}.m{all:unset;position:absolute;cursor:pointer}
+.m.hit{box-shadow:0 0 0 3px #0b62b5}
+#zoom{left:2.4%;top:1%}#iris{right:2.4%;top:1%}#zoom,#iris{width:6.4%;height:5.4%;background:#fff;border:1px solid #000!important}
+#zebra{left:73%;top:2%;width:9.8%;height:95%;background:repeating-linear-gradient(45deg,transparent 0 1.9cqw,#111 1.9cqw 2.15cqw)}
+#safe{left:4.6%;top:9.6%;width:89%;height:84%;border:.55cqw solid #fff!important;pointer-events:none}#safe i{position:absolute;pointer-events:auto;left:-1.6%;top:20%;width:3.2%;height:60%}
+.c{width:3%;top:3%;height:94%;background:linear-gradient(#111 60%,transparent 0) center/.4cqw 1.3cqw repeat-y}#cadre{left:9.5%}#cadre2{left:86.5%}
+#cross{left:46.5%;top:45%;width:8%;height:10%;background:linear-gradient(90deg,#111 60%,transparent 0) center/1.2cqw .4cqw repeat-x,linear-gradient(#111 60%,transparent 0) center/.4cqw 1.2cqw repeat-y}
+#msg{left:5.6%;top:66%;width:45.5%;height:7.6%;background:#fff;border:1px solid #000!important}
+#t{position:absolute;left:2%;top:81%;color:#111;font-size:5cqw;white-space:pre;pointer-events:none}
+#w i{position:absolute;top:44%;width:2.4%;height:12%;border:.4cqw solid #111;background:#eee}#w i:first-child{left:46%}#w i:last-child{left:51.8%}
+#m{aspect-ratio:470/376;background:#fff;border:2px solid #000;color:#111;position:relative;overflow:hidden}
+#l,#n{position:absolute;font-size:4.7cqw;line-height:5.35cqw}#l{left:9%;right:7%;top:6.4cqw}#n{left:5%;top:38.6cqw;white-space:pre}
+#l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7% 1fr 6% auto;width:100%;height:5.35cqw;align-items:center;white-space:nowrap}#l span:last-child{text-align:right}
+.a{display:inline-block;width:0;height:0;border:1.9cqw solid transparent;border-left:2.7cqw solid #111;border-right:0;vertical-align:-.35cqw}
+#x{min-height:4.2em;font-size:16px;color:#eef1f0}p{margin:10px 0 0;font-size:14px;color:#c6cccb}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.k div{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#212427;border-radius:6px;padding:6px}.k b{grid-column:1/-1;font:600 14px Barlow,Arial;color:#c6cccb}
+.k button{min-height:44px;padding:4px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k .o{grid-column:1/-1}
+.k button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}
+@media(min-width:620px){.k{grid-template-columns:repeat(4,1fr)}}[hidden]{display:none!important}
+</style></head><body>
+<div id="d"><div id="vf" role="group" aria-label="Viewfinder display"><div id="s"><button class="m" id="zebra" aria-label="Zebra pattern"></button><button class="m c" id="cadre" aria-label="Cadre marker"></button><button class="m c" id="cadre2" data-z="cadre" aria-label="Cadre marker"></button><button class="m" id="safe" aria-label="Safe area marker"><i></i></button><button class="m" id="cross" aria-label="Center marker"></button><button class="m" id="zoom" aria-label="Zoom indication"></button><button class="m" id="iris" aria-label="Iris indication"></button><button class="m" id="msg" aria-label="Message box"></button><div id="w" hidden><i></i><i></i></div><div id="t" role="status"></div></div></div>
+<div id="m" role="group" aria-label="System menu" hidden><div id="l"></div><div id="n"></div></div></div>
+<p id="x" aria-live="polite"></p>
+<div class="k">
+<div><b>Menu: Rotary and Select</b><button data-a="up">Up</button><button data-a="down">Down</button><button class="o" data-a="press">Select</button></div>
+<div><b>Gain</b><button data-a="g1">Up</button><button data-a="g-1">Down</button><b>Filter switches</b><button data-a="nd1">ND</button><button data-a="fx1">Effect</button></div>
+<div><b>Color temperature</b><button data-a="w1">Up</button><button data-a="w-1">Down</button><b>White Balance</b><button class="o" data-a="aw">Press</button></div>
+<div><b>Exposure Time</b><button data-a="e1">Up</button><button data-a="e-1">Down</button><b>Black Stretch</b><button class="o" data-a="bs">On / Off</button></div>
+<div style="grid-column:1/-1"><b id="mo"></b><button data-a="mode">Change mode</button><button data-a="rec">Rec. start</button></div>
+</div>
+<p>Redrawn from the pictures on pages 4-12 to 4-17 (display), 5-8 and 5-9 (auto white) and 6-3 and 6-4 (Main and Install menu). The manual does not show what a lit lamp looks like; yellow means lit here. Menus without a picture don't open. They are described in the list.</p>
+<script src="menus.js"></script><script>
+{const $=i=>document.getElementById(i),A=[...LDK7500M.flatMap(t=>t.items)],info=g=>A.find(x=>x.go==g);
+const MO=['FilmStr.','HDStream','R, G, B','Y, Cr, Cb'],MN=['FilmStream','HDStream','R, G, B (HD video)','Y, Cr, Cb (HD video)'];let mode=0;
+const G=['-','0','+','++','+++'],GF=['-3 dB','','+3 dB','+6 dB'],WB=['3200K','4700K','5600K','7500K','FL','AW1','AW2','AWC'],ND=['1: clear','2: ND 1/4 (2 stops)','3: ND 1/16 (4 stops)','4: ND 1/64 (6 stops)'],EX=['Nom.','Var.','CRT','Film','1/200','1/500','1/1000','50 Hz','60 Hz'],EF=['Nom.','CRT','1/200','1/500','50 Hz','60 Hz'];
+const LP=[['-','gain'],['+','gain'],['++','gain'],['REC','rec'],['TAPE','tape'],['BATT','batt'],['ND/RE','nd'],['FOC+','foc'],['3.2','wb'],['4.7','wb'],['5.6','wb'],['7.5','wb'],['FL','wb'],['AW1','wb'],['AW2','wb'],['!','non']];
+const lamps=LP.map(([n,g],i)=>{const b=document.createElement('button');b.className='b'+(n.length>3?' w':'');b.textContent=n;b.dataset.z=g;b.style.left=(4.8+11.6*(i%8))+'%';b.style.top=i<8?'4.6%':'89%';b.setAttribute('aria-label',n+' lamp');$('vf').append(b);return b});
+const VID=['Video Mon.'],MAIN={n:'MAIN',r:[['Menu off','exec'],['VF'],['Lens'],VID,...['Install','Files','Security','Diagnostics','Service'].map(n=>[n])]},OF=()=>['On','Off'],OM=['Output mode',MO[0],MO],INST={n:'INSTALL',r:[['TOP'],['PREVIOUS'],['Format','1080i',['1080i','720p']],['Aspect ratio','16:9',['16:9','SW']],OM,['Disable camera','Off',OF()],['IR receiver','Off',OF()],['OnAir lamp','On',OF()],['Notch','On',OF()],['Exposure'],['Gain preset']]};
+const FX=['A: clear','B: four-point star','C: six-point star','D: soft focus'];let fx=0,g=1,w=0,nd=0,ex=0,bs=0,aw=0,rec=0,text='',hit='',msg='',menu='',cur=MAIN,i=0,win=0;
+const say=m=>msg=m,tri=()=>{const s=document.createElement('i');s.className='a';return s},pr=n=>{const c=[[123,6],[111,5],[91,4],[87,3],[69,2],[61,1],[51,6],[45,5],[27,4],[23,3],[13,2],[7,1]].find(c=>n>=c[0]);return c[1]+'-'+(n-c[0]+1)},pg=x=>x.p?' Page '+pr(x.p)+(x.p<61?', part 1.':', part 2.'):'';
+const setMode=m=>{mode=m;OM[1]=MO[m];VID[0]=m>1?'Video':'Video Mon.';g=1;w=0;ex=0;aw=0;text=''};
+function draw(){
+ const on=[g==0,g==2||g==4,g>=3,rec,0,0,nd>0,0,w<2,0,w==1||w==2,w==3,w==4,w==5,w==6,ex||bs||w==4||w==7];
+ lamps.forEach((b,j)=>{b.classList.toggle('on',!!on[j]);b.style.boxShadow=hit&&b.dataset.z==hit?'0 0 0 3px #0b62b5':''});
+ for(const e of document.querySelectorAll('#s .m'))e.classList.toggle('hit',(e.dataset.z||e.id)==hit);
+ $('mo').textContent='Output mode now: '+MN[mode];
+ $('vf').hidden=menu=='open';$('m').hidden=menu!='open';
+ $('t').textContent=text;$('msg').style.visibility=text?'hidden':'';$('w').hidden=!aw;for(const q of ['zebra','cross','cadre','cadre2','safe','zoom','iris'])$(q).style.visibility=aw||menu=='armed'?'hidden':'';
+ if(menu=='open'){$('l').replaceChildren();$('n').textContent='MENU:   '+cur.n;cur.r.slice(win,win+5).forEach((r,j)=>{const e=document.createElement('button'),c=[0,1,2,3].map(()=>document.createElement('span')),h=win+j==i;if(h)c[0].append(tri());c[1].textContent=r[0];if(r.length==1)c[3].append(tri(),tri());else c[3].textContent=r[1];e.append(...c);e.setAttribute('aria-label',r[0]+(r.length>1?', '+r[1]:', opens a menu')+(h?', cursor':''));e.onclick=()=>{if(h)act('press');else{i=win+j;item();draw()}};$('l').append(e)})}
+ $('x').textContent=msg||'Tap a lamp or a mark to read what it means, or use the controls below.';
+ parent.postMessage({sim:{h:document.body.offsetHeight+4}},'*')}
+const fit=()=>{if(i<win)win=i;if(i>win+4)win=i-4},enter=(m,j)=>{cur=m;i=j;win=m!=MAIN?2:0;fit();item()};
+function item(){const r=cur.r[i],x=info((cur==MAIN?'m-':'i-')+r[0]);say(r[0]=='TOP'?'Goes to the main menu.':r[0]=='PREVIOUS'?'Goes back to the menu you were in before.':x.what+pg(x))}
+function act(a){hit='';
+ if(['up','down','press'].includes(a)){aw=0;text='';
+  if(menu!='open'){if(a!='press')say('Press Select first to open the menu.');else if(menu=='armed'){menu='open';enter(MAIN,0)}else{menu='armed';text='Menu off';say('Press Select again while "Menu off" shows, and the main menu appears. The manual gives this text but has no picture of it.')}return draw()}
+  const r=cur.r[i];
+  if(a!='press'){i=Math.max(0,Math.min(cur.r.length-1,i+(a=='up'?-1:1)));fit();item()}
+  else if(r[0]=='Menu off'){menu='';say('You left the menu.')}
+  else if(r[0]=='TOP')enter(MAIN,0);else if(r[0]=='PREVIOUS')enter(MAIN,4);
+  else if(r[0]=='Install')enter(INST,2);
+  else if(r.length==1){item();msg='The manual has no picture of this menu, so it does not open here. '+msg}
+  else if(r[0]=='Aspect ratio'&&INST.r[2][1]=='720p'){item();msg='You can only choose this with 1080i. '+msg}
+  else if(r==OM){setMode((mode+1)%4);say('Output mode: '+MN[mode]+'. '+['The two FilmStream connectors carry the unprocessed picture. Gain, color temperature and black stretch only change the monitoring picture.','Like FilmStream, but 4:2:2 and with white balance.','Full HD video over two connectors, with video processing in the camera.','HD video, 4:2:2 over one connector.'][mode]+' On the camera you pick it from a list; here each press goes to the next one. Pages 1-2 and 1-3.')}
+  else{r[1]=r[2][(r[2].indexOf(r[1])+1)%r[2].length];item()}
+  return draw()}
+ menu='';text='';if(a!='aw')aw=0;
+ const hs=mode==1&&/^[gwe]|^aw$/.test(a);
+ if(a=='mode'){setMode((mode+1)%4);say('Output mode: '+MN[mode]+'. On the camera you change this in the Install menu. '+(mode>1?'Now there are five gain steps, three white memories and AWC, and more exposure times.':mode?'The manual does not say which settings the switches have in this mode.':'Now the switches have fewer settings, and most only change the monitoring picture.'))}
+ else if(hs)say('The manual only describes this switch for the FilmStream and HD video modes. Change the mode to try it.');
+ else if(a=='rec'){rec=1-rec;hit='rec';say(rec?'Recording. The REC lamp and the tally lamps light. Page 4-7.':'Stopped. Page 4-7.')}
+ else if(a[0]=='g'){const d=+a.slice(1);if(mode){g=Math.max(0,Math.min(4,g+d));say('Gain '+G[g]+(g==1?', always 0 dB.':'. The camera first shows the current value in dB. ')+['It can be -3 or -6 dB.','','It can be 3, 6 or 9 dB.','It can be 6, 9 or 12 dB.','It can be 12, 15 or 18 dB. Turn the crispening of the viewfinder down.'][g]+' Page 4-9, part 2.')}else{const L=[0,2,3];g=d>0?(L.find(q=>q>g)??3):([...L].reverse().find(q=>q<g)??0);say('Gain '+G[g]+': '+GF[g]+', only for the monitoring picture. Page 4-9, part 1.')}hit='gain'}
+ else if(a=='fx1'){fx=(fx+1)%4;say('Effect filter '+FX[fx]+'. The viewfinder shows the position for a few seconds, but the manual has no picture of that message. Page 4-6.')}
+ else if(a=='nd1'){nd=(nd+1)%4;hit='nd';say('Filter '+ND[nd]+'. Page 4-6.')}
+ else if(a=='aw'){if(!mode){aw=0;say('Only for the HD video modes. The FilmStream signal has no white balance.')}else if(w<4||w==7){aw=0;say('The White Balance switch only works with FL, AW1 or AW2. Choose one with the color temperature switch first. Page 4-11, part 2.')}
+  else{aw=aw%3+1;text=['','AWHITE: window','AWHITE: running','AWHITE OK:      3700K'][aw];say(['','Aim so that the white surface is between the two small boxes, then press the switch again.','The camera measures. On the camera this ends by itself within a few seconds; press again here to go on.','Done. The temperature is stored in '+WB[w]+'. 3700K is the example from the manual.'][aw]+(aw==3?' Page 5-9, part 2.':' Page 5-8, part 2.'))}}
+ else if(a[0]=='w'){w=Math.max(0,Math.min(mode?7:3,w+ +a.slice(1)));if(mode)text='White balance : '+WB[w];hit='wb';say(mode?['For studio lighting.','For studio lighting. The lamps 3.2 and 5.6 light.','For outdoors, clouded.','For outdoors, clear blue sky.','Memory for fluorescent light. The ! lamp lights.','Memory 1.','Memory 2.','Continuous measurement. No white balance lamp lights. The ! lamp lights.'][w]+' Page 4-8, part 2.':'Color temperature '+WB[w]+', only for the monitoring picture.'+(w==1?' The lamps 3.2 and 5.6 light.':'')+' Page 4-9, part 1.')}
+ else if(a[0]=='e'){const L=mode?EX:EF;ex=(ex+ +a.slice(1)+L.length)%L.length;hit='non';say('Exposure time: '+L[ex]+'.'+(ex?' The ! lamp lights.':'')+(mode?' Page 4-11, part 2.':' Page 4-7, part 1.'))}
+ else if(a=='bs'){bs=1-bs;hit='non';say('Black stretch is '+(bs?'on. The ! lamp lights.':'off.')+(mode?' Page 4-8, part 2.':' It only changes the monitoring picture. Page 4-8, part 1.'))}
+ draw()}
+function go(z){z=String(z);aw=0;text='';if(z[1]=='-'&&'mi'.includes(z[0])){menu='open';if(z=='m-Video'&&mode<2)setMode(2);if(z=='m-Video Mon.'&&mode>1)setMode(0);const m=z[0]=='m'?MAIN:INST;enter(m,m.r.findIndex(r=>r[0]==z.slice(2)));hit=''}
+ else if(/^aw\d/.test(z)){menu='';hit='';if(mode<2)setMode(2);if(w<4||w==7)w=5;aw=+z[2]-1;return act('aw')}
+ else{menu='';hit=z;const x=info(z);say(x.what+pg(x))}draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('#s .m,#vf .b').forEach(b=>b.onclick=()=>go(b.dataset.z||b.id));
+addEventListener('message',e=>{if(e.source!=parent)return;const q=e.data?.guide;if(!q)return;if(q.go!=null)go(q.go);if(q.act)act(q.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw()}
+</script></body></html>

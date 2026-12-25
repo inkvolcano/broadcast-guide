@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice: Autoscript TallyPlus and ClockPlus</title>
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,Arial,sans-serif}h2{font-size:16px;margin:0 0 8px}section{margin:0 0 20px;max-width:640px}button,select,input{font:inherit}p{margin:8px 0}.s{color:var(--soft)}
+.v{height:230px;overflow:hidden;background:#000;color:#fff;border-radius:6px;position:relative;font-size:25px;line-height:40px;font-weight:500}.v>div{position:absolute;left:0;right:0;top:0;padding:0 18px 0 34px;will-change:transform}.v b{display:block;color:#ffd84a;height:40px}.v span{display:block;height:40px;white-space:nowrap}.v i{position:absolute;left:10px;top:12px;border:8px solid transparent;border-left:12px solid #fff}
+.c{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.c button,select{background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 13px;min-height:42px;cursor:pointer}.c button:active{border-color:var(--ac)}
+@media(max-width:420px){.v{font-size:20px}}label{display:block;font-weight:500;margin:12px 0 2px}input[type=range]{width:100%;height:42px;accent-color:var(--ac);margin:0}.r{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}select{width:100%}.hi{outline:3px solid #d9482b!important;outline-offset:3px;border-radius:6px}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.v.blank>*{visibility:hidden}.on{border-color:var(--ac)!important;box-shadow:inset 0 0 0 1px var(--ac)}.b{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}.b li{border:1px solid var(--line);border-radius:6px;padding:7px 12px}.b li.u{background:var(--btn)}.dd{background:#111;border-radius:6px;padding:14px;text-align:center}.dd svg{display:block;margin:auto;width:100%;max-height:120px}.dd path,.dd circle{fill:#24282a}</style></head><body>
+<script src="model.js"></script><script>
+/* Practice page: #tally or #clock. The digits are drawn from the outlines in model.js (SEG7, LIT7). The times are those pictured in the guide on pages 19 and 21.
+   Commands: go(id) marks a control, act(id) works it. State for the 3D model: num, red, bri, key, time, ap, h12, vitc, trim. */
+const clock = location.hash.slice(1) == 'clock', $ = q => document.querySelector(q);
+try { const t = parent.document.documentElement.dataset.theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+const T0 = { ltc: 17 * 3600 + 38 * 60, vitc: 16 * 3600 + 42 * 60 + 3 }, S = { num: 8, red: false, bri: false, key: 0, h12: false, vitc: false, ltcOn: true, vitcOn: false, how: 'opto', t: T0.ltc, ran: 0, hi: '', msg: '' }; let lh = 0, kt;
+const btn = (a, n) => `<button data-a="${a}">${n}</button>`, row = (id, l, b) => `<p><b>${l}</b></p><div class="c" id="${id}box">${b}</div>`;
+const tally = `<section><h2>Tally colour</h2>${row('tally', 'Signal', btn('off', 'Off air') + btn('on', 'On air'))}${row('fix', 'Always one colour', btn('green', 'Trim fully anticlockwise') + btn('short', 'Shorting plug'))}<p id="tm" aria-live="polite"></p></section>`, bri = row('bri', 'BRI switch', btn('std', 'Standard') + btn('high', 'High'));
+document.body.insertAdjacentHTML('afterbegin', `<div id="w"><section><h2>${clock ? 'Clock display' : 'Camera number'}</h2><div class="dd" role="img" id="d"></div>${clock ? row('fmt', '12/24 switch', btn('h24', '24 hours') + btn('h12', '12 hours')) + row('src', 'Time code connected', btn('ltc', 'LTC') + btn('vitc', 'VITC')) + row('sel', 'V/L switch', btn('selv', 'VITC') + btn('sell', 'LTC')) : row('num', 'NUMBER switch', btn('minus', 'Down') + btn('plus', 'Up'))}${bri}<p id="m" aria-live="polite"></p></section>${tally}</div>`);
+const src = () => S.ltcOn && S.vitcOn ? (S.vitc ? 'vitc' : 'ltc') : S.ltcOn ? 'ltc' : S.vitcOn ? 'vitc' : '';
+const show = () => { const n = S.t % 86400, h = Math.floor(n / 3600), m = Math.floor(n / 60) % 60, s = n % 60, p = x => String(x).padStart(2, '0'); return [(S.h12 ? String(h % 12 || 12).padStart(2, ' ') : p(h)) + p(m) + p(s), S.h12 ? (h < 12 ? 'A' : 'P') : ' ']; };
+const col = () => S.red ? '#ff3a2c' : '#2fdc6c', dig = (c, x, y, f, sx) => SEG7.map((q, i) => `<path d="M${q.map(([a, b]) => (x + a * f * sx).toFixed(1) + ' ' + (y - b * f).toFixed(1)).join('L')}Z"${(LIT7[c] || '').includes('abcdefg'[i]) ? ` style="fill:${col()};opacity:${S.bri ? 1 : .65}"` : ''}/>`).join('');
+const send = () => { const [time, ap] = show(); parent.postMessage({ sim: { state: { num: S.num, red: S.red, bri: S.bri, key: S.key, time, ap, h12: S.h12, vitc: S.vitc, trim: S.how == 'green' ? -2.3 : 0 } } }, '*'); };
+const size = () => { const h = Math.ceil($('#w').getBoundingClientRect().height) + 30; if (Math.abs(h - lh) > 1) { lh = h; parent.postMessage({ sim: { h } }, '*'); } };
+const mark = id => id ? document.getElementById(id + 'box') || document.getElementById(id) || $(`[data-a="${id}"]`) : null, on = (a, x) => { const b = $(`[data-a="${a}"]`); if (b) { b.classList.toggle('on', x); b.setAttribute('aria-pressed', x); } };
+function face() { if (!clock) { $('#d').innerHTML = `<svg viewBox="-30 -34 60 68">${dig(String(S.num), 0, 0, 1, 1)}</svg>`; $('#d').setAttribute('aria-label', `Camera number ${S.num}, ${S.red ? 'red' : 'green'}`); return; }
+  const [t, ap] = show(); $('#d').innerHTML = `<svg viewBox="30 -36 332 72">${[59, 99, 151.2, 192.7, 244.9, 285.2].map((x, i) => dig(t[i], x, 0, 1, .9)).join('')}${[125.4, 219].map(x => [-8.6, 11.6].map(y => `<circle cx="${x - Math.sign(y) * 1.4}" cy="${y}" r="2.5" style="fill:${col()};opacity:${S.bri ? 1 : .65}"/>`).join('')).join('')}${dig(ap, 340.5, 1.5, .667, .9)}</svg>`; $('#d').setAttribute('aria-label', 'Clock display'); }
+function draw() { face();
+  const sr = src(); $('#m').textContent = S.msg || (clock ? (sr ? `The clock follows the ${sr.toUpperCase()} time code.${S.ltcOn && S.vitcOn ? ' Both are connected, so the V/L switch decides.' : ` Only ${sr.toUpperCase()} is connected, so the V/L switch does not matter.`}` : 'No time code is connected. The clock counts on by itself, but less accurately.') : 'The number can be 0 to 9.');
+  $('#tm').textContent = { opto: S.red ? 'On air: the digits are red.' : 'Off air: the digits are green.', green: 'The sensor trim is fully anticlockwise. The digits stay green.', short: 'A shorting plug is in the opto sensor socket. The digits stay red.' }[S.how];
+  for (const [a, x] of [['off', S.how == 'opto' && !S.red], ['on', S.how == 'opto' && S.red], ['green', S.how == 'green'], ['short', S.how == 'short'], ['std', !S.bri], ['high', S.bri], ['h24', !S.h12], ['h12', S.h12], ['ltc', S.ltcOn], ['vitc', S.vitcOn], ['selv', S.vitc], ['sell', !S.vitc]]) on(a, x);
+  document.querySelectorAll('.hi').forEach(e => e.classList.remove('hi')); mark(S.hi)?.classList.add('hi'); send(); size(); }
+const lock = () => { const s = src(); if (s) S.t = T0[s] + S.ran; };
+if (clock) setInterval(() => { S.ran++; S.t++; face(); send(); }, 1000);
+function act(a) { S.hi = ''; S.msg = '';
+  if (!clock && (a == 'plus' || a == 'minus')) { const d = a == 'plus' ? 1 : -1, n = S.num + d; if (n < 0 || n > 9) S.msg = `${S.num} is the ${d > 0 ? 'highest' : 'lowest'} number here. The guide does not say if the real switch goes round.`; else S.num = n; S.key = d; clearTimeout(kt); kt = setTimeout(() => { S.key = 0; send(); }, 500); }
+  else if (a == 'std') S.bri = false; else if (a == 'high') S.bri = true;
+  else if (a == 'on' || a == 'off') { S.how = 'opto'; S.red = a == 'on'; } else if (a == 'green') { S.how = a; S.red = false; } else if (a == 'short') { S.how = a; S.red = true; }
+  else if (clock && a == 'h24') S.h12 = false; else if (clock && a == 'h12') S.h12 = true;
+  else if (clock && (a == 'ltc' || a == 'vitc')) { S[a + 'On'] = !S[a + 'On']; lock(); } else if (clock && (a == 'selv' || a == 'sell')) { S.vitc = a == 'selv'; lock(); }
+  else if (clock && a == 'both') { S.ltcOn = S.vitcOn = true; lock(); } else if (clock && a == 'none') { S.ltcOn = S.vitcOn = false; }
+  else return false;
+  draw(); }
+function go(id) { if (!mark(id)) return false; S.hi = id; S.msg = ''; draw(); return true; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+addEventListener('message', e => { const m = e.data && e.data.guide; if (!m) return; if (m.go != null) go(m.go); if (m.act != null) act(m.act); }); addEventListener('resize', size); addEventListener('hashchange', () => location.reload());
+window.__sim = { go, act, S }; draw(); document.fonts?.ready.then(size);
+</script></body></html>

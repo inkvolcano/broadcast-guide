@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["9904-UDX-4K product manual V1.0J", "https://cobaltdigital.com/wp-content/uploads/2024/12/9904-UDX-OM_V1.0J.pdf", ""]], "items": [
+{"id": "f1", "n": "The card has no lights on at all", "p": [96], "do": [["The card gets no power, or the power supply of the frame, a connection or the card is faulty", "Check the Power Consumed value in the Card Info pane of DashBoard."]], "k": "dead led"},
+{"id": "f2", "n": "The Power Consumed value is too high", "p": [96], "do": [["The card may be faulty", ""]], "k": "overload"},
+{"id": "f3", "n": "Something is wrong and you don't know where to start", "p": [96], "do": [["", "Check that all cables are tight and on the right connector."], ["", "Take the card out and put it in again."], ["", "Swap the card for one that works; you can do this with the power on."]], "k": "basic checks"},
+{"id": "f4", "n": "DashBoard shows the card with a red icon", "p": [95], "do": [["The card has an error, such as \"No connection to device\": it does not reach the frame or the network", "Read the message in the Card Info pane."]], "k": "error offline"},
+{"id": "f5", "n": "DashBoard shows the card with a gray icon", "p": [95], "do": [["DashBoard has no connection with the network of the frame", "Check the network and the network card of the frame."]], "k": "offline ip grey"},
+{"id": "f6", "n": "DashBoard shows a yellow icon", "p": [95], "do": [["There is a warning, such as \"Fan Door Open\" or no SDI signal on an input", "Click the card and read the cause in the Card Info pane."]], "k": "alert no signal"}]});

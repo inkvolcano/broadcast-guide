@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Ace 500 Transmitter/Receiver Kit, Quick Start Guide", "https://www.adorama.com/col/productManuals/TE101805.pdf", "version 1.3, 2020"]], "items": [
+{"id": "f1", "n": "The wireless picture is poor", "p": [4], "do": [["", "Keep the transmitter and receiver close together for 60 seconds after you turn them on, so that they find the best channel."], ["Other wireless devices interfere", "Move them farther away. Keep several Ace sets a few feet apart."]], "k": "interference signal"}]});

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCP-300 touch screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>
+#vf{aspect-ratio:800/480;background:#000}#vf img{display:block;width:100%;height:100%}
+#vf button{all:unset;position:absolute;box-sizing:border-box;cursor:pointer;border-radius:3px}#vf button:hover{box-shadow:inset 0 0 0 2px #7fd6e6}#vf button:focus-visible{outline:3px solid #ff5a5f;outline-offset:1px}
+#kn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 0;padding:0 11% 0 9%}#kn>div{display:grid;grid-template-columns:1fr 1fr;gap:3px}#kn button{padding:0;font-size:20px;touch-action:manipulation}
+.k{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}@media(max-width:430px){#kn{padding:0}}
+</style></head><body>
+<div id="vf" aria-label="Touch screen of the control panel"></div><div id="kn"></div><div id="list" hidden></div>
+<div class="k"></div><p id="say" aria-live="polite"></p>
+<script src="../ikegami-shared/tree-menu.js"></script><script src="menus.js"></script><script src="lcd.js"></script>
+<script>MCP300_SIM()</script></body></html>

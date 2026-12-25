@@ -1,0 +1,4 @@
+/* Web pages of the rack cards. Each card shows the same web page as a small unit, so its guide uses the copy of that unit.
+   KVcardweb(C, from) names the manual that a setting comes from. KVcardrefs(tabs, m) turns page numbers into links to that manual; m: {t, s, u, off, w} */
+const KVcardweb = (C, from) => { const fix = s => typeof s == 'string' ? s.replace(/\bThe manual\b/g, `The ${from}`).replace(/\bthe manual\b/g, `the ${from}`) : s; for (const c of [...C.pages.flatMap(p => p.cards), ...Object.values(C.dialogs)]) { c.w = fix(c.w); for (const r of MWrows(c)) { r.src = from; r.w = fix(r.w); if (r.y == 'note') r.n = fix(r.n); r.opts = fix(r.opts); } } };
+const KVcardrefs = (tabs, m) => tabs.map(({ p, ...t }) => ({ ...t, items: t.items.map(({ p, ...i }) => { const a = [].concat(p ?? []); return { ...i, ref: { t: m.t, n: (a.length > 1 ? 'pages ' : 'page ') + a.join(', '), s: m.s + ' p. ' + a.join(', '), u: m.u + '#page=' + (a[0] + (m.off || 0)) } }; }) }));

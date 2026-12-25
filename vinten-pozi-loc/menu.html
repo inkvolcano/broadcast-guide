@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tripod practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.two{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}h2:not(:first-child){margin-top:12px}
+svg{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}svg text{font:13px Barlow,Arial,sans-serif;fill:#c0c6c7}
+label{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;min-height:36px}label output{text-align:end;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#86d3d1;min-height:28px}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b button{min-height:42px;min-width:44px;padding:6px 12px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.b button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+.b output{align-self:center;min-width:3.9em;text-align:center;font-variant-numeric:tabular-nums}
+#say{margin:0;padding:11px 14px;min-height:4.6em;background:#1f2324;border-radius:4px;font-size:15px}
+.n{margin:0;font-size:14px;color:#aab1b3}
+@media(max-width:560px){main{padding:12px}label{grid-template-columns:7em minmax(0,1fr) 4.4em}.row{grid-template-columns:1fr;gap:5px}}
+#tb{width:100%;border-collapse:collapse;font-size:15px}#tb td,#tb th{padding:7px 8px 7px 0;border-bottom:1px solid #33393b;text-align:start;font-weight:400;vertical-align:top}#tb th{color:#aab1b3}#left,#right{min-width:0}select{min-width:0;width:100%;font:inherit;color:inherit;background:#26292b;border:1px solid #454b4d;border-radius:5px;min-height:42px;padding:6px 10px;max-width:100%}</style></head><body><main><p id="say" aria-live="polite"></p><div class="two"><section id="left"></section><section class="rows" id="right"></section></div><p class="n" id="note"></p></main>
+<script>
+/* Practice panel for the Vinten Pozi-Loc tripods. Rules: operators guide p. 10. Types: tables on p. 4 and 5. Heights follow from the sizes of the 3D model (model.js). */
+{const $=q=>document.querySelector(q),ID=new URLSearchParams(location.search).get('m')||'floor',BABY=ID=='baby',D=BABY?{full:507,e1:105,e2:101}:{full:1587,e1:455,e2:500};
+/* number, stages, legs, bowl, highest, lowest, load, weight, transport length */
+const TY=[['3880-3','Two-stage','aluminium',150,157.1,52,45,5.8,76],['3881-3','Two-stage','carbon fibre',150,157.1,52,45,5.5,76],['3770-3','Two-stage','aluminium',100,156.2,41.6,25,3.2,71],['3771-3','Single-stage','aluminium',100,145.5,64.7,25,2.8,86.4],['3796-3','Single-stage, 2 metre','aluminium',100,201.5,98.5,25,3.7,115],['3883-3','Two-stage EFP','aluminium',100,157.1,52,45,5.8,76],['3772-3','Two-stage','carbon fibre',100,156.2,41.6,25,2.6,71],['3773-3','Single-stage','carbon fibre',100,145.5,64.7,25,2.3,86.4],['3884-3','Two-stage EFP','carbon fibre',100,157.1,52,45,5.5,76],['3774-3','Two-stage','aluminium',75,156.2,41.6,25,3.2,71],['3775-3','Single-stage','aluminium',75,145.5,64.7,25,2.8,86.4],['3776-3','Two-stage','carbon fibre',75,156.2,41.6,25,2.6,71],['3777-3','Single-stage','carbon fibre',75,145.5,64.7,25,2.3,86.4],['3882-3','Baby legs, two-stage','aluminium',150,50,28,45,4,36.3],['3778-3','Baby legs, two-stage','aluminium',100,51,23.7,25,2.1,32.7],['3779-3','Baby legs, two-stage','aluminium',75,51,23.7,25,2.1,32.7]];
+const X={a:1,b:1,r:1,c1:1,c2:1},S={bowl:100,load:20,t:BABY?'3778-3':'3770-3'};let msg='The legs are fully out. Release a clamp, and change the height.';
+const H=()=>{const R=BABY?311:X.r*170+420,L=D.full-(1-X.a)*D.e1-(1-X.b)*D.e2;return 70+Math.sqrt(L*L-(R-60)**2)};
+const seg=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,v])=>`<button data-a="${k}:${v}">${t}</button>`).join('')}</div></div>`;
+$('#left').innerHTML='<h2>Height</h2>'+seg('Top clamps','c1',[['Locked',1],['Released',0]])+`<label>Middle stage<input type="range" id="a" min="0" max="100"><output id="oa"></output></label>`+seg('Bottom clamps','c2',[['Locked',1],['Released',0]])+`<label>Bottom stage<input type="range" id="b" min="0" max="100"><output id="ob"></output></label>`+(BABY?'':`<label>${ID=='mid'?'Leg spread':'Floor spreader'}<input type="range" id="r" min="0" max="100"><output id="or"></output></label>`)+`<div class="row"><span>Height of the bowl</span><b><output id="oh"></output></b></div>`;$('#left').className='rows';
+$('#right').innerHTML='<h2>Which type fits</h2>'+seg('Bowl of the head','bowl',[['75 mm',75],['100 mm',100],['150 mm',150]])+`<label>Head and camera<input type="range" id="load" min="1" max="60"><output id="ol"></output></label><div class="row"><span>Type</span><select id="ty" aria-label="Type"></select></div><table id="tb"></table>`;
+$('#note').textContent='The height is worked out from the sizes of the 3D model, for a '+(BABY?'100 mm baby-legs tripod (3778-3)':'100 mm two-stage tripod (3770-3)')+'. It can be a few centimetres off, and how narrow the legs can stand is our own guess. The figures of the types come from the manual (p. 4 and 5).';
+let last='';const n=v=>String(v);const show=()=>{for(const q of ['a','b','r']){const e=$('#'+q);if(e){e.value=X[q]*100;$('#o'+q).textContent=q=='r'?(X.r==1?'Wide':X.r==0?'Narrow':'Between'):X[q]==1?'Out':X[q]==0?'In':Math.round(X[q]*100)+'%'}}$('#oh').textContent='about '+Math.round(H()/10)+' cm';
+ for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');b.setAttribute('aria-pressed',String((k=='bowl'?S.bowl:X[k])==v))}
+ $('#load').value=S.load;$('#ol').textContent=S.load+' kg';const L=TY.filter(t=>t[3]==S.bowl);if(!L.some(t=>t[0]==S.t))S.t=(L.find(t=>t[6]>=S.load)||L[0])[0];$('#ty').innerHTML=L.map(t=>`<option value="${t[0]}"${t[0]==S.t?' selected':''}>${t[0]}: ${t[1]}, ${t[2]}${t[6]<S.load?' (too weak)':''}</option>`).join('');
+ const t=TY.find(t=>t[0]==S.t);$('#tb').innerHTML=[['Legs',t[1]+', '+t[2]],['Highest with spreader',t[4]+' cm'],['Lowest with spreader',t[5]+' cm'],['Greatest load',t[6]+' kg'+(t[6]<S.load?', less than your '+S.load+' kg':'')],['Weight',t[7]+' kg'],['Transport length',t[8]+' cm']].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('');
+ $('#say').textContent=msg;const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:{...X}}}},'*')}};
+const mv=(q,v)=>{const c=q=='a'?'c1':'c2';if(q!='r'&&X[c]){msg=`The ${q=='a'?'top':'bottom'} clamps are locked. Turn the knobs a quarter turn to vertical first.`;return show()}X[q]=v;msg=q=='r'?'A wider base makes the tripod lower and steadier.':q=='b'&&v>0&&v<1?'Keep the bottom stage fully in or fully out, unless the ground is uneven.':'Turn the knobs back until they click.';show()};
+for(const q of ['a','b','r'])if($('#'+q))$('#'+q).oninput=e=>mv(q,e.target.value/100);
+$('#load').oninput=e=>{S.load=+e.target.value;const ok=TY.filter(t=>t[3]==S.bowl&&t[6]>=S.load);msg=ok.length?ok.length+' types with this bowl carry '+S.load+' kg.':S.load>45?'No Pozi-Loc tripod carries more than 45 kg.':'No type with this bowl carries '+S.load+' kg.';show()};$('#ty').onchange=e=>{S.t=e.target.value;show()};
+const act=a=>{const [k,v]=a.split(':');if(k=='bowl'){S.bowl=+v;msg='The bowl of the tripod must have the same size as the one of the head.';return show()}
+ if(k=='c1'||k=='c2'){X[k]=+v;msg=X[k]?'Click: the knobs are horizontal and locked.':'The knobs are vertical: this stage slides now. Hold the tripod.';return show()}
+ if(k=='r-'||k=='r+')return $('#r')&&mv('r',Math.max(0,Math.min(1,Math.round((X.r+(k=='r+'?.25:-.25))*100)/100)));
+ if(/^[ab][01]$/.test(k)){const c=k[0]=='a'?'c1':'c2';X[c]=0;mv(k[0],+k[1]);X[c]=1;msg=`You released the ${c=='c1'?'top':'bottom'} clamps, slid the stage ${k[1]=='1'?'out':'in'}, and locked them again.`;show()}};
+const GO={a:'Release the top clamps, then slide the middle stage.',b:'Release the bottom clamps, then slide the bottom stage.',c1:'Lock or release the clamps here.',c2:'Lock or release the clamps here.',r:'Change the width of the spreader here.',type:'Pick the bowl size and the load. The table shows the figures of each type.'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go){msg=GO[q.go.split('|')[0]]||'';show()}if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,X,S,show,H}}
+</script></body></html>

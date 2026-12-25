@@ -1,0 +1,63 @@
+/* RTS TM-10K Gen 2: explanations, tasks and gaps. PDF page = printed page. */
+const MAN='https://products.rtsintercoms.com/download/100643',PRO='https://products.rtsintercoms.com/na/en/tm-10k';
+const CONTROLS=[
+ {id:'psw',n:'Power switch',label:'POWER',g:'front',what:'Press it briefly to switch on.',use:'The unit may also start by itself when it gets power. A setting in the BIOS decides that.',try:[['Press','pw']],p:[8,12],k:'start turn on boot'},
+ {id:'rst',n:'Reset switch',label:'RESET',g:'front',what:'Resets the computer.',try:[['Press','rs']],p:8,k:'restart reboot hangs'},
+ {id:'pled',n:'Power light',label:'POWER',g:'front',what:'Lit when the unit is on.',p:8,k:'led green'},
+ {id:'hled',n:'Disk light',label:'HDD1',g:'front',what:'Shows disk activity.',p:8,k:'led red hard drive'},
+ {id:'usbf',n:'USB connectors, front',g:'front',what:'Two USB ports, for example for a keyboard or the drive with an update.',p:[8,36],k:'thumb drive flash keyboard update'},
+ {id:'bay',n:'Cover with slots',g:'front',what:'The manual shows this part but does not describe it.',p:8,k:'drive bay grille'},
+ {id:'vent',n:'Front grille',g:'front',what:'Holes in the front panel.',use:'The manual says the unit has no special ventilation needs.',p:[8,12],k:'air cooling fan'},
+ {id:'panel',n:'Front panel',g:'front',what:'The TM-10K Gen 2 links 2 to 255 separate intercom systems with up to 10,000 trunk lines, so users can call across systems.',p:[7,9],k:'trunk master trunkmaster trunking'},
+ {id:'ear',n:'Rack ears with handles',g:'front',what:'Hold the unit in a 19-inch rack.',use:'They come loose. Take two screws out of each side of the case, and fit the ears with the same screws. In a vehicle, also support the back with rails.',p:[8,12],k:'mount bracket'},
+ {id:'nic',n:'Network connectors',g:'back',what:'Two RJ-45 ports. The unit talks to the intercoms, to its partner and to Trunk Edit over them.',pos:[['NIC 1','lan0'],['NIC 2','lan1']],spec:[['Speed','10/100/1000 Mbps']],use:'Bond both ports when they go to the same network: they share one address, and the second takes over when the first fails. Without bonding, use two different networks.',go:'site',p:[7,8,11,32],k:'ethernet lan ip address bonding redundant'},
+ {id:'vid',n:'Monitor connectors',label:'VGA, DVI, DisplayPort',g:'back',what:'Connect one monitor. Only one type works at a time.',use:'With more than one monitor, DisplayPort goes first, then DVI. Connect the monitor before you switch on. Without a monitor at start there is no picture later. A display emulator solves that.',p:[8,11],k:'screen display black no picture'},
+ {id:'usbb',n:'USB connectors, back',label:'USB3.0, USB3.1',g:'back',what:'Six USB ports, for a keyboard or a USB drive.',p:[8,29,36],k:'thumb drive flash keyboard'},
+ {id:'ps2',n:'Keyboard and mouse connector',g:'back',what:'A round connector with a keyboard and a mouse symbol. The manual does not describe it. It asks for a USB keyboard to install the operating system.',p:[8,29],k:'ps/2'},
+ {id:'aud',n:'Audio jacks',label:'C/SUB, REAR, SIDE, IN, OUT, MIC',g:'back',what:'Six jacks of the computer. The manual does not describe a use for them.',p:8,k:'sound mini jack'},
+ {id:'io',n:'Connector plate',label:'G154-02',g:'back',what:'The connectors of the computer inside.',p:8,k:'motherboard'},
+ {id:'slots',n:'Four covered slots',g:'back',what:'Closed openings for expansion cards. The manual does not describe a use for them.',p:8,k:'pci expansion'},
+ {id:'rear',n:'Back panel',g:'back',what:'Metal panel with air slots, and a ground symbol beside the power supplies.',p:8,k:'earth ventilation'},
+ {id:'psa',n:'Power supply, left',g:'power',what:'One of two supplies. The unit keeps running on one.',spec:[['Mains','100 to 240 V AC, 60/50 Hz, 1.0/0.5 A']],try:[['Pull or plug the cable','a']],p:[7,11,45,46],k:'psu redundant'},
+ {id:'psb',n:'Power supply, right',g:'power',what:'The second supply. You can replace a supply from the back.',try:[['Pull or plug the cable','b']],p:[7,11,45,46],k:'psu redundant'},
+ {id:'bz',n:'Status light and alarm button',label:'BZ Reset',g:'power',what:'The light shows the state of this supply. Press it to stop the beep.',pos:[['Solid green','Computer on, supply has power'],['Flashing green','Computer off, supply has power'],['Flashing red','No power here, while the other supply has power']],try:[['Press','bz'],['Pull the left cable','a']],p:[8,11,12],k:'beep buzzer alarm led noise sound'},
+ {id:'ac',n:'Mains connector',g:'power',what:'Connect both supplies to the mains.',p:[8,12],k:'iec power inlet cable'},
+ {id:'hdl',n:'Handle of the power supply',g:'power',what:'Pull it to take the supply out, after you lift the latch.',p:[8,45],k:'replace swap'},
+ {id:'clamp',n:'Latch of the power supply',g:'power',what:'Holds the supply in place. Lift it before you pull the handle.',p:[8,45],k:'clamp spring lock release'},
+ {id:'case',n:'Case',g:'case',what:'A rack computer of 2 units high.',spec:[['Size','482.6 x 88.9 x 383.5 mm (19 x 3.5 x 15.1 in)'],['Weight','16.15 kg (35.6 lb)'],['In use','0 to 50 °C, 5 to 90 % humidity'],['Storage','-20 to 80 °C']],p:46,k:'dimensions temperature'}];
+const TASKS=[
+ {n:'Stop the beeping',say:'alarm, buzzer, noise, beep, power supply failed',steps:['Press the light marked BZ Reset on the power supply.','Look for the supply that flashes red. It has no power.','Check its mains cable. If that is good, replace the supply.'],c:['bz','ac'],go:'a',p:[11,12]},
+ {n:'Replace a power supply',say:'swap psu, broken supply, redundant',steps:['Lift the latch below the mains connector.','Pull the supply out by its handle.','Push the new one in until it clicks.'],c:['clamp','hdl','psa'],p:45},
+ {n:'Set the IP address',say:'network, lan, gateway, host name, site_cfg, change address',steps:['Connect a USB keyboard and a monitor, and log in as root.','Type /tm/stop_tm to stop the software.','Type site_cfg and answer the questions. Empty DNS fields are allowed.','Restart the unit.'],c:['nic','usbb','vid'],go:'site',p:[29,30,32,34]},
+ {n:'Use two trunk masters, one as a backup',say:'redundancy, standby, active, failover, partner',steps:['Give both units the same software version.','Run site_cfg on both, and enter the name and IP address of the other one.','To change over by hand, type /tm/go-active on the standby unit or /tm/go-standby on the active one.'],c:['nic'],go:'site',p:[7,30,31]},
+ {n:'Add an intercom system',say:'trunk edit, connect matrix, azedit',steps:['In Trunk Edit, open Intercom and click Setup.','Enter the name, choose Network as connection type, and enter the IP address and the cascade cost.','Send the changes to the trunk master.','In AZedit, open Options, TM Communications and enter the address of the main trunk master, and of the partner if you have one.'],c:['nic'],p:[15,16]},
+ {n:'Make trunk lines between two systems',say:'create trunk, assign ports, trunk definitions',steps:['In AZedit, open Options, Preferences, Advanced and enable trunking support.','Clear all Scroll Enable boxes of the ports that you use as trunks.','In Trunk Edit, open Trunk and click Definitions.','Choose the port for both ends of the trunk, and send the changes.'],c:['panel'],p:[17,18,19]},
+ {n:'Choose which system a call goes through',say:'cascade, route, cascade cost, priority',steps:['In Trunk Edit, open Trunk, Definitions. Right-click Cascadable? and set the flag for the trunks that may carry a cascade.','Open Intercom, Setup and give each system a cascade cost. The lowest cost goes first.','Send the changes.'],c:['panel'],go:'cost',p:[20,21]},
+ {n:'Update the software',say:'firmware, tm_update, usb drive, upgrade',steps:['Put the .tar.xz file in the root of a FAT32 or NTFS drive without encryption. Only one such file may be there.','Log in as root and type /tm/stop_tm.','Plug in the drive and type tm_update --usb.','Take the drive out, and type /tm/run_tm or restart.'],c:['usbf','usbb'],go:'cfg',p:[35,36]},
+ {n:'Log in from another computer',say:'ssh, remote login, root password',steps:['Log in on the unit itself as root.','Type passwd and enter a password of at least 5 characters.'],c:['nic'],go:'passwd',p:35},
+ {n:'Get a picture on the monitor',say:'black screen, no video, headless, display emulator',steps:['Use one monitor connector only.','Connect the monitor before you switch on. If it was not connected, restart the unit.','Fit a display emulator if you normally work without a monitor.'],c:['vid'],p:11}];
+const GAPS=[
+ 'The manual shows a press on the POWER switch to start. It does not say what a press does while the unit runs.',
+ 'The audio jacks, the keyboard and mouse connector, the covered slots and the front cover with slots are on the drawing, but the manual gives them no use.',
+ 'In the practice copy of site_cfg an empty answer keeps the old value. The manual only says that you enter what has changed. Remarks in brackets come from the practice copy, not from the unit.',
+ 'Most commands print more text on the real unit. The manual does not show that text, so the practice copy leaves it out.',
+ 'The manual does not say which system is chosen when two cascade costs are equal.',
+ 'Some chapters show screens of Trunk Edit and AZedit. Those programs are not copied here.',
+ 'The bottom and the inside are not in any photo or drawing. The bottom is plain in the model.',
+ 'The maker\'s logo is replaced by plain letters.'];
+const I=(n,what,p,go,opts,def)=>({n,what,p,go,opts,def});
+Guide({title:'RTS TM-10K Gen 2 trunk master',maker:'RTS',example:'trunk',
+ manual:{url:MAN,name:'TM-10K Gen 2 High Capacity Trunkmaster User Manual',date:'F.01U.401.756, March 2022',size:'48 pages'},
+ sources:[{n:'Data sheet',url:'https://products.rtsintercoms.com/download/100644'},{n:'Product page with photos of the front and back',url:PRO}],
+ modelNote:'The front is measured from the drawing on page 8, the back from the maker\'s photo. Colors follow the photos.',
+ intro:'Links separate RTS intercom systems with trunk lines, so a user in one system can call a user in another. Turn the model and tap a part to read what it does.',
+ dist:26,center:[0,0,0],floor:-1.1,
+ views:{hero:{n:'Front',az:-24,el:18,d:26},front:{n:'Straight on',az:0,el:0,d:15,t:[0,0,4.6]},right:{n:'Switches',az:0,el:0,d:8,t:[3.3,0,4.6]},back:{n:'Back',az:180,el:0,d:14,t:[0,0,-4.6]},power:{n:'Power supplies',az:180,el:0,d:7,t:[3.2,0,-4.6]},conn:{n:'Connectors',az:180,el:0,d:7,t:[-1,-.1,-4.6]},backt:{n:'Back, from above',az:152,el:20,d:25}},
+ groups:[{id:'front',n:'Front panel',zoom:10},{id:'back',n:'Connectors',zoom:9},{id:'power',n:'Power supplies',zoom:7},{id:'case',n:'Case',zoom:20}],
+ controls:CONTROLS,tasks:TASKS,gaps:GAPS,
+ menus:{title:'Practice unit',intro:'The unit has no display of its own. You set it up with a monitor and keyboard, or with Trunk Edit on a PC.',frame:'menu.html',tabs:[
+  {n:'Power and alarm',what:'Pull a mains cable and see the lights.',p:[11,12],items:[I('Left supply','Pull or plug the mains cable.',12,'a'),I('Right supply','Pull or plug the mains cable.',12,'b'),I('BZ Reset','Stops the beep.',11,'bz')]},
+  {n:'Setup with site_cfg',what:'The questions of the setup program, with the example values of the manual.',p:29,items:[I('Hostname','Name of this trunk master.',29,'site'),I('Domain','Network domain.',30,'site'),I('DNS1, DNS2','DNS servers.',30,'site'),I('Active/standby partner','Name and addresses of the second trunk master.',[30,31],'site','y, n','n'),I('Have VDP controller','Not supported on the Gen 2, keep n.',31,'site','y, n','n'),I('lan0','IP address, prefix length and gateway of NIC 1.',32,'site'),I('Bond lan1 with lan0','One shared address for both network ports.',33,'site','y, n'),I('lan1','Own address of NIC 2, when it is not bonded.',33,'site'),I('Preferred gateway','Only without bonding, when both ports have a gateway.',[33,34],'site','lan0, lan1, fair-shared')]},
+  {n:'Commands',what:'Typed after root:~ #',p:[7,29,35,36],items:[I('site_cfg','Starts the setup questions.',29,'site'),I('passwd','Sets the password of root.',35,'passwd'),I('/tm/stop_tm','Stops the TM-10K software.',[29,35],'cfg'),I('/tm/run_tm','Starts the TM-10K software.',36,'cfg'),I('tm_update --usb','Installs an update from a USB drive.',36,'cfg'),I('/tm/go-active, /tm/go-standby','Change over between two trunk masters.',7,'cfg')]},
+  {n:'Cascade cost',what:'See which system a cascade goes through.',p:21,items:[I('Cascade cost','Set in Trunk Edit. The lowest cost goes first.',21,'cost')]}]},
+ build(k){TM10KModel(k)}});

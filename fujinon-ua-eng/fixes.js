@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["UA13x4.5 and UA24x7.8 (S10) Operation Manual (PDF)", "https://asset.fujifilm.com/global/files/2026-04/2a92e953e0af97969e9319f0eb47b065/ua13x4.5_s10_ua24x7.8_s10.pdf", "English: PDF pages 34 to 61. Drawings: 94 to 96"]], "items": [
+{"id": "f1", "n": "The picture goes out of focus when you zoom", "p": [39], "do": [["The back focus (flange focal length) does not match the camera", "Adjust it, always when you put the lens on a camera for the first time."]], "k": "soft blurry"},
+{"id": "f2", "n": "The lens or camera behaves strangely", "p": [53], "do": [["The serial communication between them may fail", "Set the serial communication switch to OFF."]], "k": "error control"}]});

@@ -1,0 +1,5 @@
+/* 3D model of the Lumens VC-BC601P: shared body (lumens-shared/box.js) with this camera's own rear, measured in the photo on page 6 of the manual. x to the right seen from behind, y from the bottom, in mm. */
+const BOXPORTS = [['rj45', 'lan', -12.3, 54.6, { t: [['ETHERNET', -12.3, 63.8, 2]] }], ['jack', 'audioout', 4.8, 55.2, { t: [['AUDIO', 4.8, 63.8, 2], ['OUT', 4.8, 61.2, 2]] }], ['jack', 'audioin', 19.2, 55.2, { t: [['AUDIO', 19.2, 63.8, 2], ['IN', 19.2, 61.2, 2]] }],
+  ['bnc', 'sdi', -7, 33.2, { len: 17.7, t: [['3G-SDI OUT', -7, 44.9, 2]] }], ['screw', '', 14.8, 41], ['hdmi', 'hdmi', 14.8, 30.7, { t: [['HDMI OUT', 14.8, 35.8, 2]] }], ['led', 'power', -21.3, 31.4],
+  ['dc', 'dc', -17.4, 14.6, { t: [['DC IN', -17.4, 7.3, 2], ['12V', -18.4, 4.6, 2], ['+', -25.2, 17.6, 1.7], ['−', -25.2, 11.2, 1.7]] }], ['din8', 'rs232out', -1.6, 14.9, { t: [['RS-232 OUT', -1.6, 6.3, 2]] }], ['din8', 'rs232in', 15.7, 14.9, { t: [['RS-232 IN', 15.7, 6.3, 2]] }]];
+function BOX(k) { LumensBox(k, { col: { body: '#b9b6b0', ink: '#4a4d50', metal: '#3b3e42' }, ports: BOXPORTS, line: '#a9a7a2', ring: '#8b8c8d' }); }

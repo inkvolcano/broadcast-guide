@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>cforce mini RF working buttons</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#w{max-width:640px;margin:0 auto;display:grid;gap:12px}
+#u{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center}
+/* control panel as on p. 13 */
+#p{background:#16181a;border:1px solid #3c4144;border-radius:26px;padding:22px 20px 20px;display:grid;gap:12px;justify-items:center}
+#p canvas{width:150px;height:78px;display:block;margin-bottom:10px}
+#p button{width:74px;height:74px;border-radius:50%;color:var(--led,#f2f4f3);border:6px solid currentColor;display:grid;place-items:center;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+#p button::after{content:"";width:16px;height:16px;border-radius:50%;background:currentColor}
+#p i{position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(#7fdedb var(--h,0%),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 89%,#000 90%);mask:radial-gradient(closest-side,transparent 89%,#000 90%)}
+#now b{display:block;font:600 23px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:4px}#now p{margin:0 0 6px}.n{color:var(--mut);font-size:15px;margin:0}
+.xb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.xb span{font-weight:600;flex-basis:100%}.xb button{border:2px solid var(--ink);border-radius:5px;min-height:44px;padding:4px 12px;font-weight:600;text-align:left}.xb [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.d{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;border:1px solid #0006;vertical-align:0}
+#say{border-top:3px solid var(--ok);background:var(--soft);padding:12px 14px;border-radius:0 0 6px 6px}#say h3{margin:0 0 4px;font:600 21px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}#say p{margin:0 0 6px}#say a{color:var(--ok);font-weight:600}#say .n{margin:0}
+@media(max-width:460px){#u{grid-template-columns:1fr}#p{justify-self:center;width:220px}}
+</style></head><body><div id="w"><div id="u"><div id="p"><canvas width="450" height="234" role="img"></canvas><button id="b1" aria-label="Upper button"><i></i></button><button id="b2" aria-label="Lower button"><i></i></button></div><div id="now" aria-live="polite"></div></div>
+<div class="xb"><span>Press a button (or press and hold it in the picture)</span><button data-a="u">Upper, short</button><button data-a="U">Upper, 3 seconds</button><button data-a="d">Lower, short</button><button data-a="D">Lower, 3 seconds</button><button data-a="R">Lower, 6 seconds</button></div>
+<div class="xb" id="xu"></div><div class="xb" id="xl"></div><div id="say"></div></div>
+<script src="lcd.js"></script><script src="menus.js"></script><script>
+{
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const url='https://www.arri.com/resource/blob/77686/2795567b67e8795f1fb9051eedf1d667/cforce-mini-rf-manual-data.pdf#page=',pg=a=>[].concat(a).map(n=>`<a href="${url+n}" target="_blank" rel="noopener">page ${n}</a>`).join(', ');
+const all=CFMENU.tabs.flatMap(t=>t.items),by=Object.fromEntries(all.map(x=>[x.go,x]));
+const G='#21e04a',Y='#ffcf1a',R='#ff2a1f',O='#1c2022',AX=['FOCUS','IRIS','ZOOM'],FR=['2.410','2.415','2.430','2.435','2.450','2.455','2.470','2.475','2.420','2.425','2.440','2.445','2.460','2.465'],CH=['OFF',...FR.map((_,i)=>String(i)),'Client'];
+const RG=[['Australia','AU'],['Canada','CA'],['China','CN'],['Egypt','EG'],['Europe','EU'],['Hong Kong','HK'],['India','IN'],['Japan','JP'],['New Zealand','NZ'],['Philippines','PH'],['Singapore','SG'],['South Africa','ZA'],['South Korea','KR'],['Taiwan','TW'],['Thailand','TH'],['UAE','AE'],['USA','US'],['World','WORLD']];
+/* p. 18: [colors, name, what to do] */
+const UP=[[[G],'Solid green','The motor is ready and calibrated.'],[[G,O],'Green, flashing','The motor is in passive mode.'],[[G,R],'Green and red, flashing','There is no motor master, so the motor waits.'],[[Y,O],'Yellow, flashing','The motor is calibrating.'],[[G,Y],'Green and yellow, flashing','The motor asks to be calibrated. Hold the upper button for 3 seconds.'],[[Y],'Solid yellow','The calibration timed out.'],[[R],'Solid red','The supply of the motor is below 10 V.']];
+const LO=[[[G],'Solid green','The radio is ready and a hand unit is connected.'],[[Y,R],'Yellow and red, flashing','Another master already uses this channel. Choose another one.'],[[R],'Solid red','The motor is starting up, or it has a hardware fault.'],[[R,O],'Red, flashing','The software is being updated. Keep the power on.']];
+let scr='main',ax=0,ch=1,rg=4,flip=false,u=0,l=0,foc=null,note='',tick=0,ct=0,lt=null;
+const led=()=>[UP[u][0][tick%UP[u][0].length],LO[l][0][tick%LO[l][0].length]];
+const lcd=()=>scr=='main'?{t:AX[ax],flip}:scr=='dark'?{off:1}:{t:'',flip};
+const head=()=>({main:['Motor axis: '+AX[ax].toLowerCase(),ax?'The manual pictures this screen only with FOCUS.':'Press the upper button for iris and zoom.'],cal:['The motor is calibrating','The gear turns to both ends of the lens. Press the upper button short to stop it.'],rf:[ch==0?'Radio: OFF':ch==15?'Radio: Client':'Radio channel '+CH[ch],ch==0?'Radio off, motor controller on.':ch==15?'Radio off, motor controller off.':FR[ch-1]+' GHz. Set the hand unit to the same channel.'],info:['System info','Here the unit shows its firmware version. Press the upper button to flip the screen.'],region:['Region: '+RG[rg].join(', '),'Press the lower button for the next region.'],dark:['The display is dark','The main screen turns off after 3 seconds.']})[scr];
+function lights(){const c=led();$('#b1').style.setProperty('--led',c[0]);$('#b2').style.setProperty('--led',c[1])}
+function ui(){const c=$('canvas');CFLCD.draw(c.getContext('2d'),450,234,lcd());const h=head();c.setAttribute('aria-label',h[0]);lights();
+ $('#now').innerHTML=`<b>${esc(h[0])}</b><p>${esc(h[1])}</p>${note?`<p>${esc(note)}</p>`:''}${['main','dark'].includes(scr)?'':'<p class="n">The manual does not picture this screen, so the display stays empty here.</p>'}`;
+ const f=document.activeElement?.dataset?.a,row=(id,t,L,cur,o)=>$(id).innerHTML=`<span>${t}</span>`+L.map((x,i)=>`<button data-a="l:${i+o}" aria-pressed="${i==cur}">${x[0].filter(q=>q!=O).map(q=>`<i class="d" style="background:${q}"></i>`).join('')}${x[1]}</button>`).join('');row('#xu','See a light of the upper button (motor)',UP,u,0);row('#xl','See a light of the lower button (radio)',LO,l,7);if(f&&/^l:/.test(f))$(`[data-a="${f}"]`)?.focus({preventScroll:true});
+ const x=foc||by.axis;$('#say').innerHTML=(lt?`<p><b>${esc(lt[1])}:</b> ${esc(lt[2])}</p>`:'')+`<h3>${esc(x.n)}</h3><p>${esc(x.what)}</p>${x.opts?`<p>${/^l/.test(x.s)?'Colors':'Choices'}: ${esc(x.opts)}.</p>`:''}${x.warn?`<p><b>Watch out:</b> ${esc(x.warn)}</p>`:''}<p class="n">Where: ${esc(x.at)}. Manual ${pg(x.p)}</p>`;tell()}
+const tell=()=>{const c=led();parent.postMessage({sim:{h:document.body.scrollHeight+4,state:{lcd:lcd(),b1:c[0],b2:c[1]}}},'*')};
+const stopCal=()=>{if(scr=='cal'){scr='main';u=0;clearTimeout(ct)}};
+const setCh=()=>{clearTimeout(ct);ct=setTimeout(()=>{if(scr=='rf'){note='Three seconds have passed: this is now set.';ui()}},3000)};
+function act(a){note='';const [c,v]=a.split(':');
+ if(c=='l'){const n=+v;if(n<7){u=n;lt=UP[n];foc=by.lu}else{l=n-7;lt=LO[l];foc=by.ll}return ui()}
+ lt=null;if(a!='u'||scr!='cal')stopCal();clearTimeout(ct);
+ if(a=='u'){if(scr=='cal'){stopCal();u=4;foc=by.cal;note='You stopped the calibration, so the motor asks for it again.'}else if(scr=='info'){flip=!flip;foc=by.flip;note=flip?'The text on the display is now upside down.':'The text on the display is upright again.'}else{if(scr=='main')ax=(ax+1)%3;scr='main';foc=by.axis}}
+ else if(a=='U'){scr='cal';u=3;foc=by.cal;ct=setTimeout(()=>{if(scr=='cal'){scr='main';u=0;note='The motor is calibrated.';ui()}},5000)}
+ else if(a=='d'){if(scr=='region'){rg=(rg+1)%RG.length;foc=by.region}else{if(scr=='rf')ch=(ch+1)%CH.length;scr='rf';foc=ch==0?by.off:ch==15?by.client:by.rf;setCh()}}
+ else if(a=='D'){scr='info';foc=by.info}else if(a=='R'){scr='region';foc=by.region}ui()}
+function go(g){const q=by[g];if(!q)return;note='';lt=null;stopCal();u=l=0;flip=false;const [c,v]=q.s.split(':');
+ if(c=='l'){act(q.s);foc=q;return ui()}
+ if(v=='axis')scr='main';if(v=='cal')return act('U');if(v=='flip'){scr='info';note='Press the upper button short to flip the screen.'}if(v=='rf'){scr='rf';if(!ch||ch==15)ch=1}if(v=='off'){scr='rf';ch=0}if(v=='client'){scr='rf';ch=15}if(v=='info')scr='info';if(v=='region')scr='region';if(v=='dark')scr='dark';foc=q;ui()}
+/* press and hold: upper 3 s, lower 3 s and 6 s */
+for(const [id,s,L] of [['b1','u',[[3,'U']]],['b2','d',[[3,'D'],[6,'R']]]]){const b=$('#'+id),ring=b.firstChild;let t0=0,raf=0,done=0;const end=()=>{cancelAnimationFrame(raf);t0=0;ring.style.setProperty('--h','0%')};
+ const step=()=>{const t=(performance.now()-t0)/1000,m=L.at(-1)[0];ring.style.setProperty('--h',Math.min(100,t/m*100)+'%');while(done<L.length&&t>=L[done][0])act(L[done++][1]);if(done<L.length)raf=requestAnimationFrame(step);else ring.style.setProperty('--h','0%')};
+ const down=()=>{t0=performance.now();done=0;raf=requestAnimationFrame(step)},up=ok=>{if(!t0)return;const d=done;end();if(ok&&!d)act(s)};
+ b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch{}down()});b.addEventListener('pointerup',()=>up(1));b.addEventListener('pointercancel',()=>up(0));b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')){e.preventDefault();if(!e.repeat&&!t0)down()}});b.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')up(1)});b.addEventListener('blur',()=>up(0))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.go)go(g.go);else if(g.act)act(g.act)});
+setInterval(()=>{if(UP[u][0].length+LO[l][0].length>2){tick++;lights();tell()}else tick=0},600);
+document.fonts?.load('20px "Barlow Semi Condensed"').then(()=>ui(),()=>{});
+new ResizeObserver(()=>tell()).observe(document.body);window.__m={act,go,all,st:()=>({scr,ax,ch,rg,flip,u,l})};ui();
+}
+</script></body></html>

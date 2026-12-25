@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JVC VF-HP900G working menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#1c1f21;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:12px}
+canvas{width:100%;display:block;background:#000;border-radius:3px;cursor:pointer;touch-action:manipulation}
+#tip{min-height:124px;background:#2e3336;border-radius:4px;padding:10px 12px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600;font-size:19px;display:block;line-height:1.2}#tip a{color:#86d3d1}#tip p{margin:2px 0}mark{background:none;color:#ffe37a}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:start}.sw{display:grid;gap:4px}.sw>span{font-size:14px;font-weight:600}.sw>div{display:flex;flex-wrap:wrap;gap:4px}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0c0e0f;border:1px solid #6b7376;border-radius:4px;min-height:44px;min-width:44px;padding:0 10px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+.pad{display:grid!important;grid-template-columns:repeat(3,48px);gap:4px}.pad button{padding:0}.pad .set{background:#eef2f1;color:#0f1717}
+[hidden]{display:none!important}
+</style></head><body><div id="wrap">
+<canvas id="c" width="800" height="500" tabindex="0" role="img" aria-label="Viewfinder screen. Use the arrow keys to turn the menu knob, Enter to press it and Escape for EXIT."></canvas>
+<p style="margin:0;color:#ffe37a">The scene is our own drawing and the signals are examples. The manual pictures the menu in black and white, and does not say where on the screen it sits or how it marks the chosen line.</p>
+<div id="tip" aria-live="polite"></div>
+<div class="row">
+<div class="sw"><span>VOL./MENU/SET knob</span><div><button data-a="turn:-1" aria-label="Turn the knob to the left">↺ Turn</button><button data-a="press" style="background:#eef2f1;color:#0f1717">Press</button><button data-a="turn:1" aria-label="Turn the knob to the right">Turn ↻</button><button data-a="exit">EXIT</button></div></div>
+<div class="sw"><span>Buttons</span><div><button data-a="power">⏻/I</button><button data-a="input">INPUT</button><button data-a="cammenu">CAMERA MENU</button></div></div>
+<div class="sw"><span>Function buttons</span><div style="max-width:420px"><button data-a="f:F1">F1 ▲</button><button data-a="hold:F1">F1 hold</button><button data-a="f:F2">F2 ◀</button><button data-a="hold:F2">F2 hold</button><button data-a="f:F3">F3 ▼</button><button data-a="hold:F3">F3 hold</button><button data-a="f:F4">F4 ▶</button><button data-a="hold:F4">F4 hold</button></div></div>
+<div class="sw"><span>Other knobs</span><div style="max-width:460px"><button data-a="f:F5,-1" aria-label="BRIGHT down">BRIGHT −</button><button data-a="f:F5,1" aria-label="BRIGHT up">BRIGHT +</button><button data-a="hold:F5">F5 hold</button><button data-a="f:F6,-1" aria-label="CONTRAST down">CONTRAST −</button><button data-a="f:F6,1" aria-label="CONTRAST up">CONTRAST +</button><button data-a="hold:F6">F6 hold</button><button data-a="f:F7,-1" aria-label="PEAKING down">PEAKING −</button><button data-a="f:F7,1" aria-label="PEAKING up">PEAKING +</button><button data-a="hold:F7">F7 hold</button></div></div>
+<div class="sw"><span>Power switch at the rear</span><div><button data-a="sw:CAMERA" data-sw="CAMERA">CAMERA</button><button data-a="sw:OFF" data-sw="OFF">OFF</button><button data-a="sw:DC IN" data-sw="DC IN">DC IN</button></div></div>
+<div class="sw"><span>Example</span><div><button data-a="tally" id="tal">Tally from the camera</button><button data-a="menu">Open or close the menu</button></div></div>
+</div>
+</div>
+<script src="menus.js"></script><script src="screen.js"></script><script src="sim.js"></script>
+</body></html>

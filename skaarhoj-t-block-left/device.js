@@ -1,0 +1,61 @@
+/* SKAARHOJ T-Block Left. Facts: the maker's user manual of 15 November 2026. p = printed page, PDF page = p + 1.
+   e = parts measured on the hardware diagram and the cover photo, 10 pixels per mm (see ../skaarhoj-air-fly/auto.js) */
+{
+const D = { name: "T-Block Left", sku: "T-BLOCK-L-V1B", case: "large", w: 282.5, cx: 1465.0, s: 0.038, size: "280 x 178 mm, 113 mm high with the T-bar", date: "15 November 2026", mb: "8 MB", usb: true, pg: {"d": 1, "feat": 8, "tab": 12, "dia": 13, "draw": 11, "earth": [10, 11]},
+ intro: "A live switching panel with a large T-bar on the left side, 15 hard-cap buttons, eight four-way buttons and 28 display fields. It is one transition section, for use alone or as part of a Mega Panel. The manual names Grass Valley AMPP, Panasonic Kairos, Vizrt TriCaster, Blackmagic ATEM and vMix. It weighs 1510 g.",
+ example: "t-bar, cut, auto, ip address",
+ views: {"tbar": {"n": "T-bar", "az": -24, "el": 32, "d": 7.5, "t": [-0.45599999999999996, 2.6, -0.4]}, "keys": {"n": "Buttons", "az": 0, "el": 58, "d": 8, "t": [3.3173999999999997, 1.8, 0.3]}},
+ groups: [{"id": "tr", "n": "Transition", "zoom": 6}, {"id": "key", "n": "Keyer buttons", "zoom": 6}, {"id": "btn", "n": "Left buttons and displays", "zoom": 6}, {"id": "rear", "n": "Connections", "zoom": 4}],
+ gaps: ["There is also a T-Block Right, with the T-bar and the buttons the other way round.", "The curved housing of the T-bar follows the front and side drawing of the maker. The place of the slot in its left side is an estimate from the photo."],
+ dist: 16.5,
+ parts: [
+  { id: "tbar", n: "T-bar", g: "tr", what: "The lever for a manual transition. It works without contact (Hall effect) and has a light ring in the handle.", use: "The end stops and the tolerance are set in the factory. SKAARHOJ support can help to adjust them.", ids: "46", k: "transition lever fader mix wipe hendel overgang" },
+  { id: "tbase", n: "T-bar housing", g: "tr", what: "The raised black housing that the arm of the T-bar moves in.", k: "housing dome" },
+  { id: "ledbar", n: "Light bar", g: "tr", what: "A column of 15 lights next to the T-bar. The configuration decides what it shows. The manual does not explain it.", ids: "45", k: "led transition position lampjes" },
+  { id: "trans", n: "Transition buttons", g: "tr", what: "Three larger hard-cap buttons. On the cover photo the display above them names them CUT, Prev. Trans and AUTO.", ids: "9 to 11", k: "cut auto take preview transition overgang" },
+  { id: "oledtrans", n: "Transition display", g: "tr", what: "A wide display between the buttons. The upper line belongs to the row of buttons above it (Mix, Dip, Wipe and Stinger on the cover photo), the lower line to the three large buttons.", ids: "37 to 44", k: "cut auto mix dip wipe stinger screen scherm" },
+  { id: "oledme", n: "Name display", g: "tr", what: "A wide display. On the cover photo it shows the text SKAARHOJ Mega Panel, ATEM and ME 2.", ids: "47 to 53", k: "screen me name scherm" },
+  { id: "k1", n: "Upper row", g: "key", what: "Four hard-cap buttons. On the cover photo the display above them has USK1 CUT to USK4 CUT on its upper line. USK means upstream keyer.", ids: "20 to 23", k: "usk keyer cut on air key" },
+  { id: "k2", n: "Middle row", g: "key", what: "Four hard-cap buttons. On the cover photo the display has Next USK1 to Next USK4 on its lower line: the keyers that go with the next transition.", ids: "16 to 19", k: "next transition usk keyer" },
+  { id: "k3", n: "Lower row", g: "key", what: "Four hard-cap buttons. On the cover photo the display below them names the kinds of transition: Mix, Dip, Wipe and Stinger.", ids: "12 to 15", k: "mix dip wipe stinger dve transition type overgang" },
+  { id: "oledkey", n: "Keyer display", g: "key", what: "A wide display with two lines for the upper and the middle row of buttons.", ids: "25 to 36", k: "usk keyer screen scherm" },
+  { id: "left", n: "Left buttons", what: "Eight four-way buttons. On the cover photo each one opens a menu: Aux, Macro, USK/DSK, Super Source, QC, User 1, Audio and Settings.", ids: "1 to 8", k: "menu aux macro settings dsk" },
+  { id: "oled", n: "Button displays", what: "Eight small OLED displays with the label of the button below them. One of the displays shows the IP address after the panel connects to the network.", spec: [["Size", "64 x 48 pixels"]], k: "screen oled label scherm ip address", p: [8, 12, 18] }
+ ],
+ e: [
+  ["o", "oled", 178, 295, 150, 116, null, "Menu|Aux"],
+  ["o", "oled", 398, 295, 150, 116, null, "Menu|Macro"],
+  ["o", "oled", 178, 630, 150, 116, null, "Menu|USK/DSK"],
+  ["o", "oled", 398, 630, 150, 116, null, "Menu|Super\nSource"],
+  ["o", "oled", 178, 965, 150, 116, null, "Menu|QC"],
+  ["o", "oled", 398, 965, 150, 116, null, "Menu|User 1"],
+  ["o", "oled", 178, 1300, 150, 116, null, "Menu|Audio"],
+  ["o", "oled", 398, 1300, 150, 116, null, "Menu|Settings"],
+  ["b", "left", 181, 458, 144, 94, "#bef0bd"],
+  ["b", "left", 401, 458, 144, 94, "#9efd9c"],
+  ["b", "left", 181, 793, 144, 94, "#bdefbd"],
+  ["b", "left", 401, 793, 144, 94, "#bdefbd"],
+  ["b", "left", 181, 1128, 144, 94, "#bef0bd"],
+  ["b", "left", 401, 1128, 144, 94, "#bdefbd"],
+  ["b", "left", 181, 1463, 144, 94, "#bdefbd"],
+  ["b", "left", 401, 1463, 144, 94, "#bff0be"],
+  ["h", "k1", 1935, 545, 144, 144, "#fc5842"],
+  ["h", "k1", 2156, 545, 144, 144, "#e89083"],
+  ["h", "k1", 2376, 545, 144, 144, "#e78f83"],
+  ["h", "k1", 2597, 545, 144, 144, "#e89083"],
+  ["h", "k2", 1935, 730, 144, 144, "#ecec7d"],
+  ["h", "k2", 2156, 730, 144, 144, "#ecec7d"],
+  ["h", "k2", 2376, 730, 144, 144, "#ecec7d"],
+  ["h", "k2", 2597, 730, 144, 144, "#ecec7e"],
+  ["h", "k3", 1935, 915, 144, 144, "#ebebc3"],
+  ["h", "k3", 2156, 915, 144, 144, "#ebebc3"],
+  ["h", "k3", 2376, 915, 144, 144, "#feffb4"],
+  ["h", "k3", 2597, 915, 144, 144, "#ebebc3"],
+  ["h", "trans", 1989, 1384, 168, 168, "#ededed"],
+  ["h", "trans", 2254, 1384, 168, 168, "#eeeeee"],
+  ["h", "trans", 2519, 1384, 168, 168, "#eeeeee"]
+ ],
+ more: (A, k) => SkTBlock(A, k, { x: 1345, y: 775.5, xl: 797, xk: 1945, xd: 783, led: '#f79232', ring: '#f7a45c', me: 2 })
+ };
+Guide(SkPage(D));
+}

@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["TriCaster Vizion User Guide (PDF)", "https://www.vizrt.com/wp-content/uploads/2024/11/TCVizion-User-Guide.pdf", "Version 8-4, 25 November 2024. Vizrt"]], "items": [
+{"id": "f1", "n": "The stream does not arrive", "p": [239], "do": [["There is no network connection to the server", "Test the address with ping. Without an answer, check the cable and the network first."], ["You only tested it on your own network", "Ask someone outside to open the stream."]], "k": "streaming, internet, encoder"},
+{"id": "f2", "n": "The name of an audio channel turns red", "p": [197], "do": [["The sound is too loud and clips", "Lower the level of that source."]], "k": "distorted, audio peak"}]});

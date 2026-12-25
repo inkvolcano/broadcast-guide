@@ -39,7 +39,7 @@ window.HE130_BUILD=(k,model)=>{
  /* removable nameplate */
  {const g=G();for(let i=0;i<12;i++){const x=(i-5.5)*3,a=Math.asin(x/90)}
   const surf=(w,h,r0,m)=>{const rows=[];for(let i=0;i<=24;i++){const x=mix(-w/2,w/2,i/24),a=Math.asin(x/90);rows.push([31.4+(14.4-h)/2,31.4+(14.4+h)/2].map(y=>[Math.sin(a)*(rad(y)+r0),y,Math.cos(a)*(rad(y)+r0)]))}return skin(rows,m)};
-  g.add(surf(36.4,14.4,.04,mt(white?'#8b9292':'#060607')),surf(35.8,13.8,.12,BODY));const t=tx('AW-HE130',2.7,{color:INK});k.put(g,t,0,33.9,rad(33.9)+.35);k.part('plate',put(g),{at:[0,38.6,89],zoom:6})}
+  g.add(surf(36.4,14.4,.04,mt(white?'#8b9292':'#060607')),surf(35.8,13.8,.12,BODY));const t=tx(window.HE130_HN?'AW-HN130':'AW-HE130',2.7,{color:INK});k.put(g,t,0,33.9,rad(33.9)+.35);k.part('plate',put(g),{at:[0,38.6,89],zoom:6})}
  /* rear light sensor, on the slope above the connectors */
  {const o=rb(18.5,5.4,.8,2.6,GLOSS,.2);o.rotation.x=-PI/2-.17;k.part('sensor2',put(o,0,48.55,-101.5),{zoom:6,n:[0,1,-.9],el:.4})}
 

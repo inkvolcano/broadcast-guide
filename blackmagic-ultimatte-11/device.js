@@ -43,7 +43,7 @@ r('clear','File Clear button','FILE CLEAR','Measures the screen color again and 
 r('pwr','Power button','','Switches the Smart Remote on and off.',{p:[19],warn:'Always switch it off here before you take the power away.',k:'on off shutdown aan uit'});
 r('usbf','Front USB port','USB sign','For a mouse, a keyboard or a USB stick.',{p:[17],use:'Also for the installer when you update the Smart Remote.',spec:[['Type','USB 2.0']],k:'keyboard mouse memory key update'});
 r('logo','Lit logo','ULTIMATTE','Lights up. It stays on when you switch the Smart Remote off.',{p:[18,19],go:'info:2',use:'You can set its brightness in the information window.',k:'brightness light'});
-const v=(id,n,l,what,x)=>A(S,id,n,l,'conn',what,x);
+const v=(id,n,l,what,x)=>A(S,id,n,l,'conn',what,/^(lan|led|vga|dp|usb)/.test(id)?{x:'stand',...x}:x);
 for(const [n,l,u] of [[1,'1 - 4','1 to 4'],[2,'5 - 8','5 to 8']])v('com'+n,'Port for units '+u,l,'Goes to the REM connector of the first Ultimatte. The others follow in a chain.',{p:[10,11,16],spec:[['Connector','9 pins, RS-422 / RS-485'],['Speed','115 Kbps'],['Cable','1 km at most. The maker tested 1,000 feet']],k:'rs-485 rs-422 remote main unit chain db9'});
 v('dc','Power input','','For the power adapter. The plug screws on.',{p:[15],spec:[['Plug','Plus in the center'],['Adapter','100 to 240 V AC, 0.5 to 0.25 A']],k:'adapter voeding dc'});
 v('gnd','Ground screw','Ground sign','Connects the housing to ground, with the screw and lug that come with it.',{p:[15],k:'earth aarde'});

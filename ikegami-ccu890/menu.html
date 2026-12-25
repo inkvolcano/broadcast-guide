@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCU-890 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="../ikegami-shared/menu.css">
+<style>
+/* the screens as printed in the manual: black text on white */
+#vf{aspect-ratio:4/3.1;background:#fff;color:#111}#vf>*,#vf>button[data-i]{position:absolute;margin:0;font:3.4cqw/1.1 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.t{left:0;right:0;text-align:center}
+#vf .cur{background:#c9c9c9}
+#vf>pre{white-space:pre;left:3%;right:3%;top:3%;font:3cqw/1.33 ui-monospace,Menlo,Consolas,monospace}
+
+</style></head><body>
+<div id="vf" tabindex="0" aria-label="Picture monitor. Arrow keys turn the knob of the control panel, Enter is CALL, Escape leaves the menu."></div><div id="list" hidden></div>
+<div class="k"></div><p id="say" aria-live="polite"></p>
+<script src="../ikegami-shared/tree-menu.js"></script><script src="menus.js"></script>
+<script>CCU890_SIM()</script></body></html>

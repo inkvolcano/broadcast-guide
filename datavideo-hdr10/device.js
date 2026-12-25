@@ -1,0 +1,59 @@
+/* Datavideo HDR-10. Facts: HDR-10 manual, edition E3 (p = page). */
+{
+const I = (n, go, p, w) => ({ n, go, p, w }), T = (n, say, steps, x) => ({ n, say, steps, ...x });
+const B = (i, n, what, pos, go, p, k) => ({ id: 'b' + i, n: 'Button ' + i, label: n, g: 'ctl', what, pos, p, go, k });
+Guide({
+ title: 'Datavideo HDR-10', maker: 'Datavideo', example: 'save a highlight',
+ intro: 'A small recorder that keeps the last seconds of one video signal, so that you can replay a highlight at once. You control it with the supplied jog/shuttle control or with an RMC-400.',
+ manual: { url: CTL.url, name: 'HDR-10 Instruction Manual (Datavideo)', date: 'E3', offset: 0, note: 'This is Datavideo’s own manual, on Datavideo’s own server.' },
+ dist: 11, center: [-1.2, -.1, 0], floor: -.66,
+ views: { main: { n: 'Front', az: 32, el: 26, d: 10.5 }, face: { n: 'Front, straight', az: 0, el: 6, d: 9 }, top: { n: 'From above', az: 0, el: 80, d: 11 }, side: { n: 'Side', az: 90, el: 8, d: 10 }, rear: { n: 'Rear', az: 180, el: 4, d: 8.5 }, reara: { n: 'Rear, angled', az: 210, el: 26, d: 10 } },
+ groups: [{ id: 'fr', n: 'Front', zoom: 6 }, { id: 'ctl', n: 'Jog/shuttle control', zoom: 7 }, { id: 'rear', n: 'Rear', zoom: 6 }],
+ start: { n: 'Pick a part', what: 'Drag to turn the recorder. Tap a part to read what it does. Below the model you can practise with a working copy of the control.' },
+ controls: [
+  { id: 'ssd', n: 'Disk drawer', g: 'fr', what: 'Holds the removable disk for saved clips. Datavideo recommends a 2.5-inch SSD.', spec: [['Files', 'Uncompressed 4:2:2 MOV, 8 or 10 bit'], ['Size', 'No limit']], p: [7, 22], k: 'ssd hdd media storage harde schijf' },
+  { id: 'lock', n: 'Media locking switch', label: 'LOCK', g: 'fr', what: 'Locks the disk drawer.', p: 7, k: 'eject open slot vergrendelen' },
+  { id: 'led', n: 'Status light', g: 'fr', what: 'A small light on the front. The manual shows it but does not explain it.', p: 7, k: 'led lamp' },
+  B(1, 'Save, play or select', 'Saves the clip, plays it, or selects a menu option. It depends on the mode.', [['Review', 'Save the clip'], ['Replay', 'Play'], ['Home', 'Select']], 'b2,b5,b1', [11, 12, 14], 'save play ok enter'),
+  B(2, 'Start mark or repeat', 'Marks the start of the clip. In Replay mode it repeats the clip.', [['Capture', 'Drop the start mark'], ['Review', 'Drop the start mark, or go to it'], ['Replay', 'Repeat on or off']], 'b2', [10, 11, 12], 'mark in cue start begin'),
+  B(3, 'Marker mode or trigger', 'Chooses what buttons 2 and 4 do. In Replay mode it chooses who starts the clip.', [['Review', 'Set marks, or go to marks'], ['Replay', 'GPI trigger or this control']], 'b2,b5,b3', [11, 12], 'go to marker gpi external'),
+  B(4, 'End mark', 'Marks the end of the clip in Review mode, or goes to that mark.', 0, 'b2,b5,shuttle-,b4', 11, 'mark out cue end einde'),
+  B(5, 'EXIT', 'Goes to the next step.', [['Capture', 'To Review'], ['Review', 'To Replay'], ['Replay', 'To the Home menu']], 'b2,b5', [10, 11, 12], 'exit next stop verder'),
+  { id: 'jog', n: 'Jog wheel', label: 'Inner wheel', g: 'ctl', what: 'Moves through the clip frame by frame. In the Home menu it moves the selection.', p: [11, 13], go: 'b2,b5,jog-', k: 'frame scrub dial menu scroll', try: [['Back', 'jog-'], ['On', 'jog+']] },
+  { id: 'shuttle', n: 'Shuttle wheel', label: 'Outer wheel', g: 'ctl', what: 'Winds the clip forward or back at 1x, 2x or 4x speed.', p: 11, go: 'b2,b5,shuttle-', k: 'rewind fast forward spoelen', try: [['Back', 'shuttle-'], ['Forward', 'shuttle+']] },
+  { id: 'in', n: 'SDI input', label: 'SDI IN', g: 'rear', what: 'For the camera or other video source, with embedded audio.', spec: [['HD', '720p and 1080i at 50, 59.94 or 60'], ['3G', '1080p at 50, 59.94 or 60, Level A only']], p: [7, 8, 22], k: 'camera video bnc ingang' },
+  { id: 'pgm', n: 'Program output', label: 'SDI OUT, PGM', g: 'rear', what: 'Clean video of the replay, without menus. Connect it to the switcher.', p: [7, 8, 10], k: 'output switcher clean bnc' },
+  { id: 'aux', n: 'Monitor output', label: 'SDI OUT, AUX', g: 'rear', what: 'The picture with the menu, the buffer line and hints for the buttons. Connect a monitor here.', p: [7, 8, 9], k: 'osd menu screen monitor bnc' },
+  { id: 'usb', n: 'USB connector', g: 'rear', what: 'For the jog/shuttle control. Also for a USB stick with new firmware.', p: [8, 20], k: 'control update' },
+  { id: 'gpi', n: 'GPI connector', label: 'GPI', g: 'rear', what: 'Lets another device, such as a switcher, start the replay.', use: 'In Replay mode press 3 to choose the external trigger.', p: [7, 8, 12], k: 'trigger contact' },
+  { id: 'lisn', n: 'LISN connector', label: 'LISN OUT', g: 'rear', what: 'Network connection between the recorder, a remote controller and other devices (Local Interconnect Synchronous Network).', p: [7, 22], k: 'remote network' },
+  { id: 'pw', n: 'Power switch', label: 'POWER OFF, ON', g: 'rear', what: 'Turns the recorder on and off.', p: 8, k: 'aan uit' },
+  { id: 'dc', n: 'Power connector', label: 'DC IN 12V', g: 'rear', what: 'For the 12 V power supply.', p: 8, k: 'adapter voeding' } ],
+ tasks: [
+  T('Replay a highlight', 'instant replay goal herhaling', ['Press 2 at the start of the action.', 'Press 5 when you have enough.', 'Move with the wheels and press 2 for the start and 4 for the end.', 'Press 5 to go to Replay.', 'Press 1 to play.'], { p: 13, c: ['b2', 'b5', 'jog', 'b4', 'b1'], go: 'b2,b5,b5,b1' }),
+  T('Save a highlight', 'store clip mov ssd opslaan', ['Press 2 for the start, then 5 to stop the capture.', 'Set the start and end if needed.', 'Press 1. The clip goes to the disk as a MOV file.'], { p: 12, c: ['b2', 'b5', 'b1', 'ssd'], go: 'b2,b5,b1' }),
+  T('Change the start or end of a clip', 'trim edit knippen', ['Go to Review mode.', 'Move to the right picture with the wheels.', 'Press 2 for the start or 4 for the end.'], { p: 11, c: ['jog', 'shuttle', 'b2', 'b4'], go: 'b2,b5,shuttle-,b4' }),
+  T('Buttons 2 and 4 jump instead of setting a mark', 'go to marker drop', ['Press 3 once.', 'Buttons 2 and 4 set marks again.'], { p: 11, c: ['b3', 'b2', 'b4'], go: 'b2,b5,b3,b2,b3' }),
+  T('Repeat a clip', 'loop herhalen', ['Go to Replay mode.', 'Press 2. Press it again to stop repeating.', 'Press 1 to play.'], { p: 12, c: ['b2', 'b1'], go: 'b2,b5,b5,b2,b1' }),
+  T('Load a saved clip', 'recall open bin laden', ['Go to the Home menu and choose Media.', 'Choose Select Bin and the bin.', 'Choose Recall Clip, then SELECT CLIP and the clip number.', 'Choose CLEAR AND RECALL.', 'Go back to the Home menu and choose Replay.', 'Press 1 to play.'], { p: 13, c: ['jog', 'b1'], go: 'm.SELECT CLIP,b1,jog+,b1,jog+,b1' }),
+  T('Put clips one after another', 'append combine playlist', ['Load the first clip.', 'Choose the next clip with SELECT CLIP.', 'Choose RECALL APPEND.'], { p: 13, c: ['jog', 'b1'], go: 'm.RECALL APPEND,b1' }),
+  T('Start the replay from a switcher', 'gpi trigger external', ['Connect the switcher to GPI.', 'Go to Replay mode and press 3 for the external trigger.'], { p: [7, 12], c: ['gpi', 'b3'], go: 'b2,b5,b5,b3' }),
+  T('See the menu', 'osd screen no menu monitor', ['Connect a monitor to the AUX output. The PGM output never shows the menu.', 'Press 5 until you are in the Home menu.'], { p: [9, 12, 13], c: ['aux', 'b5'], go: 'b2,b5,b5,b5' }),
+  T('Set the video format', 'no picture 1080i 720p input', ['Go to the Home menu and choose Tools.', 'Choose Video Format and the format of your camera.'], { p: 14, c: ['jog', 'b1'], go: 'm.Video Format,b1' }),
+  T('No picture from a 3G camera', '1080p level a level b geen beeld', ['Check that the camera sends 3G Level A. The input does not accept Level B.', 'Check Tools, Video Format.'], { p: [7, 22], c: ['in'], go: 'm.Video Format' }),
+  T('Choose the number of audio channels', 'sound stereo mono quad geluid', ['Go to Tools and choose Audio Setup.', 'Choose MONO, STEREO or QUAD.'], { p: 15, c: ['jog', 'b1'], go: 'm.Audio Setup,b1' }),
+  T('Format the disk', 'erase ssd wissen', ['Copy the files you want to keep. Formatting erases everything.', 'Go to Media and choose Format Media.', 'Choose Yes.'], { p: 21, c: ['ssd', 'jog', 'b1'], go: 'm.Format Media' }),
+  T('Set the date and time', 'clock klok timecode', ['Go to Tools, Date & Time.', 'Choose SET GMT or SET RTC.'], { p: 14, c: ['jog', 'b1'], go: 'm.SET RTC' }),
+  T('Update the recorder', 'firmware upgrade flash.bin', ['Format the SSD in the recorder and connect it to a computer.', 'Copy flash.bin to it, not in a folder.', 'Put the SSD back and choose Tools, Firmware Upgrade.', 'Follow the screen. It can take several minutes.', 'Then update the controller part.'], { p: 20, c: ['ssd', 'jog'], go: 'm.Firmware Upgrade' }),
+  T('Update the controller part', 'firmware update.bin usb stick', ['Update the recorder first.', 'Copy update.bin to a USB stick, not in a folder.', 'Switch the recorder off. Take out the jog/shuttle control and put the stick in its place.', 'Switch it on and wait. It can take several minutes.', 'Switch it off and connect the control again.'], { p: 20, c: ['usb', 'pw'] }),
+  T('Control several recorders together', 'rmc-400 multiple', ['Use the RMC-400 panel, sold separately. It controls up to four HDR-10 recorders.', 'It connects with mini-USB on its own side.'], { p: 16, c: ['usb'] }) ],
+ menus: { title: 'Practice control and menu', frame: 'menu.html', intro: 'Tap the buttons as on the real control. Choose an item to jump to it.', tabs: [
+  { n: 'Modes', p: 9, items: [I('Capture', 'home', 10, 'Mark a highlight while it happens.'), I('Review', 'b2,b5', 11, 'Set the start and end, and save.'), I('Replay', 'b2,b5,b5', 12, 'Play the clip.'), I('Home menu', 'm.Capture', 13, 'Modes, media and tools.')] },
+  { n: 'Media', p: 14, items: ['Recall Clip', 'Select Bin', 'Mark Clip Bad', 'Empty Recent Bin', 'Format Media', 'Save Clip'].map((n, i) => I(n, 'm.' + n, 14, ['Load a saved clip.', 'Where the clips are.', 'Yes or no.', 'Yes or no.', 'Erases the disk.', 'Saves the marked clip.'][i])) },
+  { n: 'Tools', p: 14, items: [['Video Format', 14, '720p, 1080i or 1080p.'], ['Revision', 14, 'Firmware versions.'], ['SET GMT', 14, 'Date and time.'], ['SET RTC', 14, 'Date and time.'], ['SET SOURCE', 14, 'Timecode source.'], ['SET TIMECODE', 15, 'Timecode value.'], ['Audio Setup', 15, 'Mono, stereo or quad.'], ['Firmware Upgrade', 20, 'Updates the recorder.']].map(([n, p, w]) => I(n, 'm.' + n, p, w)) } ] },
+ modelNote: 'Built from the drawings on pages 7 and 8 and the picture on page 9 of the manual, and dealer photos. The control is a Contour ShuttleXpress, 110 mm wide and 30 mm high according to [Contour](https://cdn.asp.events/CLIENT_Future_P_DE4B06E3_5056_B739_54BDCF002C5DE467/sites/Photography-Show-2020/media/libraries/brochures--specs/20671-Shuttle%20Xpress.pdf). Its cable is not shown.',
+ unsure: ['The manual gives no size for the recorder. The model has the right proportions, but its size is estimated from its connectors and from a photo: about 90 mm wide and 190 mm long.', 'The numbers 1 to 5 are not printed on the real control. The manual uses them.'],
+ gaps: ['The manual describes the menu but does not show its layout. The copy only shows the options it lists.', 'The manual shows arrows for the play speed, not which wheel you turn. In the copy both wheels change it, in steps of 25%.', 'The manual does not name the button that goes one step back in the Home menu. The copy uses 5, because that is EXIT in the other modes.', 'The first setting of each option is an example. The manual does not give the factory settings or the number of bins.', 'One of the two SDI outputs can also pass the input through, but the manual does not say how to set that.', 'The feature list also names SD video, but the table of formats has only HD and 3G.'],
+ build: HDR10
+});
+}

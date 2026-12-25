@@ -1,0 +1,12 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["H4n Pro Operation Manual (PDF)", "https://www.zoom.co.jp/sites/default/files/products/downloads/pdfs/E_H4nPro_0.pdf", ""]], "items": [
+{"id": "f1", "n": "No sound, or the output is very quiet", "p": [151], "do": [["", "Check the connection and the volume of your monitoring system."], ["", "Check that the volume of the recorder is not too low."]], "k": "audio silent"},
+{"id": "f2", "n": "You can't record", "p": [151], "do": [["The track keys or status lights are not red", "Arm the tracks, so that they light red."], ["", "Check that the card has free space and is inserted correctly."], ["\"Card Protected!\" shows", "Slide the lock switch on the SD card to unlock it."]], "k": "record sd"},
+{"id": "f3", "n": "The computer does not recognize the recorder", "p": [151], "do": [["", "Set the operation mode for USB on the recorder."], ["", "Check that your operating system is supported."]], "k": "usb pc mac"},
+{"id": "f4", "n": "Card Protected!", "msg": 1, "p": [151], "do": [["The switch of the SD card is locked", "Slide it to the other side."]], "k": "write protect"},
+{"id": "f5", "n": "Connected instruments can't be heard, or are very quiet", "p": [151], "do": [["", "Check the input source and the recording level."], ["The device on INPUT 1 or 2 is too soft", "Raise its level."], ["The monitor function is off", "Turn it on, or set the track to recording standby."]], "k": "no sound guitar"},
+{"id": "f6", "n": "You can't record on a track", "p": [151], "do": [["", "Check that the REC button and the TRACK button are red."], ["The project is protected", "Turn off the protection or use another project."]], "k": "recording"},
+{"id": "f7", "n": "You can't bounce", "p": [151], "do": [["", "Check that tracks 1 to 4 are not too low, and that the card has enough space."]], "k": "mixdown"},
+{"id": "f8", "n": "The recorder stops during playback", "p": [151], "do": [["A track is in recording standby and the card is almost full", "Turn off the standby of that track."]], "k": "stops"},
+{"id": "f9", "n": "The effects do not work", "p": [151], "do": [["They are off. That is normal in MTR mode", "Turn them on."]], "k": "effect"},
+{"id": "f10", "n": "You can't use the tuner", "p": [151], "do": [["The jack of the instrument is not the input source", "Choose it."]], "k": "guitar"}]});

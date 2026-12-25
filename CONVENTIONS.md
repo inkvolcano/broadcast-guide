@@ -27,7 +27,7 @@ All guides are shown together in one site, with browsing by manufacturer and typ
     { "name": "Sony HDC-3100", "maker": "Sony", "type": "camera" }
 
 - `name`: the name on the card, with the maker's name in front. `maker`: spelled the same on all devices of that maker.
-- `type`: one of `camera`, `switcher`, `panel` (control panels), `recorder`, `router`, `converter`, `audio`, `monitor`, `streaming`, `graphics`, `intercom`, `accessory`. The list is in `site/build.cjs`.
+- `type`: one of `camera`, `lens` (lenses, zoom and focus demands, lens control), `support` (tripods, fluid heads, pedestals, gimbals, sliders, robotics), `prompter`, `switcher`, `panel` (control panels), `recorder`, `router`, `converter`, `audio` (mixers, stage boxes, audio monitors), `wireless` (wireless microphones, in-ear monitoring and their receivers), `intercom`, `monitor`, `measure` (waveform monitors, rasterizers, test gear), `streaming` (encoders, decoders, streaming), `link` (bonded links, wireless video), `graphics`, `accessory` (only when nothing else fits). The list is in `site/build.cjs`. Older guides with the wrong type are put right in `site/types.json`, so you do not have to change them.
 - `class` (optional): `"class": "consumer"` for consumer devices such as DJI Osmo, GoPro and Insta360. They get their own section, apart from the broadcast gear. Leave it out for broadcast gear. `type` stays the normal type, such as `camera`.
 - `view` (optional): id of the view in `views` that makes the best picture for the card. Default: the first view.
 - One guide with variants inside (`models:[...]` in Guide()) is one `site.json`. All its models are found by search.

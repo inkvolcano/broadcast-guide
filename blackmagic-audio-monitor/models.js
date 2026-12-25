@@ -1,6 +1,6 @@
-/* Blackmagic Audio Monitor 12G G3 and Audio Monitor 12G. Positions in model3d.js are pixels of Blackmagic's size drawing (1324 px = 482.6 mm). */
-window.AM_DOC='https://documents.blackmagicdesign.com/UserManuals/AudioMonitorManual.pdf';
-window.AMM=[{id:'12g-g3',n:'Audio Monitor 12G G3',g3:1},{id:'12g',n:'Audio Monitor 12G'}];
+/* Blackmagic Audio Monitor 12G G3, Audio Monitor 12G and the first Audio Monitor (v6, manual of July 2013). Positions in model3d.js are pixels of Blackmagic's size drawing (1324 px = 482.6 mm). */
+window.AM_DOC='https://documents.blackmagicdesign.com/UserManuals/AudioMonitorManual.pdf';window.AM_OLD='https://archive.org/download/manualzilla-id-7390108/7390108.pdf';
+window.AMM=[{id:'12g-g3',n:'Audio Monitor 12G G3',g3:1},{id:'12g',n:'Audio Monitor 12G'},{id:'6g',n:'Audio Monitor (2013)',v6:1}];
 window.AM_INPUTS=m=>['SDI','AES/EBU',...(m.g3?['10G']:[]),'Analog','HiFi'];
 /* meter types in the order of the setup program, with the scale printed on the unit or on the stick-on label (manual pp. 11-12). at = place along the meters, 0 to 1 */
 {const lu=v=>v.map((t,i)=>[t,i?.0926+(i-1)*.1114:.0182]),pp=v=>v.map((t,i)=>[t,.0545+i*.1484]),bar=n=>(n-.5+.0)/27;

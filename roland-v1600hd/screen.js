@@ -1,0 +1,46 @@
+/* V-1600HD: the pictures, the built-in monitor, how a menu page looks, and which buttons are lit. Used by the 3D model and the practice panel.
+   Signal path: Owner's Manual page 43. Lights: pages 12 to 14, 29, 32, 34 and 39. Light colours: Roland's photos. Menu look: the menu pictures on pages 19 to 56. */
+{
+const C={off:'#a5a6a8',big:'#dfe1e3',dark:'#85898b',RED:'#ff3a30',GREEN:'#38e85e',on:'#a6ee2c',cur:'#2b2a33',led:'#22282a',LED:'#8ee620',VL:'#3f8dff',SEG:'#bdf41c'};
+/* pg = channel on the output, ps = channel in standby. t = progress of a change, tr: 1 = with the fader, 2 = with TAKE. fp = fader, 0 = front, 1 = back.
+   pp, kk = PinP, key on. fs = 1 when that effect is on the output, fa = how far it is shown. ct: 1 = PinP, 2 = VIEW. pn = small picture [size, x, y, zoom, x, y] */
+const start=()=>({pw:1,pg:1,ps:2,t:0,tr:0,fp:1,wp:'mix',pp:0,kk:0,fs:0,fa:0,pn:[.4,0,0,1,0,0],kt:'Black',kl:.12,kg:0,dp:0,dg:0,dv:0,dc:12,dt:'Black',dl:.12,dg2:0,ct:0,ad:Array(15).fill(0).map(()=>[1,0,0]),oa:0,ob:0,fc:'rgb(16,16,16)',
+ mon:'PGM',as:'Mixer Output',bus:'DSK',s11:0,s13:0,s14:0,ar:Array(15).fill(1),sc:Array(15).fill(0),st:[0,0,0,0],mem:1,bank:1,mb:0,ms:0,fmt:'HD',rx:0,tm:'1.0',k1:.12,g1:0,k2:.12,g2:0,tp:'OFF',te:{9:1,10:1,11:1,12:1},set:'',m:null});
+const st=S=>S&&S.ad?S:{...start(),...S};
+const HUE=[0,8,205,130,285,40,170,320,75,240,20,150,0,225,0],T=['LIVE','TONIGHT'];
+const still=(g,x,y,w,h,n)=>{g.save();g.translate(x,y);g.scale(w/16,h/9);g.fillStyle='#31506b';g.fillRect(0,0,16,9);g.fillStyle='#e9c46a';g.beginPath();g.arc(8,5.6,2.4,Math.PI,0);g.fill();g.fillStyle='#1d3346';g.fillRect(0,5.6,16,3.4);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='600 1.2px Barlow,Arial,sans-serif';g.fillText('Still picture '+n,8,7.4);g.restore()};
+/* plain drawings stand in for the pictures. Channel 12 is white text on black, as the manual advises for the DSK */
+function pic(g,x,y,w,h,S,c,k){if(!c)return;if(c==14&&!S.s14){if(!k){g.fillStyle='#101010';g.fillRect(x,y,w,h)}return}const n=c==14||S.sc[c]?S.ar[c]:0;if(n){if(S.st[n-1])still(g,x,y,w,h,n);else if(!k){g.fillStyle='#000';g.fillRect(x,y,w,h)}return}
+ const [z,ph,pv]=S.ad[c],W=w*z,H=h*z;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();if(!k){g.fillStyle='#000';g.fillRect(x,y,w,h)}g.translate(x+(w-W)/2+ph*w,y+(h-H)/2+pv*h);g.scale(W/16,H/9);
+ if(c==12){const v=k?k.l:0,bl=!k?1:k.t=='Black'?Math.max(0,1-v*16):1,tx=!k?1:k.t=='Black'?Math.max(0,1-Math.max(0,v-.5)*2):k.t=='White'?Math.max(0,1-v*16):1,a0=g.globalAlpha;g.globalAlpha=a0*bl;g.fillStyle='#000';g.fillRect(0,0,16,9);g.globalAlpha=a0*tx;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='700 2.4px Barlow,Arial,sans-serif';g.fillText(T[0],8,3.4);g.fillText(T[1],8,6.1)}
+ else{const q=HUE[c];g.fillStyle=`hsl(${q} 34% 36%)`;g.fillRect(0,0,16,9);g.fillStyle=`hsl(${q} 34% 46%)`;g.beginPath();g.moveTo(0,9);g.lineTo(6,3.2);g.lineTo(10,6.3);g.lineTo(12.5,4.5);g.lineTo(16,9);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='600 1.3px Barlow,Arial,sans-serif';g.fillText('Channel '+c,8,2.5)}g.restore()}
+const eff=S=>S.pp||S.kk;
+/* the area that the new picture takes: the icon above wipe button 1 to 4 */
+const wipe=(g,w,h,n,p)=>{g.beginPath();n=='w1'?g.rect(0,0,p*w,h):n=='w2'?g.rect(0,0,w,p*h):n=='w3'?g.rect(0,(1-p)*h,p*w,p*h):g.rect((1-p)*w,0,p*w,p*h);g.clip()};
+function fx(g,w,h,S,a){const k=S.kk?{t:S.kt,l:S.kl}:null,c=S.ps;g.save();g.globalAlpha=a;if(S.pp){const [z,x,y,vz,vx,vy]=S.pn,W=w*z,H=h*z,X=w/2+x*w,Y=h/2+y*h;g.beginPath();g.rect(X-W/2,Y-H/2,W,H);g.clip();pic(g,X-W*vz/2+vx*W,Y-H*vz/2+vy*H,W*vz,H*vz,S,c,k)}else if(k)pic(g,0,0,w,h,S,c,k);g.restore()}
+function mix(g,w,h,S){const A=()=>pic(g,0,0,w,h,S,S.pg),B=()=>pic(g,0,0,w,h,S,S.ps),t=S.t;if(eff(S)){A();if(S.fa>0)fx(g,w,h,S,S.fa);return}if(!t)return A();g.save();
+ if(S.wp=='mix'){A();g.globalAlpha=t;B()}else if(S.wp=='cut')(t<.5?A:B)();else if(/am$/.test(S.wp)){g.fillStyle='#000';g.fillRect(0,0,w,h);g.globalCompositeOperation=S.wp=='fam'?'lighter':'lighten';g.globalAlpha=Math.min(1,2-2*t);A();g.globalAlpha=Math.min(1,2*t);B()}else{A();wipe(g,w,h,S.wp,t);B()}g.restore()}
+const dsk=(g,w,h,S,a)=>{if(a<=0)return;g.save();g.globalAlpha=a;pic(g,0,0,w,h,S,S.dc,{t:S.dt,l:S.dl});g.restore()};
+const half=(g,w,h,S,c,x)=>{g.save();g.beginPath();g.rect(x,0,w/2,h);g.clip();pic(g,x-w/4,0,w,h,S,c);g.restore()};
+function pgm(g,w,h,S){g.save();g.beginPath();g.rect(0,0,w,h);g.clip();if(S.bus=='Split'){half(g,w,h,S,S.pg,0);half(g,w,h,S,S.ps,w/2)}else if(S.bus=='Dual')pic(g,0,0,w,h,S,S.pg);else{mix(g,w,h,S);if(S.bus=='DSK')dsk(g,w,h,S,S.dv)}if(S.oa>0){g.globalAlpha=S.oa;g.fillStyle=S.fc;g.fillRect(0,0,w,h)}g.restore()}
+function pvw(g,w,h,S){if(eff(S)){pic(g,0,0,w,h,S,S.pg);fx(g,w,h,S,1)}else pic(g,0,0,w,h,S,S.ps);if(S.dp)dsk(g,w,h,S,1)}
+function aux(g,w,h,S){const a=S.as;if(a=='Mixer Input')pic(g,0,0,w,h,S,S.pg);else if(a=='DSK Source')pic(g,0,0,w,h,S,S.dc);else{mix(g,w,h,S);if(a=='DSK Output')dsk(g,w,h,S,S.dv)}}
+/* the built-in monitor, 800 x 480 */
+function mon(g,w,h,S){g.save();g.fillStyle='#000';g.fillRect(0,0,w,h);if(S.pw){if(S.m){g.scale(w/800,h/480);menu(g,S.m)}else{const H=w*9/16;g.translate(0,(h-H)/2);({PGM:pgm,PVW:pvw,AUX:aux})[S.mon](g,w,H,S)}}g.restore()}
+const MF='"M PLUS 1 Code","DejaVu Sans Mono",Menlo,Consolas,monospace';
+/* one menu page: letters of 16 x 30 dots, 32 in a line. M = {title, l, r, rows:[[[text, column, chosen]...]]} */
+function menu(g,M){const X=35,put=(s,c,y,on)=>{if(on){g.fillStyle='#fff';g.fillRect(X+c*16,y-14.5,String(s).length*16,29)}g.fillStyle=on?'#000':'#fff';g.textAlign='center';g.textBaseline='middle';g.font=`500 28px ${MF}`;[...String(s)].forEach((q,i)=>{if(q==' ')return;const m=g.measureText(q).width;g.save();g.translate(X+(c+i)*16+8,y+1);if(m>15.5)g.scale(15.5/m,1);g.fillText(q,0,0);g.restore()})},tri=(c,d)=>{g.fillStyle='#fff';g.beginPath();g.moveTo(X+c*16+8*d,40);g.lineTo(X+c*16-7*d,27);g.lineTo(X+c*16-7*d,53);g.fill()};
+ put(M.title,0,40);if(M.l)tri(29.4,-1);if(M.r)tri(31.4,1);if(M.title){g.fillStyle='#fff';g.fillRect(X,68,512,2)}M.rows.forEach((r,i)=>r.forEach(([s,c,on])=>put(s,c,101+30*i,on)))}
+/* the strip under INPUT STATUS shows the kind of input of every channel. Lit words are bright, the others stay dim */
+function strip(g,w,h,S){S=st(S);g.save();g.scale(w/2165,h/71);g.fillStyle='#04070a';g.fillRect(0,0,2165,71);const F=(x0,y0,x1,y1,s,on,c,tw)=>{on=on&&S.pw;g.fillStyle=on?c:c=='B'?'#0b1a2a':'#0a201f';if(on)g.fillStyle=c=='B'?'#1a86d6':'#1fb29c';g.fillRect(x0,y0,x1-x0,y1-y0);g.fillStyle=on?'#f6fbff':c=='B'?'#1c4668':'#1b5a55';g.font=`700 ${(y1-y0)*.86}px Barlow,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';const m=g.measureText(s).width;g.save();g.translate((x0+x1)/2,(y0+y1)/2+1);if(m>tw)g.scale(tw/m,1);g.fillText(s,0,0);g.restore()};
+ F(14,14,1224,57,'SD-SDI/HD-SDI',1,'B',300);F(1238,14,1532,57,'RGB/COMPONENT',1,'T',285);F(1545,5,1842,32,'DVI-D/HDMI',S.s11,'B',150);F(1545,39,1842,66,'RGB/COMPONENT',!S.s11,'T',225);F(1853,5,1996,32,'COMPOSITE',!S.s13,'T',125);F(1853,39,1996,66,'S-VIDEO',S.s13,'T',95);F(2008,5,2151,32,'STILL IMAGE',S.s14,'B',128);F(2008,39,2151,66,'BACKGROUND',!S.s14,'B',132);g.restore()}
+/* colour of every button and light. A second colour means that it flashes between the two */
+function lights(S){S=st(S);const L={},P=S.pw,o=C.off,z=(k,v)=>L[k]=P?v:C.dark,q=(k,v)=>L[k]=P&&v?v:C.led,multi=/Split|Span|Dual/.test(S.bus);
+ for(let c=1;c<15;c++){z('u'+c,c==S.pg?C.RED:C.big);z('l'+c,c==S.ps?C.GREEN:C.big);const n=c==14&&S.s14||S.sc[c]?S.ar[c]:0;q('a'+c,(!n||S.st[n-1])&&C.LED)}
+ for(let i=1;i<9;i++)z('m'+i,(S.mb?S.bank:S.mem)==i?C.on:o);z('bank',S.mb?C.on:o);z('store',S.ms?C.on:o);for(const k of ['PGM','PVW','AUX'])z('mon'+k,S.mon==k?C.on:o);for(const k of ['pp','key','trn','dsk','in','out','sys'])z('s_'+k,S.set==k?C.on:o);for(const k of ['up','dn','lf','rt','exit','enter'])L[k]=C.cur;
+ z('ctl',o);q('i1',S.ct==1&&C.LED);q('i2',S.ct==2&&C.LED);z('pon',S.pp?S.fs?C.RED:C.GREEN:o);z('kon',S.kk?S.fs?C.RED:C.GREEN:o);z('dpv',S.dp?C.GREEN:o);z('dsk',S.dg?C.RED:C.big);z('take',S.tr==2?[C.RED,C.big]:C.big);z('fade',S.ob?[C.RED,o]:S.oa>0?C.RED:o);
+ for(const i of ['w1','w2','w3','w4','fam','nam','cut','mix'])z(i,S.wp==i?C.on:o);L.vl=C.led;q('int',!S.rx&&C.LED);q('ext',S.rx&&[C.LED,C.led]);for(const [k,f] of [['sd','SD'],['hd','HD'],['rgb','RGB']])q(k,S.fmt==f&&C.LED);for(const n of [9,10,11,12])q('t'+n,S.te[n]&&'#35c95a');return L}
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg',' ':'','-':'g'};
+function seg(g,w,h,s,P){g.fillStyle='#04070a';g.fillRect(0,0,w,h);g.save();g.scale(w/308,h/153);const d=[];for(const q of String(s))if(q=='.'){if(d.length)d.at(-1)[1]=1}else d.push([q,0]);while(d.length<3)d.unshift([' ',0]);d.slice(-3).forEach(([q,dot],i)=>{const x=62+i*80,on=P?SEG[q]||'':'';g.save();g.translate(x,26);g.transform(1,0,-.115,1,12,0);const r=(k,a,b,c,e)=>{g.fillStyle=on.includes(k)?C.SEG:'#0d1712';g.fillRect(a,b,c,e)};r('a',7,0,42,9);r('g',7,46,42,9);r('d',7,92,42,9);r('f',0,5,8,42);r('b',48,5,8,42);r('e',0,54,8,42);r('c',48,54,8,42);g.fillStyle=P&&dot?C.SEG:'#0d1712';g.beginPath();g.arc(63,97,5,0,7);g.fill();g.restore()});g.restore()}
+window.V16={start,st,lights,mon,pgm,menu,strip,seg,C};
+}

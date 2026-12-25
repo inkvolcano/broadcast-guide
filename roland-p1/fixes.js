@@ -1,0 +1,23 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["P-1 Owner’s Manual", "https://static.roland.com/assets/media/pdf/p1_manual_e1.pdf", "2004"]], "items": [
+{"id": "f1", "n": "MP3 or WAV files make no sound", "p": [106], "do": [["The audio system is not connected properly, or is off", "Check the cables and the power."], ["The volume of the P-1 is down", "Turn up its output knob."]], "k": "no audio"},
+{"id": "f2", "n": "SMF or MIDI files make no sound", "p": [106], "do": [["The P-1 has no sound module inside", "Connect a MIDI sound module to MIDI OUT."]], "k": "mid no audio"},
+{"id": "f3", "n": "The device on the audio input is too soft", "p": [106], "do": [["The cable has a built-in resistor", "Use one without it."], ["The input level is down", "Turn up the input knob."]], "k": "level"},
+{"id": "f4", "n": "You hear noise during playback", "p": [106], "do": [["", "Connect the computer or its adaptor to ground."], ["A microwave oven or other strong field is near", "Move away from it."], ["A microphone or guitar is still plugged in", "Unplug it."]], "k": "hum"},
+{"id": "f5", "n": "No picture comes out when you touch a photo", "p": [106], "do": [["The VIDEO output button blinks, so the output is off", "Press it so that it lights."], ["", "Check the connection of the TV or projector."]], "k": "black screen"},
+{"id": "f6", "n": "The photos do not switch with AUTO on", "p": [107], "do": [["MP3/SMF SYNC is on, but there is no background music", "Assign music."], ["INPUT SYNC is on, but no sound comes in from outside", "Play audio into the P-1."]], "k": "slideshow"},
+{"id": "f7", "n": "Mix or Wipe has no effect", "p": [107], "do": [["The TIME knob is near 0", "Turn it up."]], "k": "transition"},
+{"id": "f8", "n": "You can't assign another photo", "p": [107], "do": [["The album is full: 75 photos with NTSC, 53 with PAL", "Remove some."]], "k": "limit"},
+{"id": "f9", "n": "Path Duplicate!, or an error when you paste a file", "msg": 1, "p": [107, 108], "do": [["You paste it in the folder it came from", "Choose another folder."]], "k": "copy"},
+{"id": "f10", "n": "Internal Full! or PC Card Full!", "msg": 1, "p": [108], "do": [["The memory is full", "Delete files you do not need."]], "k": "storage"},
+{"id": "f11", "n": "PC Card Not Ready!", "msg": 1, "p": [108], "do": [["No PC card is found", "Put one in."]], "k": "memory"},
+{"id": "f12", "n": "Album Name Duplicate!", "msg": 1, "p": [108], "do": [["The name already exists", "Choose another one."]]},
+{"id": "f13", "n": "Read Error!", "msg": 1, "p": [108], "do": [["A file or folder can't be read", "Check it."]], "k": "card"},
+{"id": "f14", "n": "Write Error!", "msg": 1, "p": [108], "do": [["A file or folder can't be written", "Format the card or memory."]], "k": "card"},
+{"id": "f15", "n": "Photo Is Not Assigned In The Auto Range Pages", "msg": 1, "p": [109], "do": [["There are no photos for AUTO playback", "Assign photos."]], "k": "slideshow"},
+{"id": "f16", "n": "MP3/SMF Is Not Assigned, or MP3 Is Not Assigned", "msg": 1, "p": [109], "do": [["There is no music file", "Assign one."]], "k": "sound"},
+{"id": "f17", "n": "This File Is Not Supported", "msg": 1, "p": [109], "do": [["The format can't be used", ""]], "k": "import"},
+{"id": "f18", "n": "No Room For Photo/Title, New Album or Title/Canvas", "msg": 1, "p": [109], "do": [["The memory is full", "Delete photos, albums or titles."]], "k": "storage"},
+{"id": "f19", "n": "Album Was Not Found", "msg": 1, "p": [109], "do": [["The last album is gone, so a new one was loaded", ""]], "k": "missing"},
+{"id": "f20", "n": "Album \"Demo 3\" Was Not Found", "msg": 1, "p": [109], "do": [["", "Copy it from the included CD-ROM."]], "k": "missing"},
+{"id": "f21", "n": "Please Reboot P-1 To Effect NTSC/PAL Setting", "msg": 1, "p": [110], "do": [["", "Turn the power off and on."]], "k": "tv system"}]});

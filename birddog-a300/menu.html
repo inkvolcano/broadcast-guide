@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>BirdDog A300 practice control</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ptz-shared/sim.css">
+<style>:root{--rw:290px;--rp:300px;--kf:#3a4145;--ks:#6d757a;--kh:#1a7f3a}@media(max-width:620px){td,th{white-space:normal!important;padding-right:6px!important}#say{min-height:150px}}</style></head><body><div id="w">
+<div><div id="tv"><canvas id="cv" width="1280" height="720" role="img" aria-label="Practice picture of the camera"></canvas><div id="osd" hidden></div></div>
+<p id="st"></p><div id="say" aria-live="polite"></div><div id="keys" role="group" aria-label="Examples"></div></div>
+<div id="rb"><svg id="rc" viewBox="0 0 10 10" role="group" aria-label="Practice control"></svg></div>
+</div><script src="../birddog-a200/menus.js"></script><script src="../webui-shared/webui.js"></script><script src="../ptz-shared/birdui.js"></script><script>window.PTZ=APTZ("a300");APAD();window.PTZWEB=AWEB("a300")</script><script src="../ptz-shared/sim.js"></script><script>WEBUI.mount({host:document.getElementById("w"),main:"Joystick and camera menu",specs:PTZWEB,post})</script></body></html>

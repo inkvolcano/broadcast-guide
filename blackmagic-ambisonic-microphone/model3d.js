@@ -1,0 +1,54 @@
+/* Blackmagic Ambisonic Microphone. Millimeters. Ball 107.95 mm (4.25 in), mount 205 mm extended (8.08 in), both from the technical specifications page.
+   Places of the microphones, screws, socket plate and marks measured in the drawing and pictures of that page and in the manual, page 4. */
+const AMB_BUILD=(k,id)=>{
+ const T=THREE,M=1/28,b=BM(k,M),V=(x,y,z)=>new T.Vector3(x,y,z),RF=53,root=k.group(null,0,0,0),withMount=id!='mic',G=k.group(root,0,withMount?3.4:0,0);
+ const paint=(c,r=.62,o={})=>{const m=new T.MeshStandardMaterial({color:c,roughness:r,metalness:.25,envMapIntensity:.55,...o});m.color.convertSRGBToLinear();return m};
+ const N=AMB_P.map(p=>V(...p).normalize());
+ const shell=paint('#33373a'),cone=paint('#1b1d1f',.8),mesh=paint('#0c0d0e',.95),white=new T.MeshBasicMaterial({color:'#f4f6f6',side:T.DoubleSide}),steel=()=>paint('#c9cccd',.32,{metalness:.9,envMapIntensity:.8}),seam=paint('#050606',1);
+ const basis=(n,up)=>{const u=(up||V(0,1,0)).clone().addScaledVector(n,-(up||V(0,1,0)).dot(n));if(u.length()<.05)u.set(0,0,1).addScaledVector(n,-n.z);u.normalize();return [V(0,0,0).crossVectors(u,n).normalize(),u,n]};
+ const tri=[],cav=[],flo=[],sm=[];
+ const above=i=>{const n=N[i],az=Math.atan2(n.x,n.z)*57.3;if(az<2||az>179)return null;/* the seam is only pictured on this side */if(Math.abs(az-21)<2&&Math.abs(n.y-.021)<.02)return true;if(Math.abs(az-151)<2&&Math.abs(n.y+.047)<.02)return true;return n.y>.045};
+ N.forEach((n,i)=>{const [u,v]=basis(n);let P=[[-40,-40],[40,-40],[40,40],[-40,40]].map(q=>[...q,-1]);
+  N.map((m,j)=>[m.dot(n),j]).sort((a,c)=>c[0]-a[0]).slice(1,14).forEach(([d,j])=>{const m=N[j],a=m.dot(u),c=m.dot(v),e=RF*(1-d),f=q=>a*q[0]+c*q[1]-e;/* keep f<=0 */const o=[];P.forEach((q,x)=>{const r=P[(x+1)%P.length],f0=f(q),f1=f(r);if(f0<=0)o.push(q);if(f0*f1<0){const t=f0/(f0-f1);o.push([q[0]+(r[0]-q[0])*t,q[1]+(r[1]-q[1])*t,f0<=0?j:q[2]])}});P=o});
+  /* P[x][2] = neighbour across the edge that starts at x */
+  const w=(q,h=0)=>V(0,0,0).addScaledVector(n,RF+h).addScaledVector(u,q[0]).addScaledVector(v,q[1]).multiplyScalar(M);
+  const sh=new T.Shape(P.map(q=>new T.Vector2(q[0],q[1]))),C=(r,c=26)=>[...Array(c)].map((_,a)=>[Math.cos(a/c*Math.PI*2)*r,Math.sin(a/c*Math.PI*2)*r]);
+  sh.holes=[new T.Path(C(2.05).map(q=>new T.Vector2(...q)))];const g=new T.ShapeGeometry(sh),pa=g.attributes.position,ix=g.index.array;for(let t=0;t<ix.length;t++)tri.push(w([pa.getX(ix[t]),pa.getY(ix[t])]));
+  const A=C(2.05),B=C(1.5);A.forEach((q,a)=>{const e=(a+1)%A.length;cav.push(w(q),w(A[e]),w(B[e],-.55),w(q),w(B[e],-.55),w(B[a],-.55));flo.push(w([0,0],-.75),w(B[a],-.75),w(B[e],-.75));cav.push(w(B[a],-.55),w(B[e],-.55),w(B[e],-.75),w(B[a],-.55),w(B[e],-.75),w(B[a],-.75))});
+  P.forEach((q,x)=>{const j=q[2],r=P[(x+1)%P.length];if(j<0||j<i)return;const a=above(i),c=above(j);if(a==null||c==null||a==c)return;sm.push([w(q,.03),w(r,.03)])})});
+ const geo=l=>{const g=new T.BufferGeometry().setFromPoints(l);g.computeVertexNormals();return g},ball=k.group(G,0,0,0),two=m=>{m.side=T.DoubleSide;return m};
+ ball.add(k.mesh(geo(tri),shell));for(const [p,q] of sm){const d=q.clone().sub(p),c=k.mesh(new T.CylinderGeometry(.16*M,.16*M,d.length(),5),seam);c.position.copy(p).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());ball.add(c)}
+ k.part('shell',ball,{zoom:9,n:[.5,.25,1]});
+ const caps=k.group(G,0,0,0);caps.add(k.mesh(geo(cav),two(cone)));caps.add(k.mesh(geo(flo),two(mesh)));k.part('caps',caps,{zoom:6.5,n:[.5,.3,1],at:N.reduce((a,n)=>Math.hypot(n.x-.45,n.y-.45)<Math.hypot(a.x-.45,a.y-.45)&&n.z>0?n:a,N[0]).clone().multiplyScalar(RF*M).toArray()});
+ /* a group lying on the facet that holds direction d */
+ const on=(d,up)=>{const n=N.reduce((a,c)=>c.dot(d)>a.dot(d)?c:a),g=k.group(G,0,0,0),p=d.clone().multiplyScalar(RF/n.dot(d)*M),[u,v]=basis(n,up);g.position.copy(p);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(u,v,n));g.userData.n=n;return g};
+ /* front ring */
+ const ring=N.reduce((a,c)=>c.z>a.z?c:a),rg=on(ring);k.put(rg,k.mesh(new T.RingGeometry(3.5*M,4.5*M,56),white),0,0,.05*M);k.part('ring',rg,{zoom:4.2,n:[0,0,1]});
+ const arrow=(tip,base,id2,nn)=>{const c=tip.clone().add(base).normalize(),g=on(c,tip.clone().sub(base).normalize()),s=k.shape([[0,2.15],[-1.6,-2.15],[1.6,-2.15]].map(p=>p.map(q=>q*M)));k.put(g,k.mesh(new T.ShapeGeometry(s),white),0,0,.05*M);k.part(id2,g,{zoom:4,n:[0,0,1],...nn})};
+ arrow(V(-.028,.986,-.166),V(-.015,.97,-.241),'arrow');arrow(V(0,-53,22.8).normalize(),V(0,-53,18.2).normalize(),'arrow');
+ /* countersunk screws, only where a picture shows one */
+ const sg=[];for(const d of [[-.15,.652,.742],[.735,.665,.12],[.004,.578,-.816],[.7,-.485,-.525],[.385,-.71,.585],[-.54,-.766,.349]]){const g=on(V(...d).normalize());k.put(g,k.mesh(b.lathe([[2.35,0],[2.35,.12],[1.2,.05],[1.2,-.4],[0,-.4]],30),steel()),0,0,.02*M);const st=k.shape([...Array(12)].map((_,i)=>{const a=i*Math.PI/6,r=(i%2?.62:1.05)*M;return [Math.cos(a)*r,Math.sin(a)*r]}));k.put(g,k.mesh(new T.ShapeGeometry(st),mesh),0,0,.16*M);k.part('screws',g,{zoom:4.5,n:[0,0,1]})}
+ /* socket plate under the ball: flat part around the thread, then 16 degrees up to the rear */
+ const t16=Math.tan(16*Math.PI/180),h=z=>-55.5+(z<-7?(-7-z)*t16:0),S=(x,z,d=0)=>V(x,h(z)+d,z).multiplyScalar(M),pl=paint('#26292b',.6);
+ const inn=[[-6.1,6.8],[-4.8,8.5],[4.8,8.5],[6.1,6.8],[5.9,1.9],[4.5,-3.1],[4.4,-6.9],[6.1,-9.3],[5.9,-13],[4,-24],[-4,-24],[-5.9,-13],[-6.1,-9.3],[-4.4,-6.9],[-4.5,-3.1],[-5.9,1.9]],
+  out=[[-7.5,8.2],[-5.6,10.4],[5.6,10.4],[7.5,8.2],[7.2,4.5],[6.3,-2],[6.3,-6.9],[7.5,-8.3],[7.1,-14],[4.9,-24.9],[-4.9,-24.9],[-7.1,-14],[-7.5,-8.3],[-6.3,-6.9],[-6.3,-2],[-7.2,4.5]];
+ const PL=k.group(G,0,0,0),sk=[];inn.forEach((q,i)=>{const j=(i+1)%16,a=S(...q),c=S(...inn[j]),d=S(...out[j],1.1),e=S(...out[i],1.1),f=S(...out[j],8),g=S(...out[i],8);sk.push(a,c,d,a,d,e,e,d,f,e,f,g)});PL.add(k.mesh(geo(sk),two(pl.clone())));
+ const face=(pts,holes)=>{const s=k.shape(pts);s.holes=holes.map(l=>new T.Path(l.map(q=>new T.Vector2(...q))));const g=new T.ShapeGeometry(s,24),p=g.attributes.position,ix=g.index.array,o=[];for(let i=0;i<ix.length;i++)o.push(S(p.getX(ix[i]),p.getY(ix[i])));return k.mesh(geo(o),two(pl.clone()))};
+ const circ=(x,z,r,n=30)=>[...Array(n)].map((_,i)=>[x+Math.cos(i/n*2*Math.PI)*r,z+Math.sin(i/n*2*Math.PI)*r]),slot=(z,w,hh)=>{const o=[],r=hh/2;for(let i=0;i<=12;i++){const a=-Math.PI/2+i/12*Math.PI;o.push([w/2-r+Math.cos(a)*r,z+Math.sin(a)*r])}for(let i=0;i<=12;i++){const a=Math.PI/2+i/12*Math.PI;o.push([-w/2+r+Math.cos(a)*r,z+Math.sin(a)*r])}return o};
+ const soc=[[-4.8,5.9],[-3.7,7.4],[3.7,7.4],[4.8,5.9],[4.7,-1.1],[2.9,-6.2],[-2.9,-6.2],[-4.7,-1.1]],usb=slot(-11.3,9.7,3.3),scr=circ(0,-17.8,1.75),led=slot(-22,5.5,1.6),cut=inn.map(q=>q);
+ PL.add(face([...inn.slice(0,7),...inn.slice(13)],[soc]));PL.add(face(inn.slice(6,14),[usb,scr,led]));k.part('plate',PL,{zoom:5,n:[0,-1,-.1]});
+ const wall=(l,d,m,g)=>{const o=[];l.forEach((q,i)=>{const r=l[(i+1)%l.length];o.push(S(...q),S(...r),S(...r,d),S(...q),S(...r,d),S(...q,d))});g.add(k.mesh(geo(o),two(m)))},flat=(l,d,m,g,holes=[])=>{const s=k.shape(l);s.holes=holes.map(e=>new T.Path(e.map(q=>new T.Vector2(...q))));const p0=new T.ShapeGeometry(s),p=p0.attributes.position,ix=p0.index.array,o=[];for(let i=0;i<ix.length;i++)o.push(S(p.getX(ix[i]),p.getY(ix[i]),d));g.add(k.mesh(geo(o),two(m)))};
+ {const g=k.group(G,0,0,0),st=steel();const th=circ(0,2,3.3,34),pn=circ(0,-3.5,1.6,24);wall(soc,1.2,paint('#1d2022'),g);flat(soc,1.2,st,g,[th,pn]);const r=[];for(let i=0;i<=8;i++)r.push([i%2?3.3:2.9,i*.8]);const q=new T.LatheGeometry(r.map(p=>new T.Vector2(p[0]*M,p[1]*M)),34);const m=k.mesh(q,two(steel()));g.add(m);m.position.copy(S(0,2,1.2));wall(pn,4,steel(),g);flat(circ(0,2,3.3),7.6,mesh,g);flat(pn,5,mesh,g);k.part('thread',g,{zoom:3.6,n:[0,-1,0],at:S(0,2).toArray()})}
+ {const g=k.group(G,0,0,0);wall(usb,5.5,paint('#3c4043'),g);flat(usb,5.5,mesh,g);const t=k.box(6.7*M,4.4*M,.7*M,paint('#0b0c0d',.6));t.position.copy(S(0,-11.3,3.4));t.rotation.x=-16*Math.PI/180;g.add(t);wall(scr,3.2,paint('#3c4043'),g);flat(scr,3.2,mesh,g);k.part('usb',g,{zoom:3.4,n:[0,-.75,-1],at:S(0,-11.3).toArray()})}
+ {const g=k.group(G,0,0,0),lm=new T.MeshBasicMaterial({color:'#ffffff',side:T.DoubleSide});lm.userData.ink=1;wall(led,.35,mesh,g);const s=new T.ShapeGeometry(k.shape(led)),p=s.attributes.position,ix=s.index.array,o=[];for(let i=0;i<ix.length;i++)o.push(S(p.getX(ix[i]),p.getY(ix[i]),.3));const m=new T.Mesh(geo(o),lm);m.userData.ink=1;g.add(m);k.part('led',g,{zoom:3.4,n:[0,-.62,-1],at:S(0,-22).toArray()});
+  const col={white:'#ffffff',green:'#2fe04a',red:'#ff2a1c'},br={High:1,Medium:.6,Low:.32,Off:.05};k.screens.push(st=>{const f=br[st?.led?.b||'High'],c=new T.Color(col[st?.led?.c||'white']).convertSRGBToLinear().multiplyScalar(f);g.traverse(o=>{if(o.isMesh&&o.material.userData?.ink)o.material.color.copy(c)})})}
+ if(!withMount)return;
+ /* mount: y down from the top of its flange */
+ const Q=k.group(root,0,G.position.y-55.5*M,0),blk=()=>paint('#25282a',.45),lat=(p,m,s=56)=>k.mesh(new T.LatheGeometry(p.map(([r,y])=>new T.Vector2(r*M,-y*M)).reverse(),s),m),bump=(r,y1,y2,n,w,d,m,g)=>{const l=[];for(let i=0;i<n;i++){const q=new T.BoxGeometry(w*M,(y2-y1)*M,d*M);q.translate(0,-(y1+y2)/2*M,r*M);q.rotateY(i/n*Math.PI*2);l.push([q])}g.add(b.merge(l,m))};
+ let g=k.group(Q,0,0,0);g.add(lat([[0,-.1],[3.1,-.1],[7.4,0],[7.85,.5],[7.85,3.7],[7.2,4.2],[5,4.3]],blk()));{const r=[[0,-6]];for(let i=0;i<=8;i++)r.push([i%2?3.15:2.75,-5.8+i*.7]);r.push([3,0]);g.add(lat(r,steel(),36));const p=k.mesh(new T.CylinderGeometry(1.35*M,1.35*M,3.4*M,20),steel());p.position.set(0,1.6*M,-5.5*M);g.add(p)}k.part('mtop',g,{zoom:4.2});
+ g=k.group(Q,0,0,0);g.add(lat([[4.9,4.2],[4.9,6],[6.3,6.2],[6.5,6.8],[6.5,10.9],[5.7,11.8],[5.6,18.4],[6.4,19.2],[6.5,20],[6.5,23.6],[6.1,24.6],[4.6,24.9]],blk()));bump(6.6,6.7,11,12,2.4,.9,blk(),g);bump(6.6,19.6,23.9,12,2.4,.9,blk(),g);k.part('collar',g,{zoom:4.2});
+ g=k.group(Q,0,0,0);g.add(lat([[4.7,24.6],[4.7,63],[4,63.1],[4,66.9],[4.7,67],[4.7,104]],paint('#3a3e41',.35)));k.part('tele',g,{zoom:6});
+ g=k.group(Q,0,0,0);g.add(lat([[4.8,102.8],[9.1,110.5],[9.1,121.8],[9.5,122],[9.5,124.8],[9.1,125.2],[8.6,125.3]],blk()));bump(9.15,110.6,121.6,26,1.35,.9,blk(),g);k.part('nut',g,{zoom:5});
+ g=k.group(Q,0,0,0);g.add(lat([[8.6,125],[9.2,125.6],[9.525,126],[9.525,195.6],[9.1,196.2],[8.3,196.4],[8.3,204.2],[7.9,204.9],[5.2,205]],blk()));for(const a of [0,Math.PI/2,Math.PI,-Math.PI/2]){const s=k.box(3.4*M,5.4*M,.4*M,mesh);const q=k.group(g,0,0,0);q.rotation.y=a;k.put(q,s,0,-202.3*M,8.15*M)}k.part('stem',g,{zoom:7});
+ g=k.group(Q,0,-205*M,0);g.rotation.x=Math.PI/2;/* face down */{const r=[];for(let i=0;i<=8;i++)r.push([i%2?4.75:4.2,-i*.9]);r.push([0,-7.6]);g.add(k.mesh(b.lathe([[5.3,0],...r],40),two(steel())))}k.part('mbase',g,{zoom:4.4,n:[0,0,1]});
+};

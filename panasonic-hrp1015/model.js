@@ -24,7 +24,7 @@ window.RP1015_BUILD=k=>{const R=ROP_TOOLS(k),{T,m,mt,put,tx,sq,btn,dial,seven,ma
   s:(id,x,y)=>part(id,put(g,btn('white',{w:5,h:5,r:.8,rim:2.2,z:2.9,rz:1}),x,y,.4),{press:1,zoom:2}),
   p:(id,s,x,y,w=7)=>part(id,put(g,lamp(s,w,3),x,y,.45),{zoom:1.8})});
  const A=P(U),B=P(F);
- A.t('AK-HRP1015',24.3,154.8,3.5);
+ A.t(window.HRP15_NAME||'AK-HRP1015',24.3,154.8,3.5);
  [['plock','PANEL\nLOCK'],['auto','AUTO'],['bars','BARS'],['tally','TALLY\nCALL']].forEach(([i,s],n)=>A.b(i,s,-28.5+19*n,145));
  [['ref','REF.\nRECALL'],['files','FILES'],['setup','SETUP'],['airis','AUTO\nIRIS']].forEach(([i,s],n)=>A.b(i,s,-28.5+19*n,127));
  for(let i=0;i<5;i++)A.s('fn',-30+15*i,112.1);
@@ -48,7 +48,7 @@ window.RP1015_BUILD=k=>{const R=ROP_TOOLS(k),{T,m,mt,put,tx,sq,btn,dial,seven,ma
  part('sel',put(F,G([k.cyl(5.9,.4,m.RIM)],[dial(5.6,5.1,11.8)]),-10,-123.3,.4),{turn:1,zoom:2.2});['LOCK','PUSH','1SEC.'].forEach((s,i)=>B.t(s,-20.6,-126.1-3.3*i,3,{w:700}));B.p('sel','SEL',-10,-132.8);
  part('num',put(F,matrix(22,22,8),-10,-147.2,.4),{zoom:2.2});
  /* ---- memory card ---- */
- B.t('SDXC',-32.6,-103,3,{w:700});part('cardl',put(F,rect(2,4,.1,m.WHT),-32.8,-108.6,.42),{zoom:1.8});
+ B.t(window.HRP15_NAME?'SDHC':'SDXC',-32.6,-103,3,{w:700});part('cardl',put(F,rect(2,4,.1,m.WHT),-32.8,-108.6,.42),{zoom:1.8});
  {const g=G([k.ext(sq(9.9,42.6,.6),.3,m.RIM,.1)],[k.ext(sq(8,41.6,.7),4.2,m.EDGE,.7)],[rb(5.6,2.6,.7,.4,m.KN,.2),0,18.9,4]);part('slot',put(F,g,-34,-134.3,.4),{zoom:3})}
  /* ---- iris lever: same module as in the AK-HRP1010 ---- */
  B.b('irel','IRIS\nRELATIVE',20.5,-59);B.t('ADJUST PUSH 1SEC.',20.5,-67.7,3.1,{w:700});B.b('prev','PREVIEW',20.5,-151);

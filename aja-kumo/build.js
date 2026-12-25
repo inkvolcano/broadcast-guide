@@ -11,7 +11,7 @@ const KU_BUILD=id=>k=>{
  // ---- case: tray with a lid, flat ears level with the main side
  put(root,rb(W,H-.8,D-1.6,.7,top,.3),0,0,-D/2);put(root,rb(W-.4,H-.4,1.4,.7,grey,.3),0,0,D/2-1.6);
  const F=k.face(root,'left',0,0,u(D/2)),R=k.face(root,'right',0,0,u(-D/2));put(R,rb(W-.4,H-1,.9,.6,grey,.2),0,0,-.86);
- const f={'cp2':[-1,378],'cp':[-1.1,214],'1616-12g':[-1.45,218,1],'1616':[-1.45,218,1],'3232':[-1.25,375],'3232-12g':[-1.25,375],'6464':[-1.85,991],'6464-12g':[-1.65,996]}[id],q=f[2]?.12751:.1298;
+ const f={'cp2':[-1,378],'cp':[-1.1,214],'1616-12g':[-1.45,218,1],'1616':[-1.45,218,1],'1604':[-1.45,218,1],'3232':[-1.25,375],'3232-12g':[-1.25,375],'6464':[-1.85,991],'6464-12g':[-1.65,996]}[id],q=f[2]?.12751:.1298;
  // photo positions to millimetres: a = left half of the photo, b = right half, y = height
  const a=X=>-245.4-f[0]+X*q,b=X=>-2.36-f[0]+X*q,y=Y=>(f[1]-Y)*q,at=(X,Y)=>[X<0?b(-X):a(X),y(Y)];
  const holes=M0.ru==1?[15.6,-15.9]:M0.ru==2?[37.8,-37.9]:[82,38,-37.5,-81.8];
@@ -33,7 +33,7 @@ const KU_BUILD=id=>k=>{
  if(M0.n){
   const bnc=P.bnc(14.5);bnc.scale.set(.85,.85,1);const BN=(i,L,z)=>{const g=many(bnc,L.map(p=>at(...p)));F.add(g);part(i,g,z)};
   if(id!='6464-12g'){
-   const S=M0.ru==1,G=id=='1616'?[2,0]:[0,0],V={16:{ps:[[287,173],[287,276]],pl:[371,176,277],rs:[496,224],nl:[495,95],lan:[659,201,663,339],usb:[803,197,803,260],id:[881,221],pin:[881,283],nm:[id=='1616'?766:762,id=='1616'?1116:1129,122],ref:[[1222,126],[1222,328]],rl:[1226,225]},
+   const S=M0.ru==1,G=id=='1616'?[2,0]:[0,0],V={16:{ps:[[287,173],[287,276]],pl:[371,176,277],rs:[496,224],nl:[495,95],lan:[659,201,663,339],usb:[803,197,803,260],id:[881,221],pin:[881,283],nm:[id=='1616'?766:762,id=='1616'?1116:id=='1604'?1122:1129,122],ref:[[1222,126],[1222,328]],rl:[1226,225]},
      32:{ps:[[297,184],[297,316]],pl:[381,184,317],rs:[499,233],nl:[500,90],lan:[663,208,670,339],usb:[804,197,804,260],id:[891,229],pin:[890,290],nm:[341,id=='3232'?891:1081,618],ref:[[1205,129],[1205,299]],rl:[1211,215]},
      64:{ps:[[322,450],[322,583]],pl:[402,450,584],rs:[522,500],nl:[518,358],lan:[684,477,685,609],usb:[816,464,816,528],id:[905,499],pin:[905,561],nm:[360,1043,1508],ref:[[1212,392],[1212,578]],rl:[1221,487]}}[M0.n];
    V.ps.forEach(p=>add('ps',molex(-1),...p));lab('P/S 1',a(V.pl[0]),V.pl[1],3.1);lab('P/S 2',a(V.pl[0]),V.pl[2],3.1);
@@ -42,16 +42,20 @@ const KU_BUILD=id=>k=>{
    add('usb',usb(Math.PI/2),V.usb[0],V.usb[1],0,{zoom:3});lab('USB',a(V.usb[2]),V.usb[3],2.4);
    add('ident',led('ident',LEDC),...V.id,0,{zoom:3});put(F,TX('IDENTIFY',2.5,{align:'left'}),a(V.id[0]+27),y(V.id[1]),.12);
    add('reset',cy(.95,.12,HOLE),...V.pin,0,{zoom:3});
-   name(F,a(V.nm[0]),a(V.nm[1]),y(V.nm[2]),S?(id=='1616'?6:4.6):M0.n==32?9.2:11.6);
+   name(F,a(V.nm[0]),a(V.nm[1]),y(V.nm[2]),S?(M0.g12?4.6:6):M0.n==32?9.2:11.6);
    BN('ref',V.ref,{zoom:3.6});{const [p,r]=V.ref,m=a(V.rl[0]);for(const Y of [(p[1]+48+V.rl[1]-18)/2,(r[1]-48+V.rl[1]+18)/2])put(F,P.flat(bx(.5,Math.abs(V.rl[1]-p[1])*q*.33,.05,P.ink(INK))),m,y(Y),.08);lab('REF',m,V.rl[1],2.7)}
    const cols=M0.n==16?[1424,1557,1691,1823,-53,-186,-319,-452,-760,-894,-1024,-1157,-1290,-1423,-1556,-1688]:M0.n==32?[1399,1527,1655,1782,-37,-167,-294,-421,-716,-845,-974,-1104,-1236,-1365,-1497,-1629]:[1404,1535,1662,1789,-47,-167,-303,-428,-720,-850,-981,-1111,-1241,-1371,-1494,-1623];
    const rows=M0.n==16?[126,328]:M0.n==32?[129,299,472,644]:[402,577,746,911,1080,1257,1425,1599],half=rows.length/2,mid=M0.n==16?600:M0.n==32?570:580;
-   BN('in',rows.slice(0,half).flatMap(Y=>cols.map(X=>[X,Y])),{zoom:M0.n>16?7:6});BN('out',rows.slice(half).flatMap(Y=>cols.map(X=>[X,Y])),{zoom:M0.n>16?7:6});
+   BN('in',rows.slice(0,half).flatMap(Y=>cols.map(X=>[X,Y])),{zoom:M0.n>16?7:6});BN('out',rows.slice(half).flatMap(Y=>(M0.no?cols.slice(6,10):cols).map(X=>[X,Y])),{zoom:M0.n>16?7:6});
    rows.forEach((Y,r)=>{lab(r<half?'INPUTS':'OUTPUTS',b(mid),Y,M0.n==16?3.6:3.4);if(M0.n>16)cols.forEach((X,c)=>{const n=(r%half)*16+c+1,p=at(X,Y);put(F,TX(String(n),2.5),p[0]-(n<10?5:5.4),p[1]+(M0.n==32?6.5:6.6),.12)})});
    if(S)cols.forEach((X,c)=>put(F,TX(String(c+1),4),at(X,0)[0],y(223),.12));
    // S: the holes for the sockets run into the edges of the case
-   if(S)for(const X of [...cols,1222])for(const v of [1,-1])put(F,bx(2.6,3.6,.12,HOLE),at(X,0)[0],v*(H/2-2.2),.02);
+   if(S)for(const X of [...cols,1222])for(const v of [1,-1])if(v>0||!M0.no||X==1222||cols.indexOf(X)>5&&cols.indexOf(X)<10)put(F,bx(2.6,3.6,.12,HOLE),at(X,0)[0],v*(H/2-2.2),.02);
    scr(S?[230,1301,1891,-382,-821,-1216,-1612].flatMap(X=>[[X,99],[X,350]]):M0.n==32?[[238,102],[238,390],[238,677],[1285,97],[1285,383],[1285,671],[1845,97],[1847,383],[1847,672],...[-355,-777,-1165,-1557].flatMap(X=>[[X,96],[X,382],[X,674]])]:[...[376,823,1162,1497].flatMap(Y=>[[267,Y],[1303,Y]]),...[483,823,1162,1497].flatMap(Y=>[[1857,Y],[-572,Y],[-1160,Y],[-1537,Y]])]);
+   // 1604: numbers beside the outputs, and the other side, both from AJA's photos
+   if(id=='1604'){[[1,-244],[2,-386],[3,-827],[4,-954]].forEach(([n,X])=>put(F,TX(String(n),4),at(X,0)[0],y(276),.12));
+    const x=X=>(X-748)/2.963,v=Y=>(86-Y)/2.963,BL={color:'#63bdff'},W2=(t,h,w,x0,x1,Y)=>{const o=TX(t,h,{w,...BL}),q=new T.Box3().setFromObject(o);o.scale.x*=(x1-x0)*s/(q.max.x-q.min.x);put(R,o,(x0+x1)/2,Y,.12)};W2('KUMO',6.2,800,x(1307),x(1384),v(52));W2('1604',4.2,800,x(1348),x(1384),v(73));
+    [['p1','Power 1',52],['p2','Power 2',74],['ident','Identify',97],['alarm','Alarm',119]].forEach(([l,t,Y])=>{part('flight',put(R,led(l,l=='alarm'?'#ff5a4a':'#4fb4ff'),x(1237),v(Y),0),{zoom:3.6});put(R,TX(t,2.2,{align:'left'}),x(1248),v(Y),.12)})}
    if(id=='1616'){// the other side: blue band, name and four lights (manual p. 16 and 22)
     const x=X=>(X-591.5)*.435,v=Y=>(1118.5-Y)*.435;put(R,P.flat(pl([[x(607),v(1151)],[x(663),v(1098)],[x(91),v(1098)],[x(91),v(1151)]].reverse(),.06,P.ink('#6b9fdd'))),0,0,.03);
     name(R,x(142),x(343),v(1124),12);[['p1','Power 1'],['p2','Power 2'],['ident','Identify'],['alarm','Alarm']].forEach(([l,t],i)=>{const Y=1093+i*17;part('flight',put(R,led(l,l=='alarm'?'#ff5a4a':'#4fb4ff'),x(970.5),v(Y),0),{zoom:3.6});put(R,TX(t,2.4,{align:'left'}),x(980),v(Y),.12)})}

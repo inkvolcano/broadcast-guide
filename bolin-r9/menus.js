@@ -1,0 +1,13 @@
+/* Bolin R9-418F and R9-420F: the camera menu (tables on pages 40 to 50) and the remote control VCC-RC-2 (pages 12 and 13). The tables and the remote are the same as those of the EXU248N and EXU420N, so the data comes from ../bolin-exu248n/menus.js, which has to load first; this file gives it the pages and texts of the R9 manual. */
+const R9DOC = 'https://www.lensrentals.com/product-assets/83581d85-465c-4df6-9fc9-0ea4930b32cb/1154844.pdf';
+const R9MENU = big => {
+  const o = EXUMENU(big), PG = big ? { Exposure: 47, 'White Balance': 47, Picture: 48, 'Picture 2': 48, Lens: 48, 'Pan Tilt': 48, Genlock: 49, System: 49, Status: 49, 'Status 2': 50 } : { Exposure: 41, 'White Balance': 42, Detail: 44, Picture: 44, Gamma: 45, Lens: 45, 'Pan Tilt': 45, Genlock: 45, System: 45, Status: 46, 'Status 2': 46 };
+  const has = (q, r) => q.by == r || (q.rows || []).some(a => a[0] == r) || Object.values(q.modes || {}).some(m => m.rows.some(a => a[0] == r));
+  for (const [n, q] of Object.entries(o.pages)) { q.p = PG[n]; for (const m of Object.values(q.modes || {})) m.p = PG[n]; }
+  for (const [n, d] of Object.entries(o.D)) { const a = n.split('/')[0], pg = o.pages[a] && n.includes('/') ? a : Object.keys(o.pages).find(p => has(o.pages[p], n)); d[2] = PG[pg]; }
+  if (big) { for (const r of ['Preset Memory', 'Preset Speed', 'Motionless Preset', 'Reload Preset 1']) o.D[r][2] = 49; o.D['Exposure/Mode'][2] = 46; o.D['IR ID'][1] = 'Channel of the remote control. The table lists only 1 for this model, but the switch on the rear has 1, 2 and 3.'; } else { for (const r of ['HDMI', 'SDI', 'Factory Reset', 'System Format']) o.D[r][2] = r == 'System Format' ? 45 : 46; o.D['IR ID'][1] = 'Channel of the remote control. The rear of the camera also has a switch for it. Give cameras that stand close together different numbers.'; }
+  o.D['IP Address'] = [null, 'The address of the camera in the network. A new camera has 192.168.0.13.', PG['Status 2'], {}];
+  Object.assign(o, { doc: R9DOC, menuP: 12, moveP: 12, pan: [-170, 170], tilt: [-30, 90], tries: o.tries.filter(t => t[1] != 'wiper'), status: null, more: () => ({ tally: 0 }) }); o.hint = [...o.hint.slice(0, 2), 12]; return o; };
+{ const old = window.PTZ, key = old.key; window.PTZ = Object.assign(R9MENU(window.EXUBIG), key ? { vb: old.vb, art: old.art } : {});
+  if (key) PTZ.key = (k, a) => { const fn = a.buf[0] == 'fn' || k == 'fn' || k == 'power', b = Object.create(a); Object.defineProperties(b, { S: { get: () => a.S, set: v => { a.S = v; } }, buf: { get: () => a.buf, set: v => { a.buf = v; } }, say: { value: (t, x) => a.say(t, /^id/.test(k) ? 'The remote now works the camera with IR Select at ' + k[2] + ' on its rear.' : x, fn ? 13 : 12) } }); return key(k, b); };
+}

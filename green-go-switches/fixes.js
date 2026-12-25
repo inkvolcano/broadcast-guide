@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Green-GO online manual, SW18GBX", "https://manual.greengoconnect.com/en/devices/sw18gbx/", "2026"]], "items": [
+{"id": "f1", "n": "Dante does not get through the switch", "u": ["Maker's page on this", "https://manual.greengoconnect.com/en/known-issues/"], "do": [["The switch does not support PTPv1 time packets, so Dante needs a preferred leader", "Set a preferred leader in the Dante network."]], "k": "audio network, clock"}]});

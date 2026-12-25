@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDW-F800 and PDW-700 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&family=B612+Mono:wght@400;700&display=swap">
+<style>[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#232628;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:12px}
+canvas{width:100%;aspect-ratio:1096/616;display:block;background:#000;border-radius:3px;cursor:pointer;touch-action:manipulation}
+#src{font-size:14px;color:#c3cbc9;margin:-4px 0 0}
+#tip{min-height:74px;background:#33383b;border-radius:4px;padding:10px 12px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:18px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}.sw{display:grid;gap:4px}.sw>span{font-size:14px;font-weight:600}.sw div{display:flex;flex-wrap:wrap;gap:3px}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0f1112;border:1px solid #6b7376;border-radius:4px;min-height:44px;min-width:44px;padding:0 11px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+.push{background:#eef2f1;color:#0f1717}
+</style></head><body><div id="wrap">
+<canvas id="c" width="1096" height="616" tabindex="0" aria-label="Screen of the camcorder"></canvas>
+<p id="src"></p>
+<div id="tip" aria-live="polite"></div>
+<div class="row">
+<div class="sw"><span>MENU knob</span><div><button id="up">Turn back</button><button id="dn">Turn on</button><button id="push" class="push">Push</button></div></div>
+<div class="sw"><span>MENU</span><div id="mn"><button data-a="menu" data-d="menu">ON</button><button data-a="off">OFF</button></div></div>
+<div class="sw"><span>CANCEL/PRST/ESCAPE</span><div><button id="cp">CANCEL/PRST</button><button id="esc">ESCAPE</button></div></div>
+<div class="sw"><span>Knob held, MENU to ON</span><div><button data-a="top">Open TOP menu</button></div></div>
+</div>
+<div class="row">
+<div class="sw"><span>Camcorder</span><div><button data-m="F800">PDW-F800</button><button data-m="700">PDW-700</button></div></div>
+<div class="sw"><span>Look at</span><div><button data-a="vf" data-d="vf">Viewfinder</button><button data-a="status" data-d="status">LCD at STATUS</button><button data-a="mono" data-d="mono">Status LCD</button></div></div>
+</div>
+<div class="row" id="set"></div>
+</div>
+<script src="menus.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),F='"B612 Mono",Menlo,Consolas,monospace';
+/* Screens follow the drawings in the manual: menus p. 206 to 213, viewfinder p. 33 to 35, LCD p. 24. What the manual does not draw is told in words below the screen. */
+const ALL=Object.values(MENU).flat(),byId=id=>ALL.find(p=>p.id==id);
+for(const p of ALL)for(const i of p.items)if(!i.sp)i.v=i.f.d??null;
+const E={menu:'E'},CUST=[['01','EDIT PAGE'],...Array.from({length:19},(_,i)=>[String(i+2).padStart(2,'0'),`EDIT USER ${i+1}`]),['22','EDIT PAGE NAME1']];
+const s={d:'menu',mod:'F800',top:false,scr:'page',menu:'USER',pg:null,mode:'page',cur:0,first:0,ed:false,old:0,ask:'',flash:true,note:'',last:null};
+const st={GAIN:'L','WHITE BAL':'A',ND:'1',CC:'B',SHUTTER:'OFF',DISPLAY:'TC'};
+const OPT={GAIN:['L','M','H'],'WHITE BAL':['PRST','A','B'],ND:['1','2','3','4'],CC:['A','B','C','D'],SHUTTER:['OFF','ON'],DISPLAY:['COUNTER','TC','U-BIT']};
+/* ---- which pages and items are there ---- */
+const item=(id,n)=>byId(id).items.find(x=>x.n==n),get=(id,n)=>{const i=item(id,n);return i.f.k=='opt'?i.f.o[i.v]:i.v};
+const FM='O:FORMAT',HD=()=>get(FM,'REC FORMAT').startsWith('HD'),line=()=>get(FM,'SYSTEM LINE'),freq=()=>get(FM,'SYSTEM FREQUENCY'),pal=()=>get(FM,'COUNTRY')=='PAL AREA';
+const cond=(p,c)=>{if(!c)return true;if(c=='SD')return !HD();if(c=='IMX')return get(FM,'REC FORMAT').startsWith('IMX');if(c=='SCAN')return line()=='720'&&freq()=='59.9P';if(c=='NTSC')return !pal();
+ if(c=='DELAY')return get('O:SELECT FUNCTION','LETTER BOX')=='ENABLE'||get('O:SELECT FUNCTION','FOCUS MAG')=='ENABLE';
+ if(c=='PRELIGHT'){const a=get(p.id,'CACHE/INTVAL REC');return a=='A.INT'||a=='M.INT'&&get(p.id,'TRIGGER INTERVAL')!='M'}
+ const[n,v]=c.split('=');return v.split('|').includes(get(p.id,n))};
+const REC='O:REC FUNCTION';
+function items(p){let L=p.items.filter(i=>(!i.m||i.m==s.mod)&&cond(p,i.c));
+ if(p.id==REC&&s.mod=='700'){const a=L.filter(i=>i.c||i.n.startsWith('CACHE/')),b=L.filter(i=>!i.sp&&!a.includes(i));while(a.length<5)a.push({sp:1});L=[...a,...b]}
+ while(L.length&&L.at(-1).sp)L=L.slice(0,-1);return L}
+const film=()=>['23.9P','25P','29.9P'].includes(freq())&&line()=='1080';
+const has=p=>(!p.m||p.m==s.mod)&&!p.sub&&!(p.id=='O:LENS CONFIG'&&!film())&&!(p.id=='O:SELECT FUNCTION'&&line()=='1080'&&freq()=='23.9P');
+const list=m=>m=='E'?[]:m=='USER'?ALL.filter(p=>p.u&&has(p)):m=='ALL'?ALL.filter(has):MENU[m].filter(has);
+const opts=i=>{if(i==item(FM,'SYSTEM FREQUENCY'))return pal()?(line()=='1080'?['50i','25P']:['50P']):line()=='1080'?['59.9i','29.9P','23.9P']:['59.9P'];
+ if(i==item('O:OUTPUT 2','DOWN CON MODE')&&get('O:SELECT FUNCTION','LETTER BOX')=='DISABLE')return['CROP','SQEZE'];
+ if(i==item('P:GAMMA','GAMMA TABLE')&&s.mod=='700')return['STD','HG'];return i.f.o};
+const frame=()=>HD()&&line()=='720'?2:1;
+const val=i=>{const f=i.f;if(f.k=='run')return 'EXEC';if(f.k=='show')return '';if(f.k=='num')return i.n=='NUMERIC'?String(i.v).padStart(5,'0'):numText(f,i.v);const v=f.o[i.v]??'';return i.n=='NUMBER OF FRAME'?String(v*frame()):v};
+const fixFmt=()=>{const i=item(FM,'SYSTEM FREQUENCY'),o=opts(i);if(!o.includes(i.f.o[i.v]))i.v=i.f.o.indexOf(o[0])};
+const TOP=['USER','USER MENU CUSTOMIZE','ALL','OPERATION','PAINT','MAINTENANCE','FILE','DIAGNOSIS'];
+const pages=()=>[null,...list(s.menu)];               /* null = the CONTENTS page, number 00 */
+const num=(m,p)=>m=='USER'?'U'+String(list('USER').indexOf(p)+1).padStart(2,'0'):pageNo(p,s.mod);
+const conNo=()=>({USER:'U00',ALL:'000',OPERATION:'000',E:'E00'})[s.menu]||PRE[s.menu]+'00';
+const rows=()=>s.scr=='top'?TOP.map(t=>({t})):s.scr=='cust'?CUST.map(([a,b])=>({t:a+'.'+b})):s.pg?items(s.pg):list(s.menu).map((p,i)=>({t:String(i+1).padStart(2,'0')+'.'+p.t[s.mod],p}));
+/* ---- drawing, 24 columns by 14 rows as in the figures ---- */
+const K='#17191a',CW=40.4,X=c=>42+c*CW,Y=r=>36+r*42.2;
+const tx=(t,x,y,o={})=>{g.font=`${o.b?700:400} ${o.z||38}px ${F}`;g.textAlign=o.a||'left';g.textBaseline='middle';g.fillStyle=o.c||K;g.fillText(t,x,y,o.w)};
+const grid=(t,c,r,n)=>{for(let i=0;i<Math.min(t.length,n||99);i++)tx(t[i],X(c+i)+CW/2,Y(r),{a:'center'})};
+const fit=(t,c,r,n)=>t.length<=n?grid(t,c,r):tx(t,X(c),Y(r),{w:n*CW-4});
+const right=(t,r,n)=>t.length<=n?grid(t,24-t.length,r):tx(t,X(24),Y(r),{a:'right',w:n*CW-4});
+const arrow=(c,r)=>{const x=X(c)+3,y=Y(r);g.fillStyle=K;g.fillRect(x,y-3,18,6);g.beginPath();g.moveTo(x+15,y-11);g.lineTo(x+34,y);g.lineTo(x+15,y+11);g.fill()};
+const dot=(c,r,full)=>{g.beginPath();g.arc(X(c)+CW/2,Y(r),11,0,7);g.fillStyle=g.strokeStyle=K;g.lineWidth=3;full?g.fill():g.stroke()};
+const q=(c,r)=>{if(s.flash)tx('?',X(c)+CW/2,Y(r),{a:'center',b:1})};
+function menu(){const L=rows();
+ if(s.scr=='top'){grid('<TOP MENU>',6,0);L.forEach((l,i)=>{if(i>2)tx('·',X(2.2),Y(i+2),{b:1});grid(l.t,i>2?3:2,i+2);if(s.cur==i)arrow(1,i+2)});return}
+ const no=s.scr=='page'?s.pg?num(s.menu,s.pg):conNo():s.sub?s.sub.no:'E00',ti=s.scr=='page'?s.pg?s.pg.t[s.mod]:'CONTENTS':s.sub?s.sub.t:'CONTENTS';
+ if(s.pg?.sub){grid(ti,1,0);grid('ESC',21,0);if(s.cur==-2)arrow(20,0)}else{
+ grid(no,1,0);if(s.mode=='page')q(0,0);else if(s.cur==-1)arrow(0,0);dot(4,0,s.mode=='page');fit(ti,5,0,14.8);if(s.top){grid('TOP',21,0);if(s.cur==-2)arrow(20,0)}}
+ if(s.sub)return custPage();
+ if(s.cur>=0){if(s.cur<s.first)s.first=s.cur;if(s.cur>s.first+9)s.first=s.cur-9}
+ if(L.length>s.first+10&&!s.ask)for(const c of[0,1]){const x=X(c)+CW/2,y=Y(1);g.fillStyle=K;g.fillRect(x-2.5,y-13,5,14);g.beginPath();g.moveTo(x-9,y-1);g.lineTo(x,y+14);g.lineTo(x+9,y-1);g.fill()}
+ if(s.ask)grid(s.ask,1,1);
+ L.slice(s.first,s.first+10).forEach((l,j)=>{const i=s.first+j,r=j+2,me=s.mode!='page'&&s.cur==i;if(l.sp)return;
+  if(l.t!=null){if(me)arrow(0,r);fit(l.t,1,r,23);return}
+  const v=val(l),nv=Math.min(v.length,12),nn=Math.max(8,Math.min(17,24-nv-2));fit(l.n,1,r,Math.max(nn,l.n.length<=17?0:nn));tx(':',X(17)+CW/2,Y(r),{a:'center'});if(me&&s.ed){dot(0,r,true);q(18,r)}else if(me){arrow(0,r);if(l.f.k!='show')dot(18,r,true)}
+  right(v,r,Math.max(5,v.length>5&&me?5:6)+(me?0:0))})}
+function custPage(){if(s.sub.t=='EDIT PAGE'){list('USER').slice(0,10).forEach((p,i)=>grid(String(i+1).padStart(2,'0')+'.'+p.t[s.mod],1,i+2))}else if(s.sub.no=='E22')for(let i=1;i<11;i++){grid('USER'+i+(i<10?' :':':'),1,i+2-0);grid('USER '+i,9,i+2)}}
+const TC=()=>({COUNTER:'0:00:00:00',TC:'01:23:45:15','U-BIT':'00 00 00 00'})[st.DISPLAY];
+function vf(){const on=(a,n)=>get('O:VF DISP '+a,n)!='OFF',W=1096;if(get('O:VF DISP 1','VF DISP')=='OFF')return;
+ const x=v=>44+(v-905)/432*1008,y=v=>30+(v-797)*2.02,z=34,t=(w,a,b,o)=>tx(w,x(a),b,{z,...o});
+ if(on(1,'DISP EXTENDER'))t('EX',907,30);if(on(2,'DISP ZOOM'))t('Z99',981,30);if(on(2,'DISP WRR RF LVL'))t('W',1130,30);if(on(2,'DISP BATT REMAIN'))t('13.4V',1335,30,{a:'right'});
+ if(on(2,'DISP REC FORMAT'))t(get(FM,'REC FORMAT'),907,71);if(on(2,'DISP CLIP NO(PB)'))t('001/004',1160,71);if(on(2,'DISP DC IN'))t('DC IN',1335,71,{a:'right'});if(on(2,'DISP COLOR TEMP'))t('13.9K+',907,112);
+ if(get(REC,'CLIP CONT REC')=='ON')t('CONT',907,153);if(get('M:CAM CONFIG 2','FAN CONTROL')!='AUTO')t('FAN',907,194);
+ if(s.note2)tx(s.note2,548,392,{a:'center',z:40});
+ if(on(2,'DISP ALAC'))t('ALAC',1335,440,{a:'right'});if(on(2,'DISP TIMECODE'))tx('TCG  01:23:45:15',540,470,{a:'center',z:36});
+ if(on(3,'DISP SCENE FILE'))t('S1',907,524);if(on(3,'LOW LIGHT'))tx('LOW LIGHT',548,524,{a:'center',z:36});
+ const b=580;if(on(1,'DISP FILTER'))t(st.ND+(s.mod=='F800'?st.CC:''),907,b);if(on(1,'DISP WHITE'))t('W:'+({PRST:'P'}[st['WHITE BAL']]||(st['WHITE BAL']=='B'&&get('O:WHITE SETTING','WHITE SWITCH <B>')=='ATW'?'T':st['WHITE BAL'])),946,b);
+ if(on(1,'DISP GAIN'))t(get('O:GAIN SW',{L:'GAIN LOW',M:'GAIN MID',H:'GAIN HIGH'}[st.GAIN]).replace('dB',' dB'),1000,b);if(on(1,'DISP SHUTTER')&&st.SHUTTER=='ON')t('1/2000',1050,b);
+ if(on(1,'DISP AUDIO'))for(const j of[0,1])for(let i=0;i<8;i++){g.fillStyle=g.strokeStyle=K;g.lineWidth=2;const a=x(1125)+i*17,c=b-16+j*17;tx(String(j+1),x(1118),c+6,{z:17,a:'center'});i<5?g.fillRect(a,c,13,12):g.strokeRect(a,c,13,12)}
+ if(on(1,'DISP DISC'))t('125C',1262,b,{a:'center'});if(on(1,'DISP IRIS'))t('F1.7',1335,b,{a:'right'})}
+function bars(x,y,n){for(let i=0;i<7;i++){g.fillStyle=K;i<n?g.fillRect(x+i*36,y-13,26,26):0}}
+function status(){tx(get(FM,'REC FORMAT'),24,92,{z:44,w:210});tx(freq(),270,92,{z:44});tx(get(FM,'REC FORMAT').startsWith('IMX')?get(FM,'AU DATA LEN(IMX)'):HD()?'24bit':'16bit',525,92,{z:44});tx(line(),24,140,{z:26});
+ if(!pal()&&freq()!='23.9P'&&get('M:TIMECODE','DF/NDF')=='NDF')tx('NDF',285,140,{z:26});
+ tx(TC(),24,262,{z:98,w:720});if(st.DISPLAY!='U-BIT')[['H',150],['MIN',325],['SEC',525],['FRM',725]].forEach(([t,x])=>tx(t,x,330,{z:26,a:'center'}));
+ for(const[t,y,e,n]of[['DISC',532,'B',2],['BATT',584,'F',7]]){tx(t+' E[',24,y,{z:38});for(let i=0;i<7;i++){g.fillStyle=K;i<n?g.fillRect(212+i*36,y-15,28,30):g.fillRect(214+i*36,y-2,22,4)}tx(']'+e,468,y,{z:38})}
+ g.strokeStyle='#777';g.lineWidth=2;g.strokeRect(780,24,304,580);['OVER','0','10','20','30','40','∞'].forEach((t,i)=>tx(t,931,[52,74,192,316,436,484,532][i],{z:22,a:'center'}));
+ [800,877,990,1066].forEach((x,c)=>{for(let i=0;i<22;i++){g.fillStyle=K;g.fillRect(x-11,42+i*23,22,15)}tx(String(c+1),x,574,{z:34,a:'center'})})}
+function mono(){g.fillStyle='#c9d0c4';g.fillRect(0,0,1096,616);tx(TC(),548,250,{z:130,a:'center',w:1000,b:1});if(st.DISPLAY!='U-BIT')[['H',260],['MIN',470],['SEC',720],['FRM',960]].forEach(([t,x])=>tx(t,x,350,{z:34,a:'center'}));for(const[t,y,e,n]of[['DISC E',440,'B',2],['BATT E',530,'F',7]]){tx(t,150,y,{z:44});for(let i=0;i<n;i++){g.fillStyle=K;g.fillRect(420+i*66,y-20,42,40)}tx(e,900,y,{z:44})}}
+function draw(){g.fillStyle='#f3f3f1';g.fillRect(0,0,1096,616);({menu,vf,status,mono})[s.d]()}
+/* ---- text below the screen ---- */
+const describe=l=>{const f=l.f;return f.k=='run'?'':f.k=='show'?(f.v?'The camcorder shows its own text here'+(/^[A-Z0-9(\[.-]/.test(f.v)&&!/X\.XX/.test(f.v)?`, such as ${f.v}`:'')+'. This copy leaves it empty.':'You read or type this on the camcorder. It is empty here.'):'Choices: '+(l.n=='NUMBER OF FRAME'?f.o.map(x=>x*frame()).join(', '):f.k=='num'?`${f.a.toFixed(f.dp)} to ${f.b.toFixed(f.dp)}${f.u}`:f.o.length>30?f.o.slice(0,5).join(', ')+' and more, up to '+f.o.at(-1):opts(l).join(', '))+(f.nf||f.d==null||f.d<0?', the manual marks no factory value.':`, factory ${f.k=='num'?numText(f,f.d):l.n=='WHITE CLIP LEVEL'?'':f.o[f.d]}.`)};
+function tip(){let h,t;
+ if(s.d=='vf'){h='Viewfinder';t='The status texts at the top and bottom of the picture. The VF DISP pages in the menu decide which ones appear. Gain, white balance, filter and shutter follow the switches below. The other values are Sony’s example.'}
+ else if(s.d=='status'){h='LCD monitor at STATUS';t='Format, timecode, disc and battery left, and the four audio channels. The format follows the FORMAT page, the counter follows the DISPLAY switch. The other values are Sony’s example.'}
+ else if(s.d=='mono'){h='Monochrome status LCD';t='Counter, disc left and battery left. Values are Sony’s example.'}
+ else if(s.scr=='top'){h='TOP menu';t='Turn to a menu and push the knob. One drawing in the manual also has a last line ADVANCED, without any explanation.'}
+ else if(s.scr=='cust'){h=s.sub?s.sub.t:'USER MENU CUSTOMIZE';t=s.sub?(s.sub.t=='EDIT PAGE'?'The pages of your USER menu. On the camcorder, push the knob on a line and choose INSERT, MOVE or DELETE.':s.sub.no=='E22'?'Here you name the pages USER 1 to USER 10, up to 15 characters.':'An empty page for up to 10 items. On the camcorder, push the knob on a line and choose INSERT, MOVE, DELETE or BLANK.')+' This copy only shows the page.':'Here you build your own USER menu. The manual gives no name to line 21 and does not draw the lines after 22.'}
+ else{const p=s.pg,L=rows(),l=s.mode!='page'&&s.cur>=0?L[s.cur]:null;
+  if(!p){h=(s.menu=='E'?'':s.menu+' menu: ')+'contents';t=s.mode=='page'?'Push the knob, turn to a page and push again. Or turn now to go through the pages.':l?l.p.what:s.cur==-1?'Push the knob, then turn to go to another page.':'Push the knob for the TOP menu.'}
+  else if(!l){h=p.t[s.mod];t=p.what+' '+(s.mode=='page'?'Turn for another page, push to choose an item.':s.cur==-2?(p.sub?'Push to go back.':'Push the knob for the TOP menu.'):'Push the knob, then turn to go to another page.')}
+  else{h=l.n;t=(l.note||(l.f.k=='run'?'Push the knob to run this.':''))+' '+describe(l);if(l.n=='WHITE CLIP LEVEL')t='Factory value 108.0% in the NTSC areas and 105.0% in the PAL area. Choices: 90.0 to 109.0%.';if(s.ed)t+=' Push the knob to store.'}
+  if(s.ask)t=({'CANCEL DATA OK?':'Move the switch to CANCEL/PRST again to go back to the old value.','PRESET DATA OK?':'Move the switch to CANCEL/PRST again to go back to the standard setting.','CANCEL DATA':'The change is cancelled.','PRESET OK? YES→NO':'On the camcorder you choose YES and push the knob. All items in the USER menu go back to their standard settings.'})[s.ask]||t}
+ if(s.note)t=s.note;
+ $('src').textContent=s.d=='menu'?s.scr=='cust'?'Layout: manual pages 210 to 212.':(s.pg?`Items and factory values: manual page ${s.pg.p}. `:'')+'Layout: manual pages 206 to 208.':'Layout: manual page '+(s.d=='vf'?'33 to 35.':'24.');
+ const e=$('tip');e.textContent='';const b=document.createElement('b');b.textContent=h;e.append(b,t.trim())}
+function show(keep){if(!keep){s.note=s.new||'';s.new=''}draw();tip();document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==s.mod));document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));
+ for(const b of $('set').querySelectorAll('[data-s]')){b.setAttribute('aria-pressed',st[b.dataset.s]==b.dataset.v);b.closest('.sw').hidden=s.d=='menu'||(s.d=='vf'?b.dataset.s=='DISPLAY':b.dataset.s!='DISPLAY')||b.dataset.s=='CC'&&s.mod=='700'}
+ const w=$('wrap').offsetHeight;if(parent!=self)parent.postMessage({sim:{h:w,state:{d:s.d,m:s.mod,tc:TC(),fmt:get(FM,'REC FORMAT'),fr:freq(),line:line()}}},'*')}
+/* ---- operation ---- */
+const edge=()=>s.scr=='top'?0:s.top||s.pg?.sub?-2:-1;
+const place=(m,p)=>{Object.assign(s,{d:'menu',scr:'page',menu:m,pg:p,sub:null,mode:'page',cur:0,first:0,ed:false,ask:''})};
+const step=(L,c,n)=>{let i=c+n;while(L[i]?.sp)i+=n;return i>=L.length?c:i};
+function turn(n){if(s.d!='menu')return;s.ask='';const L=rows();
+ if(s.ed){const i=L[s.cur],f=i.f;if(f.k=='opt'){const o=opts(i),k=o.indexOf(f.o[i.v]);i.v=f.o.indexOf(o[(k<0?0:k+n+o.length)%o.length])}else i.v=i.v==null?f.a:Math.max(f.a,Math.min(f.b,+(i.v+n*f.s).toFixed(f.dp)));fixFmt();return show()}
+ if(s.mode=='page'&&s.scr=='page'){const P=pages();s.pg=P[(P.indexOf(s.pg)+n+P.length)%P.length];s.first=0;return show()}
+ let c=s.sub?s.cur+n:step(L,s.cur,n);if(s.sub)c=Math.min(-1,c);s.cur=Math.max(edge(),c);if(s.pg?.sub&&s.cur==-1)s.cur=n<0?-2:0;show()}
+function push(){if(s.d!='menu')return;const L=rows();s.ask='';
+ if(s.ed){s.ed=false;return show()}
+ if(s.scr=='top'){const t=TOP[s.cur];if(t[5]=='M'&&t[0]=='U'){Object.assign(s,{scr:'cust',mode:'item',cur:0,first:0,sub:null,pg:null})}else place(t,null);return show()}
+ if(s.mode!='page'&&s.cur==-2){if(s.pg?.sub){const id=s.pg.id=='M:NETWORK SETTING'?'M:NETWORK 1':'M:Wi-Fi';place('MAINTENANCE',byId(id));s.mode='item';return show()}goTop();return show()}
+ if(s.scr=='cust'){if(s.sub||s.cur==-1){s.sub=null;s.cur=0;return show()}const[a,b]=CUST[s.cur];s.sub={no:'E'+a,t:b};s.cur=-1;return show()}
+ if(s.mode=='page'){s.mode='item';s.cur=0;while(L[s.cur]?.sp)s.cur++;return show()}
+ if(s.cur==-1){s.mode='page';return show()}
+ const l=L[s.cur];if(l.p){place(s.menu,l.p);return show()}
+ if(l.f.k=='run'){if(l.n=='NETWORK SETUP'||l.n=='Wi-Fi SETUP'){place('MAINTENANCE',byId(l.n[0]=='N'?'M:NETWORK SETTING':'M:Wi-Fi SETTING'));s.mode='item';return show()}if(l.n=='USER PRESET')s.ask='PRESET OK? YES→NO';else s.new='On the camcorder, '+l.n+' runs now. '+l.note;return show()}
+ if(l.f.k=='show')return show();s.old=l.v;s.ed=true;show()}
+function cancel(){if(s.d!='menu'||s.scr!='page'||!s.pg||s.mode=='page'||s.cur<0)return show(1);const l=rows()[s.cur];if(s.ed){if(s.ask=='CANCEL DATA OK?'){l.v=s.old;s.ed=false;s.ask='CANCEL DATA';fixFmt()}else s.ask='CANCEL DATA OK?'}else if(l.f.k=='num'||l.f.k=='opt'){if(s.ask=='PRESET DATA OK?'){if(!l.f.nf)l.v=l.f.d;if(l.n=='WHITE CLIP LEVEL'&&pal())l.v=105;s.ask='';fixFmt()}else s.ask='PRESET DATA OK?'}show()}
+function goTop(){Object.assign(s,{d:'menu',top:true,scr:'top',sub:null,mode:'item',cur:s.scr=='cust'?1:Math.max(0,TOP.indexOf(s.menu)),first:0,ed:false,ask:''})}
+function escape(){if(s.d!='menu')return;if(s.ed){rows()[s.cur].v=s.old;s.ed=false;s.ask='';fixFmt()}else if(s.sub){s.sub=null;s.cur=0}else if(s.pg?.sub){s.cur=-2;return push()}else if(s.scr=='page'&&s.mode=='item')s.mode='page',s.ask='';else if(s.top&&s.scr!='top')goTop();show()}
+const ACT={menu(){if(s.d!='menu'){s.d='menu';s.ed=false;s.ask=''}},off(){s.d='vf'},vf(){s.d='vf'},status(){s.d='status'},mono(){s.d='mono'},top:goTop,user(){place('USER',null)},cust(){Object.assign(s,{d:'menu',top:true,scr:'cust',mode:'item',cur:0,first:0,sub:null,pg:null,ed:false,ask:''})}};
+const model=m=>{if(m==s.mod)return;s.mod=m;s.ed=false;s.ask='';if(s.pg&&!has(s.pg)&&!s.pg.sub)place(s.menu,null);else if(s.pg){s.cur=Math.min(s.cur,0);s.first=0;s.mode='page'}};
+const run=a=>{if(a.startsWith('m:'))model(a.slice(2));else if(a.startsWith('sw:')){const[,n,v]=a.split(':');if(n in st){st[n]=v;s.d=n=='DISPLAY'?'mono':'vf'}}else ACT[a]?.();show()};
+const go=(id,n)=>{const p=byId(id);if(!p)return;if(p.m)model(p.m);else{const i=p.items.find(x=>x.n==n);if(i?.m)model(i.m)}
+ /* an item that is hidden now: say so and open the page */
+ place(p.menu,p);s.top=true;const L=rows(),k=n?L.findIndex(x=>x.n==n):-1;if(n){if(k>=0){s.mode='item';s.cur=k}else{const i=p.items.find(x=>x.n==n);if(i)s.new=n+' is hidden now. '+why(i)}}show()};
+const why=i=>({SD:'It appears when REC FORMAT is IMX or DVCAM.',IMX:'It appears when REC FORMAT is IMX.',SCAN:'It appears when SYSTEM LINE is 720 and SYSTEM FREQUENCY is 59.9P.',NTSC:'It appears in the NTSC areas.',DELAY:'It appears when LETTER BOX or FOCUS MAG is at ENABLE.',PRELIGHT:'It appears with A.INT, and with M.INT when TRIGGER INTERVAL is not M.'})[i.c]||`It appears when ${i.c.replace('=',' is at ').replaceAll('|',' or ')}.`;
+$('up').onclick=()=>turn(-1);$('dn').onclick=()=>turn(1);$('push').onclick=push;$('cp').onclick=cancel;$('esc').onclick=escape;
+$('set').innerHTML=Object.entries(OPT).map(([n,o])=>`<div class="sw"><span>${{ND:'FILTER, ND',CC:'FILTER, CC'}[n]||n}</span><div>${o.map(x=>`<button data-s="${n}" data-v="${x}">${x}</button>`).join('')}</div></div>`).join('');
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.a)run(d.a);else if(d.m){model(d.m);show()}else if(d.s){st[d.s]=d.v;show()}};
+cv.onclick=e=>{if(s.d!='menu')return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1096,row=Math.round(((e.clientY-r.top)/r.height*616-36)/42.2);if(s.ed)return push();
+ if(row<=0){if(s.scr=='top')return;if(x>820&&(s.top||s.pg?.sub)){s.mode='item';s.cur=-2;return push()}if(x<220&&!s.pg?.sub){s.mode='item';s.cur=-1;return push()}return}
+ const i=s.first+row-2,L=rows();if(row<2||!L[i]||L[i].sp||s.sub)return;s.mode='item';s.cur=i;push()};
+document.onkeydown=e=>{if(e.target.tagName=='BUTTON'&&e.key=='Enter')return;const k={ArrowUp:()=>turn(-1),ArrowLeft:()=>turn(-1),ArrowDown:()=>turn(1),ArrowRight:()=>turn(1),Enter:push,Escape:escape}[e.key];if(k){e.preventDefault();k()}};
+addEventListener('message',e=>{if(e.source!=parent)return;const m=e.data?.guide;if(!m)return;if(m.act)return run(m.act);if(m.go){if(m.go.startsWith('act:'))return run(m.go.slice(4));const k=m.go.indexOf('|');go(k<0?m.go:m.go.slice(0,k),k<0?'':m.go.slice(k+1))}});
+setInterval(()=>{if(s.d=='menu'&&(s.ed||s.mode=='page')){s.flash=!s.flash;draw()}else if(!s.flash){s.flash=true;draw()}},450);
+document.fonts?.ready.then(()=>show(1));addEventListener('resize',()=>show(1));show();
+if(location.hash=='#test')window.T={s,st,turn,push,cancel,escape,run,go,ACT,rows,model,ALL};
+}
+</script></body></html>

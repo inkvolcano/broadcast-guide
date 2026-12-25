@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["USB Capture Utility V3 user manual (PDF)", "https://www.magewell.com/files/documents/User_Manual/USB-Capture-Utility-V3-user-manual_en_US.pdf", ""]], "items": [
+{"id": "f1", "n": "Several devices of the same model can't be told apart", "p": [32], "do": [["They all show the model name", "On the Advanced tab, set Device name to Serial number or your own name, and click Save to Device. Then connect the device again. In Windows, remove it first in the Device Manager."]], "k": "same name two capture usb"},
+{"id": "f2", "n": "A firmware update fails, or you can't capture during it", "p": [8], "do": [["", "Do not use the device or the computer during the update. Capture works again when it is finished."]], "k": "upgrade"}]});

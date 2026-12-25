@@ -1,0 +1,38 @@
+// AJA HD10 Mini-Converters, 3D models. Places are read in AJA's straight-on product photos: x in 1/5.478 mm from the left end, y in 1/5.7 mm from the upper long edge. The box itself is in aja-shared/mini.js.
+const HD10_BUILD=id=>k=>{const t=(s,cx,y,w,h=2,it)=>[s,(cx-w/2)/5.478,(cx+w/2)/5.478,y/5.7,h,it],A=(x,y,r)=>[x/5.478,y/5.7,r],
+ HD='HD-SDI',HS='HD/SD-SDI',two=(a,b,cx,y,w=50,w2=45)=>[t(a,cx,y,w),t(b,cx,y+16,w2)],tv=(cx,y)=>t('HDTV',cx,y,142,4.8,1),nm=(cx,y,...L)=>L.map(([s,w],i)=>t(s,cx,y+i*18,w,2.1)),pw=(s,cx,y,w=62,w1=56)=>[t('POWER',cx,y,w1),t(s,cx,y+15.5,w)],
+ // left end: three BNC, light, power
+ L3=(ids,z,lz,pz)=>[...ids.map((d,i)=>['bnc',d,z[i],11.8]),['lens','lock',lz,19.2,'l'],['pwr','power',pz,11.8]],R4=(ids,z)=>ids.map((d,i)=>['bnc',d,z[i],11.8]),io=[13.1,31.3,48],r4=[13.1,31.3,49.6,66.7];
+ // lines between the component labels of the two down-converters
+ const CM=(y,d,x=[511,534.5,557.5])=>[[y+15,y+85],[y+118,y+186]].flatMap(([a,b])=>x.map(q=>[q,(a+b)/2,.9,b-a]));
+ const D={
+ a:{T:[...two(HD,'OUT 1',67,65),...two(HD,'OUT 2',67,155),t('LOCK',66,210,33,1.7),...two(HD,'OUT 3',67,250),...pw('5 VDC ONLY',71,342,85),tv(322,112),t('Component',461,147,84),t('Inputs',461,162,45),t('R/Pr',585,70,33),t('G/Y',583,159,29),t('B/Pb',586,249,35),t('SYNC',588,338,40),t('HD10A',321,281,58,2.1),t('HD ANALOG to SH-SDI CONVERTER',321,299,293,2.1)],
+  A:[A(99,70,-1),A(99,159,-1),A(99,248,-1),A(511,70,-1),A(511,159,-1),A(511,248,-1),A(511,338,-1)],ln:[[150,159.5,1.6,180],[141,70,16,1.6],[141,159,16,1.6],[141,249,16,1.6],[562,159.5,1.6,180],[554,70,16,1.6],[554,159,16,1.6],[554,249,16,1.6],[555,338,14,1.6]],
+  l:L3(['out1','out2','out3'],[12.9,28.9,45.2],36.3,61.8),r:R4(['r','g','b','sync'],[14.5,30.8,47.4,63.9])},
+ ap:{T:[t('SDI OUT 1',106,70,62),t('SDI OUT 2',106,172,62),t('LOCK',49,222,28,1.7),t('SDI OUT 3',106,274,62),t('POWER',61,364,54),t('5-20 VDC',61,380,56,1.7),t('R/Pr',546,67,27),t('G/Y',546,169,23),t('B/Pb',546,270,30),t('SYNC',546,372,34),t('HD10A-PLUS',317,300,186,3.8),t('HD/SD ANALOG TO DIGITAL',317,325,199,2.1),t('CONVERTER',317,345,88,2.1)],
+  A:[A(29,71,-1),A(29,173,-1),A(29,279,-1),A(573,67,-1),A(575,168,-1),A(575,269,-1),A(577,372,-1)],l:L3(['out1','out2','out3'],[13.2,31.3,47.8],39.9,64.1),r:R4(['r','g','b','sync'],[13.5,31.5,49.4,66.1])},
+ av:{T:[...two(HS,'OUT 1',112,70,77),...two(HS,'OUT 2',112,165,77),t('LOCK',51,220,33,1.7),...two(HS,'OUT 3',112,267,77),...pw('5-18VDC',64,356),tv(321,119),t('A/V INPUT',527,219,79),...nm(316,300,['HD10AVA',82],['DUAL RATE HD/SD',153],['AUDIO/VIDEO A/D CONVERTER',267])],
+  A:[A(32,75,-1),A(32,172,-1),A(32,275,-1),A(579,219,-1)],l:L3(['out1','out2','out3'],[12.7,30.8,47.4],38.1,64.5),r:[['db','av',40,12.7]]},
+ cea:{T:[...two(HS,'INPUT',110,69,77),...two(HS,'OUT 1',110,164,77),t('LOCK',48,219,33,1.7),...two(HS,'OUT 2',110,266,77),...pw('5-18VDC',61,356),tv(319,119),t('A/V OUTPUT',521,219,93),...nm(314,299,['HD10CEA',79],['DUAL RATE HD/SD',153],['AUDIO/VIDEO D/A CONVERTER',266])],
+  A:[A(30,75,1),A(30,172,-1),A(30,274,-1),A(578,218,1)],l:L3(['in','out1','out2'],[12.7,30.8,47.4],38.1,64.5),r:[['db','av',40,12.7]]},
+ am:{T:[...two(HS,'INPUT',112,72,77),...two(HS,'OUT 1',112,171,77),t('LOCK',52,216,33,1.7),...two(HS,'OUT 2',112,261,77),...pw('5-18VDC',64,346),tv(317,119),t('AES I/O',533,215,57),...nm(317,298,['HD10AM',74],['DUAL RATE HD/SD',153],['8 CH AES EMBEDDER/DISEMBEDDER',299])],
+  A:[A(33,78,-1),A(33,171,-1),A(33,268,-1),A(578,215,1)],l:L3(['in','out1','out2'],io,38.3,64.9),r:[['db','au',40,12.7]]},
+ ama:{T:[...two(HS,'INPUT',110,61,77),...two(HS,'OUT 1',110,157,77),t('LOCK',49,211,33,1.7),...two(HS,'OUT 2',110,258,77),...pw('5-18VDC',62,347),tv(320,111),t('AUDIO I/O',526,210,79),t('HD10AMA  DUAL RATE HD/SD',315,297,253,2.1),t('4 CH BALANCED AUDIO EMBEDDER/DISEMBEDDER',315,315,425,2.1)],
+  A:[A(30,67,1),A(30,164,-1),A(30,265,-1),A(579,210,1)],l:L3(['in','out1','out2'],[12.8,31,47.6],38.4,64.2),r:[['db','au',40,12.7]]},
+ c2:{T:[...two(HS,'INPUT',108,63,77),...two(HS,'OUT 1',108,158,77),t('LOCK',47,213,33,1.7),...two(HS,'OUT 2',108,260,77),...pw('5-18V',60,349,42),tv(318,113),t('VIDEO',536,205,47),t('OUTPUT',536,221,58),...nm(312,292,['HD10C2',67],['DUAL RATE HD/SD',154],['DIGITAL TO ANALOG CONVERTER',283])],
+  A:[A(29,69,1),A(29,166,-1),A(29,267,-1),A(577,212,1)],l:L3(['in','out1','out2'],io,38.7,64.9),r:[['w3','vid',38,12.7]]},
+ da:{T:[...two(HD,'INPUT',103,63),...two(HD,'OUT 5',103,158),t('LOCK',52,212,33,1.7),t('GRN = SD',104,209,50,1.4),t('ORG = HD',104,220,52,1.4),...two(HD,'OUT 6',103,259),...pw('5-18V',83,347,42),tv(325,113),...two(HD,'OUT-1',541,59),...two(HD,'OUT-2',541,155),...two(HD,'OUT-3',541,251),...two(HD,'OUT-4',541,349),...nm(319,291,['HD10DA',71],['DUAL RATE HD/SD',156],['1X6 RECLOCKING DISTRIBUTION AMP',324])],
+  A:[A(34,69,1),A(34,165,-1),A(34,266,-1),A(579,66,1),A(579,162,1),A(577,258,1),A(574,356,1)],l:L3(['in','out5','out6'],io,38.5,64.9),r:R4(['out1','out2','out3','out4'],r4)},
+ m3:{T:[...two(HD,'INPUT',92,63),...two(HD,'OUT 1',92,164),t('LOCK',50,227,34,1.7),...two(HD,'OUT 2',92,273),...pw('5-18V',76,367,44),tv(326,116),t('SDI',527,65,25),t('OUTPUT',527,81,61),t('COMPOSITE',467,172,90),t('Y',534,172,8),t('G',557,172,11),t('Y',510,275,8),t('Pb',534,275,18),t('B',557,275,9),t('C',510,375,9),t('Pr',534,375,15),t('R',557,375,9),...nm(320,307,['HD10MD3',89],['HD TO SD DIGITAL',160],['DOWNCONVERTER',167])],
+  A:[A(25,69,1),A(25,173,-1),A(25,281,-1),A(581,66,1),A(580,170,1),A(580,272,1),A(577,377,1)],ln:CM(173),l:L3(['in','out1','out2'],io,38.7,64.9),r:R4(['sd','g','b','r'],r4)},
+ m4:{T:[t('HD-SDI IN',114,62,70),t('LOCK',47,110,42),t('HD-SDI OUT',122,163,87),t('USB',42,267,31),t('POWER',54,367,56),t('5-20 VDC',54,382,56,1.7),t('SDI OUT',533,62,60),t('CMPST',491,163,52),t('Y',536,163,9),t('G',559,163,11),t('Y',512,266,9),t('Pb',536,266,18),t('B',559,266,10),t('C',512,369,10),t('Pr',536,369,15),t('R',559,369,10),t('HD10MD4',326,317,179,4.6),t('HD TO SD DIGITAL',326,347,172,2.1),t('DOWNCONVERTER',326,371,181,2.1)],
+  A:[A(28,62,1),A(28,163,-1),A(579,62,1),A(579,163,1),A(579,266,1),A(579,369,1)],ln:CM(164,0,[513,537,560]),l:[['bnc','in',12.9,11.8],['lens','lock',21.9,19.2,'l'],['bnc','out1',31.3,11.8],['usbx','usb',47.2,14.8],['pwr','power',64.9,11.8]],r:R4(['sd','g','b','r'],[12.9,31.2,49.5,66.7])}}[id];
+ const Z=AJAParts(k,.075),TT=k.T,wrap=g=>{const o=new TT.Group;g.rotation.z=-Math.PI/2;o.add(g);return o};
+ const KK={db:()=>wrap(Z.dsub(25,38.4,23.52)),w3:()=>{const g=Z.dsub(0,38.4,23.52),{put,cy,rg,HOLE,GOLD}=Z;for(let r=0;r<2;r++)for(let c=0;c<5;c++)put(g,cy(.5,.06,HOLE),-7.6+c*2.77,1.42-r*2.84,3.45);for(const x of [-13,8.2,14.2]){put(g,rg(2.6,2.1,.3,GOLD),x,0,3.4);put(g,cy(2.1,.06,HOLE),x,0,3.41);put(g,cy(.6,.5,GOLD),x,0,3.4)}return wrap(g)}};
+ const M=AJAMini(k,{kind:'fold',W:116.84,D:78.74,H:25.4,ar:1,endc:'#8d7a45',S:[3.2,113.7,id=='cea'?3.7:4.9,id=='cea'?77:69.9],K:KK,T:D.T,A:D.A,l:D.l,r:D.r}),{P,put,rb,F,X,Y,INK}=M;
+ for(const [x,y,w,h] of D.ln||[])put(F,rb(w/5.478,h/5.7,.04,.02,P.ink(INK),0),X(x/5.478),Y(y/5.7),.19);
+ const U=HD10[id],N=(U.sw||[]).length;let kn=[];
+ if(N){// switches: place measured in the inside photo of the HD10MD3 (its manual, p. 8). Label right of them, with the words of the label in the manual
+  const y=5.3+(8-N)*1.27,R=U.sw.map(s=>[s.l,s.u,s.r]),d=M.dips(U.sw.map((_,i)=>i+1),-3.2,y,'#4f86ad');kn=d.kn;
+  M.label(R,/ap|m4/.test(id)?'':'MODEL '+U.t.toUpperCase(),-3.2,y,{dark:/ap|m4/.test(id),plate:id=='ap',foot:id=='av'?['','USA','Tel 530-274-2048','www.aja.com']:[]})}
+ M.follow((st,u)=>(st.dip||[]).forEach((x,i)=>{if(kn[i])kn[i].position.x=u(x?.4:-1.6)}));return M.root};

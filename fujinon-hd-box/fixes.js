@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["XA55x9.5BESM-S35 Operation Manual (PDF)", "https://asset.fujifilm.com/global/files/2026-04/d35a9b2baf756a14e6bfa75d3639fca9/xa55x95besm.pdf", "Japanese and English side by side: PDF pages 7 to 36. Drawing: 71"]], "items": [
+{"id": "f1", "n": "The picture goes out of focus when you zoom", "p": [20], "do": [["The back focus (flange focal length) does not match the camera", "Adjust it, always when you put the lens on a camera for the first time."]], "k": "soft blurry"}]});

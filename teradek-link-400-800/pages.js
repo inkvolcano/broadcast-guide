@@ -1,0 +1,2 @@
+/* The articles of Teradek's online manual that this guide uses. */
+const PAGE = { qs: ['Link 400/800 Quick Start Guide', '2077447-link-400-800-quick-start-guide'], spec: ['Link 400/800 Technical Specifications', '2077449-link-400-800-technical-specifications'], net: ['Network', '2085533-network'], sys: ['System Settings', '2085531-system-settings'], mnt: ['Maintenance', '2085532-maintenance'] }, PAGE_URL = k => 'https://guide.teradek.com/a/' + PAGE[k][1];

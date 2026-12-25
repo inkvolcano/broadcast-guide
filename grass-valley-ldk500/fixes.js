@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LDK 500 Digital Camera System User's Guide", "https://archive.org/details/manualzilla-id-6909671", "document 3922 496 30081 v2, read from the copy on archive.org"]], "items": [
+{"id": "f1", "n": "The camera switches off and the BREAKER button has popped out", "u": ["Maker's page on this", "https://archive.org/details/manualzilla-id-6909671"], "do": [["Too much current runs in the camera or adapter", "Look for the fault first, then press the button to switch the power on again."]], "k": "circuit breaker fuse dead"}]});

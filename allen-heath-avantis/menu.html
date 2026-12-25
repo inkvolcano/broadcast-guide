@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avantis screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="look.js"></script><script src="screens.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(AVSCR, { start: 'bank', w: 1650, h: 928 }), min: 620, page: p => 'https://media.musson.com/mti/docs/a/v/avantis-firmware-reference-guide-v1.20.pdf#page=' + p, libPage: 61,
+  groups: { bank: 'Bank', proc: 'Processing', route: 'Routing', io: 'I/O', gang: 'Ganging', meters: 'Meters', fx: 'FX', scenes: 'Scenes', setup: 'Setup', util: 'Utility' },
+  keys: [['turn-1', 'Touch & Turn: left'], ['turn1', 'Touch & Turn: right']], lib: {}, slots: { 0: 'fxfront' }, bar: AVSCR.$bar
+});
+</script></body></html>

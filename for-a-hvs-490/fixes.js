@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HVS-490 operation manual (PDF)", "https://centroaudiovisual.uspceu.com/manuales/HVS490_492OU_WOU_ROU-E-E4R1_MCS.pdf", "4th edition, revision 1, 7 May 2018"]], "items": [
+{"id": "f1", "n": "The panel cannot control the switcher", "p": [205], "do": [["There is no power", "Check the cord and the power switches."], ["The cable between the main unit and the panel is loose", "Check it."], ["The menu shows DISCONNECTED", "Check the IP addresses of both. No address may be used twice."], ["LOCK flashes", "Hold LOCK to unlock the panel."]], "k": "no response, network"},
+{"id": "f2", "n": "The picture is not normal", "p": [205], "do": [["The system video format is wrong", "Set the right format in System Mode."]], "k": "format, distorted"},
+{"id": "f3", "n": "The ALARM light is red", "p": [205], "do": [["A fan may have stopped", "Look at the alarm status in the STATUS menu."]], "k": "fan, LED"},
+{"id": "f4", "n": "The touchscreen reacts very slowly", "p": [205], "do": [["The protective film is still on the screen", "Take it off."]], "k": "touch panel"}]});

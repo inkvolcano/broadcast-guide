@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["SIP-ISDN Dual ISDN Audio Codec, Dual IP Audio Codec, Hardware/Software Manual", "https://products.rtsintercoms.com/download/100538", "LIT000441000 Rev A, October 2009"]], "items": [
+{"id": "f1", "n": "The echo canceller does not work", "p": [83], "do": [["Callers are switched to the hybrid by a call-in center, and the setting does not fit", "Turn on the echo canceller permanently."], ["The echo is longer than 32 ms. That can't be filtered", ""]], "k": "echo"},
+{"id": "f2", "n": "A system alarm keeps coming back", "p": [59], "do": [["", "Take the unit off the power and turn it on again. If the alarm returns, there is probably a hardware defect."]], "k": "red led system monitor"},
+{"id": "f3", "n": "Overheated", "msg": 1, "p": [60], "do": [["The system is hotter than 57 °C", "Turn it off or cool the room."]], "k": "temperature alarm"},
+{"id": "f4", "n": "AES3 Framing", "msg": 1, "p": [60], "do": [["The digital audio output is chosen, but there is no digital signal at AUDIO1/AES/LEFT IN", "Connect it."]], "k": "alarm audio"},
+{"id": "f5", "n": "FLASH EPROM or MAIN EEPROM", "msg": 1, "p": [59], "do": [["The memory can't be reached. Settings can't be saved or read", ""]], "k": "alarm"},
+{"id": "f6", "n": "There is no connection to the other system, but the ISDN line works", "p": [36], "do": [["The line needs its number", "Enter an MSN and try again."]], "k": "call fails isdn"},
+{"id": "f7", "n": "A call from behind a phone exchange fails", "p": [35], "do": [["The number is dialed too fast after the prefix", "Enter the external prefix number in its own field."]], "k": "dial outside line pbx"}]});

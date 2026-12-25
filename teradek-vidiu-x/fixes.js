@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["VidiU X Reference Guide (PDF)", "https://d1xl95ab8ijfds.cloudfront.net/Public/VidiuX/Docs/Teradek_VidiU_X_Reference_Guide_v1_0521.pdf", "version 1, May 2021"]], "items": [
+{"id": "f1", "n": "The firewall or router blocks the stream", "p": [18], "do": [["The ports for RTMP are closed", "Allow the RTMP ports in the firewall; Teradek lists them on its support page."]], "k": "rtmp no stream"},
+{"id": "f2", "n": "The stream stutters while you use Ethernet", "p": [18], "do": [["A bad Wi-Fi connection can disturb it", "Switch the Wi-Fi client mode off in the network settings."]], "k": "chopping lag"},
+{"id": "f3", "n": "YouTube says that the bitrate is too low", "p": [18], "do": [["The adaptive bitrate follows your connection, so it can dip. This is normal", ""]], "k": "message"},
+{"id": "f4", "n": "You pressed Start, but the stream is not live", "p": [18], "do": [["Some platforms, such as YouTube events and Facebook Pages, need an extra step", "Go live on the page of the platform too."]], "k": "publish"}]});

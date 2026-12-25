@@ -1,0 +1,55 @@
+/* Viewfinder display and system menu of the LDK 100. p = PDF page. 32 = display, 39 = auto white, 43 to 46 = menus. */
+const LDK100M=[
+{n:'Viewfinder display',p:32,what:'The lamps around the picture and the marks inside it.',items:[
+{n:'Gain lamps',at:'-, +, ++',go:'gain',p:32,what:'- , + or ++ lights for that gain. + and ++ together mean +++. At 0 dB none of them lights.'},
+{n:'REC',at:'REC',go:'rec',p:32,what:'Lights when the camera is on air.'},
+{n:'TAPE',at:'TAPE',go:'tape',p:32,what:'Lights when the studio ISO signal is received.'},
+{n:'BATT',at:'BATT',go:'batt',p:32,what:'Lights if the supply voltage is less than 11 V.'},
+{n:'ND/RE',at:'ND/RE',go:'nd',p:32,what:'Lights when an ND filter or the range extender of the lens is selected.'},
+{n:'White balance lamps',at:'3.2 to AW2',go:'wb',p:32,what:'Shows the chosen color temperature or memory. None lights with AWC.'},
+{n:'Non-standard lamp',at:'!',go:'non',p:32,what:'Lights when the exposure time is not nominal, or when black stretch or extended iris is on.'},
+{n:'Zoom indication',go:'zoom',p:32,what:'Shows how far the lens is zoomed in or out. It shows 50 if the lens does not support this.'},
+{n:'Iris indication',go:'iris',p:32,what:'Shows the iris opening, when you turn this on in the VF menu.'},
+{n:'Zebra pattern',go:'zebra',p:32,what:'Diagonal lines over parts of the picture that are above a set level. You set the level and contrast in the VF menu.'},
+{n:'Safe area marker',go:'safe',p:32,what:'Marks 80% of the whole viewfinder picture, the least that a TV set shows.'},
+{n:'Center marker',go:'cross',p:32,what:'A cross at the center of the picture.'},
+{n:'Cadre marker',go:'cadre',p:32,what:'Dotted lines for the limits of a 4:3 picture in the 16:9 mode, or the other way round. Only on cameras that can switch format.'},
+{n:'Message box',go:'msg',p:32,what:'Shows information for a short time. You set how long with Info time in the VF menu.'}]},
+{n:'Auto white',p:39,what:'Three messages follow each other while the camera measures.',items:[
+{n:'AWHITE: window',go:'aw1',p:39,what:'Appears after the first press of the White Balance switch. Aim so that the white surface is between the two small boxes.'},
+{n:'AWHITE: running',go:'aw2',p:39,what:'Appears after the second press, while the camera measures.'},
+{n:'AWHITE OK: 3700K',go:'aw3',p:39,what:'The measurement is done. The manual shows 3700K as an example; the camera shows the measured temperature.'}]},
+{n:'Main menu',p:43,what:'Which items you see depends on the user level. At level 3 you see all of them.',items:[
+{n:'Menu off',go:'m-Menu off',opts:'exec',p:43,what:'Leaves the menu.'},
+{n:'VF',go:'m-VF',p:44,what:'How things look in the viewfinder. The manual names these items in its text: zebra level and contrast, iris indication, Info time, and how long the menu stays on the screen.'},
+{n:'Lens',go:'m-Lens',p:44,what:'Settings of the lens. The manual has a picture of this menu.'},
+{n:'Video',go:'m-Video',p:44,what:'Functions for the picture quality, such as the electronic color filter for the auto white positions (page 5-5).'},
+{n:'Install',go:'m-Install',p:46,what:'The general set-up of the camera. Here you set the dB values of the gain steps, disable the camera, and choose the 16:9 or 4:3 aspect ratio.'},
+{n:'Files',go:'m-Files',p:46,what:'Stores and recalls scene files and operator files.'},
+{n:'Security',go:'m-Security',p:45,what:'For the owner: user levels, run hours, PIN code and the standard files. You need the owner card or the PIN code.'},
+{n:'Diagnostics',go:'m-Diagnostics',p:44,what:'Information on the status of the camera.'},
+{n:'Service',go:'m-Service',p:44,what:'Adjustments for service engineers.'}]},
+{n:'Lens menu',p:43,what:'The items and values from the picture on page 6-3.',items:[
+{n:'Lens type',go:'l-Lens type',opts:'Std in the picture',p:36,what:'The lens type: standard or wide angle.'},
+{n:'Auto Iris',go:'l-Auto Iris',opts:'On in the picture',p:43,what:'Turns the automatic iris on or off.'},
+{n:'Peak/Average',go:'l-Peak/Average',opts:'65 in the picture',p:43,what:'A value from 00 to 99. The manual does not explain it.'},
+{n:'Auto iris setp.',go:'l-Auto iris setp.',opts:'35 in the picture',p:43,what:'A value from 00 to 99. The manual does not explain it.'},
+{n:'Mom. iris setp.',go:'l-Mom. iris setp.',opts:'50 in the picture',p:43,what:'A value from 00 to 99. "Mom." stands for momentary (page A-2). The manual does not explain it.'},
+{n:'Extended Iris',go:'l-Extended Iris',p:43,what:'Opens another menu, which the manual does not show. Extended iris itself is explained at the Ext. Iris button.'}]},
+{n:'Files (list)',p:46,what:'The names of the files, as the manual gives them.',items:[
+{n:'Scene files in the camera',opts:'SCAM1, SCAM2, SCAM3, SCAM4',p:46,what:'Four files with settings for the picture.'},
+{n:'Scene files on the smart card',opts:'SCARD1, SCARD2, SCARD3, SCARD4',p:46,what:'Four more files with settings for the picture.'},
+{n:'Operator file in the camera',opts:'OCAM1',p:46,what:'A file with the set-up of the camera: viewfinder, lens and installation.'},
+{n:'Operator files on the smart card',opts:'OCARD1, OCARD2',p:46,what:'Two more files with the set-up of the camera.'},
+{n:'STANDARD',p:46,what:'A fixed scene file and a fixed operator file. The owner chooses the factory or the customer version in the Security menu.'},
+{n:'NOK',p:46,what:'If this message appears, the old values are restored.'}]},
+{n:'Smart-Touch (list)',p:37,what:'An optional software module with 14 ready files. Hold Std. File for two seconds to see the list.',items:[
+{n:'Lighting',opts:'Night, Fluorescent, Extreme contrast',p:37,what:'Files for difficult light: more detail in very dark scenes, less green under fluorescent light, and more detail in highlights and shadows.'},
+{n:'Creative',opts:'Sports warm colour, Sports interview, HI film, HI film + skin, LO film, LO film + skin, Sepia',p:37,what:'Files for a look, such as warm team colors, film-like contrast or a sepia tone.'},
+{n:'Matching',opts:'LDK 9x + LDK 10, DVW xxx, HL xxx',p:37,what:'Files to match the camera to older Philips cameras, Sony camcorders or Ikegami camcorders.'}]},
+{n:'User levels (list)',p:45,what:'The owner sets the level in the Security menu.',items:[
+{n:'user0',p:45,what:'Locks most of the controls, so that nobody can change a camera that has been set up.'},
+{n:'user1',p:36,what:'The recommended lowest level for normal use.'},
+{n:'user2',p:45,what:'A level between 1 and 3. The manual gives no list of its functions.'},
+{n:'user3',p:36,what:'Full control.'},
+{n:'PIN code',opts:'0000 from the factory',p:45,what:'Opens the Security menu without the owner card. The manual advises to change it.'}]}];

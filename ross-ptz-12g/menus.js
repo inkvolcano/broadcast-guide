@@ -1,0 +1,186 @@
+/* Ross PTZ-12G and PTZ-NDI: settings. Used by the setting list (device.js) and the practice copy (menu.html).
+   I(name, value, what, page, more). value: [..] choice, 'sw' On/Off, 'box' tick box, 'radio', {r:[min,max],u} number, 'text', 'info', 'act'.
+   d = value marked as default in the manual's table (bold italic). pic = value that the manual's picture of the page shows.
+   on = condition that makes the setting available: [text, item, values...]. m = only on these models (g = PTZ-12G, n = PTZ-NDI). */
+const PTZM=(()=>{
+const I=(n,v,what,p,o={})=>({n,v,what,p,...o}),SPD6=['1/10000','1/5000','1/3000','1/2500','1/2000','1/1500','1/1000','1/725','1/500','1/350','1/250','1/180','1/120','1/100','1/90','1/60','1/30','1/15','1/8','1/4','1/2','1/1'],
+ SPD5=['1/10000','1/5000','1/3000','1/2500','1/1750','1/1250','1/1000','1/600','1/425','1/300','1/215','1/150','1/120','1/100','1/75','1/50','1/25','1/12','1/6','1/3','1/2','1/1'],
+ IR=['F1.6','F2','F2.2','F2.7','F3.2','F3.8','F4.5','F5.4','F6.3','F7.8','F9','F11','F13','F16','F18','Close'],GN=Array.from({length:16},(_,i)=>i*3+' dB'),
+ OUT=['3840x2160/59.94p','3840x2160/50p','3840x2160/29.97p','3840x2160/25p','1080p/59.94','1080i/59.94','1080p/50','1080i/50','1080p/29.97','1080p/25','720p/59.94','720p/50'],
+ WB=['Auto','Indoor','Outdoor','One Push WB','ATW','Manual','Sodium Lamp','3000 K','4300 K','5000 K','6500 K','8000 K'],
+ RATE=['5 deg/sec','25 deg/sec','50 deg/sec','80 deg/sec','120 deg/sec','160 deg/sec','200 deg/sec','300 deg/sec'],X=Array.from({length:12},(_,i)=>'x'+(i+1)),N=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i)),
+ hx='On a PTZ-NDI only with NDI off.',sp='The list for 50 and 25 Hz formats has other steps: '+SPD5.join(', ')+'.',AC=p=>I('Apply and Cancel','act','Apply saves the changes. Cancel drops them.',p),AE={on:['Audio Enable must be ticked, as the picture shows','Audio Enable','On']};
+const osd=(n,p,what,items)=>({n:'On-screen: '+n,o:n,p,what,items}),web=(n,id,p,what,items)=>({n:'Web: '+n,id,p,what,items});
+return [
+osd('Exposure',[27,30],'How bright the picture is: exposure mode, shutter, iris and gain.',[
+ I('Mode',['Full Auto','Shutter Pri','Iris Pri','Manual'],'Who sets the exposure: the camera, you, or both. With a priority mode you set one value and the camera does the rest.',27,{d:'Full Auto',k:'auto exposure ae'}),
+ I('Exposure Comp.','sw','Turns exposure compensation on. The manual calls it the AE level.',27,{d:'Off',k:'brighter darker'}),
+ I('Exposure Comp. Level',{r:[-5,5]},'How much compensation is used.',27,{d:'0',on:['Exposure Comp. must be On','Exposure Comp.','On'],k:'brighter darker'}),
+ I('Spot Light','sw','Measures the light in one chosen part of the picture.',27,{d:'Off',k:'spot metering'}),
+ I('Spot Light Position','info','Moves the spot with the four arrow buttons. The manual gives X 0 to 6 and Y 0 to 4.',27,{on:['Spot Light must be On','Spot Light','On'],k:'metering area'}),
+ I('Shutter Pri',SPD6,'Shutter speed in shutter priority. '+sp,[27,28],{d:'1/60',on:['Mode must be Shutter Pri','Mode','Shutter Pri'],k:'shutter speed'}),
+ I('Iris Pri',IR,'Iris in iris priority.',28,{d:'F3.2',on:['Mode must be Iris Pri','Mode','Iris Pri'],k:'aperture'}),
+ I('Manual Gain',GN,'Gain that you set yourself. A lower number is less gain.',28,{d:'0 dB',on:['Mode must be Manual','Mode','Manual'],k:'noise iso lower gain'}),
+ I('Manual Speed',SPD6,'Shutter speed that you set yourself. '+sp,29,{d:'1/60',on:['Mode must be Manual','Mode','Manual'],k:'shutter'}),
+ I('Manual Iris',IR.filter(x=>!/F1[1368]/.test(x)),'Iris that you set yourself.',[29,30],{d:'F3.2',on:['Mode must be Manual','Mode','Manual'],k:'aperture'}),
+ I('Gain Limit',GN.slice(3),'The most gain that the camera may use by itself. The manual marks no default.',30,{on:['Mode must be Full Auto, Shutter Pri or Iris Pri','Mode','Full Auto','Shutter Pri','Iris Pri'],k:'maximum gain noise agc'}),
+ I('Iris Limit',['F3.2','F3.8','F4.5','F5.4','F6.3','F7.8','F9','F11'],'Limit for the iris when the camera sets it.',30,{d:'F3.2',on:['Mode must be Full Auto or Shutter Pri','Mode','Full Auto','Shutter Pri']}),
+ I('WDR',['Off','1','2','3'],'Wide Dynamic Range, for scenes with very bright and very dark parts.',30,{d:'Off',k:'contrast shadows wide dynamic range'})]),
+osd('White Balance',[30,31],'The colour of white.',[
+ I('Mode',WB,'Picks how white is set. The presets from 3000 K to 8000 K are fixed colour temperatures.',[30,31],{d:'Auto',spec:'Auto 4000 to 7000 K, Indoor 3200 K, Outdoor 5800 K, One Push WB and ATW 1700 to 10,000 K, Sodium Lamp 2800 K',k:'color temperature'}),
+ I('One-Push Trigger','act','Sets the white balance once, right now. Press the Home-Enter button.',31,{on:['Mode must be One Push WB','Mode','One Push WB'],k:'white card'}),
+ I('Manual Red',{r:[0,128]},'Amount of red.',31,{on:['Mode must be Manual','Mode','Manual']}),
+ I('Manual Blue',{r:[0,128]},'Amount of blue.',31,{on:['Mode must be Manual','Mode','Manual']})]),
+osd('Picture',31,'Look of the picture: sharpness, noise reduction and colour.',[
+ I('Picture Effect',['Off','Neg','B & W'],'Negative or black and white picture. The manual marks no default.',31,{k:'black and white'}),
+ I('Sharpness',{r:[0,14]},'Sharpness of the image.',31,{k:'detail'}),
+ I('2D NR',['Off','1','2','3'],'Digital noise reduction, 2D.',31,{d:'1',k:'noise grain'}),
+ I('3D NR',['Off','1','2','3'],'Digital noise reduction, 3D.',31,{d:'2',k:'noise grain'}),
+ I('Image Mode',['Default','Custom'],'Custom lets you set brightness, hue, saturation and gamma yourself.',31,{d:'Default',k:'colour look'}),
+ I('Image Mode Load','act','Reads the values of an image mode and puts them in Custom. Press the Home-Enter button.',31,{on:['Image Mode must be Custom','Image Mode','Custom']}),
+ ...[['Brightness',15,'Brightness of the image.'],['Hue',15,'Shifts the colours.'],['Saturation',15,'Strength of the colours.'],['Gamma',3,'Gamma level.']].map(([n,m,w])=>I(n,{r:[0,m]},w,31,{on:['Image Mode must be Custom','Image Mode','Custom'],k:n=='Saturation'?'color':''}))]),
+osd('Pan Tilt Zoom',[31,32],'Limits, direction and speed of the movements.',[
+ I('Pan/Tilt Limit','sw','Uses the four limits below.',31,{d:'Off',k:'stop range'}),
+ ...[['Pan Right Limit',0,170,'170','right'],['Pan Left Limit',-170,0,'-170','left'],['Tilt Up Limit',0,90,'90','up'],['Tilt Down Limit',-30,0,'-30','down']].map(([n,a,b,d,w])=>I(n,{r:[a,b]},'How far the camera may turn '+w+', in degrees.',32,{d,on:['Pan/Tilt Limit must be On','Pan/Tilt Limit','On']})),
+ I('Pan Flip','sw','Turns the pan direction around.',32,{d:'Off',k:'reverse upside down ceiling'}),
+ I('Tilt Flip','sw','Turns the tilt direction around.',32,{d:'Off',k:'reverse upside down ceiling'}),
+ I('Preset Speed',RATE,'How fast the camera moves to a preset.',32,{d:'160 deg/sec',k:'recall slower faster'}),
+ I('PTZ Speed Comp','sw','Changes the speed of pan and tilt with the zoom position.',32,{d:'Off',warn:'The text says slower when zoom is near and faster when it is far.',k:'compensation'}),
+ I('D-Zoom Limit',X,'How far the digital zoom goes on.',32,{d:'x1',warn:'There is no digital zoom at 2160p 59.94 or 50.',k:'digital zoom'}),
+ I('PTZ Motion Sync','info','Matches the speed of pan, tilt and zoom, for a smoother move between presets. The table gives no values. The web page shows On.',32,{k:'smooth'})]),
+osd('Dig-Effect',32,'Mirrored or upside-down picture.',[
+ I('Mirror',['Off','Mirror','Flip','Mirror + Flip'],'Mirror swaps left and right. Flip swaps top and bottom.',32,{d:'Off',k:'upside down ceiling rotate image'})]),
+osd('Auto Focus',[32,33],'How automatic focus behaves.',[
+ I('AF Sensitivity',['Low','Middle','High'],'High makes automatic focus react faster.',32,{d:'Middle',k:'hunting'}),
+ I('AF Frame',['Center Area','Full Area','Auto'],'Part of the picture used for focus: the centre or the full screen.',32,{d:'Auto'}),
+ I('PTZ Assist','sw','Focuses once when you move the camera, and not again when the scene changes.',32,{d:'Off',warn:'Only when Auto Focus is off.'}),
+ I('Smart AF','sw','Finds a face and focuses on it.',33,{d:'Off',warn:'The video stops for a moment when you change this.',k:'face people'}),
+ I('Zoom Tracking','sw','On: automatic focus holds the focus while you zoom. Off: the camera corrects focus with a stored curve.',33,{d:'Off',warn:'The video stops for a moment when you change this.'}),
+ I('One Push Focus','sw','Focuses once with the frame and sensitivity set above. Then automatic focus goes off.',33,{d:'Off'})]),
+osd('Ethernet',33,'Network address of the camera.',[
+ I('DHCP','sw','On: the network gives the camera an address.',33,{d:'On',k:'ip'}),
+ I('IP Address','text','Address of the camera.',33,{d:'192.168.100.100',on:['DHCP must be Off','DHCP','Off'],k:'network'}),
+ I('Subnet Mask','text','Subnet mask of the camera.',33,{d:'255.255.255.0',on:['DHCP must be Off','DHCP','Off'],k:'network'}),
+ I('Gateway','text','Gateway of the camera.',33,{d:'192.168.100.254',on:['DHCP must be Off','DHCP','Off'],k:'network'})]),
+osd('Audio',33,'Sound from the AUDIO IN jack.',[
+ I('Audio In',['Line In','Mic In'],'Kind of source on the jack.',33,{d:'Line In',k:'microphone'}),
+ I('Audio Enable','sw','Turns the sound on.',33,{d:'Off',k:'no sound microphone'}),
+ I('Audio Volume',{r:[0,10]},'Volume of the sound.',33,{k:'level louder'}),
+ I('Audio Delay','sw','Turns the audio delay on, for sound that does not match the picture. '+hx,33,{d:'Off',k:'lip sync'}),
+ I('Audio Delay Time (ms)',{r:[-500,-1],u:' ms'},'Length of the delay. '+hx,33,{on:['Audio Delay must be On','Audio Delay','On'],k:'lip sync'}),
+ I('Encode Type',['AAC','G.711'],'Type of sound compression in the stream. '+hx,33,{d:'AAC'}),
+ I('Encode Sample Rate',['48 kHz (AAC)','44.1 kHz (AAC)','16 kHz (AAC)','16 kHz (G.711)','8 kHz (G.711)'],'Sample rate of the sound. '+hx,33,{d:'48 kHz (AAC)',warn:'SDI only gives sound at 48 kHz.'})]),
+osd('System',[34,35],'Remote control, tally, serial control and video format.',[
+ I('Prompt','sw','Shows messages on the screen.',34,{d:'Off'}),
+ I('IR Receive','sw','Off: the camera ignores the remote control.',34,{d:'On',warn:'To get it back, disconnect the power for 20 seconds, or turn it on through DashBoard.',k:'infrared remote does not work'}),
+ I('Tally Lamp','sw','Allows the tally light. When off, tally commands do nothing.',34,{d:'On',k:'red light'}),
+ I('Tally CMMD Mode',['Normal','Link'],'How the camera handles tally commands. Use Normal with DashBoard.',34,{d:'Normal',k:'command'}),
+ I('Language',['English','Chinese'],'Language of the menu.',34,{d:'English'}),
+ I('Initial Position',['Last MEM','1st Preset'],'Where the camera points after power on: the last position, or preset 0.',34,{d:'Last MEM',k:'startup start position'}),
+ I('Control Device',['Encoder','Controller'],'For control devices that are not made by Ross.',34,{d:'Controller'}),
+ I('Motionless Preset','sw','Freezes the picture while the camera moves to a preset.',34,{d:'Off',k:'freeze'}),
+ I('Control Port',['RS-232','RS-422'],'Which serial connector is used.',34,{d:'RS-232'}),
+ I('Protocol',['VISCA','PELCO D'],'Control language.',35,{d:'VISCA',warn:'DashBoard needs VISCA.',k:'pelco'}),
+ I('Baud Rate',['9600','38400'],'Speed of the serial control. VISCA normally uses 9600.',35,{d:'9600'}),
+ I('VISCA Address',{r:[0,7]},'Address of the camera on a serial line.',35,{d:'0',on:['Protocol must be VISCA','Protocol','VISCA']}),
+ I('PELCO D Address',{r:[1,255]},'Address of the camera for Pelco D.',35,{d:'1',on:['Protocol must be PELCO D','Protocol','PELCO D']}),
+ I('Output Mode',OUT,'Video format of the outputs. It overrides the OUTPUT SWITCH on the rear. Turning that switch changes this setting again.',35,{d:'3840x2160/59.94p',warn:'On a PTZ-NDI with HDMI or SDI at 1080i, the NDI|HX2 output is 1080p.',k:'resolution 4k 1080p'}),
+ I('Factory Reset','sw','On: picture settings go back to the factory values and the camera restarts. Network settings, presets, user names and passwords stay.',35,{d:'Off',k:'defaults'})]),
+osd('Status',35,'Shows the current settings.',[I('Status','info','Displays the current setting status.',35,{k:'info'})]),
+
+web('Login','login',[37,40],'The camera has its own web pages. Type the address of the camera in a browser.',[
+ I('User Name','text','Name of the user. The first name is admin.',40,{d:'admin'}),
+ I('Password','text','The first password is 9999. At the first login you have to change it.',40,{d:'9999',k:'forgot'}),
+ I('Language',['English','Traditional Chinese','Simplified Chinese'],'Language of the web pages.',40,{pic:'English'}),
+ I('Remember Password','box','Keeps the name and password in the browser.',40,{pic:'Off'}),
+ I('Login','act','Opens the web pages.',40)]),
+web('Live View','live',[40,41],'Move the camera, use presets and watch the picture.',[
+ I('Pan / Tilt','act','Eight arrows move the camera. The manual does not describe the round arrow in the middle.',41,{k:'move turn'}),
+ I('Preset','text','Type or tap a preset number. The camera holds 256 presets, 0 to 255.',[26,41],{k:'memory shot'}),
+ I('Save','act','Saves the current position under the preset number.',41,{k:'store preset'}),
+ I('Load','act','Goes to the preset number.',41,{k:'recall preset'}),
+ I('Clear','act','Deletes the preset with this number.',41,{k:'delete preset'}),
+ I('Zoom','act','Zooms the lens in and out.',41),
+ I('Preview window','info','Live picture from the camera.',41,{warn:'No picture here on a PTZ-NDI with NDI on. Use NDI Studio Monitor on a computer then.'}),
+ I('Power','act','Turns the camera on or puts it in standby.',41,{k:'off standby'}),
+ I('Full screen','act','Makes the picture fill the screen.',41,{warn:'Not on a PTZ-NDI with NDI on.'}),
+ I('Logout','act','Leaves the web pages.',38)]),
+web('Add / Edit Users','users',[41,42],'Who may log in. Only an administrator can manage users.',[
+ I('User Name','text','Name of the new user.',41,{warn:'Letters and numbers only.'}),I('Password','text','Password of the new user.',41,{warn:'Letters and numbers only.'}),I('Confirm Password','text','The same password again.',41),
+ I('Admin','radio','May change settings and manage users.',41,{g:'au'}),I('Operator','radio','May change settings.',41,{g:'au',pic:'On'}),I('Viewer','radio','May watch the live video.',41,{g:'au'}),
+ I('OK and Cancel','act','OK adds the user.',41),I('Edit','act','Changes the password and the rights of a user.',[42,70],{k:'change password'}),I('Delete','act','Removes a user. The picture has no such button for the user admin.',42)]),
+web('Configuration','config',[42,43],'Format of the outputs and text over the picture.',[
+ I('Resolution',OUT,'Video format.',42,{pic:'1080p/59.94',warn:'The camera restarts. Refresh the browser after that.',k:'4k format'}),
+ I('Output Source',['HDMI+Streaming','HDMI+UVC','HDMI+NDI'],'What runs next to HDMI. A PTZ-NDI with NDI on offers HDMI+NDI instead of HDMI+Streaming.',42,{pic:'HDMI+Streaming',warn:'HDMI+UVC sends the picture to the USB port and works up to 2160p/29.97.',k:'usb webcam uvc'}),
+ I('HDMI Format',['YUV422','YUV420','RGB'],'Colour format on HDMI. YUV420 is only for the 4K formats.',43,{pic:'YUV422'}),
+ I('Overlay, Top Left',['Off','Date And Time','Text'],'Text at the top left of the picture.',43,{pic:'Date And Time',k:'clock text'}),I('Overlay, Top Right',['Off','Date And Time','Text'],'Text at the top right. With Text, a box opens for your own words.',43,{pic:'Text',k:'clock text'}),AC(43)]),
+web('Video','video',[44,46],'Name of the camera, NDI and the three streams.',[
+ I('Camera ID','text','Name of the camera.',44,{pic:'Camera2',warn:'1 to 12 letters or numbers, no spaces or symbols.',k:'rename'}),I('Location','text','Place of the camera, such as a meeting room.',44,{pic:'Default',warn:'1 to 12 letters or numbers, no spaces or symbols.'}),
+ I('NDI|HX',['Off','On'],'Turns NDI|HX2 on. The streams then stop.',45,{pic:'Off',m:['n'],k:'ndi network video'}),
+ I('Group Name','text','NDI group. Public lets everyone on the network open the stream. Make the same name in NDI Access Manager to keep it to a group.',45,{pic:'Public',m:['n'],on:['NDI|HX must be On','NDI|HX','On']}),
+ I('Stream 1','act','Main stream, H.265, 4K, 1080p or 720p. Address: rtsp://camera_IP:8554/hevc.',[45,46,63],{warn:'The stream tabs need Output Source HDMI+Streaming. '+hx,k:'rtsp vlc'}),
+ I('Stream 2','act','Second stream, H.264, 1080p or 720p. Address: rtsp://camera_IP:8557/h264.',[45,46,63],{k:'rtsp vlc'}),
+ I('Stream 3','act','Third stream, H.264, 640x360. Address: rtsp://camera_IP:8556/h264.',[45,46,63],{k:'rtsp vlc'}),
+ I('Enable Stream','box','Turns this stream on.',45,{pic:'On'}),I('Codec','info','H.265 for stream 1, H.264 for streams 2 and 3.',46),I('Stream resolution','info','Size of the picture in this stream.',46),I('Frame Rate','info','Follows the resolution.',46),
+ I('Bit Rate','text','In kbps. Streams 1 and 2: 2,000 to 20,000. Stream 3: 512 to 5,000.',46,{pic:'15000',dv:'Factory default 7,000 for streams 1 and 2, 1,000 for stream 3',k:'quality bandwidth'}),
+ I('Rate Control',['CBR','VBR'],'Fixed or variable bit rate.',46,{pic:'CBR'}),I('IP Ratio','info','Follows the resolution.',46),
+ I('UVC tab','act','Shown with Output Source HDMI+UVC. H.264 at 2160p 29.97 and 25, H.264 or MJPEG at 1080p and lower.',45,{k:'usb webcam'}),AC(45)]),
+web('Camera, Exposure','c-exp',47,'The Camera page also has a zoom slider at the top.',[
+ I('Zoom ratio','act','Zooms in or out.',47),I('Mode',['Automatic','Shutter Priority','Aperture Priority','Manual'],'Exposure mode.',47,{pic:'Manual'}),
+ I('Exposure Comp. Level',{r:[-5,5],p:27},'Exposure compensation.',47,{pic:'0',on:['It is grey in the picture, where Mode is Manual','Mode','Automatic','Shutter Priority','Aperture Priority'],k:'brighter darker'}),
+ I('Gain',GN,'Gain in manual mode. A lower number is less gain.',47,{pic:'18 dB',on:['Mode must be Manual','Mode','Manual'],k:'noise lower gain'}),
+ I('Iris',IR,'Size of the iris.',47,{pic:'F4.5',on:['Mode must be Manual or Aperture Priority','Mode','Manual','Aperture Priority'],k:'aperture'}),
+ I('WDR',['Off','1','2','3'],'Wide Dynamic Range, for very bright and very dark parts in one picture.',[30,47],{pic:'Off'}),
+ I('Shutter Speed',SPD6,'Shutter speed.',47,{pic:'1/30',on:['Mode must be Manual or Shutter Priority','Mode','Manual','Shutter Priority']}),AC(47)]),
+web('Camera, White Balance','c-wb',48,'',[
+ I('Mode',WB,'White balance mode.',48,{pic:'Auto',k:'color temperature'}),I('One Push Trigger','act','Sets the white balance once.',48,{on:['Mode must be One Push WB','Mode','One Push WB'],k:'white balance card'}),
+ I('Manual Red',{r:[0,128],p:31},'Amount of red.',48,{pic:'64',on:['Mode must be Manual','Mode','Manual']}),I('Manual Blue',{r:[0,128],p:31},'Amount of blue.',48,{pic:'127',on:['Mode must be Manual','Mode','Manual']}),AC(48)]),
+web('Camera, Focus','c-focus',49,'',[
+ I('Mode',['Auto','Manual'],'Automatic or manual focus.',49,{pic:'Manual',k:'autofocus'}),I('Focus Range','text','Position of the focus. The manual gives no limits.',49,{pic:'1273',on:['Mode must be Manual','Mode','Manual'],k:'focus by hand'}),
+ I('AF Sensitivity',['Low','Middle','High'],'How fast automatic focus reacts.',[32,49],{pic:'Middle',on:['It is grey in the picture, where Mode is Manual','Mode','Auto']}),I('AF Frame',['Full Frame'],'Part of the picture used for focus. The picture only shows Full Frame. The on-screen menu lists Center Area, Full Area and Auto.',[32,49],{pic:'Full Frame',on:['It is grey in the picture, where Mode is Manual','Mode','Auto']}),
+ I('Zoom Tracking',['Off','On'],'On: focus holds while you zoom. Off: the camera uses a stored curve.',49,{pic:'On',warn:'The video stops for a moment when you change this.'}),
+ I('PTZ Assist',['Off','On'],'Focuses once after a move, in manual focus.',49,{pic:'Off'}),I('Smart AF',['Off','On'],'Focuses mainly on a face.',49,{pic:'Off',on:['It is grey in the picture, where Mode is Manual','Mode','Auto'],warn:'The video stops for a moment when you change this.',k:'people'}),
+ I('One Push AF','act','Focuses once.',[33,49]),AC(49)]),
+web('Camera, Mirror','c-mirror',49,'',[I('Mirror',['Off','Mirror','Flip','Mirror + Flip'],'Mirrors or flips the picture, for a camera that hangs upside down.',49,{pic:'Off',k:'ceiling upside down'}),AC(49)]),
+web('Camera, Pan Tilt Zoom','c-ptz',50,'',[
+ I('Pan/Tilt Limit',['Off','On'],'Uses the limits for pan and tilt.',50,{pic:'On'}),
+ ...[['Pan Right Limit',0,170,'170','to the right'],['Pan Left Limit',-170,0,'-170','to the left'],['Tilt Up Limit',0,90,'90','upwards'],['Tilt Down Limit',-30,0,'-30','downwards']].map(([n,a,b,d,w])=>I(n,{r:[a,b]},'Limit '+w+', in degrees.',50,{pic:d,on:['Pan/Tilt Limit must be On','Pan/Tilt Limit','On']})),
+ I('Pan Flip',['Off','On'],'Reverses the pan direction. This page says that it reverses the picture sideways.',[32,50],{pic:'Off'}),I('Tilt Flip',['Off','On'],'Reverses the tilt direction. This page says that it reverses the picture vertically.',[32,50],{pic:'Off'}),
+ I('Preset Speed',RATE,'Highest speed of a preset recall.',50,{pic:'160 deg/sec'}),I('PTZ Speed Comp',['Off','On'],'Changes the speed of pan and tilt with the zoom position.',50,{pic:'Off'}),
+ I('Initial Position',['Last MEM','1st Preset'],'Position after power on. The first preset is number 0.',50,{pic:'Last MEM'}),I('Motionless Preset',['Off','On'],'Freezes the picture during a preset recall.',50,{pic:'Off'}),
+ I('D-Zoom Limit',X,'Largest digital zoom. It also changes the range of the zoom sliders.',50,{pic:'x1'}),I('PTZ Motion Sync',['Off','On'],'Pan, tilt and zoom arrive at the same moment.',50,{pic:'On'}),AC(50)]),
+web('Camera, Tally Lamp','c-tally',51,'',[I('Tally Lamp',['Enable','Disable'],'Allows the tally light. When disabled, VISCA commands cannot turn it on.',51,{pic:'Disable',k:'red light'}),I('Tally CMMD Mode',['Normal','Link'],'Use Normal with DashBoard.',51,{pic:'Normal'}),AC(51)]),
+web('Picture','picture',[51,52],'Colour, noise reduction and sharpness.',[
+ I('Picture Effect',['Off','Neg','Black and White'],'Negative or black and white picture.',51,{pic:'Off'}),I('2D NR',['Off','1','2','3'],'Noise reduction, 2D.',51,{pic:'1'}),I('3D NR',['Off','1','2','3'],'Noise reduction, 3D.',51,{pic:'1'}),
+ I('Image Mode',['Default','Custom'],'Custom unlocks gamma, brightness, hue and saturation.',52,{pic:'Default'}),I('Image Mode Load',['Default'],'Default puts the picture settings back to the factory values.',52,{pic:'Default',on:['It is grey in the picture, where Image Mode is Default','Image Mode','Custom']}),
+ ...[['Gamma',3,'3'],['Brightness',15,'7'],['Hue',15,'7'],['Saturation',15,'7']].map(([n,m,v])=>I(n,N(0,m),n+' of the image.',[31,52],{pic:v,on:['Image Mode must be Custom','Image Mode','Custom'],...(n=='Hue'?{warn:'The table calls this line Contrast. The picture and the on-screen menu say Hue.'}:{})})),
+ I('Sharpness',N(0,14),'Sharpness of the image.',[31,52],{pic:'7'})]),
+web('Audio','audio',[52,53],'Sound from the AUDIO IN jack.',[
+ I('Audio Enable','box','Turns the sound on.',52,{pic:'Off',k:'no sound microphone'}),I('Audio In Type',['Line In','MIC In'],'Kind of source.',52,{pic:'Line In',...AE,k:'microphone'}),I('Audio Volume',{r:[0,10],p:33},'Volume.',52,{pic:'6',...AE,k:'level louder'}),
+ I('Audio Delay',['Off','On'],'Turns the delay on. '+hx,52,{pic:'Off',...AE,k:'lip sync'}),I('Audio Delay Time(-)',{r:[1,500]},'Delay in milliseconds, 1 to 500. '+hx,52,{pic:'1',on:['Audio Delay must be On','Audio Delay','On'],k:'lip sync'}),
+ I('Encode Type',['AAC','G.711'],'Sound compression in the stream. '+hx,52,{pic:'AAC',...AE}),I('Encode Sample Rate',['48 KHz','44.1 KHz','16 KHz','8 KHz'],'Sample rate. '+hx+' 48, 44.1 and 16 KHz go with AAC, 16 and 8 KHz with G.711.',53,{pic:'48 KHz',...AE}),AC(52)]),
+web('Network','network',[54,56],'Address of the camera, time server and web ports.',[
+ I('DHCP',['Off','On'],'On: the network gives the address. You can only type addresses with DHCP off.',54,{pic:'Off'}),...[['IPv4 Address','Address of the camera.'],['IPv4 Netmask','Range of addresses in the same network.'],['Gateway','Gateway of the camera.'],['DNS','Address of the DNS server.']].map(([n,w])=>I(n,'text',w,54,{on:['DHCP must be Off','DHCP','Off'],k:'ip network'})),
+ I('IPv6 Address','info','Grey in the picture. The manual does not explain it.',54),I('IPv6 Netmask','info','Grey in the picture. The manual does not explain it.',54),I('MAC Address','info','Fixed hardware address of the network port.',54),
+ I('SNTP','act','Tab with the address of the time server.',56),I('SNTP Server','text','Address of the time server.',56,{pic:'pool.ntp.org',k:'clock'}),I('Port Setting','act','Tab with the ports of the web pages.',56),I('HTTP Port','text','Port for the web pages.',56,{pic:'80',dv:'Default 80',on:['DHCP must be Off','DHCP','Off']}),I('HTTPS Port','text','Port for the secure web pages.',56,{pic:'81',dv:'Default 81',on:['DHCP must be Off','DHCP','Off']}),AC(54)]),
+web('Network, streaming','net-stream',[54,55],'The boxes RTMP / RTMPS, RTSP, MPEG-TS and SRT on the Network page. '+hx,[
+ I('Publish to Server','box','RTMP and RTMPS: sends the picture to a service such as YouTube.',55,{pic:'Off',warn:'Turn the sound on first. YouTube needs it.',k:'rtmp youtube facebook live'}),I('RTMP URL','text','Address that the service gives you.',55,{k:'rtmp'}),I('Stream Key','text','Key that the service gives you.',55,{k:'rtmp'}),I('RTMP password','box','Only when the service asks for an account and password.',55,{pic:'Off',k:'rtmp'}),I('RTMP Account','text','Account name.',55,{on:['Require Password Authentication must be ticked','RTMP password','On']}),I('RTMP Password box','text','Password.',55,{on:['Require Password Authentication must be ticked','RTMP password','On']}),
+ I('Enable Multicast','box','RTSP: advised when more than four people watch at the same time.',55,{pic:'Off',warn:'On a PTZ-NDI with NDI on, two more boxes appear: IP Setting and Netmask.',k:'rtsp'}),I('RTSP password','box','RTSP: viewers need a user name and password. The manual does not explain it further.',54,{pic:'Off',k:'rtsp'}),
+ I('Enable MPEG-TS','box','Sends an MPEG-TS stream.',55,{pic:'Off'}),I('MPEG-TS Stream Source',['Stream 1','Stream 2'],'Which stream is sent.',55,{pic:'Stream 2'}),I('MPEG-TS IP','text','Address that gets the stream.',55),I('MPEG-TS Port','text','1025 to 9999.',55,{pic:'0',warn:'Do not use 8554, 8556, 8557, 8080, 80, 81, 9090 or 23.'}),
+ I('Enable SRT Streaming','box','Starts the SRT stream, also after a restart.',55,{pic:'Off',k:'srt'}),I('SRT Stream Source','info','Which stream is sent. The picture shows Stream 2.',54),I('Connection Mode',['Caller','Listener'],'Caller makes the connection. Listener waits for it.',55,{pic:'Caller',k:'srt'}),I('SRT URL','text','Address of the other side.',55),I('SRT Port','text','1025 to 9999.',55,{pic:'0',warn:'Do not use 8554, 8556, 8557, 8080, 9090 or 1935.'}),I('Stream ID','text','Name of the SRT stream.',55),
+ I('Latency','text','Delay from 20 to 8000.',55,{pic:'120',dv:'Default 120',warn:'The page shows ms, the text says microseconds.',k:'srt delay'}),I('Encryption','info','The picture shows None. The manual does not explain it.',54),I('Passphrase','info','Grey in the picture. The manual does not explain it.',54)]),
+web('Network, Tracking Data Output','net-track',[54,56],'Box on the Network page. Position data for virtual studios, in the FreeD protocol, type D1.',[
+ I('Enable','box','Sends the position of the camera. Answer Yes to the message.',56,{pic:'Off',warn:'It gives the camera a lot of work. The timing can suffer with streaming and VISCA control at the same time.',k:'freed vr ar virtual set'}),I('Serial Output','radio','Sends it over the serial port.',56,{g:'fd'}),I('IP Output','radio','Sends it to the address and port below.',56,{g:'fd',pic:'On'}),I('Destination IP','text','Address that gets the data.',56,{pic:'0.0.0.0'}),I('Port','text','Port that gets the data.',56,{pic:'0'})]),
+web('Date / Time','date',57,'',[I('Time in Camera','info','Date and time of the camera now.',57),I('Set Manually','radio','You set the date and the 24-hour time.',57,{g:'dt',pic:'On'}),I('Synchronize with Computer Time','radio','Takes the time of your computer.',57,{g:'dt'}),I('Synchronize with SNTP Server','radio','Takes the time from the server that you set on the Network page.',57,{g:'dt',k:'ntp clock'}),I('Time Zone','info','Zone for the time from the server.',57),I('Automatically Adjust for Daylight Saving Time','info','Tick box in the picture. The manual does not explain it.',57,{k:'summer time'}),AC(57)]),
+web('Maintenance, FW Upgrade','m-fw',[57,67,68],'Installs new firmware. Users and presets stay.',[
+ I('Choose File','act','Pick the .bin file of your model: VCBD for the PTZ-12G, VCBE for the PTZ-NDI.',[57,67],{k:'update software'}),I('Upgrade','act','Starts the update. It takes about 2 minutes.',67,{warn:'Do not remove the power during the update.'}),
+ I('Firmware upgrade failed!!','info','Shows when you picked the file of the other model. Refresh the page and pick the right file.',68)]),
+web('Maintenance, Error Log','m-log',58,'',[I('Error Log','info','Shows a code when the camera had an error.',58),I('Clear','act','Empties the log.',58)]),
+web('Maintenance, Security','m-sec',59,'',[I('802.1x','box','Login of the camera on a protected network.',59,{pic:'On',warn:'The network router must support 802.1x.',k:'certificate'}),I('EAP and certificate boxes','info','Identity, password, method, import and certificate details. The manual does not explain them one by one.',59)]),
+web('Maintenance, System Service','m-serv',60,'',[
+ I('Reset','act','Factory reset, after you click Yes. Only for an administrator. Presets stay. Network goes back to DHCP, picture settings to the factory values, the tracking data off, and the only user is admin with password 9999.',60,{k:'defaults factory'}),
+ I('Load and Save','act','Saves the settings of the web pages to a file, or loads them. You can also load them in another camera.',60,{k:'backup copy settings'}),
+ I('Control Port',['RS-232','RS-422'],'Serial connector in use.',60,{pic:'RS-232'}),...[['Protocol','Control language. DashBoard needs VISCA.','visca pelco'],['Baud Rate','Speed of the serial control.',''],['VISCA Address','Address for serial control with VISCA.',''],['Pelco D Address','Address for Pelco D.','']].map(([n,w,k])=>I(n,'act',w+' The manual does not picture this tab.',60,{k})),I('Apply','act','Saves the serial setting.',60)]),
+web('Maintenance, Reboot','m-boot',61,'',[I('Reboot','act','Restarts the camera now.',61),I('Disable','radio','No automatic restart.',61,{g:'rb',pic:'On'}),I('Daily Reboot','radio','Restarts every day at a set time. Set the clock from an SNTP server first.',61,{g:'rb'}),I('Timed Reboot','radio','Restarts after the time that you set.',61,{g:'rb'}),AC(61)]),
+web('About','about',62,'Details of this camera.',[['Camera ID','Name of the camera.'],['Firmware Version','Installed firmware version.'],['Detail Information','List of the parts of the firmware.'],['Serial Number','Serial number of the camera.'],['Uptime','How long the camera has been on.']].map(([n,w])=>I(n,'info',w,62)))
+]})();

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudioLive Series III screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="screens.js"></script><script src="screens2.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(PSSCR, { start: 'home' }), page: p => 'https://shop.ccisolutions.com/StoreFront/jsp/pdf/studioLive_seriesIII_ownersManual.pdf#page=' + (p + 5),
+  groups: { ch: 'One channel (Fat Channel)', mix: 'Mixes and groups', fx: 'Effects', rec: 'Recorder and tape', scn: 'Projects and scenes', mon: 'Monitoring and graphic EQ', sys: 'Home and system' },
+  keys: [['home', 'Home', 'sys'], ['fxrack', 'FX', 'fx'], ['ucnet', 'UCNET'], ['dca', 'DCA Groups', 'mix'], ['projects', 'Scenes', 'scn'], ['channel', 'Input', 'ch'], ['gate', 'Gate'], ['compstd', 'Comp'], ['eqstd', 'EQ'], ['auxs', 'Aux Sends'], ['userenc', 'User'], ['geq', 'GEQ', 'mon'], ['tape', 'Tape: Edit', 'rec'], ['live', 'Live Recording: Edit'], ['solo', 'Solo: Edit'], ['mon', 'Monitors: Edit'], ['turn-1', 'Encoder: left'], ['turn1', 'Encoder: right']],
+  lib: {}, slots: {}, bar: {}, noPic: 'The manual has no picture of this screen, so it is not drawn here.'
+});
+</script></body></html>

@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Micro Fly User Manual (PDF)", "https://pid.skaarhoj.com/Manuals/SKAARHOJ_manual-MICRO-FLY-V2.pdf", "17 November 2026"]], "items": [
+{"id": "f1", "n": "SKAARHOJ Discovery does not list the unit, or shows no green dot", "p": [16], "do": [["Its IP address probably does not fit your network", "Connect it with a Micro USB cable, select it under On USB and give it a new address."]], "k": "offline not found network"},
+{"id": "f2", "n": "You changed a setting, but nothing happens", "p": [23], "do": [["Some changes need a restart", "Click the orange button (Save and Reboot, or Reboot to Apply)."]], "k": "not saved"},
+{"id": "f3", "n": "Firmware/device mismatch", "msg": 1, "p": [23], "do": [["The unit runs firmware for another product", "Turn on Expert in the Settings tab of SKAARHOJ Discovery, choose the firmware of your product and click Upload Firmware."]], "k": "wrong update"},
+{"id": "f4", "n": "Device settings are corrupted", "msg": 1, "p": [24], "do": [["The stored settings are damaged", "Click Factory Reset Now."]], "k": "error message"},
+{"id": "f5", "n": "Nothing helps and you want to start again", "p": [24], "do": [["", "Do a factory reset: Network > Advanced > Configuration on the web page keeps the network settings. The command _resetAll in the Serial Monitor erases everything."]], "k": "reset defaults"}]});

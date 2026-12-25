@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rail practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.two{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}
+label{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px;min-height:36px}label output{text-align:end;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#86d3d1;min-height:28px}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b button{min-height:42px;min-width:46px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.b button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+.b output{align-self:center;min-width:3.5em;text-align:center;font-variant-numeric:tabular-nums}
+#say{margin:0;padding:11px 14px;min-height:4.6em;background:#1f2324;border-radius:4px;font-size:15px}#say b{font-weight:600}
+.n{margin:0;font-size:14px;color:#aab1b3}
+@media(max-width:560px){main{padding:12px}label{grid-template-columns:7.5em minmax(0,1fr) 4.6em}.row{grid-template-columns:1fr;gap:5px}}
+
+.tk{position:relative;height:74px;background:#1f2324;border-radius:4px;overflow:hidden}.tk i{position:absolute}.tk .r{left:0;right:0;top:44px;height:8px;background:#9aa3a5}.tk .e{top:28px;width:8px;height:24px;background:#5a6265}.tk .c{top:14px;height:28px;background:#86d3d1;border-radius:3px}.tk .d{top:54px;width:0;height:0;border:6px solid transparent;border-bottom:10px solid #f3a24a}.tk .l{top:8px;bottom:8px;width:2px;background:#f3e24a}
+</style></head><body><main><p id="say" aria-live="polite"></p><div class="tk" id="tk" aria-hidden="true"></div><div class="two"><section class="rows" id="a"></section><section class="rows" id="b"></section></div><p class="n" id="note"></p></main>
+<script>
+/* Practice panel for the MRMC Dual Rail System: carriage on the rail, cables, home position, soft limits, moving by motor or by hand. Hand-written; steps from PDF p. 10 to 16, speeds and payload from p. 17. */
+{const $=q=>document.querySelector(q),two=new URLSearchParams(location.search).get('m')=='b',L=two?1775:775,V=250,AC=200;
+const X={pos:0,off:0,loose:0,pw:0,dm:-520},S={stop:1,mhc:0,home:0,lim:0,kg:12};let msg='The rail stands ready. Check that both end stops are on and the tensioner is tight.',v=0,dir=0,tm=null,goal=null,lo=-L,hi=L;
+const seg=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,v])=>`<button data-a="${k}:${v}">${t}</button>`).join('')}</div></div>`;
+$('#a').innerHTML=`<h2>Get ready</h2><label>Head and camera<input type="range" id="kg" min="0" max="50" step="0.5"><output id="okg"></output></label>`+seg('Right end stop','stop',[['Off',0],['On',1]])+seg('Motor tensioner','loose',[['Tight',0],['Loose',1]])+seg('24 V power','pw',[['Out',0],['In',1]])+seg('Controller','mhc',[['Off',0],['Running',1]])+seg('Datum magnet','dm',[['Left',-520],['Middle',0],['Right',520]]);
+$('#b').innerHTML=`<h2>Move the carriage</h2>`+seg('Home','home',[['Go to the magnet',1]])+seg('With the motor','run',[['◀',-1],['Stop',0],['▶',1]])+seg('Soft limits','lim',[['Off',0],['On',1]])+seg('Motor gear','off',[['On the rack',0],['Pulled away',1]])+`<label>By hand<input type="range" id="hp" min="${-L}" max="${L}" step="5"><output id="op"></output></label>`;
+$('#note').textContent='The order, the top speed of 25 cm per second, the acceleration and the payload come from the manual. This panel, the places of the magnet and the soft limits are ours.';
+const pc=x=>50+x/(L+225)*50;
+const show=()=>{$('#say').textContent=msg;$('#kg').value=S.kg;$('#okg').textContent=S.kg.toFixed(1)+' kg';$('#hp').value=X.pos;$('#op').textContent=S.home?Math.round(X.pos-X.dm)/10+' cm':'no zero';
+ $('#tk').innerHTML=`<i class="r"></i><i class="e" style="left:${pc(-L-120)}%"></i>${S.stop?`<i class="e" style="left:${pc(L+112)}%"></i>`:''}<i class="d" style="left:calc(${pc(X.dm)}% - 6px)"></i>${S.lim?`<i class="l" style="left:${pc(lo)}%"></i><i class="l" style="left:${pc(hi)}%"></i>`:''}<i class="c" style="left:${pc(X.pos-95)}%;width:${pc(207)-pc(0)}%"></i>`;
+ for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(k=='run'){b.setAttribute('aria-pressed',String(dir==v));continue}if(k=='home'){b.setAttribute('aria-pressed',String(!!S.home));continue}b.setAttribute('aria-pressed',String((k in X?X[k]:S[k])==v))}parent.postMessage({sim:{state:{x:{...X,stop:S.stop}}}},'*')};
+const halt=()=>{clearInterval(tm);tm=null;v=0;dir=0;goal=null};
+const start=()=>{if(tm)return;let t0=performance.now();tm=setInterval(()=>{const t=performance.now(),dt=Math.min(.1,(t-t0)/1000);t0=t;let want=dir*V;const a=S.lim?lo:-L,b=S.lim?hi:L;
+ const end=goal!==null?goal:dir>0?b:dir<0?a:null;if(end!==null){const d=end-X.pos,m=Math.sqrt(2*AC*Math.abs(d));want=Math.sign(d)*Math.min(V,m)}
+ const dv=want-v;v+=Math.sign(dv)*Math.min(Math.abs(dv),AC*1.6*dt);X.pos+=v*dt;
+ if(end!==null&&Math.abs(end-X.pos)<3){X.pos=end;if(goal!==null){S.home=1;msg='The datum switch found the magnet. This is now the zero point for all positions and limits.'}else msg=S.lim?'The soft limit stopped the carriage.':'The carriage is at the end stop. Set soft limits, so that it stops before that.';halt()}else if(!dir&&goal===null&&Math.abs(v)<4)halt();
+ X.pos=Math.max(-L,Math.min(L,X.pos));show()},40)};
+const can=()=>{if(!S.stop)msg='Put both end stops on first, or the carriage can run off the rail.';else if(X.loose)msg='Tighten the tensioner first: it holds the motor gear against the rack.';else if(X.off)msg='The gear is not on the rack, so the motor can’t move the carriage.';else if(!X.pw)msg='Connect the power first.';else if(!S.mhc)msg='Start the controller first, such as a PC with MHC or Flair.';else if(S.kg>45)msg='This is too heavy.';else return 1;return 0};
+$('#kg').oninput=e=>{S.kg=+e.target.value;msg=S.kg>45?'Too heavy: the specifications allow 45 kg at most.':S.kg>18?'The specifications allow 45 kg, but the first page of the manual says 18 kg. Ask MRMC before you use more than 18 kg.':'This is within both limits in the manual.';show()};
+$('#hp').oninput=e=>{if(!S.stop)msg='Careful: without end stops the carriage can run off the rail.';halt();if(!X.off){msg='Pull the motor gear away from the rack first. Pushing against the motor stresses its gears.'}else{X.pos=+e.target.value;msg='You slide the carriage by hand while the gear is off the rack.'}show()};
+const act=a=>{let [k,n]=a.split(':');n=+n;
+ if(k=='run'){if(!n){dir=0;goal=null;msg='The carriage stops.'}else if(can()){goal=null;dir=n;start();msg='The carriage speeds up to 25 cm per second at most.'+(S.home?'':' It has no home position yet, so soft limits don’t work.')}}
+ else if(k=='home'){if(can()){dir=0;goal=X.dm;start();msg='The carriage looks for the datum magnet.'}}
+ else if(k=='lim'){if(n&&!S.home)msg='Send the carriage home first: the limits are measured from there.';else{S.lim=n;lo=Math.max(-L,-L+150);hi=L-150;if(n)X.pos=Math.max(lo,Math.min(hi,X.pos));msg=n?'The soft limits stop the carriage before the end stops.':'The soft limits are off.'}}
+ else if(k=='stop'){if(!n&&X.pw)msg='Take the power out before you remove an end stop.';else{S.stop=n;msg=n?'The end stop is back. Both must overlap the ends of the bearing rail.':'The right end stop is off, for example to slide the carriage on or off the rail.'}}
+ else if(k=='loose'){halt();X.loose=n;msg=n?'The tensioner is loose. You can now pull the gear away more easily.':X.off?'Put the gear back on the rack.':'The tensioner is tight and holds the gear against the rack.'}
+ else if(k=='off'){halt();if(X.pw&&n)msg='Switch the rail off before you move the carriage by hand.';else{X.off=n;if(n)S.home=0,S.lim=0;msg=n?'You pull the motor gear about ½ cm away from the rack, against its spring. Now slide the carriage by hand.':'The spring pushes the gear back on the rack.'+(X.loose?' Tighten the tensioner again.':'')}}
+ else if(k=='pw'){if(!n)halt();X.pw=n;if(!n)S.home=0,S.lim=0;if(n&&X.off){X.pw=0;msg='First put the gear back on the rack.'}else msg=n?'The power is in, and the light on the motor box is on.':'The power is out.'}
+ else if(k=='mhc'){if(n&&!X.pw)msg='Connect the power first.';else{if(!n)halt();S.mhc=n;msg=n?'The controller is running. Now send the carriage home.':'The controller is off.'}}
+ else if(k=='dm'){halt();X.dm=n;const h=S.home;S.home=0;S.lim=0;msg='The magnet has a new place.'+(h?' Go home again, and change the soft limits in your controller.':'')}
+ show()};
+const go=g=>{msg={start:'Follow the steps from top to bottom.',move:'Move the carriage here.'}[g.split('|')[0]]||msg;show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,go,X,S,show}}
+</script></body></html>

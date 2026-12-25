@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SDR Transmission practice screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#who{display:flex;gap:8px;margin-bottom:12px}#who button{min-height:44px;padding:4px 14px;border-radius:4px;border:1.5px solid #7d8788;background:#1a1c1e;font-weight:600}#who [aria-pressed=true]{color:#fff;border-color:transparent}#who [data-u=tx][aria-pressed=true]{background:#0b6cb8}#who [data-u=rx][aria-pressed=true]{background:#c02f29}
+#s{position:relative;max-width:460px;aspect-ratio:882/378;background:#000;border-radius:14px;overflow:hidden;border:10px solid #0c0d0e;box-sizing:content-box;width:calc(100% - 20px);touch-action:none;user-select:none}
+#s canvas{width:100%;height:100%;display:block}#hot button{position:absolute;background:none;border:0;border-radius:10px}#hot button:hover{background:#ffffff26}#hot button.on{box-shadow:inset 0 0 0 3px #86d3d1}
+#row{position:absolute;inset:0;display:flex;overflow-x:auto;touch-action:pan-x;background:#000;scrollbar-width:thin;scrollbar-color:#777 #000}#row button{flex:0 0 31%;min-width:118px;background:none;border:0;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 17px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;border-radius:10px}#row button:hover{background:#ffffff1c}#row .on{box-shadow:inset 0 0 0 3px #86d3d1}#row svg{width:76px;height:76px;fill:#fff}
+#no{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:4% 8%;background:#000;color:#dfe6e6}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button,.l button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600}.b button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0}#p small{color:#b9c5c5;font-size:14px}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}.l button{text-align:left}#p ul{margin:8px 0;padding-left:20px}[hidden]{display:none!important}
+</style></head><body><div id="w">
+<div id="who" role="group" aria-label="Device"><button data-u="tx">Transmitter (TX)</button><button data-u="rx">Receiver (RX)</button></div>
+<div id="s"><canvas width="882" height="378" role="img" aria-label="Touchscreen"></canvas><div id="hot"></div><div id="row" hidden></div><div id="no" hidden></div></div>
+<div class="b" id="g"><button data-a="home">Home</button><button data-a="down">Swipe down</button><button data-a="up">Swipe up</button><button data-a="right">Swipe right</button></div>
+<div class="b" id="t"><button data-a="btn">Buttons</button><button data-a="app">Ronin app</button></div>
+<div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),all=MENUS.tabs.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x]));
+const NAV={tx:{home:0,down:1,up:2,right:2,btn:6,app:7},rx:{home:3,down:4,up:5,btn:6,app:7}},st={u:'tx',scr:'txhome',tab:0,item:null},pick={};
+const pageOf=s=>s=='btn'?st.u+'home':s,shown=()=>/home$/.test(st.scr)?'home':st.scr,face=()=>{const o={tx:{},rx:{mode:pick['q-mode']}};o[st.u].scr=shown()=='menu'||st.scr=='other'?'home':shown();return o};
+const show=(i,scr)=>{const t=MENUS.tabs[i];st.tab=i;st.item=null;if(i<6)st.u=t.u;st.scr=pageOf(scr||t.scr)};
+function act(a){const N=NAV[st.u];if(a=='tx'||a=='rx'){st.u=a;show(NAV[a].home)}
+ else if(a in N){show(N[a],a=='right'?'wifi':a=='up'&&st.u=='rx'&&pick['q-mode']=='BCST'?'bc':null)}
+ else if(by[a]){const x=by[a],T=MENUS.tabs[x.ti],again=st.item==a;if(x.ti<6)st.u=T.u;st.item=a;st.tab=x.ti;st.scr=pageOf(x.scr||T.scr);if(again&&x.to)go(x.to)}
+ else if(a.startsWith('to:'))go(a.slice(3))}
+const go=s=>{if(s=='ch')show(st.u=='tx'?2:5);else{st.scr=s;st.item=null}};
+function ui(){const x=by[st.item],T=MENUS.tabs[st.tab],menu=st.scr=='menu',drawn=st.scr!='other',n=shown();
+ for(const b of document.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',b.dataset.u==st.u);
+ SDR_UI.draw($('canvas').getContext('2d'),882,378,face()[st.u],st.u=='tx');$('#no').hidden=drawn;$('#no').textContent='The guide describes this in words only. See below.';
+ $('#row').hidden=!menu;if(menu&&$('#row').dataset.u!=st.u){$('#row').dataset.u=st.u;$('#row').innerHTML=T.items.filter(q=>q.i).map(q=>`<button data-a="${q.id}">${esc(q.n)}<svg viewBox="0 0 190 190" aria-hidden="true"><path fill-rule="evenodd" d="${SDR_UI.I[q.i]}"/></svg></button>`).join('')}
+ for(const b of document.querySelectorAll('#row button')){const on=b.dataset.a==st.item;b.classList.toggle('on',on);if(on){const r=$('#row');r.scrollLeft=b.offsetLeft-(r.clientWidth-b.offsetWidth)/2}}
+ $('#hot').innerHTML=!drawn||menu?'':(SDR_UI.hot[n=='home'?st.u+'home':n]||[]).map(([i,l,t,w,h])=>{if(i=='ch-pick'&&st.u=='rx')i='rc-pick';const nm=by[i]?by[i].n:'Swipe up';return `<button data-a="${i}" class="${st.item==i?'on':''}" aria-label="${esc(nm)}" title="${esc(nm)}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></button>`}).join('');
+ const N=NAV[st.u];$('#g [data-a=right]').hidden=st.u=='rx';for(const b of document.querySelectorAll('.b [data-a]')){const a=b.dataset.a;if(a in N)b.setAttribute('aria-pressed',N[a]==st.tab&&(st.tab!=2||(a=='right')==/^wifi/.test(st.scr)))}
+ let h='';if(x)h=`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.</small><p>${esc(x.what)}</p>${x.opts?`<ul>${x.opts.split('. ').map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}${x.v?`<div class="b" role="group" aria-label="${esc(x.n)}">${x.v.map(v=>`<button data-v="${esc(v)}" aria-pressed="${pick[x.id]==v}">${esc(v)}</button>`).join('')}</div>${x.exp&&pick[x.id]?`<p>${esc(x.exp[pick[x.id]])}</p>`:''}<small>${x.def?'Default: '+esc(x.def)+'.':'The manual does not say which one is set at first.'}</small>`:''}${x.to?`<div class="b"><button data-a="to:${x.to}">Go on</button></div>`:''}`;
+ else h=`<h2>${esc(T.n)}</h2><p>${esc(T.what)}</p>`;
+ h+=`<div class="l">${T.items.filter(q=>q.id!=st.item).map(q=>`<button data-a="${q.id}">${esc(q.n)}</button>`).join('')}</div>`;$('#p').innerHTML=h;send()}
+const send=()=>parent.postMessage({sim:{h:$('#w').offsetHeight,state:face()}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sw)return;if(b.dataset.v)pick[st.item]=b.dataset.v;else act(b.dataset.a||b.dataset.u);ui()});
+let s0=null,sw=false;$('#s').addEventListener('pointerdown',e=>{s0=[e.clientX,e.clientY];sw=false});addEventListener('pointercancel',()=>s0=null);addEventListener('pointerup',e=>{if(!s0)return;const x=e.clientX-s0[0],y=e.clientY-s0[1];s0=null;if(Math.max(Math.abs(x),Math.abs(y))<30)return;const d=Math.abs(y)>Math.abs(x)?(y>0?'down':'up'):x>0?'right':'left',n=shown();if(n=='menu'&&(d=='left'||d=='right'))return;sw=true;setTimeout(()=>sw=false,60);if(n=='wifi'&&d=='up'){st.scr='wifi2';st.item=null}else if(n=='wifi2'&&d=='down'){st.scr='wifi';st.item=null}else act(n=='home'&&d in NAV[st.u]?d:'home');ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;act(g.go||g.act);ui()});
+new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>

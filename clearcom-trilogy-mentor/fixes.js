@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Manual: Mentor RG User Guide (PDF)", "https://www.clearcom.com/DownloadCenter/manuals/Trilogy/Trilogy_MentorRG_UserGuide-36090600v2.1.pdf", "issue 2.1, 36090600"]], "items": [
+{"id": "f1", "n": "An indicator on the STATUS web page is red", "p": [67], "do": [["There is an error in that part. Amber means that it does not matter, green that it is right", "Read the logging page."]], "k": "led fault"},
+{"id": "f2", "n": "The lamp in the STATUS button flashes", "p": [68], "do": [["There is an error, such as loss of genlock", "Press STATUS to read the message, and look in the log."]], "k": "led sync reference"}]});

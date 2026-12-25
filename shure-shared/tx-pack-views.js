@@ -1,0 +1,4 @@
+const TX_VIEWS=()=>({dist:22,center:[0,TM!='ADX1'?1:1.2,0],floor:-4.7,
+ views:{front:{n:'Front',az:-24,el:14,d:19,t:[0,.9,0]},face:{n:'Straight on',az:0,el:4,d:12,t:[0,0,.6]},keys:{n:'Display and buttons',az:0,el:8,d:7,t:[0,1.2,.6]},top:{n:'Top',az:0,el:62,d:7.4,t:[0,2.6,0]},back:{n:'Back',az:156,el:12,d:13.5,t:[0,-.2,0]}},
+ groups:[{id:'main',n:'Front'},{id:'btn',n:'Buttons'},{id:'top',n:'Top'},{id:'bat',n:'Battery'},{id:'back',n:'Back'}],
+ unsure:['The underside, the back and the inside of the door are only partly visible in the photos and drawings.',...(TM=='ULXD1'?['The drawing in the guide shows four menu buttons without names. Their order here is that of the Axient AD1, which has the same case.']:TM=='ADX1'?['The photos give a height of 83 mm for the case. The guide says 91 mm and does not say what that includes.']:[])]});

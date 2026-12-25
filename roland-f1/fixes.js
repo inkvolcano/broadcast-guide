@@ -1,0 +1,22 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["F-1 Owner’s Manual (version 2.0)", "https://static.roland.com/assets/media/pdf/f1_manual.pdf", "2009"]], "items": [
+{"id": "f1", "n": "The F-1 does not turn on", "p": [58], "do": [["Another AC adaptor is used", "Use the one that came with it."], ["The batteries are the wrong way round", "Check + and -."]], "k": "no power dead"},
+{"id": "f2", "n": "The F-1 turns off by itself", "p": [58], "do": [["Auto Power OFF is on", "Set it to Off in the menu."], ["The batteries are low", "Replace them."], ["Battery Type does not match the batteries", "Set it right in the menu."]], "k": "power"},
+{"id": "f3", "n": "Capture does not start", "p": [58], "do": [["No HDV or DV stream comes in", "Check the camera and the i.LINK cable."], ["The removable storage is not detected", "Turn off the power and put it in again."], ["The rear cover is open", "Close it completely."]], "k": "record"},
+{"id": "f4", "n": "Media is not exist", "msg": 1, "p": [58], "do": [["The removable storage is not detected", "Turn off the power and put it in again."]], "k": "disk"},
+{"id": "f5", "n": "Rear cover is opened.", "msg": 1, "p": [58], "do": [["The rear cover is not completely closed", "Close it."]], "k": "door"},
+{"id": "f6", "n": "The timecode display stops during capture", "p": [58], "do": [["The camera may send a wrong timecode", "Check the capture time with Total Time on the home screen."]], "k": "time code"},
+{"id": "f7", "n": "i.LINK TC Error.", "msg": 1, "p": [58, 59], "do": [["The stream has no timecode. The capture goes on, but the timecode in the file is not right", ""]], "k": "time code"},
+{"id": "f8", "n": "The PC does not see the F-1 over USB", "p": [59], "do": [["The F-1 was turned on after the USB cable was connected", "Turn on the F-1 first, then connect it."]], "k": "computer not recognised"},
+{"id": "f9", "n": "A .dv file does not play on the PC", "p": [59], "do": [["QuickTime is not installed", "Install it."]], "k": "playback"},
+{"id": "f10", "n": "Format Disagreement.", "msg": 1, "p": [59], "do": [["The format of the camera and of the file differ", "Set the camera to the format of the file. A camera that switches the format by itself may still not work."]], "k": "playback"},
+{"id": "f11", "n": "The microphone does not work", "p": [59], "do": [["A condenser microphone needs power", "Set the [+48V] switch to ON."]], "k": "phantom no sound"},
+{"id": "f12", "n": "The sound on AUDIO IN is too soft", "p": [59], "do": [["The GAIN switch is at -20 dB", "Set it to MIC."], ["The input level is low", "Turn up the AUDIO IN Level knob."]], "k": "level"},
+{"id": "f13", "n": "Windows asks for a password when you connect", "p": [60], "do": [["", "Set a login password on the PC."]], "k": "network login"},
+{"id": "f14", "n": "The F-1 does not show in the Windows workgroup", "p": [60], "do": [["", "Type its address in Explorer: two backslashes, the IP address, a backslash and F1DRIVE. The address is under Network Setting > IP Address."]], "k": "network not found"},
+{"id": "f15", "n": "The lights stay off", "p": [60], "do": [["They are switched off in the menu", "Set LED to ON."]], "k": "led power lamp"},
+{"id": "f16", "n": "The clock is reset", "p": [60], "do": [["The unit had no power for more than 30 days", "Set it again. Batteries as a backup keep it longer."]], "k": "date time"},
+{"id": "f17", "n": "The battery level is wrong", "p": [60], "do": [["Battery Type does not match the batteries", "Set it right in the menu."]], "k": "battery"},
+{"id": "f18", "n": "The free space of the storage is wrong", "p": [60], "do": [["A USB disk was connected at the start and was taken for the storage", "Remove the USB disk and restart the F-1."]], "k": "disk full"},
+{"id": "f19", "n": "The display is dark or hard to read", "p": [60], "do": [["It turns off after a while", "Change the display timer in the menu."], ["", "Adjust Display Brightness."]], "k": "screen black"},
+{"id": "f20", "n": "The unit does not react", "p": [61], "do": [["", "In an emergency only: hold the power button for about 4 seconds, then unplug the power cord and take out the batteries."], ["", "If it is still wrong after that, the hard disk may be damaged. Contact your dealer or Roland."]], "k": "freeze hang"}]});

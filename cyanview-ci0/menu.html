@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cyanview CI0 display and tally page</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Roboto+Mono:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:transparent;font:500 16px/1.35 "Barlow Semi Condensed",sans-serif;color:#fff}
+#w{display:grid;gap:12px}.p{background:#1b2434;border-radius:6px;padding:14px;min-width:0}
+canvas{display:block;width:100%;max-width:520px;height:auto;border-radius:3px;border:8px solid #17181a}
+.b{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}button{font:inherit;color:#fff;background:#33425c;border:0;border-radius:4px;padding:8px 12px;min-height:38px;cursor:pointer}button:hover{background:#40537a}button.on{background:#fff;color:#111}button:focus-visible{outline:2px solid #ffce3a;outline-offset:2px}
+h2{font:600 17px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 10px}p{margin:0}#n{background:#fff;color:#111;border-radius:6px;padding:10px 12px;min-height:42px}
+.m label{display:flex;align-items:center;gap:8px;min-height:30px;cursor:pointer}.m i{width:11px;height:11px;border-radius:50%}
+.x{overflow-x:auto;margin-top:10px}table{border-collapse:collapse}td,th{border:1px solid #c8d0de;padding:0;font-weight:500;height:36px}th{padding:4px 8px;text-align:left;background:#26334a}th.v{height:62px;vertical-align:bottom;text-align:center;padding:4px 0;width:44px}th.v span{writing-mode:vertical-rl;transform:rotate(180deg)}
+td button{width:44px;height:36px;min-height:0;padding:0;border-radius:0;background:none;display:block}td i{display:block;width:12px;height:12px;border-radius:50%;margin:auto}
+@media(max-width:480px){.p{padding:10px}th.v,td button{width:28px}th{padding:4px 5px;font-size:14px}}
+</style></head><body><div id="w"><p id="n" role="status"></p>
+<div class="p"><h2>Display of the CI0</h2><canvas width="800" height="208" role="img" aria-label="Display"></canvas><div class="b" id="s"></div></div>
+<div class="p"><h2>GPIO page of the RCP, part for one CI0</h2><div class="m" id="m"></div><div class="x"><table id="t"></table></div><div class="b" id="a"></div></div></div>
+<script src="ui.js"></script><script>
+{ const $ = q => document.querySelector(q), S = Ci0UI.init(), d = $('canvas').getContext('2d'), CAM = ['1 - Mini Court 1', '2 - Sys Left Co...', '3 - Min Cam Lef...', '7 - PTZ Court 1'], NR = [1, 2, 3, 7], COL = ['1:O3', '1:O4', '1:LED', '1:PWR', '2:O3', '2:O4', '2:LED', '2:PWR'], MODE = [['Red Tally', '#e0121b'], ['Green Tally', '#6cc21f'], ['Call', '#ffe21a'], ['GPIO', '#fff']]; let mode = 0, note = ''; S.map = { '0.2.3': 1 };
+Ci0UI.S.forEach(([v, n]) => { const b = document.createElement('button'); b.textContent = n; b.dataset.v = v; b.onclick = () => { S.v = v; note = ''; draw(); }; $('#s').append(b); });
+MODE.forEach(([n, c], i) => { const l = document.createElement('label'); l.innerHTML = `<input type="radio" name="m"><i style="background:${c}"></i>`; l.append(n); l.firstChild.checked = !i; l.firstChild.onchange = () => { mode = i; note = n + ' is chosen. Now click in the table.'; draw(); }; $('#m').append(l); });
+$('#t').innerHTML = `<tr><th rowspan="2">CAMERA</th><th colspan="8" style="text-align:center">GPO, CI0-20-57</th></tr><tr>${COL.map(c => `<th class="v"><span>${c}</span></th>`).join('')}</tr>` + CAM.map((c, r) => `<tr><th>${c}</th>${COL.map((o, i) => `<td><button data-c="${r}.${i}" aria-label="${c}, ${o}"><i></i></button></td>`).join('')}</tr>`).join('');
+$('#t').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [r, c] = b.dataset.c.split('.'), k = mode + '.' + r + '.' + c; S.map[k] ? delete S.map[k] : S.map[k] = 1; note = S.map[k] ? `${MODE[mode][0]} of camera ${NR[r]} now switches ${COL[c]}.` : `The link of camera ${NR[r]} to ${COL[c]} is gone.`; draw(); };
+const T = document.createElement('p'); T.textContent = 'Try it, not part of the page:'; T.style.cssText = 'flex:1 1 100%'; $('#a').append(T); NR.forEach(n => { const b = document.createElement('button'); b.textContent = 'Camera ' + n + ' on air'; b.dataset.a = n; b.onclick = () => { S.air = S.air == n ? 0 : n; const on = S.air && Object.keys(S.map).filter(k => k[0] == 0 && k[2] == NR.indexOf(n)).map(k => COL[k[4]]); note = !S.air ? 'No camera is on air.' : on.length ? `Red tally for camera ${n} switches on ${on.join(' and ')}.` : `Red tally for camera ${n} is not linked to this CI0.`; draw(); }; $('#a').append(b); });
+function draw() { S.led = [2, 6].map(c => !!(S.air && S.map['0.' + NR.indexOf(S.air) + '.' + c])); d.setTransform(2, 0, 0, 2, 0, 0); Ci0UI.draw(d, S.v); document.querySelectorAll('#s button').forEach(b => b.classList.toggle('on', b.dataset.v == S.v)); document.querySelectorAll('#a button').forEach(b => b.classList.toggle('on', b.dataset.a == S.air));
+ document.querySelectorAll('td button').forEach(b => { let c = ''; MODE.forEach((m, i) => { if (S.map[i + '.' + b.dataset.c]) c = c || m[1]; }); b.firstChild.style.background = c; }); $('#n').textContent = note || Ci0UI.S.find(q => q[0] == S.v)[2]; post(); }
+const post = () => parent.postMessage({ sim: { h: $('#w').getBoundingClientRect().height + 4, state: JSON.parse(JSON.stringify(S)) } }, '*');
+addEventListener('message', e => { const g = e.data?.guide; if (!g) return; const p = g.go ?? g.act; if (!p) return; if (p == 'gpio') { note = 'Click where the row of a camera meets a column. Then put that camera on air.'; draw(); const y = $('#t').closest('.p'); y.scrollIntoView({ block: 'nearest' }); } else { S.v = p; note = ''; draw(); } });
+new ResizeObserver(post).observe($('#w')); draw(); document.fonts.load('600 60px "Roboto Mono"').then(draw); }
+</script></body></html>

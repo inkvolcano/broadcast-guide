@@ -1,0 +1,2 @@
+/* which recorder this is; the shared files are in atomos-ninja-flame */
+window.AF = {"n": "Ninja Inferno", "u": "NJA", "ver": "8.12", "did": "", "fid": "000000000000000", "tch": "000000A802", "sdi": 0, "inp": 3, "col": "#e8452f", "left": "02:43:00", "xlr": 1, "lev": ["Line Level (-10dBV)", "Mic Level (-40dBu)", "Pro Level (+24dBu)"], "ltc": "", "ed": "May 2017", "doc": "https://ats.emory.edu/_includes/documents/studios/manuals/ninja-inferno-user-manual.pdf", "id": "ni", "fmt": "4KUHDp24"};

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDX 96/98 Series viewfinder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#d{max-width:560px;margin:0 auto;container-type:inline-size}
+.led{display:grid;grid-template-columns:repeat(8,1fr);gap:1.4cqw;padding:1.4cqw 5cqw}.led button{all:unset;cursor:pointer;text-align:center;font:600 2.8cqw/4.6cqw Barlow,Arial;border:1px solid #6b7276;border-radius:.6cqw;color:#9aa2a5}
+.led button.lit{color:#111;background:#dfe5e6}.led .lit.g{background:#53d06a}.led .lit.y{background:#ffd23c}.led .lit.r{background:#ff5a52}
+#s{position:relative;aspect-ratio:138/78;background:#3b4246;border:2px solid #9aa2a5;border-radius:1.4cqw;overflow:hidden;color:#fff;font-family:"Courier New",monospace;font-weight:700}
+#m{position:absolute;inset:0;font-size:4.1cqw;line-height:6.7cqw}#l{position:absolute;left:10.5%;right:4%;top:7.5%}
+#l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:4.6cqw 1fr auto;width:100%;height:6.7cqw;white-space:pre}#l b{font-size:3.4cqw}
+#n{position:absolute;left:10.5%;top:73%}
+.i{position:absolute;font-size:3.9cqw;line-height:1.2;border:1px solid #fff;border-radius:.8cqw;padding:.3cqw 1cqw;white-space:pre}
+#zo{left:4%;top:3.5%}#ir{right:4%;top:3.5%}#fi{right:4%;bottom:4%}
+#sa{position:absolute;border:2px solid #fff}#cr{position:absolute;left:47%;top:44%;width:6%;height:12%;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat,linear-gradient(#fff,#fff) center/2px 100% no-repeat}
+.mk{position:absolute;top:0;bottom:0}
+#w{position:absolute;left:14%;top:78%;font:400 5.4cqw/1 "Barlow Semi Condensed",Arial}#b i{position:absolute;background:#000;outline:1px solid #8b9396;width:5%}#b i:first-child{left:40%}#b i:last-child{left:55%}
+#f{position:absolute;inset:0;font-size:3.05cqw;line-height:3.7cqw;white-space:pre;font-weight:400}#f div{position:absolute}
+#x{min-height:4.2em;margin:10px 0 0}#x a{color:#8fe3ee}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.k>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-content:start;background:#212427;border-radius:6px;padding:6px}.k b{grid-column:1/-1;font:600 14px Barlow,Arial;color:#c6cccb}
+.k button{min-height:44px;padding:4px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k .o{grid-column:1/-1}.k button[aria-pressed=true]{background:#1573c4;border-color:#5fb0f5}
+#u{grid-column:1/-1;grid-template-columns:repeat(5,1fr)}#u button{font-size:14px}
+button:focus-visible{outline:3px solid #8fe3ee!important;outline-offset:1px}p{margin:10px 0 0;font-size:14px;color:#c6cccb}#x{font-size:16px;color:#eef1f0}
+@media(min-width:600px){.k{grid-template-columns:repeat(4,1fr)}}[hidden]{display:none!important}
+</style></head><body>
+<div id="d"><div class="led" id="lt"></div>
+<div id="s" role="group" aria-label="Viewfinder picture"><div id="o"></div><div id="m"><div id="l"></div><div id="n"></div></div><div id="b"><i></i><i></i></div><div id="w" role="status"></div><div id="f"></div></div>
+<div class="led" id="lb"></div></div>
+<p id="x" aria-live="polite"></p>
+<div class="k">
+<div><b>Menu: rotary, Select, back</b><button data-a="up">Turn up</button><button data-a="down">Turn down</button><button data-a="press">Select</button><button data-a="back">Back</button></div>
+<div><b>Gain</b><button data-a="g1">Up</button><button data-a="g-1">Down</button><b>Exp. time</b><button data-a="e1">Up</button><button data-a="e-1">Down</button></div>
+<div><b>Color temperature</b><button data-a="w1">Up</button><button data-a="w-1">Down</button><b>White Bal.</b><button class="o" data-a="aw">Press</button></div>
+<div><b>Other buttons</b><button data-a="filter">Filters</button><button data-a="info">Info</button><button data-a="pick">PickMe</button><button data-a="ret">Ret A</button><button data-a="call" class="o">Call</button></div>
+<div id="u"><b>Show the menu lines of this user level (on the camera you set it in the Security menu)</b><button data-u="0">User 0</button><button data-u="1">User 1</button><button data-u="2">User 2</button><button data-u="3">User 3</button><button data-u="S">Service</button></div>
+</div>
+<p>Redrawn from the pictures on pages 33 (menu), 39 and 40 (marks), 41 (lamps), 42 (info screen), 71 and 77 (measuring). The readings in the marks and on the info screen are the examples printed there. The guide does not picture how a list of choices looks, so here the choices appear in the place of the value. Colors are not from the guide, except green, yellow and red of the lamps.</p>
+<script src="menus.js"></script><script>
+{const $=i=>document.getElementById(i),LV=['0','1','2','3','S'],W=5,val={};let st='open',cur=LDXR,i=0,win=0,lv='3',pick=null,msg='',aw=0,sk=0,inf=0,ret=0,call=0,pm=0,g=1,w=0;
+const F=LDXF,FIL=F('Creative Control > Levels > Filters'),ND=F('Creative Control > Levels > Filters > ND Filter'),FX=F('Creative Control > Levels > Filters > FX Filter'),EX=F('Production Setup > Exposure > Exp Time > Exp Time Sel'),BS=F('Production Setup > Levels > Black > Black Stretch'),EI=F('Production Setup > Exposure > Extended Iris > Extended Iris'),FA=F('Operator Toolbox > Indicators > Focus Assist > Focus Assist'),SG=F('Creative Control > Sharpness > Skin Detail > Skin Gate'),AS=F('Creative Control > Sharpness > Skin Detail > Auto Skin Dtl'),IND=n=>F('Operator Toolbox > Indicators > '+n),GP=['Gain -',0,'Gain +','Gain ++','Gain +++'].map(n=>n&&F('Production Setup > Levels > Gain > Gain Presets > '+n));
+const all={};{const q=n=>(n.kids||[]).forEach(k=>{all[k.id]=k;q(k)});q(LDXR)}
+const WB=['3200 K','5600 K','7500 K','FL50','FL60','AW1','AW2','AWC'],EL=['Var','1/1000','1/500','1/200','50%','60Hz','50Hz','Nom'].reverse();
+const kind=x=>{if(!x.v||x.v=='?'||x.v=='>')return {};if(x.v=='Exec')return {x:1};const m=x.v.match(/^(-?[\d.]+)\.\.(-?[\d.]+) \((-?[\d.]+)\)$/);if(m)return {r:[+m[1],+m[2]],d:+m[3],s:/\d\.\d/.test(x.v)?.1:0};const l=x.v.split(', ');return {l,d:x.d||l[0]}};
+const get=x=>val[x.id]??kind(x).d??(x.v=='Exec'?'Exec':'---'),V=id=>get(all[id]);
+const ok=n=>LV.indexOf(n.lv)<=LV.indexOf(lv)||(n.kids||[]).some(ok);
+const rows=()=>[...(cur==LDXR?[{n:'Menu Off',act:'off'}]:[{n:'TOP',act:'top'},{n:'PREVIOUS',act:'back'}]),...cur.kids.filter(k=>cur.id==FIL||ok(k))];
+const home=()=>cur==LDXR?0:Math.min(2,rows().length-1),enter=n=>{cur=n;i=win=home()},fit=()=>{if(i<win)win=i;if(i>win+W-1)win=i-W+1};
+const gain=()=>g==1?0:parseFloat(V(GP[g])),pages=x=>x.p?' Page '+x.p.join(', ')+'.':'';
+const LT=[['Ret','A return picture is on.',()=>ret],['Batt','The supply voltage is below 11.5 V, with an external supply.',()=>0],['Call','Call signal or green tally.',()=>call,'g'],['ISO','ISO signal or yellow On Air.',()=>0,'y'],['On Air','The camera is on air.',()=>0,'r'],['PickMe','PickMe is active.',()=>pm,'g'],['Zoom','Viewfinder zoom is on. It flashes.',()=>0],['Foc+','Focus assist is on.',()=>V(FA)=='On']],
+LB=[['ND','An ND filter is in use.',()=>V(ND)!='Clear'],['RE','A range extender is in use.',()=>0],['Call','Call signal or green tally.',()=>call,'g'],['ISO','ISO signal or yellow On Air.',()=>0,'y'],['On Air','The camera is on air.',()=>0,'r'],['PickMe','PickMe is active.',()=>pm,'g'],['Gain','Gain is below 0 dB or above +3 dB.',()=>gain()<0||gain()>3],['[!]','Something is not set to standard: exposure time, black stretch, extended iris, or the color temperature AWC or FL.',()=>V(EX)!='Nom'||V(BS)=='On'||V(EI)=='On'||[3,4,7].includes(w)]];
+const leds=[['lt',LT],['lb',LB]].flatMap(([id,L])=>L.map(([n,t,f,c])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{msg='Lamp '+n+': '+t+' Page 41.';draw()};$(id).append(b);return [b,f,c]}));
+function line(a,b,on,f){const e=document.createElement('button'),c=document.createElement('b'),x=document.createElement('span'),y=document.createElement('span');c.textContent=on?'▶':'';x.textContent=a;y.textContent=b;e.append(c,x,y);if(on)e.className='on';e.setAttribute('aria-label',a+' '+b);e.onclick=f;return e}
+const box=(id,t,css)=>{const e=document.createElement('div');if(t!=null){e.className='i';e.textContent=t}if(id)e.id=id;Object.assign(e.style,css||{});$('o').append(e)};
+function marks(){$('o').replaceChildren();const on=n=>V(IND(n))=='On',ra=r=>{const [a,b]=r.split(':');return a/b/(16/9)};
+ if(on('Zoom Indicator'))box('zo','55');if(on('Iris Indicator'))box('ir','F5.6');if(on('Focus Indicator'))box('ir','60');if(on('Filter Indicator')){const n=V(ND),x=V(FX);box('fi',(n=='Clear'?'':n.split('/')[1])+(x=='Sft Fcs'?' Sf':'')||' ')}if(on('DOF Indicator'))box('fi','F:1.35m\nN:0.68m');if(on('Center Cross'))box('cr');
+ if(on('Safe Area > Safe Area')){const q=Math.min(1,ra(V(IND('Safe Area > Safe Area Type')))),W=88*q;box('sa',null,{left:(50-W/2)+'%',width:W+'%',top:'6%',height:'88%'})}
+ if(on('Marker > Marker')){const h=50-50*ra(V(IND('Marker > Marker Type'))),s=V(IND('Marker > Marker Style')),c=V(IND('Marker > Marker Shading'))=='Black'?'#000':'#0007';for(const q of ['left','right'])box('',null,{position:'absolute',top:0,bottom:0,[q]:0,width:h+'%',background:s=='Dot'?'none':c,[q=='left'?'borderRight':'borderLeft']:s=='Shad'?'0':'2px dashed #fff'})}}
+const T=(x,y,t)=>`<div style="left:${x}%;top:${y}%">${t}</div>`;
+function draw(){$('l').replaceChildren();$('n').textContent='';marks();const me=st!='off'&&!inf&&!aw&&!sk;$('m').hidden=!me;$('o').hidden=me&&st=='open'||inf;
+ $('b').hidden=!aw&&!sk;for(const e of $('b').children){e.style.top=sk?'44%':'38%';e.style.height=sk?'11%':'24%'}
+ $('w').textContent=aw?'AWHITE: '+['','window','running','OK 3700K'][aw]:sk?'ASKIN: '+['','window','running','OK'][sk]:'';
+ $('f').innerHTML=inf?T(10,10,'CAM 17')+T(10,16,'MidfieldC')+T(10,26,'1080p59\nSI Nom\n+2.7dB\n\nND 1/64\nClear\n\nCTemp 3400K\nGamma Lin\nMBlk 45')+T(53,20,'SW1       Call\nSW2       Prod\nHGrip      Eng\n\nVTR L   FocAst\nRET L     Zoom\nRET2      Call')+T(53,70,'ULvl    User 1\nOpFl  Standard\nSTDOper   Cust'):'';
+ leds.forEach(([b,f,c])=>b.className=f()?'lit '+(c||''):'');
+ if(me&&st=='armed')$('l').append(line('Menu Off','',1,()=>act('press')));
+ if(me&&st=='open'){const R=rows();i=Math.min(i,R.length-1);$('n').textContent=cur.n;R.slice(win,win+W).forEach((x,j)=>{const on=win+j==i,p=on&&pick;$('l').append(line(x.n,x.act?(x.act=='off'?'Exec':''):x.kids||x.v=='>'?'>>':p?'▶'+pick.j:x.v=='?'?'':String(get(x)),on&&!p,()=>{if(on)act('press');else{pick=null;i=win+j;msg='';draw()}}));if(p)$('l').lastChild.className='on'});
+  if(!msg){const x=R[i];$('x').textContent=pick?'Turn to choose, press Select to confirm.':x.act?{off:'Closes the menu.',top:'Goes to the main menu.',back:'Goes to the menu you were in before.'}[x.act]:x.what+(x.lv=='0'?'':' From user level '+LDXL[x.lv]+'.')+pages(x)}}
+ else if(!msg)$('x').textContent=inf?'Info screen, with the example readings of page 42: camera number and name, user buttons, video settings and operator settings.':st=='armed'?'Press Select again to open the menu.':'The menu is off. Press Select. Tap a lamp to read what it means.';
+ if(msg)$('x').textContent=msg;document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u==lv));
+ parent.postMessage({sim:{h:document.body.scrollHeight+4}},'*')}
+const EXC={[IND('Iris Indicator')]:IND('Focus Indicator'),[IND('Filter Indicator')]:IND('DOF Indicator')};for(const a of Object.keys(EXC))EXC[EXC[a]]=+a;
+const set=(x,v)=>{val[x.id]=v;if(v=='On'&&EXC[x.id]!=null)val[EXC[x.id]]='Off'};
+function act(a){msg='';if(a!='info')inf=0;if(a=='menu')a='press';
+ if(a!='aw')aw=0;if(sk&&a!='press')sk=0;
+ if(a[0]=='g'){const o=g;st='off';g=Math.max(0,Math.min(4,g+ +a.slice(1)));msg='Gain preset '+['-','0','+','++','+++'][g]+': '+(gain()>0?'+':'')+gain()+' dB.'+(o==g?' This is the last step.':'')+' Page 61.';return draw()}
+ if(a[0]=='w'){st='off';w=Math.max(0,Math.min(7,w+ +a.slice(1)));msg='Color temperature: '+WB[w]+'. '+['Indoor lighting.','Outdoors, clouded.','Outdoors, clear blue sky.','Memory for 50 Hz fluorescent light. It also sets the matrix to CoolFL and the exposure to 50 Hz.','Memory for 60 Hz fluorescent light. It also sets the matrix to CoolFL and the exposure to 60 Hz.','Memory 1. Press White Bal. to measure.','Memory 2. Press White Bal. to measure.','Measures all the time.'][w]+' Page 69.';return draw()}
+ if(/^e-?1$/.test(a)){st='off';val[EX]=EL[Math.max(0,Math.min(EL.length-1,EL.indexOf(V(EX))+ +a.slice(1)))];msg='Exposure time: '+V(EX)+'. Page 29 and 89.';return draw()}
+ if(a=='aw'){st='off';if(w<3||w>6){msg='Set Color Temp. First choose FL50, FL60, AW1 or AW2 with the color temperature switch. Page 71.';aw=0}else{aw=aw%3+1;msg=['','Point the camera so that the white surface is between the two boxes, then press White Bal. again.','The camera measures for a few seconds. The iris is on automatic. Press again to go on.','Done. The value is stored in '+WB[w]+'. 3700K is the example of the guide.'][aw]+' Page 71.'}return draw()}
+ if(a=='filter'){st='open';pick=null;enter(all[FIL]);return draw()}
+ if(a=='info'){inf=!inf;return draw()}if(a=='pick'){pm=!pm;msg='PickMe is '+(pm?'on. The director gets a signal. ':'off. ')+'Page 54.';return draw()}
+ if(a=='ret'){ret=!ret;msg=ret?'The return picture shows while you hold the button. Page 54.':'Return picture off.';return draw()}if(a=='call'){call=!call;msg=call?'The control room gets a call signal. Page 55.':'Call off.';return draw()}
+ if(sk){sk=sk==3?0:sk+1;msg=['','','The camera measures for a few seconds. Press Select to go on.','Done. Now set the detail with the Skin Level line. Page 77.'][sk];return draw()}
+ if(st!='open'){if(a=='press')st=st=='armed'?'open':'armed';else if(a=='back')st='off';return draw()}
+ const R=rows(),x=R[i];
+ if(pick){const k=kind(x);if(a=='up'||a=='down'){const d=a=='up'?-1:1;if(k.l)pick.j=k.l[Math.max(0,Math.min(k.l.length-1,k.l.indexOf(pick.j)+d))];else pick.j=Math.max(k.r[0],Math.min(k.r[1],+(+pick.j-d*(k.s||Math.max(1,Math.round((k.r[1]-k.r[0])/200)))).toFixed(k.s?1:0)))}else{if(a=='press')set(x,pick.j);pick=null}return draw()}
+ if(a=='up'||a=='down'){i=Math.max(0,Math.min(R.length-1,i+(a=='up'?-1:1)));fit()}
+ else if(a=='back'||x.act=='back'){if(cur.up){const c=cur;enter(cur.up);i=Math.max(0,rows().findIndex(r=>r.id==c.id));win=Math.min(home(),i);fit()}else st='off'}
+ else if(x.act=='off')st='off';else if(x.act=='top')enter(LDXR);else if(x.kids)enter(x);
+ else if(x.id==AS){if(!/^[123]$/.test(V(SG)))msg='First choose Skin Gate 1, 2 or 3, not a combination. Page 77.';else{sk=1;msg='Point the two boxes at the skin, then press Select again. Page 77.'}}
+ else{const k=kind(x);if(k.x)msg=x.n+': on the camera this carries out the action.';else if(k.l?.length==2)set(x,k.l[k.l[0]==get(x)?1:0]);else if(k.l?.length==1)msg='The guide gives only this value.';else if(k.l||k.r)pick={j:get(x)};else msg=x.v=='>'?'The guide does not show what is behind this line.':'The camera shows the reading here. The guide does not picture it.'}
+ draw()}
+function go(id){const f=all[id];if(!f)return;msg='';pick=null;inf=aw=sk=0;st='open';while(!ok(f))lv=LV[LV.indexOf(lv)+1];if(LV.indexOf(f.lv)>LV.indexOf(lv))lv=f.lv;enter(f.kids?f:f.up);const j=rows().findIndex(r=>r.id==id);if(j>=0)i=j;fit();draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{lv=b.dataset.u;pick=null;msg='';while(cur.up&&!ok(cur))cur=cur.up;enter(cur);draw()});
+addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',Escape:'back',Backspace:'back'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const q=e.data?.guide;if(!q)return;if(q.go!=null)go(q.go);if(q.act)act(q.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw()}
+</script></body></html>

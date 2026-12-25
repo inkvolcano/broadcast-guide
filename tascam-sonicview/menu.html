@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sonicview screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&family=Noto+Sans:wght@700&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="screens.js"></script><script src="screens2.js"></script><script src="screens3.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(SVSCR, { start: 'home' }), page: p => 'https://manual.tascam.jp/sonicview/rm/en/sonicview16_24_16dp_24dp_rm_e_vb.pdf#page=' + p, libPage: 254,
+  groups: { home: 'Home', mod: 'One channel', route: 'Routing and sends', mixer: 'Mixer setup', panel: 'Controls', mon: 'Monitor and talkback', rec: 'Recorders', snap: 'Snapshots', rear: 'Rear panel setup', sys: 'System' },
+  keys: [['home', 'HOME', 'home'], ['menu', 'MENU'], ['overview', 'Module', 'mod'], ['sof', 'SENDS ON FADER'], ['turn-1', 'Knob below the screen: left'], ['turn1', 'Knob below the screen: right']],
+  lib: {}, slots: {}, bar: {}, noPic: 'This page is not copied here. The manual page explains it.'
+});
+document.fonts && document.fonts.ready.then(() => document.querySelector('#pick').dispatchEvent(new Event('change')));
+</script></body></html>

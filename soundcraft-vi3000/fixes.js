@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Official Vi3000 user manual (PDF)", "https://goknight.com/content/documentation/781202.pdf", "version 1.4, copy at goknight.com"]], "items": [
+{"id": "f1", "n": "An error message appears at the top right of the master screen", "p": [165], "do": [["It is often a communication error between the surface, the local rack and the stagebox", "Touch it, or open MENU > LOG, to read all messages since the start."]], "k": "error log"}]});

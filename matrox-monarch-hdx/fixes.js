@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Monarch HDX User Guide v1.1.8 (PDF)", "https://ftp.matrox.com/pub/video/doc/Matrox%20Monarch%20HDX%20User%20Guide_v1.1.8.pdf", "Y11352-301-0118, 2 February 2021"]], "items": [
+{"id": "f1", "n": "The Warning light is on", "p": [40], "do": [["A streaming, recording, fan or temperature error occurred", "Read the message on the Status page of the Command Center."]], "k": "led fault"},
+{"id": "f2", "n": "The fan status is \"Faulty\" or the temperature is \"Critical\"", "p": [41], "do": [["", "Check that the fan turns and that nothing blocks it. Do not place the device on paper."], ["The room is too warm", "Give the device enough fresh air."]], "k": "overheating hot"},
+{"id": "f3", "n": "The stream or recording has no sound, and there is no error", "p": [40], "do": [["The sound on the analog audio input is missing; the device does not report that", "Check the audio source and the cable."]], "k": "no audio"},
+{"id": "f4", "n": "The preview window is blank and shows an error", "p": [40], "do": [["The encoders are set too high for a preview, for example 1080p at 50 or 60 frames per second. The stream itself goes on", ""]], "k": "no picture"},
+{"id": "f5", "n": "A recorded file is damaged", "p": [20], "do": [["The USB device was removed too early", "Wait until its light stops flashing."]], "k": "corrupt record"}]});

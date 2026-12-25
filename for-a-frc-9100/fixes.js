@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["FRC-9100 operation manual (PDF)", "https://www.for-a.com/download_file.php?id=27199&product_id=28340", "1st edition, 27 May 2019"]], "items": [
+{"id": "f1", "n": "A POWER light flashes red", "p": [11], "do": [["That power supply has failed", "Check its cable and turn on its switch. If it stays red, replace the power supply right away."]], "k": "no power led"},
+{"id": "f2", "n": "The FAN light flashes red", "p": [11], "do": [["A fan has failed", "Contact FOR-A to replace it."]], "k": "led temperature"},
+{"id": "f3", "n": "VIDEO UNLOCK flashes yellow, or VIDEO LOSS flashes red", "p": [11], "do": [["Yellow: the unit cannot sync to the video. Red: there is no video", "Check the source and the cable."]], "k": "no signal picture led"},
+{"id": "f4", "n": "REF UNLOCK flashes yellow, or REF LOSS flashes red", "p": [11], "do": [["Yellow: the unit cannot lock to the genlock signal. Red: there is no genlock signal", "Check the reference."]], "k": "sync led"},
+{"id": "f5", "n": "The picture is distorted or another output flickers for a moment", "p": [25], "do": [["You changed the input format, output format or genlock", "Set Input Format to a fixed format instead of AUTO as soon as you know the formats."]], "k": "flicker"},
+{"id": "f6", "n": "You want to see which part has an alarm", "p": [81], "do": [["", "Open Unit Alarm in the SYSTEM menu. It shows the power, fan and temperature status."]], "k": "fault"}]});

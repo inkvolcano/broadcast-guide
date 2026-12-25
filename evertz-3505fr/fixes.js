@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["3505 Frame Manual, 3505FR Series Fiber Optic SFP Frame, revision 1.2", "https://evertz.com/resources/manuals/?id=221", "February 2015"]], "items": [
+{"id": "f1", "n": "The red status light is on", "p": [20, 43], "do": [["There is a fault in a 3505PS power supply, such as a blown fuse or a short circuit", "Look for the power supply with a red light."], ["The 3505FM fan module has failed", ""], ["The 3505FC frame controller has failed", ""]], "k": "led alarm frame"},
+{"id": "f2", "n": "A numbered SFP light on the front is red", "p": [44], "do": [["The signal at an input is lost or has errors", "Check the fiber or coax cables of that SFP."], ["Only one of the two inputs is connected. The light turns green only with both", "Connect both inputs."]], "k": "led no signal fiber"},
+{"id": "f3", "n": "A numbered SFP light on the front is off", "p": [44], "do": [["There is no SFP in that port", "Put one in, or seat it again."]], "k": "led fiber module"}]});

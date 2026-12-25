@@ -70,10 +70,10 @@ const roundBtn=(r,h,m=btnM,dish)=>{const g=new T.Group;g.add(cyl(r,h,m,{top:r*.9
  {const g=lathe([[78.8,44.9],[83.4,44.9]],m3)}
  for(const [a,b] of [[111,126],[140.5,151.4],[156.7,163]])lathe([[a,36],[a,39.3],[b,39.3],[b,36]],dark);
  lathe([[163,36],[163,40.2],[177,40.2],[177,36]],m1);
- {const g=new T.Group;root.add(g);g.position.y=CY*U;const o=lathe([[84,42],[84,45.4],[96.5,45.4],[104,40.8],[111.6,40.8],[111.6,38]],rub);o.position.y=0;g.add(o);g.add(around(48,90.6,45.7,11.4,1.1,4.1,mG));g.add(around(96,107.6,40.9,7.4,.6,1.1,mG));P('focusring',g,{turn:1,el:'x',zoom:10,n:[0,.2,1],at:[92*U,20*U,42*U]})}
+ {const g=new T.Group;root.add(g);g.position.y=CY*U;const o=lathe([[84,42],[84,45.4],[96.5,45.4],[104,40.8],[111.6,40.8],[111.6,38]],rub);o.position.y=0;g.add(o);g.add(around(48,90.6,45.7,11.4,1.1,4.1,mG));g.add(around(96,107.6,40.9,7.4,.6,1.1,mG));P('focusring',g,{turn:1,zoom:10,n:[0,.2,1],at:[92*U,20*U,42*U]})}
  {const g=new T.Group;root.add(g);g.position.y=CY*U;const o=lathe([[126,38],[126,39.9],[140.4,39.9],[140.4,38]],rub);o.position.y=0;g.add(o);g.add(around(72,128,39.9,3.4,.6,1.9,mG));g.add(around(60,135.4,40.1,8.6,.8,2.4,mG));
-  const a=-.62,lv=new T.Group;lv.add(cyl(2.3,11,mG));put(lv,cyl(3,5,mG),0,0,9.4);lv.position.set(135.5*U,Math.sin(a)*39*U,Math.cos(a)*39*U);lv.rotation.x=-a;g.add(lv);P('zoomring',g,{turn:1,el:'x',zoom:9,n:[0,-.1,1],at:[135*U,-24*U,42*U]})}
- {const g=new T.Group;root.add(g);g.position.y=CY*U;const o=lathe([[151.4,38],[151.4,39.9],[156.7,39.9],[156.7,38]],rub);o.position.y=0;g.add(o);g.add(around(90,154,40,4.6,.6,1.4,mG));P('irisring',g,{turn:1,el:'x',zoom:9,n:[0,.1,1],at:[154*U,14*U,38*U]})}
+  const a=-.62,lv=new T.Group;lv.add(cyl(2.3,11,mG));put(lv,cyl(3,5,mG),0,0,9.4);lv.position.set(135.5*U,Math.sin(a)*39*U,Math.cos(a)*39*U);lv.rotation.x=-a;g.add(lv);P('zoomring',g,{turn:1,zoom:9,n:[0,-.1,1],at:[135*U,-24*U,42*U]})}
+ {const g=new T.Group;root.add(g);g.position.y=CY*U;const o=lathe([[151.4,38],[151.4,39.9],[156.7,39.9],[156.7,38]],rub);o.position.y=0;g.add(o);g.add(around(90,154,40,4.6,.6,1.4,mG));P('irisring',g,{turn:1,zoom:9,n:[0,.1,1],at:[154*U,14*U,38*U]})}
  /* front glass */
  {const gl=k.mat('#16302a',{roughness:.05,metalness:.3,envMapIntensity:1.6}),o=lathe([[56,0],[57,10],[60,22],[63,30]],gl);
   lathe([[56,31],[56,36.5],[70,40],[70,37],[63,30]],m3);const t=new T.Group;for(let i=0;i<3;i++){const r=ring(36.6,36,.5,mG);r.rotation.y=-PI/2;put(t,r,(57+i*1.4),0,0)}put(root,t,0,CY,0);P('filter',t,{xray:1,zoom:10,n:[-1,.1,.2],at:[57*U,20*U,28*U]})}
@@ -265,7 +265,7 @@ const roundBtn=(r,h,m=btnM,dish)=>{const g=new T.Group;g.add(cyl(r,h,m,{top:r*.9
   for(const [p,a,b] of [[808,570,718],[994,700,838]])Bp(box(.25,(b-a)*.135,.1,W),p,(a+b)/2,17);
   k.extra('lcd',bay);
   /* recording level wheels stick out below */
-  [['level1','CH1',667],['level2','CH2',778]].forEach(([id,l,p])=>{bt(l,p,882);Bp(cyl(.4,.1,W),p,898,17);const w=new T.Group,c3=new T.Group;put(root,w,kx(p),129.4,10);const q=k.face(w,'top',0,0,0);const n0=k.knob(6.6*U,4*U,{n:26,m:btnM});put(q,n0,0,0,-3);P(id,w,{turn:1,el:'y',zoom:6,n:[0,-.5,1]})});
+  [['level1','CH1',667],['level2','CH2',778]].forEach(([id,l,p])=>{bt(l,p,882);Bp(cyl(.4,.1,W),p,898,17);const w=new T.Group,c3=new T.Group;put(root,w,kx(p),129.4,10);const q=k.face(w,'top',0,0,0);const n0=k.knob(6.6*U,4*U,{n:26,m:btnM});put(q,n0,0,0,-3);P(id,w,{turn:1,zoom:6,n:[0,-.5,1]})});
   /* monitor door: origin at the hinge */
   const door=closed=>{const g=new T.Group,W0=113,H0=59,o=k.face(g,'left',0,0,0),P0=fillet([[2,-H0/2],[W0,-H0/2],[W0,H0/2],[2,H0/2]],3),pl=(s,z)=>P0.map(([x,y])=>[W0/2+(x-W0/2)*s,y*s,z]);g.add(flatZ([pl(.98,0),pl(1,1),pl(1,8.6),pl(.985,9.8),pl(.965,10.4)],m1));
    for(const x of [84,93,102])put(o,rbox(3.4,54,.4,.6,mG),x,0,10.3);

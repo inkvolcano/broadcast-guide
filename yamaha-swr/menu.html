@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lamps</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#17181a}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#eceded}
+main{max-width:900px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.p{background:#a8a9a9;border-radius:8px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;color:#1c1d1f}
+.l{background:#dcdddd;border-radius:6px;padding:10px 12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.l>div{display:grid;gap:6px;justify-items:center;font-size:13px;font-weight:600}
+.l>.md{display:flex;gap:10px;align-items:center}.md ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.45}.md li.a{font-weight:800;text-decoration:underline}.md em{display:grid;gap:14px}
+i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#8a8e90;border:1px solid #5a5d60;flex:none}i.g{background:#4fdc2b;border-color:#1d6b0c}i.o{background:#ff9318;border-color:#8a4a00}i.f{animation:f 1s steps(2) infinite}@keyframes f{50%{background:#8a8e90}}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #1d5fd0;outline-offset:2px}.o1 button:focus-visible,.h button:focus-visible{outline-color:#9cc6ff}
+.b{background:none;border:0;display:grid;justify-items:center;gap:5px;font-size:13px;font-weight:600;padding:2px;min-width:70px}.b span{width:44px;height:44px;border-radius:50%;background:#4c4e51;border:6px solid #eff0ef}.b:hover span{background:#6a6d70}
+.ports{flex:1 1 300px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pt{background:#e4e5e4;border:2px solid #8c8e8e;border-radius:6px;padding:5px 1px;display:grid;justify-items:center;gap:4px;min-height:66px;font-size:14px;line-height:1.1}.pt:hover{background:#fff}.pt small{font-size:12px}.pt.s{border-color:#1d5fd0;background:#fff}.pt div{display:flex;gap:10px}
+.o1{background:#222426;border:1px solid #4d5053;border-radius:8px;padding:10px 12px;display:grid;gap:8px}.g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.g>span{flex:0 0 74px;font-size:14px;color:#cfd2d4}.o1 button,.h button{min-height:44px;min-width:44px;padding:6px 11px;border-radius:8px;border:1px solid #5b5e61;background:#26282a;font-size:14px}.o1 button:hover,.h button:hover{background:#3b3e41}.o1 button[aria-pressed=true]{background:#e9eaea;color:#141414}
+.m{padding:12px;border-radius:8px;background:#222426;border:1px solid #4d5053;display:grid;gap:4px;min-height:104px;align-content:start}.m .y{color:#ffd257}.m small{font-size:13px;color:#cfd2d4}
+.h{display:flex;flex-wrap:wrap;gap:8px}@media(prefers-reduced-motion:reduce){i.f{animation:none}}
+</style></head><body><main>
+<div class="p"><div class="l"><div>POWER<i id="pw"></i></div><div>microSD<i id="sd"></i></div><button class="b" data-k="mode">LED MODE<span></span></button><div class="md"><em id="ml"></em><ul id="mu"></ul></div></div><div class="ports" id="po"></div></div>
+<div class="m" id="m" aria-live="polite"></div><div class="o1" id="o"></div><div class="h" id="h"></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let s=SW.fresh();
+function draw(){const l=SW.lamps(s),f=SW.info(s),n=s.sel,L=s.link[n]||0,P=(k,t,on)=>`<button data-k="${k}" aria-pressed="${!!on}">${t}</button>`;
+ $('pw').className=l.power;$('sd').className=l.sd;$('ml').innerHTML=l.mode.map(c=>`<i class="${c}"></i>`).join('');$('mu').innerHTML=SW.MODES.map((t,i)=>`<li class="${s.on&&s.mode==i?'a':''}">${t}</li>`).join('');
+ $('po').innerHTML=[1,3,5,7,9,2,4,6,8,10].map(q=>{const c=s.link[q];return `<button class="pt${q==n?' s':''}" data-k="port:${q}" aria-label="Port ${q}, ${c||'no cable'}"><b>${q}</b><div>${[0,1].map(j=>`<i class="${l.port[q][j]}${SW.flash(s,q,j)?' f':''}"></i>`).join('')}</div><small>${c?c+(s.poe[q]?' PoE':''):'empty'}</small></button>`}).join('');
+ $('m').innerHTML=`<b>${esc(f.n)}</b>`+(s.msg?`<span class="y">${esc(s.msg)}</span>`:'')+`<span>${esc(f.t)}</span><small>Manual page ${[].concat(f.p).join(', ')}.</small>`;
+ $('o').innerHTML=`<b>Port ${n}</b><div class="g"><span>Cable</span>${SW.links(n).map(x=>P('link:'+x,x?x=='SFP'?'SFP module':x+' Mbps':'None',L==x)).join('')}</div>`+(SW.up(n)?'':`<div class="g"><span>Power</span>${P('poe','Device powered by PoE',s.poe[n])}</div>`)+(s.mode==2?`<div class="g"><span>VLAN</span>${SW.VN.map((t,i)=>P('vlan:'+i,t,(s.vlan[n]||0)==i)).join('')}</div>`:'')+`<div class="g"><span>Error</span>${SW.errs(s,n).map(e=>P('err:'+e,SW.ERR[e].n,s.err[n]==e)).join('')}</div>`;
+ $('h').innerHTML=`<button data-k="hold">Hold LED MODE 3 seconds</button><button data-k="sd">${s.sd?'Take the microSD card out':'Put a microSD card in'}</button><button data-k="hot">${s.hot?'Fan and heat are good again':'Stopped fan or heat'}</button><button data-k="power">Take the power ${s.on?'off':'on'}</button><button data-k="fresh">Start again</button>`.replace('Take the power on','Give it power');
+ parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+function key(a){SW.key(s,a);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;key(k);document.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){SW.go(s,g.go);draw()}});addEventListener('resize',draw);draw();
+</script></body></html>

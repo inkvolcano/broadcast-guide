@@ -38,7 +38,7 @@ const U1_REMOTE=k=>{
  pt(k.rbox(79*s,31*s,.3*s,4*s,b.body('#0c0e0f'),0),257.2,22.2,0,0);for(const [x,i,l] of [[238,'com1','1 - 4'],[276,'com2','5 - 8']]){const g=new T.Group,d=U1_DS(k,b);g.add(d);pt(g,x,16,i,.3);b.text(U,'ULTIMATTE',P(x,26.6),2.4,{z:.7});b.text(U,l,P(x,30),2.4,{z:.7})}
  for(const x of [102.2,114.9,315.2,328.2])pt(b.screw(3.2,0,'#1a1d1f'),x,52.6,0,0);
  /* ledge with the connectors: they look down */
- const E=k.group(R,0,(H/2-LY)*s,0);E.rotation.x=Math.PI/2;const /* the part is tilted and its content turned back, so that the camera comes from behind and below */pc=(o,x,d,i,p={})=>{const g=new T.Group;g.rotation.x=-.6;o.rotation.x=.6;g.add(o);k.put(E,g,(x-W/2)*s,(d-70)*s,.3*s);k.part(i,g,{zoom:4,az:.15,el:-.05,...p})};
+ const E=k.group(R,0,(H/2-LY)*s,0);E.rotation.x=Math.PI/2;const /* the part is tilted and its content turned back, so that the camera comes from behind and below */pc=(o,x,d,i,p={})=>{const g=new T.Group;g.rotation.x=-.6;o.rotation.x=.6;g.add(o);k.put(E,g,(x-W/2)*s,(d-70)*s,.3*s);k.part(i,g,{zoom:4,n:[0,.565,.825],az:.15,el:-.05,...p})};
  const bl=(x1,x2,d,h,c)=>k.put(E,k.rbox((x2-x1)*s,h*s,.3*s,.4*s,b.body(c),0),((x1+x2)/2-W/2)*s,(d-70)*s,0);bl(6,426,51.4,36.6,'#24282a');
  {const g=new T.Group;for(const [y,c] of [[-1.6,'#30c04c'],[1.6,'#d8352c']])k.put(g,k.mesh(new T.CircleGeometry(1.1*s,16),new T.MeshBasicMaterial({color:new T.Color(c).convertSRGBToLinear(),toneMapped:false})),0,y*s,.4*s);pc(g,78.5,49,'leds')}
  for(const [x,i] of [[90.5,'lan1'],[105.3,'lan2']])pc(b.rj45(13.4,11.5,{led:false}),x,49,i);

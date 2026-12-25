@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["RMC-300C Instruction Manual (Datavideo)", "http://resource.datavideo.com/Instruction_Manuals/RMC-300C_E3_A4_EN.pdf", "E3, 25 October 2019"]], "items": [
+{"id": "f1", "n": "The RMC-300C is not found", "p": [30], "do": [["The network is in another range", "Check that the router uses 192.168.100.xx. The RMC-300C starts with 192.168.100.200."], ["", "Look for it with the DVIP Net Config tool."]], "k": "network ip"},
+{"id": "f2", "n": "The RMC-300C is connected, but does not control the PTC cameras", "p": [30], "do": [["The IP address is red: it is in another network range", "Change it with the DVIP Net Config tool."], ["The address is not red", "Set switches 1 and 4 under the camera to On."]], "k": "no control ptz"},
+{"id": "f3", "n": "The Reset button does not change the IP address", "p": [30], "do": [["Fixed IP mode is on", "Remove the check mark at Using Fixed IP Mode, press Save, and then press Reset."]], "k": "network"}]});

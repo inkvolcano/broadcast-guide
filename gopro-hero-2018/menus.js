@@ -1,0 +1,65 @@
+/* Settings of the GoPro HERO (2018). s(name, text, printed pages, options, extra). */
+const MENUS=(()=>{const s=(n,what,p,opts,o={})=>({n,what,p:PG(p),...(opts?{opts}:{}),...o}),t=(n,p,what,items)=>({n,p:PG(p),what,items}),FOV='Wide (default), Medium, Narrow';
+return {title:'Touch screen and settings',frame:'menu.html',intro:'The screen is a working copy of the pictures in the manual. Where the manual describes a setting but does not show its screen, the setting is only listed here in words.',tabs:[
+t('Capture modes',[16,17,18,19],'Tap the icon at the lower left of the main screen, then a mode. Swipe up for the full list. The Mode button also goes through the modes.',[
+ s('Video','Normal video. It starts on 1080p at 60 frames per second, Wide, with Video Stabilization and Auto Low Light on.',37,'',{go:'capture',k:'record film'}),
+ s('Photo','One photo of 10 megapixels. Hold the Shutter button for 4 photos per second, up to 30 photos.',42,'',{go:'photo',k:'picture still continuous'}),
+ s('Burst','10 photos in 1 second, for fast action.',44,'',{go:'burst',k:'series sport'}),
+ s('Time Lapse Video','A video made of one picture every 0.5 seconds. In 1080p, without sound.',45,'',{go:'lapsev',k:'interval'}),
+ s('Time Lapse Photo','A series of photos, one every 0.5 seconds.',45,'',{go:'lapsep',k:'interval'})]),
+t('Video settings',[37,38,39,40,41],'Tap a setting at the bottom of the main screen. For the advanced settings, swipe left.',[
+ s('RES, resolution','1440p has a taller picture (4:3), good for a camera on your body. 1080p has the shape of a TV (16:9).',[37,38,40],'1440p, 1080p',{go:'res',k:'resolution 4k quality'}),
+ s('FPS, frames per second','A higher value is better for fast action and slow motion.',[38,40],'60, 30 (NTSC) or 50, 25 (PAL)',{go:'fps',k:'frame rate slow motion'}),
+ s('FOV, field of view','How much of the scene you see. 1440p works in Wide only.',[39,40],FOV,{go:'fov',k:'lens fisheye zoom'}),
+ s('Video Stabilization','Makes the picture steadier. In Wide, the picture is cropped 10%. A narrower view gives a stronger effect.',41,'On (default), Off',{go:'st',k:'shake steady'}),
+ s('Auto Low Light','In the dark, the camera goes from 60 to 30 frames per second when it can. Video Stabilization is then off for that time.',41,'On (default), Off',{go:'adv',k:'dark night'})]),
+t('Photo and time lapse settings',[42,43,44,46],'These modes have few settings. All photos are 10 megapixels.',[
+ s('FOV (Photo)','How much of the scene you see.',42,FOV,{go:'photo',k:'field of view lens'}),
+ s('WDR, Wide Dynamic Range','More detail in dark and bright areas. For the Photo mode only. Swipe left to find it.',43,'Off (default), On',{go:'wdr',k:'hdr contrast'}),
+ s('FOV (Burst)','How much of the scene you see.',44,FOV,{go:'burst'}),
+ s('FOV (time lapse video and photo)','How much of the scene you see. The time between pictures is always 0.5 seconds.',46,'Wide, Medium, Narrow',{go:'lapsev',k:'interval'})]),
+t('Exposure Control',[47,48,49],'Exposure from one part of the picture. Press the touch display until a square shrinks to the middle.',[
+ s('Auto Exposure','Drag the square to the part that sets the exposure, or tap that part. Then tap the check mark.',47,'',{go:'exp',k:'metering'}),
+ s('Locked Exposure','Tap Auto Exposure to change it. The exposure stays at that level until you cancel it.',48,'',{go:'exp.lock',k:'ae lock'}),
+ s('Turn it off','Press the display until the square appears and tap the cross at the lower left. It also turns off when you choose another mode or restart the camera.',49,'',{go:'exp'})]),
+t('QuikCapture and voice',[20,21,25,26,27],'Record without looking for a menu.',[
+ s('QuikCapture','Press the Shutter button with the camera off: it turns on and records. Press again and it stops and turns off.',[20,21],'On (default), Off',{go:'prefs',k:'quick start'}),
+ s('Time lapse photos with QuikCapture','Hold the Shutter button for 3 seconds with the camera off.',21),
+ s('Voice Control','Swipe down and tap the voice button, or tap Preferences > On Camera Voice Control. It turns off when the camera turns off.',25,'',{go:'menu',k:'speech commands'}),
+ s('Action commands','These work in any mode.',26,'"GoPro start recording", "GoPro HiLight", "That was sick" (HiLight Tag), "GoPro stop recording", "GoPro take a photo", "GoPro shoot burst", "GoPro start time lapse", "GoPro stop time lapse", "GoPro turn off"'),
+ s('Mode commands','These change the mode. Then press the Shutter button.',27,'"GoPro Video mode", "GoPro Photo mode", "GoPro Burst mode", "GoPro Time Lapse mode"',{warn:'Stop a recording first before you give a new command.'}),
+ s('Voice language','Swipe down and tap Preferences > Language in the Voice Control section.',27,'',{go:'prefs'}),
+ s('HiLight Tag','Marks a moment. Press the Mode button while recording or playing back.',24,'',{go:'rec',k:'mark highlight'})]),
+t('Playback and copying',[28,29,30,31,34,35,36],'Swipe right on the main screen to see your files. Swipe down to leave.',[
+ s('View files','Tap a file for full screen.',28,'',{go:'media',k:'gallery'}),
+ s('Save a video frame as a photo','Play the video, pause at the frame, tap the photo button and then the check mark.',29,'',{go:'media',k:'still screenshot'}),
+ s('Watch on a TV','Choose Preferences > HDMI Output > Media and connect a micro HDMI cable, sold separately. Mode moves through the controls, Shutter selects.',30,'',{go:'prefs',k:'hdmi television'}),
+ s('Live picture on a TV','Choose Preferences > HDMI Output > Live. The TV shows the picture without icons.',31,'',{go:'prefs',k:'hdmi monitor clean output'}),
+ s('Copy to a computer','Connect the USB-C cable and use Quik for desktop, or put the card in a card reader.',34,'',{k:'transfer usb'}),
+ s('Upload to the cloud','With a GoPro Plus subscription, the camera uploads by itself when it is on power and the battery is full.',[34,35,36],'Connect > Auto Upload',{go:'menu',k:'backup subscription'})]),
+t('Connect and Preferences',[50,51,52,53],'Swipe down on the main screen. Tap a setting, then an option.',[
+ s('Wireless Connections','Turn wireless on to use the GoPro app again after the first time.',32,'Connect > Wireless Connections',{go:'menu',k:'wifi bluetooth phone pair'}),
+ s('Name & Password','Shows the name and password of the camera.',67,'Connect > Name & Password',{go:'menu',k:'username'}),
+ s('Date and time','Set by the app or Quik for desktop, or by hand.',50,'',{go:'prefs',k:'clock'}),
+ s('Beep Volume','The volume of the camera sounds.',50,'High (default), Med, Low, Off',{go:'prefs',k:'sound'}),
+ s('LED','Which status lights blink.',50,'All On (default), All Off, Front Off',{go:'prefs',k:'light red tally'}),
+ s('Default Mode','The mode after you turn the camera on. It does not change QuikCapture.',51,'Video (default), Time Lapse Video, Photo, Burst, Time Lapse Photo',{go:'prefs'}),
+ s('Auto Off','Turns the camera off after a while.',51,'5, 15 (default) or 30 minutes, Never',{go:'prefs',k:'battery sleep'}),
+ s('Screensaver','Turns the touch display off. The buttons and Voice Control still work. Tap the display to turn it on.',51,'1 (default), 2 or 3 minutes, Never',{go:'prefs'}),
+ s('Brightness','The brightness of the touch display.',51,'10% to 100% (default)',{go:'prefs'}),
+ s('Auto-Rotation','Keeps the picture upright when the camera is upside down.',52,'Auto, Up (default), Down',{go:'prefs',k:'orientation rotate'}),
+ s('Lock the touch display','Swipe down and tap the lock button. Tap it again to unlock.',15,'',{go:'menu',k:'screen lock'}),
+ s('Language','The language on the camera.',52,'',{go:'prefs'}),
+ s('Video Format','The right one for your region prevents flicker with indoor lights.',53,'NTSC, PAL',{go:'prefs',k:'flicker 50hz 60hz'}),
+ s('Format SD Card','Preferences > Format SD Card > Delete.',8,'',{go:'prefs',warn:'Formatting erases all media on the card.',k:'erase'}),
+ s('About This GoPro','The software version and the serial number.',[11,68],'',{go:'prefs',k:'firmware version'}),
+ s('Reset','Sets the connections, the settings or everything back.',55,'Connect > Reset Connections, Preferences > Camera Defaults, Preferences > Factory Reset',{go:'prefs',k:'factory defaults'})]),
+t('Messages and help',[54,55,64,67],'What the camera can say, and what to do.',[
+ s('Temperature icon','The camera is too hot. Let it cool down. It turns itself off when needed.',54,'',{k:'overheating hot'}),
+ s('File Repair icon','The camera tries to repair a damaged file and says when it is done. Then press any button.',54),
+ s('NO SD','There is no card in the camera.',54,'',{k:'memory card'}),
+ s('FULL','The card is full. Delete files or use another card.',[8,54],'',{k:'memory card'}),
+ s('SD ERR','The camera cannot read the card. Format it in the camera, which erases it.',54,'',{k:'memory card error'}),
+ s('Low battery','The message comes below 10%. If the battery runs out, the camera saves the video and turns off.',64),
+ s('The camera does not respond','Hold the Mode button for 8 seconds. The camera restarts and keeps its settings.',55,'',{k:'frozen hang restart'}),
+ s('Playback on a computer is choppy','The player may not support the H.264 codec, or the computer may be too slow.',67,'',{k:'stutter'})])]}})();

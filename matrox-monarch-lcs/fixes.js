@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Monarch LCS User Guide v1.1.19 (PDF)", "https://ftp.matrox.com/pub/video/doc/Matrox%20Monarch%20LCS%20User%20Guide_v1.1.19.pdf", "Y11387-300-01119, 9 April 2021"]], "items": [
+{"id": "f1", "n": "The yellow Warning light is on", "p": [26, 39], "do": [["There is an error with streaming, recording, the fan or the temperature, or the network cable is loose", "Read the messages on the Status page. Click Clear messages when you have solved it."]], "k": "led alert"},
+{"id": "f2", "n": "The ENCD light is red", "p": [26], "do": [["Red: both processes have failed. Flashing red: one of the two has stopped", "Read the messages on the Status page."]], "k": "led stream recording stopped"},
+{"id": "f3", "n": "One channel has stopped while the other goes on", "p": [39], "do": [["For example, the storage is full", "Solve that and start the channel from the Command Center. Do not press ENCD: that stops the other channel too."]], "k": "recording stream failed"},
+{"id": "f4", "n": "The recording or stream has no sound, and there is no error", "p": [39], "do": [["The analog audio is missing. The Monarch does not report that", "Check the audio cable."]], "k": "silent"},
+{"id": "f5", "n": "Faulty or Critical at the fan or temperature", "msg": 1, "p": [40], "do": [["", "Check that the fan turns and is free, that the unit is not on paper, and that there is enough fresh air."]], "k": "overheating"},
+{"id": "f6", "n": "Failed next to the Connection Code", "msg": 1, "p": [55], "do": [["The Wowza code is wrong or older than 24 hours, or there is no network", "Get a new code and check the network."]], "k": "streaming token"},
+{"id": "f7", "n": "An error on the preview monitor", "msg": 1, "p": [21], "do": [["The monitor does not support the resolution of the input", "Use another monitor."]], "k": "hdmi out no picture"},
+{"id": "f8", "n": "The stream has a lower resolution than you set", "p": [21], "do": [["The input is smaller, and the Monarch does not enlarge it", ""]], "k": "upscale quality"},
+{"id": "f9", "n": "Your settings are gone", "p": [40], "do": [["You left the Settings page before clicking Apply", "Set them again and click Apply."]], "k": "lost"}]});

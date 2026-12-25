@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["JVC VF-HP790G instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LST1110-001C.pdf", "20 pages, LST1110-001C"]], "items": [
+{"id": "f1", "n": "The viewfinder does not turn on", "p": [18], "do": [["The VF cable or power cable is loose", "Push it in fully."], ["The camera or remote control is off", "Turn it on."]], "k": "no power"},
+{"id": "f2", "n": "No picture in the viewfinder", "p": [18], "do": [["The VF cable is loose", "Push it in fully."], ["The camera or remote control is off, or set wrongly", "Check it."], ["The input is wrong", "Check [INPUT SOURCE] in the [VIDEO FORMAT] menu."], ["[INPUT SIGNAL] is set to MANUAL", "Set it to AUTO, or set the right format."]], "k": "black screen"},
+{"id": "f3", "n": "The color is wrong or missing", "p": [18], "do": [["A cable is loose", "Push it in fully."], ["", "Adjust CONTRAST and BRIGHT."], ["[BLACK & WHITE] is on in the [OTHERS] menu", "Set it to COLOR."]], "k": "colour monochrome"},
+{"id": "f4", "n": "The picture in the viewfinder is blurred", "p": [18], "do": [["", "Adjust BRIGHT and PEAKING."]], "k": "soft focus"},
+{"id": "f5", "n": "The picture is distorted or has the wrong size", "p": [18], "do": [["", "Check the settings of the [VIDEO FORMAT] menu."]], "k": "aspect ratio"}]});

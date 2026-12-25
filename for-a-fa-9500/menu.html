@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FA-9500 practice copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#17181a;color:#eef0f0;font:16px/1.45 Barlow,system-ui,sans-serif;padding:12px}button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}[hidden]{display:none!important}:focus-visible{outline:3px solid #7cc0f0;outline-offset:2px}a{color:#8fd0ff}
+#w{display:grid;gap:12px;max-width:1180px;margin:auto}.bx{background:#25272a;border-radius:6px;padding:12px 14px}.bx p{margin:4px 0}h2{font:700 19px "Barlow Semi Condensed",Arial,sans-serif;margin:0 0 4px}h2 small{color:#b9bcc0;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row button,.row select{background:#3b3c3f;border:1px solid #6a6c70;border-radius:5px;min-height:44px;padding:0 14px;max-width:100%}.row button[aria-pressed=true]{background:#eef0f0;color:#17181a;border-color:#eef0f0}
+#pn{background:#33262a;border-radius:6px;padding:14px;display:grid;gap:14px;grid-template-columns:auto minmax(280px,1fr);align-items:center}
+.lf{display:flex;gap:10px;align-items:center}.lf>div{display:grid;gap:7px}.lf ul{list-style:none;margin:0;padding:8px;background:#10131f;border-radius:3px;font:600 13px/1.5 "Barlow Semi Condensed",Arial,sans-serif;color:#8d93a0;width:86px}.lf li.gr{color:#63f07a}
+#pn button{border:1px solid #1b1315;border-radius:5px;background:#a9a8a8;color:#1c1c1e;font:700 14px/1.1 "Barlow Semi Condensed",Arial,sans-serif;min-height:44px;padding:4px 8px}#pn .lf button{width:74px}
+#lc{width:100%;display:block;border:8px solid #0a0b0c;border-radius:3px}
+.kn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;grid-column:1/-1}.kn>div{background:#271c1f;border-radius:8px;padding:8px;display:grid;gap:6px;justify-items:center;border:2px solid #4d3c41}.kn>div.on{border-color:#f3ead0}.kn span{display:flex;gap:6px;width:100%}.kn span button{flex:1;font-size:20px!important}#pn .kn .un,#pn .kn .pr{width:100%;font-size:12px}
+.ar{display:grid;grid-template-columns:repeat(2,64px);gap:8px;align-content:center}.ar .wd{grid-column:1/-1}.bt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bt i{display:block;font-style:normal;font-size:13px}
+#pn button.g{background:#b7dca0}#pn button.g.cur{background:#7dff4d}#pn button.r{background:#ff6a5c}#pn button.o{background:#e5b483}#pn button.o.cur{background:#ff9a2e}#pn button.w{background:#fffbe9}#pn button.un.o{background:#ff9a2e}#pn button.un.act{box-shadow:0 0 0 2px #fff}
+#msg{min-height:1.5em;font-weight:600}#op{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 14px}#op label{min-height:40px;display:flex;gap:9px;align-items:center}#op input{width:20px;height:20px}
+@media(max-width:700px){#pn{grid-template-columns:minmax(0,1fr);padding:10px}.lf{justify-content:space-between}.kn{gap:5px}.kn>div{padding:6px 4px}.kn span{gap:3px}#pn .kn button{padding:2px}.bt{gap:5px}.bt i{font-size:11.5px}#pn .bt button{padding:3px 2px}.ar{grid-template-columns:repeat(5,1fr);gap:5px}.ar .wd{grid-column:auto}#pn .ar button{padding:2px}}
+@media(prefers-reduced-motion:no-preference){.fl{animation:f 1s steps(2,jump-none) infinite}@keyframes f{to{filter:brightness(.45)}}}
+@media(prefers-reduced-motion:reduce){.fl{outline:3px dashed #fff}}
+</style></head><body><div id="w">
+<div id="pn"></div>
+<div class="bx"><p id="msg" role="status"></p><div id="inf"></div></div>
+<div class="bx"><div class="row"><label>Go to a menu <select id="jump"></select></label><button id="h0">Press</button><button id="h1">Press and hold</button><button id="f0">Turn 1 step</button><button id="f1">Turn 10 steps</button></div></div>
+<div class="bx"><h2>Options in the unit</h2><p>Some menus only show with an option. The signals in this copy are the ones in the manual’s own pictures: 1080/59i at SDI IN1 and 525/60 at the other inputs.</p><div id="op"></div></div></div>
+<script src="lcd.js"></script><script src="engine.js"></script><script src="pages-video1.js"></script><script src="pages-video2.js"></script><script src="pages-audio.js"></script><script src="menu.js"></script></body></html>

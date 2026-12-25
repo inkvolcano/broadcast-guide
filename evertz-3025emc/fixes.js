@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["3025EMC Master Control Switching & Channel Branding, System Manual, version 3.0.3", "https://evertz.com/resources/manuals/?id=187", "January 2013"]], "items": [
+{"id": "f1", "n": "The sound drops out at a switch, and you look for the cause", "p": [100], "do": [["The mute on audio errors hides the problem", "On the As-Run/Diagnostics tab, tick Disable FIFO Mute to turn this mute off while you search."]], "k": "audio mute embedded"}]});

@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DJI SDR Transmission User Guide v1.0 (PDF)", "https://dl.djicdn.com/downloads/DJI_SDR_Transmission/20240913/UM/DJI_SDR_Transmission_User_Guide_v1.0_EN.pdf", "2024.07"]], "items": [
+{"id": "f1", "n": "A firmware update fails", "p": [9], "do": [["The connection or power dropped", "Restart the device and try again. Leave the cable and battery in during an update."]], "k": "firmware"},
+{"id": "f2", "n": "The device gets hot", "p": [12], "do": [["The fan mode Rec Low cools less", "Choose Standard or High."], ["The air vent is covered", "Keep it free."]], "k": "overheating, fan"},
+{"id": "f3", "n": "There is no picture from the transmitter", "p": [15], "do": [["The transmitter and receiver are not linked", "Choose CTRL.A or CTRL.B on the receiver, then hold the link button on the transmitter."]], "k": "pairing, linking, no signal"},
+{"id": "f4", "n": "The connection is worse in Broadcast mode", "p": [16], "do": [["The transmission is weaker while Broadcast mode is on", "Use Control mode when you do not need the extra receivers."]], "k": "range, lag"}]});

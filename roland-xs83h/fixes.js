@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["XS-82H/XS-83H/XS-84H Owner’s Manual", "https://static.roland.com/assets/media/pdf/XS-82H_XS-83H_XS-84H_eng04_W.pdf", ""]], "items": [
+{"id": "f1", "n": "There is no picture on an input", "p": [29], "do": [["The signal type of the channel is wrong", "Set the right one."], ["The source is protected", "Set HDCP INPUT ENABLE to ENABLE."]], "k": "no video"},
+{"id": "f2", "n": "There is no picture on an output", "p": [29], "do": [["The resolution is wrong", "Set it under VIDEO OUTPUT."], ["The signal is protected", "Set HDCP OUTPUT ENABLE to ENABLE and use a monitor with HDCP."], ["HDMI and HDBaseT of one channel don't work together; HDMI goes first", "Choose the output with OUTPUT SELECT."]], "k": "no video"},
+{"id": "f3", "n": "The colors are wrong", "p": [29], "do": [["", "Set COLOR SPACE right for VIDEO INPUT and VIDEO OUTPUT."]], "k": "tint"},
+{"id": "f4", "n": "The edges of the picture are cut off", "p": [29], "do": [["The display uses overscan", "Change its settings."]]},
+{"id": "f5", "n": "There is no or too little sound", "p": [29], "do": [["", "Check the volume of the amplifier and of the unit, and the INPUT GAIN of audio channels 1 and 2."], ["A condenser microphone has no power", "Set PHANTOM POWER to ON."], ["Protected signals are mixed in while HDCP OUTPUT ENABLE is DISABLE", "Change that."]], "k": "no audio"},
+{"id": "f6", "n": "A USB stick can't be read", "p": [29], "do": [["It was not formatted in the unit", "Format it there. Not every stick works."]], "k": "flash drive"},
+{"id": "f7", "n": "The unit is very hot", "p": [29], "do": [["The fan may have stopped", "Stop using it and contact Roland service."]], "k": "overheating"}]});

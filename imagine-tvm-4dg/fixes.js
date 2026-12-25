@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["TVM-4DG Installation and Operation Handbook, rev. A", "https://www.markertek.com/Attachments/Manuals/Imagine/TVM-4DG-Manual.pdf", "July 2009"]], "items": [
+{"id": "f1", "n": "The waveform is not locked with External Reference", "p": [68], "do": [["The reference signal is too low or its sync is too noisy", "Check its level."], ["There is no reference signal, or it is not synchronous", "Choose Internal Reference (INT REF) or correct the signal."]], "k": "genlock sync"},
+{"id": "f2", "n": "SDI inputs are not shown right", "p": [68], "do": [["The inputs are not terminated", "Terminate them."]], "k": "no picture"},
+{"id": "f3", "n": "No connection through the VFlash port", "p": [68], "do": [["The IP address is wrong", "Enter the right one in the setup menu."], ["The network cable is of the wrong type", "Use a crossover cable straight to a computer, or a normal cable in a network."]], "k": "update ethernet offline"},
+{"id": "f4", "n": "A problem stays although the cables and settings are right", "p": [68, 69], "do": [["", "Do a cold start: hold EXIT, LINE and PICT for at least 5 seconds. This erases all settings, but keeps the IP address."]], "k": "factory reset"}]});

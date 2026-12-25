@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["MG20XU to MG12 Owner's Manual (PDF)", "https://data.yamaha.com/files/download/other_assets/4/331024/mg20xu_en_om_e0.pdf", ""]], "items": [
+{"id": "f1", "n": "The mixer does not turn on", "p": [31], "do": [["The power strip or generator is off", "Turn it on."]], "k": "no power dead"},
+{"id": "f2", "n": "No sound", "p": [29, 30, 31], "do": [["A cable, microphone or speaker is not connected well", "Check them."], ["The levels are down", "Set GAIN, the channel faders and the STEREO master."], ["A condenser microphone has no power", "Turn on PHANTOM +48V, with the speakers off."], ["The bus or LINE/USB switches are wrong", "Check them."]], "k": "silent"},
+{"id": "f3", "n": "No sound from STEREO OUT", "p": [31], "do": [["", "Turn on ON and ST of the channels, and ON of the STEREO master."]], "k": "silent"},
+{"id": "f4", "n": "No sound from the AUX SEND outputs", "p": [31], "do": [["", "Turn on ON of the channels, and set AUX and SEND MASTER."]], "k": "silent"},
+{"id": "f5", "n": "No sound from the monitor or headphones", "p": [31], "do": [["PFL is on for channels that you do not use", "Turn it off."]], "k": "silent phones"},
+{"id": "f6", "n": "The sound is soft, distorted or noisy", "p": [31], "do": [["The microphone is in the wrong input", "Use MIC or MIC/LINE."], ["PAD does not fit", "Off for microphones, on for +4 dBu devices on a mono channel."], ["Two plugs are in the same channel", "Use only one."], ["An effect or compressor is too high", "Turn it down."]], "k": "hiss clipping"}]});

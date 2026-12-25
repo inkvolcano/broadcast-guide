@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Head practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.two{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}
+label{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px;min-height:36px}label output{text-align:end;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#86d3d1;min-height:28px}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b button{min-height:42px;min-width:46px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.b button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+.b output{align-self:center;min-width:3.5em;text-align:center;font-variant-numeric:tabular-nums}
+#say{margin:0;padding:11px 14px;min-height:4.6em;background:#1f2324;border-radius:4px;font-size:15px}#say b{font-weight:600}
+.n{margin:0;font-size:14px;color:#aab1b3}
+@media(max-width:560px){main{padding:12px}label{grid-template-columns:7.5em minmax(0,1fr) 4.6em}.row{grid-template-columns:1fr;gap:5px}}
+</style></head><body><main><p id="say" aria-live="polite"></p><div class="two"><section class="rows" id="a"></section><section class="rows" id="b"></section></div><p class="n" id="note"></p></main>
+<script>
+/* Practice panel for the MRMC AFC heads: load and mounting, start of a session, moves. Hand-written; order from PDF p. 18 to 21, sizes and limits from p. 43 and 44. */
+{const $=q=>document.querySelector(q),id=new URLSearchParams(location.search).get('m')||'s',N={s:'AFC 100S',n:'AFC 100',e:'AFC 180S'}[id],V=id=='e'?48:24,SP=id=='e'?180:100,slip=id!='n';
+const X={pan:0,tilt:0,un:0,pw:0,net:0},S={kg:6,bal:0,cab:0,mhc:0,home:0,lim:0};let msg='The head has no power switch. Fit and balance the camera first, and then connect the cables.';
+const seg=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,v])=>`<button data-a="${k}:${v}">${t}</button>`).join('')}</div></div>`;
+$('#a').innerHTML=`<h2>Camera and mounting</h2><label>Camera and lens<input type="range" id="kg" min="0" max="20" step="0.5"><output id="okg"></output></label>`+seg('Mounting','un',[['Upright',0],['Underslung',1]])+seg('Camera leans','bal',[['Forwards',-1],['Not',0],['Backwards',1]])+`<h2>Move the head</h2>`+seg('Pan','mpan',[['Left',1],['Right',-1],['Centre',0]])+seg('Tilt','mtilt',[['Up',1],['Down',-1],['Level',0]]);
+$('#b').innerHTML=`<h2>Start a session</h2>`+seg('Other cables','cab',[['Not yet',0],['Connected',1]])+seg(V+' V power cable','pw',[['Out',0],['In',1]])+seg('MHC on the PC','mhc',[['Closed',0],['Started',1]])+seg('Home the axes','home',[['Not yet',0],['Done',1]])+seg('Limits','lim',[['Factory',0],['Your own',1]]);
+$('#note').textContent='The order of the steps, the payload and the speed come from the manual. The panel and the size of each step are our own. The manual gives no range for pan and tilt, and does not picture the MHC software.';
+const show=()=>{$('#say').textContent=msg;$('#kg').value=S.kg;$('#okg').textContent=S.kg.toFixed(1)+' kg';for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(k in X||k in S)b.setAttribute('aria-pressed',String((k in X?X[k]:S[k])==v))}X.net=X.pw&&S.cab&&S.mhc?1:0;parent.postMessage({sim:{state:{x:{...X}}}},'*')};
+$('#kg').oninput=e=>{S.kg=+e.target.value;msg=S.kg>14?`${S.kg} kg is too much: the head carries up to 14 kg.`:`${S.kg} kg is within the 14 kg that the head carries.`;show()};
+const act=a=>{let [k,v]=a.split(':');v=+v;
+ if(k=='un'){if(X.pw)msg='Take the power cable out before you mount the head another way.';else{X.un=v;X.pan=X.tilt=0;S.home=0;msg=v?`Underslung: the head hangs from its base, ${slip?350:324} mm from top to platform. Home it by hand: the automatic way can turn the camera 180° away.`:`Upright: the head stands on its base, ${slip?262:236} mm high.`}}
+ else if(k=='bal'){S.bal=v;X.tilt=X.pw?X.tilt:v*20;msg=v?'The camera drops '+(v<0?'forwards: it is too heavy at the front. Move it back.':'backwards. Move it forwards.')+' A long, heavy lens needs the balanced offset platform.':'The camera stays level with the power off: it is balanced.'}
+ else if(k=='cab'){if(!v&&X.pw)msg='Take the power cable out first.';else{S.cab=v;msg=v?'All other cables are in. Connect the power last.':'The cables are out.'}}
+ else if(k=='pw'){if(v&&S.bal)msg='Balance the camera first.';else if(v&&!S.cab)msg='Connect all other cables first, and the power last.';else{X.pw=v;if(!v)S.home=0;msg=v?'The power light comes on: the head is on. Wait before you power up a controller, so that they don’t start on the network at the same time.':'The head is off. It forgets its zero positions.'}}
+ else if(k=='mhc'){if(v&&!X.pw)msg='Power up the head first, and then start MHC.';else{S.mhc=v;if(!v)S.home=0;msg=v?'MHC finds the head. Check the control directions in Preferences, and then home the axes.':'MHC is closed.'}}
+ else if(k=='home'){if(v&&!S.mhc)msg='Start MHC first.';else{S.home=v;if(v)X.pan=X.tilt=0;msg=v?(X.un?'You pointed the camera by hand and set this as zero.':'MHC moved each axis to its home position. Home every axis on its own, the lens too.'):'The axes have no zero, so the limits don’t work.'}}
+ else if(k=='lim'){if(v&&!S.home)msg='Home the axes first.';else{S.lim=v;msg=v?'You set your own limits on the Robot Setting page of MHC.':'The factory limits are fine for most uses.'}}
+ else{if(!X.pw||!S.mhc)msg='The head needs power and a controller to move.';else if(!S.home)msg='Home the axes first. Without zero positions the head ignores its limits.';else if(k=='mpan'){X.pan=v?X.pan+v*30:0;msg=`Pan, up to ${SP}° per second.`+(slip?' The slip rings keep the cables from winding up.':' This head has no slip rings: watch that the cables don’t wind up.')}else{X.tilt=v?Math.max(-30,Math.min(30,X.tilt+v*10)):0;msg=`Tilt, up to ${SP}° per second.`}}
+ show()};
+const go=g=>{msg={start:'Follow the steps from top to bottom.',load:'Set the weight and check the balance here.',move:'Move the head here.'}[g.split('|')[0]]||msg;show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,go,X,S,show}}
+</script></body></html>

@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Kaleido-X (7RU) Hardware Description & Installation Manual", "https://cdn-docs.av-iq.com/other/Kaleido-X_7RU_InstallationManual.pdf", "808-99M02-114, 17 December 2014"]], "items": [
+{"id": "f1", "n": "The link between the two frames is lost", "p": [82], "do": [["For example, a cable is loose. Both frames work on, but without the pictures and data from the other frame", "Check the cable of the expansion cards."]], "k": "no signal multiviewer"},
+{"id": "f2", "n": "Cannot communicate with master", "msg": 1, "p": [84], "do": [["The network cable is loose, or the IP settings are wrong", "Check them."]], "k": "error message expansion"}]});

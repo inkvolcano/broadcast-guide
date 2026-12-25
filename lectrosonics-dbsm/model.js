@@ -1,0 +1,2 @@
+/* DBSM: the panel measured in the maker's straight front photo (pixels at 1500 x 2000), set on the shared case. */
+function LectroDBSM(k) { TXModel(k, { label: '#262f35', whip: 113.8, wlab: '', cap: '#b3211c', ir: 'slot', glass: DBC.bg, act: [.82, .83], rest: DBREST, sq: 1, pos: { up: [853, 547], dn: [1176, 547], menu: [855, 1503], back: [1180, 1503], pwr: [1178, 1025], enc: [600, 467], batt: [601, 642], m10: [602, 1408], m20: [603, 1582], tb: [688, 645], sens: [1222, 771], logo: [1290, 1290], win: [580, 797, 916, 1250] } }); }

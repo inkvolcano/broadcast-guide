@@ -1,0 +1,30 @@
+/* Connectors, screws, lights and printing for small Roland converters (VC-50HD, VC-30HD). All numbers are millimetres. s = units per mm. */
+function SmallKit(k,s){
+ const T=k.T,P=HDParts(k,s),{rb,cy,bx,rg,pl,put}=P,u=v=>v*s,root=k.group(null,0,0,0),on=[];let cur={};k.screens.push(S=>{cur=S;on.forEach(f=>f(S.L||{},S))});
+ const col=c=>new T.Color(c).convertSRGBToLinear(),ink=c=>new T.MeshBasicMaterial({color:col(c),toneMapped:false}),flat=(g,m)=>{const o=new T.Mesh(g,m);o.userData.ink=1;return o};
+ const dk=(c,r,f)=>P.dark(c,r,{reflectivity:f,envMapIntensity:.55}),HOLE=new T.MeshBasicMaterial({color:'#020202',toneMapped:false}),GLOSS=dk('#0a0b0c',.4,.16),BLK=dk('#121315',.5,.13),CHR=P.CHR,NI=P.NI,NI2=k.mat('#9d9c98',{metalness:.9,roughness:.36}),SCR=dk('#1a1b1d',.42,.2),INS=dk('#17181a',.6,.1);
+ const fc=(n,x,y,z)=>k.face(root,n,u(x),u(y),u(z));
+ const screw=(f,x,y,r=2.4,z=0,m=NI)=>{const g=new T.Group;g.add(cy(r,.4,m));put(g,cy(r*.97,.75,m,{top:r*.55}),0,0,.4);for(const w of [[r*1.05,r*.3],[r*.3,r*1.05]])put(g,bx(w[0],w[1],.1,HOLE),0,0,1.1);put(f,g,x,y,z);return g};
+ const sheet=(f,w,h,z,sc,X0,Y0,draw,color,qq=14)=>{const c=document.createElement('canvas');c.width=Math.round(w*qq);c.height=Math.round(h*qq);const g=c.getContext('2d'),t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;const o=flat(new T.PlaneGeometry(u(w),u(h)),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2}));o.raycast=()=>{};put(f,o,0,0,z);
+  const go=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.scale(qq/sc,qq/sc);g.translate(-X0,-Y0);g.fillStyle=g.strokeStyle=color;draw(g);t.needsUpdate=true};go();document.fonts?.load?.('600 44px "Barlow Semi Condensed"').then(()=>{go();k.screens.forEach(f=>f(cur))})};
+ /* text: x,y = middle, h = height of the capitals, o.w = printed width */
+ const tx=(g,t,x,y,h,o={})=>{g.save();if(o.c)g.fillStyle=o.c;g.font=`${o.i?'italic ':''}${o.b||600} ${h/.7}px ${o.f||'"Barlow Semi Condensed"'},Arial,sans-serif`;g.textAlign=o.a||'center';g.textBaseline='alphabetic';g.translate(x,y);if(o.r)g.rotate(o.r);g.translate(0,h/2);if(o.w)g.scale(o.w/g.measureText(t).width,1);g.fillText(t,0,0);g.restore()};
+ const box=(g,x0,y0,x1,y1,r,f,lw=3)=>{g.beginPath();g.roundRect(x0,y0,x1-x0,y1-y0,r);g.lineWidth=lw;f?g.fill():g.stroke()},ln=(g,lw,...p)=>{g.lineWidth=lw;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()},dot=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+ /* the "i" sign of i.LINK. h = full height */
+ const isign=(g,x,y,h)=>{const q=h/50;dot(g,x,y-19*q,6.5*q);g.fillRect(x-7*q,y-9*q,14*q,34*q);dot(g,x+6*q,y+16*q,8*q)};
+ const bnc=(L=13)=>{const g=new T.Group;g.add(cy(6.2,1,NI));put(g,cy(5.8,1.6,NI2),0,0,.8);put(g,rg(5.2,4.5,L-2.2,NI),0,0,2.2);put(g,rg(5.45,4.5,.7,NI),0,0,L-.9);put(g,cy(4.5,.3,k.mat('#5a5a58',{metalness:.6,roughness:.5})),0,0,2.4);put(g,rg(4.3,3.3,L-4.2,NI2),0,0,2.6);put(g,cy(3.2,L-5,k.mat('#8d8a72',{roughness:.5,metalness:0})),0,0,2.6);put(g,rg(1.2,.5,1.4,P.GOLD),0,0,L-2.6);for(const q of [-1,1])put(g,bx(1.6,1.7,1.7,NI),q*5.5,0,L-5);return g};
+ /* i.LINK, 6 pins, narrow end down */
+ const fw=()=>{const g=new T.Group,o=(a,b,c)=>[[-a,b],[a,b],[a,-b+c],[a*.45,-b],[-a*.45,-b],[-a,-b+c]];g.add(pl(o(4.7,7.3,3.6),.15,HOLE));g.add(P.holed(P.shape(o(4.4,7,3.3)),[o(3.5,6,2.7).reverse()],1.2,CHR,.15));g.add(pl(o(3.6,6.1,2.7),.3,HOLE));put(g,bx(2,6.6,1.1,k.mat('#1b1c1e')),0,.5,.2);for(const x of [-1.05,1.05])for(const y of [-1.7,.5,2.7])put(g,bx(.2,1.4,1,P.GOLD),x,y,.25);return g};
+ const usbb=()=>{const g=new T.Group,o=[[-4.3,-3.95],[4.3,-3.95],[4.3,2.1],[2.5,3.95],[-2.5,3.95],[-4.3,2.1]];g.add(P.holed(P.shape(P.rr(12,11,.4)),[o.slice().reverse()],.8,NI,.08));g.add(pl(o,.1,HOLE));put(g,rb(5.4,3.1,.6,.2,k.mat('#3b3d40',{roughness:.5})),0,-.1,.1);return g};
+ const RCA=c=>{const g=new T.Group;g.add(cy(5.4,.4,NI));put(g,rg(4.6,3.9,1,CHR));put(g,rg(4.1,3.4,8,CHR),0,0,.4);put(g,cy(3.45,.2,HOLE),0,0,.4);put(g,rg(3.4,1.75,7.4,k.mat(c,{roughness:.45,metalness:0})),0,0,.5);put(g,cy(1.75,.3,HOLE),0,0,.6);put(g,rg(1.7,1.35,6.6,NI),0,0,.6);return g};
+ /* XLR sockets. pins = [x,y] seen from outside, m = plug with pins, tab = height of the PUSH tab above the middle */
+ const xlr=(m,pins,R=11.4)=>{const g=new T.Group;g.add(cy(R,1.6,BLK));put(g,rg(R-.5,m?R-2:R-1.7,m?3:1.4,BLK),0,0,1.6);put(g,cy(R-2,.15,HOLE),0,0,1.6);
+  if(m)for(const [x,y] of pins){put(g,cy(1.15,2.6,P.GOLD),x,y,1.6);put(g,cy(1.15,.4,P.GOLD,{top:.6}),x,y,4.2)}
+  else{put(g,cy(R-3.2,1.2,dk('#232427',.7,.08)),0,0,1.7);for(const [x,y] of pins){put(g,rg(1.75,1.2,.2,NI),x,y,2.9);put(g,cy(1.2,.1,HOLE),x,y,2.92)}put(g,bx(2.6,2,.2,HOLE),0,R-4.4,2.9);const l=pl([[-5,R-2],[5,R-2],[5.4,R+1.4],[4.8,R+3.3],[2.8,R+4.4],[0,R+4.8],[-2.8,R+4.4],[-4.8,R+3.3],[-5.4,R+1.4]],2.2,NI,.4);put(g,l,0,0,.8);put(g,P.text('PUSH',1.8,{color:'#4d5256'}),0,R+1,3.45)}return g};
+ /* light: r = radius of the lens; f(L,S) gives its colour or a falsy value */
+ const lamp=(f,x,y,r,off,fn,z=0,ring=1)=>{const b=new T.Group;if(ring)b.add(rg(r+.35,r,.3,k.mat('#4b5054',{metalness:.6,roughness:.4})));const o=flat(new T.SphereGeometry(u(r),20,12,0,Math.PI*2,0,Math.PI/2),ink(off));o.rotation.x=Math.PI/2;b.add(o);put(f,b,x,y,z);on.push((L,S)=>o.material.color.copy(col(fn(L,S)||off)));return b};
+ const part=(f,id,g,x,y,z=0,o)=>{put(f,g,x,y,z);k.part(id,g,o)};
+ const arcs=(R,r,gap)=>{const g=new T.Group;for(let q=0;q<4;q++){const a=(rad,s0)=>Math.asin(gap/2/rad),pt=[],A=a(R),B=a(r),b=q*Math.PI/2,n=16;for(let i=0;i<=n;i++){const t=b+A+(Math.PI/2-2*A)*i/n;pt.push([Math.cos(t)*R,Math.sin(t)*R])}for(let i=n;i>=0;i--){const t=b+B+(Math.PI/2-2*B)*i/n;pt.push([Math.cos(t)*r,Math.sin(t)*r])}g.add(pl(pt,.1,HOLE))}return g};
+ const done=()=>{P.backlight(root);P.finish(root)};
+ return {T,P,u,s,root,on,col,ink,flat,dk,HOLE,GLOSS,BLK,CHR,NI,NI2,SCR,INS,fc,screw,sheet,tx,box,ln,dot,isign,bnc,fw,usbb,RCA,xlr,lamp,part,arcs,done,rb,cy,bx,rg,pl,put};
+}

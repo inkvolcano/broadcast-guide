@@ -125,7 +125,7 @@ window.CX_BUILD=k=>{
   H.add(skin(rows,BODY,{ring:true,lim:.86}));
   /* front rim, stepped funnel and window with the two leaves of the lens cover behind it */
   const win=dense(oct(42,38,86,4)),inr=dense(oct(67,8.6,109.4,11));H.add(skin([rows[0],row(14,inr)],PLATE,{ring:true}));const FN=k.mat('#0a0b0c',{roughness:.95}),fr=[row(14,inr)];for(let i=0;i<14;i++){const u=i/14,v=(i+1)/14,p=inr.map((a,j)=>[mix(a[0],win[j][0],v),mix(a[1],win[j][1],v)]);fr.push(row(14+u*24+1.7,inr.map((a,j)=>[mix(a[0],win[j][0],u),mix(a[1],win[j][1],u)])),row(14+v*24+.2,p))}H.add(skin(fr,FN,{ring:true,lim:.8}));H.add(skin([row(38.2,win),row(41,win),row(66,cir(43,win))],DEEP,{ring:true}));
-  for(const [z,y] of [[62,109.6],[-62,109.6],[62,8.6],[-62,8.6]])add(H,at(G([k.cyl(1.9,.3,DEEP)],[screw(1.4,SIL,.4)]),[14,y,z],[-1,0,0]));
+  for(const [z,y] of [[62,109.6],[-62,109.6],[62,8.6],[-62,8.6]])at(G([k.cyl(1.9,.3,DEEP)],[screw(1.4,SIL,.4)]),[14,y,z],[-1,0,0],Y,H);
   /* recess and lever of the lens cover */
   const zc=x=>lerp(x,[[53,72],[59,64.6],[64,57],[69,51],[76,46.6]]),n=[.8,0,.6],w=(o,x,y,d=0)=>at(o,[x+n[0]*d,y,zc(x)+n[2]*d],n,Y,H);
   w(holed([[-7,40],[8,26,2],[8,-26,2],[-7,-40]],[[[-4.6,30,1],[5.4,21,1],[5.4,-21,1],[-4.6,-30,1]]],1,PLATE),60.6,60,-.1);w(rb(7,18,.8,1,DEEP,.1),62.4,60,.1);k.part('cover',w(G([rb(6,7,4.6,1.2,BTN,.6)],[rect(4.8,.4,.2,DEEP),0,-1.4,4.6],[rect(4.8,.4,.2,DEEP),0,0,4.6],[rect(4.8,.4,.2,DEEP),0,1.4,4.6]),62.4,55.6,.6),{n:[.5,0,.86],zoom:6});w(tx('OPEN',1.7),62,72,.4);w(tx('CLOSE',1.7),62,47.8,.4);

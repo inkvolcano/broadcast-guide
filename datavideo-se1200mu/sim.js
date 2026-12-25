@@ -1,7 +1,7 @@
 /* Working copy of the SE-1200MU control software. Layout, names and values: the pictures in the instruction manual (page numbers in menus.js). */
 (()=>{
 const $=(q,e=document)=>e.querySelector(q),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PDF='https://www.markertek.com/Attachments/Manuals/Datavideo/SE-1200MU-Manual.pdf',KN={k1:'Key 1',k2:'Key 2',d1:'DSK 1',d2:'DSK 2'},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PDF='http://resource.datavideo.com/Instruction_Manuals/SE-1200MU_E11_A4_EN.pdf',KN={k1:'Key 1',k2:'Key 2',d1:'DSK 1',d2:'DSK 2'},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const {M,P,B,OUT,SRC,own}=SE,{W,H,mk,rgb,css}=Pic;
 /* ---------- state ---------- */
 const V={};for(const m in M)for(const s in M[m].subs)for(const c of M[m].subs[s].c)if(c.d!==undefined&&!(c.id in V))V[c.id]=c.d;
@@ -51,7 +51,7 @@ function draw(t){sources(t/1000);const cut={};for(const k in KN)if(S.on[k+'v']||
  const gp=pgm.getContext('2d'),gv=pvw.getContext('2d'),clean=snap(pgm),cleanV=snap(pvw),d1=[snap(pgm),snap(pvw)];
  for(const k of ['d1','d2']){const a=run?.w=='dsk'&&run.k.includes(k)?(run.to[k]?now(run.f):1-now(run.f)):+!!S.on[k+'g'];if(a>0&&cut[k]){gp.globalAlpha=a;place(gp,k,cut[k]);gp.globalAlpha=1;if(k=='d1')place(d1[0].getContext('2d'),k,cut[k])}if(S.on[k+'v']&&cut[k]){place(gv,k,cut[k]);if(k=='d1')place(d1[1].getContext('2d'),k,cut[k])}}
  if(S.ftbT>0){gp.fillStyle=`rgba(0,0,0,${S.ftbT})`;gp.fillRect(0,0,W,H)}cur[0]=pgm;
- /* multiview, page 17 */
+ /* multiview, page 24 */
  const c=$('#mv'),g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,960,640);const cell=(im,x,y,w,h,l,col)=>{g.drawImage(im,x+4,y+4,w-8,h-8);if(col){g.strokeStyle=col;g.lineWidth=6;g.strokeRect(x+4,y+4,w-8,h-8)}g.font='700 17px Arial';g.textAlign='center';const m=Math.max(96,g.measureText(l).width+16);g.fillStyle='#000';g.fillRect(x+w/2-m/2,y+h-34,m,24);g.fillStyle='#fff';g.fillText(l,x+w/2,y+h-16)};
  cell(pvw,0,0,480,282,'Preview');cell(pgm,480,0,480,282,'Program');for(let i=0;i<6;i++)cell(src[i+1],(i%4)*240,282+(i>3?180:0),240,176,(i+1)+'.'+S.name[i].slice(0,10),S.pgm==i+1?'#ee1c24':S.pst==i+1?'#22b14c':null);
  const O={MultiView:0,'PGM Out':pgm,'PVW Out':pvw,'PGM DSK1':d1[0],'PVW DSK1':d1[1],'Clean PGM':clean,'Clean PVW':cleanV};for(const i of [0,1]){const o=V['o.'+i],im=O[o]||(/^Input/.test(o)?src[+o.slice(6)]:c);cell(im,480+i*240,462,240,176,'SDI out '+(i+1),'#0a3cff')}
@@ -62,33 +62,33 @@ const nextKeys=(g,v)=>({k1:v.k1||(g.k1&&!v.k1?0:0),k2:v.k2||0});
 /* ---------- switching ---------- */
 const swap=k=>{const a=S.on[k+'g'];S.on[k+'g']=S.on[k+'v'];S.on[k+'v']=a};
 function done(){if(S.on.tpv)return;if(S.on.bgnd)[S.pgm,S.pst]=[S.pst,S.pgm];swap('k1');swap('k2');if(S.on.nrm&&S.tr=='wipe')S.on.rev=+!S.on.rev}
-const ready=()=>{if(S.tr=='clip'&&!S.clip){note='Load a clip first: Clips, then Load Clip (page 29).';return 0}if(S.tr=='clip'&&!S.on.bgnd){note='For a clip, Bgnd must be on (page 28).';return 0}return 1};
+const ready=()=>{if(S.tr=='clip'&&!S.clip){note='Load a clip first: Clips, then Load Clip (page 40).';return 0}if(S.tr=='clip'&&!S.on.bgnd){note='For a clip, Bgnd must be on (page 40).';return 0}return 1};
 const start=(w,frames,end,x={})=>{run={w,f:0,ms:Math.max(1,frames)*40,end,...x};T0=performance.now()};
-function dsk(auto){const k=['d1','d2'].filter(k=>S.on[k+'v']||S.on[k+'g']);if(!k.length){note='First press DSK 1 Pvw or DSK 2 Pvw, so there is something to bring in (page 32).';return}const to={};k.forEach(q=>to[q]=S.on[q+'v']?1:0);const end=()=>k.forEach(swap);auto?start('dsk',V.dt,end,{k,to}):end()}
+function dsk(auto){const k=['d1','d2'].filter(k=>S.on[k+'v']||S.on[k+'g']);if(!k.length){note='First press DSK 1 Pvw or DSK 2 Pvw, so there is something to bring in (page 44).';return}const to={};k.forEach(q=>to[q]=S.on[q+'v']?1:0);const end=()=>k.forEach(swap);auto?start('dsk',V.dt,end,{k,to}):end()}
 const keyOf=()=>S.key[S.ab],isDsk=()=>S.ab[0]=='d';
 function press(id){note='';pop=null;info={b:own(id)||null};
  const K=keyOf(),m=/^([apq])(\d)$/.exec(id);
- if(id.startsWith('m-')){S.scr=id.slice(2);S.sub=S.scr=='setup'?'main':Object.keys(M[S.scr].subs)[0];S.page=0;if(S.scr=='inputs')S.inp=0;info={s:1};if(S.scr=='pip'&&isDsk())note='Picture in picture works with Key 1 and Key 2. Choose one of them under AUX BUSES.';if(S.scr=='chroma'&&isDsk())note='DSK 1 and DSK 2 cannot do a chroma key (page 32). Choose Key 1 or Key 2 under AUX BUSES.'}
+ if(id.startsWith('m-')){S.scr=id.slice(2);S.sub=S.scr=='setup'?'main':Object.keys(M[S.scr].subs)[0];S.page=0;if(S.scr=='inputs')S.inp=0;info={s:1};if(S.scr=='pip'&&isDsk())note='Picture in picture works with Key 1 and Key 2. Choose one of them under AUX BUSES.';if(S.scr=='chroma'&&isDsk())note='DSK 1 and DSK 2 cannot do a chroma key (page 44). Choose Key 1 or Key 2 under AUX BUSES.'}
  else if(m){const n=+m[2];if(m[1]=='p')S.pgm=n;else if(m[1]=='q')S.pst=n;else if(K.split==2)K.fill=n;else K.src=n}
  else if(KN[id])S.ab=id;
- else if(['luma','lin','chroma'].includes(id)){if(id=='chroma'&&isDsk())note='Not possible here: DSK 1 and DSK 2 only do a linear or luma key (page 32).';else K.type=K.type==id?'':id}
- else if(id=='pip'){if(isDsk())note='The manual makes a small picture with Key 1 or Key 2 (page 36).';else K.pip=+!K.pip}
+ else if(['luma','lin','chroma'].includes(id)){if(id=='chroma'&&isDsk())note='Not possible here: DSK 1 and DSK 2 only do a linear or luma key (page 44).';else K.type=K.type==id?'':id}
+ else if(id=='pip'){if(isDsk())note='The manual makes a small picture with Key 1 or Key 2 (page 52).';else K.pip=+!K.pip}
  else if(id=='self'){K.self=+!K.self;K.split=0}else if(id=='split'){K.split=(K.split+1)%3;K.self=0}
  else if(['on','top','matte','lite'].includes(id))K.x[id]=+!K.x[id];
  else if(['mix','wipe','clip'].includes(id)){if(!run)S.tr=id}
  else if(id=='cut'){if(ready()&&!run)done()}
  else if(id=='auto'){if(ready()&&!run){start('me',V.me,()=>done())}}
  else if(id=='dcut')dsk(0);else if(id=='dauto'){if(!run)dsk(1)}
- else if(id=='ftb'){if(!S.on.ftbe)note='Press Enable first (page 30).';else if(!run){const to=+!S.ftb;S.ftb=to;start('ftb',V.ft,()=>{},{to})}}
+ else if(id=='ftb'){if(!S.on.ftbe)note='Press Enable first (page 42).';else if(!run){const to=+!S.ftb;S.ftb=to;start('ftb',V.ft,()=>{},{to})}}
  else if(id=='norm'){for(const [q,v] of [['p.x',.25],['p.y',.141],['p.z',.4]])K.v[q]=v}
  else if(/^u\d$/.test(id))recall(+id[1]);else if(id=='uL'){pad({l:'User Memory',id:'u.n',k:'int',r:[0,999]},v=>recall(v))}
- else if(id=='uS')note='The manual shows this button, and explains saving through User, Save Memory (page 52).';
+ else if(id=='uS')note='The manual shows this button, and explains saving through User, Save Memory (page 72).';
  else if(id=='nrm'){S.on.nrm=+!S.on.nrm}
  else if(own(id)||id=='fine')S.on[id]=+!S.on[id];
  paint()}
 const SNAP=['pgm','pst','ab','tr','map','name','mode','field','clip'];
 function store(n){S.mem[n]={name:S.mem[n]?.name||'',s:structuredClone({...Object.fromEntries(SNAP.map(k=>[k,S[k]])),key:S.key,on:S.on,V})};note=`Saved in memory ${n}.`+(n==0?' The switcher starts with number 0.':'')}
-function recall(n){const m=S.mem[n];if(!m){note=`Nothing is saved in memory ${n} yet. Save a setup first with User, Save Memory (page 52).`;return}const q=structuredClone(m.s);SNAP.forEach(k=>S[k]=q[k]);S.key=q.key;S.on=q.on;const keep=V['u.n'];Object.assign(V,q.V);V['u.n']=keep;note=`Memory ${n} is loaded.`}
+function recall(n){const m=S.mem[n];if(!m){note=`Nothing is saved in memory ${n} yet. Save a setup first with User, Save Memory (page 72).`;return}const q=structuredClone(m.s);SNAP.forEach(k=>S[k]=q[k]);S.key=q.key;S.on=q.on;const keep=V['u.n'];Object.assign(V,q.V);V['u.n']=keep;note=`Memory ${n} is loaded.`}
 function action(id,c){const n=V['s.n'],u=V['u.n'],i=+V['s.buf'].slice(6)-1;
  if(id=='uload')recall(u);else if(id=='usave')store(u);else if(id=='udel'){note=S.mem[u]?`Memory ${u} is deleted.`:`Memory ${u} is empty.`;delete S.mem[u]}
  else if(id=='uname'){if(!S.mem[u])note=`Save something in memory ${u} first.`;else keys('User '+u,S.mem[u].name,v=>S.mem[u].name=v)}
@@ -137,13 +137,13 @@ function body2(){const w=$('#wh');const mark=(c,ls,cr)=>{const g=c.getContext('2
 const title=s=>(s.t||'').replace('*',KN[S.ab]).replace('#',S.inp);
 function screen(){const m=M[S.scr],s=m.subs[S.sub],sd=side(),foc=document.activeElement?.closest?.('#scr')&&[...document.activeElement.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('');
  $('#scr').innerHTML=`<div class="s"><div class="hd"><b>datavideo SE-1200</b><span>M/E&nbsp; ${V.me} &nbsp;DSK&nbsp; ${V.dt} &nbsp;FTB&nbsp; ${V.ft}</span></div><div class="mid"><div class="sd ${sd.length<5&&S.scr!='inputs'?'t':''}">${sd.map(([k,q])=>`<button data-s="${k}" aria-current="${k==S.sub}">${esc(q.n)}</button>`).join('')}</div><div class="bd"><b>${esc(title(s))}</b>${bodyH(s)}</div></div><div class="ft">${s.c.filter(()=>s.pic).map(cellH).join('')}</div>${pop?.h||''}</div>`;
- document.querySelectorAll('[data-th]').forEach(c=>Pic.thumb(c,+c.dataset.th));if(!s.pic&&s.c.length&&!pop){/* documented settings without a picture: plain choice */$('.bd').insertAdjacentHTML('beforeend',s.c.map(c=>`<div class="ig" style="grid-template-columns:1fr 1fr;width:60%">${c.v.map(v=>`<button data-pl="${v}" data-pc="${c.id}" aria-pressed="${V[c.id]==v}">${v}</button>`).join('')}</div>`).join(''))}
+ document.querySelectorAll('[data-th]').forEach(c=>Pic.thumb(c,+c.dataset.th));if(!s.pic&&s.c.length&&!pop){/* documented settings without a picture: plain choice */$('.bd').insertAdjacentHTML('beforeend',s.c.map(c=>c.r?`<label class="pr"><span>${esc(c.l)}</span><input type="range" data-pr="${c.id}" min="${c.r[0]}" max="${c.r[1]}" value="${V[c.id]}"><output>${V[c.id]} ${c.u||''}</output></label>`:`<div class="ig" style="grid-template-columns:1fr 1fr;width:60%">${c.v.map(v=>`<button data-pl="${v}" data-pc="${c.id}" aria-pressed="${V[c.id]==v}">${v}</button>`).join('')}</div>`).join(''))}
  if(pop?.focus)$(pop.focus)?.focus({preventScroll:true});else if(foc)$('#scr '+foc)?.focus({preventScroll:true});body2()}
 function why(){let h='',s=M[S.scr].subs[S.sub];const pg=p=>`<p>${[].concat(p||[]).map(n=>`<a href="${PDF}#page=${n}" target="_blank" rel="noopener">Manual, page ${n}</a>`).join('')}</p>`;
  if(info?.c){const c=s.c.find(c=>c.id==info.c);if(c)h=`<h2>${esc(c.n||(c.k=='act'?c.t:c.l=='Bot'?'Bottom':c.l))}</h2><p>${esc(c.what)}</p>${c.warn?`<p><b>Watch out.</b> ${esc(c.warn)}</p>`:''}${/^c\.(kf|kb|hi|lo|bs|ca|cs|l)$/.test(c.id)?'<p>You can change it here, but the practice picture does not show the effect.</p>':''}${pg(c.p)}`}
  else if(info?.b){const b=B[info.b];h=`<h2>${esc(b[0])}</h2><p>${esc(b[1])}</p>${b[3]?`<p>${esc(b[3])}</p>`:''}${pg(b[2])}`}
  if(!h&&info)h=`<h2>${esc(M[S.scr].n+(s.n&&s.n!=M[S.scr].n?', '+s.n:''))}</h2><p>${esc(s.what||'Click a value at the bottom of the screen to change it. Each one is explained here.')}</p>${pg(s.pic||s.p)}`;
- $('#why').innerHTML=(note?`<p class="n">${esc(note)}</p>`:'')+(h||'<h2>Practice with the control software</h2><p>The SE-1200MU has no buttons of its own. You work it with this program on a Windows computer. Click any button to use it and to read what it does.</p><p>Try this: click 3 on the PRESET row, then Auto.</p>')}
+ $('#why').innerHTML=(note?`<p class="n">${esc(note)}</p>`:'')+(h||'<h2>Practice with the control software</h2><p>The SE-1200MU has no buttons of its own. You work it with a program on a Windows computer or a Mac; this is the Windows one. Click any button to use it and to read what it does.</p><p>Try this: click 3 on the PRESET row, then Auto.</p>')}
 function paint(){lamps();screen();why();kick();parent.postMessage({sim:{state:{pgm:S.pgm,pst:S.pst},h:document.documentElement.offsetHeight}},'*')}
 
 /* ---------- key pad, keyboard, lists ---------- */
@@ -156,7 +156,7 @@ function drop(c){const col=c.c;pop={h:`<div class="dd" role="listbox" style="lef
 /* ---------- input ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(pop&&!e.target.closest('.kp,.dd')){pop=null;screen()}return}const d=b.dataset;
  if(d.b)return press(d.b);if(d.p!=null){pop.lastK=d.p;return pop.key(d.p)}note='';
- if(d.o!=null){const c=pop.c;pop=null;set(c.id,d.o);if(c.id=='o.0'||c.id=='o.1'||c.id=='o.2')if(![0,1,2].some(i=>V['o.'+i]=='MultiView'))note='No output carries the multiview now. The manual advises to keep at least one (page 18).';return paint()}
+ if(d.o!=null){const c=pop.c;pop=null;set(c.id,d.o);if(c.id=='o.0'||c.id=='o.1'||c.id=='o.2')if(![0,1,2].some(i=>V['o.'+i]=='MultiView'))note='No output carries the multiview now. The manual advises to keep at least one (page 25).';return paint()}
  if(pop&&!d.p){pop=null}
  if(d.s){const t=M[S.scr].subs[d.s].go||d.s;S.sub=t;S.page=0;info={s:1};return paint()}
  if(d.c){const s=M[S.scr].subs[S.sub],c=s.c.find(q=>q.id==d.c);info={c:c.id};if(c.k=='act'){action(c.id,c);paint()}else if(c.k=='sw'){set(c.id,+!get(c.id));paint()}else if(c.k=='list'){paint();drop(c)}else if(c.k=='text'){paint();pad2(c)}else{paint();pad(c)}return}
@@ -167,7 +167,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(d.pl){V[d.pc]=d.pl;info={s:1};return paint()}});
 /* the address is typed on the key pad */
 function pad2(c){let t=V[c.id];const show=()=>{pop={h:`<div class="pop"><div class="kp" role="dialog" aria-label="Address"><header>${esc(c.l)}<small>Current ${esc(V[c.id])}</small><output>${esc(t)}</output></header><div class="ks">${['7','8','9','','Delete','4','5','6','','','1','2','3','','Cancel','0','.','','','Enter'].map(k=>k?`<button data-p="${k}" class="${k.length>3?'t':''}">${k}</button>`:'<span></span>').join('')}</div></div></div>`,key(k){if(k=='Delete')t=t.slice(0,-1);else if(k=='Cancel'){pop=null;return paint()}else if(k=='Enter'){pop=null;if(/^(\d{1,3}\.){3}\d{1,3}$/.test(t))V[c.id]=t;else note='That is not a complete address.';return paint()}else t=(t+k).slice(0,15);show()}};screen()};show()}
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&pop){pop=null;return paint()}if(pop?.key&&!e.ctrlKey&&!e.metaKey&&$('.kp:not(.w)')){if(/^[0-9.]$/.test(e.key)){e.preventDefault();pop.key(e.key)}else if(e.key=='Backspace'){e.preventDefault();pop.key('Delete')}else if(e.key=='Enter'&&!e.target.closest('[data-p]')){e.preventDefault();pop.key('Enter')}}});
+/* keys of the computer keyboard, page 23. The table prints E twice; the drawing has A S D F G H J K for the PROGRAM row */
+const KEYS={a:'qwertyui',p:'asdfghjk',q:'zxcvbnm,'};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&pop){pop=null;return paint()}if(!pop&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){if(e.key==' '){e.preventDefault();return press('cut')}for(const r in KEYS){const i=KEYS[r].indexOf(e.key.toLowerCase());if(i>=0&&e.key.length==1)return press(r+i)}}if(pop?.key&&!e.ctrlKey&&!e.metaKey&&$('.kp:not(.w)')){if(/^[0-9.]$/.test(e.key)){e.preventDefault();pop.key(e.key)}else if(e.key=='Backspace'){e.preventDefault();pop.key('Delete')}else if(e.key=='Enter'&&!e.target.closest('[data-p]')){e.preventDefault();pop.key('Enter')}}});
 /* T-bar */
 let grab=0;const barTo=y=>{const r=$('#bar').getBoundingClientRect();moveBar((y-r.top-r.height*.24)/(r.height*.56))};
 function moveBar(f){f=now(f);if(run?.w=='me')return;if(!ready()){info={b:'clip'};return paint()}const home=S.dir>0?0:1;S.bar=f;info={b:'tbar'};if(f==1-home){done();S.dir=-S.dir;paint()}else{lamps();why();kick()}}
@@ -190,5 +192,7 @@ function go(g){const a=g.split(':');if(a[0]=='b'){note='';info={b:own(a[1])||a[1
  const [m,s,c]=a.slice(1);if(m=='pip'||m=='chroma')if(isDsk())S.ab='k1';S.scr=m;S.sub=s;S.page=0;pop=null;note='';if(m=='inputs'&&M[m].subs[s].in&&!S.inp)S.inp=1;info=c?{c}:{s:1};paint()}
 build();wire();const fit=()=>{const n=$('#sw').clientWidth<860;if(document.body.classList.contains('m')!=n){document.body.classList.toggle('m',n)}lamps()};fit();new ResizeObserver(()=>{fit();parent.postMessage({sim:{h:document.documentElement.offsetHeight}},'*')}).observe($('#a'));paint();
 window.__sim={S,V,press,go,get run(){return run}};
+document.addEventListener('input',e=>{const i=e.target.dataset?.pr;if(i){V[i]=+e.target.value;const o=e.target.nextElementSibling;o.textContent=o.textContent.replace(/^-?\d+/,V[i])}});
+document.addEventListener('change',e=>{const i=e.target.dataset?.pr;if(i){info={s:1};paint();$(`[data-pr="${i}"]`)?.focus({preventScroll:true})}});
 addEventListener('message',e=>{const g=e.data?.guide;if(!g)return;if(g.act)g.act.split(',').forEach(a=>press(a));if(g.go)go(g.go)});
 })();

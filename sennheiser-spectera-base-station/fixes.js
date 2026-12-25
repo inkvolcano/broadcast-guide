@@ -1,0 +1,15 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Spectera instruction manual", "https://docs.cloud.sennheiser.com/en-us/spectera/spectera_instruction_manual_12_2026_en.pdf", "12/2026, firmware 1.6.0"]], "items": [
+{"id": "f1", "n": "Error - The temperature is critical. The audio processing stopped", "msg": 1, "p": [66], "do": [["", "Cool down the Base Station."]], "k": "overheat hot no sound"},
+{"id": "f2", "n": "Warning - The temperature is high", "msg": 1, "p": [66], "do": [["", "Check the ventilation, so that the audio is not interrupted."]], "k": "overheat hot"},
+{"id": "f3", "n": "Warning - The temperature is low", "msg": 1, "p": [66], "do": [["The Base Station is heating up", "Wait."]], "k": "cold"},
+{"id": "f4", "n": "The LED flashes red quickly", "p": [65], "do": [["The Base Station has an error and doesn't work", "Read the warning on the display."]], "k": "light fault"},
+{"id": "f5", "n": "The LED flashes green and red", "p": [65], "do": [["A firmware update is running", "Wait until the Base Station has restarted."]], "k": "light"},
+{"id": "f6", "n": "The license activation fails", "p": [304, 305, 306], "do": [["There is no internet connection", "Connect the Base Station through a switch or router to a network with internet access, not directly to a laptop."], ["Ports are closed", "Ask your IT administrator to open port 80 (my.nalpeiron.com) and port 123 (time server), and to give DNS settings through DHCP."], ["The code is wrong or already in use", "Check the activation code. If another Base Station uses it, contact Sennheiser support."]], "k": "licence key"},
+{"id": "f7", "n": "You can't open the WebUI", "p": [307], "do": [["The wrong address is used", "Look up the IP address of the Base Station and open https://, then the IP address, in the browser."]], "k": "network web page"},
+{"id": "f8", "n": "The Base Station is not found in the WebUI or Dante Manager", "p": [308], "do": [["The needed ports are closed", "Open the ports for the Base Station and for Dante."]], "k": "network"},
+{"id": "f9", "n": "Other devices make noise near Spectera", "p": [309], "do": [["Old devices are poorly shielded against radio signals", "Put more distance between the devices."]], "k": "interference buzz"},
+{"id": "f10", "n": "You forgot the password", "p": [128], "do": [["", "Reset the device to its factory settings."]], "k": "login reset"},
+{"id": "f11", "n": "First you have to set up audio links in Spectera WebUI", "msg": 1, "p": [72], "do": [["The mobile device has no audio link", "Set the links up in the Spectera WebUI."]], "k": "no sound"},
+{"id": "f12", "n": "The antenna light in the WebUI is red", "p": [153], "do": [["There is an error, such as a PoE fault or a critical temperature. If it flashes, the antenna is set up but not connected", ""]], "k": "led dad"},
+{"id": "f13", "n": "The antenna light in the WebUI is yellow", "p": [153], "do": [["The temperature is high, or there is packet jitter", ""]], "k": "led dad"}]});

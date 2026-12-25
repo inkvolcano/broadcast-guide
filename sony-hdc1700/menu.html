@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HDC-1700 viewfinder menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&family=B612+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#232628;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:12px}
+canvas{width:100%;aspect-ratio:960/636;display:block;background:#000;border-radius:3px;cursor:pointer;touch-action:manipulation}
+#src{font-size:14px;color:#c3cbc9;margin:-4px 0 0}
+#tip{min-height:74px;background:#33383b;border-radius:4px;padding:10px 12px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:18px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}.sw{display:grid;gap:4px}.sw>span{font-size:14px;font-weight:600}.sw div{display:flex;gap:3px}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0f1112;border:1px solid #6b7376;border-radius:4px;min-height:44px;min-width:44px;padding:0 11px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+.knob button{min-width:64px}.knob .push{background:#eef2f1;color:#0f1717}
+</style></head><body><div id="wrap">
+<canvas id="c" width="960" height="636" tabindex="0" aria-label="Viewfinder screen"></canvas>
+<p id="src"></p>
+<div id="tip" aria-live="polite"></div>
+<div class="row">
+<div class="sw knob"><span>MENU SEL knob</span><div><button id="up">Turn back</button><button id="push" class="push">Push</button><button id="dn">Turn on</button></div></div>
+<div class="sw"><span>DISPLAY</span><div id="disp"><button data-d="display">DISPLAY</button><button data-d="off">OFF</button><button data-d="menu">MENU</button></div></div>
+<div class="sw"><span>STATUS/CANCEL</span><div><button id="status">STATUS</button><button id="cancel">CANCEL</button></div></div>
+<div class="sw"><span>With the knob held</span><div><button id="topb">Open TOP menu</button></div></div></div>
+<div class="row" id="set"></div>
+</div>
+<script src="menus.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),F='"B612 Mono",Menlo,Consolas,monospace';
+const ALL=Object.values(MENU).flat(),pageOf=no=>ALL.find(p=>p.no==no);
+/* Every screen follows a drawing in the manual: viewfinder and status p. 25, menus p. 26 to 31. What the manual does not draw is told in words below the screen. */
+/* every item keeps its values here, so changes survive moving between pages. Repeated pages share nothing on purpose. */
+for(const p of ALL)for(const i of p.items)i.v=i.f.map(f=>f.k=='num'||f.k=='opt'?f.d:0);
+const get=(no,n,k=0)=>{const i=pageOf(no).items.find(x=>x.n==n),f=i.f[k];return f.k=='opt'?f.o[i.v[k]]:i.v[k]};
+const TOP=['USER','USER MENU CUSTOMIZE','ALL','OPERATION','PAINT','MAINTENANCE','FILE','DIAGNOSIS'];
+const list=m=>m=='ALL'?ALL:m=='USER'?ALL.filter(p=>p.u).sort((a,b)=>a.u.localeCompare(b.u)):MENU[m];
+const label=(m,p)=>m=='USER'?p.u:p.no;
+/* s: screen. cur -2 = TOP, -1 = page number, 0.. = lines. ed: null, 'page' or field index */
+const s={d:'menu',menu:'OPERATION',pg:pageOf('04'),kind:'page',cur:0,fld:0,ed:null,old:0,top:true,first:0,status:false,msg:'',flash:true};
+const sw={GAIN:['L','M','H'],'WHITE BAL':['PRST','A','B'],OUTPUT:['CAM','BARS'],SHUTTER:['OFF','ON'],FILTER:['1','2','3','4','5']},st={GAIN:0,'WHITE BAL':1,OUTPUT:0,SHUTTER:0,FILTER:0};
+const SH=['1/100','1/125','1/250','1/500','1/1000','1/2000','ECS'];let sh=-1,shOn=0;
+const lines=()=>s.kind=='top'?TOP:s.kind=='custom'?['EDIT PAGE',...Array.from({length:19},(_,i)=>`USER ${i+1} EDIT`)]:s.kind=='contents'?list(s.menu):s.pg.items;
+const val=(i,k)=>{const f=i.f[k];return f.k=='run'?'[ENTER]':f.k=='show'?'':f.k=='num'?numText(f,i.v[k]):f.o[i.v[k]]??''};
+
+/* ---------- drawing, on the 423 x 280 grid of the manual's figures ---------- */
+const K='#17191a',px=v=>v/423*960,py=v=>v/280*636;
+const tx=(t,x,y,o={})=>{g.font=`${o.b?700:400} ${o.z||42}px ${F}`;g.textAlign=o.a||'left';g.textBaseline='middle';g.fillStyle=o.c||K;g.fillText(t,px(x),py(y),o.w&&px(o.w))};
+const arrow=(x,y)=>{if(s.ed!=null){if(s.flash)tx('?',x,y,{b:1});return}const a=px(x),b=py(y);g.fillStyle=K;g.fillRect(a,b-4,16,8);g.beginPath();g.moveTo(a+14,b-13);g.lineTo(a+34,b);g.lineTo(a+14,b+13);g.fill()};
+const YL=n=>61+n*22.4;
+function view(){const v=n=>get('01',n)!='OFF',t=(n,x,y,w,a)=>v(n)&&tx(w,x/362*423,y/231*280,{a,z:50});
+ t('EX',2,10,'EX');t('ZOOM',46,10,'Z55');t('D.EXT',2,30,'D.EXT');t('TALK',2,49,'TALK');t('FOCUS',360,10,'F255','right');t('BATT',360,30,'12.5V','right');t('FOCUS NAME',358,50,'DOOR No1','right');
+ t('5600K',4,202,'5600K');t('ND',4,221,sw.FILTER[st.FILTER]);t('WHITE',46,221,'W:'+'PAB'[st['WHITE BAL']]);t('GAIN',98,221,get('14','GAIN '+'LMH'[st.GAIN]).replace(' ',''));if(st.SHUTTER)t('SHUTTER',get('14','GAIN '+'LMH'[st.GAIN]).length>4?152:137,221,sh<0?'1/125':SH[sh]);t('IRIS',356,221,'F5.6','right');
+ if(s.msg)tx(s.msg,211,140,{a:'center',z:46})}
+function status(){tx('1080-59.94i',17,18);tx('ASSIGNABLE',15,40);tx(':'+get('14','ASSIGNABLE'),222,40,{w:195});[['!ND',':2'],['!FAN',':MAX'],['!EXT',':ON'],['!FORMAT',':1080-59.94i']].forEach(([a,b],i)=>{tx(a,18,82+i*22.6);tx(b,157,82+i*22.6)});
+ tx('OPT LV CAM:',16,241,{w:166});tx('CCU:',182,263,{a:'right'});for(const y of[241,263]){for(let i=0;i<8;i++){const x=px(190+i*23.6),h=py(8);if(i<2){g.strokeStyle=K;g.lineWidth=3;g.strokeRect(x,py(y)-h,2*h,2*h)}else{g.fillStyle=i<5?'#b4b4b4':K;g.fillRect(x,py(y)-h,2*h,2*h)}}g.fillStyle=K;g.beginPath();g.moveTo(px(394),py(y-9));g.lineTo(px(377),py(y));g.lineTo(px(394),py(y+9));g.fill()}}
+function draw(){g.fillStyle='#f3f3f1';g.fillRect(0,0,960,636);if(s.d!='menu')return s.status?status():s.d=='display'?view():0;
+ const L=lines(),no=s.kind=='page'?label(s.menu,s.pg):s.kind=='custom'?'E00':'00';
+ if(s.kind=='top')tx('<TOP MENU>',18,16);else{if(s.kind=='page')tx(`<${s.pg.t}>`,17,17,{w:248});else tx('CONTENTS',72,18);tx(no,333,17,{a:'right'});if(s.cur==-1)arrow(276,17);if(s.top){tx('TOP',411,17,{a:'right'});if(s.cur==-2)arrow(343,17)}}
+ if(s.cur>=0){if(s.cur<s.first)s.first=s.cur;if(s.cur>s.first+9)s.first=s.cur-9}else s.first=0;
+ L.slice(s.first,s.first+10).forEach((it,j)=>{const i=s.first+j,y=YL(j);
+  if(s.kind=='top'){if(s.cur==i)arrow(15,y);tx(i>2?'·'+it:it,34,y);return}
+  if(s.kind!='page'){if(s.cur==i)arrow(13,y);tx(`${String(i+1).padStart(2,'0')}.`+(s.kind=='contents'?`<${it.t}>`:it),33,y,{w:384});return}
+  const n=it.f.length,sub=s.pg.no=='04'&&!['VF DETAIL','COLOR DETAIL'].includes(it.n)?15:0;tx(it.n,17+sub,y,{w:172-sub});tx(':',192,y);const wd=n>3?52:n>2?70:n>1?112:210;it.f.forEach((f,q)=>{const x=(n>2?210:216)+q*wd,me=s.cur==i&&s.fld==q;if(me)arrow(x-17,y);tx(val(it,q),x,y,{w:wd-(n>1?20:4)})})});
+ if(L.length>10){const up=s.first>0,x=24;g.fillStyle=K;for(const q of[0,17]){const a=px(x+q),b=py(40),d=up?-1:1;g.fillRect(a-3,b-13,6,26);g.beginPath();g.moveTo(a-10,b+d*2);g.lineTo(a,b+d*17);g.lineTo(a+10,b+d*2);g.fill()}}}
+function tip(){let h,t;const e=$('tip');
+ if(s.d!='menu'){h=s.d=='display'?'DISPLAY: status text on':'DISPLAY: OFF';t=s.status?'Lines with "!" differ from what the "!" IND page calls normal. OPT LV shows the light level on the fibre. ASSIGNABLE follows the menu. The other values are Sony’s example.':s.d=='display'?'The VF DISPLAY page decides which texts appear here. Filters, white balance and gain follow the switches below. The other values are Sony’s example.':'No status texts on the picture.'}
+ else if(s.kind=='page'){if(s.cur==-2){h='TOP';t='Push to go to the list of all menus.'}else if(s.cur==-1){h=s.pg.t;t=s.ed=='page'?'Turn to flip through the pages, then push.':'Push, then turn to go to another page. '+s.pg.what}
+  else{const i=s.pg.items[s.cur],f=i.f[s.fld];h=i.n+(i.ch?' '+i.ch[s.fld]:'');t=(i.note||(f.k=='run'?'Push the knob to run this.':'The manual lists the choices but does not explain this item.'))+' '+(f.k=='show'?'You read or enter this on the camera. It is empty here because it depends on your camera.':f.k=='run'?'':'Choices: '+(f.k=='num'?`${f.z?f.z+', '+(f.a+1):f.a} to ${f.b}${f.u}, factory ${numText(f,f.d)}`:f.o.join(', ')+(f.d>=0?`, factory ${f.o[f.d]}`:', the manual marks no factory value'))+'.')}}
+ else{h=s.kind=='top'?'TOP menu':s.kind=='custom'?'USER MENU CUSTOMIZE':s.menu+' contents';t=s.kind=='custom'?'Here you build your own USER menu. This copy only shows the list; "How to" explains the steps.':'Turn to a line and push to open it.'}
+ $('src').textContent=s.d=='menu'?'Layout: manual pages 26 to 31. Items and factory values: pages 38 to 60.':s.status?'Layout and values: manual page 25.':s.d=='display'?'Layout: manual page 25.':'';if(s.note){h='The camera';t=s.note}e.textContent='';const b=document.createElement('b');b.textContent=h;e.append(b,t)}
+function show(keep){if(!keep&&!s.new)s.note=s.msg='';s.new=0;draw();tip();document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));for(const b of $('set').querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',st[b.dataset.s]==b.dataset.i);
+ const w=$('wrap').offsetHeight;if(parent!=self)parent.postMessage({sim:{h:w,state:{d:s.d}}},'*')}
+
+/* ---------- operation ---------- */
+const say=(note,m='')=>{s.note=note;s.msg=m;s.new=1};
+const setD=d=>{s.ed=null;s.d=d;s.status=false};
+const open=(menu,pg,cur=0)=>{Object.assign(s,{menu,pg,kind:'page',cur,fld:0,ed:null,first:0})};
+function turn(n){if(s.d!='menu')return;
+ if(s.ed=='page'){const L=list(s.menu);s.pg=L[(L.indexOf(s.pg)+n+L.length)%L.length];return show()}
+ if(s.ed!=null){const i=s.pg.items[s.cur],f=i.f[s.fld];if(f.k=='opt')i.v[s.fld]=i.v[s.fld]<0?0:(i.v[s.fld]+n+f.o.length)%f.o.length;else{let v=+(i.v[s.fld]+n*f.s).toFixed(f.dp);if(f.s==100)v=Math.round(v/100)*100;i.v[s.fld]=Math.max(f.a,Math.min(f.b,v))}return show()}
+ const L=lines(),lo=s.kind=='top'?0:s.top?-2:-1;
+ if(s.kind=='page'&&s.cur>=0){const w=s.pg.items[s.cur].f.length;if(s.fld+n>=0&&s.fld+n<w){s.fld+=n;return show()}}
+ const c=Math.max(lo,Math.min(L.length-1,s.cur+n));if(c!=s.cur){s.cur=c;s.fld=n<0&&s.kind=='page'&&c>=0?L[c].f.length-1:0}show()}
+function push(){if(s.d!='menu')return;
+ if(s.ed!=null){s.ed=null;return show()}
+ if(s.cur==-2){Object.assign(s,{kind:'top',cur:TOP.indexOf(s.kind=='custom'?'USER MENU CUSTOMIZE':s.menu),first:0});return show()}
+ if(s.cur==-1){if(s.kind=='page'){s.ed='page';s.old=s.pg}return show()}
+ if(s.kind=='top'){const m=TOP[s.cur];Object.assign(s,m=='USER MENU CUSTOMIZE'?{kind:'custom'}:{kind:'contents',menu:m},{cur:0,first:0});return show()}
+ if(s.kind=='contents'){open(s.menu,list(s.menu)[s.cur],0);return show()}
+ if(s.kind=='page'){const i=s.pg.items[s.cur],f=i.f[s.fld];if(f.k=='run'){say('On the camera, '+i.n+' runs now.');return show()}if(f.k=='show')return show();s.old=i.v[s.fld];s.ed=s.fld}show()}
+function cancel(){if(s.d!='menu')return;if(s.ed=='page')s.pg=s.old;else if(s.ed!=null)s.pg.items[s.cur].v[s.fld]=s.old;else if(s.kind=='page')Object.assign(s,{kind:'contents',cur:list(s.menu).indexOf(s.pg),first:0});s.ed=null;show()}
+const topMenu=()=>{setD('menu');s.top=true;Object.assign(s,{kind:'top',cur:3,first:0})};
+const auto=a=>{setD('display');if(a=='AWB'&&!st['WHITE BAL'])return say('Set WHITE BAL to A or B first. PRST uses the preset, so there is no memory to store in.');say(`The viewfinder shows this while it works, and “${a}:OK” when it has finished.`,a+(a=='AWB'?': EXECUTING':':EXECUTING'))};
+const ACT={menu(){setD('menu')},off(){setD('off')},display(){setD('display')},top:topMenu,status(){if(s.d=='menu')return;s.status=!s.status},awb(){auto('AWB')},abb(){auto('ABB')},
+ sel(){setD('display');st.SHUTTER=1;if(!shOn){shOn=1;return say('The first push shows the shutter setting now in use for about three seconds. The manual gives no factory speed. Push SEL again to step on: '+SH.join(', ')+'.')}sh=(sh+1)%SH.length;SH[sh]=='ECS'?say('ECS mode. The camera shows a frequency that you can change.'):say('Push SEL again before the text goes away to step on.','SHUTTER: '+SH[sh])}};
+const run=a=>{ACT[a]?.();show()};
+$('up').onclick=()=>turn(-1);$('dn').onclick=()=>turn(1);$('push').onclick=push;$('cancel').onclick=cancel;$('status').onclick=()=>run('status');$('topb').onclick=()=>run('top');
+$('disp').onclick=e=>{const d=e.target.dataset.d;if(d)run(d)};
+$('set').innerHTML=Object.entries(sw).map(([n,o])=>`<div class="sw"><span>${n}</span><div>${o.map((x,i)=>`<button data-s="${n}" data-i="${i}">${x}</button>`).join('')}${n=='SHUTTER'?'<button data-a="sel">SEL</button>':''}</div></div>`).join('')+'<div class="sw"><span>AUTO W/B BAL</span><div><button data-a="awb">WHT</button><button data-a="abb">BLK</button></div></div>';
+$('set').onclick=e=>{const d=e.target.dataset;if(d.a)run(d.a);else if(d.s){st[d.s]=+d.i;if(d.s=='SHUTTER')shOn=0;if(s.d=='menu'||s.status)setD('display');show()}};
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*960,y=(e.clientY-r.top)/r.height*636;if(s.d!='menu')return;if(s.ed!=null)return push();
+ if(y<72){if(s.kind=='top')return;if(x>775&&s.top)s.cur=-2;else if(x>610)s.cur=-1;else return;return push()}
+ const i=s.first+Math.round((y/636*280-61)/22.4);if(i<s.first||i>=Math.min(lines().length,s.first+10))return;s.cur=i;s.fld=0;if(s.kind=='page'){const n=s.pg.items[i].f.length;s.fld=Math.max(0,Math.min(n-1,Math.floor((x-440)/px(n>3?52:n>2?70:n>1?112:210))))}push()};
+document.onkeydown=e=>{if(e.target.tagName=='BUTTON'&&e.key=='Enter')return;const k={ArrowUp:()=>turn(-1),ArrowLeft:()=>turn(-1),ArrowDown:()=>turn(1),ArrowRight:()=>turn(1),Enter:push,Escape:cancel}[e.key];if(k){e.preventDefault();k()}};
+addEventListener('message',e=>{if(e.source!=parent)return;const m=e.data?.guide;if(!m)return;if(m.act)return run(m.act);if(m.go){if(m.go.startsWith('act:')){const a=m.go.slice(4);if(/^(status|awb|abb|sel)$/.test(a))run('off');return run(a)}const[no,i]=m.go.split('|'),p=pageOf(no);if(p){setD('menu');s.top=true;open(p.menu,p,+i||0);show()}}});
+setInterval(()=>{if(s.d=='menu'&&s.ed!=null){s.flash=!s.flash;draw()}},450);
+document.fonts?.ready.then(()=>show(1));addEventListener('resize',()=>show(1));show();
+window.__sim={s,st,turn,push,cancel,run,get};
+}
+</script></body></html>

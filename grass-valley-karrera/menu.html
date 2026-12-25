@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menus of the Karrera</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1e20;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:0 0 10px}.row button{font:inherit;color:inherit;background:#33393c;border:1px solid #6b7478;border-radius:5px;padding:5px 10px;cursor:pointer}.row button[aria-pressed=true]{background:#eef1f0;color:#16181a}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+#w{overflow-x:auto;border-radius:6px;background:#0a0c0d;border:8px solid #0a0c0d}#z{position:relative;margin:0 auto}#z canvas{display:block;width:100%;height:100%}
+#z button{all:unset;position:absolute;cursor:pointer;border-radius:4px}#z button:hover{box-shadow:inset 0 0 0 2px #ffffff55}#z button:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+#msg{min-height:3em;margin:10px 0 6px;max-width:900px}[hidden]{display:none!important}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap"></head><body>
+<div id="w"><div id="z"><canvas></canvas><div id="b"></div></div></div><p id="msg" role="status"></p><div class="row" id="more"></div>
+<script src="screens.js"></script>
+<script>
+const $=s=>document.querySelector(s),S=KAY_SCREENS,st={mode:'app',id:'keyer',hist:['keyer'],v:{},num:{},msg:''};
+const name=s=>s.replace(/\s+/g,' ').trim();
+function open(id,msg){st.mode='app';st.id=id;st.hist=[id,...st.hist.filter(q=>q!=id)];st.msg=msg||S.list[id].what+' (page '+S.list[id].p+')'}
+const say=t=>()=>{st.msg=t};
+/* what a touch does; only what the manual says */
+function hits(){const D=S.list[st.id],v=st.v[st.id]??={},H=[];const add=(x,y,w,h,l,f,on)=>H.push({x,y,w,h,l,f,on});
+ S.cats.forEach((c,i)=>{if(!c)return;const t=S.order.find(k=>S.list[k].cat==c);add(178+i*54.7,554,51,43,c+' menu',()=>{if(c==D.cat)return;if(t)open(t);else st.msg='The '+c+' menu is not in this copy.'},c==D.cat)});
+ D.subs.forEach((c,i)=>{if(!c)return;const t=S.order.find(k=>S.list[k].cat==D.cat&&S.list[k].subs[S.list[k].sub]==c);add(D.subx-26+i*54.6,495,51,43,c,()=>{if(i==D.sub)return;if(t)open(t);else st.msg=D.cat+', '+c+': this menu is not in this copy.'},i==D.sub)});
+ st.hist.slice(0,8).forEach((n,i)=>add(14,72+i*47,52,43,'History: '+S.list[n].n,()=>open(n),!i));
+ add(5,458,106,25,'Clear History',()=>{st.hist=[st.id];st.msg='The list with menus that you opened is empty again. It holds up to 45 menus.'});add(5,495,51,45,'History',say('History mode: the buttons above open the menus that you visited before, up to 45. (page 198)'),true);
+ add(58,495,52,45,'Favorites',say('Favorites mode holds 10 pages of 12 menu buttons that you choose yourself: go to a menu, touch an empty button, then touch Learn. This copy only has History. (page 199)'));
+ add(5,553,50,43,'eDPM',say('Changes to the menus of the optional eDPM, which have a brown background. They are not in this copy.'));add(57,553,50,43,'SWR',say('The menus of the switcher itself. You are in them now.'),true);
+ [2,66,132].forEach((x,i)=>D.q[i]&&add(x,0,60,45,'Quick tab '+D.q[i],say('Quick tab: opens a see-through menu over this one for a quick change. Touch it again to close it. (page 201)')));
+ (D.knobs||[]).forEach(([l,x,y])=>add(927,y+12,72,32,l+' '+x,say(l+': turn the knob next to it, or touch the value to type a number. (pages 195 and 204)')));
+ (D.tabs?D.tabs[0]:[]).forEach((l,i)=>{const [,on,x0,y0,p]=D.tabs;add(x0+i*p-1,y0,76,30,l,()=>{if(i!=on)st.msg='The tab '+l+' is not in this copy.'},i==on)});
+ D.items.forEach((o,i)=>{const s=v[i]??o.s,l=name(o.l||'Empty');
+  if(o.t=='r')add(o.x,o.y,o.w,o.h,l+(o.g=='k'||o.g=='sl'?', '+name(o.d||''):''),()=>{D.items.forEach((q,j)=>{if(q.t=='r'&&q.g==o.g)v[j]=j==i?1:0});st.msg=o.d||l+'.'},!!s);
+  else if(o.t=='o')add(o.x,o.y,o.w,o.h,l,()=>{v[i]=s?0:1;st.msg=l+' is now '+(s?'off':'on')+'. '+(o.d||'')},!!s);
+  else if(o.t=='b')add(o.x,o.y,o.w,o.h,l,()=>{const d=o.d||'';if(d.startsWith('num:')){let n=st.num[st.id]??'900';const k=d.slice(4);n=k=='CE'?'':k=='back'?n.slice(0,-1):(n.length>2?'':n)+k;st.num[st.id]=n;st.msg='Register number: '+(n||'empty')+'.'}else st.msg=o.dim&&!d?l+' is gray in the picture: it cannot be used now.':d||l+'. The manual shows this button but does not explain it here.'});
+  else if(o.t=='u'&&o.d)add(o.x,o.y,o.w,o.h,o.d.split('.')[0],say(o.d))});
+ return H}
+let HH=[];
+function draw(){const fi=document.activeElement?.dataset,sc=$('#w').scrollLeft,cw=$('#w').clientWidth,W=Math.max(620,Math.min(1100,cw)),H=W*.604,r=Math.min(2,devicePixelRatio||1);$('#z').style.width=W+'px';$('#z').style.height=H+'px';const c=$('canvas');c.width=W*r*(W<800?1.4:1);c.height=c.width*.604;KAY_CANVAS(c.getContext('2d'),c.width,c.height,st.id,{hist:st.hist,v:st.v[st.id],num:st.num[st.id]});
+ HH=hits();$('#b').innerHTML=HH.map((q,i)=>`<button data-i="${i}" ${q.on==null?'':`aria-pressed="${q.on}"`} style="left:${q.x/10}%;top:${q.y/6.04}%;width:${q.w/10}%;height:${q.h/6.04}%"></button>`).join('');[...$('#b').children].forEach((b,i)=>b.setAttribute('aria-label',HH[i].l));$('#w').scrollLeft=sc;
+ $('#more').innerHTML='<span>Screens in this copy:</span>'+S.order.map(k=>`<button data-g="${k}" aria-pressed="${st.id==k}">${S.list[k].n}</button>`).join('');
+ $('#msg').textContent=st.msg;if(fi)for(const k of ['i','g'])if(fi[k]!=null){document.querySelector(`[data-${k}="${fi[k]}"]`)?.focus({preventScroll:true});break}
+ parent.postMessage({sim:{h:document.body.scrollHeight+4,state:st.id}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.i!=null)HH[d.i].f();else if(d.g)open(d.g);else return;draw()});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;const t=g.go??g.act;if(t&&S.list[t]){open(t);draw()}});
+open('keyer');draw();addEventListener('load',draw);addEventListener('resize',draw);
+</script></body></html>

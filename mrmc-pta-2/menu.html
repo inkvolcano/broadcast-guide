@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Head practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.two{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}
+label{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px;min-height:36px}label output{text-align:end;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#86d3d1;min-height:28px}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b button{min-height:42px;min-width:46px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.b button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+.b output{align-self:center;min-width:3.5em;text-align:center;font-variant-numeric:tabular-nums}
+#say{margin:0;padding:11px 14px;min-height:4.6em;background:#1f2324;border-radius:4px;font-size:15px}#say b{font-weight:600}
+.n{margin:0;font-size:14px;color:#aab1b3}
+@media(max-width:560px){main{padding:12px}label{grid-template-columns:7.5em minmax(0,1fr) 4.6em}.row{grid-template-columns:1fr;gap:5px}}
+</style></head><body><main><p id="say" aria-live="polite"></p><div class="two"><section class="rows" id="a"></section><section class="rows" id="b"></section></div><p class="n" id="note"></p></main>
+<script>
+/* Practice panel for the MRMC PTA-2 and PTA-2B: load, tilt lock, moves, and the start-up of the pan bars in Direct Mode. Hand-written; order and limits are from the quick start guide. */
+{const $=q=>document.querySelector(q),two=new URLSearchParams(location.search).get('m')=='b',N=two?'PTA-2B':'PTA-2';
+const X={pan:0,tilt:0,lock:1,pw:0},S={kg:two?20:10,arm:0,bal:0,foc:0,zm:0,bars:0,dir:0};let msg='The tilt lock is on and the head is off. Fit the load first, balance it, and then power up.';
+const max=()=>two?40:S.arm?25:15;
+const seg=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,v])=>`<button data-a="${k}:${v}">${t}</button>`).join('')}</div></div>`;
+$('#a').innerHTML=`<h2>Load and moves</h2><label>Camera and lens<input type="range" id="kg" min="0" max="${two?50:35}" step="0.5"><output id="okg"></output></label>`+(two?'':seg('Side arm (option)','arm',[['Not fitted',0],['Fitted',1]]))+seg('Tilt lock','lock',[['Open',0],['Locked',1]])+seg('Load leans','bal',[['Forwards',-1],['To the centre',0],['Backwards',1]])+seg('Pan','mpan',[['Left',-1],['Right',1],['Centre',0]])+seg('Tilt','mtilt',[['Up',1],['Down',-1],['Level',0]]);
+$('#b').innerHTML=`<h2>Pan bars in Direct Mode</h2>`+seg('Focus control','foc',[['Not at zero',0],['Fully anticlockwise',1]])+seg('Zoom control','zm',[['Held',0],['Released to centre',1]])+seg('Head power','pw',[['Off',0],['On',1]])+seg('Pan bars power','bars',[['Off',0],['On',1]])+seg('Direct Mode','dir',[['Off',0],['On',1]]);
+$('#note').textContent='The order of the steps, the payloads and the ±45° of tilt come from the manual. The panel is our own layout: the head has no display, and the pan bars and the MHC software are not pictured in this manual.';
+$('#kg').oninput=e=>{S.kg=+e.target.value;msg=S.kg>max()?`${S.kg} kg is more than the ${max()} kg for the ${N}${two?'':S.arm?' with side arm':' without side arm'}.${!two&&!S.arm&&S.kg<=25?' With the optional side arm it may carry 25 kg.':!two&&S.kg<=40?' The PTA-2B carries up to 40 kg.':''}`:`${S.kg} kg is within the ${max()} kg for the ${N}${two?'':S.arm?' with side arm':' without side arm'}.`;show()};
+const show=()=>{$('#say').textContent=msg;$('#kg').value=S.kg;$('#okg').textContent=S.kg.toFixed(1)+' kg';for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(k in X||k in S)b.setAttribute('aria-pressed',String((k in X?X[k]:S[k])==v))}parent.postMessage({sim:{state:{x:{...X}}}},'*')};
+const T={arm:['Without the side arm the PTA-2 carries 15 kg.','With the side arm the PTA-2 carries 25 kg.'],foc:['Turn the focus control fully anticlockwise before you power up the pan bars.','Focus is at zero.'],zm:['Release the zoom control before you power up the pan bars.','Zoom is back at its central zero position.']};
+const act=a=>{let [k,v]=a.split(':');v=+v;
+ if(k=='lock'){X.lock=v;if(v&&X.tilt){X.lock=0;msg='Level the head first: the lock plate only fits into its slot when the tilt is level.'}else msg=v?'Lock plate in its slot, knob turned anticlockwise: the tilt is locked.':S.bal?(X.tilt=S.bal<0?-18:18,'The load topples '+(S.bal<0?'forwards':'backwards')+'. Hold it, lock the tilt again, and lower the cradle plate or move the load.'):'Tilt lock open. The load falls gently to the centre: that is right.';return show()}
+ if(k=='bal'){S.bal=v;if(!X.lock&&v)X.tilt=v<0?-18:18;else X.tilt=0;msg=v?'The load leans '+(v<0?'forwards':'backwards')+'. Move the camera, the electronics box or the trim masses, or lower the cradle plate.':'The load falls gently to the centre, just below the tilt axis.';return show()}
+ if(k=='mpan'||k=='mtilt'){if(!X.pw)msg='Power on the head first.';else if(S.dir)msg='The pan bars have control now. MHC can’t move the head until Direct Mode is off.';else if(k=='mtilt'&&X.lock)msg='The tilt lock is on. Open it before you tilt.';else if(k=='mpan'){X.pan=v?Math.max(-360,Math.min(360,X.pan+v*45)):0;msg='Pan '+X.pan+'°. The full range is 720°, as far as the cables allow.'}else{X.tilt=v?Math.max(-45,Math.min(45,X.tilt+v*15)):0;msg='Tilt '+X.tilt+'°. The usual range is ±45°, less with a large load.'}return show()}
+ if(k=='pw'){X.pw=v;if(!v&&S.dir)msg='Close-down order: first turn Direct Mode off in MHC, then power down the head, then the pan bars.';else msg=v?'The head is on.':'The head is off.';if(!v&&S.dir)X.pw=1;return show()}
+ if(k=='bars'){if(v&&!X.pw)msg='First power on the head, then the pan bars.';else if(v&&!(S.foc&&S.zm))msg=!S.foc?'Stop: turn the focus control fully anticlockwise first.':'Stop: release the zoom control to its centre first.';else if(!v&&(S.dir||X.pw))msg=S.dir?'First turn Direct Mode off in MHC.':'First power down the head, then the pan bars.';else{S.bars=v;msg=v?'The pan bars are on. Now set them to Direct Mode.':'The pan bars are off.'}return show()}
+ if(k=='dir'){if(v&&!S.bars)msg='First power on the head and the pan bars.';else if(v&&!S.zm)msg='Stop: the zoom rocker must be in the centre before you press Enable, or the zoom can start by itself.';else{S.dir=v;msg=v?'Direct Mode is on: only the pan bars control the head now.':'Direct Mode is off: MHC controls the head again. Now power down the head, then the pan bars.'}return show()}
+ if(k in S){S[k]=v;msg=(T[k]||[])[v]||'';show()}};
+const go=g=>{msg={move:'Move the head here.',load:'Set the weight of the camera and lens here.',direct:'Follow the start-up order here, from top to bottom.'}[g.split('|')[0]]||msg;show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,go,X,S,show}}
+</script></body></html>

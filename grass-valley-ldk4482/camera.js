@@ -1,0 +1,135 @@
+/* The LDK 100 camera body from the guide grass-valley-ldk100, without its viewfinder. */
+/* 3D model of the LDK 100 camera head (Thomson) with triax adapter and the 1.5-inch viewfinder.
+   Source: operator's manual 3922 496 46751. The side view on PDF page 24 is the main drawing: 2.6 pixels of a 600 dpi copy = 1 mm, taken from the height of the housing,
+   which has the look of the later LDK 8000 (204 mm high). The manual itself gives no sizes. Front: pages 28 and 13. Right side: pages 13 and 20. Back: page 18. Viewfinder: pages 14, 15, 31.
+   All positions here are in mm: X from the front plate to the rear, Y from the base up, Z from the lens axis to the camera's left. 1 unit = 30 mm. */
+function LDK100Body(k){
+const T=k.T,S=k.scene,B='#2b2f33',B2='#212529',D='#151719',BK='#090a0b',G='#a9b0b2',W='#e9eceb',CH=k.mat('#c9cfd0',{metalness:.8,roughness:.25}),GO=k.mat('#d9b45a',{metalness:.8,roughness:.3});
+const X=x=>(x-150)/30,Y=y=>(y-121)/30,Z=z=>z/30,put=k.put,lab=(f,s,x,y,h=.09,o={})=>put(f,k.text(s,{h,...o}),x/30,y/30,o.z??.012);
+const at=(o,x,y,z)=>put(S,o,X(x),Y(y),Z(z));
+/* convex solid from outlines [[X,Y],...] at several Z */
+const solid=(R,m,P=(x,y,z)=>[X(x),Y(y),Z(z)])=>{const v=[],n=R[0][1].length,p=(r,i)=>{const [a,b]=R[r][1][(i+n)%n];return P(a,b,R[r][0])},q=(...a)=>a.forEach(p=>v.push(...p));
+ for(let r=0;r<R.length-1;r++)for(let i=0;i<n;i++){const a=p(r,i),b=p(r,i+1),c=p(r+1,i),d=p(r+1,i+1);q(a,b,c);q(b,d,c)}
+ for(let i=1;i<n-1;i++){q(p(0,0),p(0,i+1),p(0,i));q(p(R.length-1,0),p(R.length-1,i),p(R.length-1,i+1))}
+ const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();const o=k.mesh(g,m);o.material=o.material.clone();o.material.side=T.DoubleSide;o.material.shadowSide=T.BackSide;S.add(o);return o};
+const same=(o,...zs)=>zs.map(z=>[z,o]);
+/* shape in the X-Y plane, given in mm, pushed out over a range of Z. c = [cx,cy,x,y] entries are curves */
+const shp=(p,fx=X,fy=Y)=>{const s=new T.Shape;p.forEach((a,i)=>a.length==4?s.quadraticCurveTo(fx(a[0]),fy(a[1]),fx(a[2]),fy(a[3])):i?s.lineTo(fx(a[0]),fy(a[1])):s.moveTo(fx(a[0]),fy(a[1])));s.closePath();return s};
+const ext=(p,z0,z1,m,bev=.06)=>put(S,k.ext(shp(p),(z1-z0)/30-2*bev,m,bev),0,0,z0/30+bev);
+const plate=(f,p,d,m,z=0,bev=.02)=>put(f,k.ext(shp(p,x=>x/30,y=>y/30),d,m,bev),0,0,z);
+const face=(s,x,y,z)=>k.face(null,s,X(x),Y(y),Z(z));
+const scr=(f,x,y,z=0,r=.1)=>{put(f,k.cyl(r*1.35,.02,D),x/30,y/30,z);put(f,k.screw(r),x/30,y/30,z+.01)};
+const btn=(r,h,m,ring=1)=>{const g=new T.Group;if(ring)g.add(k.ring(r*1.35,r,.05,BK));g.add(k.cyl(r,h,m,{top:r*.85}));return g};
+/* small lever switch in a dark slot */
+const tog=(o={})=>{const g=new T.Group;g.add(k.rbox(o.w||.17,o.h||.3,.02,.06,BK,0));const s=put(g,k.cyl(.045,.2,CH,{top:.06,seg:18}),0,o.y||0,.01);s.rotation.x=o.t||0;return g};
+/* slide switch: slot with a light knob */
+const slide=(w,h,at,rib)=>{const g=new T.Group,H=h>w;g.add(k.rbox(w,h,.03,rib?.02:Math.min(w,h)/2-.005,'#6d7376',0));const c=rib?k.box(w*.5,h*.86,.06,'#30353a'):k.cyl(Math.min(w,h)*.4,.05,W,{seg:20});put(g,c,H?0:at*(w/2-(rib?w*.25:h*.5)),H?at*(h/2-w*.5):0,.03);if(rib)for(let i=0;i<4;i++)put(g,k.box(.012,h*.8,.012,G),at*(w*.25)-w*.17+i*w*.11,0,.095);return g};
+const xl=(n,r,male)=>{const g=new T.Group;g.add(k.ring(r*1.14,r,.05,'#3a3f42'));g.add(k.ring(r,r*.86,.1,CH));put(g,k.cyl(r*.86,.03,BK),0,0,0);if(!male)g.add(k.cyl(r*.76,.07,'#1f2224'));
+ const A={3:[1.57,0,-1.57],4:[2.36,.79,-.79,-2.36],5:[2.1,.95,0,-.95,-2.1]}[n];A.forEach(a=>put(g,k.cyl(male?.05:.045,male?.16:.012,male?GO:'#000000',{seg:16}),Math.cos(a)*r*.44,Math.sin(a)*r*.44,male?.03:.066));
+ if(!male){const l=k.rbox(r*.42,r*1.05,.1,r*.2,CH);put(g,l,-r*1.0,0,.02)}return g};
+const round=(r,n,m)=>{const g=new T.Group;g.add(k.ring(r,r*.78,.14,CH));put(g,k.cyl(r*.78,.04,BK),0,0,.02);for(let i=0;i<n;i++){const o=n<=5||i<n*.62,N=n<=5?n:Math.ceil(n*.62),a=(o?i/N:(i-N)/(n-N))*Math.PI*2+.8,q=r*(n<=5?.38:o?.55:.25);put(g,k.cyl(r*(n>10?.06:.09),m?.1:.012,m?GO:'#d9b45a',{seg:10}),Math.cos(a)*q,Math.sin(a)*q,.06)}return g};
+/* points read from the side view, in pixels of that copy */
+const px=x=>(x-800)/2.6,py=y=>(1342-y)/2.6,PX=a=>a.map(p=>p.length==4?[px(p[0]),py(p[1]),px(p[2]),py(p[3])]:[px(p[0]),py(p[1])]);
+const SM=131;                                                                            // seam between head and adapter
+
+/* ===== camera head ===== */
+const top=x=>163+22.5*x/SM;
+const hp=(b,t,x0=1,x1=SM)=>[[x0,b],[x1,b],[x1,top(x1)-t],[x0,top(x0)-t]];
+solid([[-52,hp(46,0)],[50,hp(46,0)],[58,hp(54,1.5)],[61,hp(56,5,2)]],B);
+ext([[-8,0],[13,0],[21,3],[38,28,62,35],[92,38,SM-.6,38],[SM-.6,57],[-1,57],[-11,28],[-11.5,6]],-50,60,B2);
+ext([[-3,50],[1,50],[1,162],[-3,160]],-52,60,B,.03);                                     // front plate
+{const L=face('left',150,121,61.2),P=(x,y)=>[x-150,y-121],at=(o,x,y,z=0)=>put(L,o,(x-150)/30,(y-121)/30,z);
+ plate(L,[P(1.5,157),P(1.5,141),P(27,141),P(26,150,22,161,18,162)].map((p,i)=>i==3?[26-150,150-121]:p).concat([P(18,161)]),.02,'#30353a');
+ /* front half of the large panel that runs on over the seam */
+ plate(L,[P(40,161),P(61,76),P(66,72),P(SM-1,82.5),P(SM-1,178)],.03,D);
+ /* filter list: one box with a number for each filter, page 24 */
+ [['1','Clear'],['2','ND1/4'],['3','ND1/16'],['4','ND1/64']].forEach(([n,s],i)=>{const y=[129,119,109,99][i];at(k.frame(.13,.3,.012,.02,.012,W),5.6,y,.012);lab(L,n,5.6-150,y-121,.085,{z:.016});const t=k.text(s,{h:.085});at(t,10.2+s.length*.65,y,.016)});
+ scr(L,8-150,154-121,.02);scr(L,122-150,167-121,.03);scr(L,124-150,50-121,0);
+ k.part('l-card',at(k.rbox(.2,1.84,.03,.06,BK),113.5,112,.03),{zoom:7});
+ {const g=new T.Group;g.add(k.frame(.32,.19,.012,.02,.03,W));put(g,k.box(.09,.014,.006,W),-.2,0,.004);at(g,124.6,112.5,.045);const t=k.text('Smart\ncard',{h:.085});at(t,123.6,103,.045)}
+ for(const [id,x,n] of [['l-vtr',22.7,'VTR\nSave'],['l-std',38,'Std.\nFile'],['l-ext',53.5,'Ext.\nIris']]){k.part(id,at(btn(.1,.12,id=='l-std'?k.mat('#2f9d4f'):'#d5dadb'),x,67.7,.01),{press:1});at(k.text(n,{h:.085}),x,79.5,.014)}
+ /* slanted strip with four switches */
+ const s=k.group(null,X(35),Y(52),Z(62.5));s.rotation.x=-.42;const f=k.face(s,'left',0,0,0);
+ plate(f,[[-35,6],[28,6],[32,4],[29,-2],[20,-6],[-30,-6]],.14,B2,-.1);
+ [['l-gain',8.5],['l-bars',23],['l-ct',38],['l-bstr',53.5]].forEach(([id,x],i)=>k.part(id,put(f,tog({w:i%2?.17:.13,h:.24,y:i%2?-.04:0,t:i%2?.35:0}),(x-35)/30,.5/30,.055),{press:1,el:.1}));
+ /* power switch, tilted as in the side view */
+ const g=k.group(null,X(17),Y(25),Z(60.3)),q=k.face(g,'left',0,0,0);q.rotation.z=.6;q.add(k.rbox(.8,.46,.03,.05,D));put(q,k.rbox(.66,.32,.02,.04,BK,0),0,0,.03);const kn=put(q,k.rbox(.3,.27,.09,.03,'#50575c'),-.15,0,.04);
+ {const t=k.text('Power\non',{h:.085});put(q,t,-.58,-.05,.012)}k.part('l-power',q,{zoom:6});scr(face('left',150,121,60.2),-2-150,7-121,.01)}
+/* front plate: lens mount, one filter switch, holes */
+{const F=face('front',-3,103,0);
+ plate(F,[[-46,-46],[54,-46],[54,56],[-46,54]],.05,B,-.02);
+ put(F,k.cyl(1.56,.12,B2),0,0,0);const r=new T.Group;r.add(k.ring(1.5,1.06,.34,'#4a5055'));for(let i=0;i<60;i++){const a=i/30*Math.PI,q=k.box(.05,.04,.28,'#7a8285');q.rotation.z=a;put(r,q,Math.cos(a)*1.5,Math.sin(a)*1.5,.17)}const kn=k.knob(.13,.42,{n:16,mark:0,m:'#50575c'});kn.rotation.y=Math.PI/2;put(r,kn,1.42,-.5,.2);k.part('f-lock',put(F,r,0,0,.1),{turn:1,az:-.3});
+ const m=new T.Group;m.add(k.ring(1.24,.98,.06,CH));put(m,k.cyl(1.0,.02,BK),0,0,-.2);put(m,k.cyl(.6,.02,k.mat('#3b4a5a',{metalness:.6,roughness:.15})),0,0,-.17);k.part('f-mount',put(F,m,0,0,.34),{zoom:6});
+ for(const [x,y] of [[-34,32],[38,34],[38,-34]])put(F,k.cyl(.12,.02,BK),x/30,y/30,.04);
+ /* filter switch: one knob with notches, pages 13 and 28 */
+ {const f=k.group(F,46/30,43.5/30,.05),g=new T.Group;g.add(k.cyl(.36,.24,'#1c1f22',{seg:40}));for(let i=0;i<8;i++){const a=i/4*Math.PI,q=k.rbox(.14,.17,.2,.03,'#30353a');q.rotation.z=a;put(g,q,Math.cos(a)*.38,Math.sin(a)*.38,.02)}put(g,k.cyl(.2,.05,'#3a4045'),0,0,.24);k.part('f-nd',put(f,g,0,0,0),{turn:1,az:.35})}
+ /* cable clips along the camera's right edge */
+ k.part('f-clip',put(face('front',0,121,-57),k.rbox(.3,.36,.24,.05,BK),0,0,0),{zoom:8});k.part('f-clip',put(face('front',0,73,-57),k.rbox(.3,.36,.24,.05,BK),0,0,0))}
+/* control panel below the lens, leaning back. Order and places: pages 28 and 13 */
+{const g=k.group(null,X(-6.3),Y(42.5),0);g.rotation.z=-.355;const F=k.face(g,'front',0,0,0),at=(id,o,x,y,opt)=>k.part(id,put(F,o,x/30,y/30,.05),{press:1,el:-.05,...opt});
+ plate(F,[[-41,-15],[54,-15],[54,13],[-41,13]],.03,D);
+ at('f-vtr',btn(.115,.12,'#d5dadb'),-25,4);at('f-vs',tog({w:.17,h:.2}),-14,4);at('f-exp',tog({w:.17,h:.2}),-3,4);at('f-wb',tog({w:.17,h:.2}),8,4);at('f-cs',btn(.1,.1,'#d5dadb'),18.5,4);
+ at('f-aud',k.knob(.24,.24,{n:24,mark:1,m:'#50575c'}),-19,-9,{turn:1,press:0});at('f-spare',btn(.1,.1,'#50575c'),5.5,-9.5);at('f-sel',btn(.12,.14,'#d5dadb'),15.5,-8);
+ {const q=new T.Group;q.add(k.rbox(.24,.56,.02,.03,BK));put(q,k.wheel(.26,.15,{m:'#33383c'}),0,0,0);at('f-rot',q,26,-5,{turn:1,press:0})}
+ scr(F,42,9,.03,.09);
+ /* shoe for the tripod plate at the bottom edge */
+ const b=face('front',-8,0,0);for(const s of [-1,1])plate(b,s<0?[[-34,-1],[-14,-1],[-20,-7],[-34,-7]]:[[14,-1],[34,-1],[34,-7],[20,-7]],.4,B2,-.4)}
+/* right side: housing with two connectors below it */
+{const o=(x0,x1,b,t)=>[[x0,b+8],[x0+8,b],[x1-6,b],[x1,b+6],[x1,t-6],[x1-8,t],[x0+10,t],[x0,t-10]];
+ solid([[-100,o(16,112,72,148)],[-94,o(10,119,67,157)],[-74,o(4,124,64,165)],[-50,o(1,SM+1,64,166)]],B);
+ solid([[-97,[[14,40],[22,38],[30,46],[31,80],[14,80]]],[-90,[[6,36],[24,34],[33,44],[34,80],[6,80]]],[-52,[[1,34],[24,32],[36,42],[38,80],[1,80]]]],B);   // the housing comes down at the front
+ ext([[-1,4],[8,0],[20,3],[38,28,62,35],[92,38,SM-1,38],[SM-1,66],[-1,66]],-60,-48,B2);
+ const b=face('bottom',64,64,-76);
+ for(const [id,x] of [['s-lens',80],['s-mic',52]]){const g=new T.Group;if(id=='s-mic')g.add(xl(3,.28));else g.add(round(.25,12,1));k.part(id,put(b,g,(x-64)/30,0,0),{n:[0,-1,.1],az:0,el:-.55,zoom:8})}
+ {const t=face('top',52,163,-72);put(t,k.cyl(.44,.09,D),0,0,-.03);k.part('s-vf',put(t,round(.3,20),0,0,.05),{n:[0,1,-.35],zoom:8})}
+ /* clip that holds the cables low at the front */
+ {const f=face('right',4,30,-90);const c=new T.Group;c.add(k.ring(.34,.2,.34,BK));k.part('s-clip',put(f,c,0,0,0),{zoom:8})}
+ const R=face('right',150,121,-60);scr(R,150-124,50-121,.03);scr(face('right',150,121,-52),150-126,170-121,.02);
+ /* lever of the shoulder pad, page 20 */
+ {const f=face('right',126,31,-47),g=new T.Group;g.add(k.rbox(.55,.3,.2,.05,D));put(g,k.rbox(.4,.16,.12,.04,'#50575c'),-.04,.02,.16);k.part('s-pad',put(f,g,0,0,0),{press:1,zoom:7})}}
+/* grooves on the top */
+for(const s of [1,-1])put(face('top',76,178,s*44),k.box(2.0,.09,.02,BK),0,0,0);
+/* shoulder pad: outline from the side view */
+ext([[22,5],[41,5],[60,27,90,27],[122,27,149,4],[161,4],[153,20],[133,40],[90,41],[56,37],[36,24]],-46,46,BK,.12);
+
+/* ===== handle ===== */
+ext(PX([[800,935],[800,765],[822,722],[905,722],[1000,717],[1170,714],[1345,722],[1350,760],[1372,815],[1372,840],[1290,840],[1284,790],[1270,771],[910,825],[905,850],[861,860],[861,935]]),-14,14,B2,.13);
+ext(PX([[800,925],[800,900],[950,888],[948,905]]),-24,24,B2,.06);
+{const t=face('top',52,240,0);put(t,k.ring(.3,.17,.1,CH),0,0,0);put(t,k.cyl(.17,.02,BK),0,0,.04);k.part('h-light',put(t,k.cyl(.17,.03,'#50575c'),0,0,.05),{zoom:8});
+ {const f=face('rear',211,232,0);k.part('h-tally',put(f,k.rbox(.62,.4,.08,.08,k.mat('#8f3438',{roughness:.25})),0,0,0),{zoom:8})}
+ /* two knobs at the front, page 24; page 15 names the lower one as the lever that holds the round bar */
+ const f=face('left',28,220,14);put(f,k.cyl(.23,.16,CH),0,0,0);put(f,k.cyl(.09,.06,BK),0,0,.16);
+ {const q=face('left',32,196,14),g=new T.Group;g.add(k.cyl(.2,.2,CH));const l=k.rbox(.2,.5,.14,.09,CH);put(g,l,-.03,.15,.14);put(g,k.cyl(.06,.02,BK),0,0,.28);k.part('h-lever',put(q,g,0,0,0),{turn:1})}
+ /* round bar, locking ring and bracket plate */
+ put(face('front',12,213,0),k.cyl(.36,.7,CH),0,0,0);}
+
+/* ===== triax adapter ===== */
+const back=i=>PX([[1138,1243],[1290,1243],[1465,1297],[1667,1215],[1570,808],[1480,812],[1320,830],[1138,858]]).map(([x,y],j)=>[x-(j>1&&j<5?i*.6:0),y-(j>3?i:0)+(j<4?i*.5:0)]);
+solid([[-66,back(7)],[-62,back(1.5)],[-48,back(0)],[48,back(0)],[56,back(1.5)],[58.5,back(6)]],B);
+ext(PX([[1142,1200],[1465,1200],[1465,1339],[1345,1339],[1270,1255,1142,1243]]),-52,52,B2,.05);
+{const L=face('left',150,121,58.6),P=(x,y)=>[x-150,y-121];
+ plate(L,[P(SM+1,83),P(173,87),P(177,91),P(200,178),P(200,184),P(SM+1,177)],.03,D);
+ for(const [x,y] of [[138,170],[140,50],[289,194],[320,53],[217,22]])scr(L,x-150,y-121,.02);
+ const plq=(f,x,y,s)=>{const g=k.group(f,x/30,y/30,.02);g.rotation.z=.055*s;g.add(k.rbox(2.42,.56,.04,.03,CH));put(g,k.text('THOMSON',{h:.35,color:'#101214',w:700}),0,0,.05);return g};
+ k.part('a-name',plq(L,244-150,168-121,1),{zoom:9});
+ const R=face('right',150,121,-66.2);for(const [x,y] of [[138,170],[140,50],[289,194],[320,53]])scr(R,150-x,y-121,.0);
+ const g=plq(R,150-196,168-121,-2);const n=k.text('6',{h:1.5,color:'#d5dadb',w:700});put(R,n,(150-200)/30,(118-121)/30,.03)}
+/* accessory mount on the top */
+{const P=(a,b,c,d)=>[[a,b],[c,b+1.2],[c,d+1.2],[a,d]];
+ ext([[225,196],[278,202],[278,205],[225,202]],-22,22,B2,.05);
+ for(const s of [1,-1]){solid([[s*6,P(229,202,275,205)],[s*20,P(229,202,275,205)]],B2);solid([[s*8.5,P(229,205,275,206)],[s*4,P(229,210,275,211)],[s*20,P(229,205,275,211)]],B2)}
+ k.part('a-mount',put(face('top',252,206,0),k.box(1.5,.24,.02,CH),0,0,-.02),{zoom:8})}
+/* back: rounded hood with the triax cable hanging out of it; below it the socket panel of page 18 */
+{ext(PX([[1572,822],[1640,821],[1660,822,1666,838],[1682,890],[1681,898],[1602,922],[1590,905]]),-56,50,B2,.16);
+ const g=k.group(null,X(px(1570)),Y(py(808)),0);g.rotation.z=.234;const R=k.face(g,'rear',0,0,.01),W1=161/30,at=(o,u,v,z=.05)=>put(R,o,-(58-124*u)/30,-v*W1,z);
+ at(k.rbox(2.7,3.35,.05,.05,D),.655,.625,0);
+ at(k.box(.014,3.2,.006,G),.66,.63,.052);
+ for(const [v,id] of [[.43,'a-b1'],[.573,'a-b2']]){const b=k.bnc();b.scale.setScalar(.95);k.part(id,at(b,.5,v),{zoom:7})}
+ k.part('a-lbl',at(k.rbox(.52,.62,.02,.02,'#50575c'),.5,.704),{zoom:7});k.part('a-rnd',at(btn(.17,.05,'#50575c',1),.5,.83),{zoom:7});
+ k.part('a-big',at(round(.42,0),.82,.50),{zoom:7});k.part('a-x3',at(xl(3,.36),.82,.675),{zoom:7});k.part('a-x5',at(xl(5,.36),.82,.83),{zoom:7});
+ /* cable */
+ {const h=k.group(null,X(px(1628)),Y(py(912)),Z(-38)),c=new T.Group;h.rotation.z=.24;const f=k.face(h,'bottom',0,0,0);
+  c.add(k.cyl(.52,.75,B2));put(c,k.ring(.53,.5,.1,'#50575c'),0,0,.4);put(c,k.cyl(.45,1.1,B2),0,0,.75);put(c,k.cyl(.5,.42,'#33383c'),0,0,1.75);put(c,k.cyl(.44,.3,CH,{seg:6}),0,0,2.15);put(c,k.cyl(.36,.3,BK),0,0,2.42);put(c,k.cyl(.2,2.0,BK),0,0,2.6);k.extra('cable',k.part('a-triax',put(f,c,0,0,0),{n:[.3,.2,.6],zoom:7}))}}
+
+/* the 1.5-inch viewfinder is left out: it comes off before the camera goes into the adapter */
+}

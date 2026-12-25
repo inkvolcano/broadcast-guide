@@ -1,0 +1,17 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Official PRO2 and PRO2C owner's manual (PDF)", "https://cdn-media.empowertribe.com/08c92eb3f1d043ba872e13835e14eb5f/PRO2-PRO2C-Operators-Manual_OM_EN.pdf", "October 2011"]], "items": [
+{"id": "f1", "n": "No sound", "p": [337], "do": [["", "Turn on the ST buttons of the channel and in the monitors section."], ["Something is muted, or a fader is down", "Unmute it, and set the VCA and master faders to unity gain."], ["The routing is wrong", "Check the sources and destinations on the Preferences screen."], ["", "Use solo along the signal path to find where the sound stops."]], "k": "no audio silent"},
+{"id": "f2", "n": "An error message appears when you use files or automation", "p": [338], "do": [["Not every message means a fault", "Click OK and try again."]], "k": "scene show file"},
+{"id": "f3", "n": "A message with \"policy violation\"", "msg": 1, "p": [339], "do": [["That kind of file may not be changed in this way", "Do not use this operation for it."]], "k": "error artefact"},
+{"id": "f4", "n": "bad device, bad device ID", "msg": 1, "p": [340], "do": [["The USB stick has been disconnected", "Check that it is in the console."], ["It is about the internal memory", "Contact Midas, this can be serious."]], "k": "error usb file"},
+{"id": "f5", "n": "bad file artefact, bad file version", "msg": 1, "p": [341], "do": [["The file is not valid", "Try again. For a show file, use a backup."]], "k": "error corrupt show"},
+{"id": "f6", "n": "device utilisation policy violation", "msg": 1, "p": [341], "do": [["The memory is full", "Back up some files and delete them."]], "k": "error disk full"},
+{"id": "f7", "n": "failed to allocate memory", "msg": 1, "p": [342], "do": [["There was not enough memory", "Turn the DL251 or DL252 I/O unit off and on. If it comes back, contact Midas."]], "k": "error"},
+{"id": "f8", "n": "c-lib error, null pointer, shell command error, failed to schedule event", "msg": 1, "p": [341], "do": [["There is a serious internal error", "Contact Midas."]], "k": "error crash"},
+{"id": "f9", "n": "immutable scene", "msg": 1, "p": [342], "do": [["The safe scene and the current scene can't be deleted, and you can't store in the safe scene", ""]], "k": "error"},
+{"id": "f10", "n": "no show loaded", "msg": 1, "p": [343], "do": [["", "Load a show first."]], "k": "error automation"},
+{"id": "f11", "n": "no next scene, no previous scene", "msg": 1, "p": [343], "do": [["You are at the last or the first scene of the list", ""]], "k": "error automation cue"},
+{"id": "f12", "n": "not in storing state", "msg": 1, "p": [343], "do": [["The scene could not be stored at that moment", "Try again."]], "k": "error automation"},
+{"id": "f13", "n": "persistent storage error, storage policy violation", "msg": 1, "p": [343], "do": [["A part of the software is out of date", "Update the software and all parts."]], "k": "error"},
+{"id": "f14", "n": "required device is locked, specified file is already locked", "msg": 1, "p": [344], "do": [["Another task is using the file or the memory", "Try again."]], "k": "error usb busy"},
+{"id": "f15", "n": "scene capacity violation", "msg": 1, "p": [344], "do": [["The show already has the largest number of scenes", "Delete some scenes."]], "k": "error full"}]});

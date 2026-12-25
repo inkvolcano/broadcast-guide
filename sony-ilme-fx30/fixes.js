@@ -1,0 +1,16 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["ILME-FX30 Help Guide (PDF)", "https://helpguide.sony.net/ilc/2220/v1/en/print.pdf", "Sony, document 5-043-036-16(1)"]], "items": [
+{"id": "f1", "n": "The camera does not work as it should", "p": [530], "do": [["The camera software hangs", "Take the battery out for about one minute, put it back and turn the camera on."], ["A setting causes it", "Reset the settings."]], "k": "freeze, crash, reset"},
+{"id": "f2", "n": "Set Area/Date/Time.", "msg": 1, "p": [531], "do": [["The clock has no time", "Set the area, date and time. After a long rest, charge the camera first."]], "k": "clock"},
+{"id": "f3", "n": "Power insufficient.", "msg": 1, "p": [531], "do": [["The battery is too low for this action", "Charge it or use an AC adaptor."]], "k": "sensor cleaning, copy"},
+{"id": "f4", "n": "Unable to use memory card. Format?", "msg": 1, "p": [531], "do": [["The card was formatted on a computer", "Choose Enter and format it. This erases it."], ["It comes back", "Use another card."]], "k": "SD, CFexpress"},
+{"id": "f5", "n": "Memory Card Error, or Unable to read memory card", "msg": 1, "p": [531], "do": [["The camera does not support the card, or it is damaged", "Use another card."], ["The contacts are dirty", "Clean them and put the card back."]], "k": "SD, CFexpress"},
+{"id": "f6", "n": "Memory card locked.", "msg": 1, "p": [531], "do": [["The lock switch of the card is on", "Set it to record."]], "k": "write protect"},
+{"id": "f7", "n": "Cannot open the shutter since the memory card is not inserted", "msg": 1, "p": [531], "do": [["There is no card in the chosen slot", "Put one in, or set Release w/o Card to Enable. Pictures are then not saved."]], "k": "no card"},
+{"id": "f8", "n": "Unable to display", "msg": 1, "p": [531], "do": [["The file comes from another camera or was changed on a computer", "It may not show on this camera."]], "k": "playback"},
+{"id": "f9", "n": "Check that a lens is mounted", "msg": 1, "p": [532], "do": [["The lens is not attached well", "Take it off and attach it again."], ["The contacts are dirty", "Clean them."], ["The camera does not know the lens", "Set Release w/o Lens to Enable."]], "k": "manual lens, adapter"},
+{"id": "f10", "n": "Internal temp. high. Allow it to cool.", "msg": 1, "p": [532], "do": [["The camera is too hot from long use", "Turn it off and wait until it has cooled down."]], "k": "overheating"},
+{"id": "f11", "n": "Image DataBase File error", "msg": 1, "p": [532], "do": [["The list of clips on the card is damaged", "Choose Recover Image DB in the Media menu."]], "k": "playback, repair"},
+{"id": "f12", "n": "System Error, or Camera Error", "msg": 1, "p": [532], "do": [["The camera has a fault", "Take the battery out and put it back."], ["It happens often", "Contact Sony service."]], "k": "crash"},
+{"id": "f13", "n": "Cannot create more folders", "msg": 1, "p": [532], "do": [["A folder on the card already has number 999", "Copy the files and use another or a formatted card."]], "k": "folder"},
+{"id": "f14", "n": "The camera shows a fan warning", "p": [532], "do": [["The cooling fan does not work", "Contact Sony service."]], "k": "overheating"}]});

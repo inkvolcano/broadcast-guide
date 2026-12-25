@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["VR-3EX Owner’s Manual", "https://static.roland.com/assets/media/pdf/VR-3EX_eng03_W.pdf", ""]], "items": [
+{"id": "f1", "n": "There is no picture on an input", "p": [46], "do": [["HDMI inputs 1 to 3 need a source that can give 480p or 576p", "Connect others to input 4."], ["The wrong source is chosen for the channel", "Choose the right one."]], "k": "no video"},
+{"id": "f2", "n": "There is no picture on the output", "p": [46], "do": [["HDCP is on; then only HDMI OUT works", "Switch it off if your source is not protected."], ["OUTPUT FADE is not in the center", "Turn it to the center."], ["The monitor does not support HDCP, or 480p/576p on PVW OUT", "Use another one."]], "k": "black no video"},
+{"id": "f3", "n": "Touching the screen does not switch the picture", "p": [46], "do": [["The menu is open", "Close it."]], "k": "touch screen"},
+{"id": "f4", "n": "Mix or wipe does not happen", "p": [46], "do": [["The TRANSITION knob is fully to the left", "Turn it to the right."]], "k": "cut time"},
+{"id": "f5", "n": "A logo or text can't be put over the picture", "p": [46], "do": [["The key color is wrong", "Choose white or black, like the background of the logo."], ["KEY LEVEL is turned the wrong way", "Turn it clockwise."]], "k": "key"},
+{"id": "f6", "n": "The picture is reddish or black and white", "p": [46], "do": [["The VIDEO FX knob is not at OFF", "Turn it to OFF."]], "k": "wrong color effect"},
+{"id": "f7", "n": "There is no or too little sound", "p": [46], "do": [["", "Check the volume of the amplifier, the inputs, the MAIN fader and USB LEVEL."], ["HDCP is on; then only HDMI gives sound", "Switch it off if your source is not protected."], ["The GAIN is too low, or a condenser microphone has no phantom power", "Correct that."]], "k": "no audio silent"},
+{"id": "f8", "n": "The headphones only give one source", "p": [46], "do": [["Solo is on", "Switch it off."]]}]});

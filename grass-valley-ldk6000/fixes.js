@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LDK 6000 user's guide, 2005 (straight drawings of the same housing and break-out box, used for the shape)", "https://archive.org/details/manualzilla-id-6910175", ""]], "items": [
+{"id": "f1", "n": "The camera switches off and the BREAKER button has popped out", "u": ["Maker's page on this", "https://archive.org/details/manualzilla-id-6910175"], "do": [["Too much current runs in the camera or adapter", "Look for the fault first, then press the button to switch the power on again."]], "k": "circuit breaker, fuse, dead"}]});

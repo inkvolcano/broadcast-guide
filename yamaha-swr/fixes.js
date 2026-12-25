@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["SWR2311P-10G Owner's Manual (PDF)", "https://data.yamaha.com/files/tcm:39-1191406", ""]], "items": [
+{"id": "f1", "n": "The left light of a port is off", "p": [17], "do": [["There is no link", "Check the cable and the device."]], "k": "led network"},
+{"id": "f2", "n": "A light flashes or lights orange in the error view", "p": [19], "do": [["Left flashing: a loop; the port is blocked. Left on: the powered device has a fault, or the total power is passed. Right flashing: no power left for more devices. Right on: this port takes too much power", "Remove the loop, or connect fewer PoE devices (240 W in total)."]], "k": "led poe network"}]});

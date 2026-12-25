@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Sumo19 User Manual (PDF)", "https://www.lensrentals.com/product-assets/62d76a5c-7c20-452c-bf13-f7a3ef9136ea/sumo-user-manual.pdf", "edition 1, September 2017"]], "items": [
+{"id": "f1", "n": "The kangaroo \"Skippy\" appears", "p": [7], "do": [["Frames were lost through shock or vibration, or the video cable was pulled out while recording", "Check the cable and the mount, and touch Skippy to remove the message."]], "k": "skipped frames dropped"},
+{"id": "f2", "n": "The signal drops out", "p": [7], "do": [["The cable is damaged, too long or not firmly connected", "Check it at both ends and test your cables before the shoot."]], "k": "no signal hdmi sdi flicker"},
+{"id": "f3", "n": "The recorder does not show the drive", "p": [20], "do": [["The drive does not make good contact", "Take it out, check the caddy and put it back."]], "k": "ssd disk not recognised"},
+{"id": "f4", "n": "The unit does not react after a firmware update", "p": [46], "do": [["The update file was damaged or not complete", "Hold the power button for 10 seconds. The unit goes back to its factory condition; then try the update again."]], "k": "frozen dead brick upgrade"},
+{"id": "f5", "n": "The record button is dimmed", "p": [16], "do": [["There is no valid video input, or the disk is not formatted or is full", "Check the source and the disk."]], "k": "can't record"}]});

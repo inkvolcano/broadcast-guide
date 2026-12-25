@@ -1,0 +1,34 @@
+/* Cyanview CI0. The maker gives no size. Proportions measured on the maker's pictures and line drawing (display side) and on the picture of the connector side; the scale comes from the RJ45 socket (16 mm wide).
+   x from the left end, y from the top, in millimetres, seen from the display side. */
+function CyCi0(k) {
+  const s = .1, P = HDParts(k, s), T = k.T, { put, rb, bx, cy, rg } = P, W = 87, H = 24.5, D = 58, all = new T.Group; k.scene.add(all);
+  const ink = P.ink, HOLE = P.HOLE, PR = '#e3e8ea', AL = k.mat('#8f949c', { metalness: .35, roughness: .55 }), CY = new T.MeshPhysicalMaterial({ color: P.C('#0c96bc'), metalness: 0, roughness: .8, reflectivity: .04 }), RUB = P.dark('#1d1f22', .85, { reflectivity: .08 }), CHR = P.CHR, NI = P.NI;
+  const face = r => { const g = new T.Group; all.add(g); if (r == 'l') { g.rotation.y = -Math.PI / 2; g.position.x = -W / 2 * s; } else if (r == 'r') { g.rotation.y = Math.PI / 2; g.position.x = W / 2 * s; } else if (r == 't') { g.rotation.x = -Math.PI / 2; g.position.y = H / 2 * s; } else g.position.z = D / 2 * s; return g; };
+  const F = face('f'), L = face('l'), R = face('r'), U = face('t'), f = (o, X, Y, z = 0) => put(F, o, X - W / 2, H / 2 - Y, z), l = (o, X, Y, z = 0) => put(L, o, X - D / 2, H / 2 - Y, z), r = (o, X, Y, z = 0) => put(R, o, X - D / 2, H / 2 - Y, z), u = (o, X, Z, z = 0) => put(U, o, X - W / 2, D / 2 - Z, z);
+  /* case: silver body between two blue plates */
+  { const g = new T.Group, lay = (h, y, m, o = 0, b = .35) => { const q = rb(W + o, D + o, h, 3.2, m, b); q.rotation.x = -Math.PI / 2; put(g, q, 0, y, 0); }; lay(3.5, -H / 2, CY); lay(17.5, -H / 2 + 3.5, AL, -.1, 0); lay(3.5, H / 2 - 3.5, CY);
+    for (const X of [3.6, W - 3.6]) for (const Z of [10, D - 10]) { const q = new T.Group; q.rotation.x = -Math.PI / 2; q.add(P.flat(cy(.8, .04, ink('#0a3c58')))); put(g, q, X - W / 2, H / 2 + .01, Z - D / 2); }
+    all.add(g); k.part('case', g, { zoom: 9, az: -.5, el: .5 }); }
+  { const g = new T.Group, a = P.flat(P.text('CI0', 8, { color: PR, weight: 600 })), b = P.flat(P.text('CY -', 3.6, { color: PR, weight: 600 })); put(g, a, 4.5, 0, 0); put(g, b, -10, -1.6, 0); g.rotation.z = -Math.PI / 2; u(g, 60, 27, .2); }
+  /* display and buttons, one rubber frame */
+  { const g = new T.Group, h = [P.rr(22, 5.6, .3, -13.1, -.1).reverse()]; put(g, rb(52.4, 11.4, .08, 1.3, HOLE)); put(g, P.holed(P.shape(P.rr(51.6, 10.6, 1)), h, 1, RUB, .15)); f(g, 44.1, 12.6);
+    const e = new T.Group; put(e, k.screen(21.4 * s, 5.5 * s, 800, (d, w, hh, st) => { d.save(); d.scale(w / 400, hh / 104); Ci0UI.draw(d, st?.v || 'both'); d.restore(); })); f(e, 31, 12.7, .25); const cov = P.flat(rb(22, 5.6, .06, .3, ink('#05060a'))); f(cov, 31, 12.7, .1);
+    k.part('disp', e, { zoom: 4 }); const b = new T.Group; F.add(b); for (const [X, q] of [[53.6, -1], [64.8, 1]]) { const c = new T.Group; put(c, rb(5.2, 5.2, .7, .5, P.dark('#24272a', .8, { reflectivity: .1 }), .25)); const v = P.flat(k.plate([[-1.5 * q, 1.4], [-1.5 * q, 1.05], [.7 * q, 0], [-1.5 * q, -1.05], [-1.5 * q, -1.4], [1.5 * q, 0]].map(p => [p[0] * s, p[1] * s]).slice()[q > 0 ? 'reverse' : 'slice'](), .06 * s, ink('#4a4e53'))); put(c, v, 0, 0, .68); put(b, c, X - W / 2, H / 2 - 12.6, .95); } k.part('btn', b, { zoom: 4 }); }
+  /* tally lights in the bottom plate */
+  const led = []; [[10.2, 't1'], [76.6, 't2']].forEach(([X, id], i) => { const g = new T.Group, m = ink('#6d0f16'); put(g, rb(5.2, 2.3, .1, .2, HOLE)); const o = P.flat(rb(4.9, 2, .45, .2, m, .1)); put(g, o); led[i] = m; f(g, X, 21.9, .02); k.part(id, g, { zoom: 4 }); });
+  k.ledPaint = st => led.forEach((m, i) => { const on = st?.led?.[i]; m.color.set(on ? '#ff2a1c' : '#6d0f16').convertSRGBToLinear(); }); k.screens.push(k.ledPaint);
+  /* 6-pin Hirose receptacle: flange, barrel with key slots, black insert with holes 1 to 6 clockwise from the top right */
+  const hr = () => { const g = new T.Group; put(g, cy(5.4, .9, NI, { seg: 48 })); put(g, rg(4.7, 3.85, 6, CHR), 0, 0, .8); put(g, rg(4.85, 4.6, .5, NI), 0, 0, 6.2); put(g, cy(3.86, .3, HOLE), 0, 0, .9); put(g, cy(2.95, 4.6, P.dark('#17181a', .6, { reflectivity: .15 })), 0, 0, 1); put(g, rg(3.85, 3.3, 3.2, P.dark('#0e0f10', .7)), 0, 0, 1);
+    for (const [a, w] of [[90, 1.7], [38, .9], [-25, .9], [-105, 1], [205, .9]]) { const q = bx(.7, w, 1.1, HOLE), t = a * Math.PI / 180; q.rotation.z = t; put(g, q, Math.cos(t) * 4.1, Math.sin(t) * 4.1, 5.75); }
+    for (let i = 0; i < 6; i++) { const t = (60 - i * 60) * Math.PI / 180; put(g, cy(.5, .06, HOLE), Math.cos(t) * 1.95, Math.sin(t) * 1.95, 5.6); put(g, rg(.62, .48, .05, k.mat('#7d6a38', { metalness: .8, roughness: .4 })), Math.cos(t) * 1.95, Math.sin(t) * 1.95, 5.6); } return g; };
+  const num = (t, fn, X) => fn(P.flat(P.text(t, 4.4, { color: PR, weight: 400 })), X, 16.8, .06);
+  { const g = hr(); l(g, 43.3, 11.4); k.part('p1', g, { zoom: 4 }); num('1', l, 50); } { const g = hr(); r(g, D - 43.3, 11.4); k.part('p2', g, { zoom: 4 }); num('2', r, D - 50); }
+  /* locking DC input: hexagon nut and threaded bushing */
+  { const g = new T.Group; put(g, cy(5.6, 1.7, NI, { seg: 6 })); put(g, rg(4.6, 3.1, 4.6, CHR)); for (let i = 0; i < 5; i++) put(g, rg(4.75, 4.5, .28, NI), 0, 0, 1.9 + i * .55); put(g, P.flat(cy(3.1, .1, HOLE)), 0, 0, 1.75); put(g, cy(1, 2.1, NI, { seg: 24 }), 0, 0, 1.8); l(g, 31.4, 11.4); k.part('dc', g, { zoom: 4 }); }
+  /* network socket, contacts at the top, lights at the bottom */
+  { const g = new T.Group, S = k.mat('#b9bcbd', { metalness: .85, roughness: .35 }), o = [[-6, 4.4], [-6, -3], [-3.4, -3], [-3.4, -4.6], [-1.9, -4.6], [-1.9, -5.9], [1.9, -5.9], [1.9, -4.6], [3.4, -4.6], [3.4, -3], [6, -3], [6, 4.4]]; put(g, rb(16.4, 13.4, .1, .3, HOLE)); put(g, P.holed(P.shape(P.rr(15.8, 12.8, .4)), [o.slice()], .9, S, .1)); put(g, rb(12, 10.4, .05, .1, HOLE), 0, -.7, .1); for (let i = 0; i < 8; i++) put(g, bx(.5, 3.2, .4, P.GOLD), -3.57 + i * 1.02, 2.6, .15);
+    put(g, P.flat(rb(2.9, 1.5, .2, .2, ink('#2f9d57'))), -5.4, -4.4, .85); put(g, P.flat(rb(2.9, 1.5, .2, .2, ink('#c7a21c'))), 5.4, -4.4, .85); l(g, 16.3, 12.1); k.part('lan', g, { zoom: 4 }); }
+  /* 1/4" screw with a rubber washer that is cut straight at the right */
+  { const g = new T.Group, p = []; for (let i = 0; i < 60; i++) { const a = i / 60 * 2 * Math.PI; p.push([Math.min(7.1, Math.cos(a) * 8.6), Math.sin(a) * 8.6]); } const hole = []; for (let i = 0; i < 24; i++) { const a = -i / 24 * 2 * Math.PI; hole.push([Math.cos(a) * 3.3, Math.sin(a) * 3.3]); } put(g, P.holed(P.shape(p), [hole], 2, P.dark('#1c1d1f', .95, { reflectivity: .03 }), .2)); put(g, cy(3.3, .05, HOLE)); put(g, cy(2.75, 4.2, NI, { seg: 32 })); for (let i = 0; i < 4; i++) put(g, rg(3.17, 2.7, .55, NI), 0, 0, .5 + i * 1.1); u(g, 79, 29); k.part('screw', g, { zoom: 4, el: .2 }); }
+  P.finish(all); all.position.y = H / 2 * s; document.fonts?.load('600 60px "Roboto Mono"').then(() => k.screens.forEach(q => q({})));
+}

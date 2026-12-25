@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQ screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="engine.js"></script><script src="screens.js"></script><script src="sim.js"></script>
+<script>
+Sim({
+  M: AH.make(SQSCR, { start: 'home' }), page: p => 'https://www.adorama.com/col/productManuals/AHSQRACK.pdf#page=' + p, libPage: 10,
+  groups: { start: 'Start', proc: 'Processing', route: 'Routing', meters: 'Meters', fx: 'FX', scenes: 'Scenes', setup: 'Setup', util: 'Utility and I/O' },
+  keys: [['proc', 'Processing', 'proc'], ['route', 'Routing', 'route'], ['mip', 'Meters', 'meters'], ['fxfront', 'FX', 'fx'], ['scenes', 'Scenes', 'scenes'], ['pafl', 'Setup', 'setup'], ['diag', 'Utility'], ['ipatch', 'I/O'], ['lib', 'Library'], ['turn-1', 'Touchscreen knob: left'], ['turn1', 'Touchscreen knob: right']],
+  lib: { pre: 'prelib', pretube: 'prelib', proc: 'chlib' }, slots: { 3: 'fxfront', 6: 'fxback' },
+  bar: { chsel: ['Selected channel', 'Shows the channel that you selected, in its color. The Sel keys of the strips choose another one.', 11], titlescene: ['Current and next scene', 'The scene that was recalled last, and the scene that comes next.', 11], titleicons: ['Status symbols', 'An SLink sign when a box is connected, a red cross when there is an error, a sign for a card in the I/O Port, and a USB sign for a drive in the SQ-Drive port. While SQ-Drive plays or records, the USB sign changes to a play or record sign. Touch the red cross to read the error.', 11], mixsel: ['Selected mix', 'Shows the mix that the faders control. The LR, Mix and FX keys choose another one.', 11] }
+});
+</script></body></html>

@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["FA-505 operation manual, in Japanese (PDF, at the Internet Archive)", "https://archive.org/download/manualzilla-id-6549354/6549354.pdf", "3rd edition, revision 2, August 2015"]], "items": [
+{"id": "f1", "n": "You cannot control the FA-505", "p": [134], "do": [["The power is off", "Turn it on."], ["The network cable to the PC is loose, too long or the wrong type", "Check it. It may be 100 m at most."]], "k": "LAN, PC"},
+{"id": "f2", "n": "The GENLOCK light does not come on", "p": [134], "do": [["The genlock signal is not connected well", "Check the cable."]], "k": "sync, reference"},
+{"id": "f3", "n": "POWER1 or POWER2 lights red", "p": [134], "do": [["The power cable is loose", "Connect it well."], ["It stays red", "The power supply may be broken. Contact your dealer."]], "k": "LED, power supply"},
+{"id": "f4", "n": "FAN ALARM lights red", "p": [134], "do": [["Something blocks the fan", "Take it away."], ["It stays red", "The fan may be broken. Contact your dealer."]], "k": "LED, overheating"},
+{"id": "f5", "n": "Part of the text on the buttons in the software is cut off", "p": [134], "do": [["The text size of the computer is above 100%", "Set it to 100%."]], "k": "Windows, display"},
+{"id": "f6", "n": "You have forgotten the IP address", "p": [134], "do": [["", "Open the top cover and turn pin 3 of switch DS2 on. The unit then starts at 192.168.0.10. Set a new address and turn the pin off again."]], "k": "reset network, lost IP"}]});

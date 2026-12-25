@@ -1,0 +1,22 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DR-40X Reference Manual (PDF)", "https://tascam.com/wp-content/uploads/downloads/products/tascam/dr-40x/e_dr-40x_rm_vd.pdf", ""]], "items": [
+{"id": "f1", "n": "File Protected", "msg": 1, "p": [75], "do": [["The file is read-only and can't be erased", ""]], "k": "delete"},
+{"id": "f2", "n": "No Card", "msg": 1, "p": [75], "do": [["There is no card in the unit", "Insert a card."]], "k": "sd microsd"},
+{"id": "f3", "n": "No PB File", "msg": 1, "p": [75], "do": [["There is no file that can be played, or the file is damaged", ""]], "k": "playback"},
+{"id": "f4", "n": "No MUSIC File", "msg": 1, "p": [75], "do": [["There is no playback file, so you can't divide or overdub", ""]]},
+{"id": "f5", "n": "Cannot overdub! See REC setting", "msg": 1, "p": [75], "do": [["The recording format does not suit this", "Mix the two files down to one before you overdub."]]},
+{"id": "f6", "n": "Virtual File!", "msg": 1, "p": [75], "do": [["Virtual files can't be played or put in a playlist", "Use FILE SWAP to play it."]]},
+{"id": "f7", "n": "Can't File Swap", "msg": 1, "p": [75], "do": [["FILE SWAP needs a project with more than one file", ""]]},
+{"id": "f8", "n": "Now AUTO REC", "msg": 1, "p": [75], "do": [["The Self Timer doesn't work while automatic recording is on", "Set AUTO REC to OFF on the REC SETTING screen."]]},
+{"id": "f9", "n": "Device Error, File Error, Player Error, Writing Failed, Can't Save Data, Not Continued or System Err", "msg": 1, "p": [75], "do": [["", "Switch the unit off and on."], ["It doesn't switch off", "Take out the batteries, and disconnect the power adapter and the USB cable."], ["It comes back often", "Contact your dealer or TASCAM support."]], "k": "sys rom err system error"},
+{"id": "f10", "n": "The unit does not switch on", "p": [76], "do": [["The batteries are empty or in wrong", "Check them."], ["The HOLD switch is on", "Slide it off."]], "k": "no power dead"},
+{"id": "f11", "n": "The unit switches itself off", "p": [76], "do": [["Automatic power saving is on (30 minutes)", "Set it to OFF."]], "k": "power"},
+{"id": "f12", "n": "The card is not recognized", "p": [76], "do": [["", "Push the card in completely."]], "k": "sd microsd"},
+{"id": "f13", "n": "No sound", "p": [76], "do": [["The volume is too low", "Turn it up, also on the monitoring system."]], "k": "audio silent"},
+{"id": "f14", "n": "You can't record", "p": [76], "do": [["The REC light blinks: the unit is only in standby", "Press record again until it stays lit."], ["", "Check the space left on the card."]], "k": "recording"},
+{"id": "f15", "n": "The recording is too soft or distorted", "p": [76], "do": [["", "Check the input level."]], "k": "quiet low clip"},
+{"id": "f16", "n": "The computer does not recognize the unit", "p": [76], "do": [["", "Choose the USB function in the menu of the unit."], ["The USB cable is for charging only", "Use a cable that carries data."], ["", "Don't use a USB hub, and check that your operating system is supported."]], "k": "usb pc mac"},
+{"id": "f17", "n": "The sound skips or is noisy as a USB audio interface", "p": [76], "do": [["You use Windows", "Set the performance options to \"Adjust for best performance\" and the power options to \"High performance\"."], ["", "Use TASCAM's ASIO driver."]], "k": "clicks dropouts pc"},
+{"id": "f18", "n": "The menu is in the wrong language", "p": [76], "do": [["", "Switch the unit off, then press the power (HOME) button while you hold MENU; the language menu opens."]], "k": "reset"},
+{"id": "f19", "n": "MS Using by Input", "msg": 1, "p": [75], "do": [["The MS decoder is in use on the input", "Set MS DECODE to OFF on the REC MODE screen to use it for monitoring."]]},
+{"id": "f20", "n": "Now DUAL REC", "msg": 1, "p": [75], "do": [["", "In dual recording, change the LEVEL MODE on the REC MODE screen."]]}]});

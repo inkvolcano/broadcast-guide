@@ -1,0 +1,21 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["VR-5 Owner’s Manual", "https://static.roland.com/assets/media/pdf/vr5_manual_e03.pdf", ""]], "items": [
+{"id": "f1", "n": "A microphone gives no sound although the fader is up", "p": [67], "do": [["The GAIN is too low", "Turn it up."], ["It is a condenser microphone", "Switch phantom power on."]], "k": "no audio mic"},
+{"id": "f2", "n": "Mix or wipe does not happen", "p": [67], "do": [["The transition time is 0", "Make it longer."]], "k": "cut"},
+{"id": "f3", "n": "The logo or picture of a computer does not come in", "p": [67], "do": [["The unit does not support this resolution", "Set another one on the computer."]], "k": "laptop rgb"},
+{"id": "f4", "n": "Video from a computer flickers or tears", "p": [67], "do": [["This happens with fast moving pictures and is not a fault", ""]], "k": "laptop"},
+{"id": "f5", "n": "A logo can't be put over the picture", "p": [67], "do": [["The wrong color is taken out", "Choose the color of its background."], ["The KEY LEVEL is turned the wrong way", "Turn it the other way."]], "k": "key chroma luma"},
+{"id": "f6", "n": "The unit does not switch off", "p": [67], "do": [["You pressed POWER too late", "Press it again within 5 seconds after \"Press POWER Again !\"."]], "k": "power off"},
+{"id": "f7", "n": "The sound of an audio mixer is distorted", "p": [67], "do": [["Its output level is too high (the VR-5 expects -10 dBu)", "Use an attenuator."]], "k": "clipping"},
+{"id": "f8", "n": "The sound does not follow the picture", "p": [67], "do": [["This channel is not set to be linked", "Set it in the menu."]], "k": "audio follow"},
+{"id": "f9", "n": "Picture-in-picture does not work", "p": [67], "do": [["The MODE button is lit, so SPLIT is on", "Press it so that it goes dark."]], "k": "pip"},
+{"id": "f10", "n": "SD Card not found ! / SD Card is ejected !", "msg": 1, "p": [66], "do": [["", "Switch the VR-5 off, insert the card and switch it on."]], "k": "no media"},
+{"id": "f11", "n": "Format SD Card !", "msg": 1, "p": [66], "do": [["The card was not formatted for the VR-5", "Format it."]]},
+{"id": "f12", "n": "This SD Card is locked !", "msg": 1, "p": [66], "do": [["", "Switch the VR-5 off, unlock the card and insert it again."]], "k": "write protect"},
+{"id": "f13", "n": "SD Card is full !", "msg": 1, "p": [66], "do": [["", "Switch the VR-5 off and use another card."]]},
+{"id": "f14", "n": "Select recording folder ! / Select play file ! / SD Card folder not found !", "msg": 1, "p": [66], "do": [["", "Choose the folder or file."]]},
+{"id": "f15", "n": "Improper file type !", "msg": 1, "p": [66], "do": [["The VR-5 can't use this file", "Choose another one."]]},
+{"id": "f16", "n": "No User Logo !", "msg": 1, "p": [66], "do": [["The logo is erased", "Register it again."]]},
+{"id": "f17", "n": "Clock Initialized !", "msg": 1, "p": [66], "do": [["The unit was without power for a long time", "Set the date and time."]]},
+{"id": "f18", "n": "Internal FAN has stopped !", "msg": 1, "p": [66], "do": [["The fan does not turn", "Stop using the unit and contact Roland service."]], "k": "overheating"},
+{"id": "f19", "n": "Recording or playing with an SD card fails", "p": [67], "do": [["", "Use an SD or SDHC card of class 4 or higher; SDXC does not work. Try another card."]], "k": "record"}]});

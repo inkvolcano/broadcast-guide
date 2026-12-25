@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["WFM7200 User Manual (PDF)", "https://www.markertek.com/Attachments/Manuals/Tektronix/WFM7200-3G-Manual.pdf", "077-0667-00"]], "items": [
+{"id": "f1", "n": "The status bar says that the signal or reference is missing or unlocked", "p": [34], "do": [["There is no good signal", "Check the cable, the source and the chosen input. For the reference, check the external sync."]], "k": "no signal, ref, genlock"},
+{"id": "f2", "n": "UNLOCKED (in the audio bars)", "msg": 1, "p": [96], "do": [["There is no usable signal on that audio input", "Check the source and the chosen input."]], "k": "audio, AES, embedded"},
+{"id": "f3", "n": "AES PARITY or AES CRC ERROR", "msg": 1, "p": [96], "do": [["The digital audio has errors", "Check the source and the cable."]], "k": "audio"},
+{"id": "f4", "n": "The timing offset cannot be saved", "p": [58], "do": [["The input or reference is missing or unlocked, or the reference is internal", "Connect both signals and use the external reference."]], "k": "timing, warning message"},
+{"id": "f5", "n": "You get no alarm for an error", "p": [127], "do": [["No response was chosen for that alarm", "Choose one, such as Screen Text or Logging, under Alarms in the Configuration menu."]], "k": "notification"}]});

@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Ace 750 user guide (web pages)", "https://guide.teradek.com/m/121975", "articles of January and February 2025"]], "items": [
+{"id": "f1", "n": "The transmitter and receiver do not pair", "u": ["Maker's page on this", "https://guide.teradek.com/a/1800473-ace-750-quick-start-guide"], "do": [["", "Keep them six feet apart while pairing."], ["Other wireless devices interfere", "Turn them off or keep them out of range."]], "k": "pairing connection"}]});

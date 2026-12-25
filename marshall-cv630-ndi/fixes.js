@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Marshall CV630-NDI/NDIW User Manual (PDF, copy kept by Adorama)", "https://www.adorama.com/col/productManuals/MACV630NDI.pdf", ""]], "items": [
+{"id": "f1", "n": "The camera does not switch on", "p": [24], "do": [["", "Check that the power cord is plugged in."], ["You use PoE", "Check that the PoE switch supplies enough power (IEEE 802.3at)."]], "k": "no power dead boot"},
+{"id": "f2", "n": "There is no picture from the camera", "p": [24], "do": [["", "Check the power supply or the PoE supply."], ["The output is not set to streaming", "Check the streaming output."], ["The display does not support the resolution", "Choose a resolution that the display can show."], ["", "Replace the cables and check that they work."]], "k": "no image video black screen"},
+{"id": "f3", "n": "The picture is much delayed", "p": [24], "do": [["The camera sends 25 or 30 frames per second", "Use a 50 or 60 fps signal instead."]], "k": "latency lag slow"},
+{"id": "f4", "n": "RS-232 control does not work", "p": [24], "do": [["", "Check the RS-232 In and Out connections."], ["", "Set the same baud rate on the camera and the controller."]], "k": "serial controller visca"},
+{"id": "f5", "n": "No picture on 3G-SDI", "p": [24], "do": [["", "Check the resolution in the menu or the DIP switches: 3G-SDI goes up to 1080p 59.94/50 and 2160p 29.97/25."]], "k": "no image"},
+{"id": "f6", "n": "An error code shows in the log of the web page", "p": [23], "do": [["", "Clear it and watch whether it comes back."]], "k": "incident event"}]});

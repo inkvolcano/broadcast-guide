@@ -1,0 +1,11 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Lumens VC-A53 User Manual, English (PDF)", "https://www.mylumens.com/Download/VC-A53-User%20Manual-English_1_6.pdf", "version 1.6"]], "items": [
+{"id": "f1", "n": "The camera does not switch on", "p": [37], "do": [["", "Check that the power cord is plugged in."], ["You use PoE", "Check that the PoE switch supplies power by IEEE 802.3af."]], "k": "no power dead boot"},
+{"id": "f2", "n": "There is no picture from the camera", "p": [37], "do": [["", "Check the power supply or the PoE supply."], ["The display does not support the resolution", "Choose a resolution that the display can show."], ["", "Replace the cables and check that they work."]], "k": "no image video black screen"},
+{"id": "f3", "n": "The picture is much delayed", "p": [37], "do": [["The camera sends 25 or 30 frames per second", "Use a 50 or 60 fps signal instead."]], "k": "latency lag slow"},
+{"id": "f4", "n": "RS-232 control does not work", "p": [37], "do": [["", "Check the RS-232 In and Out connections."], ["", "Set the same baud rate on the camera and the controller."]], "k": "serial controller visca"},
+{"id": "f5", "n": "ONVIF software can't find the camera", "p": [37], "do": [["The camera name or location has special characters or spaces", "Use only English letters and numbers."]], "k": "network discover"},
+{"id": "f6", "n": "The tally light does not work over RS-232", "p": [37], "do": [["", "Check in the menu or web page that the tally light is switched on."]], "k": "lamp"},
+{"id": "f7", "n": "The camera forgets its position and settings after a restart", "p": [37], "do": [["", "Set Initial Position to \"Last MEM\" in the menu or web page."]], "k": "ptz white balance reboot"},
+{"id": "f8", "n": "The tracking data is late or not updated", "p": [37], "do": [["The camera is busy with a change of resolution, camera mode, HDMI format, streaming or audio settings, or the on-screen menu is open", "Finish that first."]], "k": "auto tracking"},
+{"id": "f9", "n": "An error code shows in the log of the web page", "p": [34], "do": [["", "Clear it and watch whether it comes back."]], "k": "incident event"}]});

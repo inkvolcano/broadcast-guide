@@ -1,0 +1,2 @@
+/* Pages of the Ace 500 quick start guide. The page in the PDF file is the printed page plus 2. */
+const A5 = 'https://www.adorama.com/col/productManuals/TE101805.pdf', PAGE = { parts: ['Physical properties (page after the cover)', A5 + '#page=2'], p2: ['page 2', A5 + '#page=4'], p3: ['page 3', A5 + '#page=5'], p4: ['page 4', A5 + '#page=6'], p5: ['page 5', A5 + '#page=7'], store: ['Ace 500 at the Teradek store', 'https://store.teradek.com/products/teradek-ace-500-legacy'] }, PAGE_URL = k => PAGE[k][1];

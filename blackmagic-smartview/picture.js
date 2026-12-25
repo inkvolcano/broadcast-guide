@@ -1,4 +1,4 @@
-/* What the monitors show: a test picture of our own, the picture tools of the SmartView 4K G3 and the scopes of the SmartScope Duo 4K.
+/* What the monitors show: a test picture of our own, the picture tools of the SmartView 4K models and the scopes of the SmartScope Duo 4K.
    The scopes are worked out from the test picture. Their scales and letters follow the pictures in the manual (pp. 24-29). */
 {
 const W=480,H=270,AM='#c98a45',src={},cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -45,5 +45,5 @@ const MODES=[video,wave,vec,rgb,yuv,hist,audio,audio];
 window.SV_DRAW=(g,w,h,s={})=>{g.globalAlpha=1;g.setLineDash([]);if(s.off||s.src==null){g.fillStyle='#050607';g.fillRect(0,0,w,h)}else MODES[s.disp||0](g,w,h,s);if(s.off)return;
  for(const [m,ax] of [[s.h,0],[s.v,1]])if(m?.on)m.at.forEach((p,i)=>{const hot=m.edit==i,t=(hot?.011:.004)*h;g.fillStyle='#ffffff';ax?g.fillRect(p*w-t/2,0,t,h):g.fillRect(0,p*h-t/2,w,t)});
  const c=s.idt?'#ffffff':['','#e0202a','#22b43c','#2a62f0'][s.tally||0];if(c){g.strokeStyle=c;const t=h*.028;g.lineWidth=t;g.strokeRect(t/2,t/2,w-t,h-t)}};
-window.SV_START=m=>m.g3?[{src:0}]:m.scope?[{src:0,disp:1},{src:0,disp:2,set:1}]:[{src:0},{src:1}];
+window.SV_START=m=>m.one?[{src:0}]:m.scope?[{src:0,disp:1},{src:0,disp:2,set:1}]:[{src:0},{src:1}];
 }

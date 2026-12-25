@@ -84,4 +84,7 @@ window.CCU_TOOLS=k=>{const t=ROP_TOOLS(k),{T,mt,DEEP,GOLD,rc,plate,rb,rect,holed
   /* back plate group: x runs to the right as seen from behind */
   const R=new T.Group;R.rotation.y=PI;put(S,R,0,0,-400.2);
   return {M,S,P,R,F,E,V}};
- return {...t,CASE,FR,PNL,IO,BLK,NI,CH,STRIP,WHT,MILK,HOLE,INS,tx,dk,line,scr,name,inst,tog,guard,sqb,level,select,lamp,xlrF,PIN5,power,slot,card,sdi,iso,lan,xlrM,PIN3,fan,mains,dsub,rop,taj,lemo,chassis}};
+ /* sockets with holes: round 10-pin (HR10) and D-sub. a = half width of the shell, rows = holes per row, d = half distance of the nuts */
+ const hr10=()=>{const g=G([k.ring(7,5.6,4.2,CH)],[k.cyl(5.7,.2,INS),0,0,.4],[k.ring(5.5,4.9,3.4,CH),0,0,.4],[k.cyl(4.6,2.6,INS),0,0,.4]),l=[[-1.5,2.8],[0,2.8],[1.5,2.8],[-2.7,0],[-.9,0],[.9,0],[2.7,0],[-1.5,-2.8],[0,-2.8],[1.5,-2.8]].map(([x,y])=>[x,y,3.03]);g.add(inst(new T.CircleGeometry(.55,14),mt('#8d7440',{metalness:.6}),l),inst(new T.CircleGeometry(.36,12),HOLE,l.map(([x,y,z])=>[x,y,z+.02])));return g};
+ const dsf=(a,rows,d,cw,m=CH)=>{const q=(w,h,e)=>[[-w+1.3,-h,e],[w-1.3,-h,e],[w,h,e],[-w,h,e]],g=G([plate(q(a,4.4,2),5,CH,.3)],[plate(q(a-.9,3.6,1.6),5.1,INS,.05)]),l=[];if(cw)g.add(rb(cw,12.2,.8,5.8,m,.2));rows.forEach((n,j)=>{for(let i=0;i<n;i++)l.push([(i-(n-1)/2)*(a*2-5)/(rows[0]-1),j?-1.35:1.35,5.2])});g.add(inst(new T.CircleGeometry(.72,14),mt('#8d7440',{metalness:.6}),l),inst(new T.CircleGeometry(.46,12),HOLE,l.map(([x,y,z])=>[x,y,z+.02])));for(const s of [-1,1])put(g,G([k.cyl(2.9,4.6,CH,{seg:6})],[k.cyl(1.3,.05,HOLE),0,0,4.62]),s*d,0,0);return g};
+ return {...t,hr10,dsf,CASE,FR,PNL,IO,BLK,NI,CH,STRIP,WHT,MILK,HOLE,INS,tx,dk,line,scr,name,inst,tog,guard,sqb,level,select,lamp,xlrF,PIN5,power,slot,card,sdi,iso,lan,xlrM,PIN3,fan,mains,dsub,rop,taj,lemo,chassis}};

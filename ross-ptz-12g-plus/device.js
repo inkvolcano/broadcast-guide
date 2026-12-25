@@ -50,9 +50,9 @@ const controls=[
 {id:'rhome',n:'Home - Enter button',g:'rem',what:'Sends the camera to its home position. In the menu it picks the current line.',p:27,try:[['Press','move:0,0']],k:'ok'},
 {id:'rptreset',n:'Pan / Tilt Reset button',label:'Pan / Tilt Reset',g:'rem',what:'Finds the pan and tilt position again, for example after someone bumped the camera. The camera goes home and comes back.',p:27,k:'recalibrate wrong position'},
 {id:'rslow',n:'Zoom, slow',label:'Zoom Slow',g:'rem',what:'Zooms slowly.',p:27},
-{id:'rfast',n:'Zoom, fast',label:'Zoom Fast',g:'rem',what:'Zooms quickly.',use:'The + is also part of the button sequence for a hard reset.',p:[27,77]},
+{id:'rfast',n:'Zoom, fast',label:'Zoom Fast',g:'rem',what:'Zooms quickly.',p:27},
 {id:'raf',n:'Auto focus button',label:'Auto AF',g:'rem',what:'Turns automatic focus on.',p:27,go:go(O+'Auto Focus','AF Sensitivity')},
-{id:'rfn',n:'Far and Near buttons',label:'Far, Near',g:'rem',what:'Focus by hand, when manual focus is on.',p:27},
+{id:'rfn',n:'Far and Near buttons',label:'Far, Near',g:'rem',what:'Focus by hand, when manual focus is on.',use:'Near has a +. That button also starts the hard reset.',p:[27,77]},
 {id:'rmf',n:'Manual focus button',label:'Manual MF',g:'rem',what:'Turns manual focus on.',p:27},
 {id:'rpic',n:'Picture button',label:'Picture',g:'rem',what:'Steps through the picture effects.',pos:[['OFF','Normal'],['Neg','Negative'],['B&W','Black and white']],p:27,go:go(O+'Picture','Picture Effect')},
 {id:'rfreeze',n:'Freeze button',label:'Freeze',g:'rem',what:'Holds the picture still. Press again to go on.',p:27},
@@ -74,13 +74,13 @@ const tasks=[
 {n:'Get sound from a microphone',say:'no audio, mic, geluid, microfoon',steps:['Connect the microphone to AUDIO IN.','Set Audio In to Mic In.','Turn Audio Enable on.'],c:['audio'],go:go(O+'Audio','Audio In'),p:[26,34]},
 {n:'Turn NDI on',say:'ndi hx, ndi hx3, network video',steps:['In the web pages, open Stream and then the NDI tab.','Set NDI|HX to HX2 or HX3.','Press Apply.'],c:['lan'],go:go(W+'Stream, NDI','NDI|HX'),p:[51,52]},
 {n:'Use one remote for three cameras',say:'remote controls all cameras, afstandsbediening',steps:['Set IR SELECT on each camera to its own number: 1, 2 or 3.','Press that number under Camera select on the remote.'],c:['irsel','rselect'],p:16},
-{n:'Reset everything when the password is lost',say:'forgot password, hard reset, factory reset, wachtwoord vergeten',steps:['Disconnect the power and connect it again.','On the remote press +, then 8 8 6 4 6 4, then Enter. With Prompt on, wait for OK on the screen after every number.','DHCP is on again, and you log in with admin and 9999. All camera, network and login settings are lost.'],c:['rfast','rnum','rhome'],go:go(O+'System','Prompt'),p:77}];
+{n:'Reset everything when the password is lost',say:'forgot password, hard reset, factory reset, wachtwoord vergeten',steps:['Disconnect the power and connect it again.','On the remote press + (the Near button), then 8 8 6 4 6 4, then Enter. With Prompt on, wait for OK on the screen after every number.','DHCP is on again, and you log in with admin and 9999. All camera, network and login settings are lost.'],c:['rfn','rnum','rhome'],go:go(O+'System','Prompt'),p:77}];
 Guide({
  title:'Ross PTZ-12G+',maker:'Ross Video',example:'lower gain, preset, no sound',
  intro:'Remote-controlled 4K camera with a 30x zoom lens. Turn the model and tap a connector, a light or a button of the remote to read what it does.',
  manual:{url:TM,name:'Technical Manual for PTZ-12G+ (PDF)',date:'5000DR-363-03, January 2025',size:''},
  sources:[{n:'Quick Start Guide for PTZ-12G+, 5000DR-361-01, 2024',url:QS},{n:'Release Notes for PTZ-12G+, version 1.0c, January 2025',url:B+'Release_Notes_for_PTZ_12G_Plus.pdf'},{n:'Ross PTZ product page (photo, used only for the shape and colours)',url:'https://www.rossvideo.com/products/camera-motion-systems/ptz/'}],
- dist:19,center:[0,-2.6,0],floor:-7.18,
+ dist:24,center:[0,-2.6,0],floor:-7.18,
  views:{front:{n:'Front',az:-28,el:9},straight:{n:'Straight on',az:0,el:0},rear:{n:'Rear',az:180,el:6},conn:{n:'Connections',az:180,el:2,d:8.6,t:[0,-5.85,-3.2]},left:{n:'Left',az:-90,el:3},right:{n:'Right',az:90,el:3},top:{n:'Top',az:0,el:84},under:{n:'Underside',az:0,el:-80}},
  extras:[{id:'remote',n:'Remote control'}],
  groups:[{id:'cam',n:'Camera',zoom:11},{id:'rear',n:'Rear connections and switches',zoom:6},{id:'mount',n:'Underside and mounting',zoom:9},{id:'rem',n:'Infrared remote control',zoom:6,x:'remote'}],
@@ -88,8 +88,8 @@ Guide({
  menus:{frame:'menu.html',title:'On-screen menu and web pages',intro:'You set this camera with the on-screen menu and the remote, or in a browser. The manual pictures every web page, so you can click through them here. It gives the on-screen menu only as a table, so that part is a plain list. Tap a name in the list to jump to it.',
   tabs:PTZM.map((t,i)=>({n:t.n,p:t.p,what:t.what,items:t.items.map((x,j)=>({n:x.n,what:[x.what,x.spec?x.spec+'.':'',x.on?x.on[0]+'.':'',x.d?'Default: '+x.d+'.':'',x.dv?x.dv+'.':''].filter(Boolean).join(' '),opts:Array.isArray(x.v)?x.v.join(', '):x.v.r?x.v.r[0]+' to '+x.v.r[1]+(x.v.u||''):x.v=='sw'||x.v=='box'?'On, Off':'',warn:x.warn,k:x.k,p:[...new Set([].concat(x.p,x.v.p||[]))],go:`m|${i}|${j}`}))}))},
  modelNote:'Width, height and depth follow the drawings in the manual. The remote follows its picture on page 27.',
- unsure:['How deep the lens sits, and how round the side covers are. The colours come from one photo.','The back of the rotating part above the base. Ross shows no picture of it.','How far the connectors stick out, except the BNC sockets.','The size of the remote. The manual only shows its front.'],
- gaps:['The drawing of the underside shows the BNC socket in another place than the drawing of the rear. The model follows the rear drawing.','The front ring in the drawing reads F1.55-4.3. The table of specifications says F1.6 to F4.8.','The manual calls AF Frame Center on the web page and Auto as the default in the menu. The release notes of version 1.0b advise AF Sensitivity Low, the manual advises Middle.','For the stream types RTMP, SRT and MPEG-TS the manual describes the boxes in text only, so these pages are not drawn.','The DashBoard PTZ Camera Control plugin has its own manual (8351DR-015) and is not in this guide.','The wall bracket (PTZ-WB-BLACK) is sold separately. The manual does not show it.','The PTZ-12G and the PTZ-NDI are older models with their own manual. They are not in this guide.'],
+ unsure:['How deep the lens sits, and how round the side covers are. The colours come from one photo.','How far the connectors stick out, except the BNC sockets.','The size of the remote. The manual only shows its front.'],
+ gaps:['The drawing of the underside shows the BNC socket in another place than the drawing of the rear. The model follows the rear drawing.','The front ring in the drawing reads F1.55-4.3. The table of specifications says F1.6 to F4.8.','The manual calls AF Frame Center on the web page and Auto as the default in the menu. The release notes of version 1.0b advise AF Sensitivity Low, the manual advises Middle.','For the stream types RTMP, SRT and MPEG-TS the manual describes the boxes in text only, so these pages are not drawn.','The DashBoard PTZ Camera Control plugin has its own manual (8351DR-015) and is not in this guide.','The wall bracket (PTZ-WB-BLACK) is sold separately. The manual does not show it.','The PTZ-12G and the PTZ-NDI are older models. They have their own guide.'],
  build(k){window.PTZ12_BUILD(k)}
 });
 }

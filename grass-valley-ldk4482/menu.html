@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDK 4482 rear panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#o{overflow-x:auto}svg{display:block;width:100%;min-width:560px;font-family:Arial,Helvetica,sans-serif}
+.k{cursor:pointer}.k rect{fill:#fff;stroke:#111;stroke-width:2}.k:hover rect{fill:#eef6fb}.k:focus{outline:none}.k:focus-visible rect,.k.hit rect{stroke:#0b62b5;stroke-width:5}
+.k circle{fill:#fff;stroke:#111;stroke-width:1.5}.k.on circle{fill:#d5261d}.k.fl circle{animation:f .35s steps(2) infinite}@keyframes f{to{fill:#d5261d}}
+.l circle{fill:#fff;stroke:#111;stroke-width:2.5}.l.hit circle{stroke:#0b62b5;stroke-width:5}.l{cursor:pointer}text{fill:#111;text-anchor:middle}
+#x{min-height:4.4em;margin:10px 0 0}p{margin:10px 0 0;font-size:14px;color:#c6cccb}#x{font-size:16px;color:#eef1f0}
+</style></head><body><div id="o"><svg id="s" viewBox="96 236 1352 304" role="group" aria-label="Rear panel"></svg></div><p id="x" aria-live="polite"></p>
+<p>Redrawn from the picture on page 1-2. The guide does not show the viewfinder picture, so this panel only shows the switches and their lamps. It gives no color for the lamps in the switches; red means lit here.</p>
+<script src="menus.js"></script><script>
+{const N='http://www.w3.org/2000/svg',s=document.getElementById('s'),X=document.getElementById('x'),el=(p,t,a,txt)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e};
+const inf={};for(const t of SXM)for(const i of t.items)inf[i.go]={...i,t};for(const [a,b] of [['k-dn','k-up'],['k-g','k-r'],['k-b','k-r'],['k-e2','k-e1']])inf[a]=inf[b];
+el(s,'rect',{x:100,y:240,width:1344,height:296,rx:6,fill:'#e9eceb',stroke:'#111','stroke-width':3});
+for(const [x,w,n,tx] of [[204,207,'FILTER',255],[485,100,'MSC.',535],[745,422,'VIEWFINDER',827],[1232,100,'SIGN',1284]]){el(s,'rect',{x,y:244.5,width:w,height:287,fill:'none',stroke:'#111','stroke-width':1.5});el(s,'text',{x:tx,y:264,'font-size':21},n)}
+const on=new Set(['k-f1']),K={},fl=new Set;let timer={};
+const tap=(g,f)=>{g.setAttribute('tabindex',0);g.setAttribute('role','button');g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}};
+for(const [id,x,y,n] of SXK){const g=K[id]=el(s,'g',{class:'k','aria-label':{'k-up':'Up','k-dn':'Down'}[id]||n.replace('\n',' ')});el(g,'rect',{x:x-37.5,y:y-37.5,width:75,height:75,rx:6});el(g,'circle',{cx:x-26,cy:y-27,r:4.5});
+ if(id=='k-up'||id=='k-dn'){const d=id=='k-up'?1:-1;el(g,'path',{d:`M${x-8} ${y+12*d}h16l-8 ${-24*d}z`,fill:'none',stroke:'#111','stroke-width':2})}else n.split('\n').forEach((t,i,a)=>el(g,'text',{x,y:y+6+(a.length>1?i*19-14:0),'font-size':16},t));tap(g,()=>press(id))}
+for(const [id,y,c,n] of SXL){const g=K[id]=el(s,'g',{class:'l','aria-label':'Lamp '+n});el(g,'circle',{cx:613,cy:y,r:9.5});if(y<350)el(g,'text',{x:631,y:y+6,'font-size':18,style:'text-anchor:start'},n);tap(g,()=>show(id))}
+el(s,'text',{x:631,y:393,'font-size':18,style:'text-anchor:start'},'On air');el(s,'path',{d:'M626 371v32',stroke:'#111','stroke-width':2.5});
+const pg=x=>' Page 1-'+(x.p-2)+'.';
+function draw(id){for(const k in K){K[k].classList.toggle('hit',k==id);K[k].classList.toggle('on',on.has(k)&&!fl.has(k));K[k].classList.toggle('fl',fl.has(k));if(K[k].classList.contains('k'))K[k].setAttribute('aria-pressed',on.has(k))}parent.postMessage({sim:{h:document.body.offsetHeight+4}},'*')}
+function show(id,more){const x=inf[id];X.textContent=x?(x.t.what&&id[2]=='f'&&id!='k-fi'?x.what:x.what)+(more?' '+more:'')+pg(x):'This lamp has no name in the picture, and the guide does not explain it.';draw(id)}
+const F=['k-f1','k-f2','k-f3','k-f4','k-f5','k-f6'],R=['k-r','k-g','k-b'],E=['k-e1','k-e2'],flash=(id,ms,f)=>{fl.add(id);clearTimeout(timer[id]);timer[id]=setTimeout(()=>{fl.delete(id);f&&f();draw(id)},ms)};
+const one=(l,id)=>{const w=on.has(id);l.forEach(i=>on.delete(i));if(!w)on.add(id);return !w};
+function press(id){let m='';
+ if(F.includes(id)){F.forEach(i=>{on.delete(i);fl.delete(i)});on.add(id);flash(id,1400);m='The lamp flashes during the change.'}
+ else if(id=='k-aw'){flash(id,2600);m='On the camera the lamp flashes until it is done.'}
+ else if(R.includes(id)){E.forEach(i=>on.delete(i));m=one(R,id)?'':'Now off: the normal picture is back.'}
+ else if(E.includes(id)){R.forEach(i=>on.delete(i));m=one(E,id)?'':'Now off: the previous signal is back.'}
+ else if(['k-pip','k-boost','k-cc','k-sz','k-fi','k-ye','k-lo'].includes(id)){on.has(id)?on.delete(id):on.add(id);m='Now '+(on.has(id)?'on.':'off.')}
+ show(id,m)}
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.go!=null&&K[g.go])show(g.go)});
+X.textContent='Tap a switch or a lamp.';addEventListener('resize',()=>draw());document.fonts?.ready.then(()=>draw());draw()}
+</script></body></html>

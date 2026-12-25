@@ -71,7 +71,7 @@ function buildCam(k,model){
   for(const z of [-20,20])FA(k.screw(2.3*U),z,19.6,2.4)}
  /* mount ring with its lock lever */
  {const g=new T.Group;const r=ring(40.6,31,5,mG);r.rotation.y=-PI/2;put(g,r,0,0,0);g.add(around(72,-2.5,40.7,4.4,.9,1.2,m1));
-  const a=-.62,lv=new T.Group;const c=cyl(3.2,14,met);lv.add(c);put(lv,cyl(3.7,8.6,mG),0,0,5.6);lv.rotation.y=PI/2;lv.position.set(-2.4*U,Math.sin(a)*37*U,Math.cos(a)*37*U);const w=new T.Group;w.add(lv);lv.rotation.set(-a,0,0);g.add(w);root.add(g);g.position.y=CY*U;P('locklever',g,{turn:1,el:'x',zoom:7,n:[-.5,-.2,1],at:[-2.4*U,-22*U,38*U]})}
+  const a=-.62,lv=new T.Group;const c=cyl(3.2,14,met);lv.add(c);put(lv,cyl(3.7,8.6,mG),0,0,5.6);lv.rotation.y=PI/2;lv.position.set(-2.4*U,Math.sin(a)*37*U,Math.cos(a)*37*U);const w=new T.Group;w.add(lv);lv.rotation.set(-a,0,0);g.add(w);root.add(g);g.position.y=CY*U;P('locklever',g,{turn:1,zoom:7,n:[-.5,-.2,1],at:[-2.4*U,-22*U,38*U]})}
 
  /* ---------- controls on the left, page 22 ---------- */
  {/* sloping strip with the four round controls */
@@ -301,7 +301,7 @@ function buildCam(k,model){
   const s=new T.Group;s.add(rbox(31,25,2,1,m3));for(const y of [-9.6,9.6]){put(s,rbox(28,3,5,.6,met),0,y,0);put(s,rbox(28,5.4,1.6,.5,met),0,y*.86,5)}put(s,rbox(5,5,1.4,.5,mG),0,0,1.6);for(const [x,y] of [[-9,8],[10,0]])put(s,k.screw(1.5*U),x,0,1.8);TP(s,-29.5,210,1);P('shoe',s,{zoom:7});
   const h=new T.Group;h.add(rbox(17,14,1,2,mG));put(h,ring(6.4,3.6,1.6,met),0,0,.6);put(h,cyl(3.6,.2,slotM),0,0,.8);TP(h,-29.5,210,-17.6);P('screwhole',h,{zoom:7});
   /* slide lock ring of the viewfinder: thumb wheel behind the tube, pages 28 and 212 */
-  const q=new T.Group;const a=ring(20.2,12,8,mG);a.rotation.y=-PI/2;q.add(a);q.add(around(48,-4,20.3,7.4,.9,1.1,m1));put(root,q,-40,194.8,39.8);P('vfslide',q,{turn:1,el:'x',zoom:9,n:[.8,.2,1],at:[-4*U,16*U,12*U]});const b=cyl(18,12,m1);b.rotation.y=PI/2;put(root,b,-40,194.8,37.6);
+  const q=new T.Group;const a=ring(20.2,12,8,mG);a.rotation.y=-PI/2;q.add(a);q.add(around(48,-4,20.3,7.4,.9,1.1,m1));put(root,q,-40,194.8,39.8);P('vfslide',q,{turn:1,zoom:9,n:[.8,.2,1],at:[-4*U,16*U,12*U]});const b=cyl(18,12,m1);b.rotation.y=PI/2;put(root,b,-40,194.8,37.6);
   const cl=new T.Group;for(const x of [-31,-41]){const r=ring(4.2,2.6,8,rub);put(cl,r,x,166,-4)}put(cl,box(20,1.8,10,m2),-36,170.6,0);root.add(cl);P('vfclamp',cl,{zoom:7,n:[-.4,-.7,.4],at:[-36*U,164*U,4*U]})}
 
  /* ---------- viewfinder ---------- */
@@ -354,14 +354,14 @@ function buildCam(k,model){
   const ax=(pr,m)=>{const o=lathe(pr,m);root.add(o);return o},gp=(id,l,o)=>{const g=new T.Group;l.forEach(x=>g.add(x));root.add(g);P(id,g,o);return g};
   ax([[2,0],[2,24],[0,24],[0,29.4],[-8,29.4],[-8.6,37.6],[-10,38.6],[-50,38.6],[-50.6,37.4],[-52,37.4]],m1);
   const am=(n,x,r,w,h,d,m)=>{const o=around(n,x,r,w,h,d,m);o.position.y=CY*U;return o};
-  gp('irisring',[ax([[-52,38.8],[-52.4,40],[-58,40],[-58.4,38.8]],mG),am(110,-55.2,40.1,5,.8,1,rub)],{turn:1,el:'x',zoom:8,n:[0,.5,1],at:[-55*U,CY*U+28*U,28*U]});
+  gp('irisring',[ax([[-52,38.8],[-52.4,40],[-58,40],[-58.4,38.8]],mG),am(110,-55.2,40.1,5,.8,1,rub)],{turn:1,zoom:8,n:[0,.5,1],at:[-55*U,CY*U+28*U,28*U]});
   ax([[-58.4,38.8],[-67,38.8]],m1);
   const pin=new T.Group;{const c=cyl(3,9,met);put(pin,c,0,0,0);put(pin,cyl(3.6,6.4,mG,{top:3.4}),0,0,7)}const pw=new T.Group;pw.add(pin);pin.rotation.x=.62;pin.position.set(0,-Math.sin(.62)*40*U,Math.cos(.62)*40*U);put(root,pw,-71,CY,0);
-  gp('zoomring',[ax([[-67,38.8],[-67.4,41.4],[-84,41.4],[-84.4,39]],mG),am(56,-76,41.4,15.4,1,2.4,rub),pw],{turn:1,el:'x',zoom:9,n:[0,.5,1],at:[-76*U,CY*U+28*U,30*U]});
+  gp('zoomring',[ax([[-67,38.8],[-67.4,41.4],[-84,41.4],[-84.4,39]],mG),am(56,-76,41.4,15.4,1,2.4,rub),pw],{turn:1,zoom:9,n:[0,.5,1],at:[-76*U,CY*U+28*U,30*U]});
   ax([[-84.4,39],[-95,39],[-96,40]],m1);
   {const w=[];for(const [x,l] of [[-1,'82'],[0,'60'],[1,'40'],[2,'20'],[3,'10'],[4,'7']]){const a=-.72+(x+1)*.2,o=new T.Group,t=txt(l,2.4);t.rotation.z=-PI/2;put(o,t,0,0,39.3);o.rotation.x=a+.1;put(root,o,-62.6,CY,0)}{const o=new T.Group;put(o,txt('20x',4.4),0,1,39.4);put(o,txt('OPTICAL ZOOM',1.7),0,-3,39.2);o.rotation.x=-.1;put(root,o,-89.8,CY,0)}}
   const slots=[];for(let i=0;i<34;i++){const a=i/34*2*PI;for(const s of [-1,1])slots.push([12,1,1.1,new T.Matrix4().makeRotationX(a).multiply(new T.Matrix4().makeTranslation(-115*U,45*U,s*1.6*U))]);slots.push([1,1,4.2,new T.Matrix4().makeRotationX(a).multiply(new T.Matrix4().makeTranslation(-(i%2?109.4:120.6)*U,45*U,0))])}const sl=many(slots,rub);sl.position.y=CY*U;
-  gp('focusring',[ax([[-96,40.4],[-97,42],[-108,42.6],[-109,44.8],[-121.4,44.8],[-122,43]],mG),am(84,-102,42.2,10,1,1.4,rub),sl],{turn:1,el:'x',zoom:10,n:[0,.5,1],at:[-112*U,CY*U+31*U,32*U]});
+  gp('focusring',[ax([[-96,40.4],[-97,42],[-108,42.6],[-109,44.8],[-121.4,44.8],[-122,43]],mG),am(84,-102,42.2,10,1,1.4,rub),sl],{turn:1,zoom:10,n:[0,.5,1],at:[-112*U,CY*U+31*U,32*U]});
   ax([[-122,43],[-124,44],[-128,45.4],[-132,46],[-134,44]],m1);
   /* hood: round neck to a wide rectangle */
   const hood=new T.Group;root.add(hood);const n=72,O=(x,a,b,e)=>oval(x,a,b,CY,0,e,n);

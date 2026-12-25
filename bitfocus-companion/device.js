@@ -1,0 +1,120 @@
+/* Bitfocus Companion 5.1 (software). Facts: the official user guide for version 5.1, read on 25 December 2026. The Stream Deck XL is the model of our own Stream Deck XL guide. */
+{
+const U = 'https://companion.free/user-guide/v5.1/', B = 'config/buttons/', C = B + 'creating/', G = 'getting-started/';
+const PG = { Welcome: '', 'The User Interface': 'config/the-user-interface', Buttons: B, 'Creating buttons': C, Actions: C + 'actions', 'Button styling': C + 'button-styling/', Feedbacks: C + 'feedbacks', Steps: C + 'steps', Pages: B + 'pages', 'Action Recorder': B + 'action-recorder', Connections: 'config/connections', 'Image Library': 'config/image-library', 'Import / Export': 'config/import-export', Log: 'config/log', Modules: 'config/modules', Settings: 'config/settings', Surfaces: 'config/surfaces', 'Supported Surfaces': 'surfaces', 'Companion Satellite': 'surfaces/satellite', Triggers: 'config/triggers', Variables: 'config/variables', Expressions: 'expressions/', Installation: G + 'Installation', 'Before you open': G + 'before-you-open', 'Start the server': G + 'start-the-server', 'Server configuration': G + 'server-configuration', 'Companion Pi': G + 'companion-pi/', Emulator: 'interactive-buttons/emulator', 'Web buttons': 'interactive-buttons/web-buttons', 'HTTP Remote Control': 'remote-control/http-remote-control', 'OSC Control': 'remote-control/osc-control', 'TCP / UDP Control': 'remote-control/tcp-udp', 'REST API': 'remote-control/rest-api', Security: 'security' };
+const ID = { '0/0': 'up', '1/0': 'pnum', '2/0': 'down', '0/1': 'cam', '0/2': 'cam', '0/3': 'cam', '0/4': 'cam', '1/1': 'cut', '1/2': 'gauge', '1/3': 'ref', '1/4': 'vari', '1/5': 'mic', '1/6': 'bar' };
+const base = Array.from({ length: 32 }, (_, i) => { const a = `${i / 8 | 0}/${i % 8}`; let c = CompPage[a]; if (c?.k == 'ref') c = CompPage[c.src.slice(2)]; return { ...(c || { k: 'empty' }), loc: '1/' + a, ...(c?.k == 'pnum' ? { t: 'Studio' } : {}), ...(c?.cam == 1 ? { bg: '#cc0000' } : {}) }; });
+Guide({
+ title: 'Bitfocus Companion 5.1', maker: 'Bitfocus', example: 'connection, feedback, preset',
+ intro: 'Free software that turns a Stream Deck or another panel into a remote control for switchers, mixers, cameras and more. The user guide says it supports over 800 types of devices.',
+ manual: { url: U, name: 'Bitfocus Companion 5.1 user guide (web pages)', label: n => n, note: 'Each link opens that page of the user guide.', page: p => U + (PG[p] ?? '') },
+ sources: [{ n: 'What is new in Companion 5.1', url: 'https://companion.free/whats-new/v5-1-0' }, { n: 'Release list: 5.1.5 is the newest release on 25 December 2026', url: 'https://newreleases.io/project/github/bitfocus/companion/release/v5.0.2' }],
+ dist: 12, center: [0, 1.7, 0], floor: 0,
+ views: { main: { n: 'Front', az: -28, el: 28, d: 12 }, straight: { n: 'Straight on', az: 0, el: 42, d: 11 }, keys: { n: 'Buttons close up', az: -14, el: 46, d: 6 } },
+ groups: [{ id: 'nav', n: 'Page buttons', zoom: 6 }, { id: 'btn', n: 'Example buttons', zoom: 6 }, { id: 'dev', n: 'The panel', zoom: 9 }],
+ start: { n: 'Pick a button', what: 'Companion is software, so it has no device of its own. Here it runs on a Stream Deck XL, with the example page from the user guide. Tap a button to read what it is.' },
+ controls: [
+  { id: 'up', n: 'Page up', label: 'UP', g: 'nav', what: 'Goes to the next page, for example from page 2 to page 3.', use: 'You can turn the direction around in Settings, Buttons.', p: ['Creating buttons', 'Settings'], go: 'buttons', k: 'next bank arrow volgende pagina' },
+  { id: 'pnum', n: 'Page number', label: 'Studio', g: 'nav', what: 'Shows the number or the name of the page. Press it to go back to the startup page of this panel.', p: ['Creating buttons', 'Pages'], go: 'pages', k: 'home name bank pagina naam' },
+  { id: 'down', n: 'Page down', label: 'DOWN', g: 'nav', what: 'Goes to the previous page.', p: 'Creating buttons', go: 'buttons', k: 'previous bank arrow vorige pagina' },
+  { id: 'cam', n: 'Camera buttons with tally', label: 'Camera 1, Camera 2, Camera 3, Camera 4', g: 'btn', what: 'Regular buttons. An action puts the camera on program. A feedback turns the button red while the camera is on air.', use: 'Make them by hand, or take them from the presets of your switcher.', p: ['Actions', 'Feedbacks', 'Creating buttons'], go: 'feedbacks', k: 'program live on air red input tally switcher atem vmix rood' },
+  { id: 'cut', n: 'CUT button', label: 'CUT', g: 'btn', what: 'A regular button with one text.', use: 'To have the same button on every page, make a button reference to it.', p: ['Creating buttons', 'Button styling'], go: 'style', k: 'transition take label' },
+  { id: 'gauge', n: 'Button with a gauge', label: '-12 dB', g: 'btn', what: 'A Gauge element draws a value as a ring. A Text element shows the number.', use: 'Give the gauge a variable or an expression as its value.', p: ['Button styling', 'Variables'], go: 'style', k: 'ring meter level dial audio volume' },
+  { id: 'ref', n: 'Button reference', label: 'Camera 1', g: 'btn', what: 'A mirror of another button. It looks the same and does the same.', use: 'Copy a button, then right-click an empty place and choose Paste as reference.', spec: [['Address', 'page/row/column, for example 1/0/1']], p: 'Creating buttons', go: 'empty', k: 'mirror copy link same button spiegel' },
+  { id: 'vari', n: 'Button with a variable', label: 'Jane Smith', g: 'btn', what: 'A text can hold a variable. The button changes by itself when the value changes.', use: 'Type the variable in the text, for example $(custom:name).', p: ['Variables', 'Button styling'], go: 'custom', k: 'dynamic text name label naam' },
+  { id: 'mic', n: 'Button with layers', label: 'MIC 1, -12 dB', g: 'btn', what: 'One button made of several elements on top of each other: Meter, Level, Title, Panel and Background.', p: 'Button styling', go: 'style', k: 'graphics elements design meter audio lagen' },
+  { id: 'bar', n: 'Button with a bar', label: 'CAM 2', g: 'btn', what: 'A text with a green bar below it, as in the picture of the user guide.', p: 'Button styling', go: 'style', k: 'box line color status' },
+  { id: 'loc', n: 'Empty buttons', label: 'Address, for example 1/2/3', g: 'btn', what: 'A place without a function. The top bar shows its address.', spec: [['Address', 'page/row/column'], ['First row and column', '0'], ['Top bar', 'Top bar, Border (when pressed) or None']], use: 'You can choose the top bar for all buttons in Settings, or for one button at Canvas.', p: ['Creating buttons', 'Settings'], go: 'empty', k: 'location coordinates topbar yellow row column number adres' },
+  { id: 'face', n: 'Stream Deck XL', label: 'STREAM DECK', g: 'dev', what: 'An example of a panel. Companion calls every panel a surface. The Stream Deck series and the X-keys panels work with what is in Companion. For other panels you add a surface module.', use: 'Close the Elgato Stream Deck app first. If a panel is missing, press Rescan USB on the page Surfaces.', p: ['Surfaces', 'Supported Surfaces', 'Before you open'], go: 'surfaces', k: 'hardware xkeys usb controller loupedeck paneel' }
+ ],
+ menus: { title: 'The web interface', intro: 'You set up Companion in a web browser. This is a working copy of the screens that the user guide pictures. Tap a button in the grid to edit it.', frame: 'menu.html', tabs: [
+  { n: 'Start', what: 'Companion runs on your computer. You open its pages in a browser.', p: 'Start the server', items: [
+   { n: 'GUI Interface', go: 'launcher', what: 'The network on which Companion can be opened. Change it to reach Companion from another computer.', p: 'Start the server' },
+   { n: 'Port', go: 'launcher', what: 'The number at the end of the address. Change it if another program uses it.', opts: 'Default 8000', p: ['Start the server', 'Server configuration'] },
+   { n: 'Launch GUI', go: 'launcher', what: 'Opens the web interface in your browser.', p: 'Start the server' },
+   { n: 'Start minimized, Run at login', go: 'launcher', what: 'Start Companion without a window, or by itself when you log in.', opts: 'Run at login: macOS and Windows', p: 'Start the server' },
+   { n: 'Launcher settings', go: 'launcher', what: 'The cog opens the log level, the dangerous features, developer modules and syslog.', opts: 'General, Dangerous Features, Developer, Syslog', p: ['Start the server', 'Server configuration'] }] },
+  { n: 'Connections', what: 'One connection for each device or program that you control.', p: 'Connections', items: [
+   { n: 'Add New Connection', go: 'connections', what: 'Search for your device, press Add, choose the version of the module, fill in the address and press Save.', p: 'Connections' },
+   { n: 'Status', go: 'connections', what: 'Shows if Companion can reach the device.', opts: 'Disabled, OK, Warning, Error', p: 'Connections' },
+   { n: 'More menu (three dots)', go: 'connections', what: 'Help of the module, its known problems, its variables and its log.', opts: 'Help, Known issues, Variables, View logs, Delete', p: 'Connections' },
+   { n: 'Create Collection', go: 'connections', what: 'A group of connections. You can turn the whole group on or off.', p: 'Connections' },
+   { n: 'Module Version', go: 'connections', what: 'Each connection has its own version. An update of Companion does not update the modules. You do that yourself.', p: 'Connections' },
+   { n: 'Modules', go: 'modules', what: 'All drivers. You can install a version, remove it, or load a file with all modules for a computer without internet.', opts: 'Import module package, Import offline module bundle, Refresh modules list', p: 'Modules' }] },
+  { n: 'Buttons', what: 'The grid with your buttons, page by page.', p: 'Buttons', items: [
+   { n: 'Tools above the grid', go: 'buttons', what: 'Choose what a click in the grid does.', opts: 'Select, Multi, Arrange, Press, Copy, Move, Swap, Delete', p: 'Buttons' },
+   { n: 'Right-click menu', go: 'buttons', what: 'The same tasks for one button. On a touchscreen in this copy, hold your finger on a button.', opts: 'Press, Abort Actions, Copy, Cut, Paste here, Swap here, Paste as reference, Clear', p: 'Buttons' },
+   { n: 'Page actions (three dots)', go: 'buttons', what: 'Tasks for the whole page.', opts: 'Edit page, Export page, Recreate navigation buttons, Clear page', p: 'Buttons' },
+   { n: 'Pages', go: 'pages', what: 'Add, name, move and delete pages.', p: 'Pages' },
+   { n: 'Page Variables', go: 'pages', what: 'Values that all buttons on one page share. Used as $(page:name).', p: 'Pages' },
+   { n: 'Presets', go: 'presets', what: 'Ready-made buttons from the maker of the module. Drag one to the grid. Not every module has them.', opts: 'When placed: Linked, Copy', p: 'Creating buttons' },
+   { n: 'Button types', go: 'empty', what: 'What a new button can be.', opts: 'Regular button, Button reference, Page up, Page number, Page down', p: 'Creating buttons' },
+   { n: 'Action Recorder', go: 'buttons', what: 'Records what you do on a device and makes actions from it. Very few modules support it.', p: 'Action Recorder' }] },
+  { n: 'Edit a button', what: 'What a button does and how it looks.', p: 'Creating buttons', items: [
+   { n: 'Press and Release actions', go: 'actions', what: 'What happens when you push the button, and when you let go. One button can control several devices.', p: 'Actions' },
+   { n: 'Add duration group', go: 'actions', what: 'Actions for a long press. You set the time, and if they run while you hold or when you let go.', p: 'Actions' },
+   { n: 'Wait and groups', go: 'actions', what: 'Actions run at the same time. A Wait action delays all actions after it. An Action Group can run them one by one.', opts: 'Inherit, Concurrent, Sequential', p: 'Actions' },
+   { n: 'If and While', go: 'actions', what: 'Run actions only when something is true, or repeat them as long as it is true.', opts: 'Logic: If statement, Logic: While loop', p: 'Actions' },
+   { n: 'Steps', go: 'actions', what: 'Each press does the next step, for example open and close. After the last step it starts again.', p: 'Steps' },
+   { n: 'Style', go: 'style', what: 'The button is a stack of elements. The one at the top of the list lies on top.', opts: 'Group, Text, Image, Box, Line, Circle, Gauge, Reference', p: 'Button styling' },
+   { n: 'Pinned', go: 'style', what: 'The properties that you change most, from all elements together.', p: 'Button styling' },
+   { n: 'Canvas', go: 'style', what: 'The top bar, the status icons and the look of the empty button. You cannot delete it.', p: 'Button styling' },
+   { n: 'Feedbacks', go: 'feedbacks', what: 'Changes the look of a button by itself, for example red while a camera is live.', p: 'Feedbacks' },
+   { n: 'Local Variables', go: 'actions', what: 'Values for one button only.', opts: 'User Value, Evaluate Expression, Feedback', p: 'Variables' },
+   { n: 'Step Progression', go: 'options', what: 'How the button goes to the next step: by itself, by an expression, or only by an action.', p: 'Steps' },
+   { n: 'Rotary actions', go: 'options', what: 'Adds actions for turning a dial, for example on a Stream Deck +.', opts: 'Rotate left actions, Rotate right actions', p: 'Creating buttons' }] },
+  { n: 'Panels', what: 'The panels, called surfaces, that show your buttons.', p: 'Surfaces', items: [
+   { n: 'Rescan USB', go: 'surfaces', what: 'Looks again for panels on USB.', p: 'Surfaces' },
+   { n: 'Add Emulator', go: 'surfaces', what: 'Makes a Stream Deck in your browser.', p: ['Emulator', 'Surfaces'] },
+   { n: 'Add Group', go: 'surfaces', what: 'Panels in one group always show the same page.', p: 'Surfaces' },
+   { n: 'Startup page', go: 'surfaces', what: 'Start with the last page, or always with the same page.', p: 'Surfaces' },
+   { n: 'Offset in grid', go: 'surfaces', what: 'Which part of the grid a small panel shows.', opts: 'Horizontal, Vertical', p: 'Surfaces' },
+   { n: 'Brightness and rotation', go: 'surfaces', what: 'How bright the buttons are, and how you mounted the panel.', p: 'Surfaces' },
+   { n: 'PIN Lockout', go: 'surfaces', what: 'Locks the panels after a time. A PIN opens them.', p: ['Settings', 'Security'] },
+   { n: 'Emulator', go: 'emulator', what: 'One grid in your browser that works like a real Stream Deck.', p: 'Emulator' },
+   { n: 'Web buttons', go: 'web', what: 'All pages on one screen, for example on a tablet. It does not follow page changes.', p: 'Web buttons' }] },
+  { n: 'Automation', what: 'Values, and actions that run by themselves.', p: 'Triggers', items: [
+   { n: 'Triggers', go: 'triggers', what: 'Runs actions when something happens. A trigger has events, conditions and actions.', p: 'Triggers' },
+   { n: 'Variables', go: 'variables', what: 'Values from your devices. Use them in texts, actions and feedbacks.', p: 'Variables' },
+   { n: 'Custom Variables', go: 'custom', what: 'Your own values. Used as $(custom:name). Actions can change them.', opts: 'Persist value, Description, Current value, Startup value', p: 'Variables' },
+   { n: 'Expressions', go: 'variables', what: 'Small formulas with variables. You can use one in most fields.', p: 'Expressions' },
+   { n: 'Image Library', go: 'images', what: 'Pictures that you can use on many buttons. Replace one here and every button changes.', p: 'Image Library' }] },
+  { n: 'Settings', what: 'Settings work at once. There is no save button.', p: 'Settings', items: [
+   { n: 'Installation Name', go: 'settings', what: 'The name of this Companion, at the top of the page.', p: 'Settings' },
+   { n: 'Page button direction', go: 'settings', what: 'Turns the direction of the page up and page down buttons around.', p: 'Settings' },
+   { n: 'Grid Size', go: 'settings', what: 'More rows or columns, on all four sides.', p: 'Settings' },
+   { n: 'Watch for new USB Devices', go: 'settings', what: 'Finds a new panel without Rescan USB.', p: 'Settings' },
+   { n: 'Protocols', go: 'settings', what: 'Lets other systems press buttons in Companion.', opts: 'Satellite, TCP, UDP, HTTP, REST API, OSC, RossTalk, Ember+, Art-Net, Prometheus', p: ['Settings', 'HTTP Remote Control', 'OSC Control', 'TCP / UDP Control', 'REST API'] },
+   { n: 'Backups', go: 'settings', what: 'Makes copies by itself at the times you choose.', opts: 'Raw Database, Compressed, JSON, YAML', p: 'Settings' },
+   { n: 'Admin UI Password', go: 'settings', what: 'Asks for a password before the settings pages open. It only stops casual visitors.', warn: 'Never open Companion to the internet.', p: ['Settings', 'Security', 'Before you open'] },
+   { n: 'HTTPS Web Server', go: 'settings', what: 'Opens the pages over HTTPS, with your own certificate or a self-signed one.', p: 'Settings' }] },
+  { n: 'Backup and log', what: 'Copy your setup, load it, and find problems.', p: 'Import / Export', items: [
+   { n: 'Export', go: 'io', what: 'Saves your setup in a file.', opts: 'Compressed (Default), JSON (Standard), YAML (More human readable)', p: 'Import / Export' },
+   { n: 'Import', go: 'import', what: 'Loads a .companionconfig file, all of it or some parts.', opts: 'Full Import, Buttons, Triggers', p: 'Import / Export' },
+   { n: 'Reset', go: 'io', what: 'Clears connections, triggers or buttons.', p: 'Import / Export' },
+   { n: 'Log', go: 'log', what: 'What Companion did, with the time. Errors always show.', opts: 'Warning, Info, Debug', p: 'Log' }] }] },
+ tasks: [
+  { n: 'Use a Stream Deck with Companion', say: 'connect setup first time not found missing usb aansluiten', steps: ['Close the Elgato Stream Deck app.', 'Connect the Stream Deck to the computer.', 'Start Companion and press Launch GUI.', 'Open Surfaces. If the Stream Deck is missing, press Rescan USB.'], p: ['Before you open', 'Surfaces'], c: ['face'], go: 'surfaces' },
+  { n: 'Connect a device, such as a switcher', say: 'add atem vmix obs mixer camera module ip verbinden', steps: ['Open Connections.', 'Search for your device at Add New Connection and press Add.', 'Choose the version of the module and press Add.', 'Fill in the address of the device and press Save.', 'Check that the status is OK.'], p: 'Connections', c: ['cam'], go: 'connections' },
+  { n: 'Make a button', say: 'create new key action knop maken', steps: ['Open Buttons and click an empty place.', 'Choose Regular button.', 'Open Style and type a text.', 'Open Step 1 and choose what to do at Add action.', 'Choose the tool Press and click the button to test it.'], p: ['Creating buttons', 'Actions'], c: ['loc'], go: 'empty' },
+  { n: 'Use ready-made buttons', say: 'presets drag drop template voorbeeld', steps: ['Open Buttons, then the tab Presets.', 'Choose your device.', 'Choose Linked or Copy at When placed.', 'Drag a preset to the grid.'], p: 'Creating buttons', c: ['cam'], go: 'presets' },
+  { n: 'Make a button turn red when a camera is live', say: 'tally feedback on air color rood kleur', steps: ['Click the button and open Feedbacks.', 'Choose the feedback of your switcher for the program input at Add feedback.', 'Choose the element and the property to change, for example the color of Background.', 'Set the color to red.'], p: 'Feedbacks', c: ['cam'], go: 'feedbacks' },
+  { n: 'Add a page', say: 'more buttons bank name pagina toevoegen', steps: ['Open Buttons, then the tab Pages.', 'Press the yellow plus.', 'Type a name for the page.'], p: 'Pages', c: ['pnum'], go: 'pages' },
+  { n: 'Do two things with one button', say: 'toggle latch on off step second press aan uit', steps: ['Click the button.', 'Press the plus next to the tabs to add a step.', 'Put the first actions in Step 1 and the others in step 2.'], p: 'Steps', c: ['cut'], go: 'actions' },
+  { n: 'Add a pause between actions', say: 'delay wait sequence vertraging wachten', steps: ['Click the button and open Step 1.', 'Add the action internal: Wait between the two actions.', 'Fill in the time. 1000 milliseconds is one second.'], p: ['Creating buttons', 'Actions'], c: ['cut'], go: 'actions' },
+  { n: 'Do something with a long press', say: 'hold duration ingedrukt houden', steps: ['Click the button and open Step 1.', 'Press Add duration group and set its time.', 'Add the actions for the long press to that group.'], p: 'Actions', c: ['cut'], go: 'actions' },
+  { n: 'Put the same button on every page', say: 'mirror reference repeat duplicate zelfde knop', steps: ['Right-click the button and choose Copy.', 'Go to the other page.', 'Right-click a place and choose Paste as reference.'], p: 'Creating buttons', c: ['ref'], go: 'buttons' },
+  { n: 'Copy or move a button', say: 'swap duplicate verplaatsen kopieren', steps: ['Choose Copy, Move or Swap above the grid.', 'Click the button.', 'Click the place where it should go.'], p: 'Buttons', c: ['cam'], go: 'buttons' },
+  { n: 'Show a changing value on a button', say: 'variable text timer name level variabele', steps: ['Open Variables and find the value.', 'Click the button and open Style.', 'Put the variable in the text, for example $(custom:name).'], p: ['Variables', 'Button styling'], c: ['vari', 'gauge'], go: 'variables' },
+  { n: 'Run actions by themselves', say: 'trigger automation schedule time automatisch', steps: ['Open Triggers and press Add Trigger.', 'Add an event, such as a time interval or a variable that changes.', 'Add a condition if you need one, then the actions.', 'Turn the trigger on.'], p: 'Triggers', go: 'triggers' },
+  { n: 'Use a tablet as a control panel', say: 'ipad phone web buttons touch without stream deck', steps: ['Choose a network at GUI Interface in the launcher.', 'Open the address below Running on the tablet.', 'Open Web buttons.', 'Set the view with the cog and save the address as a bookmark.'], p: ['Start the server', 'Web buttons'], go: 'web' },
+  { n: 'Use a Stream Deck on another computer', say: 'satellite remote network room afstand', steps: ['Install Companion Satellite on the other computer.', 'Fill in the address of the computer with Companion.', 'Open Surfaces in Companion. The panel appears by itself.'], p: 'Companion Satellite', c: ['face'], go: 'surfaces' },
+  { n: 'Save a copy of your setup', say: 'backup export move other computer veiligheidskopie', steps: ['Open Import / Export.', 'Press Export and choose Compressed.', 'Keep the file in a safe place.'], p: 'Import / Export', go: 'io' },
+  { n: 'Load a setup from a file', say: 'import restore config terugzetten', steps: ['Export what you have now.', 'Open Import / Export, press Import and choose the file.', 'Choose the parts that you want.', 'Check in Connections that the modules are installed.'], p: ['Import / Export', 'Connections'], go: 'import' },
+  { n: 'Find out why a device does not react', say: 'problem error log not working troubleshooting werkt niet', steps: ['Open Connections and look at the status.', 'Open the menu with the three dots and choose View logs.', 'Look at the page Log.'], p: ['Connections', 'Log'], go: 'connections' }],
+ modelNote: 'Companion is software. The model is a Stream Deck XL, one of the panels it works with. The buttons are the example page in the user guide, and they follow what you do in the copy below.',
+ gaps: ['The newest release on 25 December 2026 is 5.1.5. The user guide is the one for version 5.1.', 'Some pictures in the 5.1 user guide are from older versions, such as the launcher window. Small details can differ on your screen.', 'The copy has the devices, actions and presets in the pictures. Each module has its own, so yours are different.', 'Most settings are described in the user guide without a picture. They are in the list, not in the copy.', 'Page Variables, Local Variables, the Recorder and the start of an import only have a short text in the copy.'],
+ build: k => { const ids = new Set([...Object.values(ID), 'loc', 'face']), q = Object.create(k); q.part = (id, o, x) => ids.has(id) ? k.part(id, o, x) : o; q.extra = (id, g, off) => { if (off) g.visible = false; return g; };
+  SdXl(q, i => ({ id: ID[`${i / 8 | 0}/${i % 8}`] || 'loc', q: (d, w, h, S) => CompFace(d, w, h, S?.keys?.[i] || base[i], 1) })); }
+});
+}

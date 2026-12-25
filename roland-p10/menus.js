@@ -1,0 +1,66 @@
+/* Roland P-10: every setting (Owner's Manual pages 41 to 64). d = value in the pictures of the manual; d missing = the manual does not show one. */
+{
+const U='https://static.roland.com/assets/media/pdf/p10_manual_e2.pdf',items=[],r=(a,b,f=x=>''+x)=>Array.from({length:b-a+1},(_,i)=>f(a+i)),oo=['OFF','ON'],st=r(5,20,x=>(x/10).toFixed(1)+'sec');
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],NOTES=r(24,96,x=>NN[x%12]+(Math.floor(x/12)-1)),CC=['OFF',...r(1,95,x=>'CC'+x),'Channel Press','Pitch Bend'],LV=['MAX',...r(1,9,x=>''+(10-x)),'OFF'],COL=['Black','White','Red','Blue','Green','Yellow'];
+const MO='Zoom In B-W|Zoom Out B-W|Zoom In W-B|Zoom Out W-B|Zoom In B-B|Zoom Out B-B|Zoom In W-W|Zoom Out W-W|Slide B-B 1|Slide B-B 2|Slide B-B 3|Slide B-B 4|Slide B-B 5|Slide B-B 6|Slide W-W|S&Z B-B 1|S&Z B-B 2|S&Z W-W 1|S&Z W-W 2|S&Z W-W 3|CF Zoom B-B|CF Zoom W-B|CF Slide B-B 1|CF Slide B-B 2|CF Slide B-B 3|CF S&Z W-B 1|CF S&Z W-B 2|CF S&Z W-B 3|CF S&Z W-B 4|CF S&Z W-B 5|CF Small 1|CF Small 2|CF Small 3|CF Small 4|CF Small 5|CF Small 6|Multi-2 1|Multi-2 2|Multi-3 1|Multi-3 2|Multi-3 3|Multi-4 1|Multi-4 2|Multi-9|Multi Zoom 1|Multi Zoom 2|Multi Zoom 3|Multi Zoom 4|Multi Zoom 5|Divide-4 1|Divide-4 2|Divide-9 1|Divide-9 2|Zoom B-W (S)|Zoom B-W 2(S)|Zoom W-B (S)|Zoom B-B 1(S)|Zoom B-B 2(S)|Zoom W-W 1(S)|Zoom W-W 2(S)|Zoom I/O 1(S)|Zoom I/O 2(S)|Slide B-W (S)|Slide W-B (S)|Slide W-W (S)|S&Z 1(S)|S&Z 2(S)|Flash B-W (S)|Flash W-B (S)|Zoom Effect (S)|B-W (Flash)|W-B (Flash)|Slide B-W(Flash)|Slide W-B(Flash)|Break (Flash)|Fade B (Flash)|Fade W (Flash)|Flash B (Flash)|Flash W (Flash)'.split('|');
+let tab;const a=(id,n,o,d,what,p,x={})=>items.push({id:tab+'/'+id,tab,n,o,d,what,p,...x});
+tab='mov';
+a('file','Movie File',[],null,'The movie on this pad. Press [ENTER] to choose another one.',[43],{k:'file'});
+a('mode','Play Mode',['Forward Loop','Alternate Loop','One Shot 1','One Shot 2','Gate 1','Gate 2'],'Forward Loop','Forward Loop repeats. Alternate Loop goes forward and back. One Shot 1 plays once and holds the last frame, One Shot 2 plays once and goes blank. Gate plays only while you hold the pad: Gate 1 then holds the frame, Gate 2 goes blank.',[43]);
+a('start','Start Frame',[],null,'The first frame that is played.',[44],{k:'frame'});
+a('end','End Frame',[],null,'The last frame that is played.',[44],{k:'frame'});
+a('sync','Audio Sync',oo,'ON','ON: speed, repeat and reverse also change the sound. OFF: the sound plays normally.',[44]);
+a('aud','Additional Audio File',['OFF'],'OFF','Another sound file (WAV) that plays with the movie. The sound of the movie itself is then not heard.',[44]);
+a('lev','Audio Level',LV,'MAX','Volume of this pad.',[45]);
+a('rev','Reverse Sw',oo,null,'ON: the movie always starts in reverse.',[45]);
+a('str','Strobe Sw',oo,null,'ON: the movie always starts with strobe.',[45]);
+a('stt','Strobe Time',st,null,'The time between two frames with strobe, in steps of 0.1 second.',[45]);
+tab='sti';
+a('file','Still Image File',[],null,'The list of still images on this pad, up to 100. [Add Still Image] adds one; choosing an image lets you exchange it.',[45,46],{k:'list'});
+a('aud','Additional Audio File',['OFF'],null,'A sound file (WAV) that plays with the still images.',[46]);
+a('lev','Audio Level',LV,null,'Volume of this pad.',[46]);
+a('eff','Effect Sw',['OFF','Slide Show','Strobe'],null,'What the pad does by itself: nothing, a slide show, or strobe.',[46]);
+a('set','Slide Show Set',[...r(1,10,x=>'Preset '+x),'User Set'],null,'The kind of slide show. Preset 1 simple, 2 active, 3 sports, 4 promotional video, 5 travel log, 6 family album, 7 quick flash, 8 calm, 9 concert, 10 multi-screen. User Set is your own.',[47,69]);
+a('user','Slide Show User Set',[],null,'Your own slide show: Motion 1 to 5, each one of 79 movements, and a preview.',[47,70,71],{k:'user'});
+a('stt','Strobe Time',st,null,'The time between two images with strobe, in steps of 0.1 second.',[47]);
+tab='info';
+a('tot','SD Card Total',[],'477MB','Size of the SD card. The value is that of the picture in the manual.',[55],{k:'ro'});
+a('rem','SD Card Remain',[],'30MB','Free space on the SD card. The value is that of the picture in the manual.',[55],{k:'ro'});
+a('ver','Version',[],'1.00','Version of the P-10. The value is that of the picture in the manual.',[55],{k:'ro'});
+a('sb','[System Backup]',[],null,'Saves the VIDEO, AUDIO, MIDI and PROTECT settings on the SD card.',[55],{k:'ask',q:'Do you want to backup system?'});
+a('sr','[System Restore]',[],null,'Brings those settings back from the SD card, also on another P-10.',[55],{k:'ask',q:'Restore System File?'});
+a('pb','[Project Backup]',[],null,'Saves all bank data and image files in a new folder on the SD card, 001EDROL to 099EDROL.',[56],{k:'ask',q:'Do you want to backup project?'});
+a('pr','[Project Restore]',[],null,'Brings all bank data back from such a folder. The settings of now are overwritten.',[56],{k:'folders'});
+tab='vid';
+a('lcd','LCD Contrast',[],null,'Brightness of the display. Left is darker, right is brighter. Factory Reset does not change it.',[57],{k:'lcd'});
+a('fmt','Video Format',['NTSC','PAL'],'NTSC','The TV format of your region. Must match the display. Switch the P-10 off and on after a change.',[57]);
+a('in','Input Video',['Composite Video','S-Video'],'Composite Video','Which video input is used: the VIDEO or the S-VIDEO jack.',[57]);
+a('cap','Capture Still Mode',['One Shot','Continuous'],'One Shot','One Shot: one image per press. Continuous: as long as you hold [STILL], about 4 images per second, up to 100.',[58]);
+a('col','Color Ctrl Type',['B&W/Vivid','CR/CB','Color Filter'],'B&W/Vivid','What the [COLOR] knob does. B&W/Vivid: less or more color. CR/CB: left more red, right more blue. Color Filter: changes the color balance.',[58]);
+a('spd','Speed Ctrl Type',['Normal','Scratch'],'Normal','What the [SPEED] knob does. Normal: slower or faster. Scratch: the middle is pause, right plays forward and left in reverse, up to normal speed.',[58]);
+a('fl','Output Fade Color L',COL,'Black','The color you fade to with the knob to the left.',[58,66]);
+a('fr','Output Fade Color R',COL,'White','The color you fade to with the knob to the right.',[58,66]);
+a('logo','Start LOGO',oo,null,'Shows the Edirol logo when the P-10 starts, or not.',[59]);
+tab='aud';
+a('gain','Recording Gain',['0','+6','+12'],'0','Makes the incoming sound louder. The L and R meters show its level; set it with INPUT LEVEL on the rear.',[59]);
+tab='midi';
+a('id','Device ID',r(17,32),'17','To tell several P-10s on one MIDI device apart.',[60]);
+a('rx','Rx Channel',['OFF',...r(1,16)],'1','Channel on which the P-10 receives MIDI.',[60]);
+a('tx','Tx Channel',['OFF',...r(1,16)],'OFF','Channel on which the P-10 sends MIDI.',[60]);
+a('thru','Soft Through',oo,'OFF','ON: what comes in at MIDI IN goes out again at MIDI OUT/THRU.',[60]);
+a('note','Note Message Enable',['OFF','49 Keys','Assignable'],'OFF','Lets a MIDI keyboard press the pads. 49 Keys: white keys are the pads and [EXT SOURCE], black keys the banks. Assignable: the range of the next two settings.',[60]);
+a('lo','Keyboard Range Lower',NOTES,'C1','Lowest key, with Assignable.',[60],{part:1});
+a('hi','Keyboard Range Upper',NOTES,'C7','Highest key, with Assignable.',[60],{part:1});
+for(const [i,n,d,b,p] of [['k1','Speed Knob','Pitch Bend','the [SPEED] knob',61],['k2','Color Knob','CC74','the [COLOR] knob',61],['k3','Output Fade Knob','CC71','the [VIDEO OUTPUT FADE] knob',61],['k4','Repeat A<>B Sw','CC64','the [REPEAT] button',61],['k5','Reverse Sw','CC1','the [REVERSE/SLIDE SHOW] button',61],['k6','Strobe Sw','Channel Press','the [STROBE] button',61],['k7','Capture Still Image','CC66','the CAPTURE [STILL] button',62],['k8','Capture Movie','CC65','the CAPTURE [MOVIE] button',62]])a(i,n,CC,d,'Which MIDI message works as '+b+'.',[p]);
+a('mix','Video Mixer Control',['OFF','A ch/Input1','B ch/Input8'],'OFF','Which channel of an Edirol video mixer the P-10 is on. The mixer then switches by itself when you play an image.',[62],{part:2});
+tab='pro';
+a('pad','Pad Edit',oo,'OFF','ON: [PAD PARAM], [PAD COPY] and [DELETE] do nothing.',[62]);
+a('cap','Capture',oo,'OFF','ON: CAPTURE [MOVIE] and [STILL] do nothing.',[62]);
+tab='oth';
+a('del','DELETE FILE',[],null,'Deletes a movie or still image from the SD card. It can not be brought back.',[63],{k:'del'});
+a('for','FORMAT SD CARD',[],null,'Empties the SD card and makes it ready for the P-10. All files are lost. It can take five minutes or more.',[63],{k:'top',q:'Format SD Card?'});
+a('res','FACTORY RESET',[],null,'Puts the P-10 back to its factory settings. Switch it off and on afterwards.',[64],{k:'top',q:'Factory reset?'});
+window.P10M={U,items,MO,by:i=>{const o=items.find(o=>o.id==i);if(!o)throw Error('no item '+i);return o},of:t=>items.filter(o=>o.tab==t),url:p=>U+'#page='+p,label:p=>'Page '+p,
+ menu:[['info','INFORMATION'],['vid','VIDEO'],['aud','AUDIO'],['midi','MIDI'],['pro','PROTECT'],['oth/del','DELETE FILE'],['oth/for','FORMAT SD CARD'],['oth/res','FACTORY RESET']],
+ tabs:[['mov','PAD PARAMETER, movie'],['sti','PAD PARAMETER, still image'],['info','INFORMATION'],['vid','VIDEO'],['aud','AUDIO'],['midi','MIDI'],['pro','PROTECT'],['oth','Other menus']]};
+}

@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["SmartShell User Guide, panel mode (PDF)", "https://documentation.rossvideo.com/files/Manuals%20(ARCHIVED%20DO%20NOT%20USE)/Robotic%20Camera%20Systems/SmartShell/5100DR-002-7.3A_SmartShell_User_Guide_(panel_mode).pdf", "5100DR-002, version 7.3a"]], "items": [
+{"id": "f1", "n": "An error says that the External ID is not unique", "p": [82, 85], "do": [["The number is already in use", "Enter another ID, or tap Suggest ID."]], "k": "error message preset"}]});

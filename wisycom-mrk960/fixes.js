@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["MRK960 user manual (PDF)", "https://wisycom.com/app/uploads/2020/02/MRK960-en-u06_A4.pdf", "January 2020, for firmware 1.1.0.H"]], "items": [
+{"id": "f1", "n": "The red light blinks slowly or fast", "p": [7], "do": [["The battery of the transmitter is low: slow is 25% or less, fast is 12% or less", "Change the battery."]], "k": "LED, low battery"},
+{"id": "f2", "n": "Over Current on antenna A/B", "msg": 1, "p": [7], "do": [["An antenna booster has a short circuit. The red light stays on", "Check the booster and its cable."]], "k": "LED, antenna"},
+{"id": "f3", "n": "The yellow light is on", "p": [7], "do": [["There is no audio on both outputs", "Check the transmitter and the microphone."]], "k": "LED, no sound"},
+{"id": "f4", "n": "Tone squelch not detected", "msg": 1, "p": [16], "do": [["There is a radio signal, but without the tone of your transmitter, so the sound is muted", "Check that the transmitter uses tone squelch, or that nothing else sends on this frequency."]], "k": "no audio, interference"},
+{"id": "f5", "n": "The sync with a transmitter fails", "p": [16], "do": [["The infrared windows do not face each other", "Hold them in front of each other and turn on IR on the transmitter."], ["The transmitter does not reach this frequency", "Choose a frequency inside its range."]], "k": "IR, pairing"}]});

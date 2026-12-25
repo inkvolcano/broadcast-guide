@@ -1,0 +1,75 @@
+/* 3D model of the Sound Devices 633. Size 238 x 56 x 143 mm (page 147); the 238 mm include the battery cap and the card door.
+   Measured in the line drawings on pages 9 to 13 of the user guide and in straight photos of the front, back and both sides.
+   Knobs, switches and connectors come from sounddevices-shared/model6.js. */
+function SD633(k) {
+  const M = S6Parts(k), { P, Q, root, s, T, BLK } = M, { rb, cy, bx, rg, pl, put, HOLE } = P, KN = P.dark('#0d0e0f', .5), DK = P.dark('#17181a', .6), H = 27.7;
+  const block = (x0, x1, y0, y1, z0, z1, m = BLK) => put(root, bx(x1 - x0, y1 - y0, z1 - z0, m), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  /* top and bottom plate: wider at the front corners, where the posts stand */
+  const half = [[99.6, 18], [99.9, 30], [101, 41], [102.8, 49], [105, 55], [107.4, 59.5], [109, 63.5], [109.2, 67], [107.8, 70], [104.6, 71.5], [101.2, 70.6], [98, 68.2], [93, 65.4], [85, 63.2], [72, 62.4]].reverse(), rear = [[99.6, -67.5], [98.4, -70.4], [95.5, -71.5]].reverse();
+  const out = Q.ccw([...half, ...rear.slice().reverse(), ...rear.map(([a, b]) => [-a, b]), ...half.slice().reverse().map(([a, b]) => [-a, b])]);
+  const lid = up => { const g = k.face(root, up ? 'top' : 'bottom', 0, (up ? 1 : -1) * (H - 4.6) * s, 0); g.add(pl(up ? out.map(([a, b]) => [a, -b]).reverse() : out, 4.6, BLK, 1.6)); return g; }, TF = lid(1), BF = lid(0), scr = (f, x, z, r = 2.2) => put(f, Q.screw(r), x, f == TF ? -z : z, 4.6);
+  block(-98.4, 98.4, -23.6, 23.6, -61, 54.6); for (const d of [-1, 1]) block(Math.min(d * 98.4, d * 94), Math.max(d * 98.4, d * 94), -23.6, 23.6, -66.5, -61);
+  for (const d of [-1, 1]) { put(root, M.post(46.2), d * 103.6, 0, 65.6); scr(TF, d * 103.6, 65.6, 2.4); scr(BF, d * 103.6, 65.6, 2.4); }
+  for (const [x, z] of [[-66.9, -57.9], [0, -61.5], [66.6, -57.8], [-66, 7.6], [66, 7.6]]) scr(TF, x, z);
+  { const g = new T.Group; g.add(rb(99.8, 32.6, .25, 1.5, k.mat('#6f747a', { metalness: .35, roughness: .4 }))); put(g, P.flat(bx(96, .5, .05, P.ink('#c9ced2'))), 0, 12.5, .26); const q = P.text('633', 15, { color: '#eef0f1', w: 700 }); q.rotation.z = Math.PI; put(g, q, 0, -1, .3); put(TF, g, 0, 5.9, 4.6); k.part('plate', g, { zoom: 9, el: 1.2, az: 0 }); }
+
+  /* front: pixels of a straight photo, twice enlarged; the panel lies back between the posts */
+  const X = p => (p - 1660) * .0858, Y = p => (385 - p) * .087, F = M.face('left', 0, 0, 55.6, X, Y); put(F.g, rb(196.6, 45.8, 1, .4, BLK, .2), 0, 0, -1); const seam = (f, x, w = .5) => put(f.g, bx(w, 45.4, .08, HOLE), f.X(x), 0, .06); seam(F, 1783, .6);
+  const col = (S, n) => { if (!S.pw) return ''; const t = S.st[S.st.length - 1]; if (t.id == 'ch' && t.arg == n - 1) return '#f5d020'; const [a, b] = S6.level(S, n + ''); return b == null ? '' : S.lim[n] && a != null ? '#ffae00' : '#3df03d'; };
+  for (let i = 0; i < 3; i++) { const n = i + 1 + '', m = i + 4 + '', c = p => p + 180 + i * 383.5, p = (id, ob, x, y, q) => F.part(id, ob, c(x), y, .1, q), it = (t, x, y, h = 2.3, w) => F.it(t, c(x), y, h, 'center', undefined, w), t = (x, y, r, a, b, st, l) => F.put(Q.ticks(r, r + l, st, 0, a, b), c(x), y);
+    p('led' + n, M.lamp(1.35, S => col(S, i + 1)), 473, 168); p('pfl' + n, M.tog(5.8, 2.7), 582, 170); it('PFL', 583, 137, 1.8); it(n, 535, 168, 2); it(m, 631, 169, 2); p('pan' + n, M.dot(4.7, 7), 744, 198, { turn: 1 }); it('L', 678, 237, 2); it('R', 820, 237, 2);
+    it(n, 481, 238, 4.2, 600); it('0', 622, 250, 2.1); p('fad' + n, M.fader(11.3, 11), 618, 390, { turn: 1 }); for (const [a, b] of [[-40, 56], [124, 220]]) F.put(Q.ticks(12, 13.4, 4, 0, a, b), c(618), 390);
+    p('trim' + n, M.silver(4.5, 7), 500, 565, { turn: 1 }); F.put(Q.ticks(6, 6.35, 1, 0, -45, 225), c(500), 565); it('22', 442, 627, 2); it('72', 558, 627, 2);
+    p('led' + m, M.lamp(1.35, S => col(S, i + 4)), 630, 572); it(m, 629, 622, 2.7, 600); F.wire([[c(645), 632], [c(690), 632]], .35); p('fad' + m, M.fader(6, 8), 738, 565, { turn: 1 }); t(738, 565, 6.4, -45, 225, 9, .6); }
+  { const m = new T.Group; m.add(cy(.75, .1, HOLE)); F.part('mic', m, 612, 430, .06); F.it('MIC', 611, 457, 2.1); }
+  const R0 = p => p + 1500, G = (id, ob, x, y, q) => F.part(id, ob, R0(x), y, .1, q), gt = (t, x, y, h = 2.2) => F.it(t, R0(x), y, h), w = L => F.wire(L.map(([a, b]) => [R0(a), b]), .4); F.screw(R0(235), 314, 2.3); F.screw(R0(235), 455, 2.3);
+  G('rec', M.trans(3.3, 8), 368, 203); gt('REC', 366, 138, 2); for (const o of [0, 11]) { w([[304 + o, 194], [296 + o, 203], [304 + o, 212]]); w([[424 + o, 194], [432 + o, 203], [424 + o, 212]]); } put(F.g, P.flat(pl([[-.7, -.9], [.9, 0], [-.7, .9]], .04, P.ink('#e9ebec'))), X(R0(366)), Y(269), .12);
+  G('meters', M.btn(2.9), 366, 354); gt('METERS', 367, 416); gt('ARM', 440, 448); w([[401, 382], [440, 413], [440, 433]]); w([[440, 463], [440, 482], [410, 512]]); gt('SELECT', 366, 481); G('sel', M.enc(4.9, 10), 366, 565, { turn: 1 });
+  G('lcd', M.screen(49.4, 37.1, 55.2, 39.8), 808, 357, { zoom: 6 });
+  { const g = new T.Group; g.add(rb(6.6, 4.1, .12, .5, HOLE)); g.add(k.frame(P.u(6.8), P.u(4.3), P.u(.4), P.u(.35), P.u(.4), DK)); const b = rb(3.1, 3.3, 1.5, .2, k.mat('#b9bcbc', { metalness: .6, roughness: .4 }), .1); for (let i = -2; i < 3; i++) put(b, bx(.18, 3, .12, DK), i * .55, 0, 1.5); put(g, b, 1.5, 0, .1); G('power', g, 1190, 186); k.screens.push(st => { if (st.s6) b.position.x = P.u(st.s6.pw ? 1.5 : -1.5); }); }
+  gt('POWER', 1190, 142, 2.5); gt('OFF', 1156, 223, 2.1); gt('ON', 1228, 223, 2.1); gt('TC', 1161, 247, 2.1); G('tcled', M.lamp(1.35, S => S.pw ? '' : '#3a7bff'), 1161, 277); G('pled', M.lamp(1.35, S => S.pw ? '#3df03d' : ''), 1220, 277);
+  G('menu', M.btn(2.9), 1189, 354); gt('MENU', 1191, 416, 2.1); gt('FILE', 1231, 449, 2); w([[1222, 386], [1231, 395], [1231, 434]]); w([[1231, 463], [1231, 505]]); G('hp', M.enc(4.9, 10), 1198, 565, { turn: 1 });
+  G('sled', M.lamp(1.35, S => S.pw && (S.hp == 'SLATE' || S.com || S.tone) ? '#3df03d' : ''), 533, 625); gt('MIC', 582, 616, 2); G('mt', M.tog(5.8, 2.7), 650, 617); gt('TONE', 716, 616, 2); gt('RTN', 911, 616, 2); G('abc', M.tog(5.8, 2.7), 978, 617); gt('FAV', 1036, 616, 2); G('clip', M.lamp(1.35, S => S.pw && S.vol > 15 ? '#ff2a1a' : ''), 1088, 625); F.phones(R0(1125), 616, 2.9);
+
+  /* left side: pixels of the line drawing */
+  const L = M.face('front', -98.6, 0, 0, p => (p - 750) * .0953, p => (285 - p) * .0975); put(L.g, bx(116.4, 47, .5, BLK), L.X(724), 0, -.2); seam(L, 113); seam(L, 1273, .3);
+  [537, 779, 1021].forEach((x, i) => { L.part('in' + (i + 1), M.xlrf(), x, 204, .3); L.it(i + 1 + '', x - 82, 331, 3.4, 'center', undefined, 600); L.screw(x - 103, 100, 2.6); L.screw(x + 103, 306, 2.6); }); [474, 640, 805].forEach((x, i) => { L.part('ta' + (i + 4), Q.ta(3), x, 455, .3); L.it(i + 4 + '', x - 66, 509, 2.2); });
+  L.it('(+ AES)', 537, 62, 2.6); L.part('x34', Q.mini(), 1205, 193, .3); L.it('X3/X4\nOUT', 1205, 273, 2.4); L.it('MIC/LINE\nINPUTS', 1076, 381, 3.2, 'left'); L.it('LINE\nINPUTS', 890, 454, 2.6, 'left');
+  for (const [y, t] of [[86, 0], [486, 1]]) { const m = P.ink('#e9ebec'), g = new T.Group; g.add(rg(3.7, 3.4, .06, m)); g.add(rg(2.5, 2.2, .06, m)); g.add(bx(1.9, .45, .06, m)); if (t) g.add(bx(.45, 1.9, .06, m)); L.put(P.flat(g), 156, y, .3); }
+  /* battery cap: a black wing with a silver screw in the middle */
+  { const g = new T.Group, wing = (H, W, w, h) => { const o = [], c = H - W, f = y => { const a = Math.abs(y); return a > c ? W * Math.sqrt(Math.max(0, 1 - ((a - c) / (H - c)) ** 2)) : w + (W - w) * (1 - Math.cos(a / c * Math.PI)) / 2; }, n = 40; for (let i = 0; i <= n; i++) { const y = -H * Math.cos(i / n * Math.PI); o.push([Math.max(.05, f(y)), y]); } return pl(Q.ccw([...o, ...o.slice().reverse().map(([x, y]) => [-x, y])]), h, KN, 1); };
+    g.add(wing(23.2, 10.2, 5, 9)); const w2 = wing(22, 7.4, 3.4, 6); put(g, w2, 0, 0, 9); for (const d of [-1, 1]) { L.screw(289 + d * 98, 285, 3); const v = rb(3.2, 11, 1.6, 1.2, KN, .5); put(g, v, 0, d * 15.5, 14.6); }
+    const m = k.mat('#a8a39c', { metalness: .85, roughness: .34 }), n = 56, im = new T.InstancedMesh(new T.BoxGeometry(P.u(.4), P.u(.4), P.u(7.4)), m, n), q = new T.Matrix4; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; q.makeRotationZ(a); q.setPosition(P.u(Math.cos(a) * 7), P.u(Math.sin(a) * 7), P.u(10.6)); im.setMatrixAt(i, q); } const kn = new T.Group; kn.add(im); put(kn, cy(7, 8.6, m), 0, 0, 6.4); put(kn, cy(7, 1.4, m, { top: 6 }), 0, 0, 15); put(kn, cy(4, 7, m), 0, 0, 0); put(g, kn, 0, 0, 5.4);
+    const v = p => new T.Vector3(...p.map(P.u)), W = k.mat('#c9ccce', { metalness: .8, roughness: .35 }), c = new T.CatmullRomCurve3([[-3, -5.5, 15], [-8, -11, 14.5], [-15, -18, 15], [-22, -25, 16], [-28, -25, 16], [-32, -16, 14], [-32, -4, 11], [-28, 7, 8], [-21.5, 11, 4.5], [-17.5, 9.5, 2], [-16.6, 5, 1]].map(v)); g.add(new T.Mesh(new T.TubeGeometry(c, 120, P.u(.6), 10), W)); const e = (x, y, z, a) => { const b = rb(3, 10, 2, 1.2, W, .4); b.rotation.z = a; put(g, b, x, y, z); }; e(-7, -9.5, 14, -.85); e(-16.8, 5, .3, .1);
+    L.part('batt', g, 289, 285, .3, { zoom: 7 }); }
+
+  /* right side */
+  const R = M.face('rear', 98.6, 0, 0, p => (p - 682) * .1048, p => (830 - p) * .107); put(R.g, bx(76, 47, .5, BLK), R.X(896), 0, -.2); seam(R, 1263); seam(R, 1290, .3);
+  { const g = new T.Group; put(g, bx(1, 45, .2, HOLE), R.X(172), 0, 0); put(R.g, bx((530 - 150) * .1048, 46, .5, DK), R.X(340), 0, -.3); put(R.g, g, 0, 0, .25); put(R.g, bx(.4, 45, .1, HOLE), R.X(302), 0, .22);
+    R.part('usb', M.usbb(), 372, 683, .3); const slot = (w, h, a, b) => { const g = new T.Group; g.add(rb(w, h, 1.2, .5, P.dark('#0c0d0e', .6), .2)); put(g, rb(a, b, .15, .3, HOLE), 0, 0, 1.2); put(g, bx(a * .35, b * .97, .2, P.dark('#2a2c2f', .5)), a * .15, 0, 1.3); return g; }; R.part('cf', slot(7.6, 46, 5.4, 42.4), 484, 830, .3); R.part('sd', slot(3, 25.4, 1.7, 23.6), 425, 920, .3);
+    /* the door, shut: photo of the right side, 0.1 mm per pixel */
+    const d = new T.Group, D = L => L.map(([a, b]) => [(a - 755) * .1, (291 - b) * .1]), dm = P.dark('#151618', .62), top = [[212, 66], [560, 66], [640, 62], [676, 66], [690, 82], [690, 100], [676, 112], [628, 114]], bot = top.slice().reverse().map(([a, b]) => [a, 582 - b]), arc = [[614, 150], [602, 200], [596, 250], [594, 291], [596, 332], [602, 382], [614, 432]];
+    d.add(pl(Q.ccw(D([...top, ...arc, ...bot])), 5, dm, .9)); put(d, rb(32, 45, 1.2, 1.4, dm, .6), -37, 0, 5); put(d, rb(6.4, 45, 1.6, 2.4, dm, 1.1), -50.6, 0, 5);
+    /* grip along the curve */ { const c = new T.CatmullRomCurve3([[632, 74], [612, 120], [590, 200], [582, 291], [590, 382], [612, 462], [632, 508]].map(([a, b]) => new T.Vector3(P.u((a - 755) * .1), P.u((291 - b) * .1), P.u(5.6)))); d.add(new T.Mesh(new T.TubeGeometry(c, 80, P.u(1.8), 14), dm)); }
+    put(d, bx(.4, 30, .1, HOLE), -31.8, -7, 6.25); put(d, rb(13, 14.6, .25, .8, HOLE), -32.8, 15, 6.2); put(d, k.frame(P.u(13), P.u(14.6), P.u(.8), P.u(.7), P.u(.8), dm), -32.8, 15, 6.2); put(d, M.usbb(), -32.4, 15.6, 6.2);
+    put(R.g, d, 0, 0, .3); k.part('door', d, { zoom: 6.5 }); S6.doorSet = v => { d.visible = v < .5; }; }
+  for (const y of [712, 895]) { const p = rb(6.6, 7, .3, .5, DK); R.put(p, 571, y, .28); R.put(Q.screw(2), 566, y, .5); }
+  R.part('rtn', Q.mini(), 702, 688, .3); R.it('RTN', 702, 753, 2.2); R.part('x1', Q.ta(3), 865, 688, .3); R.part('x2', Q.ta(3), 1015, 688, .3); R.it('X1', 865, 767, 2.2); R.it('X2', 1015, 767, 2.2); R.part('dc', M.hir4(), 1166, 688, .3); R.it('10-18 VDC', 1166, 767, 2.2); R.part('tc', Q.lemo(), 631, 831, .3); R.it('TC', 631, 907, 2.2); R.part('hp14', M.jack14(), 717, 993, .3); R.phones(718, 908, 3);
+  R.it('(AES 1,2)', 880, 798, 2.1); R.it('MENU', 998, 790, 2.1); R.it('(AES 3,4)', 1116, 798, 2.1); R.wire([[930, 798], [964, 791]], .35); R.wire([[1032, 791], [1068, 798]], .35);
+  [['outl', 884, 'L'], ['outr', 1113, 'R']].forEach(([id, x, t]) => { R.part(id, M.xlrm(), x, 921, .3); R.it(t, x - 63, 1031, 3.6); R.screw(x - 94, 827, 2.6); R.screw(x + 94, 1015, 2.6); });
+
+  /* back: a tray for two Sony L-series batteries. Pixels of the line drawing */
+  const B = M.face('right', 0, 0, -61, p => (p - 728) * .1587, p => (168 - p) * .165), bay = (a, b, c, d, z, m, r = 1) => { const q = rb((b - a) * .1587, (d - c) * .165, z, r, m, .2); put(B.g, q, B.X((a + b) / 2), B.Y((c + d) / 2), 0); return q; }, TR = P.dark('#19191b', .8);
+  put(B.g, bx(188, 46, .3, TR), 0, 0, -.1); for (const [x, y, wd, h] of [[-98.4 + 5, 0, 6, 47], [93.4, 0, 6, 47], [0, 22.6, 190, 2], [0, -22.6, 190, 2]]) put(B.g, bx(wd, h, 5.4, BLK), x, y, 0);
+  const G2 = k.mat('#1f7a43', { roughness: .6 }), batt = (a, b, id, sx) => { const g = new T.Group, wd = (b - a) * .1587; g.add(rb(wd, 38, .8, 2, TR, .2)); const e = new T.Group; e.add(bx(5.4, 30, .25, G2)); put(e, rb(2.7, 29, 1.6, .6, P.dark('#0e0f10', .6), .2), 0, 0, .2); put(g, e, sx * (wd / 2 - 7), -1.6, .8);
+    for (const y of [-1, 1]) { const u = rb(5.8, 7, .5, 2.6, P.dark('#0f1011', .7), .1); put(g, u, sx * (wd / 2 - 24.8), y * 15.4, .8); } const lab = P.dark(id == 'b1' ? '#e8e9ea' : '#0c0d0e', .5), c = id == 'b1' ? (243 + 482) / 2 : (858 + 1213) / 2, lw = (id == 'b1' ? 239 : 355) * .1587; put(g, rb(lw, 13.4, .12, 1.6, lab), B.X(c) - B.X((a + b) / 2), 0, .8);
+    if (id == 'b2') { const o = B.X(c) - B.X((a + b) / 2), I = P.ink('#eceeef'), tx = (t, h, x, y, al = 'left') => { const q = P.text(t, h, { color: '#eceeef', align: al, w: 500 }); put(g, q, o + x, y, .95); }, f = (ob, x, y) => put(g, P.flat(ob), o + x, y, .93);
+      f(rg(5.4, 4.9, .03, I), -21.6, 0); f(cy(4.3, .03, I), -21.6, 0); f(cy(3.5, .035, P.ink('#0c0d0e')), -21.6, 0); for (const x of [-1, 1]) for (const y of [-1, 1]) f(cy(.55, .05, I, { seg: 14 }), -21.6 + x * 1.3, y * 1.3); tx('10-18 VDC', 1.9, -14.8, 3.4); tx('PIN 4 = +', 1.9, -14.8, .2); tx('PIN 1 = −', 1.9, -14.8, -3);
+      for (const y of [2.9, -2.9]) { for (const v of [0, 1.7]) { const x = 3 + v; for (const e of [-1, 1]) { const q = bx(.35, 1.7, .03, I); q.rotation.z = e * -.75; f(q, x, y + e * .55); } } const fr = k.frame(P.u(16), P.u(4.2), P.u(.3), P.u(.03), P.u(.6), I); f(fr, 15.4, y); f(bx(.7, 1.6, .03, I), y > 0 ? 23.8 : 7, y); tx('AA x3', 2.4, 15.6, y, 'center'); tx('+', 2, y > 0 ? 9 : 21.6, y, 'center'); } }
+    B.part(id, g, (a + b) / 2, 168, .2, { zoom: 7 }); };
+  batt(150, 655, 'b1', -1); batt(800, 1305, 'b2', 1);
+  { bay(660, 796, 32, 304, 7.4, P.dark('#1a1b1d', .65), 1.4); for (const y of [60, 276]) B.put(rb(5, 9, .2, 2.4, HOLE), 728, y, 7.4); const c = P.ink('#0b0c0d'); for (let i = 0; i < 3; i++) for (const d of [-1, 1]) { const a = P.flat(new T.Mesh(new T.RingGeometry(P.u(1.1 + i * 1.1), P.u(1.6 + i * 1.1), 24, 1, d > 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI), c)); B.put(a, 728 - d * 2, 168 - d * 11, 7.45); }
+    for (const [x, d] of [[655, -1], [800, 1]]) for (const y of [65, 270]) { const g = new T.Group; g.add(cy(1.5, 3, P.GOLD)); put(g, cy(1.1, 1.2, P.GOLD), 0, 0, 3); put(g, cy(1.5, 5.5, P.GOLD, { top: .5 }), 0, 0, 4.2); g.rotation.y = d * Math.PI / 2; B.put(g, x, y, 4.4); } }
+  /* the case is drawn around its middle; the cap makes the left side longer */
+  P.backlight(root); P.finish(root);
+}

@@ -1,7 +1,7 @@
 /* Working copy of the SE-650: buttons, sliders and on-screen menu. Lines and values: menus.js, from the instruction manual. */
 (()=>{
 const $=(q,e=document)=>e.querySelector(q),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PDF='https://www.fullcompass.com/common/files/30893-DatavideoCorporationSE650VideoSwitcherManual.pdf',{M,B,own,DEST}=SM,{W,H,mk,rgb,css}=Pic,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PDF='http://resource.datavideo.com/Instruction_Manuals/SE-650_E12_A4_EN.pdf',{M,B,own,DEST}=SM,{W,H,mk,rgb,css}=Pic,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cells=[];M.forEach((m,mi)=>m.rows.forEach((r,ri)=>r&&r[1].forEach((c,ci)=>c&&cells.push({c,mi,ri,ci,row:r[0]||[...m.rows.slice(0,ri)].reverse().find(q=>q&&q[0])?.[0]}))));
 const D0={};for(const q of cells)if(q.c.d!==undefined)D0[q.c.id]=q.c.d;
 const V={...D0},S={pgm:1,pst:2,on:{bg:1},bar:0,dir:1,menu:0,mi:0,cur:null,edit:0,user:0,push:'',aud:[.574,.574,.574,.574,1],hp:.5,pick:null,x:{p:4,q:4}};
@@ -42,7 +42,7 @@ function vu(){let p=0;S.aud.slice(0,4).forEach((f,i)=>{if(f>0&&!(i==2&&V.am=='Of
 /* ---------- buttons ---------- */
 const swap=k=>{const a=S.on[k+'pg'];S.on[k+'pg']=S.on[k+'pv'];S.on[k+'pv']=a};
 function done(){if(S.on.bg)[S.pgm,S.pst,S.x.p,S.x.q]=[S.pst,S.pgm,S.x.q,S.x.p];swap('p');swap('k')}
-const ready=()=>{if(V.tr=='Clip'&&!S.clip){note='Load a clip first: User Mems, Load Clip (page 44).';return 0}return 1};
+const ready=()=>{if(V.tr=='Clip'&&!S.clip){note='Load a clip first: User Mems, Load Clip (page 62).';return 0}return 1};
 const setTr=v=>{V.tr=v};
 function press(id){note='';info={b:own(id)};const m=/^([pq])(\d)$/.exec(id);
  if(m){const i=+m[2],r=m[1];if(r=='q'&&S.pick){const n=['Matte',V.x1,V.x2,V.x3,V.x4,'Still 1'][i];V[S.pick]=n;note=`${S.pick=='p.src'?'The small picture':'The key'} now uses ${n}.`;S.pick=null;return ui()}
@@ -76,7 +76,7 @@ function act(id){
  else if(id=='cload'){S.clip=1;const c=mk(),g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);star(g,.2);slot['Still 2']=c;note='The clip is loaded and takes the place of Still 2. The clips in the switcher are not shown in the manual, so a grey star stands in for them.'}
  else if(id=='k.auto'||id=='q.auto'){const p=id[0]+'.';V[p+'h']=/Input 1/.test(V[p=='k.'?'k.src':'p.src'])?135:V[p+'h'];note='The switcher looks for the best Hue and Luma by itself.'}
  else if(id=='fd'){Object.assign(V,D0);S.on={bg:1};note='Reset. The factory values are not in the manual, so you see the values that the manual prints.'}
- else note={'std.s':'The format is confirmed.',rn:'The names of the inputs are back to the start.',up:'This works only with a USB stick with the firmware file in the port F/W UPGRADE (page 55).'}[id]||''}
+ else note={'std.s':'The format is confirmed.',rn:'The names of the inputs are back to the start.',up:'This works only with a USB stick with the firmware file in the port F/W UPGRADE (page 75).'}[id]||''}
 
 /* ---------- screen ---------- */
 const nice=(c,v=V[c.id])=>c.k=='num'?(c.st&&c.st<1?(+v).toFixed(1):v)+(c.u||''):v;
@@ -84,7 +84,7 @@ const bt=(id,t,cl='')=>`<button class="k ${cl}" data-b="${id}" aria-label="${esc
 const wi=n=>`<i class="w${n}"></i>`;
 $('#a').innerHTML=`<div class="mon"><figure><canvas id="pv" width="480" height="270"></canvas><figcaption>Preview</figcaption></figure><figure><canvas id="pg" width="480" height="270"></canvas><figcaption>Program</figcaption></figure><div class="outs"><figure><canvas id="o1" width="192" height="108"></canvas><figcaption>SDI output</figcaption></figure><figure><canvas id="o2" width="192" height="108"></canvas><figcaption>HDMI output 1</figcaption></figure></div></div>
 <div class="mid"><div><nav id="nav" aria-label="Menus">${M.map((m,i)=>`<button data-m="${i}">${m.n}</button>`).join('')}</nav><p class="doc">A plain table with the lines of the manual. The manual has no picture of the menu on the screen.</p><div id="osd"></div></div><div id="why" aria-live="polite"></div></div>
-<p class="doc">After CUT or AUTO, program and preview change places here. The manual says so only indirectly, in its text on tally lights (page 34).</p><div class="desk"><section class="sw" aria-label="Buttons"><div class="g7">${bt('menu','MENU')}<span></span>${bt('w1',wi(1))}${bt('w2',wi(2))}${bt('rev','REV')}<span class="gap"></span>${bt('ppg','PIP<br>PGM')}${bt('kpg','KEY<br>PGM')}</div>
+<p class="doc">After CUT or AUTO, program and preview change places here. The manual says so only indirectly, in its text on tally lights (page 52).</p><div class="desk"><section class="sw" aria-label="Buttons"><div class="g7">${bt('menu','MENU')}<span></span>${bt('w1',wi(1))}${bt('w2',wi(2))}${bt('rev','REV')}<span class="gap"></span>${bt('ppg','PIP<br>PGM')}${bt('kpg','KEY<br>PGM')}</div>
 <div class="low"><div class="pad">${bt('up','▲')}${bt('lt','◀')}${bt('enter','ENTER')}${bt('rt','▶')}${bt('dn','▼')}</div><div class="g5">${bt('bg','TRANS<br>BG')}${bt('mix','MIX')}${bt('wipe','WIPE')}${bt('ppv','PIP<br>PVW')}${bt('kpv','KEY<br>PVW')}${bt('reset','RESET')}${bt('u1','USER<br>1')}${bt('u2','USER<br>2')}${bt('u3','USER<br>3')}${bt('logo','LOGO<br>ON/OFF')}</div></div>
 <h3>PROGRAM</h3><div class="g6">${['BKG',1,2,3,4,'STILL'].map((t,i)=>bt('p'+i,t,'b')).join('')}</div><div class="g6">${['BKG',1,2,3,4,'STILL'].map((t,i)=>bt('q'+i,t,'b')).join('')}</div><h3>PREVIEW</h3></section>
 <section class="tb" aria-label="Transition"><label for="bar">T-bar</label><input type="range" id="bar" min="0" max="1" step=".01" value="0">${bt('cut','CUT','b')}${bt('auto','AUTO','b')}<button class="k x" data-b="both">MIX and WIPE together</button></section>

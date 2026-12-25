@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["UVC-02 Owner’s Manual", "https://static.roland.com/assets/media/pdf/UVC-02_manual_eng02_W.pdf", ""]], "items": [
+{"id": "f1", "n": "There is no video", "p": [13], "do": [["The source is copy protected. The UVC-02 does not support that", ""], ["The source is interlaced, such as 1080i. That is not supported", "Set the source to a progressive format."]], "k": "black screen no picture input hdcp"},
+{"id": "f2", "n": "The picture from a computer is skewed or flickers", "p": [13], "do": [["This is tearing and not a fault", ""]], "k": "distorted"},
+{"id": "f3", "n": "There is no sound, or it is too soft", "p": [13], "do": [["The volume of the UVC-02 is down", "Raise it."], ["The sound is muted", "Turn off the mute."]], "k": "no audio"},
+{"id": "f4", "n": "The unit does not turn on, turns off right away, or the POWER light blinks red", "p": [13], "do": [["It is on a USB 2.0 port, a USB 2.0 cable or a USB hub", "Connect it with the included cable to a USB 3.0 port of the computer."]], "k": "no power led"},
+{"id": "f5", "n": "The unit does not do what the manual says", "p": [11], "do": [["", "Do a factory reset in the Setup Tool: [SYSTEM] > [FACTORY RESET]. All settings are lost."]], "k": "reset"}]});

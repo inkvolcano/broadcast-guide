@@ -1,0 +1,2 @@
+/* which recorder this is; the shared files are in atomos-ninja-flame */
+window.AF = {"n": "Shogun Inferno", "u": "SHGINF", "ver": "8.0", "did": "", "fid": "080000000004", "sdi": "6G-SDI", "inp": 3, "col": "#e9c52a", "left": "02:43:00", "xlr": 1, "lev": ["Line Level (-10dBV)", "Mic Level (-40dBu)", "Pro Level (+24dBu)"], "ltc": "genlock", "ed": "August 2017", "doc": "https://equipment.cafe/resources/Atomos_Shogun_Inferno_User_Manual.pdf", "id": "si", "fmt": "4KUHDp24"};

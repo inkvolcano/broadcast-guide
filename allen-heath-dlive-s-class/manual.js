@@ -1,0 +1,506 @@
+/* Links into the maker's help site: one article per letter, one entry per heading. "P/PEQ" = article P, heading PEQ. The link opens the page there. */
+const DLM = (() => { const A = {
+"P": [
+"Processing Screen",
+"https://support.allen-heath.com/hc/en-gb/articles/39790636807825-Processing-Screen",
+{
+"Harmony UI": "harmony-ui",
+"Copy/Paste/Reset, Setup, Listen and Lib keys": "h_01K71X1117VGB2RGWEK437N6C3",
+"Bank view": "bank-view",
+"Overview": "overview",
+"Preamp": "preamp",
+"Ext In": "ext-in",
+"Filter": "filter",
+"Gate (Ducker / Expander)": "gate-ducker-expander",
+"Inserts and Dyn8": "inserts-and-dyn8",
+"Dyn8": "h_01K71WR4FKJMT5M2749MYCYJE5",
+"PEQ": "peq",
+"NEQ": "neq",
+"Compressor": "compressor",
+"Delay": "delay"
+}
+],
+"Y": [
+"System Screen",
+"https://support.allen-heath.com/hc/en-gb/articles/39792292594193-System-Screen",
+{
+"Harmony UI": "harmony-ui",
+"Home": "home",
+"User login": "user-login"
+}
+],
+"M": [
+"Meters",
+"https://support.allen-heath.com/hc/en-gb/articles/39792725104401-Meters",
+{
+"RTA": "rta"
+}
+],
+"F": [
+"FX",
+"https://support.allen-heath.com/hc/en-gb/articles/39793907886609-FX",
+{
+"RackExtra FX": "rackextra-fx",
+"RackUltra FX": "rackultra-fx"
+}
+],
+"I": [
+"I/O",
+"https://support.allen-heath.com/hc/en-gb/articles/39794622496145-I-O",
+{
+"Inputs": "inputs",
+"Outputs": "outputs",
+"Tie Lines": "tie-lines",
+"Virtual SoundCheck": "virtual-soundcheck"
+}
+],
+"R": [
+"Routing",
+"https://support.allen-heath.com/hc/en-gb/articles/39795277687441-Routing",
+{
+"Input channels": "h_01K74QJFZ9Y5X5R7FT6ZRD7DK6",
+"Surround panning": "h_01K74QRX3D76BRSATRWGVVSR54",
+"Aux, Main, Matrix and FX sends": "h_01K74QJY50JAR2WBXAZMMP78AF",
+"DCA and Groups": "h_01K74QK59G9N2J3W82Y1JZNQEN",
+"Group to Group Routing": "h_01K74QKBP9F117TJ61GNNTBEKA"
+}
+],
+"S": [
+"Scenes",
+"https://support.allen-heath.com/hc/en-gb/articles/39796743431697-Scenes",
+{
+"Scene Manager": "scene-manager",
+"Recall Filters": "recall-filters",
+"Embedded Recall": "embedded-recall",
+"Update": "update",
+"Cue List Editor": "cue-list-editor",
+"Scene Import": "scene-import",
+"Global Scene Safes": "global-scene-safes",
+"Role Filters": "role-filters"
+}
+],
+"G": [
+"Ganging",
+"https://support.allen-heath.com/hc/en-gb/articles/39797788363537-Ganging",
+{}
+],
+"X": [
+"MixRack Setup",
+"https://support.allen-heath.com/hc/en-gb/articles/39799812963729-MixRack-Setup",
+{
+"Config": "config-mixer-config",
+"Mixer Config": "h_01K74QYG702C9RBR0WW27KJ9E4",
+"IP Stereo Config": "config-ip-stereo-config",
+"Name & Colour": "config-name-colour",
+"Network": "config-network",
+"User Profiles": "config-user-profiles",
+"RF Devices": "config-rf-devices",
+"Audio": "audio-io-port",
+"I/O Port": "h_01K74QZPK8XEG76DMR9Y0GTZ5X",
+"Audio Sync": "audio-audio-sync",
+"Source Select": "audio-source-select",
+"AMM": "h_01K74R07Q8QD79KKJ61A49M2TK",
+"Main Screen - NOM Mode": "h_01K74R0R9DGNMWFD4MSMSX9VCF",
+"Main Screen - D-Classic Mode": "h_01K74RGBMGVG6G1XP3Z1477C5R",
+"Input Assign": "h_01K74RG95ZVY0BHY0K5R3F3XHB",
+"Setup: NOM": "h_01K74RG6M0WHYDYDSW4YY2YSEN",
+"Setup: D-Classic": "h_01K74RGEB5JJWADTRAN09ZEEXC",
+"Talkback": "talkback",
+"Groups": "h_01K74R1MADRY85S2R8JZJHZ473",
+"Settings": "h_01K74R1VQM0S8YJ0H2WWGVMF32",
+"Mute Groups": "mute-groups",
+"SigGen": "siggen",
+"Controllers": "controllers-device-manager",
+"Device Manager": "h_01K74R2B28BBCCER9MHDQ7H0D5",
+"Quick Setup": "controllers-quick-setup",
+"Advanced": "controllers-advanced",
+"Simulator": "controllers-simulator"
+}
+],
+"U": [
+"Surface Setup",
+"https://support.allen-heath.com/hc/en-gb/articles/39821854915857-Surface-Setup",
+{
+"Control": "control-strip-assign",
+"Strip Assign": "h_01K74Q1DW0RKE08PVVNHESN9HV",
+"MIDI Strips": "midi-strips",
+"Actions": "control-actions",
+"SoftKeys": "control-softkeys",
+"Surface Preferences": "control-surface-preferences",
+"Dimmer": "control-dimmer",
+"DCA/MCA Options": "control-dcamca-options",
+"Audio": "audio-pafl",
+"PAFL": "h_01K74Q3QZHFV09FWZ80CN64HSV",
+"SIP": "audio-sip",
+"USB Audio": "audio-usb-audio",
+"I/O Port": "audio-io-port",
+"Audio Sync": "audio-audio-sync",
+"Metering Ballistics": "audio-metering-ballistics",
+"Config": "config-network",
+"Network": "h_01K74Q5N51YXY4RSXBV3R96CF5",
+"Target MixRack": "config-target-mixrack",
+"External Screen": "external-screen",
+"Controllers": "controllers"
+}
+],
+"T": [
+"Shows / Utility",
+"https://support.allen-heath.com/hc/en-gb/articles/39822377006865-Shows-Utility",
+{
+"Memory": "memory-show-manager",
+"Show Manager": "h_01K74PXGE9ZERFCQF71Q0ZGX6E",
+"Library Manager": "memory-library-manager",
+"History": "utility-history",
+"Utility": "utility-datetime",
+"Date/Time": "h_01K74PYNS0GNTED19AJ68XCE7Z",
+"Calibration": "utility-calibration",
+"Diagnostic": "utility-diagnostic",
+"Firmware": "utility-firmware",
+"Control": "control",
+"MIDI": "h_01K74Q006M332DTA5Z6XWV0BYB",
+"MixRack / Surface Security": "h_01K74Q0KPM6NH3A2P5PS15CYZM"
+}
+],
+"B": [
+"Scene and Show memory content",
+"https://support.allen-heath.com/hc/en-gb/articles/39823812313745-Scene-and-Show-memory-content",
+{
+"Scene memories": "h_01K74AT1FP3GETXP098CFZT41Z",
+"Show memories": "h_01K74ASWE8JK91SG50F8JQSE5Z",
+"Settings not stored in Shows": "h_01K74ASWE9YRX07806HVXM2TX2"
+}
+],
+"C": [
+"Template Shows",
+"https://support.allen-heath.com/hc/en-gb/articles/39823999005713-Template-Shows",
+{
+"Overview": "h_01K74B46HJCQH1GKVQWGEBEQJZ",
+"FoH": "h_01K74B4AWCN34S7BBPT2V3G9BJ",
+"Mon": "mon",
+"Surround": "surround",
+"FoH LCR+": "foh-lcr",
+"Multi-Surface FOH/MON": "multi-surface-fohmon"
+}
+],
+"O": [
+"I/O Port Options",
+"https://support.allen-heath.com/hc/en-gb/articles/39824375600529-I-O-Port-Options",
+{
+"ACE": "h_01K74BMN62VQFW4KF4YJWK8VJN",
+"AES XLR": "aes-xlr",
+"DX Link": "dx-link",
+"gigaACE / fibreACE": "gigaace-fibreace",
+"MADI": "madi",
+"superMADI": "supermadi"
+}
+],
+"E": [
+"Multi-Surface",
+"https://support.allen-heath.com/hc/en-gb/articles/39826563650065-Multi-Surface",
+{
+"Overview": "h_01K74EN0RFCAE1ME5HYQTAGKQN",
+"Example Applications": "example-applications",
+"Network Configuration": "network-configuration",
+"Connection": "connection",
+"gigaACE I/O Module Configuration": "h_01K74EQ0H9FMXTNRP94FZ0ATN1",
+"fibreACE I/O Module Configuration": "fibreace-io-module-configuration",
+"PAFL": "pafl",
+"Surface I/O": "surface-io",
+"Shows": "shows",
+"Scenes": "scenes",
+"Surface Roles": "surface-roles",
+"Firmware Update": "firmware-update",
+"Patching between Surfaces": "patching-between-surfaces",
+"gigaACE I/O Module Channel Mapping": "gigaace-io-module-channel-mapping"
+}
+],
+"Q": [
+"Processing specs",
+"https://support.allen-heath.com/hc/en-gb/articles/39827102349457-Processing-specs",
+{
+"Input Processing": "h_01KC1RA54Y2BVM5XV684BX7R3Z",
+"Mix Processing": "h_01KC1S67D1YQ1KR0MJK8G008MV",
+"RackExtra FX": "h_01KC1SY3JQM3P6T22EW823FCJ1",
+"RackUltra FX": "h_01KC1VERR1H9BHB1JPFCGT7SX1",
+"Talkback": "h_01KC1T9DGN8E545QKV1CRPD0WA",
+"Signal Generator": "h_01KC1TKGHSTTRXDJ75GKVFH3MY",
+"RTA": "h_01KC1TRDBGTVMKHYG4FKC21MTK"
+}
+],
+"D": [
+"DEEP Processing, RackExtra FX and RackUltra FX",
+"https://support.allen-heath.com/hc/en-gb/articles/39827415078033-DEEP-Processing-RackExtra-FX-and-RackUltra-FX",
+{
+"DEEP Processing Preamp models": "deep-processing-preamp-models",
+"Dual-Stage Valve": "h_01K749B37EJQ5S5THT2YP9J5P2",
+"Tube Stage": "h_01K7495HPY2N60GETNQVF0TGT7",
+"DEEP Processing Compressor models": "h_01K7495TT41Q62RQ539AGKXKTP",
+"16T": "h_01K749696M6N346NEZME8Z8ZBY",
+"16VU": "h_01K74970F41CBD9MVDRV3J0S9F",
+"Ducker": "h_01K7497YKZAKT62WY264E98R76",
+"Manual Peak": "h_01K74983B5N11SPYK1SXC8QCQZ",
+"Manual RMS": "h_01K7498B26SXEM2MCK9Y2K610C",
+"Mighty Compressor": "h_01K7498H2PPQHMB0HD4GKT5GYT",
+"Opto": "h_01K749BS5M66DTCC70T6C55P68",
+"OptTronik": "h_01K749BZ93ZMM03QWSGEW4MDCR",
+"Peak Limiter 76": "h_01K749C6J4Z602MTWSVCA39AJ8",
+"Bus": "h_01K749CCQ4D6SPYPRKDJN7SM96",
+"CompStortion": "h_01K749CJ8CJXJ2S62NNH8FSQXB",
+"DEEP Processing GEQ models": "deep-processing-geq-models",
+"Constant-Q": "h_01K749DY9W9249JEZZJ4XS4ZDE",
+"Proportional-Q": "h_01K749EDKFF4TVZ7RFYWAE1K9C",
+"Digi-Q": "h_01K749EQCWDM849CMPBKNZ9VNW",
+"Hybrid": "h_01K749FQ6Q3V46EQQR5V5CN2S1",
+"DEEP Processing AMM": "deep-processing-amm",
+"Operating Principles": "h_01K749GEVYGYJ329M806E8AH4T",
+"NOM Mode": "h_01K749GHHEA4B04XK8FVY0YVAB",
+"Scenes and the AMM": "h_01K749GZ9Y32CEQPAJ03P9PR5N",
+"User Permissions and the AMM": "h_01K749H36ED5Y0JF4612SSPY11",
+"Using the AMM": "h_01K749HBP52ZDTJC39A1AY5XJR",
+"RackExtra FX models": "rackextra-fx-models",
+"SMR Reverb": "h_01K749HZGW3J934Q96RR94K0VY",
+"Stereo Tap Delay": "h_01K749JN07A82S281EG07Y927W",
+"Bucket Brigade Delay": "h_01K749K4BASYERTVHK3M0YTD93",
+"2-Tap Delay": "h_01K749KJ5A71RXK601RDP28HNX",
+"Echo": "h_01K749KY9A96WQ7W9JZA2VD5HA",
+"Gated Verb": "h_01K749M85J44FWJFXCRDNGWRZ9",
+"ADT Doubler": "h_01K749MHQ32MY0MMP80PJM4WVY",
+"Chorus": "h_01K749MVBGWV7A87Z3HGD8BWN6",
+"Symphonic Chorus": "h_01K749N81ZV46MWRDG18KFMJ27",
+"Flanger": "h_01K749NHW8VCPGE34WHP4ZMVGB",
+"MOO 12 Stage Phaser": "h_01K749NZXG6Y3JSV4F6YCE2DHJ",
+"Hypabass": "h_01K749PAF86ZD8EVTEK6B67Q94",
+"De-Esser": "h_01K749PQ6EGXDS2RHJRXTCG67S",
+"Rotator": "h_01K749Q2W5TRR5NEMXRGC89YX1",
+"VS1 Vocal Shift": "h_01K749QDWPZAWRPGEE568EQWSA",
+"Pitch Doubler": "h_01K749QQ5646C58M5KNH3QB30G",
+"Dynamic EQ": "h_01K749R23603V5QGHK55344P0M",
+"Multiband Compressor": "h_01K749S3ZC8SVF8RZY0637RMJP",
+"Transient Controller": "h_01K749SX1C3DK0XW2H2G4A579H",
+"Dimension Chorus": "h_01K749T7Z4G1B0XM8D8EAPPRZX",
+"RackUltra FX models": "rackultra-fx-models",
+"Spaces Reverb Designer": "h_01K749TPK26YADE58X478GJABW",
+"Plate Reverb Designer": "h_01K749V7DT00ATKW8RPCFQDFT2",
+"Vocal Shifter": "h_01K749VP2VT2EHHSS2BXCNQ0CB",
+"Vocal Tuner": "h_01K749W2D3B72080PKAS6E60K0",
+"Vocal Gridder": "h_01K749WHNAR6E85CAGRNNPCKEB",
+"Dual AutoKey Harmoniser": "h_01K749WXS298T3R7ZTS97PK285",
+"Quad Voice Harmoniser": "h_01K749XK1AR2XV9DRNKZ7YGEEM",
+"MIDI Harmoniser": "h_01K749XYHBX0GTQS5MR5JKD64F",
+"Amp+Cab Distortion": "h_01K749Y7J9N41WGZ5DENZQZYMB",
+"Saturator": "h_01K749YKX19JWHWDE1F3P298N9",
+"Rhythm Delay": "h_01K749Z6AJQ6RXTYAASQ1CWAFF",
+"Simple Mode": "h_01K749ZV914D3P528N9KJXYQNP",
+"Advanced Mode": "h_01K74A00496GC6WSZR398347ZZ"
+}
+],
+"A": [
+"MCAs",
+"https://support.allen-heath.com/hc/en-gb/articles/49475692693905-MCAs",
+{
+"Overview": "h_01KZ6AED5AV9MCAYB3CWC66FTH",
+"Adding MCA Members": "h_01KZ6AFA25Q5XCVRZNWXC44XTB",
+"Enabling MCA Mode": "h_01KZ6AFR778ZVYXTAKWWDHK6N3",
+"Working in MCA Mode": "h_01KZ6AH746BJ0ZMD80ZG6JDPHG"
+}
+],
+"H": [
+"dLive S Class Surface Getting Started Guide",
+"https://support.allen-heath.com/hc/en-gb/articles/40830747674769-dLive-S-Class-Surface-Getting-Started-Guide",
+{
+"IMPORTANT - Read before starting": "important---read-before-starting",
+"Safety instructions": "safety-instructions",
+"System operating firmware": "system-operating-firmware",
+"Software licence agreement": "software-licence-agreement",
+"Further information": "further-information",
+"General precautions": "general-precautions",
+"Register your product": "register-your-product",
+"Warranty": "register-your-product",
+"Packed items": "packed-items",
+"Introduction": "introduction",
+"dLive Surfaces": "dlive-surfaces",
+"Rear Panel": "rear-panel",
+"Front Panel": "front-panel",
+"Harmony UI – processing screen": "harmony-ui-processing-screen",
+"Harmony UI – system screen": "harmony-ui-system-screen",
+"Fader strip": "fader-strip",
+"Meter": "h_01K9SWQZ8YQZMZFBCA3FA6GQM4",
+"LCD Display": "h_01K9SWR60PW11J0GDJ2M4WA935",
+"Switches": "h_01K9SWS98NAYW0D728BBAJC20K",
+"Working with the Mix": "working-with-the-mix",
+"Connect and power up": "connect-and-power-up",
+"MixRack connection": "mixrack-connection",
+"Recall a Template Show": "recall-a-template-show",
+"Expander connection": "expander-connection",
+"Connect a laptop or wireless router": "connect-a-laptop-or-wireless-router"
+}
+],
+"J": [
+"dLive C Class Surface Getting Started Guide",
+"https://support.allen-heath.com/hc/en-gb/articles/40859247877137-dLive-C-Class-Surface-Getting-Started-Guide",
+{
+"IMPORTANT - Read before starting": "important---read-before-starting",
+"Safety instructions": "safety-instructions",
+"System operating firmware": "system-operating-firmware",
+"Software licence agreement": "software-licence-agreement",
+"Further information": "further-information",
+"General precautions": "general-precautions",
+"Register your product": "register-your-product",
+"Warranty": "register-your-product",
+"Packed items": "packed-items",
+"Introduction": "introduction",
+"dLive Surfaces": "dlive-surfaces",
+"Rear Panel": "rear-panel",
+"Front Panel": "front-panel",
+"Harmony UI": "harmony-ui",
+"Screen modes": "screen-modes",
+"Fader strip": "zmarketingtechnical-marketing-divisiontech-datasheetsline-drawingsdlivec-classdlc2500-front.epsfader-strip",
+"Working with the Mix": "h_01K9WECEE0TAFQ7QF1YB2GD08N",
+"Connect and power up": "connect-and-power-up",
+"MixRack connection": "mixrack-connection",
+"Recall a Template Show": "recall-a-template-show",
+"Expander connection": "expander-connection",
+"Connect a laptop or wireless router": "connect-a-laptop-or-wireless-router"
+}
+],
+"K": [
+"CDM MixRack Getting Started Guide",
+"https://support.allen-heath.com/hc/en-gb/articles/40573243722641-CDM-MixRack-Getting-Started-Guide",
+{
+"IMPORTANT - Read before starting": "important---read-before-starting",
+"Safety instructions": "safety-instructions",
+"System operating firmware": "system-operating-firmware",
+"Software licence agreement": "software-licence-agreement",
+"Further information": "further-information",
+"General precautions": "general-precautions",
+"Register your product": "register-your-product",
+"Warranty": "register-your-product",
+"Introduction": "introduction",
+"dLive MixRacks": "dlive-mixracks",
+"Installing the MixRack": "installing-the-mixrack",
+"Free standing": "free-standing",
+"Rack mounting and flight casing": "rack-mounting-and-flight-casing",
+"Rack ears": "rack-ears",
+"Rear Panel": "rear-panel",
+"Front Panel": "front-panel",
+"Connect and power up": "connect-and-power-up",
+"Surface connection": "surface-connection",
+"Expander connection": "expander-connection",
+"ME system connection": "me-system-connection",
+"Connect a laptop or wireless router": "connect-a-laptop-or-wireless-router"
+}
+],
+"L": [
+"DM MixRack Getting Started Guide",
+"https://support.allen-heath.com/hc/en-gb/articles/40720010325649-DM-MixRack-Getting-Started-Guide",
+{
+"Introduction": "introduction",
+"dLive MixRacks": "dlive-mixracks",
+"Installing the MixRack": "installing-the-mixrack",
+"Free standing": "free-standing",
+"Rack mounting and flight casing": "rack-mounting-and-flight-casing",
+"Rack ears": "rack-ears",
+"Rear Panel": "rear-panel",
+"Front Panel": "zmarketingtechnical-marketing-divisiontech-datasheetsline-drawingsdliveai-eps-filesdm32_rear.epsfront-panel",
+"Surface connection": "surface-connection",
+"Expander connection": "expander-connection",
+"ME system connection": "me-system-connection",
+"Connect a laptop or wireless router": "connect-a-laptop-or-wireless-router"
+}
+],
+"N": [
+"DM0 Getting Started Guide",
+"https://support.allen-heath.com/hc/en-gb/articles/40789319135121-DM0-Getting-Started-Guide",
+{
+"IMPORTANT - Read before starting": "important---read-before-starting",
+"Safety instructions": "safety-instructions",
+"System operating firmware": "system-operating-firmware",
+"Software licence agreement": "software-licence-agreement",
+"Further information": "further-information",
+"General precautions": "general-precautions",
+"Register your product": "register-your-product",
+"Warranty": "register-your-product",
+"Introduction": "introduction",
+"dLive MixRacks": "dlive-mixracks",
+"Installing the MixRack": "installing-the-mixrack",
+"Free standing": "free-standing",
+"Rack mounting and flight casing": "rack-mounting-and-flight-casing",
+"Rack ears": "rack-ears",
+"Rear Panel": "rear-panel",
+"Front Panel": "front-panel",
+"Connect and power up": "connect-and-power-up",
+"Surface connection": "surface-connection",
+"Expander connection": "expander-connection",
+"ME system connection": "me-system-connection",
+"Connect a laptop or wireless router": "connect-a-laptop-or-wireless-router"
+}
+],
+"V": [
+"dLive Firmware Release Notes - Firmware Version 2.12",
+"https://support.allen-heath.com/hc/en-gb/articles/42059219284753-dLive-Firmware-Release-Notes-Firmware-Version-2-12",
+{
+"Notes:": "h_01K9YBHBACKPYGBSBNNCMDY2GD",
+"Current Version Release Notes": "h_01K9YBK6XV5QNAS378A8GZSX1W",
+"Version 2.12 - Maintenance Release. January 2026": "h_01K9YFQCCMH6YYAHJBH1M58CH6",
+"Features/Improvements": "h_01K9YBS5B6D2877AG2Y6GS1JCS",
+"Fixes": "h_01KCRX29TPPN1S1W9HMC2Y63K6",
+"Known Issues": "h_01KCRWHWANJ7GVCTV2ZPPX74WP",
+"Previous Version Release Notes": "h_01K9YBTQQEYH541A6ZE1YYWD5D",
+"Version 2.11 - Feature release. July 2025": "h_01K9YBV8QC424MRE71A1S7ZZA5",
+"Version 2.03 - Maintenance release. January 2025": "h_01KCRX3YRVQ9PKNE0BZPDBAFBC",
+"Improvements": "h_01KCRX9ZF2EEVF3K9JV17CK7YF",
+"Version 2.02 - Maintenance release. October 2024": "h_01KCRXDFQ9J7P7B6T6GYZD3WZ1",
+"Version 2.01 - Maintenance release. August 2024": "h_01KCRXGEMDC4T8SHGWMS724GKK",
+"Version 2.00 - Feature Release. June 2024": "h_01KCRXM9MGS8G8Q2RE1B5WE3WK",
+"V1.9A - Maintenance Release. March 2024": "h_01KCRXM9N6ETG7RCYVEQVKPRTH",
+"V1.99 -Maintenance Release. December 2023": "h_01KCRXM9N876CVV84RF3867RHN",
+"V1.98 - Maintenance Release. October 2023": "h_01KCRXM9N9GKS9SM77R1ATHC8F",
+"V1.97 - Maintenance Release. February 2023": "h_01KCRXM9NDBNAQ79Z6KS83XZCR",
+"V1.96 - Maintenance Release. December 2022": "h_01KCRXM9NFGJ263AQKBK28EYYN",
+"V1.95 -Maintenance Release. November 2022": "h_01KCRXM9NG1K4ZED3D1PTBHZWE",
+"V1.94 - Maintenance Release. August 2022": "h_01KCRXM9NJYXTP685S49KFT54Q",
+"V1.93 - Maintenance Release. February 2022": "h_01KCRXM9NNWTE5RD109HHR079S",
+"V1.92 - Maintenance Release January 2022": "h_01KCRXM9NQ8VS5MERYVZ3T9H56",
+"V1.91 -Maintenance Release. November 2021": "h_01KCRXM9NRED42K1AN9MRT0N0C",
+"V1.90 - Feature Release. September 2021": "h_01KCRXM9NVRYJC4AWVD614NGP2",
+"New Features": "h_01KCRYHZCBMDKWZTAQY43EG6N3",
+"V1.88 - Maintenance Release. June 2021": "h_01KCRXM9PH0RE2PGQPRA0G1DNB",
+"V1.87 - Maintenance Release. January 2021": "h_01KCRXM9PJKMGWP6ZV2NAKKQ37",
+"V1.86 - Maintenance Release. September 2020": "h_01KCRXM9PKTG65WNYNKRSEYN91",
+"V1.85 - Maintenance Release. April 2020": "h_01KCRXM9PMSQYM9RXAY27YXDB7",
+"V1.84 - Maintenance Release. December 2019": "h_01KCRXM9PP7KFM54STVSJ6FG5Q",
+"V1.83 - Maintenance Release. September 2019": "h_01KCRXM9PQS4H17Y2YH9Z21X76",
+"V1.82 - Maintenance Release. September 2019": "h_01KCRXM9PRYWGHRF5T2PPVFQ5P",
+"V1.81- Maintenance Release. June 2019": "h_01KCRXM9PSAZEBGE62CGD65JKT",
+"V1.80 - Feature Release. March 2019": "h_01KCRXM9PVQ1ZB8FF863TEQRWF",
+"V1.72 - Maintenance Release. November 2018": "h_01KCRXM9Q3AKDBFKWZ2J2M2NZG",
+"Known issues": "h_01KCRZ256ZEYGW0NCBK31VCZ2Y",
+"V1.71 - Maintenance Release. July 2018": "h_01KCRXM9Q5DP4PVSEFG40VG55J",
+"V1.70 - Feature Release. May 2018": "h_01KCRXM9Q7S70N8TNY7N49ENS2",
+"V1.64 - Maintenance Release. April 2018": "h_01KCRXM9QCANKV9CDJ32K3CMY8",
+"V1.63 - Maintenance Release. February 2018": "h_01KCRXM9QDQ5KR6B9TNPJGGQEG",
+"V1.62 - Maintenance Release. December 2017": "h_01KCRXM9QFCDFPJ3PQHEDVNREB",
+"V1.61 - Maintenance Release. October 2017": "h_01KCRXM9QHKN1B0E0BR4N71N2Q",
+"V1.60 - Feature Release. October 2017": "h_01KCRXM9QKV5EXSBPPCHSPPE9Y",
+"New features": "h_01KCRZDE4XX2Q44ZPHGZ3KD0EC",
+"V1.52 - Maintenance release. September 2017": "h_01KCRXM9QR8GBC781G3JA1QTJK",
+"V1.51 - Maintenance release. August 2017": "h_01KCRXM9QSPJ6QKFCPY0QXNE3W",
+"V1.50 - Feature Release. May 2017": "h_01KCRXM9QVGR9TQ58CVGC6332W",
+"V1.42 - Maintenance release. April 2017": "h_01KCRXM9QXC73T8E1TBVX9KYYM",
+"V1.41 -Maintenance release. March 2017": "h_01KCRXM9QYFWY9N0TGVZPASHMT",
+"V1.40 - Feature release. January 2017": "h_01KCRXM9R08EHP0VSRRBPT8JM3",
+"V1.31 - Maintenance release. September 2016": "h_01KCRXM9R24H1CX8R515QQH061",
+"V1.30 - Feature release. July 2016": "h_01KCRXM9R40ZC6X1CTXGZEVT88",
+"V1.21 - Maintenance release. June 2016": "h_01KCRXM9R5CXEM2VE90MD6DBJS",
+"V1.20 - Feature release. June 2016": "h_01KCRXM9R6SZ450GRZWKWKMVNJ",
+"V1.11 - Maintenance release. March 2016": "h_01KCRXM9R7R68CYASD34J4XW7G",
+"V1.10 - Feature release. January 2016": "h_01KCRXM9R8SRV81F5PG65MR8BG",
+"V1.03 - Maintenance release. December 2015": "h_01KCRXM9RAAQ5AYNDD0NGVBQH7",
+"V1.02 - Maintenance release. November 2015": "h_01KCRXM9RA9ZS7KAE5XZX45G5H",
+"New features and improvements": "h_01KCS1K4M9VHD1QEM2BH8KGAXZ",
+"V1.0 September 2015": "h_01KCRXM9RB2948YASTEMRH609R"
+}
+]
+};
+  const cut = p => { const i = String(p).indexOf('/'); return i < 0 ? [String(p)] : [p.slice(0, i), p.slice(i + 1)]; };
+  return { A, page: p => { const [k, h] = cut(p), a = A[k]; if (!a) return ''; const s = h && a[2][h]; return a[1] + (s ? '#' + s : ''); }, label: p => { const [k, h] = cut(p), a = A[k]; return h ? a[0].replace(/^dLive /, '') + ', ' + h : a[0]; }, ok: p => { const [k, h] = cut(p); return !!A[k] && (!h || h in A[k][2]); } }; })();

@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["633 User Guide (PDF)", "https://cdn.sounddevices.com/wp-content/uploads/2019/01/633ug_eng.pdf", ""]], "items": [
+{"id": "f1", "n": "The voltage indicator changes to yellow, orange or red", "p": [25], "do": [["The power source gets low. Yellow is a warning, orange is low, red is critical. If it flashes red, no other source has enough voltage", "Connect a fresh power source; when all are empty, the mixer stops the recording and shuts down."]], "k": "battery power low"},
+{"id": "f2", "n": "You hear a warning bell in the headphones", "p": [101], "do": [["The mixer has an error, such as low power", "Check the display. You set the level under SYSTEM > Warning Bell Level."]], "k": "beep tone"}]});

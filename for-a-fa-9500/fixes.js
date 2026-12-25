@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["FA-9500 operation manual (PDF, at the Internet Archive)", "https://archive.org/download/manualzilla-id-5832530/5832530.pdf", "10th edition, revision 3, July 2014"]], "items": [
+{"id": "f1", "n": "Identical ANC line location settings!", "msg": 1, "p": [94, 230], "do": [["Two types of ancillary data use the same line, so they are not embedded well", "Give them different lines in ANC DATA EMBED. The default usually works."]], "k": "AFD, closed caption, timecode"},
+{"id": "f2", "n": "The audio gain shows *20.0 dB or *-20.0 dB", "p": [114], "do": [["GAIN SET and MASTER together go past the limit", "Lower one of them."]], "k": "level"}]});

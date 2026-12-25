@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice: Autoscript Control Net</title>
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,Arial,sans-serif}h2{font-size:16px;margin:0 0 8px}section{margin:0 0 20px;max-width:640px}button,select,input{font:inherit}p{margin:8px 0}.s{color:var(--soft)}
+.v{height:230px;overflow:hidden;background:#000;color:#fff;border-radius:6px;position:relative;font-size:25px;line-height:40px;font-weight:500}.v>div{position:absolute;left:0;right:0;top:0;padding:0 18px 0 34px;will-change:transform}.v b{display:block;color:#ffd84a;height:40px}.v span{display:block;height:40px;white-space:nowrap}.v i{position:absolute;left:10px;top:12px;border:8px solid transparent;border-left:12px solid #fff}
+.c{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.c button,select{background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 13px;min-height:42px;cursor:pointer}.c button:active{border-color:var(--ac)}
+@media(max-width:420px){.v{font-size:20px}}label{display:block;font-weight:500;margin:12px 0 2px}input[type=range]{width:100%;height:42px;accent-color:var(--ac);margin:0}.r{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}select{width:100%}.hi{outline:3px solid #d9482b!important;outline-offset:3px;border-radius:6px}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.v.blank>*{visibility:hidden}.on{border-color:var(--ac)!important;box-shadow:inset 0 0 0 1px var(--ac)}.b{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}.b li{border:1px solid var(--line);border-radius:6px;padding:7px 12px}.b li.u{background:var(--btn)}</style></head><body>
+<script>
+/* Practice page for the Control Net set: #hc, #mfc, #desk or #scb. The text and its window are our own: they only show what each control does to a text.
+   Commands: go(id) marks a control, act(id) works it. State for the 3D model: turn, pedal, rev, press, led, f1, f2, power. */
+const dev = (location.hash.slice(1) || 'hc'), hc = dev == 'hc', mfc = dev == 'mfc', desk = dev == 'desk', scb = dev == 'scb', $ = q => document.querySelector(q);
+try { const t = parent.document.documentElement.dataset.theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+const NAME = { hc: 'HC-1 hand control', mfc: 'MFC foot control', desk: 'MFC-D desk controller' }, STORY = ['The first story', 'The second story', 'The third story'], LINE = 40;
+const TXT = ['This is a practice text.', 'It moves with the control.', hc ? 'Turn it further to go faster.' : 'Press further to go faster.', hc ? 'Turn back to stop.' : 'Let go to stop.', mfc ? 'Then try the other way.' : 'Then try the buttons.', 'The next story comes after this.'];
+const LAST = STORY.length * (TXT.length + 1) * LINE - LINE, tops = STORY.map((_, i) => i * (TXT.length + 1) * LINE);
+const S = { v: 0, pos: 0, rev: false, press: '', f1: false, f2: false, who: '', hi: '', msg: '', power: true, how: 'serial' }; let lh = 0, first = true, raf = 0, last = 0, pt;
+const btn = (a, n) => `<button data-a="${a}">${n}</button>`, view = `<div class="v" role="img" aria-label="Practice text"><div id="t">${STORY.map(n => `<b>${n}</b>${TXT.map(l => `<span>${l}</span>`).join('')}`).join('')}</div><i></i></div>`;
+const range = (id, n, min, l) => `<label for="${id}">${n}</label><div id="${id}box"><input type="range" id="${id}" min="${min}" max="100" value="0"><div class="r">${l.map(x => `<span>${x}</span>`).join('')}</div></div>`;
+const jump = `<div class="c">${btn('next', 'NEXT')}${btn('prev', 'PREV')}${btn('both', 'NEXT and PREV together')}${btn('top', 'RUN ORDER TOP')}</div>`;
+const prio = `<section id="prio"><h2>Which control is in charge</h2><p>The control that was used last takes over. Use them one after another.</p><div class="c">${Object.entries(NAME).map(([a, n]) => btn('who:' + a, n)).join('')}</div><p id="pm" aria-live="polite"></p></section>`;
+document.body.insertAdjacentHTML('afterbegin', `<div id="w">${scb ? `<section id="sw"><h2>Switch the box on</h2><div class="c">${btn('power', 'Power switch')}</div><p id="sm" aria-live="polite"></p></section>
+<section id="plan"><h2>How many controls fit</h2><label for="how">How the box is connected</label><select id="how"><option value="serial">Serial output to the XBox</option><option value="cnet">Sixth Control Net socket to the XBox</option><option value="two">Two boxes</option></select><ul class="b" id="list"></ul><p id="lm"></p></section>`
+: `<section><h2>Scroll a practice text</h2>${view}${hc ? jump + `<div class="c">${btn('f1', 'FUNCTION')}${btn('f2', 'BLANK SCREEN')}</div>` + range('dial', 'Scroll dial', -100, ['Backward, faster', 'Stop', 'Forward, faster']) + `<div class="c">${btn('stop', 'Dial to the notch')}</div>`
+  : mfc ? range('pedal', 'Pedal', 0, ['Not pressed', 'Fully pressed']) + range('rev', 'Reverse button', 0, ['Not pressed', 'Fully pressed']) + `<div class="c">${btn('stop', 'Let go')}</div>`
+  : jump + `<div class="c">${btn('reverse', 'REVERSE')}${btn('f1', 'F1')}${btn('f2', 'F2')}</div>` + range('pedal', 'Pedal of the foot control', 0, ['Not pressed', 'Fully pressed']) + `<div class="c">${btn('stop', 'Let go of the pedal')}</div>`}<p id="m" aria-live="polite"></p><p id="led" class="s"></p></section>`}${prio}</div>`);
+const speed = () => hc ? S.v : mfc ? S.v : S.v ? (S.rev ? -S.v : S.v) : S.rev ? -.06 : 0;
+const led = () => { const v = speed(); return hc ? (v ? 'red' : 'off') : desk && S.rev ? 'red' : !v ? 'off' : v > 0 ? 'green' : 'red'; };
+const send = () => parent.postMessage({ sim: { state: { turn: hc ? S.v : 0, pedal: hc ? 0 : Math.max(0, S.v), rev: mfc ? Math.max(0, -S.v) : 0, press: S.press, led: led(), f1: hc && S.f1, f2: hc && S.f2, power: S.power } } }, '*');
+const size = () => { const h = Math.ceil($('#w').getBoundingClientRect().height) + 30; if (Math.abs(h - lh) > 1) { lh = h; parent.postMessage({ sim: { h } }, '*'); } };
+const mark = id => id ? document.getElementById(id + 'box') || document.getElementById(id) || $(`[data-a="${id}"]`) : null;
+function plan() { const two = S.how == 'two', out = S.how != 'serial', row = (n, l, u) => `<li class="${u ? 'u' : ''}"><b>${n}</b>: ${l}</li>`;
+  $('#list').innerHTML = two ? row('First box, five inputs', 'five hand or foot controls', 1) + row('First box, sixth socket', 'loop to the second box') + row('Second box', 'five more hand or foot controls', 1) : row('Five inputs', 'five hand or foot controls', 1) + row('Sixth socket', out ? 'output to the XBox' : 'one more hand or foot control', !out) + row('Serial output', out ? 'not used' : 'to the XBox');
+  $('#lm').textContent = two ? 'Ten controls fit in the example of the guide. With three or more boxes the controls may react with a delay.' : out ? 'Five controls fit.' : 'Six controls fit.'; $('#how').value = S.how; }
+function draw() { const v = scb ? 0 : speed();
+  if (scb) { $('#sm').textContent = S.power ? 'The box is on.' : 'The box is off.'; plan(); }
+  else { if (hc) $('#dial').value = S.v * 100; else { $('#pedal').value = Math.max(0, S.v) * 100; if (mfc) $('#rev').value = Math.max(0, -S.v) * 100; }
+    $('.v').classList.toggle('blank', hc && S.f2); for (const f of ['f1', 'f2', 'reverse']) $(`[data-a="${f}"]`)?.classList.toggle('on', f == 'reverse' ? S.rev : hc && S[f]);
+    $('#m').textContent = S.msg || (S.v ? `Scrolling ${v > 0 ? 'forward' : 'backward'}. ${hc ? 'Turn' : 'Press'} further for more speed.` : S.rev ? 'Reverse is on. The text creeps back slowly until you press the pedal.' : hc ? 'Turn the dial clockwise to scroll forward, anticlockwise to scroll backward. In the notch it stops.' : mfc ? 'Press the pedal to scroll forward, or the reverse button to scroll backward.' : 'Press the pedal to scroll forward. REVERSE changes the direction.');
+    $('#led').textContent = hc ? `Scroll light: ${v ? 'on, the dial is not in its notch' : 'off'}.${S.f1 ? ' FUNCTION is lit yellow.' : ''}${S.f2 ? ' BLANK SCREEN is lit red.' : ''}` : `Direction light: ${{ off: 'off', green: 'green, forward', red: 'red, backward' }[led()]}.`; place(); if (v && !raf) { last = 0; raf = requestAnimationFrame(run); } }
+  $('#pm').textContent = S.who ? `The ${NAME[S.who]} is in charge now.` : 'No control has been used yet.'; document.querySelectorAll('[data-a^="who:"]').forEach(b => b.classList.toggle('on', b.dataset.a == 'who:' + S.who));
+  document.querySelectorAll('.hi').forEach(e => e.classList.remove('hi')); mark(S.hi)?.classList.add('hi'); send(); size(); }
+const place = () => $('#t').style.transform = `translateY(${-S.pos}px)`;
+function run(t) { raf = 0; const d = last ? Math.min(60, t - last) : 0, v = speed(); last = t; if (!v) return; S.pos = Math.max(0, Math.min(LAST, S.pos + v * d * .22)); first = true; place(); raf = requestAnimationFrame(run); }
+const tap = id => { S.press = id; clearTimeout(pt); pt = setTimeout(() => { S.press = ''; send(); }, 260); };
+function act(a) { S.hi = ''; S.msg = ''; const now = tops.filter(t => t <= S.pos + 1).length - 1;
+  if (a.startsWith('who:') && NAME[a.slice(4)]) S.who = a.slice(4);
+  else if (scb) { if (a == 'power') S.power = !S.power; else if (a == 'loop:in') { S.how = 'serial'; S.hi = 'plan'; } else if (a == 'loop:out') { S.how = 'cnet'; S.hi = 'plan'; } else if (/^how:(serial|cnet|two)$/.test(a)) S.how = a.slice(4); else return false; }
+  else { S.who = dev;
+    if (a == 'stop') S.v = 0; else if (a == 'fwd' || a == 'press') { S.v = .5; if (desk) S.rev = false; } else if (a == 'back' && hc) S.v = -.5; else if (a == 'revpress') { S.v = mfc ? -.5 : .5; if (desk) S.rev = true; }
+    else if (a == 'top' || a == 'both') { tap(a == 'both' ? ['next', 'prev'] : a); S.pos = 0; first = true; S.msg = 'Back at the top of the script.'; }
+    else if (a == 'next') { tap(a); const n = Math.min(tops.length - 1, now + 1); S.msg = n == now ? 'This is the last story.' : 'At the next story.'; if (n != now) S.pos = tops[n]; first = false; }
+    else if (a == 'prev') { tap(a); if (first && S.pos > tops[now] + 1) { S.pos = tops[now]; S.msg = 'First press: back at the top of this story. Press again for the story before it.'; } else { const n = Math.max(0, now - 1); S.pos = tops[n]; S.msg = n == now ? 'This is the first story.' : 'At the story before it.'; } first = false; }
+    else if (a == 'reverse' && desk) { tap(a); S.rev = !S.rev; }
+    else if (a == 'f2' && hc) { tap(a); S.f2 = !S.f2; S.msg = S.f2 ? 'The text is off.' : 'The text is on.'; }
+    else if (a == 'f1' || a == 'f2') { tap(a); if (hc) S.f1 = !S.f1; S.msg = 'You choose in the WinPlus software what this button does. The guide does not name a function, so nothing happens to the text here.'; }
+    else return false; }
+  draw(); }
+function go(id) { if (!mark(id)) return false; S.hi = id; S.msg = ''; draw(); return true; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+for (const id of ['dial', 'pedal', 'rev']) $('#' + id)?.addEventListener('input', e => { S.v = e.target.value / 100 * (id == 'rev' ? -1 : 1); if (hc && Math.abs(S.v) < .06) S.v = 0; S.who = dev; S.hi = S.msg = ''; draw(); });
+for (const id of ['pedal', 'rev']) $('#' + id)?.addEventListener('change', () => { if (matchMedia('(pointer:fine)').matches) act('stop'); });
+$('#how')?.addEventListener('change', e => { S.how = e.target.value; S.hi = ''; draw(); });
+addEventListener('message', e => { const m = e.data && e.data.guide; if (!m) return; if (m.go != null) go(m.go); if (m.act != null) act(m.act); }); addEventListener('resize', size); addEventListener('hashchange', () => location.reload());
+window.__sim = { go, act, S }; draw(); document.fonts?.ready.then(size);
+</script></body></html>

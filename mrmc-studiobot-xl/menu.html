@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Head practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.two{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}
+label{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px;min-height:36px}label output{text-align:end;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#86d3d1;min-height:28px}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:6px}.b button{min-height:42px;min-width:46px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.b button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+.b output{align-self:center;min-width:3.5em;text-align:center;font-variant-numeric:tabular-nums}
+#say{margin:0;padding:11px 14px;min-height:4.6em;background:#1f2324;border-radius:4px;font-size:15px}#say b{font-weight:600}
+.n{margin:0;font-size:14px;color:#aab1b3}
+@media(max-width:560px){main{padding:12px}label{grid-template-columns:7.5em minmax(0,1fr) 4.6em}.row{grid-template-columns:1fr;gap:5px}}
+
+.lcd{background:#cfe6ea;color:#12262c;border:10px solid #26292b;border-radius:10px;padding:8px 10px;font:13px/1.28 "DejaVu Sans Mono",Consolas,Menlo,monospace;white-space:pre;overflow:hidden;height:262px;margin:0 0 10px}
+.lcd b{background:#12262c;color:#cfe6ea;font-weight:400}.lcd .bk{animation:bk 1s steps(2) infinite}@keyframes bk{50%{opacity:.2}}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.keys button{min-width:44px}
+.seg7{display:inline-block;background:#1a0505;color:#ff4632;font:700 22px/1 "DejaVu Sans Mono",monospace;border-radius:4px;padding:5px 9px;min-width:14px;text-align:center}
+@media(max-width:520px){.lcd{font-size:10px;height:206px}}
+</style></head><body><main><p id="say" aria-live="polite"></p><div class="two"><section class="rows" id="a"></section><section class="rows" id="b"></section></div><p class="n" id="note"></p></main>
+<script>
+/* Practice panel for the MRMC Studiobot XL: start-up and shutdown in order, the six axes, the Brake Release Unit, and the Staubli teach pendant.
+   Hand-written. Order of the steps: PDF p. 22 to 28. Pendant screens: only those photographed on PDF p. 32 to 38. */
+{const $=q=>document.querySelector(q);
+const X={j1:0,j2:0,j3:0,j5:0,jt:0,j6:0,on:0,eb:1,en:0},S={ec:1,pc:0,app:0,unit:0,ax:1};let msg='Everything is off and both E-stops are pressed. Start with the E-stop on the base.',P={s:'main',i:0},prof='default',pend=0;
+const A={j1:['Rotate','±160°',160,160],j2:['Lift','±136.5°',20,30],j3:['Arm','−30° to +150°',25,25],j5:['Cam Tilt','±70°',40,40],jt:['Tilt','±90°',25,25],j6:['Roll','±180°',180,180]};
+const led=()=>!X.on?' ':(X.eb||S.ec)?'A':'U';
+const seg=(n,k,l)=>`<div class="row"><span>${n}</span><div class="b">${l.map(([t,v])=>`<button data-a="${k}:${v}">${t}</button>`).join('')}</div></div>`;
+$('#a').innerHTML=`<h2>Start and stop</h2><div class="row"><span>CS8 display</span><div class="b"><span class="seg7" id="led"></span></div></div>`+seg('E-stop on the base','eb',[['Pressed',1],['Released',0]])+seg('Main switch','on',[['Off',0],['On',1]])+seg('Computer system','pc',[['Off',0],['On',1]])+seg('Robocam Atelier','app',[['Closed',0],['Started',1]])+seg('E-stop at the computer','ec',[['Pressed',1],['Released',0]])+seg('Robot','en',[['Disengaged',0],['Engaged',1]])
++`<h2>Move the arm</h2>`+Object.entries(A).map(([k,a])=>`<div class="row"><span>${a[0]} <small>${a[1]}</small></span><div class="b"><button data-a="${k}:-1">−</button><button data-a="${k}:1">+</button></div></div>`).join('')+`<div class="row"><span>All axes</span><div class="b"><button data-a="home:0">Back to this pose</button></div></div>`+seg('Socket J1204','unit',[['Brake Release Plug',0],['Brake Release Unit',1]]);
+$('#b').innerHTML=`<h2>Teach pendant</h2>`+seg('Pendant connector','pend',[['Bypass plug',0],['Teach pendant',1]])+`<div class="lcd" id="lcd"></div><div class="keys b">${[['↑','up'],['↓','dn'],['End →','end'],['↵','ret'],['F8','f8'],['Esc','esc'],['Shift + User','user'],['⌫','bs']].map(([t,v])=>`<button data-k="${v}">${t}</button>`).join('')}</div><div class="keys b" id="num">${'7894561230.-'.split('').map(c=>`<button data-k="${c}">${c=='-'?'−':c}</button>`).join('')}</div>`;
+$('#note').textContent='The steps, the signs on the CS8 display and the ranges come from the manual. The pendant shows only the screens that the manual pictures. The size of each step is ours, and in this model Lift, Arm, Cam Tilt and Tilt stop earlier than on the robot. Robocam Atelier is not pictured in this manual.';
+/* ---- pendant ---- */
+const lim=[[-180,180],[-130,147.5],[-145,145],[-270,270],[-115,140],[-270,270]].map(r=>r.map(String)),open={st:0,cf:0,arm:0};let ed=null;
+const pad=(t,n)=>t+' '.repeat(Math.max(0,n-t.length)),top_=h=>' '.repeat(20)+'M   100%\n═'+h+'═'.repeat(43-h.length)+'\n';
+const MM=['Application manager','Task manager','Control panel','Calibration','Events logger'];
+const tree=()=>{const r=[['io','+I/O'],['st',(open.st?'-':'+')+'Controller status']];if(open.st)r.push(['x','  Hardware Safety Fault: No fault'],['y',' +I/O'],['y',' +Joint position'],['y',' +Joint velocity'],['y',' +Max manual joint velocity'],['y',' +Cartesian position'],['y',' +Drives Information'],['y',' +Sensors status'],['x','  RSI 7 Segment Display Unit : 8'],['x','  Arm time 120:27:42'],['temp','  Cabinet Temperature : 32°C   89.6°F'],['x','  Free Memory : 1779702 Kb']);r.push(['cf',(open.cf?'-':'+')+'Controller configuration']);if(open.cf){r.push(['y',' +Versions'],['arm',(open.arm?' -':' +')+'Arm Limits']);if(open.arm)lim.forEach((l,i)=>r.push(['j'+i,pad(`   J${i+1}min:${l[0]}`,17)+`J${i+1}max: ${l[1]}`]));r.push(['y',' +Cell Limits'],['x','  Max manual Cartesian speed : 250 mm/s'],['x','  Units : mm,deg,s'])}return r};
+const hi=(t,on)=>on?'<b>'+t+'</b>':t;
+const lcd=()=>{if(!pend||!X.on)return pend?'':'\n\n   The bypass plug is in the Pendant connector.';
+ if(P.s=='main')return top_('Main menu')+'\n'+MM.map((t,i)=>'    '+hi(t,i==P.i)).join('\n');
+ if(P.s=='prof')return top_('Main menu')+'\n    Application manager\n ┌──Profile selection'+'─'.repeat(21)+'┐\n │ Current profile : '+pad(prof,23)+'│\n │'+' '.repeat(41)+'│\n'+['staubli','default','maintenance'].map((t,i)=>' │ '+(i?'          ':'Profile : ')+hi(t,i==P.i)+' '.repeat(30-t.length)+'│').join('\n')+'\n └'+'─'.repeat(41)+'┘\n\n\n'+' '.repeat(29)+'Def.  Esc  Ok';
+ if(P.s=='pw')return '\n\n   The manual does not picture this screen.\n\n   Type the password from PDF p. 36,\n   then press Ok (F8).';
+ if(P.s=='ed')return top_('Control panel')+'+Controller status\n-Controller configuration\n ┌──Edit joint limits'+'─'.repeat(20)+'┐\n'+lim.map((l,i)=>' │ '+[0,1].map(j=>{const n=i*2+j,v=ed&&ed.n==n?ed.v:l[j],t=`J${i+1}${j?'max':'min'}: `;return t+(n==P.i?(ed?'<b class="bk">'+(v||' ')+'</b>':hi(v,1)):v)+' '.repeat(Math.max(0,19-t.length-(v||' ').length))}).join('')+' │').join('\n')+'\n └'+'─'.repeat(40)+'┘\n+Cell Limits\n Max manual Cartesian speed : 250 mm/s\n'+' '.repeat(34)+'Esc  Ok';
+ const r=tree(),h=13,o=Math.max(0,Math.min(r.length-h,P.i-h+3));return top_('Control panel')+r.slice(o,o+h).map((x,i)=>hi(x[1],i+o==P.i)).join('\n')};
+const key=c=>{if(!pend)msg='First put the teach pendant in the Pendant connector, in place of the bypass plug.';else if(!X.on)msg='The robot has no power. Release the E-stop on the base and turn on the main switch.';
+ else if(P.s=='pw'){if(c=='f8'){prof='maintenance';P={s:'main',i:0};msg='The maintenance profile is on. Now go to Control panel.'}else if(c=='esc'){P={s:'main',i:0};msg='Main menu.'}else msg='In this panel you don’t have to type it: press F8.'}
+ else if(ed){if(/^[0-9.-]$/.test(c)){if(ed.v.length<7)ed.v+=c;msg='On the pendant the numbers are on the letter keys: keep the ↑ key lit. The minus is ↑ and F.'}else if(c=='bs'){ed.v=ed.v.slice(0,-1);msg='Delete the old number, and then type the new one.'}else if(c=='ret'){if(/^-?\d+(\.\d+)?$/.test(ed.v)){lim[ed.n>>1][ed.n&1]=ed.v;ed=null;msg='The new limit is in. Go to the next number, or press F8 when you have them all.'}else msg='Type a number first.'}else if(c=='esc'){ed=null;msg='Not changed.'}else msg='Finish this number with ↵ first.'}
+ else{const n=P.s=='main'?5:P.s=='prof'?3:P.s=='ed'?12:tree().length;
+  if(c=='up')P.i=Math.max(0,P.i-1);else if(c=='dn')P.i=Math.min(n-1,P.i+1);
+  else if(c=='user'){P={s:'prof',i:0};msg='Scroll to maintenance and press ↵.'}
+  else if(c=='esc'){if(P.s=='ed')P={s:'cp',i:tree().findIndex(x=>x[0]=='j5')};else P={s:'main',i:P.s=='cp'?2:0};msg=P.s=='main'?'Main menu.':'Arm Limits.'}
+  else if(P.s=='main'){if(c=='ret'){if(P.i==2){P={s:'cp',i:0};msg='Scroll to a line with a plus and press End → to open it.'}else msg=`The manual does not show “${MM[P.i]}”, so it does not open here.`}}
+  else if(P.s=='prof'){if(c=='ret'||c=='f8'){if(P.i==2){P={s:'pw',i:0};msg='The pendant asks for the password.'}else msg='To change the limits you need the maintenance profile.'}}
+  else if(P.s=='ed'){if(c=='ret'){ed={n:P.i,v:lim[P.i>>1][P.i&1]};msg='The number blinks. Delete it with ⌫ and type the new one.'}else if(c=='f8'){P={s:'main',i:0};msg='The new limits are set, and the main menu is back.'}}
+  else{const t=tree()[P.i][0];if(c=='end'||c=='ret'){if(t in open){if(c=='ret'){msg='Press End → to open or close this line.'}else{open[t]=open[t]?0:1;msg=t=='st'&&open.st?'Scroll down to Cabinet Temperature.':t=='arm'&&open.arm?'Scroll down to J6: that is the Roll axis. Then press F8.':'';if(t=='cf'&&open.cf)msg='Scroll to Arm Limits and press End →.'}}else if(t=='io'||t=='y')msg='The manual does not show what is under this line.'}
+   else if(c=='f8'){if(/^j/.test(t)){if(prof=='maintenance'){P={s:'ed',i:+t[1]*2};msg='Go to the number that you want to change and press ↵.'}else msg='First choose the maintenance profile: Shift + User.'}else msg='F8 edits a limit: scroll to a line of Arm Limits first.'}}
+  if((c=='up'||c=='dn')&&P.s=='cp'&&tree()[P.i][0]=='temp')msg='This is the temperature in the cabinet. The value is the example from the manual.'}
+ show()};
+const show=()=>{$('#say').textContent=msg;$('#led').textContent=led();$('#lcd').innerHTML=lcd();for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(k in A||k=='home')continue;b.setAttribute('aria-pressed',String((k in X?X[k]:k=='pend'?pend:S[k])==v))}parent.postMessage({sim:{state:{x:{...X}}}},'*')};
+const ready=()=>X.on&&!X.eb&&!S.ec&&S.pc&&S.app;
+const act=a=>{let [k,v]=a.split(':');v=+v;
+ if(k=='eb'){if(!v&&X.on&&!S.ec)msg='Released: the CS8 shows U.';else msg=v?'The base E-stop is pressed. The arm can’t move.':'Turn the red button clockwise until it pops up. The key must be clockwise too. Now turn on the main switch.';X.eb=v;if(v)X.en=0}
+ else if(k=='on'){if(v&&X.eb)msg='First release the E-stop on the base.';else if(!v&&S.app)msg='Not yet: disengage, press the E-stops, close Robocam Atelier and shut Windows down first.';else if(!v&&S.pc)msg='Shut Windows down first.';else{X.on=v;msg=v?'The robot starts. On the real robot this takes about three minutes, and then the CS8 shows A.':'The robot is off.';if(!v)X.en=0,ed=null,P={s:'main',i:0},prof='default'}}
+ else if(k=='pc'){if(!v&&S.app)msg='Close Robocam Atelier first.';else{S.pc=v;msg=v?'The computer system and the RT-14 interface box are on. Wait for A on the CS8 before you start Robocam Atelier.':'Windows is shut down. Now turn off the main switch.'}}
+ else if(k=='app'){if(v&&!S.pc)msg='Power up the computer first.';else if(v&&!X.on)msg='Wait: the CS8 must show A first. Turn on the main switch.';else if(!v&&X.en)msg='Disengage the robot first.';else{S.app=v;msg=v?'Robocam Atelier starts and loads the firmware. Now release the E-stop at the computer.':'Robocam Atelier is closed. Shut Windows down.'}}
+ else if(k=='ec'){if(!v&&!S.app)msg='Not yet: start Robocam Atelier first.';else{S.ec=v;msg=v?'The E-stop at the computer is pressed.':'All E-stops are up: the CS8 shows U. Zero the other axes as needed, and engage the robot. The arm itself needs no zeroing.';if(v)X.en=0}}
+ else if(k=='en'){if(v&&S.unit)msg='Put the Brake Release Plug back first.';else if(v&&!ready())msg=!X.on||!S.app?'The robot must be on and Robocam Atelier must be running.':'Release all E-stops first: the CS8 must show U.';else{X.en=v;msg=v?'The robot is engaged. Run every move slowly first, and stay within reach of the E-stop.':'The robot is disengaged.'}}
+ else if(k=='unit'){if(X.en)msg='Disengage the robot in the software first.';else{S.unit=v;msg=v?'The Brake Release Unit is in. One person holds the arm, the other picks the axis and holds the button. Power must be on, or the brakes stay locked.':'The Brake Release Plug is back. Without it the robot does not move.'}}
+ else if(k=='pend'){pend=v;P={s:'main',i:0};ed=null;msg=v?(X.on?'The main menu appears.':'The pendant is in. Power the robot to see its menu.'):'The bypass plug is back. The robot needs it, or the pendant, to work.'}
+ else if(k=='home'){if(!X.en)msg='Engage the robot first.';else{for(const j in A)X[j]=0;msg='The arm is back in the pose of the drawing.'}}
+ else if(k in A){const m=A[k];if(!X.en&&!(S.unit&&X.on))msg=S.unit?'The brakes only release when the robot has power.':'The arm is locked by its brakes. Engage the robot, or use the Brake Release Unit.';else if(S.unit&&k=='jt')msg='The manual does not say that the Brake Release Unit works on the camera tilt.';else{const st=k=='j1'||k=='j6'?20:5,w=X[k]+v*st;X[k]=Math.max(-m[2],Math.min(m[3],w));msg=`${m[0]}: range ${m[1]}, up to 35° per second.`+(S.unit?' Moved by hand, with the brake held open.':'')}}
+ show()};
+const go=g=>{msg={start:'Follow the steps from top to bottom.',move:'Move an axis here.',pend:'Use the teach pendant here.'}[g.split('|')[0]]||msg;show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),c=e.target.closest('[data-k]');if(b)act(b.dataset.a);if(c)key(c.dataset.k)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act:a=>a.startsWith('k.')?key(a.slice(2)):act(a),go,X,S,show}}
+</script></body></html>

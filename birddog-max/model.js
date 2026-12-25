@@ -1,0 +1,64 @@
+/* 3D model of the BirdDog MAX. Millimetres; x = right seen from the front, y = up with the lens axis at 0, lens towards +z.
+   Measured in BirdDog's own 3D file of the camera (birddog.tv, MAX 3D files). Colours and lettering from BirdDog's product photos of the white camera. */
+function BIRDMAX(k) {
+  const T = k.T, s = .05, P = HDParts(k, s), X = PTZShape(k, P, s), { rb, cy, rg, bx, put, pl, rr } = P, { grid, lathe, round, two, lerp } = X, root = new T.Group, all = new T.Group; k.scene.add(root); root.add(all); all.position.y = 46.8 * s;
+  const W = two(k.mat('#cbced5', { roughness: .5, metalness: 0 })), BLK = two(P.dark('#0b0c0e', .4)), MATT = two(P.dark('#17181a', .75)), DARK = two(P.dark('#1d1e22', .6)), PAN = P.dark('#201d24', .6), LINE = two(k.mat('#8f939c', { roughness: .8 })), GRAY = two(k.mat('#9ba0a8', { roughness: .8 })), INK = '#eef0f3';
+  const sm = (pts, n) => { const c = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p)), false, 'catmullrom', .5), o = []; for (let i = 0; i <= n; i++) { const p = c.getPoint(i / n); o.push([p.x, p.y, p.z]); } return o; };
+
+  /* base: round front, box with the sockets behind it */
+  const out = (R, xb, zr) => { const o = [], a = Math.asin(xb / R); o.push([-xb, zr]); for (let i = 0; i <= 96; i++) { const t = -(Math.PI - a) + i / 96 * 2 * (Math.PI - a); o.push([Math.sin(t) * R, Math.cos(t) * R]); } o.push([xb, zr]); return o; };
+  const wall = (A, ya, B, yb, m, g, n = 3) => { for (const i of [1, A.length - 1]) grid(1, 1, (v, u) => { const p = A[i - 1 + u], q = B[i - 1 + u]; return [p[0] + (q[0] - p[0]) * v, ya + (yb - ya) * v, p[1] + (q[1] - p[1]) * v]; }, m, g, [Math.sign(A[i][0]), 0, 0]);
+    grid(n, A.length - 3, (v, u, j, i) => { const p = A[i + 1], q = B[i + 1]; return [p[0] + (q[0] - p[0]) * v, ya + (yb - ya) * v, p[1] + (q[1] - p[1]) * v]; }, m, g, [0, 0, 1]); };
+  const base = new T.Group, o1 = out(69.2, 57.4, -70.6), o2 = out(71, 58.6, -71.6), o3 = out(72, 59, -72); wall(o1, -96, o2, -97.8, W, base, 1); wall(o2, -97.8, o3, -123.2, W, base); wall(o3, -123.2, out(71.2, 58, -71.2), -124, W, base, 1);
+  k.face(base, 'top', 0, -96.3 * s, 0).add(pl(o1.map(([x, z]) => [x, -z]), .3, W)); k.face(base, 'bottom', 0, -123.8 * s, 0).add(pl(o1, .2, W));
+  { const B = k.face(base, 'right', 0, 0, -70 * s); B.add(P.holed(P.shape([[-58.9, -123.8], [58.9, -123.8], [58.5, -97.6], [57.4, -96.2], [-57.4, -96.2], [-58.5, -97.6]]), [[[-54, -121.6], [54, -121.6], [54, -100.4], [-54, -100.4]].reverse()], 1.8, W, .1)); }
+  k.part('base', base, { zoom: 13, at: [-69, -108, 18] }); all.add(base);
+  { const g = new T.Group; lathe([[66.6, -124], [65.4, -129.4], [64.6, -130], [50, -130]], BLK, g); k.part('ring', g, { zoom: 11, at: [48, -127, 45] }); all.add(g); }
+
+  /* front window with the light */
+  { const g = new T.Group, R = y => 71 + (y + 97.8) / -25.4 + .25, A = Math.asin(49 / 71.6), top = x => { const e = 49 - Math.abs(x); return -102 - (e < 9 ? 9 - Math.sqrt(81 - (9 - e) ** 2) : 0); }; grid(6, 90, (v, u) => { const a = (u * 2 - 1) * A, x = Math.sin(a) * 71.6, y = -123.3 + (top(x) + 123.3) * v, r = R(y); return [Math.sin(a) * r, y, Math.cos(a) * r]; }, BLK, g, [0, 0, 1]); X.on(g, P.text('BirdDog', 7.6, { color: '#e8eaee', w: 700 }), 0, -115.6, 72); k.part('window', g, { zoom: 8, at: [-36, -112, 61] }); all.add(g);
+    const l = new T.Group; l.add(rb(16.2, 4.4, .3, 2, MATT)); put(l, P.flat(rb(15.2, 3.6, .3, 1.7, P.ink('#cffcf6'))), 0, 0, .2); const q = new T.Group; put(q, l, 0, -107.2, 71.5); k.part('powerled', q, { zoom: 5, at: [0, -107.2, 72] }); all.add(q); }
+
+  /* rear panel, x left to right seen from behind */
+  const B = k.face(all, 'right', 0, 0, -69 * s), part = (n, o, x, y, z = 0, q = {}) => { k.part(n, o, { zoom: 5, ...q }); return put(B, o, x, y, z); }, lb = (t, x, h = 1.9) => put(B, P.text(t, h, { color: INK, w: 600 }), x, -118.8, .1);
+  { const q = rb(107.6, 20.8, .06, .3, PAN); put(B, q, 0, -111, 0); }
+  { const g = new T.Group; g.add(rg(4.7, 3.4, .8, BLK)); g.add(cy(3.4, .1, P.HOLE)); put(g, cy(.9, 1, P.GOLD), 0, 0, .1); part('dc', g, -46, -109.4); }
+  const rj = () => { const g = new T.Group, q = P.rj45(); q.scale.set(.93, 1.08, 1); g.add(q); return g; };
+  part('rs232', rj(), -29.2, -109.4); { const g = new T.Group; g.add(cy(1.3, .15, P.HOLE)); put(g, rg(1.6, 1.3, .1, MATT)); part('pinhole', g, -12, -107.6); } part('usb', P.usbc(), -12, -114.2); part('hdmi', P.hdmi(), 8, -112.4); part('lan', rj(), 28.8, -109.4);
+  lb('DC12V', -46); lb('RS232', -29.2); lb('USB3.0', -12); lb('HDMI', 8); lb('PoE/LAN', 28.8);
+  { const g = new T.Group, q = k.face(g, 'bottom', 0, -121.5 * s, 0); for (const d of [-1, 1]) put(q, P.holed(P.shape([[-12.5, 30], [12.5, 30], [12.5, -4.6], [12, -5], [-12, -5], [-12.5, -4.6]]), [rr(16, 6, 3, 0, 1).reverse()], 1.5, DARK, .15), d * 40.2, -77, -1.5); k.part('tabs', g, { zoom: 6, az: 180, el: 12, at: [40, -121, -79] }); all.add(g); }
+
+  /* underside: seen only in the 3D file, so plain gray */
+  { const U = k.face(all, 'bottom', 0, -130 * s, 0), M = P.dark('#1b1c1f', .75); U.add(cy(64.6, .1, M, { seg: 100 })); const f = new T.Group; put(f, rg(51, 43.6, 1.1, BLK), 0, 0, .1); k.part('feet', f, { zoom: 12, el: -70, az: 0 }); U.add(f);
+    const v = new T.Group; for (let i = 0; i < 24; i++) { if ([4, 8, 16, 20].includes(i)) continue; const a = i / 24 * Math.PI * 2, q = rb(9.6, 1.9, .06, .9, P.HOLE); q.rotation.z = -a; put(v, q, Math.sin(a) * 57.6, Math.cos(a) * 57.6, .12); }
+    const sh = []; for (let i = 0; i <= 40; i++) { const a = -.62 + i / 40 * (Math.PI + 1.24); sh.push([Math.cos(a) * 40.6, Math.sin(a) * 40.6]); } sh.push([-33, -31], [-23, -33], [-22, -31]); for (let i = 0; i <= 24; i++) { const a = Math.PI - i / 24 * Math.PI; sh.push([Math.cos(a) * 22, Math.sin(a) * 22]); } sh.push([22, -31], [23, -33], [33, -31]); put(v, pl(sh, .06, P.HOLE), 0, 0, .1); for (let i = 0; i < 25; i++) { const a = -.72 + i / 24 * (Math.PI + 1.44), q = bx(18, 1.1, .4, DARK), r = 31.4; q.rotation.z = a; put(v, q, Math.cos(a) * r, Math.sin(a) * r, .16); } k.part('vents', v, { zoom: 12, el: -70, az: 0 }); U.add(v);
+    const m = new T.Group; for (const y of [7, -7]) { put(m, rg(3.9, 3.1, .3, P.NI), 0, y, .1); put(m, cy(3.1, .1, P.HOLE), 0, y, .14); } k.part('mount', m, { zoom: 6, el: -70, az: 0 }); U.add(m); const c = new T.Group; for (const [x, y] of [[-50, 29], [50, 29], [-50, -29], [50, -29], [-20, 24], [20, 24]]) { put(c, cy(3.9, .1, P.HOLE), x, y, .1); put(c, P.cross(2.3), x, y, .1); } U.add(c); put(U, rb(32.6, 17.6, .1, .6, P.dark('#222327', .6)), 0, -26.8, .1); X.plain(U, [M]); X.tag(U, 0, -26.8, .3, 3.6); }
+
+  /* turning part: a round disc with one arm on the display side */
+  const yoke = new T.Group; all.add(yoke); const R = y => lerp([[-94.5, 68.9], [-84.4, 68], [-68.6, 67.5], [-20, 65.1], [15, 63.2], [28, 62.5]], y), arms = new T.Group, N = 90, on = (x, y) => [x, y, Math.sqrt(Math.max(0, R(y) ** 2 - x * x))];
+  const I = sm([[41, 27.8, 0], [41, 27, 8], [40.9, 15, 27.7], [40.6, -4, 34.7], [40.2, -20, 35.7], [39.4, -62, 38.4], [38.2, -68.2, 40.4], [35.4, -71.5, 45], [29.4, -73.5, 51], [18, -73.5, 56], [9, -73.5, 58.1], [0, -73.5, 58.8]], N).map(p => [p[0], Math.max(-73.5, p[1]), p[2]]);
+  const M = sm([[60.6, 28, 0], [60.2, 27.2, 8], [55.5, 15, 28.1], [54, -4, 35], [52.9, -20, 36.6], [53.2, -62, 39.2], [51.8, -73, 42.4], [46.2, -80, 48.8], [35, -83.6, 57.6], [20, -84, 64.4], [9, -84, 66.9], [0, -84, 67.6]], N);
+  const Q = sm([[R(27), 27, 0], on(61.9, 26), on(57.5, 14.2), on(55.6, -5), on(54.6, -20), on(55, -62), on(53.4, -74), on(47.4, -81.4), on(35.6, -84.4), on(20, -84.5), on(9, -84.5), on(0, -84.5)], N);
+  for (const f of [-1, 1]) { const mid = (a, b) => (v, u, j, i) => { const p = a[i], q = b[i]; return [p[0] + (q[0] - p[0]) * v, p[1] + (q[1] - p[1]) * v, f * (p[2] + (q[2] - p[2]) * v)]; };
+    grid(6, N, mid(I, M), W, arms, [0, 0, f]); grid(2, N, mid(M, Q), W, arms, [1, 0, f]); grid(40, N, (v, u, j, i) => { const [x, y0, z] = Q[i], a = Math.atan2(x, z), y = y0 + (-94.5 - y0) * v, r = R(y); return [Math.sin(a) * r, y, f * Math.cos(a) * r]; }, W, arms, [1, 0, f]); grid(6, N, (v, u, j, i) => [I[i][0], I[i][1], f * I[i][2] * (1 - v)], W, arms, [-1, 0, 0]);
+    grid(1, 60, (v, u) => { const y = -94.4 + 87.4 * u, z = lerp([[-94.4, 39.2], [-7, 34.9]], y) + (v - .5) * .35, r = R(y) + .06; return [Math.sqrt(r * r - z * z), y, f * z]; }, LINE, arms, [1, 0, 0]); }
+  /* the other half of the disc */
+  { const pr = [[68.9, -94.5], [68, -84.4], [58.8, -73.5]]; for (let i = 1; i < 3; i++) grid(1, 80, (v, u) => { const a = Math.PI + u * Math.PI, [r, y] = pr[i - 1 + v]; return [Math.sin(a) * r, y, Math.cos(a) * r]; }, W, arms, [-1, 0, 0]); grid(1, 80, (v, u) => { const a = Math.PI + u * Math.PI, r = 58.8 * v; return [Math.sin(a) * r, -73.5, Math.cos(a) * r]; }, W, arms, [0, 1, 0]); lathe([[66, -94.2], [66, -96.2]], GRAY, arms); lathe([[68.9, -94.5], [66, -94.5]], GRAY, arms); }
+  k.part('arms', arms, { zoom: 14, at: [48, -50, 38] }); yoke.add(arms);
+
+  /* e-ink display on the arm */
+  { const c = document.createElement('canvas'); c.width = 330; c.height = 750; const x = c.getContext('2d'); x.fillStyle = '#d9dbdf'; x.fillRect(0, 0, 330, 750); x.fillStyle = '#131416'; x.textAlign = 'center'; const t = (v, y, h, w = 500) => { x.font = `${w} ${h}px Barlow,sans-serif`; x.fillText(v, 165, y); };
+    t('BirdDog', 180, 62, 700); x.lineWidth = 4; x.strokeRect(65, 250, 200, 200); t('(QR code)', 362, 38); t('BirdDog MAX', 540, 34, 700); t('192.168.100.101', 586, 34); t('1080p30', 620, 34); t('birddog-n4m3', 654, 34);
+    const tx = new T.CanvasTexture(c); tx.anisotropy = 8; tx.encoding = T.sRGBEncoding; const g = new T.Group, h = new T.Group; h.position.set(66.3 * s, -37.3 * s, 0); h.rotation.z = 3.2 * Math.PI / 180; g.add(h); const q = k.face(h, 'rear', 0, 0, 0); put(q, rb(43.4, 84.6, 4.6, 1.8, W, .5), 0, 0, -4); put(q, rb(41.4, 82.6, .1, 1.4, LINE), 0, 0, .58); put(q, rb(41, 82.2, .14, 1.4, W), 0, 0, .58); put(q, rb(30, 67, .1, 2, LINE), 0, 2.5, .7); const m = k.mesh(new T.PlaneGeometry(29 * s, 66 * s), new T.MeshBasicMaterial({ map: tx })); P.flat(m); put(q, m, 0, 2.5, .86); k.part('eink', g, { zoom: 7, az: 90, el: 2 }); yoke.add(g); }
+
+  /* head: a box with round corners, tilts on the lens axis */
+  const head = new T.Group; yoke.add(head); const sq = (h, r, n = 14) => rr(h * 2, h * 2, r, 0, 0, n), loft = (L, m, g) => { for (let i = 1; i < L.length; i++) { const A = sq(L[i - 1][0], L[i - 1][1]), C = sq(L[i][0], L[i][1]); grid(1, A.length, (v, u, j, n) => { const p = v ? C[n % C.length] : A[n % A.length]; return [p[0], p[1], v ? L[i][2] : L[i - 1][2]]; }, m, g); } };
+  { const g = new T.Group; loft([[37.5, 22.8, 55.8], [37.5, 22.8, -57.6]], W, g); loft([[37.5, 22.8, -57.6], [34.3, 20, -61]], W, g); k.face(g, 'right', 0, 0, -60.8 * s).add(pl(sq(34.3, 20), .2, W)); loft([[29.6, 15.4, -61], [29.5, 15.3, -65.5], [28.9, 15, -66]], W, g); const b = k.face(g, 'right', 0, 0, -65.8 * s); b.add(pl(sq(28.9, 15), .2, W)); for (const x of [-21, 21]) for (const y of [16, 0, -16]) put(b, rb(1.6, 9.6, .1, .8, P.dark('#3a3c42', .8)), x, y, .2); put(b, P.text('BirdDog', 6.4, { color: '#aeb2ba', w: 700 }), 0, 0, .25);
+    for (const d of [-1, 1]) put(g, bx(.1, .35, 113, LINE), d * 37.5, 0, -1); for (const x of [-18, -6, 6, 18]) for (const z of [-37.5, -42, -46.5, -51]) { const q = k.face(g, 'bottom', 0, -37.45 * s, 0); put(q, rb(9.6, 1.6, .1, .8, P.dark('#3a3c42', .8)), Math.sign(x) * Math.min(Math.abs(x), 17.4), z, 0); }
+    k.part('head', g, { zoom: 13, at: [-10, 37, 0] }); head.add(g); const q = k.face(yoke, 'rear', 36.6 * s, 0, 0); put(q, cy(27.4, 2.1, W, { seg: 80 }), 0, 0, 0); put(q, cy(20, 2.4, MATT, { seg: 80 }), 0, 0, 2.1); }
+  { const g = new T.Group, m = two(k.mat('#dfe3e8', { roughness: .35, metalness: 0 })); loft([[37.5, 22.8, 56.2], [37.3, 22.6, 59.6], [35.4, 21, 61.5], [34.5, 20.3, 61.5]], m, g); loft([[37.45, 22.8, 55.8], [37.45, 22.8, 56.2]], LINE, g); k.part('halo', g, { zoom: 9, at: [-30, 34, 59] }); head.add(g); }
+  { const g = new T.Group; put(g, P.holed(P.shape(sq(34.4, 20.2)), [Array.from({ length: 96 }, (_, i) => [Math.cos(i / 48 * Math.PI) * 29, Math.sin(i / 48 * Math.PI) * 29]).reverse()], 1.2, MATT, .3), 0, 0, 61.9); const st = [[29, 63.3], [28.4, 61], [26.4, 54], [24, 54], [22, 47], [22, 42]]; for (let i = 1; i < st.length; i++) round([st[i - 1], st[i]], i % 2 ? BLK : MATT, g); put(g, cy(22, .2, P.HOLE), 0, 0, 40); for (const [r, z] of [[19, 46], [14, 44], [9.6, 42.6]]) put(g, rg(r, r - 1.4, 1, MATT), 0, 0, z); X.glass('#1a1230', 9.4, 44, .9, g); X.glass('#121826', 28.3, 61.6, .4, g); k.part('lens', g, { zoom: 8 }); head.add(g); }
+
+  k.screens.push(S => { const c = S.ptz; yoke.rotation.y = -(c ? c.pan : 0) * Math.PI / 180; head.rotation.x = -(c ? c.tilt : 0) * Math.PI / 180; });
+  P.backlight(root); P.finish(root);
+}

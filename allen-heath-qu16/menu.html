@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qu touchscreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="screens.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(QUSCR, { start: 'home', w: 511, h: 304 }), page: p => 'https://www.adorama.com/col/productManuals/AHQUPAC32.pdf#page=' + p, libPage: 35,
+  groups: { home: 'Home', proc: 'Processing', route: 'Routing', chan: 'Channel and Qu-Control (Qu-Pac)', fx: 'FX', scenes: 'Scenes', setup: 'Setup' },
+  keys: [['peq', 'Processing', 'proc'], ['rmix', 'Routing', 'route'], ['home', 'Home', 'home'], ['fxsmr', 'FX', 'fx'], ['scenes', 'Scenes', 'scenes'], ['pafl', 'Setup', 'setup'], ['chan', 'Channel (Qu-Pac)', 'chan'], ['fn', 'Fn'], ['turn-1', 'Screen knob: left'], ['turn1', 'Screen knob: right']],
+  lib: {}, slots: {}, bar: QUSCR.$bar
+});
+</script></body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#s{position:relative;aspect-ratio:1920/1200;background:#000;border-radius:8px;overflow:hidden;border:6px solid #0c0d0e}
+#s canvas{width:100%;height:100%;display:block}#hot button{position:absolute;background:none;border:0;border-radius:4px;padding:0}#hot button:hover{background:#ffffff26}#hot button.on{box-shadow:inset 0 0 0 3px #86d3d1}
+#no{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12px;background:#000;color:#dfe6e6}
+#cn{position:relative;font-family:Roboto,Arial,sans-serif;background:#26282b;width:348px;max-width:100%;height:480px;margin:auto;border:1px solid #4a4e52;padding:14px;color:#fff;font-size:15px}
+#cn h3{font-size:16px;font-weight:700;text-align:center;margin:3px 0 13px}#cn .bk{position:absolute;left:6px;top:4px;width:44px;height:40px;border:0;background:none;font-size:24px}
+.sg{display:flex;background:#3c3f43;border-radius:4px;overflow:hidden}.sg button{flex:1;border:0;background:none;min-height:36px;padding:3px}.sg [aria-pressed=true]{background:#f1f1f3;color:#111}
+#cn .pc{display:block;margin:56px auto 14px}#cn .st{text-align:center;margin:0 0 18px}#cn .ab{width:248px;margin:auto;font-size:13px}#cn .go{position:absolute;left:14px;right:14px;bottom:20px;min-height:46px;border:0;border-radius:4px;background:#f1f1f3;color:#111;font-weight:700}
+#cn .ds button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid #45494d;background:none;padding:4px 6px}
+.b{display:flex;flex-wrap:wrap;gap:8px}.b button,.l button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600}.b button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 20px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:14px 0 8px}#p h2{font-size:22px;margin:16px 0 2px}#p p{margin:6px 0;max-width:75ch}#p small{color:#b9c5c5;font-size:14px}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0}.l button{text-align:left}#p ul{margin:8px 0;padding-left:20px;max-width:75ch}#p label{display:block;margin:10px 0}#p input{width:min(320px,100%);height:44px;accent-color:#86d3d1;display:block}[hidden]{display:none!important}
+</style></head><body><div id="w">
+<div id="s"><canvas width="1920" height="1200" role="img" aria-label="Screen of the monitor"></canvas><div id="hot"></div><div id="no" hidden></div></div><div id="cn" hidden></div>
+<h2>Go to</h2><div class="b" id="go"></div><div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),T=MENUS.tabs,all=T.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x])),pick={};
+const st={tab:0,item:null,m:'c',cam:'D',vol:.39,rec:false,meter:true,lidar:true,gyro:true,gy:true,safe:true,guide:true,zeb:90,tool:null,off:false,ab:'A',link:false};
+$('#go').innerHTML=T.map((t,i)=>`<button data-t="${i}">${esc(t.n)}</button>`).join('');
+const scr=()=>by[st.item]?.scr||T[st.tab].scr;
+const enter=i=>{st.tab=i;const s=scr();if(s=='c'||s=='b'||s=='mir')st.m=s;st.tool=i==1?{'t-zeb':'zeb','t-wf':'wf','t-fc':'fc'}[st.item]||null:null;st.off=false};
+const tab=i=>{st.item=null;st.link=false;enter(i)};
+const item=id=>{const x=by[id];if(!x)return;const own=x.ti<4&&!(id[0]=='s'&&HB_UI.hot[st.m].some(h=>h[0]==id)&&x.ti!=1);st.item=id;st.link=false;if(own||x.ti>3)enter(x.ti);else if(st.tab==1){st.tab=0;st.tool=null}if(id=='s-gyro'&&!pick[id])st.gyro=true};
+function act(a){
+ if(a=='s-menu'&&st.item=='s-menu'){tab(5);return}
+ if(a=='s-exp'&&st.item=='s-exp'){tab(1);return}
+ if(a=='s-af'&&st.item=='s-af'){tab(6);return}
+ if(by[a])item(a)}
+const pre={'s-gyro':'gyro','s-safe':'safe','s-fg':'guide','s-met':'meter','s-lid':'lidar'};
+function choose(v){const id=st.item;pick[id]=v;if(pre[id])st[pre[id]]=v=='On';if(id=='s-lid'&&v=='On'){st.gyro=false;pick['s-gyro']='Off';st.meter=true}if(id=='b-cam')st.cam=v;if(id=='s-rec')st.rec=v=='Start';if(id=='m-gyro')st.gy=v=='Enable',st.gyro=st.gy&&st.gyro}
+const face=()=>({m:st.m,cam:st.cam,vol:st.vol,rec:st.rec,meter:st.meter,lidar:st.lidar,gyro:st.gyro,gy:st.gy,safe:st.safe,guide:st.guide,off:st.off,zeb:st.tool=='zeb'?st.zeb:null,wf:st.tool=='wf',fc:st.tool=='fc'});
+const conn=()=>{const b=scr()=='conb';return `<button class="bk" data-c="back" aria-label="Back">‹</button><h3>Connection Settings</h3><div class="sg"><button data-c="ctrl" aria-pressed="${!b}">Control Mode</button><button data-c="bc" aria-pressed="${b}">Broadcast Mode</button></div>`+(b?`<p class="st" style="margin-top:60px">Searching...</p><div class="ds">${['A-1000','B-1001','C-1002'].map(d=>`<button data-c="${d}">${d}</button>`).join('')}</div>`
+ :`<svg class="pc" width="246" height="86" viewBox="0 0 246 86"><g fill="#1a1b1d" stroke="#6d7175" stroke-width="2.5"><rect x="2" y="26" width="82" height="54" rx="3"/></g><g fill="#15161a"><rect x="19" y="8" width="7" height="17" rx="3"/><rect x="31" y="8" width="7" height="17" rx="3"/><rect x="43" y="8" width="7" height="17" rx="3"/><rect x="55" y="8" width="7" height="17" rx="3"/></g><g stroke="#8b8f93" stroke-width="2.5" fill="none"><path d="M92 53h10m6 0h8M150 53h-9m-6 0h-8"/>${st.link?'':'<path d="m114 44 17 17m0-17-17 17"/>'}</g><g fill="#55585c"><rect x="182" y="24" width="44" height="60" rx="4"/><rect x="190" y="4" width="8" height="19" rx="4"/><rect x="211" y="4" width="8" height="19" rx="4"/><rect x="165" y="32" width="17" height="7" rx="3.5"/><rect x="226" y="32" width="18" height="7" rx="3.5"/></g></svg><p class="st">${st.link?'':'<b style="display:inline-block;width:19px;height:19px;line-height:19px;border-radius:50%;background:#f1f1f3;color:#111;margin-right:9px">!</b>Disconnected'}</p><div class="sg ab"><button data-c="A" aria-pressed="${st.ab=='A'}">Control Monitor A</button><button data-c="B" aria-pressed="${st.ab=='B'}">Control Monitor B</button></div><button class="go" data-c="link">Link to Control Monitor ${st.ab}</button>`)};
+function ui(){const x=by[st.item],t=T[st.tab],s=scr(),con=s=='con'||s=='conb',f=face();
+ $('#s').hidden=con;$('#cn').hidden=!con;if(con)$('#cn').innerHTML=conn();else HB_UI.draw($('canvas').getContext('2d'),1920,1200,f);
+ $('#no').hidden=s!='other';$('#no').textContent=(x?x.n+': the':'The')+' manual has no picture of this page.';
+ $('#hot').innerHTML=con||s=='other'||f.off||st.tool?'':HB_UI.hot[st.m].filter(h=>!(h[0]=='s-lid'&&(!st.meter||!st.lidar||(st.m=='c'&&st.gyro))||h[0]=='s-met'&&!st.meter||h[0]=='s-gyro'&&!st.gy)).map(([i,l,tp,w,h])=>`<button data-a="${i}" class="${st.item==i?'on':''}" aria-label="${esc(by[i].n)}" title="${esc(by[i].n)}" style="left:${l/19.2}%;top:${tp/12}%;width:${w/19.2}%;height:${h/12}%"></button>`).join('');
+ for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t==st.tab);
+ let h='';if(x){h=`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. ${x.id=='g-3'?'Release notes of April 2024':'Manual page '+[].concat(x.p).join(', ')}.</small><p>${esc(x.what)}</p>${x.opts?`<ul>${x.opts.split('. ').map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}`;
+  if(x.v)h+=`<div class="b" role="group" aria-label="${esc(x.n)}">${x.v.map(v=>`<button data-v="${esc(v)}" aria-pressed="${pick[x.id]==v||(x.id=='b-cam'&&st.cam==v)}">${esc(v)}</button>`).join('')}</div>${x.exp&&x.exp[pick[x.id]]?`<p>${esc(x.exp[pick[x.id]])}</p>`:''}`;
+  if(x.id=='s-vol')h+=`<label>Volume<input type="range" id="r" min="0" max="100" value="${Math.round(st.vol*100)}"></label>`;
+  if(x.slider)h+=`<label>Level for practice<input type="range" id="r" min="0" max="100" step="5" value="${st.zeb}"><small id="rv">Stripes from ${st.zeb}%. The manual does not say which level is set at first.</small></label>`;
+  if(x.id=='s-menu')h+='<div class="b"><button data-t="4">Open Connection Settings</button><button data-t="5">Open the other settings</button></div>';if(x.id=='s-af')h+='<div class="b"><button data-t="6">Open the LiDAR settings</button></div>';if(x.id=='s-exp')h+='<div class="b"><button data-t="1">Open the picture tools</button></div>';
+  if(x.id=='c-ctrl'&&st.link)h+=`<p><b>The monitor now waits for the transmitter.</b> When the link is there, the monitor shows that it is connected and the light on the transmitter stays green.</p>`;
+  if(x.id=='g-1')h+=`<div class="b"><button data-g="off">${st.off?'Screen on':'Screen off'}</button></div>`}
+ else h=`<h2>${esc(t.n)}</h2><p>${esc(t.what)}</p>`;
+ h+=`<div class="l">${t.items.filter(q=>q.id!=st.item).map(q=>`<button data-a="${q.id}">${esc(q.n)}</button>`).join('')}</div>`;$('#p').innerHTML=h;send()}
+const send=()=>parent.postMessage({sim:{h:$('#w').offsetHeight,state:face()}},'*');
+document.addEventListener('input',e=>{if(e.target.id!='r')return;const v=+e.target.value;if(st.item=='s-vol')st.vol=v/100;else{st.zeb=v;$('#rv').textContent=`Stripes from ${v}%. The manual does not say which level is set at first.`}HB_UI.draw($('canvas').getContext('2d'),1920,1200,face());send()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.c){const c=d.c;if(c=='back')tab(5);else if(c=='ctrl')item('c-ctrl');else if(c=='bc')item('c-bc');else if(c=='A'||c=='B'){st.ab=c;st.link=false;st.item='c-ctrl'}else if(c=='link'){st.item='c-ctrl';st.link=true}else{st.cam=c[0];st.m='b';st.tab=2;st.item='b-cam';delete pick['b-cam']}}
+ else if(d.g)st.off=!st.off;else if(d.v)choose(d.v);else if(d.t)tab(+d.t);else act(d.a);ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;act(g.go||g.act);ui()});
+new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(()=>Promise.all([400,500,700].map(w=>document.fonts.load(w+' 30px Roboto')))).then(ui,ui);ui();
+</script></body></html>

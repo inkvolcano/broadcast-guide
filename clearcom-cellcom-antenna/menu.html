@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CellCom antenna and splitter lights</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 8px}
+#fp{background:#2b323b;color:#e8ebee;border-radius:6px;padding:14px;display:flex;flex-wrap:wrap;gap:12px 20px;font-weight:600;font-size:15px}#fp span{display:flex;gap:8px;align-items:center}
+i{width:16px;height:16px;border-radius:50%;background:#5a5e58;flex:none}i.y{background:#ffc21a;box-shadow:0 0 8px #ffc21a}i.g{background:#22c948;box-shadow:0 0 8px #22c948}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}legend{padding:0}
+button{font:500 16px/1.25 Barlow,system-ui,sans-serif;min-height:46px;color:inherit;background:none;border:2px solid var(--mut);border-radius:4px;padding:8px 12px;text-align:left;cursor:pointer}button[aria-pressed=true]{background:var(--soft);border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid #d8252f;outline-offset:2px}#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:88px}small{color:var(--mut);font-size:14px}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<div id="fp" role="img"></div><fieldset id="b"></fieldset><div id="say" aria-live="polite"></div><small id="src"></small></div>
+<script>
+const TA=location.hash!='#sp',$=s=>document.querySelector(s);
+/* what is connected */
+const s={cable:0,far:0,psu:0,matrix:0,a:[0,0,0,0,0]};
+const B=TA?[['cable','Cable from the base station or splitter'],['far','That cable is longer than 300 m'],['psu','Own power supply on DC IN']]:[['psu','Power supply on DC IN'],['matrix','Cable from the base station on MATRIX'],...[1,2,3,4,5].map(i=>['a'+i,'Antenna on connector '+i])];
+const get=k=>k[0]=='a'?s.a[k[1]-1]:s[k],flip=k=>{if(k[0]=='a')s.a[k[1]-1]^=1;else s[k]^=1};
+$('#b').innerHTML='<legend><h2>What is connected?</h2></legend>'+B.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+function draw(){const ta={pwr:s.psu||s.cable&&!s.far?1:0},sp={pwr:s.psu};ta.data=ta.pwr&&s.cable;sp.base=s.psu&&s.matrix;sp.a=s.a.map(x=>x&&sp.base);
+ const L=(c,x,n)=>`<span><i class="${x?c:''}"></i>${n}</span>`;$('#fp').innerHTML=TA?L('y',ta.data,'Data (yellow)')+L('g',ta.pwr,'Power (green)'):L('g',s.psu,'Power (green, rear)')+L('y',sp.base,'MATRIX (yellow)')+sp.a.map((x,i)=>L('y',x,'Port '+(i+1))).join('');
+ $('#fp').setAttribute('aria-label','Lights: '+[...document.querySelectorAll('#fp span')].map(e=>e.textContent+(e.querySelector('i').className?' on':' off')).join(', '));
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',!!get(b.dataset.k)));
+ $('#say').textContent=TA?(!ta.pwr?(s.cable?'The cable is too long to power the antenna. Beyond 300 m it needs its own power supply.':'No power. Connect the cable from the base station or splitter, or the power supply.'):!s.cable?'The antenna has power but no link. Check the cable at both ends.':'Both lights are on: the antenna works and gives coverage for up to five beltpacks.'):
+  !s.psu?'The splitter always needs its own power supply. The base station does not power it.':!s.matrix?'The splitter has power but receives nothing. Connect MATRIX to a transceiver port of the base station.':!s.a.some(x=>x)?'The splitter receives data from the base station. Now connect up to five antennas.':'The antennas with a yellow light have a link to the base station.';
+ $('#src').textContent=TA?'Manual pages 66, 68, 136 and 137.':'Manual pages 67, 68, 139 to 142.';
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:TA?{ta}:{sp}}},'*')}
+const set=o=>{Object.assign(s,{cable:0,far:0,psu:0,matrix:0,a:[0,0,0,0,0]},o);draw()};
+const G={ready:()=>set(TA?{cable:1}:{psu:1,matrix:1,a:[1,1,1,1,1]}),nolink:()=>set({psu:1}),far:()=>set({cable:1,far:1}),farpsu:()=>set({cable:1,far:1,psu:1}),off:()=>set({})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){flip(b.dataset.k);if(b.dataset.k=='far'&&s.far)s.cable=1;if(b.dataset.k=='cable'&&!s.cable)s.far=0;draw()}});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;const f=G[g.act||g.go];if(f)f()});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

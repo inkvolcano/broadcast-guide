@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Kula Installation Manual", "https://www.easymanua.ls/grass-valley/kula/manual", "13-06503-020, Issue 5 Rev 1, 29 October 2020"]], "items": [
+{"id": "f1", "n": "The fans of the mainframe have stopped", "u": ["Maker's page on this", "https://www.easymanua.ls/grass-valley/kula/manual?p=44"], "do": [["", "Switch the system off at once, or it can be damaged for good. Contact Grass Valley."]], "k": "overheating cooling"},
+{"id": "f2", "n": "The green light of a power supply is off", "u": ["Maker's page on this", "https://www.easymanua.ls/grass-valley/kula/manual?p=51"], "do": [["This supply does not work, or gets no mains power", "Check the power cable. One supply is enough to run the mainframe."]], "k": "psu led dead"}]});

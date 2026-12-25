@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["F-10H Operation Manual, only for the THROUGHOUT line", "https://drive.google.com/file/d/1yUaM5n0ob3Ec56sZJds59Mm0I5h_HBEd/view", ""]], "items": [
+{"id": "f1", "n": "The firmware upgrade does not start", "p": [34], "do": [["The USB stick makes bad contact, or the file is in the wrong place", "An error shows at the bottom left. Check the stick and the place of the file and try again."]], "k": "update error"}]});

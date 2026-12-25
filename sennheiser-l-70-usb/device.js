@@ -1,0 +1,20 @@
+Guide({title:'Sennheiser L 70 USB',maker:'Sennheiser',intro:'A small USB charger for two BA 70 batteries of the Evolution Wireless Digital transmitters. With an adapter it also takes the BA 62. Turn it around and tap any part to see what it does.',example:'light',
+ manual:{url:EWM.url,...EWM.man},sources:[{n:'L 70 USB instruction manual (sheet, February 2025)',url:'https://assets.sennheiser.com/download/assets/L_70_USB_Instruction_Manual_02_2025.pdf/6ba2e02ae7b711f0a8807aeaa9c3764a'},{n:'Digital 6000 manual v5.4, page 31: L 70 USB with the adapter for the BA 62',url:D6MAN.url},EWM.v7],
+ views:{front:{n:'Front',az:-28,el:32},straight:{n:'Front, straight on',az:0,el:4},top:{n:'Top',az:0,el:80},side:{n:'Side with USB',az:90,el:4},rear:{n:'Back',az:150,el:25}},dist:17,floor:-1.35,center:[0,0,0],
+ groups:[{id:'ch',n:'Charging',zoom:8},{id:'pw',n:'Power',zoom:8}],
+ controls:[
+  {id:'slot1',n:'Charging slot 1',g:'ch',what:'Charges one BA 70 battery.',use:'Slide the battery fully into the slot, with its contacts to the back.',spec:[['Charging time','At most 3.5 hours with the NT 5-20 UCW power supply'],['Charging current','At most 860 mA for each battery'],['BA 62','Fits with the L 70 Adapter BA 62, article number 509263'],['Temperature','0 to 55 °C']],p:[486,564],k:'battery accu batterij laden bay'},
+  {id:'slot2',n:'Charging slot 2',g:'ch',what:'Charges one BA 70 battery. It works the same as slot 1.',use:'Slide the battery fully into the slot, with its contacts to the back.',p:[486,564],k:'battery accu batterij laden bay'},
+  {id:'leds',n:'Charging lights',g:'ch',what:'Each slot has a light that shows how full the battery is.',pos:[['Green, lit','100 %'],['Green, flashing','More than 60 %'],['Yellow, flashing','More than 20 %'],['Red, flashing','More than 0 %'],['Red, lit','Error']],p:[486,487],k:'led licht kleur status',go:'l2'},
+  {id:'latch1',n:'Tab of slot 1',g:'ch',what:'A ribbed tab at the front of the slot. The manual shows it but does not describe it.',p:[486],k:'release catch lipje'},
+  {id:'latch2',n:'Tab of slot 2',g:'ch',what:'A ribbed tab at the front of the slot. The manual shows it but does not describe it.',p:[486],k:'release catch lipje'},
+  {id:'usb',n:'USB-C socket',g:'pw',what:'Powers the charger.',use:'Use only the NT 5-20 UCW power supply from Sennheiser.',spec:[['Voltage','5 V'],['Current','At most 2 A']],p:[485,564],k:'power supply adapter stroom voeding'}],
+ menus:CHMENU(L70),
+ tasks:[
+  {n:'Charge a battery',say:'opladen, laden, accu, ba 70',steps:['Connect the power supply to the USB-C socket and the wall socket.','Slide the battery fully into a slot.','Look at the light. Steady green means full.'],c:['usb','slot1','leds'],go:'l1',p:[485,486,487]},
+  {n:'See how full the battery is',say:'light, percentage, hoe vol, led',steps:['Flashing red: more than 0 %.','Flashing yellow: more than 20 %.','Flashing green: more than 60 %.','Steady green: 100 %.'],c:['leds'],go:'l2',p:[487]},
+  {n:'Charge a BA 62 battery',say:'sk 6212, adapter',steps:['Use the L 70 Adapter BA 62, one for each battery. It is sold separately.','Put the battery with its adapter in the slot.'],c:['slot1'],p:[564]},
+  {n:'Clean the charger',say:'dust, contacts dirty, schoonmaken',steps:['Take out the batteries and disconnect the power.','Wipe it with a dry cloth and brush the dust out of the slots.','Clean the contacts with a cotton swab.'],c:['slot1','slot2'],p:[528]}],
+ gaps:['The manual shows a ribbed tab in front of each slot, and a small dark part on the back in the side picture, but it explains neither.','The manual does not say what to do when the light shows an error.','The maker logo is left out on purpose.'],
+ unsure:['All inside sizes and the places of the parts. Sennheiser only gives the outside size and no size drawing, so the rest is measured in pictures.','The underside, which no picture shows.'],
+ modelNote:'The outside is 100 x 35 x 70 mm, as in the specifications. The shape follows the photo and the pictures in the manual.',build:buildL70})

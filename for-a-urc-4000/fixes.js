@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["URC-4000 operation manual (PDF)", "https://www.for-a.com/download_file.php?id=26614&product_id=28095", "2nd edition, revision 2, November 2016"]], "items": [
+{"id": "f1", "n": "The URC-4000 cannot be operated", "p": [54], "do": [["It is off", "Turn it on."], ["The cable to the computer is loose or wrong", "Connect it as shown for the rear panel, and use a cable shorter than 100 m."], ["Still not working", "Turn the unit off and on again. If that does not help, contact your dealer."]], "k": "no control"},
+{"id": "f2", "n": "The GENLOCK STATUS light stays off", "p": [54], "do": [["The genlock signal does not arrive", "Check the connection to GENLOCK IN."]], "k": "sync reference led"},
+{"id": "f3", "n": "A POWER1 or POWER2 light is red", "p": [54], "do": [["The power cord is loose", "Connect it well."], ["The power supply has a fault", "Contact your dealer."]], "k": "led no power"},
+{"id": "f4", "n": "The FAN ALARM light is red", "p": [54], "do": [["Something blocks a fan", "Remove it. If the light stays red, contact your dealer."]], "k": "led temperature"},
+{"id": "f5", "n": "Text and buttons on the computer are cut off", "p": [54], "do": [["The text size of the computer is larger than 100%", "Set it to 100%."]], "k": "display missing"},
+{"id": "f6", "n": "You forgot the IP address", "p": [54], "do": [["", "Open the top panel and set pin 3 of switch DS2 to ON. The unit then starts with 192.168.0.10. Change the address in the Network settings and set the pin back to OFF."]], "k": "network lost"}]});

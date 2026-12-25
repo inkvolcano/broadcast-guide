@@ -1,0 +1,51 @@
+// Guide text of the SLX-D and SLX-D+ transmitters: bodypack 1, handheld 2, plug-on 3.
+function TX_GUIDE(){
+const S=TX_SET,url=`https://pubs.shure.com/view/guide/${SP?'SLXD4PLUS':'SLXD'}/en-US.pdf`,ov=pg(9,19),dr=pg([8,9],TP?[19,20,21]:[19,20]),spec=TB?pg(36,[46,47]):TH?pg(37,[47,48]):pg([37,38],[48,49]),link=pg(19,31),mn=['Press menu until you see the setting.'],K=['menu','enter'];
+const step=(n,v)=>[`Press menu until you see ${n}.`,`Press enter. Press menu until you see ${v}, then press enter to save.`];
+const controls=[
+{id:'lcd',n:'Display',g:'main',what:'Shows the name, frequency and battery, and the settings.',use:'On the home screen, enter changes what it shows. Any button wakes it up.',pos:SP?[['Double arrow','Linked with the receiver'],['Lock','The controls are locked']]:[['Lock','The controls are locked']],p:pg([9,19,23],[19,21,22]),k:'screen OLED'},
+{id:'irp',n:'Infrared window',g:TP?'end':'main',what:'Links the transmitter with a receiver.',use:'Hold it in line with the window of the receiver, then press Sync on the receiver.',p:pg([9,19],[19,31]),try:[['Sync','sync']],k:'pair IR koppelen'},
+{id:'menu',n:'Menu button',label:'menu',g:'btn',what:'Goes to the next setting. When you change a setting, it goes to the next value.',use:'On a locked transmitter, press enter, then menu to unlock.',p:pg([9,23],[19,21,22]),try:[['Press','menu']],k:'next unlock'},
+{id:'enter',n:'Enter button',label:'enter',g:'btn',what:'Opens a setting to change it, and saves it.',use:'On the home screen it changes what you see.',p:pg([9,23],[19,21,22]),try:[['Press','enter']],k:'save select'},
+{id:'sw',n:'Power switch',label:TP?'—  O':'O  —',g:TB?'top':TP?'end':'main',what:'Switches the transmitter on or off.',p:ov,try:[['Switch','power']],go:'locks',k:'aan uit'},
+{id:'led',n:'Power light',label:TP?'power':'',g:TB?'top':'main',what:'Shows the state of the transmitter.',pos:[['Green','On'],['Red','Low battery']],p:ov,k:'LED'},
+...(TB?[
+{id:'jack',n:'Audio input',g:'top',what:'Connect the microphone or instrument here.',spec:[['Connector','TA4M (4-pin mini)'],['Most it can take','8.2 dBV']],p:[ov,pg(36,46)],k:'lavalier headset guitar microfoon'},
+{id:'ant',n:'Antenna',g:'top',what:'Sends the radio signal.',spec:[['Power','1 or 10 mW, depends on the region']],p:[ov,pg(36,47)],go:'power',k:'range bereik'},
+{id:'clip',n:'Belt clip',g:'back',what:'Clip the transmitter to a belt.',spec:[['Size','98 x 68 x 25.5 mm'],['Weight','89 g']],p:pg([8,36],[20,46]),k:'riem'},
+{id:'latch',n:'Battery door latch',g:'bat',off:[],what:'Push the tab up to open the battery door.',p:pg(17,23)},
+{id:'door',n:'Battery door',g:'bat',off:[],what:'Closes over the batteries.',p:pg([9,17],[19,23])}]:[]),
+...(TH?[
+{id:'cart',n:'Microphone head',g:'main',what:'The microphone itself. You can swap it for other Shure heads. The model shows the SM58.',p:ov,k:'capsule cartridge SM58 Beta'},
+{id:'handle',n:'Battery cover',g:'bat',what:'Take it off to reach the batteries.',spec:[['Size without the microphone head','176 mm long, 37.1 mm thick'],['Weight',pg('144 g','147 g')]],p:[ov,pg(18,24),pg(37,47)],k:'greep handle grip'},
+{id:'door',n:'Battery door',g:'bat',what:'Lift it to open the battery space.',p:pg(18,24)}]:[]),
+...(TP?[
+{id:'mled',n:'Microphone light',label:'mic',g:'main',what:'Shows that sound comes in from the microphone.',use:'It works without a receiver too.',p:ov,k:'audio LED'},
+{id:'xlr',n:'XLR connector',g:'end',what:'Plug it into a wired microphone, a cable or a boom pole.',spec:[['Phantom power','+12 V (15 mA) or +48 V (7 mA), or off'],['Most it can take','20.5 dBV at -12 dB, 8.5 dBV at Off, -3.5 dBV at +12 dB']],p:[ov,pg(38,48)],go:'phan',k:'microphone 48V input condenser'},
+{id:'ring',n:'Locking ring',g:'end',what:'Locks the microphone to the transmitter.',use:'To release it, turn the ring counterclockwise and push it in.',p:ov,k:'lock vergrendelen'},
+{id:'usb',n:'USB-C port',g:'end',what:'Powers the transmitter or charges its battery. It sits under the cover.',p:pg(9,20),k:'opladen charge'},
+{id:'latch',n:'Battery door latch',g:'bat',off:[],what:'Push the tab up to open the battery door.',p:pg(17,23)},
+{id:'door',n:'Battery door',g:'bat',off:[],what:'Closes over the batteries. It opens at the bottom.',spec:[['Size of the transmitter','126 x 41 x 41 mm'],['Weight','200 g'],['Power','1, 10 or 30 mW, depends on the region']],p:pg([9,17,38],[19,23,48])}]:[]),
+...(TH?[]:[{id:'bay',n:'Battery space',g:'bat',what:'Holds two AA batteries or the Shure SB903.',p:pg([9,17],[19,23])}]),
+{id:'batt',n:'Battery',g:'bat',what:'Two 1.5 V AA batteries, or a Shure SB903.',use:TP?'The USB-C port can charge the SB903.':'',warn:'Other batteries can damage the transmitter.',spec:[['Lasts','SB903 more than 8 hours']],p:TH?pg([15,18],[24,28]):pg([15,17],[23,28]),go:'bat',k:'batterij accu'},
+...(TP?[]:[{id:'chg',n:'Charging contacts',g:TH?'bot':'bat',off:[],what:'Shure’s photo shows five contacts here. A Shure docking charger (SBC203) charges the battery inside the transmitter.',p:pg(12,25),k:'opladen docking'}])];
+const it=id=>{const q=S[id];return{n:q.n,p:q.p,go:id,what:q.what+(q.use?' '+q.use:''),opts:q.f?.filter(f=>f.o).map(f=>f.o.join(', ')).join('. ')||(q.info?q.info.join(', '):'0 to +21 dB, in steps of 3 dB')}};
+const vw=TX_VIEWS(),KIND=TB?'Bodypack transmitter':TH?'Handheld transmitter':'Plug-on transmitter that turns a wired microphone into a wireless one',LN=SP?'SLX-D+':'SLX-D',pp='https://www.shure.com/en-US/products/wireless-systems/slxd-plus/'+(TB?'slxd1plus':TH?'slxd2plus-58':'slxd3plus');
+Guide({title:`${TM} ${LN}`,maker:'Shure',intro:`${KIND}, from Shure’s ${LN} range of digital wireless microphones. Turn the model, tap a control and try it out.`,example:'lock, frequency, battery',
+ manual:{name:`${LN} guide (PDF)`,url},
+ sources:[{n:`Shure product page of the ${TM.replace('+','')}+: photos, used for shape, colours, positions and the home screen${SP?'':'. The drawings show the same case for both models'}`,url:pp}],
+ ...vw,start:{n:'Tap any control',what:`Drag to turn the transmitter. Tap a part to read what it does. The buttons also work: the display reacts. ${TH?'Tap the battery in the list and the cover comes off.':'Tap the battery in the list and the door opens.'}`},controls,build,
+ tasks:[
+ {n:'Link with a receiver',say:'sync, pair, koppelen, IR sync, verbinden, connect, frequency, frequentie',steps:['Choose a free channel on the receiver and switch the transmitter on.','Hold both infrared windows in line.','Press Sync on the receiver.',...(SP?['A double arrow shows on both displays when they are linked.']:[])],c:['irp'],p:link},
+ {n:'Set the transmit power',say:'RF power, zendvermogen, range, bereik, mW',steps:step('RF Power','the power you want'),c:K,go:'power',p:S.power.p},
+ {n:'Match the level of two transmitters',say:'offset, volume verschil, louder, softer, gain, sensitivity',steps:['Do a sound check with each transmitter, one at a time.',`On the softest one, press menu until you see Mic Offset.`,'Press enter and raise the value with menu. Press enter to save.'],c:K,go:'offs',p:pg(10,[21,31])},
+ {n:'Take away low rumble',say:'high pass, low cut, wind, brom, laag afsnijden, handling noise',steps:step('High Pass','On'),c:K,go:'hpf',p:S.hpf.p},
+ ...(TP?[{n:'Switch phantom power on',say:'48 volt, +48V, condenser microphone, fantoomvoeding',steps:step('Phantom Power','+12 V or +48 V, as the microphone needs'),c:[...K,'xlr'],go:'phan',p:S.phan.p},{n:'Stop overload, or boost a soft source',say:'too loud, distortion, vervorming, clip, pad, gain, te hard, te zacht',steps:step('Pad/Boost','-12 dB for a loud source, or +12 dB for a soft one'),c:K,go:'pad',p:S.pad.p}]:[]),
+ {n:'Lock the controls',say:'vergrendelen, slot, auto lock, prevent switching off',steps:['Go to Lock Type and choose Menu Only or Menu & Power.','Go to Auto Lock and choose On.','The controls lock when you go back to the home screen.'],c:K,go:'auto',p:pg(23,22)},
+ {n:'Unlock the controls',say:'ontgrendelen, unlock, locked, does not switch off, gaat niet uit, buttons do nothing',steps:['Press enter, then menu.','To keep it unlocked, go to Auto Lock and choose Off.'],c:K,go:'auto',p:pg(23,[22,23])},
+ {n:'Change the home screen',say:'startscherm, show name, frequency, display',steps:['Press enter on the home screen until you see what you want.'],c:['enter','lcd'],go:'home',p:pg(9,21)},
+ {n:'Change the batteries',say:'AA, penlite, accu, batterij, alkaline, lithium, open battery',steps:[...(TH?['Take off the battery cover.','Lift the battery door.']:['Push the tab up and open the battery door.']),'Put in two AA batteries or a Shure SB903.','With AA batteries, also choose the type in the Battery menu.'],c:TH?['handle','door','batt']:['latch','door','batt'],go:'bat',p:TH?pg([10,18],[21,24]):pg([10,17],[21,23])}],
+ menus:{title:'Working menus',intro:'A copy of the display and buttons you can operate. Press menu for the settings, or choose one in the list to jump to it. The display on the 3D model follows along.',frame:'menu.html',tabs:[{n:'Settings',p:pg([9,10],[21,22]),items:SX_O.map(it)}]},
+ modelNote:'The 3D model follows the size in the guide, its drawings, and Shure’s product photos.',
+ unsure:[...vw.unsure,'How far the buttons and connectors stick out is read from the photos.',...(SP?[]:[`Shure no longer shows the ${TM} on its site. Colours come from photos of the ${TM}+. The drawings of both models are the same.`])],
+ gaps:[SP?`Copied from Shure’s photos: the home screen with the frequency${TP?', from the photos of the SLXD1+ and SLXD2+,':''} and the one with the large name${TP?'':', from the photo of the SLXD3+'}. The other screens are plain cards with the words of the guide.`:'The home screen with name, frequency and battery is drawn in the style of Shure’s photos of the SLX-D+. The other screens are plain cards with the words of the guide.','The guide does not say how many home screens there are, so the practice panel has only the ones in the photos.','The names, 481.750 MHz and the battery times are examples from the photos.','The guide does not show how the battery symbol looks with AA batteries, so the panel leaves it empty.',...(SP?[]:['The guide does not say which value the settings have when you buy it.']),'Shure’s logo is left off on purpose.'].filter(t=>SP||!/how many home/.test(t)),groups:vw.groups})}

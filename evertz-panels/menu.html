@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Evertz control panel menus</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f4f4;--card:#fff;--ink:#1c2022;--dim:#5c666a;--line:#d3d8da;--acc:#0b5fb0;--on:#dcebfa;--hl:#e07a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181a;--card:#1f2325;--ink:#e9edee;--dim:#a2acb0;--line:#363c3f;--acc:#7dbcff;--on:#193450;--hl:#ffae42}}
+:root[data-theme=dark]{--bg:#15181a;--card:#1f2325;--ink:#e9edee;--dim:#a2acb0;--line:#363c3f;--acc:#7dbcff;--on:#193450;--hl:#ffae42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,Arial,sans-serif}#w{padding:14px;max-width:1240px;margin:auto}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 10px;min-height:36px;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--acc)}button[aria-pressed=true],button[aria-selected=true]{background:var(--on);border-color:var(--acc);font-weight:600}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}h3{margin:0 0 6px;font-size:16px}p{margin:4px 0}small,.d{color:var(--dim)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:14px;align-items:start}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:-4px;margin:0 6px 0 0}
+/* the panels keep their own look in both themes */
+.pn{background:#5d5f61;border-radius:6px;padding:10px;display:grid;gap:12px;margin-bottom:12px;overflow-x:auto}.pc{grid-template-columns:repeat(4,minmax(200px,1fr))}.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#0f1011;padding:3px;border-radius:3px}
+.pb{grid-template-columns:repeat(18,minmax(48px,1fr));gap:2px}.pa{grid-template-columns:minmax(100px,1fr) minmax(480px,5fr);gap:22px}.g2,.g10{display:grid;gap:6px}.g2{grid-template-columns:1fr 1fr}.g10{grid-template-columns:repeat(10,1fr)}
+.k{aspect-ratio:1.05;min-height:0;padding:1px;border:4px solid #151617;border-radius:4px;background:#23262a;color:#f3f5f6;overflow:hidden;display:grid;place-items:center;font:600 10px/1.05 Arial,Helvetica,sans-serif;text-align:center;min-width:0}.k:hover{border-color:#3a6f9a}.k[style*=background]{color:#0c0e10}.k .n1{font-size:12px}.k .n3{font-size:9px}.inv .k:not([style*=background]){background:#f1f3f4;color:#0c0e10}.bold .k{font-weight:700}
+.wn{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,240px));gap:12px;margin-bottom:12px}.wd{background:#050608;color:#dfe6ea;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;min-height:205px;white-space:pre;overflow:hidden;border:2px solid #999c9e;border-radius:3px}.wd .s{background:#2f6fd0;color:#fff}
+.kn{display:flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 10px}.kn b{margin-right:4px}.ld i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid #777;background:#23262a}
+.mb{display:flex;flex-wrap:wrap;gap:8px}.lk{background:#101214;color:#f3f5f6;border-color:#4b5054;min-height:46px;min-width:74px}.lk[aria-pressed=true]{background:#fdf52a;color:#111}.sr{display:grid;grid-template-columns:max-content repeat(4,minmax(54px,80px));justify-content:start;gap:8px;align-items:center;margin-bottom:12px}.sr .lk{min-width:0}.sh{display:grid;grid-template-columns:repeat(3,minmax(70px,130px));gap:6px;margin-bottom:12px}
+@media(max-width:620px){.sr{grid-template-columns:repeat(4,minmax(0,1fr))}.sr b{grid-column:1/-1}.pc{grid-template-columns:minmax(0,1fr)}}
+ol{margin:6px 0 0;padding-left:20px}ol li.k{all:revert;color:var(--dim);text-decoration:line-through}.ok{color:var(--acc);font-weight:600}
+</style></head><body><div id="w"></div>
+<script src="data.js"></script><script src="sim.js"></script></body></html>

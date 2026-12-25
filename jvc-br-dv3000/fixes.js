@@ -1,0 +1,23 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["JVC BR-DV3000U instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LLT0024-001F-H.pdf", "2006, LLT0024-001F"]], "items": [
+{"id": "f1", "n": "LOW VOLTAGE", "msg": 1, "p": [66], "do": [["The voltage of the power supply is low. The unit turns off after a while", "Check the voltage."]], "k": "power"},
+{"id": "f2", "n": "HEAD CLEANING REQUIRED!", "msg": 1, "p": [66], "do": [["The video head is dirty", "Clean it with the head cleaning tape."], ["It stays after cleaning", "The recording, the tape or the head may be bad."]], "k": "noise clogged"},
+{"id": "f3", "n": "OVER HEATING!", "msg": 1, "p": [66], "do": [["The unit is too hot inside", "Unplug it and put it in a cool place. If the message comes back, consult your JVC dealer."]], "k": "temperature"},
+{"id": "f4", "n": "UNPLUG MAIN POWER, PLUG BACK IN AFTER A WHILE", "msg": 1, "p": [66], "do": [["There was a system error at the start. OPERATE blinks green", "Unplug the power cord, wait a while and plug it in again."]], "k": "hang freeze"},
+{"id": "f5", "n": "CONDENSATION ON DRUM", "msg": 1, "p": [67], "do": [["There is moisture on the drum", "Leave the power on and wait until the message goes away."]], "k": "0201 damp"},
+{"id": "f6", "n": "WARNING 3200, 3300 or 4100", "msg": 1, "p": [67], "do": [["The tape can't be loaded, unloaded or ejected", "Turning the power off and on can clear it, but may damage the tape. Consult your JVC dealer."]], "k": "cassette stuck jam"},
+{"id": "f7", "n": "DEFECTIVE TAPE! 5605 to 5609", "msg": 1, "p": [67], "do": [["The tape is broken", "Press EJECT, take the cassette out and use another tape."]], "k": "cassette snapped"},
+{"id": "f8", "n": "WARNING 5702 or 5802", "msg": 1, "p": [67], "do": [["A sensor for the end or the beginning of the tape has an error", "Turning the power off and on can clear it, but may damage the tape. Consult your JVC dealer."]], "k": "cassette"},
+{"id": "f9", "n": "WARNING 7001 to 7401", "msg": 1, "p": [67], "do": [["The drum, the capstan or a reel does not turn as it should", "Turning the power off and on can clear it, but may damage the tape. Consult your JVC dealer."]], "k": "motor failure capstan reel"},
+{"id": "f10", "n": "The unit behaves strangely", "p": [67], "do": [["Noise from outside can disturb its microcomputer", "Turn the power off and on again."]], "k": "hang freeze"},
+{"id": "f11", "n": "The unit does not turn on", "p": [68], "do": [["The AC adapter is not connected correctly", "Check it."]], "k": "no power dead"},
+{"id": "f12", "n": "A cassette does not go in", "p": [68], "do": [["The cassette light is on: there is already one inside", "Take it out first."], ["It goes in at an angle", "Push the center of the cassette."]], "k": "tape load"},
+{"id": "f13", "n": "Recording is not possible", "p": [68], "do": [["The slide of the cassette is at SAVE", "Set it to REC."]], "k": "write protect tape"},
+{"id": "f14", "n": "The buttons on the unit do not work", "p": [68], "do": [["OPERATION LOCK is on in the SYSTEM [2/2] menu", "Set it to OFF."], ["In REMOTE mode only the buttons chosen under LOCAL FUNCTION work", "Choose them in the menu."]], "k": "keys locked"},
+{"id": "f15", "n": "Remote control over 9 PIN or RS-422A does not work", "p": [68], "do": [["It is switched off in the REMOTE menu", "Set it to ON."]], "k": "editing editor"},
+{"id": "f16", "n": "Noise in the playback picture, or the sound drops out", "p": [68], "do": [["The tape is damaged", "Use another one."], ["The head is dirty", "Clean it with the head cleaning tape."]], "k": "dropouts"},
+{"id": "f17", "n": "The timecode is wrong when you record from DV", "p": [68], "do": [["", "Check TC DUPLICATE in the menu for the timecode."]], "k": "time code copy"},
+{"id": "f18", "n": "The menu does not open when you hold EJECT", "p": [68], "do": [["There is a cassette in the unit", "Take it out first."]], "k": "menu"},
+{"id": "f19", "n": "The picture and sound are distorted for a few seconds at the start", "p": [68], "do": [["The tape has another TV system than the NTSC/PAL setting", ""]], "k": "playback"},
+{"id": "f20", "n": "The wireless remote control does not work", "p": [68], "do": [["REMOTE SEL is not set to WIRELESS", "Set it."], ["The batteries are empty", "Replace them."]], "k": "infrared"},
+{"id": "f21", "n": "The OPERATE button does not turn on the power", "p": [68], "do": [["The unit is set to remote control, and LOCAL FUNCTION is not at ALL KEYS", "Switch the unit back to its own controls."]], "k": "no power"}]});

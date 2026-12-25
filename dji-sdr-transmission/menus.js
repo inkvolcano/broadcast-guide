@@ -1,0 +1,69 @@
+/* The touchscreens and buttons of the DJI SDR Transmission. All of it from the user guide v1.0; p = page.
+ u = tx or rx: the device whose screen is shown. scr = the page of the screen; other = the manual describes it in words only; btn = no screen.
+ v = choices the manual names. def = the default, only where the manual gives it. */
+const MENUS={frame:'menu.html',title:'Touchscreens',tabs:[
+{n:'TX home',u:'tx',c:'tscreen',scr:'txhome',what:'Home screen of the transmitter. Swipe down for the menu, up for the channel and right for Wi-Fi.',items:[
+ {id:'t-bat',n:'Battery level',at:'Transmitter, home screen',p:10,what:'How full the battery is. With an adapter it shows the voltage.',k:'power accu'},
+ {id:'t-vid',n:'Video input',at:'Transmitter, home screen',p:10,what:'Shows if there is a video signal from the camera.',k:'no signal source'},
+ {id:'t-bcst',n:'Broadcast mode',at:'Transmitter, home screen',p:10,what:'Shows if Broadcast mode is on.'},
+ {id:'t-ch',n:'Channel and frequency',at:'Transmitter, home screen',p:10,what:'The channel, with the middle of its frequency below it. Swipe up to choose another channel.',to:'ch'},
+ {id:'t-wifi',n:'Wi-Fi status',at:'Transmitter, home screen',p:10,what:'The number beside the icon is how many phones or tablets are connected.'},
+ {id:'t-ab',n:'Control devices A and B',at:'Transmitter, home screen',p:10,what:'The two receivers that you can link in Control mode. Green means connected.',k:'receiver linked'},
+ {id:'t-sig',n:'Device number and signal',at:'Transmitter, home screen',p:10,what:'The number of this transmitter and the signal quality. In Broadcast mode you see only the number.',opts:'Green: strong. Yellow: moderate. Red: weak'}]},
+{n:'TX menu',u:'tx',c:'tscreen',scr:'menu',what:'Swipe down on the home screen of the transmitter.',items:[
+ {id:'m-num',i:'num',n:'Device Number',at:'Transmitter menu',p:11,what:'Gives this transmitter a number, so that you can tell several transmitters apart when you connect.',k:'name id'},
+ {id:'m-wifi',i:'wifi',n:'Wi-Fi',at:'Transmitter menu',p:[12,16],what:'Turns Wi-Fi on or off. When it is on, you can choose a Wi-Fi channel. Only the transmitter has it.',v:['On','Off'],k:'phone tablet'},
+ {id:'m-bcst',i:'bcst',n:'Broadcast',at:'Transmitter menu',p:[12,16],what:'Turns Broadcast mode on or off. When it is on, you see the channel that is used. The range and the bitrate are lower than in Control mode.',v:['On','Off'],def:'Off, because Control mode is the default',k:'many receivers unlimited'},
+ {id:'m-vol',i:'vol',n:'Audio Volume',at:'Transmitter menu',p:12,what:'Slide the bar to set the volume of the headset for talking between transmitter and receiver.',k:'headphone intercom'},
+ {id:'m-bri',i:'bri',n:'Brightness',at:'Transmitter menu',p:12,what:'Slide the bar to make the touchscreen brighter or darker.'},
+ {id:'m-fan',i:'fan',n:'Fan Mode',at:'Transmitter menu',p:12,what:'How the fan runs. Rec Low can only be set with certain cameras, which are in DJI\'s camera list. The device can get too hot with it. When it does, the fan runs faster anyway.',v:['Standard','Low','High','Rec Low'],k:'noise cooling heat'},
+ {id:'m-bars',i:'bars',n:'Color Bars',at:'Transmitter menu',p:12,what:'When it is on, you see color bars in the picture as long as there is no video signal.',v:['On','Off'],k:'test signal'},
+ {id:'m-lang',i:'lang',n:'Language',at:'Transmitter menu',p:[9,12],what:'Language of the screen. You also choose it the first time you turn the device on.',v:['English','Chinese'],k:'taal'},
+ {id:'m-info',i:'info',n:'Device Info',at:'Transmitter menu',p:12,what:'Shows the firmware version and the serial number.'},
+ {id:'m-help',i:'help',n:'Help',at:'Transmitter menu',p:12,what:'Shows a QR code for videos, common problems and information about the firmware version.'}]},
+{n:'TX channel and Wi-Fi',u:'tx',c:'tscreen',scr:'ch',what:'Swipe up on the home screen for the channel. Swipe right for Wi-Fi.',items:[
+ {id:'ch-pick',n:'SDR Channel',at:'Transmitter, swipe up',scr:'ch',p:[13,17],what:'Slide to choose the channel.',opts:'One transmitter: AUTO is best. It does not work in Broadcast mode. Several transmitters: choose by hand, take low numbers, and give each transmitter another channel. Avoid channels next to each other. DFS channels are not available when all receivers use Broadcast mode',k:'frequency interference auto'},
+ {id:'ch-table',n:'Channels and frequencies',at:'DJI\'s channel table',scr:'ch',p:13,what:'The channels differ per region. All are 20 MHz wide, and the numbers are in MHz. The table is a separate document from DJI.',opts:'North America, Europe and Korea: 1 to 14 are 5500, 5520, 5540, 5560, 5580, 5660, 5680, 5700, 5760, 5786, 5812, 5838, 2435 and 2461. Japan: 1 to 10 are 5500, 5520, 5540, 5560, 5580, 5660, 5680, 5700, 2435 and 2461. China: 1 to 6 are 5670, 5786, 5812, 5838, 2435 and 2461',k:'mhz ghz region dfs'},
+ {id:'w-qr',n:'Wi-Fi connection',at:'Transmitter, swipe right',scr:'wifi',p:[14,16],what:'Scan the QR code on your own transmitter with the Ronin app. Turn on Wi-Fi in the menu first. The code is left out here, because it is different on every device.',k:'phone tablet qr'},
+ {id:'w-name',n:'Device name and password',at:'Transmitter, swipe right and then up',scr:'wifi2',p:[14,17],what:'Use these when you choose the transmitter in the Wi-Fi settings of your phone or tablet. An iPhone or iPad needs this if you do not scan the code.',k:'ios password network'}]},
+{n:'RX home',u:'rx',c:'rscreen',scr:'rxhome',what:'Home screen of the receiver. Swipe down for the menu. Swipe up for the channel, or for the list of transmitters in Broadcast mode.',items:[
+ {id:'r-bat',n:'Battery level',at:'Receiver, home screen',p:11,what:'How full the battery is.',k:'power accu'},
+ {id:'r-sig',n:'Signal quality',at:'Receiver, home screen',p:11,what:'Quality of the connection with the transmitter.',opts:'Green: strong. Yellow: moderate. Red: weak',k:'bars reception'},
+ {id:'r-ch',n:'Channel and channel quality',at:'Receiver, home screen',p:11,what:'The channel. The dot shows its quality.',opts:'Green: strong. Yellow: moderate. Red: weak',to:'ch'},
+ {id:'r-vid',n:'Video format',at:'Receiver, home screen',p:11,what:'Resolution and frame rate of the picture.',k:'1080p fps'},
+ {id:'r-rate',n:'Bitrate',at:'Receiver, home screen',p:11,what:'Bitrate of the video connection. The maximum is 20 Mbps, in Control mode with Broadcast mode off (p. 29).',k:'mbps quality'},
+ {id:'r-dev',n:'Control device',at:'Receiver, home screen',p:11,what:'Shows if this receiver is control device A or B. In Broadcast mode it shows the number of the transmitter.'}]},
+{n:'RX menu',u:'rx',c:'rscreen',scr:'menu',what:'Swipe down on the home screen of the receiver.',items:[
+ {id:'q-mode',i:'link',n:'Connection Mode',at:'Receiver menu',p:[12,15,16],what:'Chooses how the receiver connects. After CTRL.A or CTRL.B, hold the link button of the transmitter. After BCST, choose the transmitter from the list. Page 16 calls this item Connect.',v:['CTRL.A','CTRL.B','BCST'],def:'Control mode',exp:{'CTRL.A':'Control mode, as receiver A.','CTRL.B':'Control mode, as receiver B.','BCST':'Broadcast mode.'},k:'link pair control broadcast'},
+ {id:'q-ch',i:'sdr',n:'SDR Channel',at:'Receiver menu',p:12,what:'Shows the channels with a colored dot for their quality. In Broadcast mode you can see them, but not change them.',to:'ch',k:'frequency'},
+ {id:'q-lat',i:'lat',n:'Low Latency',at:'Receiver menu',p:13,what:'On: the picture is changed to 60 frames per second and has less delay. Off: it keeps the frame rate of the camera.',v:['On','Off'],k:'delay lag'},
+ {id:'q-vol',i:'vol',n:'Audio Volume',at:'Receiver menu',p:12,what:'Slide the bar to set the volume of the headset.',k:'headphone intercom'},
+ {id:'q-bri',i:'bri',n:'Brightness',at:'Receiver menu',p:12,what:'Slide the bar to make the touchscreen brighter or darker.'},
+ {id:'q-fan',i:'fan',n:'Fan Mode',at:'Receiver menu',p:12,what:'How the fan runs. The manual gives the same choices as for the transmitter.',v:['Standard','Low','High','Rec Low'],k:'noise cooling heat'},
+ {id:'q-bars',i:'bars',n:'Color Bars',at:'Receiver menu',p:12,what:'When it is on, you see color bars as long as there is no video signal.',v:['On','Off'],k:'test signal'},
+ {id:'q-lang',i:'lang',n:'Language',at:'Receiver menu',p:[9,12],what:'Language of the screen.',v:['English','Chinese'],k:'taal'},
+ {id:'q-info',i:'info',n:'Device Info',at:'Receiver menu',p:12,what:'Shows the firmware version and the serial number.'},
+ {id:'q-help',i:'help',n:'Help',at:'Receiver menu',p:12,what:'Shows a QR code for videos, common problems and information about the firmware version.'},
+ {id:'q-pc',n:'PC streaming',at:'Receiver settings, newer firmware',scr:'other',p:12,what:'Sends the picture to a computer through USB, for example to OBS Studio. It came with the firmware of December 2024 and is not in the manual. DJI\'s release notes describe it, but do not show the screen.',k:'livestream obs computer'}]},
+{n:'RX channel and Broadcast',u:'rx',c:'rscreen',scr:'ch',what:'Swipe up on the home screen of the receiver. You see the channels in Control mode, and the transmitters in Broadcast mode.',items:[
+ {id:'rc-pick',n:'SDR Channel',at:'Receiver, swipe up in Control mode',scr:'ch',p:13,what:'Slide to choose the channel. The dot beside a channel shows its quality.',opts:'Green: strong. Yellow: moderate. Red: weak',k:'frequency interference'},
+ {id:'b-list',n:'Transmitters found',at:'Receiver, swipe up in Broadcast mode',scr:'bc',p:[13,14],what:'Slide to choose the transmitter that you want to see.',k:'broadcast device'},
+ {id:'b-ref',n:'Refresh',at:'Receiver, swipe up in Broadcast mode',scr:'bc',p:[13,14],what:'Searches for transmitters again.',k:'search broadcast'}]},
+{n:'Buttons',u:'tx',c:'tlink',scr:'btn',what:'The buttons do the same on the transmitter and the receiver.',items:[
+ {id:'k-pow',n:'Power switch',at:'Right side',p:9,what:'Turns the device on or off. The first time you choose the language.'},
+ {id:'k-lock',n:'Link button: press once',at:'Right side',p:5,what:'Locks or unlocks the touchscreen.',k:'lock screen'},
+ {id:'k-link',n:'Link button: press and hold',at:'Right side',p:[5,15],what:'Starts linking. Tap Cancel on the screen to stop.',k:'pair connect'}]},
+{n:'Ronin app',u:'rx',c:'rusb',scr:'other',what:'With the Ronin app you watch the picture on a phone or tablet. Connect it to the USB-C port of the receiver, or to the transmitter with Wi-Fi.',items:[
+ {id:'a-rec',n:'Gimbal Recenter',at:'Ronin app, camera view',p:22,what:'Turns the gimbal back to the center.'},
+ {id:'a-joy',n:'Virtual Joystick',at:'Ronin app, camera view',p:22,what:'The left joystick turns pan and tilt, the right one roll. You can set the speed and the smoothness.',k:'gimbal remote control'},
+ {id:'a-force',n:'Force Mobile',at:'Ronin app, camera view',p:22,what:'The gimbal follows when you tilt and turn your phone or tablet.',k:'motion control'},
+ {id:'a-ass',n:'Assistant',at:'Ronin app, camera view',p:22,what:'Tools for checking the picture.',opts:'Zebra Stripes: stripes on parts that are too bright. False Color: colors for the exposure. Focus Peaking: colors the sharp parts. LUT: a ready-made look, or your own under Custom. Single Color: the picture in one color. Histogram: how the brightness is spread. Waveform: the brightness in a window that you can move',k:'zebra lut peaking histogram waveform false color'},
+ {id:'a-pos',n:'Camera position and channel',at:'Ronin app, camera view',p:[22,23],what:'Two icons at the top. The left one changes the camera position, the other one the channel. In Broadcast mode you can only look at the channels.'},
+ {id:'a-exp',n:'Shutter, aperture and ISO',at:'Ronin app, camera view',p:23,what:'Changes the exposure of a camera that can be controlled with PTP. Connect the camera to the USB-C firmware update port of the transmitter with a USB-C to USB-C cable.',opts:'Sony FX3: turn on PC Remote Function under Network, Transfer/Remote',k:'ptp exposure camera control'},
+ {id:'a-cam',n:'Camera Control Button',at:'Ronin app, Settings, General',p:24,what:'Works the menu of the camera from the app. The camera needs the right HDMI output settings, with CEC on.',opts:'Sony FX3: set the HDMI output under Setup, External Output. Then turn on HDMI Control',k:'cec hdmi camera menu mirroring'},
+ {id:'a-set',n:'Zebra level, focus and composition',at:'Ronin app, Settings',p:23,what:'Fine settings of the zebra stripes and the focus peaking, and the frame guides and markers.',k:'guide frame aspect safety zone center marker'},
+ {id:'a-cache',n:'Cache Settings',at:'Ronin app, Settings, General',p:24,what:'Chooses what the record button does. The largest cache can be 1, 2, 4 or 8 GB, or without limit.',v:['Shoot','Cache','Shoot + Cache'],exp:{'Shoot':'The camera records.','Cache':'The phone or tablet records. Nothing is saved in the camera.','Shoot + Cache':'Both record.'},k:'record storage'},
+ {id:'a-wifi',n:'Wi-Fi Settings',at:'Ronin app, Settings, General',p:24,what:'Changes the Wi-Fi name and password.',k:'password'},
+ {id:'a-film',n:'Filming App',at:'Ronin app, Settings, General',p:24,what:'Sends recordings to the Filming app after you log in. Turn on Auto Sync Cache Files for that. Sync over Cellular Data can be on or off.',k:'upload cloud'},
+ {id:'a-shoot',n:'Photo, video and playback',at:'Ronin app, camera view',p:24,what:'Switches between photo and video, starts the camera, and shows what is saved on the phone or tablet.',k:'record shutter'},
+ {id:'a-new',n:'Later additions',at:'Release notes of December 2024',p:21,what:'From version 1.8.8 the app can also freeze a frame to compare two shots, straighten the picture of an anamorphic lens, make the frame guides more see-through, and stream live with RTMP. This is from DJI\'s release notes, not from the manual.',k:'anamorphic desqueeze rtmp livestream freeze'}]}]};

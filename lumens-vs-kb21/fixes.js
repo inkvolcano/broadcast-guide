@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Lumens VS-KB21 / VS-KB21N User Manual 1.5, English (PDF)", "https://www.mylumens.com/Download/VS-KB21_VS-KB21N-User_Manual-English_1_5.pdf", ""]], "items": [
+{"id": "f1", "n": "The keyboard does not switch on", "p": [28], "do": [["The power button on the back is not pressed in", "Press it."], ["You use PoE", "Check that the cable is in a PoE port of the switch."]], "k": "no power dead"},
+{"id": "f2", "n": "The keyboard can't control the camera over RS-232 or RS-422", "p": [28], "do": [["The wiring is wrong", "Check the pins."], ["The camera is set differently", "Set the same port and baud rate in the camera menu."], ["The MENU button was pressed, so the camera menu is open", "Close the menu."]], "k": "ptz visca serial"},
+{"id": "f3", "n": "The buttons for the picture and focus do not work", "p": [28], "do": [["The keyboard is locked", "Check the LOCK button."]], "k": "keys locked"},
+{"id": "f4", "n": "The keyboard can't control the VC-A53 over RS-232", "p": [28], "do": [["The pins of the VC-A53 are different", "Use the CAB-RS232-01 adapter cable, or wire it by the pin list. A standard RJ-45 cable does not work."]], "k": "serial"}]});

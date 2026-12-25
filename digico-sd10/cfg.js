@@ -1,0 +1,8 @@
+/* What the SD10 has: 96 inputs, by default 6 mono and 6 stereo auxes and the same for groups, a 16 by 12 matrix, 12 control groups, 24 graphic EQs, and three fader sections with two layers of four banks (SD10 User Manual p. 14, 21, 59, 60, 65). Load before sdui.js. */
+const SDCFG = (() => { const seq = (k, a, b) => Array.from({ length: b - a + 1 }, (_, i) => k + (a + i)), pad = a => [...a, ...Array(12 - a.length).fill(0)], ch = a => [`Ch ${a}-${a + 11}`, 'Input Chan', seq('I', a, a + 11)], E = () => ['', '', pad([])];
+  return { frame: '#101114', name: 'SD10', sw: '1.0.415', big: 1, gpo: 16, secs: ['L', 'C', 'R'], inputs: 96, nm: 6, ns: 6, mst: 'G7', buses: 50, sproc: 12, geq: 24, geqf: 36, mi: 16, mo: 12, ncg: 12, cgs: 12, nogc: 1, s2m: 0, rate: '48.0kHz', ports: ['0:Local I/O', '1:Rack 1', '2:MADI'],
+    banks: { L: [ch(1), ch(25), ch(49), ch(73), E(), E(), E(), E()], R: [ch(13), ch(37), ch(61), ch(85), E(), E(), E(), E()],
+      C: [['Aux 1-12', 'Aux Output', seq('A', 1, 12)], ['Grp 1-12', 'Group Outp', seq('G', 1, 12)], ['Matrix 1-12', 'Matrix Outp', seq('X', 1, 12)], ['CG 1-12', 'Control Gro', seq('C', 1, 12)], ['TB In', 'Talkback In', pad(['B1'])], E(), E(), E()] },
+    dg: { p: [104, 105, 106, 107], ports: [['1', '1:Rack 1', 'm1', 'OK', '57', '12/12/06', 'mic', 'mic', 'mic', 'mic', 'mic', 'mic', '', '', '', '', '', 'lin'], ['2', '2:MADI', 'm2', '', '56']] },
+    v2: { rackn: 'DiGiRack', rack: [...Array(6).fill(['MIC', 'Mic']), ['', ''], ['', ''], ['AESO', 'AES out'], ['', ''], ['', ''], ['LIN', 'Line'], ['', ''], ['', '']], local: [['MIC', 'Mic', 8], ['LIN', 'Line', 8], ['AESI', 'AES in', 8], ['AESO', 'AES out', 8]] } };
+})();

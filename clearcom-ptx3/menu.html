@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Working lights</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ln:light-dark(#b5c4c3,#3b5054)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}#w{display:grid;gap:12px;max-width:860px;margin:auto}
+#pn{background:var(--pn,#2c3648);color:#f1f4f4;border-radius:8px;padding:14px;display:grid;gap:12px}#pn section{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}#pn section>b{font-weight:600;flex-basis:100%;font-size:15px}.ld{display:flex;align-items:center;gap:8px;font-size:15px}.ld i{width:18px;height:18px;border-radius:50%;background:#23272d;border:1px solid #8b939c;flex:none}
+i.g{background:#35f05c!important;box-shadow:0 0 9px 2px #35f05c99}i.r{background:#ff3528!important;box-shadow:0 0 9px 2px #ff352899}i.y{background:#ffb52b!important;box-shadow:0 0 9px 2px #ffb52b99}i.b{background:#59a8ff!important}i.w{background:#fff!important}
+.f{animation:f .5s steps(2,jump-none) infinite}.fs{animation:f 1.4s steps(2,jump-none) infinite}@keyframes f{to{opacity:.15}}@media(prefers-reduced-motion:reduce){.f,.fs{animation:none;outline:2px dashed #fff;outline-offset:2px}}
+button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;min-width:44px;border:0;border-radius:6px;cursor:pointer;touch-action:manipulation;padding:8px 12px;color:var(--ink);background:var(--soft)}:focus-visible{outline:3px solid #ffb52b;outline-offset:2px}#out{display:flex;flex-wrap:wrap;gap:8px}#out button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:76px;overflow-wrap:anywhere}#say p{margin:0}#lcd{display:block;width:100%;max-width:480px;height:auto;border-radius:6px}#src{font-size:13px;color:var(--mut)}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w"><div id="pn"></div><div id="out"></div><div id="say" aria-live="polite"></div><small id="src"></small></div>
+<script src="lcd.js"></script><script src="sim.js"></script><script>
+/* small light simulator. sim.js: SIM={model:{pn,rows:[[title,[[id,name]]]],s:()=>state,on:state=>({id:'g' or 'gf' flashing}),btn:state=>[[act,label,pressed]],act:{name:state=>text},go:{name:[acts]},ok,src}} */
+const $=q=>document.querySelector(q),M=SIM[location.hash.slice(1)]||Object.values(SIM)[0],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let s=M.s(),say='',bl=1;
+if(M.pn)document.documentElement.style.setProperty('--pn',M.pn);const NM={g:'green',r:'red',y:'amber',b:'blue',w:'on'};
+const send=()=>{if(parent==window)return;const l={},o=M.on(s);for(const k in o)if(o[k]&&(bl||!o[k][1]))l[k]=o[k][0];parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+26,state:{...s,l,bl}}},'*')};
+setInterval(()=>{if(!calm&&(M.bl?.(s)||Object.values(M.on(s)).some(v=>v&&v[1]))){bl^=1;scr();send()}else if(!bl){bl=1;scr();send()}},420);
+const scr=()=>{const c=$('#lcd');if(c)M.scr(c.getContext('2d'),c.width,c.height,{...s,bl})};
+function draw(){const o=M.on(s),fo=document.activeElement?.dataset?.a;$('#pn').innerHTML=(M.scr?`<canvas id="lcd" width="${M.size[0]}" height="${M.size[1]}" role="img" aria-label="${M.alt(s)}"></canvas>`:'')+M.rows.map(([t,l])=>`<section>${t?`<b>${t}</b>`:''}${l.map(([id,n])=>{const v=o[id]||'';return `<span class="ld"><i class="${v[0]||''} ${v[1]?(v[1]=='s'?'fs':'f'):''}" role="img" aria-label="${v?NM[v[0]]+(v[1]?', flashing':''):'off'}"></i>${n}</span>`}).join('')}</section>`).join('');
+ scr();$('#out').innerHTML=M.btn(s).map(([a,t,p])=>`<button data-a="${a}"${p==null?'':` aria-pressed="${!!p}"`}>${t}</button>`).join('');$('#say').innerHTML=`<p>${say||M.ok}</p>`;$('#src').textContent=M.src;if(fo)$(`[data-a="${fo}"]`)?.focus({preventScroll:true});send()}
+const act=a=>{if(!M.act[a])return;say=M.act[a](s)||'';draw()};document.addEventListener('click',e=>{const a=e.target.closest('#w [data-a]')?.dataset.a;if(a)act(a)});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go!=null&&M.go[g.go]){s=M.s();say='';M.go[g.go].forEach(act);draw()}});
+let rw=0;addEventListener('resize',()=>{if(innerWidth!=rw){rw=innerWidth;send()}});document.fonts?.ready.then(send);draw();
+</script></body></html>

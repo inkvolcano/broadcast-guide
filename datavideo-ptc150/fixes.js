@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["PTC-150W Instruction Manual (Datavideo)", "http://resource.datavideo.com/Instruction_Manuals/PTC-150W_E1_A5_EN.pdf", "E1"]], "items": [
+{"id": "f1", "n": "The camera answers a VISCA command with an error", "p": [44], "do": [["60 02 or 6x 02: syntax error", "Check the command and its parameters."], ["60 03: the command buffer is full, because two commands are still running", "Wait for a command to finish before you send the next one."], ["6x 41: the command can't be carried out now", ""]], "k": "visca control rs-232 remote"},
+{"id": "f2", "n": "The camera does not carry out VISCA commands", "p": [46], "do": [["Its menu is on the screen", "Close the menu first with the CAM_Menu command."]], "k": "control rs-232 remote"}]});

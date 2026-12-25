@@ -1,0 +1,76 @@
+// FOR-A VTW-350HS: explanations from the operation manual, 1st edition. Pages are PDF pages (the same as the printed ones). 3D model: model.js. Program copy: menu.html.
+{
+const sdi=[['Signal','HD 1.5 Gbps or SD 270 Mbps'],['Connector','BNC, 75 ohm']],out=(id,n,label,what)=>({id,n,label,g:'out',what,spec:sdi,go:'bg',p:[9,14,18]});
+const usb3='For a keyboard, a mouse or another USB device.',lan='Connects to the Ethernet port of a computer.';
+Guide({
+ title:'VTW-350HS',maker:'FOR-A',example:'genlock, program output, power light',
+ intro:'A video typewriter: a computer in a 1U case that makes titles and graphics as SDI video with a key signal. Turn the model, tap a part, and practice the genlock and mixer settings.',
+ manual:{name:'VTW-350HS operation manual (PDF)',url:'https://www.adorama.com/col/productManuals/FAVTW350HS.pdf',date:'1st edition, 17 September 2014',note:'This is FOR-A’s own manual. FOR-A’s site could not be opened here, so the links go to the copy at the dealer Adorama.'},
+ build:VTW_BUILD,dist:19,center:[0,0,0],floor:-.5,
+ views:{hero:{n:'Overview',az:28,el:22,d:20,t:[0,-.2,1]},front:{n:'Front',az:0,el:3,d:12.5,t:[0,0,5.5]},ctl:{n:'Front controls',az:0,el:3,d:6.5,t:[3.4,0,5.5]},rear:{n:'Rear',az:180,el:3,d:12.5,t:[0,0,-5.5]},sdi:{n:'SDI connectors',az:180,el:5,d:6.5,t:[1.8,0,-5.5]},pc:{n:'Computer connectors',az:180,el:5,d:6.5,t:[-3.1,0,-5.5]},top:{n:'Top',az:0,el:88,d:20}},
+ groups:[{id:'front',n:'Front'},{id:'in',n:'Video inputs and reference'},{id:'out',n:'Video outputs'},{id:'pc',n:'Computer and remote connectors'},{id:'pwr',n:'Power and cooling'},{id:'case',n:'Case'}],
+ extras:[{id:'ears',n:'rack brackets',on:true}],
+ controls:[
+  {id:'power',n:'Power switch',label:'POWER',g:'front',what:'Turns the unit on and off.',pos:[['ON','The POWER light turns green after about 5 seconds'],['OFF','Shut down Windows first']],warn:'After you turn it off, wait at least 10 seconds before you turn it on again.',try:[['Turn on','pw:1'],['Turn off','pw:0']],p:[5,8],k:'start shut down boot'},
+  {id:'led-pw',n:'Power light',label:'POWER',g:'front',what:'Shows if the unit gets power.',pos:[['Green','Power is supplied'],['Unlit','The unit is off, or the power cord is not plugged in properly']],try:[['Turn on','pw:1']],p:8,k:'led indicator'},
+  {id:'led-act',n:'ACT light',label:'ACT',g:'front',what:'This light is not used.',p:8,k:'led indicator'},
+  {id:'led-fan',n:'Fan light',label:'FAN',g:'front',what:'Warns when a cooling fan stops.',pos:[['Unlit','All fans work properly'],['Red','One or more fans failed']],use:'When it is red, turn the unit off and contact the dealer.',try:[['Show a fan failure','fan:1'],['Fans work','fan:0']],p:8,k:'led indicator overheating noise'},
+  {id:'reset',n:'Reset switch',label:'RESET',g:'front',what:'Press it when the POWER light is not green 5 seconds after you turned the unit on.',warn:'Not for normal use.',p:8,k:'does not start'},
+  {id:'usb1',n:'USB port 1',label:'USB 1',g:'front',what:usb3,spec:[['Type','USB 2.0, series A']],warn:'Use a USB-PS2 adapter for a PS/2 mouse or keyboard.',p:[8,14,18]},
+  {id:'usb2',n:'USB port 2',label:'USB 2',g:'front',what:usb3,spec:[['Type','USB 2.0, series A']],warn:'Use a USB-PS2 adapter for a PS/2 mouse or keyboard.',p:[8,14,18]},
+  {id:'vent',n:'Front openings',g:'pwr',what:'The drawing shows two rows of openings here. The manual does not describe them.',p:8},
+  {id:'in-v',n:'Video input',label:'INPUT V',g:'in',what:'SDI input for the background video. It has a frame synchronizer.',spec:sdi,use:'The video only comes out with Background set to ON and Mix Mode set to Add.',go:'bg',try:[['Background on for PGM','bg:PGM:ON'],['Mix mode Add','mix:PGM:Add']],p:[9,14,17,18],k:'line video'},
+  {id:'in-k',n:'Key input',label:'INPUT K',g:'in',what:'SDI input for the key signal that goes with the video. It has a frame synchronizer.',spec:sdi,go:'bg',p:[9,14,17,18],k:'line key'},
+  {id:'gen',n:'Genlock input',label:'GENLOCK IN',g:'in',what:'Input for an outside reference. The two connectors pass the signal through, so you can send it on to the next device.',spec:[['Black burst','0.429 Vp-p (NTSC) or 0.45 Vp-p (PAL)'],['Tri-level sync','0.6 Vp-p'],['Connector','BNC, loop-through'],['Lock range','±1 frame']],use:'You do not need a reference to use the frame synchronizers on the inputs.',warn:'Put a 75 ohm terminator on the connector that you do not use.',try:[['Connect black burst','sig:BB'],['Connect tri-level sync','sig:TRI'],['No reference','sig:']],go:'lock',p:[9,14,15,18],k:'reference sync'},
+  out('pgm-v1','Program video 1','PGMV1','The program (on-air) picture.'),out('pgm-k1','Program key 1','PGMK1','The key that goes with the program picture.'),
+  out('prev-v','Preview video','PREV V','The preview picture.'),out('prev-k','Preview key','PREV K','The key that goes with the preview picture.'),
+  out('pgm-v2','Program video 2','PGMV2','A second output for the program picture (distribution output).'),out('pgm-k2','Program key 2','PGMK2','A second output for the program key (distribution output).'),
+  {id:'dvi',n:'Monitor connector',label:'DVI-I',g:'pc',what:'Connects the computer monitor. The adapter for a VGA monitor is included.',spec:[['Type','DVI-I dual link, female']],warn:'Use this upper DVI connector. The lower one does not work.',p:[5,9,14,18],k:'screen display vga'},
+  {id:'dvi2',n:'Lower DVI connector',label:'DVI-I',g:'pc',what:'This connector is not available for use. Connect the monitor to the upper DVI connector.',p:[9,18],k:'no picture on monitor screen black'},
+  {id:'gpi',n:'GPI and alarm',label:'GPI/ALARM',g:'pc',what:'Remote control by contacts, and alarm contacts for power and fans.',spec:[['Pin 7','GPI in 1: Play'],['Pin 6','GPI in 2: Stop / Clear'],['Pin 5','GPI in 3: Pause'],['Pin 12','GPI in 4: Cut'],['Pins 14, 13','GPI out 1 and 2 (no use)'],['Pin 2','Power alarm'],['Pin 3','Fan alarm'],['Pin 9','Common of both alarms'],['Pin 8','+5 V out, 200 mA at most'],['Pins 1, 15','Ground'],['Pins 4, 10, 11','Not used'],['Alarm contact','0.5 A at 30 V DC'],['Connector','15-pin D-sub, female']],use:'Close a GPI input to ground for 100 ms or more, and leave 100 ms or more between pulses. An alarm contact closes on a malfunction or when the power is off.',p:[9,11,12,13,18],k:'tally trigger remote contact closure play stop pause cut'},
+  {id:'rs232',n:'RS-232C port',label:'RS232C',g:'pc',what:'Serial port.',spec:[['Connector','9-pin D-sub, male'],['Pin 1','DCD'],['Pin 2','RXD, in'],['Pin 3','TXD, out'],['Pin 4','DTR, out'],['Pin 5','GND'],['Pin 6','DSR, in'],['Pin 7','CTS, in'],['Pin 8','RTS, out'],['Pin 9','RI']],p:[9,10,18]},
+  {id:'remote',n:'Remote port',label:'REMOTE',g:'pc',what:'RS-422 serial port. Normally it is not active.',spec:[['Connector','9-pin D-sub, female'],['Pins 1, 9','Frame ground'],['Pin 2','TX-, out'],['Pin 3','RX+, in'],['Pins 4, 6','Signal ground'],['Pin 5','No connection'],['Pin 7','TX+, out'],['Pin 8','RX-, in']],p:[9,10,18],k:'rs-422 rs422'},
+  {id:'lan1',n:'Network port 1',label:'LAN1',g:'pc',what:lan,spec:[['Type','RJ-45, 100BASE-TX or 1000BASE-T']],p:[9,18],k:'ethernet'},
+  {id:'lan2',n:'Network port 2',label:'LAN2',g:'pc',what:lan,spec:[['Type','RJ-45, 100BASE-TX or 1000BASE-T']],p:[9,18],k:'ethernet'},
+  {id:'usb3',n:'USB port 3',label:'USB3',g:'pc',what:usb3,spec:[['Type','USB 3.0, series A']],p:[9,18]},
+  {id:'usb4',n:'USB port 4',label:'USB4',g:'pc',what:usb3,spec:[['Type','USB 3.0, series A']],p:[9,18]},
+  {id:'ac',n:'Power input',label:'AC100-240V 50/60Hz IN',g:'pwr',what:'Connect the power cord that comes with the unit. A clip to hold the cord is included.',spec:[['Voltage','100 to 240 V AC, 50/60 Hz'],['Power at 100 to 120 V','108 W (110 VA)'],['Power at 220 to 240 V','93 W (110 VA)']],p:[5,9,18],k:'mains'},
+  {id:'gnd',n:'Ground terminal',g:'pwr',what:'Grounds the unit, to protect people against static electricity and electric shock.',warn:'Do not connect the ground to gas pipes.',p:[3,9],k:'earth'},
+  {id:'fan',n:'Cooling fan',g:'pwr',what:'Keeps the unit from overheating.',warn:'Do not block the opening.',spec:[['Replace','Every 3 years, if used 24 hours a day']],p:[9,18]},
+  {id:'case',n:'Case',g:'case',what:'A 1U case that fits a standard EIA rack.',spec:[['Size','430 x 44 x 500 mm'],['Weight','9 kg'],['Temperature','0 to 40 °C'],['Humidity','20 to 80 %, no condensation'],['Power unit and battery','Replace every 5 years, if used 24 hours a day']],p:[5,18,19]},
+  {id:'ears',n:'Rack bracket',g:'case',what:'The included brackets hold the unit in a rack. With them it is 480 mm wide.',warn:'Use only the screws that come with the unit.',spec:[['Holes','462 mm apart, 6.4 x 12 mm']],p:[4,5,19]}],
+ tasks:[
+  {n:'Lock the unit to a reference',say:'genlock, sync, black burst, tri-level, referentie, synchroniseren',steps:['Connect the reference to GENLOCK IN.','Exit the VTW software and start FOR-A_MBP_Utility.','Open the Genlock tab and choose the video format.','Choose BB or TRI.','Check that the box says LOCK.','Close the utility and start the VTW software.'],c:['gen'],go:'ref',p:[15,16]},
+  {n:'Adjust the genlock phase',say:'timing, horizontal, vertical, h phase, v phase, picture shifted, beeld verschoven',steps:['Exit the VTW software and open the Genlock tab of the utility.','If you need it, put out a color bar.','Set H and V with the slider or type a value.','Use Unity to go back to 0.'],c:['gen'],go:'h',p:[15,16]},
+  {n:'Put titles over the incoming video',say:'background, overlay, graphics over video, tekst over beeld, titels, mix',steps:['Connect the video and its key to INPUT V and K.','Exit the VTW software and open the Mixer tab of the utility.','Set Mix Mode to Add.','Set Background to ON.','Close the utility and start the VTW software.'],c:['in-v','in-k','pgm-v1'],go:'bg',p:17},
+  {n:'Send only the titles to a switcher',say:'key and fill, fill key, external key, linear key, mengpaneel',steps:['Connect PGMV1 and PGMK1 to the device that mixes.','Set Background to OFF on the Mixer tab.','Choose Linear or Add to suit your system.'],c:['pgm-v1','pgm-k1'],go:'mix',p:[9,14,17]},
+  {n:'Connect a monitor, keyboard and mouse',say:'screen, vga, no picture, scherm, toetsenbord, muis',steps:['Connect the monitor to the upper DVI-I connector. Use the included adapter for VGA.','Connect the keyboard and mouse to USB ports.','Do this before you start the VTW software.'],c:['dvi','usb1','usb2'],p:[9,14]},
+  {n:'Start playback with a button',say:'gpi, trigger, remote, contact closure, afstandsbediening, play',steps:['Wire a contact between pin 7 (Play) and ground on GPI/ALARM.','Close it for 100 ms or more.'],c:['gpi'],p:[11,12]},
+  {n:'Turn the unit off safely',say:'shut down, uitzetten, afsluiten',steps:['Shut down Windows.','Press the power switch.','Wait at least 10 seconds before you turn it on again.'],c:['power'],p:5},
+  {n:'Reset the BIOS after a battery failure',say:'bios, battery empty, does not boot, batterij leeg, start niet op',steps:['Connect a monitor, keyboard and mouse and turn the unit on.','Press F2.','Set the date and time, and the values under “BIOS setup” below.','Press F10 and choose Yes.'],c:['power','dvi'],p:[20,21,25]}],
+ menus:{title:'Working copy of the FOR-A MBP Utility',intro:'This program runs on the VTW-350HS and sets the reference and the mixing. It can’t run together with the VTW software. The green light on the model follows the power button.',frame:'menu.html',tabs:[
+  {n:'Info',p:15,items:[{n:'Info',what:'Shows information about the installed boards. This page opens first.',p:15,go:'info'}]},
+  {n:'Genlock',p:15,items:[
+   {n:'TV Standard',what:'The video format that the genlock settings belong to. The reference choice and phase are kept for each format.',opts:'1080/59.94i, 1080/50i, 720/59.94p, 720/50p, 525/60, 625/50',p:[15,16],go:'std'},
+   {n:'Reference Input',what:'The kind of reference that you connect.',opts:'BB (black burst), TRI (tri-level sync)',p:15,go:'ref'},
+   {n:'Genlock status',what:'LOCK: locked to the chosen reference. UNLOCK: the reference is not the chosen kind. NONE: no reference in GENLOCK IN.',p:15,go:'lock'},
+   {n:'ColorBar',what:'Puts out a color bar to help you adjust the phase.',opts:'Write, Clear',p:[15,16],go:'bar'},
+   {n:'V phase',what:'Moves the picture in lines. The default is 0.',opts:'1080: -562 to +562. 720: -375 to +374. 525/60: -262 to +262. 625/50: -312 to +312',p:16,go:'v'},
+   {n:'H phase',what:'Moves the picture in clocks. The default is 0.',opts:'1080/59.94i: -1100 to +1099. 1080/50i: -1320 to +1319. 720/59.94p: -825 to +824. 720/50p: -990 to +989. 525/60: -858 to +857. 625/50: -864 to +863',p:16,go:'h'},
+   {n:'Unity',what:'Sets the phase back to 0.',p:16,go:'v'}]},
+  {n:'Mixer',p:17,items:[
+   {n:'Mix Mode',what:'The key mode for the mixing in the connected device, set apart for PGM and PREV. Linear keeps the transparency and soft edges of the fill. Add mixes the fill without attenuation.',opts:'Linear, Add',p:17,go:'mix'},
+   {n:'Background (INPUT V/K)',what:'OFF puts out only the images of the VTW. ON mixes them with the video and key from the inputs. Mix Mode must then be Add.',opts:'OFF, ON',p:17,go:'bg'}]},
+  {n:'BIOS setup',p:[20,21],items:[
+   {n:'Open the BIOS setup',what:'Press F2 when the unit starts. This is only for a reset, for example after a battery failure.',p:20},
+   {n:'System Date and System Time',at:'Main',what:'Choose a part with the up and down keys, type the value and press Enter.',p:21},
+   {n:'PEG0 to PEG3',at:'Configuration, PCI/PCIE Configuration',what:'Set all four to Auto. They are under Processor PCI Express Configuration.',p:[21,22]},
+   {n:'Restore AC Power Loss',at:'Configuration, Power Control Configuration',what:'Set it to Power On with the plus and minus keys.',p:[21,23]},
+   {n:'Max TOLUD',at:'Configuration, Chipset Configuration',what:'Set it to Dynamic. It is under Memory Configuration.',p:[21,24]},
+   {n:'Boot Priority Order',at:'Boot',what:'Move ATA HDD1 to the top with the plus key.',p:[21,25]},
+   {n:'Save and exit',what:'Press F10 and choose Yes. Windows then restarts.',p:25}]}]},
+ gaps:['The titling program itself (VTW software) has its own manual, the VTW Software Operation Manual. It could not be opened, so its screens are not in this guide.','The manual does not show the Info page of the utility.','Each phase line has its own Unity button (p. 15). The manual only says that Unity sets the values back to 0. In the copy, each button resets its own line.','The manual gives the status words but does not picture them in the box.','The BIOS pages are listed as text, not drawn.','The manual does not name the two rows of openings on the front.'],
+ unsure:['The colors of the case and parts. The manual only has line drawings.','How far connectors and the switch stick out.','The exact shape of the small front openings. The drawing is coarse.','The underside. The manual does not show it.'],
+ modelNote:'The model follows the drawings in the manual: front (p. 8), rear (p. 9) and outside dimensions (p. 19).'
+});
+}

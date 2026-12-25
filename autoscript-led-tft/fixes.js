@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["LED TFT On-Camera Prompters manual (PDF)", "https://autoscript.tv/wp-content/uploads/2022/11/led_tft-4980-1.pdf", "publication LED12TFT-4980/1, 2014"]], "items": [
+{"id": "f1", "n": "The unit does not power up", "p": [37], "do": [["", "Check that the power source is connected firmly, and that the DC adapter gets mains power."], ["", "Check the fuse and replace it if needed."]], "k": "dead no power"},
+{"id": "f2", "n": "No text or picture on the monitor", "p": [37], "do": [["", "Check that the video cable is connected and the source is on."], ["", "Press INPUT SELECTION until the right input shows."]], "k": "black screen"},
+{"id": "f3", "n": "The text looks noisy", "p": [37], "do": [["The video does not loop on to another device", "Switch the 75 ohm termination ON."], ["", "Use good screened video cables, with the screen earthed at both ends."]], "k": "poor quality picture interference"},
+{"id": "f4", "n": "The text is upside down or mirrored", "p": [37], "do": [["", "Press PICTURE ROTATION until it is right."]], "k": "flipped orientation"},
+{"id": "f5", "n": "The Eco+Plus+ mode dims or cuts the screen while you use the prompter", "p": [37], "do": [["", "Make the detection window bigger, so that it sees the text."]], "k": "goes dark power saving"}]});

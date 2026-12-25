@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice: Autoscript WSC and WFC</title>
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,Arial,sans-serif}h2{font-size:16px;margin:0 0 8px}section{margin:0 0 20px;max-width:640px}button,select,input{font:inherit}p{margin:8px 0}.s{color:var(--soft)}
+.v{height:230px;overflow:hidden;background:#000;color:#fff;border-radius:6px;position:relative;font-size:25px;line-height:40px;font-weight:500}.v>div{position:absolute;left:0;right:0;top:0;padding:0 18px 0 34px;will-change:transform}.v b{display:block;color:#ffd84a;height:40px}.v span{display:block;height:40px;white-space:nowrap}.v i{position:absolute;left:10px;top:12px;border:8px solid transparent;border-left:12px solid #fff}
+.c{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.c button,select{background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 13px;min-height:42px;cursor:pointer}.c button:active{border-color:var(--ac)}
+@media(max-width:420px){.v{font-size:20px}}label{display:block;font-weight:500;margin:12px 0 2px}input[type=range]{width:100%;height:42px;accent-color:var(--ac);margin:0}.r{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}select{width:100%}.hi{outline:3px solid #d9482b!important;outline-offset:3px;border-radius:6px}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.v.blank>*{visibility:hidden}.on{border-color:var(--ac)!important;box-shadow:inset 0 0 0 1px var(--ac)}.b{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}.b li{border:1px solid var(--line);border-radius:6px;padding:7px 12px}.b li.u{background:var(--btn)}</style></head><body>
+<script>
+/* Practice page for the wireless WSC and WFC set: #rat, #wfc, #rec or #scbw. The text and its window are our own: they only show what each control does to a text.
+   Commands: go(id) marks a control, act(id) works it. State for the 3D model: roll, pedal, rev, press, led, power, chan, rx, range, on. */
+const dev = (location.hash.slice(1) || 'rat'), rat = dev == 'rat', wfc = dev == 'wfc', rec = dev == 'rec', box = dev == 'scbw', ctl = rat || wfc, $ = q => document.querySelector(q);
+try { const t = parent.document.documentElement.dataset.theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+const STORY = ['The first story', 'The second story', 'The third story'], LINE = 40, CH = [...'0123456789ABCDEF'];
+const TXT = ['This is a practice text.', 'It moves with the control.', rat ? 'Tilt it further to go faster.' : 'Press further to go faster.', 'Let go to stop.', wfc ? 'Then try the other way.' : 'Then try the buttons.', 'The next story comes after this.'];
+const LAST = STORY.length * (TXT.length + 1) * LINE - LINE, tops = STORY.map((_, i) => i * (TXT.length + 1) * LINE);
+const S = { v: 0, pos: 0, press: '', power: true, chan: 0, other: 0, low: false, flash: false, reset: 0, hi: '', msg: '', rm: '', range: 0, on: [0, 0, 0, 0, 0], use: false }; let lh = 0, first = true, raf = 0, last = 0, pt, ut, ft;
+const btn = (a, n) => `<button data-a="${a}">${n}</button>`, view = `<div class="v" role="img" aria-label="Practice text"><div id="t">${STORY.map(n => `<b>${n}</b>${TXT.map(l => `<span>${l}</span>`).join('')}`).join('')}</div><i></i></div>`;
+const range = (id, n, min, l) => `<label for="${id}">${n}</label><div id="${id}box"><input type="range" id="${id}" min="${min}" max="100" value="0"><div class="r">${l.map(x => `<span>${x}</span>`).join('')}</div></div>`;
+const pick = (id, n) => `<label for="${id}">${n}</label><div id="${id}box"><select id="${id}">${CH.map((c, i) => `<option value="${i}">${c}${i > 13 ? ' (not a channel)' : ''}</option>`).join('')}</select></div>`;
+const radio = ctl ? `<section id="radio"><h2>Match the channels</h2><div class="c">${btn('power', 'Power switch')}${btn('low', 'Empty the battery')}</div><p id="pm"></p>${pick('chan', 'Channel switch of this control')}${pick('other', 'Channel switch of the receiver')}<p id="rm" aria-live="polite"></p></section>`
+  : rec ? `<section id="radio"><h2>Match the channels</h2>${pick('chan', 'Channel switch of this receiver')}${pick('other', 'Channel switch of the control')}<div class="c">${btn('use', 'Use the control')}</div><p id="rm" aria-live="polite"></p></section>`
+  : `<section id="sw"><h2>Switch the box on</h2><div class="c">${btn('power', 'Power switch')}</div><p id="pm" aria-live="polite"></p></section><section id="radio"><h2>Choose the channels</h2><div class="c">${btn('range:0', 'Channels 0 to 4')}${btn('range:5', 'Channels 5 to 9')}</div><p>Use a control that is set to:</p><div class="c">${CH.slice(0, 14).map((c, i) => btn('ch:' + i, c)).join('')}</div><p id="rm" aria-live="polite"></p></section>`;
+document.body.insertAdjacentHTML('afterbegin', `<div id="w">${ctl ? `<section><h2>Scroll a practice text</h2>${view}${rat ? range('thumb', 'Thumb rocker', -100, ['Backward, faster', 'Stop', 'Forward, faster']) + `<div class="c">${btn('stop', 'Let go')}</div><div class="c">${btn('prev', 'Previous')}${btn('next', 'Next')}${btn('both', 'Both together')}${btn('func', 'Function')}</div>`
+  : range('pedal', 'Pedal', 0, ['Not pressed', 'Fully pressed']) + range('rev', 'Reverse button', 0, ['Not pressed', 'Fully pressed']) + `<div class="c">${btn('stop', 'Let go')}</div>`}<p id="m" aria-live="polite"></p><p id="led" class="s"></p></section>` : ''}${radio}</div>`);
+const link = () => S.power && S.chan < 14 && S.chan == S.other, speed = () => link() ? S.v : 0, used = () => S.power && (S.v || S.press);
+const led = () => S.flash || (S.low && used() && Math.floor(performance.now() / 300) % 2 == 0) || (wfc && !S.low && S.power && !!S.v);
+const send = () => parent.postMessage({ sim: { state: { roll: rat ? S.v : 0, pedal: wfc ? Math.max(0, S.v) : 0, rev: wfc ? Math.max(0, -S.v) : 0, press: S.press, led: ctl && led(), power: S.power, chan: S.chan, rx: S.use && S.chan < 14 && S.chan == S.other, range: S.range, on: S.on } } }, '*');
+const size = () => { const h = Math.ceil($('#w').getBoundingClientRect().height) + 30; if (Math.abs(h - lh) > 1) { lh = h; parent.postMessage({ sim: { h } }, '*'); } };
+const mark = id => id ? document.getElementById(id + 'box') || document.getElementById(id) || $(`[data-a="${id}"]`) : null, C = i => CH[i];
+function draw() { const v = speed();
+  if ($('#pm')) $('#pm').textContent = box ? (S.power ? 'The box is on.' : 'The box is off.') : S.power ? 'The control is on.' : 'The control is off.';
+  for (const id of ['chan', 'other']) if ($('#' + id)) $('#' + id).value = S[id]; $('[data-a="low"]')?.classList.toggle('on', S.low); document.querySelectorAll('[data-a^="range:"]').forEach(b => b.classList.toggle('on', b.dataset.a == 'range:' + S.range));
+  if (ctl) { if (rat) $('#thumb').value = S.v * 100; else { $('#pedal').value = Math.max(0, S.v) * 100; $('#rev').value = Math.max(0, -S.v) * 100; }
+    $('#m').textContent = (S.v || S.msg) && !S.power ? 'Nothing happens, because the control is off.' : (S.v || S.msg) && !link() ? 'Nothing happens, because the channels of the control and the receiver differ.' : S.msg || (S.v ? `Scrolling ${v > 0 ? 'forward' : 'backward'}. ${rat ? 'Tilt' : 'Press'} further for more speed.` : rat ? 'Tilt the rocker to the right to scroll forward, to the left to scroll backward. It springs back to the stop.' : 'Press the pedal to scroll forward, or the reverse button to scroll backward.');
+    $('#led').textContent = S.low ? 'The battery is low. The light flashes when you use the control.' : '';
+    $('#rm').textContent = S.rm || (!S.power ? 'Set the channels now, while the control is off.' : S.chan > 13 ? `${C(S.chan)} is not a channel. Choose 0 to D.` : link() ? `Both are on channel ${C(S.chan)}. The receiver gets the signal.` : `The control is on channel ${C(S.chan)} and the receiver on ${C(S.other)}. The receiver gets nothing.`); place(); if (v && !raf) { last = 0; raf = requestAnimationFrame(run); } }
+  if (rec) $('#rm').textContent = S.chan > 13 || S.other > 13 ? 'E and F are not channels. Choose 0 to D.' : !S.use ? 'Set the channels and use the control.' : S.chan == S.other ? `Both are on channel ${C(S.chan)}. The light of the receiver is on.` : `The control is on channel ${C(S.other)} and the receiver on ${C(S.chan)}. The light stays off.`;
+  if (box) $('#rm').textContent = S.rm || `The box receives channels ${S.range} to ${S.range + 4}.`;
+  document.querySelectorAll('.hi').forEach(e => e.classList.remove('hi')); mark(S.hi)?.classList.add('hi'); send(); size(); }
+const place = () => $('#t').style.transform = `translateY(${-S.pos}px)`;
+function run(t) { raf = 0; const d = last ? Math.min(60, t - last) : 0, v = speed(); last = t; if (!v) return; S.pos = Math.max(0, Math.min(LAST, S.pos + v * d * .22)); first = true; place(); raf = requestAnimationFrame(run); }
+const tap = id => { S.press = id; clearTimeout(pt); pt = setTimeout(() => { S.press = ''; send(); }, 700); };
+const blink3 = () => { let n = 0; clearInterval(ft); ft = setInterval(() => { S.flash = n % 2 == 0 && n < 6; n++; send(); if (n > 6) clearInterval(ft); }, 260); };
+setInterval(() => { if (S.low && used()) send(); }, 150);
+function power(on) { S.power = on; S.v = 0; if (!ctl) return; if (on && S.chan == 15) { S.reset = 1; S.rm = 'The light flashes three times. Switch the control off again and choose a channel from 0 to D.'; blink3(); } else if (on && S.reset == 2) { S.reset = 0; S.rm = 'The radio is set up again and the control sends on channel ' + C(S.chan) + '.'; } else S.rm = ''; }
+function chan(id, i) { S[id] = i; S.use = false; S.rm = ''; if (ctl && id == 'chan') { if (S.reset && !S.power && i < 14) S.reset = 2; if (S.power) S.rm = 'Switch the control and the receiver off before you choose a channel.'; } }
+function act(a) { S.hi = ''; S.msg = ''; const now = tops.filter(t => t <= S.pos + 1).length - 1;
+  if (a == 'power' && !rec) { power(!S.power); if (box) { S.on = [0, 0, 0, 0, 0]; S.rm = ''; } }
+  else if (a == 'low' && ctl) S.low = !S.low;
+  else if (a == 'use' && rec) { S.use = true; clearTimeout(ut); ut = setTimeout(() => { S.use = false; draw(); }, 4000); }
+  else if (a == 'match' && !box) { S.power = true; S.chan = S.other = 3; S.rm = ''; if (rec) return act('use'); }
+  else if (a == 'differ' && !box) { S.power = true; S.chan = 3; S.other = 7; S.rm = ''; if (rec) return act('use'); }
+  else if (a == 'reset' && ctl) { S.power = false; S.chan = 15; S.hi = 'power'; S.rm = 'Step 1 is done: the control is off and its channel switch is on F. Now press the power switch.'; }
+  else if (box && /^range:[05]$/.test(a)) { S.range = +a.slice(6); S.on = [0, 0, 0, 0, 0]; S.rm = ''; }
+  else if (box && /^ch:\d+$/.test(a)) { const i = +a.slice(3) - S.range, ok = i >= 0 && i < 5; S.on = [0, 1, 2, 3, 4].map(j => S.power && ok && j == i ? 1 : 0); S.rm = !S.power ? 'The box is off.' : ok ? `The box gets the signal. The light for channel ${i}/${i + 5} is on.` : `The box does not receive channel ${C(+a.slice(3))}. It is set to channels ${S.range} to ${S.range + 4}.`; }
+  else if (ctl && a == 'stop') S.v = 0; else if (ctl && (a == 'fwd' || a == 'press')) S.v = .5; else if (ctl && (a == 'back' || a == 'revpress')) S.v = -.5;
+  else if (rat && a == 'both') { tap(['next', 'prev']); if (link()) { S.pos = 0; first = true; } S.msg = 'Back at the top of the script.'; }
+  else if (rat && a == 'next') { tap(a); const n = Math.min(tops.length - 1, now + 1); S.msg = n == now ? 'This is the last story.' : 'At the next story.'; if (n != now && link()) S.pos = tops[n]; first = false; }
+  else if (rat && a == 'prev') { tap(a); if (first && S.pos > tops[now] + 1) { if (link()) S.pos = tops[now]; S.msg = 'First press: back at the top of this story. Press again for the story before it.'; } else { const n = Math.max(0, now - 1); if (link()) S.pos = tops[n]; S.msg = n == now ? 'This is the first story.' : 'At the story before it.'; } first = false; }
+  else if (rat && a == 'func') { tap(a); S.msg = 'You choose in the WinPlus software what this button does. The guide does not name a function, so nothing happens to the text here.'; }
+  else return false;
+  draw(); }
+function go(id) { if (!mark(id)) return false; S.hi = id; S.msg = ''; draw(); return true; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+for (const id of ['thumb', 'pedal', 'rev']) { $('#' + id)?.addEventListener('input', e => { S.v = e.target.value / 100 * (id == 'rev' ? -1 : 1); if (rat && Math.abs(S.v) < .06) S.v = 0; S.hi = S.msg = ''; draw(); }); $('#' + id)?.addEventListener('change', () => { if (matchMedia('(pointer:fine)').matches) act('stop'); }); }
+for (const id of ['chan', 'other']) $('#' + id)?.addEventListener('change', e => { chan(id, +e.target.value); S.hi = ''; draw(); });
+addEventListener('message', e => { const m = e.data && e.data.guide; if (!m) return; if (m.go != null) go(m.go); if (m.act != null) act(m.act); }); addEventListener('resize', size); addEventListener('hashchange', () => location.reload());
+window.__sim = { go, act, S }; draw(); document.fonts?.ready.then(size);
+</script></body></html>

@@ -1,0 +1,22 @@
+/* What each touch screen shows, after pages 14 to 21 of the manual */
+window.GT={scr:{
+ home:'Four icons. The top bar shows the name of the system, and a red sign when there is an alarm.',
+ status:'State of the hardware and of the software. You can only read it.',
+ hw:'Green is good, red is a fault. The line HSL Status opens the state of the high speed link.',
+ hsl:'The ring that links several matrices. When the ring is whole, HSL + and HSL - are both green. The numbers are the matrices in the ring.',
+ sw:'Software versions, and whether the matrix is connected to the database. The arrow opens the second page.',
+ sw2:'Version of the firmware, and of the touch screen itself.',
+ tools:'Checks for maintenance: listen to an input, see the control contacts, set the key click, and check the panels.',
+ panels:'One dot for each of the 32 ports. It checks the data line to the panel, not the sound. Key explains the colours.',
+ pkey:'What the four colours mean.',
+ admin:'Restart, network settings, presets and logging in. The title on the screen is Settings.',
+ sys:'Name and network settings. After Log In, the arrow at the end of a line lets you change it. Restart after a change.',
+ sys2:'Address of the database, and the identity (EDH) of this matrix.',
+ login:'Enter the password with the number keys, like letters on a phone. The standard password trilogy is 8745649. The real screen shows stars.',
+ pre:'Stored settings of all your matrices. Choose one to give a spare matrix the identity of a broken one.',
+ pset:'The settings of the preset. The green tick restarts the matrix with these settings.',
+ info:'Hardware versions, pin tables of the connectors, and codes for the manuals. You can only read it.',
+ isys:'Type and version of the main board, the option boards and the DSP board. The manual shows the word text in place of the values.',
+ wire:'Pin table of one connector, here the fault loop. The screen has such a table for each connector.',
+ man:'Each icon shows a QR code. Scan it with a phone to download that manual.'},
+say:{mon:'Monitor lets you listen to each input of the matrix with a headset on the front. The manual has no picture of this screen.',gpi:'GPI shows the state of the control inputs. The manual has no picture of this screen.',gpo:'GPO shows the state of the control outputs. The manual has no picture of this screen.',routes:'Routes is grey. The manual says that it is not available.',setup:'Setup has one setting: the click of the touch screen on or off. The manual has no picture of it.',reload:'After you confirm, the matrix gets the newest configuration from the database and restarts with it.',edit:'A keypad opens to change the value. Enter an IP address with three digits in each part, such as 192.168.025.001. The manual has no picture of this keypad.',edh:'The EDH address is the identity of the matrix: E is kept for later, D is the place or network, H is the matrix. The configuration makes it, so enter the value that Gateway shows.',preno:'The manual only shows the details of preset 1.',preok:'The matrix restarts with the settings of this preset. Remove the old matrix first, or two units have the same address.',nopic:'The manual has no picture of what this opens.',qr:'A QR code appears for this manual. It is not copied here.'}};

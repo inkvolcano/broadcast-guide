@@ -1,0 +1,13 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["V-02HD Reference Manual (05), for version 1.2 or later", "https://static.roland.com/assets/media/pdf/V-02HD_reference_eng05_W.pdf", ""]], "items": [
+{"id": "f1", "n": "There is no picture on an input", "p": [57], "do": [["The source is copy-protected (HDCP)", "Turn \"HDCP\" on in the menu."]], "k": "no image, no video, black"},
+{"id": "f2", "n": "Video from a computer flickers or tears", "p": [57], "do": [["Fast moving video from a computer can go out of sync. This is called \"tearing\"", "This is not a fault."]], "k": "laptop, distorted, skewed"},
+{"id": "f3", "n": "There is no picture on the output", "p": [57], "do": [["The [OUTPUT FADE] knob is turned to one side", "Put the knob in the center."], ["The display does not support copy protection (HDCP)", "Connect a display that supports HDCP."]], "k": "no image, no video, black"},
+{"id": "f4", "n": "The picture shows \"snow\" noise", "p": [57], "do": [["The HDMI signal does not come through right", "Connect the HDMI cable again."]], "k": "noise"},
+{"id": "f5", "n": "Colors are wrong", "p": [57], "do": [["The color space of the output and the display don't match", "Change \"COLOR SPACE\" of that output in the menu, or change it on the display."]], "k": "colour"},
+{"id": "f6", "n": "The edges of the picture are cut off", "p": [57], "do": [["The display uses overscan", "Change the settings of the display."]]},
+{"id": "f7", "n": "A logo or key can't be composited", "p": [57], "do": [["The wrong key type or color is chosen", "Choose the key type (extraction color) that matches the background of the logo, then adjust the key level."]], "k": "dsk, keyer, chroma, luma"},
+{"id": "f8", "n": "Switching is not complete with the video fader", "p": [57], "do": [["Use and transport can shift the fader", "Run the video fader calibration from the menu."]], "k": "t-bar"},
+{"id": "f9", "n": "A still image can't be loaded", "p": [57], "do": [["The format or resolution is not supported", "Use an image the unit supports."]], "k": "photo, picture"},
+{"id": "f10", "n": "There is no or too little sound", "p": [57], "do": [["The volume is turned down, on the unit or on the connected amplifier", "Turn up the inputs, the output and the amplifier."], ["The sound is muted", "Turn muting off."]], "k": "audio"},
+{"id": "f11", "n": "Buttons and knobs don't work", "p": [57], "do": [["Panel lock is on", "Turn panel lock off in the way the manual describes."]], "k": "locked"}]});

@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["On-Camera Prompter Accessories manual (PDF)", "https://autoscript.tv/wp-content/uploads/2022/11/prompt_acc-4980-1.pdf", "publication ACC-4980/1, 2014"]], "items": [
+{"id": "f1", "n": "The accessory does not power up", "p": [25], "do": [["", "Check that the DC power source is connected firmly."]], "k": "dead no power"},
+{"id": "f2", "n": "The tally does not change colour", "p": [25], "do": [["", "Check the tally connections."], ["", "Turn the trim control of the opto sensor to change its threshold."], ["", "Check that the sensor sits over the tally light of the camera, and that this light works."]], "k": "red no tally clockplus"},
+{"id": "f3", "n": "The timecode is missing or not correct (ClockPlus)", "p": [25], "do": [["", "Check that the LTC or VITC source is connected and active."]], "k": "clock time"}]});

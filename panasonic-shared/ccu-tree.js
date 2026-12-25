@@ -6,7 +6,7 @@
           a menu can have br = [index of the first line of page 2, 3 …], gt = title as >> NAME 1/2, apply = settings count only after SET EXECUTE (2 = per page); pad = digits; p page; note; f = needs an option (see flags in the menu data); fo = pattern of values that need the option */
 window.CCU_TREE={
  opts(v,pad){return (v||'').split('|').filter(Boolean).flatMap(o=>{const m=o.match(/^([-−+]?[\d.]+)\.\.([-−+]?[\d.]+)(?:\/([\d.]+))?(\D*)$/);if(!m)return [o];
-  const a=+m[1],b=+m[2],dec=(m[3]||m[1]).split('.')[1]?.length||0,st=+m[3]||1,u=m[4]||'',n=Math.round((b-a)/st)+1;return Array.from({length:n},(_,i)=>{const x=a+i*st;return (x<-1e-9?'-':a<0&&x>1e-9?'+':'')+Math.abs(x).toFixed(dec).padStart(pad||0,'0')+u})})},
+  const a=+m[1],b=+m[2],dec=(m[3]||m[1]).split('.')[1]?.length||0,st=+m[3]||1,u=m[4]||'',n=Math.round((b-a)/st)+1;return Array.from({length:n},(_,i)=>{const x=a+i*st;return (x<-1e-9?'-':a<0&&x>1e-9&&!window.CCU_MENU?.np?'+':'')+Math.abs(x).toFixed(dec).padStart(pad||0,'0')+u})})},
  text(v){return (v||'').split('|').filter(Boolean).map(o=>o.replace(/^(.+?)\.\.([^/]+?)(?:\/([\d.]+))?(\D*)$/,(_,a,b,s,u)=>a.replace('-','−')+' to '+b.replace('-','−')+u+(s?' in steps of '+s:''))).join(', ')},
  /* every line with its place: "0.2.1" */
  walk(M){const out=[];const go=(m,path,at)=>{(m.k||[]).forEach((c,i)=>go(c,[...path,i],[...at,c.n]));(m.i||[]).forEach((l,i)=>out.push({l,m,go:[...path,i].join('.'),at}))};go(M,[],[]);return out},

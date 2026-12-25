@@ -1,0 +1,9 @@
+/* Display of the Green-GO slim interfaces, drawn after the pictures in the sections The user interface and The setup menu. 528 x 352 units = 96 x 64 dots. */
+const SI0=(dev,x={})=>({dev,scr:'main',vals:{},...x}),SILED='#1565ff';
+function siDraw(c,W,H,S){c.save();c.scale(W/528,H/352);const F=(t,x,y,s,f='#fff',al='left',max=500)=>{c.fillStyle=f;c.font=`700 ${s}px Arial,Helvetica,sans-serif`;c.textAlign=al;c.textBaseline='alphabetic';c.fillText(t,x,y,max)},R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};R(0,0,528,352,'#010101');
+ const user=S.vals['User/Select User']||SIN[S.dev];
+ if(S.scr=='menu'&&S.list){const {title,rows,sel}=S.list;c.font='700 50px Arial,Helvetica,sans-serif';const tw=Math.min(400,c.measureText(title).width),a=264-tw/2-16;F(title,264,62,50,'#fff','center',400);for(const y of [32,54]){R(8,y,a-8,5,'#fff');R(528-a,y,a-8,5,'#fff')}const top=Math.max(0,Math.min(sel-1,rows.length-3));rows.slice(top,top+3).forEach((t,i)=>{const y=88+i*84;if(top+i==sel)R(0,y,528,78,'#ff8a00');F(t,22,y+57,50,'#fff','left',490)})}
+ else if(S.scr=='setup'){F('Setup',44,196,54);for(const y of [50,300]){c.strokeStyle='#fff';c.lineWidth=7;c.beginPath();c.moveTo(108,y);c.lineTo(24,y);c.moveTo(60,y-34);c.lineTo(24,y);c.lineTo(60,y+34);c.stroke()}}
+ else if(user=='Line In/Out'){F(user,20,58,50);F('In: '+(S.vals['In/ID']||'None'),20,170,50);F('Out: '+(S.vals['Out/ID']||'None'),20,290,50)}
+ else{F(user,20,58,50);const g=(n,i)=>{const v=S.vals[`User/Channels/CH ${n}/Assign`];return v==null?i:v=='None'?'':v};F('1',20,128,50,'#ff8a00');F(g(1,'Sound'),134,128,50);F('Talk',20,190,50);R(174,155,131,33,'#0d8136');R(305,155,79,33,'#ff8a00');R(371,153,4,37,'#fff');F('3',20,260,50,'#2b5fc4');F(g(3,'All'),134,260,50);F('Lst',20,322,50);R(174,287,131,33,'#0d8136');R(305,287,52,33,'#ff8a00');R(365,285,4,37,'#fff')}
+ c.restore()}

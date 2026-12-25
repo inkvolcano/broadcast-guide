@@ -88,8 +88,8 @@ const turn=G(cam),circ=(y,r,n=96)=>Array.from({length:n},(_,i)=>{const a=-i/n*2*
 const Xi=h=>h>163?55.6:h>141?49.1+(h-141)/22*6.5:h>105?49.1:49.1-(20-Math.sqrt(Math.max(0,400-(105-Math.max(h,85.3))**2))),
  Xe=[[63,65.2],[69,65.2],[75,77],[80.8,81.4],[90,82],[105,81.9],[127.7,79],[179.9,73],[210.7,68],[214,63],[216.5,58.6],[217.8,56.2]],
  Xo=[[63,76.3],[67.4,82.6],[76.4,90.2],[87.5,93.8],[127.7,93.6],[141.1,92],[161.2,87.5],[183.5,81.3],[196.9,76.8],[208,71.2],[210.7,69]],
- Wa=h=>h>179.5?Math.sqrt(Math.max(0,38.4**2-(h-179.5)**2)):h<100?38.4+14*(1-Math.sqrt(Math.max(0,1-((100-Math.max(82.6,h))/17.4)**2))):38.4;
-for(const s of [1,-1]){const hs=[84,85.3,87,90,95,100,105,115,128,141,152,163,179.5,190,198,204,208,210.7,214,216.4,217.7];
+ Wa=h=>h<84?40+(h-63)*.33:h>179.5?Math.sqrt(Math.max(0,38.4**2-(h-179.5)**2)):h<100?38.4+14*(1-Math.sqrt(Math.max(0,1-((100-Math.max(82.6,h))/17.4)**2))):38.4;
+for(const s of [1,-1]){const hs=[63,64.5,69,72,75,78,81,84,85.3,87,90,95,100,105,115,128,141,152,163,179.5,190,198,204,208,210.7,214,216.4,217.7];
  const a=loft(hs.map(h=>{const w=Math.max(4,Wa(h)),i=Xi(h),e=Math.max(i+.5,at(Xe,h));return [[i+1.5,h,w],[e,h,w],[e,h,-w],[i+1.5,h,-w],[i,h,-w+1.5],[i,h,w-1.5]].map(p=>[s*p[0],p[1],p[2]])}),blk,{crease:30});turn.add(a);k.part('yoke',a,{zoom:11,at:[s*60*S,120*S,38*S]});
  const hh=[63,65,67.4,72,76.4,81,87.5,97,110,127.7,141,152,161.2,172,183.5,190,196.9,203,208,210.4],v=loft(hh.map(h=>{const e=at(Xe,h)-.4,o=at(Xo,h),w=(h>179.5?Math.sqrt(38.4**2-(h-179.5)**2):h<74?36.5+(h-63)*.17:38.4)+.35,q=[];for(let i=0;i<=20;i++){const t=PI*(i/20-.5),c=Math.pow(Math.max(0,Math.cos(t)),.55),z=Math.sign(Math.sin(t))*Math.pow(Math.abs(Math.sin(t)),.72);q.push([s*(e+(o-e)*c),h,z*w])}q.push([s*(e-1),h,w-.4],[s*(e-1),h,-w+.4]);return q}),shell,{crease:24});turn.add(v);k.part('shell',v,{zoom:11,at:[s*92*S,130*S,0]})}
 
@@ -131,7 +131,7 @@ k.screens.push(s=>{turn.rotation.y=-(s.pan||0)*PI/180;head.rotation.x=-(s.tilt||
  tx('Preset',127,551,1.5,'#17191b');tx('Reset',367,551,1.5,'#17191b');{const g=btn('rpreset',rb(9.8,5.6,1.7,.5,grn),127,595);put(g,rb(4,2.3,.1,.3,whi,0),0,0,1.7)}btn('rreset',rb(9.8,5.6,1.7,.5,key),367,595,'↩',3);
  tx('Menu',109,665);{const g=btn('rmenu',cyl(2.7,1.7,blu),109,707);put(g,rb(3,2.2,.1,.2,k.mat('#cfe9fb'),0),0,0,1.7);for(const y of [.4,-.3])put(g,box(2,.25,.05,blu),0,y,1.8)}tx('Back Light',387,661,1.5);btn('rback',cyl(2.6,1.7,key),387,706,'☼',3.4);
  put(p,cyl(10.6,.35,k.mat('#1f5c8c',{roughness:.95,metalness:0})),0,E(832));
- for(const [id,x,y,w,h,l] of [['rtilt',247,708,7.3,10.4,'▲\nTilt'],['rtilt',247,956,7.3,10.4,'Tilt\n▼'],['rpan',132,832,9.6,7.8,'◀Pan'],['rpan',362,832,9.6,7.8,'Pan▶']])btn(id,rb(w,h,1.7,.7,key),x,y,l,1.7);btn('rhome',cyl(4.4,2,key),247,832,'↵',3.6);
+ for(const [id,x,y,w,h,l] of [['rtilt',247,708,7.3,10.4,'▲\nTilt'],['rtilt',247,956,7.3,10.4,'Tilt\n▼'],['rpan',132,832,9.6,7.8,'◀Pan'],['rpan',362,832,9.6,7.8,'Pan▶']])btn(id,rb(w,h,1.7,.7,key),x,y,l,1.7);btn('rhome',cyl(4.4,1.7,key),247,832,'↵',3.6);
  tx('Pan / Tilt\nReset',387,907,1.5);line(p,[[325,905],[368,945]].map(([a,b])=>[A(a),E(b)]),.25,.06,'#62b4ee');btn('rptreset',cyl(2.6,1.7,blu),387,958,'↩',2.6);
  put(p,rb(20,19.8,.12,.4,k.mat('#50722c',{roughness:.95,metalness:0}),0),0,E(1115));tx('Zoom',247,1035,1.7,'#17191b');for(const [id,x,l,a,c] of [['rslow',196,'Slow','⌃','⌄'],['rfast',298,'Fast','+','−']]){const g=btn(id,rb(6.2,14.4,1.7,.7,key),x,1124,l,1.7);put(g,txt(a,2.4,{color:'#a9a49f'}),0,4.2,1.75);put(g,txt(c,2.4,{color:'#a9a49f'}),0,-4.2,1.75)}
  boxl(65,1249,429,1362);{const w=box(6.4,2,.1,k.mat('#231c17'));put(p,w,0,E(1249),.01);tx('Focus',247,1249,1.7)}line(p,[[204,1290],[204,1276],[380,1276]].map(([a,b])=>[A(a),E(b)]),.2);line(p,[[291,1276],[291,1290]].map(([a,b])=>[A(a),E(b)]),.2);

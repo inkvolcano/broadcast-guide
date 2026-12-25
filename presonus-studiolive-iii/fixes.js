@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["StudioLive Series III Owner's Manual (PDF)", "https://shop.ccisolutions.com/StoreFront/jsp/pdf/studioLive_seriesIII_ownersManual.pdf", "April 2019"]], "items": [
+{"id": "f1", "n": "The faders have no effect on the sound", "p": [154], "do": [["The channels are not assigned to the main bus", "Press Main Mix, move a fader and look at the main meter. If nothing changes, assign the channels to Main."]], "k": "no sound"},
+{"id": "f2", "n": "The internal effects are not in the main mix", "p": [154], "do": [["The level is too low", "Press Aux in the Metering section, check the FX buses and raise the effect return."], ["The FX bus is not assigned to the main output", "Select each FX bus and assign it in the Fat Channel."]], "k": "reverb delay"},
+{"id": "f3", "n": "You hear nothing on the solo bus", "p": [154], "do": [["", "Turn up the solo volume and the headphone or monitor volume, and select only Solo in the Monitor section."]], "k": "no sound pfl afl"},
+{"id": "f4", "n": "You do not hear the main mix in the headphones", "p": [154], "do": [["", "Choose the Main mix as the source for the headphones, and turn up their level."]], "k": "no sound phones"},
+{"id": "f5", "n": "The monitor controls do not change the sound", "p": [154], "do": [["The speakers are on the Main outputs", "Connect them to the Control Room outputs."]], "k": "routing"},
+{"id": "f6", "n": "The main fader does not change the level", "p": [154], "do": [["The speakers are on the Control Room outputs", "Connect them to the Main outputs."]], "k": "volume"},
+{"id": "f7", "n": "Rec Errors is yellow", "msg": 1, "p": [82], "do": [["The SD card can hardly keep up, so errors can occur", ""]], "k": "recording card slow"}]});

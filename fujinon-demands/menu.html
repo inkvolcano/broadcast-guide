@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice panel of the Fujinon ERD-40A and EPD-41A</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:940px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:18px}
+.row{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0 0 6px;font-weight:600;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sw button{min-height:42px;min-width:52px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.sw button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+#say{min-height:3.1em;margin:0;padding:11px 14px;font-size:15px;background:#1f2324;border-radius:4px}
+input[type=range]{width:100%;min-height:32px;accent-color:#86d3d1}
+.lens{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:15px;align-items:center}.bar{height:10px;background:#2b2f31;position:relative;border-radius:2px}.bar i{position:absolute;top:-4px;width:4px;height:18px;background:#fff1dc;transform:translateX(-2px)}.ends{display:flex;justify-content:space-between;font-size:13px;color:#b5bcbd}
+.on{display:flex;flex-wrap:wrap;gap:4px 14px}.on span{color:#8f979a}.on span::before{content:"";display:inline-block;width:12px;height:5px;margin-inline-end:5px;vertical-align:3px;background:#3a3f41}.on .y{color:#fff}.on .y::before{background:#fff1dc}
+.on .a1.y::before{background:#7dff2e}.on .a2.y::before{background:#ffa51e}
+.dips{display:grid;gap:16px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.dip{display:grid;gap:5px 9px;grid-template-columns:1.1em 3.7em minmax(0,1fr);align-items:center;font-size:15px}.dip button{min-height:32px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.dip button[aria-pressed=true]{background:#e8ebea;color:#141617}.dip span{color:#c0c6c7}.hi{outline:2px solid #ece93a;outline-offset:2px}
+@media(max-width:700px){main{padding:12px}}
+</style></head><body><main><p id="say" aria-live="polite"></p><div class="lens" id="lens"></div><div class="row" id="row"></div><div class="dips" id="dips"></div></main>
+<script>
+/* Practice panel. ERD-40A-D01: operation manual PDF p. 1-3. EPD-41A-D01/D02: operation manual PDF p. 1-2. The switches start as they leave the factory. */
+{const $=q=>document.querySelector(q),E=new URLSearchParams(location.search).get('m')!='epd41';
+const X=E?{d1:[0,0,0,0,0,0,0,0],d2:[0,1,1,0,0,0,0,0],l1:0,l2:0,ring:0,rev:0,speed:5,torque:0}:{d:[0,0,0,0,0,0,0,0],l:0,foc:0,rev:0,mode:1,torque:0};
+const L={zoom:.3,focus:.4,ois:0,ext:0,eng:0,pd:0,vtr:0,r1:0,r2:0,r3:0};let msg='',hi='',last='',flash=0,mem=null,goal=null,pre=0,ver=2;
+const F=(n,l,i)=>`<fieldset${i?` id="${i}"`:''}><legend>${n}</legend><div class="sw">${l.map(([t,a])=>`<button data-a="${a}">${t}</button>`).join('')}</div></fieldset>`;
+const N1=['Stabilizer','Preset, zoom only','Preset, zoom and focus','Extender','Intercom, engineer (ENG)','Intercom, producer (PD)','Zoom mode, bit 1','Zoom mode, bit 2'],N2=['Swap RET2 and AUX2','Return switch 1 works','Return switch 2 works','VTR','Extender','Intercom, engineer (ENG)','Intercom, producer (PD)','Stabilizer'],NE=['AUX1 is return 1','Swap AUX1 and AUX2','AUX2 is return 2','AUX2 is stabilizer','AUX2 is focus preset','Spare','Spare','Spare'];
+const dip=(t,k,l)=>`<fieldset><legend>${t}</legend><div class="dip">${l.map((n,i)=>`<b>${i+1}</b><button data-a="flip:${k}:${i}" id="s_${k}${i+1}" aria-label="${n}"></button><span>${n}</span>`).join('')}</div></fieldset>`;
+$('#lens').innerHTML=(E?`<b>Zoom of the lens</b><div><div class="bar"><i id="bz"></i></div><div class="ends"><span>Wide</span><span>Tele</span></div></div>`:'')+`<b>Focus of the lens</b><div><div class="bar"><i id="bf"></i></div><div class="ends"><span>Near (MOD)</span><span>Infinity</span></div></div><b>Now on</b><div class="on" id="on"></div>`;
+$('#row').innerHTML=E?`<fieldset><legend>Thumb ring</legend><input type="range" id="ring" min="-100" max="100" value="0" aria-label="Thumb ring, left to right"><div class="ends"><span>Counterclockwise</span><span>Clockwise</span></div></fieldset>`+F('AUX1 switch',[['Press','aux1:p'],['Hold','aux1:h']])+F('AUX2 switch',[['Press','aux2:p'],['Hold','aux2:h']])+F('Return switches',[['1','ret:1'],['2','ret:2'],['1 and 2 together','ret:3']])+F('Zoom speed knob',[['Slower','speed:-1'],['Faster','speed:+1']])+F('Reverse switch',[['One side','rev:0'],['Other side','rev:1']])+F('Focus demand',[['Nearer','fd:-1'],['Farther','fd:+1']])
+:`<fieldset><legend>Focus control knob</legend><input type="range" id="foc" min="0" max="100" value="40" aria-label="Focus control knob"><div class="ends"><span>Counterclockwise</span><span>Clockwise</span></div></fieldset>`+F('Version',[['D01, 1 turn','ver:1'],['D02, 2 turns','ver:2']])+F('AUX1 switch',[['Press','aux1:p'],['Hold','aux1:h']])+F('AUX2 switch',[['Press','aux2:p'],['Hold','aux2:h']])+F('Reverse switch',[['Left side down','rev:0'],['Right side down','rev:1']])+F('MODE switch',[['N','mode:0'],['S','mode:1'],['F','mode:2']]);
+$('#dips').innerHTML=E?dip('Function switches 1 (SW1), for AUX1','d1',N1)+dip('Function switches 2 (SW2), for return and AUX2','d2',N2):dip('Function switches','d',NE);
+const f1=()=>[0,1,2,3,4,5].find(i=>X.d1[i]),f2=()=>[7,6,5,4,3].find(i=>X.d2[i]),fe=()=>[2,3,4].find(i=>X.d[i]);
+const curve=()=>X.d1[6]==X.d1[7]?['Normal',2.4]:X.d1[6]?['A',2]:['B',2.9];
+const show=()=>{const w=E?[['a1','AUX1 indicator',X.l1],['a2','AUX2 indicator',X.l2],['','Stabilizer',L.ois],['','Extender',L.ext],['','VTR recording',L.vtr],['','Intercom ENG',L.eng],['','Intercom PD',L.pd],['','Return 1',L.r1],['','Return 2',L.r2],['','Return 3',L.r3]]:[['','Indicator',X.l],['','Stabilizer',L.ois],['','Return 1',L.r1],['','Return 2',L.r2]];
+ $('#on').innerHTML=w.map(([c,n,v])=>`<span class="${c} ${v?'y':''}">${n}</span>`).join('');if(E)$('#bz').style.left=L.zoom*100+'%';$('#bf').style.left=L.focus*100+'%';
+ for(const b of document.querySelectorAll('[data-a]')){const [t,k,v]=b.dataset.a.split(':');if(t=='rev'||t=='mode')b.setAttribute('aria-pressed',X[t]==k);if(t=='ver')b.setAttribute('aria-pressed',ver==k);if(t=='flip'){const o=!!X[k][v];b.setAttribute('aria-pressed',o);b.textContent=o?'ON':'OFF'}}
+ for(const e of document.querySelectorAll('.hi'))e.classList.remove('hi');if(hi)$('#'+hi)?.classList.add('hi');
+ $('#say').textContent=msg||(E?'The switches start as they leave the factory: only return switch 1 and 2 are ON, so AUX1 and AUX2 do nothing yet.':'The switches start as they leave the factory: all OFF, so AUX1 and AUX2 do nothing yet.');
+ const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:JSON.parse(j)}}},'*')}};
+const pulse=(k,t)=>{L[k]=1;msg=t;setTimeout(()=>{L[k]=0;show()},900)};
+/* jobs of a switch on the ERD-40A */
+const job={ois:l=>{L.ois=L.ois?0:1;X[l]=L.ois;msg=L.ois?'The stabilizer is on and the indicator lights.':'The stabilizer is off and the indicator goes out. The stabilizer stops in the middle.'},
+ ext:()=>{L.ext=L.ext?0:1;msg='Extender '+(L.ext?'on.':'off.')},eng:()=>{L.eng=L.eng?0:1;msg='Intercom to the engineer '+(L.eng?'on.':'off.')},pd:()=>pulse('pd','Intercom to the producer: on for as long as you hold the switch.'),vtr:()=>{L.vtr=L.vtr?0:1;msg='The recorder '+(L.vtr?'starts.':'stops.')},
+ pre:(both,h)=>{if(h){flash=1;pre=0;goal=null;msg='The indicator flashes. '+(both?'Set the zoom with the thumb ring and the focus with the focus demand':'Set the zoom with the thumb ring')+', then press AUX1 to store it.'}
+  else if(flash){flash=0;X.l1=0;mem={z:L.zoom,f:both?L.focus:null};msg='Stored. The indicator goes out. Press AUX1 to go back to this position.'}
+  else if(!mem)msg='Nothing is stored yet. Hold AUX1 first.';else{pre=1;goal={z:mem.z,f:both?mem.f:null};X.l1=1;msg='The lens moves to the stored '+(both?'zoom and focus':'zoom')+' and the indicator lights. Turn the thumb ring to release it.'}}};
+const ret=n=>{const a=X.d2[1],b=X.d2[2];if(n==3){a&&b?pulse('r3','Return 3: both switches together.'):msg='Return 3 needs both return switches to be ON, SW2-2 and SW2-3.';return}n==1?(a?pulse('r1','Return 1: on for as long as you hold it.'):msg='Return switch 1 is turned off with SW2-2.'):(b?pulse('r2','Return 2: on for as long as you hold it.'):msg='Return switch 2 is turned off with SW2-3.')};
+const A2=()=>{const i=f2();if(i==null)return msg='AUX2 has no function. Turn one of SW2-4 to SW2-8 on.';({7:()=>job.ois('l2'),6:job.pd,5:job.eng,4:job.ext,3:job.vtr})[i]()};
+const press=(n,h)=>{if(E){if(n==1){const i=f1();if(i==null)return msg='AUX1 has no function. Turn one of SW1-1 to SW1-6 on.';({0:()=>job.ois('l1'),1:()=>job.pre(0,h),2:()=>job.pre(1,h),3:job.ext,4:job.eng,5:job.pd})[i]()}else X.d2[0]?ret(2):A2();return}
+ const as=X.d[1]?3-n:n;if(as==1)return X.d[0]?pulse('r1','Return 1: on for as long as you hold it.'):msg='No function. Turn function switch 1 on for return 1.';
+ const i=fe();if(i==null)return msg='No function. Turn function switch 3, 4 or 5 on.';if(i==2)return pulse('r2','Return 2: on for as long as you hold it.');if(i==3){L.ois=L.ois?0:1;X.l=L.ois;return msg=L.ois?'The stabilizer is on and the indicator lights.':'The stabilizer is off and the indicator goes out.'}
+ if(h){flash=1;pre=0;msg='The indicator flashes. Focus with the knob, then press the switch to store the position.'}else if(flash){flash=0;X.l=0;mem=knobF();L.focus=mem;msg='Stored. The indicator goes out.'}else if(pre){pre=0;X.l=0;goal={f:knobF()};msg='The preset is off. The focus goes back to where the knob stands, and the indicator goes out.'}else if(mem==null)msg='Nothing is stored yet. Hold the switch first.';else{pre=1;base=kn;X.l=1;goal={f:mem};msg='The focus moves to the stored position and the indicator lights. Press again to cancel.'}};
+let kn=.4,base=.4;const knobF=()=>X.rev?kn:1-kn,cl=v=>Math.max(0,Math.min(1,v));
+const setK=v=>{const o=kn;kn=cl(v);X.foc=Math.round((kn-.4)*360*ver);if(pre)L.focus=cl(L.focus+(kn-o)*(X.rev?1:-1));else{goal=null;L.focus=knobF()}};
+const relamp=()=>{flash=0;pre=0;goal=null;if(E){const a=f1(),b=f2();X.l1=a==0?L.ois:0;X.l2=b==7?L.ois:0}else X.l=fe()==3?L.ois:0};
+const act=a=>{const [t,k,v]=a.split(':');hi='';msg='';
+ if(t=='aux1'||t=='aux2')press(+t[3],k=='h');
+ else if(t=='flip'){const i=+v,o=X[k][i]=X[k][i]?0:1;hi='s_'+k+(i+1);if(!(k=='d'&&i>4)&&!(k=='d1'&&i>5))relamp();const nm=k=='d1'?'AUX1':'AUX2';
+  if(k=='d1')msg=i>5?'Zoom mode: '+curve()[0]+'.'+({A:' The speed rises sooner when you turn the ring.',B:' The speed rises later when you turn the ring.'}[curve()[0]]||''):(f1()==null?'AUX1 has no function now.':'AUX1 now does: '+N1[f1()].toLowerCase().replace('(eng)','(ENG)').replace('(pd)','(PD)')+'.'+(o&&f1()!=i?' SW1-'+(f1()+1)+' goes before SW1-'+(i+1)+'.':''))+(i==0?' Switch the lens power off before you change SW1-1.':'');
+  if(k=='d2')msg=i==0?(o?'Return switch 2 now does the job of AUX2, and AUX2 is return 2.':'Return switch 2 and AUX2 have their own functions again.'):i<3?'Return switch '+i+(o?' works.':' does nothing.'):f2()==null?'AUX2 has no function now.':'AUX2 now does: '+N2[f2()].toLowerCase().replace('vtr','VTR').replace('(eng)','(ENG)').replace('(pd)','(PD)')+'.'+(o&&f2()!=i?' SW2-'+(f2()+1)+' goes before SW2-'+(i+1)+'.':'');
+  if(k=='d')msg=(i>4?'A spare switch. It does nothing.':i==0?'AUX1 '+(o?'is return switch 1.':'has no function.'):i==1?(o?'AUX1 and AUX2 swap their functions.':'AUX1 and AUX2 have their own functions again.'):fe()==null?'AUX2 has no function now.':NE[fe()]+'.'+(o&&fe()!=i?' Switch '+(fe()+1)+' goes before switch '+(i+1)+'.':''))+' On the real unit, switch the lens power off before you change these switches.'}
+ else if(t=='ret'){if(k==2&&X.d2[0])A2();else ret(+k)}
+ else if(t=='ring'){X.ring=Math.max(-1,Math.min(1,+k));if(E&&$('#ring'))$('#ring').value=X.ring*100;if(X.ring){if(pre){pre=0;X.l1=0;msg='The preset is released and the indicator goes out. '}goal=null;msg+=((X.ring>0)!=!!X.rev?'Zooming to tele.':'Zooming to wide.')+' The further you turn the ring, the faster.'}else msg='The zoom stops.'}
+ else if(t=='speed'){X.speed=Math.max(1,Math.min(10,X.speed+(+k)));msg='The highest zoom speed is '+(+k>0?'higher':'lower')+' now. The knob also sets how fast a preset is recalled.'}
+ else if(t=='torque'){X.torque=Math.max(-5,Math.min(5,X.torque+(+k)));msg=+k>0?'Clockwise: '+(E?'the thumb ring':'the focus knob')+' turns heavier.':'Counterclockwise: '+(E?'the thumb ring':'the focus knob')+' turns lighter.'}
+ else if(t=='rev'){X.rev=+k;if(!E)setK(kn);msg=E?'The zoom now goes the other way when you turn the ring.':X.rev?'Turn the knob clockwise to focus towards infinity.':'Turn the knob counterclockwise to focus towards infinity.'}
+ else if(t=='fd'){L.focus=cl(L.focus+(+k)*.1);msg='The focus demand sets the focus. This demand only sets the zoom.'}
+ else if(t=='foc'||t=='turn'){setK(t=='foc'?+k:kn+(+k)*.1);$('#foc').value=kn*100;msg=flash?'Press the switch to store this position.':pre?'The preset is on, so the knob moves the focus from the stored position.':'The focus follows the knob.'}
+ else if(t=='ver'){ver=+k;setK(kn);msg=ver==1?'EPD-41A-D01: one turn of the knob covers the whole focus range.':'EPD-41A-D02: two turns of the knob cover the whole focus range.'}
+ else if(t=='mode'){X.mode=+k;msg=['Near: fine focusing at the closest distance (MOD).','Standard focusing.','Far: fine focusing at infinity.'][+k]}show()};
+setInterval(()=>{let c=0;if(E&&X.ring&&!goal){const d=Math.sign(X.ring)*(X.rev?-1:1),v=Math.abs(X.ring)**curve()[1]*X.speed*.006,o=L.zoom;L.zoom=cl(o+d*v);c=o!=L.zoom}
+ if(goal){for(const [q,n] of [['z','zoom'],['f','focus']])if(goal[q]!=null){const d=goal[q]-L[n],s=E?X.speed*.006:.05;if(Math.abs(d)<=s){L[n]=goal[q];goal[q]=null}else L[n]+=Math.sign(d)*s;c=1}if(goal.z==null&&goal.f==null)goal=null}
+ if(flash){const w=Math.floor(Date.now()/400)%2,n=E?'l1':'l';if(X[n]!=w){X[n]=w;c=1}}if(c)show()},60);
+const go=g=>{const [t,k,i]=g.split('|');msg='The switch is marked below.';hi=t=='sw'?'s_'+k+i:'';show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+$('#ring')?.addEventListener('input',e=>act('ring:'+e.target.value/100));for(const n of ['change','pointerup'])$('#ring')?.addEventListener(n,()=>{act('ring:0');msg='The ring springs back in this panel, and the zoom stops.';show()});
+$('#foc')?.addEventListener('input',e=>act('foc:'+e.target.value/100));
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);if(!E)setK(.4);show();fit();window.__sim={act,go,X,L,get msg(){return $('#say').textContent}}}
+</script></body></html>

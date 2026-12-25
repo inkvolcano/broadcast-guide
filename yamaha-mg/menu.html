@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MG20XU, MG16XU and MG12XU effect section</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#17191c}body{font:500 15px/1.4 Barlow,"Segoe UI",system-ui,sans-serif;color:#e8ecee}
+main{max-width:760px;margin:0 auto;padding:10px;display:grid;gap:10px}
+.p{background:#0d0e0f;border:1px solid #3d4248;border-radius:10px;padding:14px;display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:14px;align-items:center}
+canvas{width:100%;max-width:230px;aspect-ratio:25.6/19;display:block;margin:0 auto;border-radius:4px}
+ol{list-style:none;margin:0;padding:0;columns:2;column-gap:14px;font-size:12.5px;line-height:1.55}li{display:flex;gap:6px;break-inside:avoid;color:#c8ced3;padding:0 3px;border-radius:3px}li b{background:#9aa1a5;color:#111;min-width:21px;text-align:center;font-size:11.5px;border-radius:2px;margin:2px 0;line-height:1.45}li.on{color:#ffb45e}li.sel{color:#fff;background:#4a3210}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #6b727a;background:#33383e;border-radius:6px;min-height:46px;padding:4px 10px}button:hover{background:#464d55}button:focus-visible{outline:3px solid #9cc6ff;outline-offset:2px}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:10px}.n{background:#23262a;border:1px solid #3d4248;border-radius:10px;padding:10px;display:grid;grid-template-columns:1fr 84px 1fr;gap:6px;align-items:center;justify-items:center}.n button{width:100%}.n .c,.n i{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a4f55,#141517);border:2px solid #8d949b;font-size:13px;font-style:normal;display:block;position:relative}.n i{background:radial-gradient(circle,#eceeef 0 45%,#141517 47%)}.n i:after{content:"";position:absolute;left:50%;top:14px;width:4px;height:28px;margin-left:-2px;background:#111;transform-origin:50% 28px;transform:rotate(var(--a))}.n i.u:after{display:none}.n small{grid-column:1/-1;font-size:13px;color:#c8ced3;text-align:center}.n h2{grid-column:1/-1;margin:0;font-size:14px;letter-spacing:.04em}
+.h{display:flex;flex-wrap:wrap;gap:8px}.lit{background:#ff9a1a;color:#17130a;border-color:#ffc46e}.fl{animation:f 1s steps(1) infinite}@keyframes f{50%{background:#5a3a12;color:#ffd9a0}}
+.m{padding:12px;border-radius:8px;background:#23262a;border:1px solid #3d4248;display:grid;gap:4px;min-height:132px;align-content:start}.m .y{color:#ffd257}.m small{font-size:13px;color:#c8ced3}
+@media(max-width:560px){.p{grid-template-columns:1fr;padding:10px}.k{grid-template-columns:1fr}canvas{max-width:170px}ol{font-size:12px;column-gap:8px}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none;outline:3px dashed #ff9a1a}}
+</style></head><body><main>
+<div class="p" role="group" aria-label="Effect display"><canvas id="c" width="512" height="380" role="img"></canvas><ol id="l"></ol></div>
+<div class="k"><div class="n"><h2>PROGRAM</h2><button data-k="ccw" aria-label="Turn PROGRAM left">↺</button><button class="c" data-k="press">Press</button><button data-k="cw" aria-label="Turn PROGRAM right">↻</button><button data-k="hccw" style="grid-column:1" aria-label="Turn PROGRAM left while held down">Held ↺</button><button data-k="hcw" style="grid-column:3" aria-label="Turn PROGRAM right while held down">Held ↻</button></div>
+<div class="n"><h2>PARAMETER</h2><button data-k="pccw" aria-label="Turn PARAMETER left">↺</button><i id="kn"></i><button data-k="pcw" aria-label="Turn PARAMETER right">↻</button><small id="pt"></small></div></div>
+<div class="h"><button data-k="fxon" id="on"></button><button data-k="foot">Step on the foot switch</button><button data-k="power">Start this copy again</button></div>
+<div class="m" id="m" aria-live="polite"></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let s=MGFX.fresh('mg20xu'),bl=0,tm=0;
+$('l').innerHTML=MGFX.P.map((p,i)=>`<li id="p${i+1}"><b>${i+1}</b>${p[0]}</li>`).join('');
+function paint(){MGFX.lcd($('c').getContext('2d'),512,380,s,bl)}
+function draw(){paint();const f=MGFX.info(s),v=s.par[s.prog-1],pn=MGFX.P[s.prog-1][1];
+ MGFX.P.forEach((_,i)=>{$('p'+(i+1)).className=i+1==s.sel?'sel':i+1==s.prog?'on':''});
+ $('kn').className=v==null?'u':'';$('kn').style.setProperty('--a',(v==null?0:v*30-150)+'deg');$('pt').textContent=v==null?`${pn}: value not known`:`${pn}: ${v==0?'MIN':v==10?'MAX':'between MIN and MAX'}`;
+ const o=$('on'),n=s.m=='mg20xu'?'FX ON':'FX RTN ON';o.textContent=`${n}: ${s.foot?'off by the foot switch':s.on?'on':'off'}`;o.className=s.foot?'lit fl':s.on?'lit':'';o.setAttribute('aria-pressed',!!s.on);
+ $('m').innerHTML=`<b>${esc(f.n)}</b>`+(s.note?`<span class="y">${esc(s.note)}</span>`:'')+`<span>${esc(f.t)}</span><small>Manual page ${[].concat(f.p).join(', ')}.</small>`;
+ $('c').setAttribute('aria-label','Display: '+f.n);parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+function key(a){if(a.startsWith('model:')){if(s.m!=a.slice(6))s=MGFX.fresh(a.slice(6))}else{MGFX.key(s,a);clearTimeout(tm);if(s.sel!=null||s.n)tm=setTimeout(()=>key('wait'),7000)}draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){clearTimeout(tm);MGFX.go(s,g.go)}draw()});addEventListener('resize',draw);draw();
+setInterval(()=>{if(s.sel!=null){bl^=1;paint()}else if(bl){bl=0;paint()}},450);
+</script></body></html>

@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["TriCaster User Guide (PDF)", "https://downloads.newtek.com/LiveProductionSystems/TC2Elite/TC2.pdf", "For the TriCaster 1 Pro and TriCaster 2 Elite. NewTek, August 2023"]], "items": [
+{"id": "f1", "n": "The stream does not arrive", "p": [213], "do": [["There is no network connection to the server", "Test the address with ping. Without an answer, check the cable and the network first."], ["You only tested it on your own network", "Ask someone outside to open the stream."]], "k": "streaming, internet, encoder"},
+{"id": "f2", "n": "The name of an audio channel turns red", "p": [193], "do": [["The sound is too loud and clips", "Lower the level of that source."]], "k": "distorted, audio peak"},
+{"id": "f3", "n": "Output drops frames, or the controls react slowly", "p": [146], "do": [["The media players and buffers use too much of the system", "Free some of them."]], "k": "slow, stutter, stills, clips"}]});

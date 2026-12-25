@@ -1,0 +1,49 @@
+/* Evertz 3400 series passive optical modules. Page numbers: see data.js. */
+{
+const c=(id,n,label,g,what,p,o={})=>({id,n,label,g,what,p,...o}),m=(n,what,p,go,opts)=>({n,what,p:[].concat(p),go,...(opts?{opts:[].concat(opts).join(', ')}:{})}),t=(n,say,p,cs,go,mm,...steps)=>({n,say,p,c:cs,...(mm?{m:mm}:{}),...(go?{go}:{}),steps}),A=['a'],B=['b'],C=['c'],AB=['a','b'],
+ V={ang:{n:'At an angle',az:-28,el:30,d:24},front:{n:'Modules',az:0,el:16,d:19},f1:{n:'Module close',az:-14,el:22,d:7.6,t:[-5.2,.2,2.6]},pull:{n:'Pulled module',az:-24,el:34,d:9,t:[2.6,0,2.6]},rear:{n:'Back',az:180,el:16,d:21},r1:{n:'Back close',az:194,el:20,d:8,t:[-5.2,.2,-1.6]}},
+ VB={ang:{n:'At an angle',az:-22,el:26,d:15},front:{n:'Front',az:0,el:6,d:13},f1:{n:'M4 close',az:0,el:14,d:6,t:[-3.05,0,1.5]},f2:{n:'M8 close',az:0,el:14,d:6,t:[0,0,1.5]},f3:{n:'M8LB close',az:0,el:14,d:6,t:[3.05,0,1.5]},rear:{n:'Back',az:180,el:10,d:13}},
+ VC={ang:{n:'At an angle',az:-32,el:28,d:9},front:{n:'Front',az:0,el:14,d:6.5},rear:{n:'Back',az:180,el:14,d:6.5},top:{n:'Top',az:0,el:80,d:9}};
+const cw=(id,n,l,w,p,mod)=>c(id,n,l,'w',w,p,{m:B,try:[['See the wavelengths','cwdm:'+mod]]});
+Guide({title:'3400 series optical modules',maker:'Evertz',example:'send 16 signals over one fiber',
+intro:'These modules split light or combine many wavelengths on one fiber. They need no power and work with every data rate. Ten modules fit in the 3400FR frame. A single module can also have its own small case. Choose one of the three above the model.',
+manual:{url:PO.U(1).split('#')[0],name:'3400 Series Coarse WDM Optical Modules manual, revision 0.1',date:'January 2015',note:'The number is the page of the PDF, 10 higher than the printed one. The manual is on evertz.com and calls itself a preliminary release.',page:PO.U,label:PO.L},
+dist:20,center:[0,0,1],floor:-.7,views:V,
+groups:[{id:'o',n:'Splitter modules'},{id:'w',n:'CWDM modules'},{id:'h',n:'Frame and case'}],
+controls:[
+c('out','Outputs of a splitter','30%, 30%, 30%, 10%','o','Eight fiber connectors. The number above each one shows its part of the light.',[15,16,20,23],{m:A,spec:[['Connector','LC/PC or LC/APC'],['Fiber','single mode, 9/125 µm'],['Shutter','one metal cover for two connectors']],use:'The model shows the 3400MS4-2, as on the photo. Other splitters have other numbers.',warn:'Light in the fiber is not visible and can hurt your eyes at once. Never look into a connector.',try:[['How much light comes out?','split']]}),
+c('in','Inputs of a splitter',null,'o','On the back of the module. One input for each group of outputs.',[11,20],{m:A,spec:[['3400DS2-4, 3400MS2-4','4 inputs'],['3400DS4-2, 3400MS4-2','2 inputs'],['3400DS8','1 input']],use:'You may also use a splitter the other way, to combine signals.',try:[['See all splitters','split']]}),
+c('sout','Outputs','95%, 5%','o','Four pairs. The 95 % output goes on to the receiver, the 5 % output is for measuring.',[19,22],{m:C,use:'The model shows the 3400MS2-4, as on the photo.',try:[['How much light comes out?','split:3400MS2-4']]}),
+c('sin','Inputs',null,'o','Four inputs, one for each pair of outputs.',[11,19],{m:C}),
+cw('m4','3400CWDM-M4','51, 53, 55, 57','Four connectors, one for each wavelength from 1510 to 1570 nm.',[12,14,24],'4'),cw('m8','3400CWDM-M8','47 to 61','Eight connectors, one for each wavelength from 1470 to 1610 nm.',[12,14,24],'8'),cw('lb','3400CWDM-M8LB','27 to 37, 43, 45','Eight connectors for the low band, 1270 to 1370 nm, 1430 and 1450 nm.',[12,15,24],'LB'),
+cw('c4','Common connector of the M4','COM','All four wavelengths together. Goes to the long fiber, or to EXP of an M8LB.',[13,24],'4'),cw('c8','Common connector of the M8','COM','All eight wavelengths together. Goes to the long fiber, or to EXP of an M8LB.',[13,24],'8'),
+c('clb','Common and expansion','COM EXP','w','COM goes to the long fiber. EXP takes the COM of an M4 or M8, so that 12 or 16 wavelengths share one fiber.',[13,15,24],{m:B,try:[['Build 16 channels','link:8+LB']]}),
+c('body','Module case',null,'w','Slides into the frame. You may put it in from the front or from the back.',23,{m:B}),
+c('thumb','Thumb screw',null,'h','Holds the module in the frame.',23,{m:AB,warn:'Turn it by hand only, and not too tight.'}),
+c('pull','Module half out','3400 Series Module','h','You can take out a module while the other modules work.',[11,23],{m:A,use:'Leave enough slack in the fibers, or the module does not come out.'}),
+c('case','Frame','3400FR','h','Ten places, two rows of five. Different modules may sit side by side.',[11,21,23,26],{m:A,spec:[['Height','1 rack unit, 45 mm'],['Width','483 mm (19 inch)'],['Power','none']]}),
+c('ears','Rack ears',null,'h','Four screws hold the frame in the rack.',21,{m:A}),c('rings','Cable holders',null,'h','Four white rings, two at the front and two at the back. Lead the fibers through them.',[21,23],{m:A}),
+c('arms','Side plates',null,'h','Keep room for the fibers in front of the modules and behind them.',21,{m:A}),c('bar','Front bar','evertz','h','Covers and protects the fibers. Two screws hold it.',[11,21],{m:A}),c('barscrew','Screws of the front bar',null,'h','One on each side of the bar.',21,{m:A}),
+c('scase','Small case','+SA','h','Holds one module, so you need no frame.',[11,22,23],{m:C}),c('slots','Mounting holes',null,'h','Three slots on each side, 37 mm apart.',22,{m:C})],
+menus:{title:'Planner',intro:'The modules have no menu. Use these tools to choose a module and to check the light.',frame:'menu.html',tabs:[
+{n:'Splitters',p:15,items:PO.S.map(x=>m(x[0],x[4],x[5],'split:'+x[0]))},
+{n:'Wavelengths',p:13,items:[m('CWDM 4','1510 to 1570 nm.',14,'cwdm:4'),m('CWDM 8','1470 to 1610 nm.',14,'cwdm:8'),m('CWDM 8LB','1270 to 1370 nm, 1430 and 1450 nm.',15,'cwdm:LB')]},
+{n:'Whole line',p:24,items:[m('12 channels','M4 and M8LB together.',[13,24,25],'link:4+LB'),m('16 channels','M8 and M8LB together.',[13,24,25],'link:8+LB')]},
+{n:'Which module?',p:12,items:[m('Choose a module','Answer a few questions.',[12,13,15],'pick')]}]},
+tasks:[
+t('Send 16 signals over one fiber','cwdm, multiplexer, cascade, expansion',[13,24],['m8','lb','clb'],'link:8+LB',B,'Connect the signals to an M8 and an M8LB. Each signal needs a transmitter with the wavelength of its connector.','Connect COM of the M8 to EXP of the M8LB.','Connect COM of the M8LB to the long fiber.','Do the same at the other end with a D8 and a D8LB.'),
+t('Send 8 signals over one fiber','cwdm, wdm, one fiber',[13,14,24],['m8','c8'],'link:8',B,'Use an M8 at the start and a D8 at the end.','Connect COM of both to the long fiber.'),
+t('Find the connector for a wavelength','1310 nm, color, which port',[14,15,24],['m4','m8','lb'],'cwdm:8',B,'Look at the numbers above the connectors: 47 means 1470 nm.','1310 nm is number 31 on the M8LB.'),
+t('Send signals in both directions','bidirectional, return signal',[13,24],['m8'],'link:8',B,'Each wavelength may go its own way. The module works in both directions.','Put the transmitter of the return signal at the far end.'),
+t('Split one signal to more receivers','splitter, distribute, copy',[15,16,17,18],['out'],'split',A,'Choose a DS module: 2, 4 or 8 equal outputs for each input.','More outputs mean less light at each one. Check the level.'),
+t('Measure a signal without stopping it','monitor, tap, test point',[15,19,20],['sout'],'split:3400MS2-4',C,'Use an MS module. Send the 95 % output to the receiver.','Connect the meter to the 5 % output.','The level there is up to 15 dB lower than at the input.'),
+t('Check if there is enough light','loss, budget, dbm, attenuation',[25],['out'],'link',A,'Enter the power of your transmitter and the loss of the fiber.','Compare the result with the lowest level that your receiver can use.'),
+t('Put a module in the frame','install, slot',23,['thumb','case'],null,A,'Choose a free place. The module fits from both sides.','Line up the thumb screw with its hole and turn it by hand.','Lead the fibers through the white holders and keep some slack.'),
+t('Take out a module','remove, replace, hot swap',[11,23],['pull','thumb'],null,A,'Loosen the thumb screw.','Pull the module out. The others keep working.'),
+t('Mount one module without a frame','standalone, wall, small case',[22,23],['slots','scase'],null,C,'Order the module with +SA.','Fix it with screws through the slots at the sides.'),
+t('Choose the right module','which model, compare, order',[12,13,15],['case'],'pick',A,'Do you want to split a signal or send more signals over one fiber?','Answer the questions in “Which module?”.')],
+gaps:['The depth of the frame, the size of the small case and the weight.','The labels at the inputs of the splitters. They cannot be read on the photos.','Where the one input of the 3400DS8 sits.','The highest light level that a module takes.','The difference between the polish types PC and UPC. The manual uses both names.'],
+unsure:['The text on p. 15 says that the 3400MS splits into 80 % and 20 %. The table on the same page and p. 19 say 95 % and 5 %, or 90 % and 10 %.','The loss table on p. 25 calls the CWDM modules 7705CWDM. The guide uses the values for the 3400CWDM.','The 3400MS4-2 loses up to 6 and 12 dB on p. 25. The web page of Evertz says 5.5 and 10 dB.','The M8LB gives 1470 to 1610 nm at its common connector on p. 15, and 1270 to 1610 nm on p. 24.','The table on p. 13 writes M8L8 and D8L8 for the modules that are called M8LB and D8LB elsewhere.','Splitters start at 1260 nm on p. 16 and 25, and at 1270 nm on p. 15.','The depth of the frame and of the modules is estimated from the photos.','The drawings on p. 24 show only the M modules. A D module may have another name on its plate.'],
+modelNote:'The frame holds ten 3400MS4-2 modules with one half out, as on the photo on p. 23. Real frames can have a mix.',
+build:POModel,models:[{id:'a',n:'3400FR frame'},{id:'b',n:'CWDM modules',over:{views:VB,floor:-.5}},{id:'c',n:'Small case +SA',over:{views:VC,floor:-.42}}]});
+}

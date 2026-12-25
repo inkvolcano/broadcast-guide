@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Lumens VC-TR1 User Manual, English (PDF)", "https://www.mylumens.com/Download/VC-TR1-User%20Manual-English-2023-1228.pdf", "December 2023"]], "items": [
+{"id": "f1", "n": "USB and Ethernet do not work at the same time", "p": [19], "do": [["Only one can be the output", "Choose it with the DIP switches (Chapter 7)."]], "k": "usb network output"},
+{"id": "f2", "n": "Digital Zoom does not work", "p": [19], "do": [["It is switched off at 60 fps", "Use a resolution at 30 fps."]], "k": "zoom"},
+{"id": "f3", "n": "The camera loses the person it tracks", "p": [19], "do": [["", "Avoid a bright background and low light."], ["People on a TV, on a billboard or in a photo are in view", "Keep them out of the picture."], ["The face can't be seen well, such as with a mask or sunglasses", ""], ["The person is too far away, or stands still for more than 1 minute", ""]], "k": "auto tracking lost"},
+{"id": "f4", "n": "The picture is not smooth during tracking", "p": [19], "do": [["Ratio Speed is off", "Turn it on. The camera then moves slower when it is zoomed in."]], "k": "jerky pan tilt"},
+{"id": "f5", "n": "The camera tracks the wrong person", "p": [19], "do": [["Two people are in the tracking area", "Keep it to one person, or use the multi-person detection."]], "k": "auto tracking"}]});

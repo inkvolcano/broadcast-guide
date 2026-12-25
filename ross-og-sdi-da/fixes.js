@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["SRA-8901A manual (PDF)", "https://documentation.rossvideo.com/files/Manuals/Signal%20Processing/openGear/SRA_8901A.pdf", ""]], "items": [
+{"id": "f1", "n": "The card does not work as it should", "p": [39], "do": [["A connector or cable is loose", "Look at the card, the frame and the cables."], ["The fault may be in the unit itself", "Swap it with one that you know works."]], "k": "openGear fault"},
+{"id": "f2", "n": "There is no power", "p": [39], "do": [["The power light of the frame is off", "Check the power cable and the outlet, and that the power supplies are all the way in. If it stays off, replace the power supply with one that works."]], "k": "dead openGear frame"},
+{"id": "f3", "n": "There is no signal at the output", "p": [39], "do": [["The source gives no good signal", "Check the source."], ["The fault is behind the output", "Check that the destination works and receives a valid signal."]], "k": "no picture openGear"},
+{"id": "f4", "n": "The card has failed completely", "p": [39], "do": [["", "When Ross support asks for it, load the software again: take the card out, hold the Bootload button while you put it back, and send the software within 60 seconds."]], "k": "software reload dead brick"},
+{"id": "f5", "n": "The PWR light is red", "p": [15], "do": [["The card does not work", "Seat it again, and check the type and connections of the rear module. If it stays red, call Ross support."]], "k": "led power"},
+{"id": "f6", "n": "The PWR light is off", "p": [15], "do": [["The card gets no power", ""]], "k": "led power"},
+{"id": "f7", "n": "The IN A light is red", "p": [15], "do": [["The SDI input is missing or not valid", "Check the source and the cable."]], "k": "led no signal"},
+{"id": "f8", "n": "A lost input or output gives no alarm", "p": [26], "do": [["The alarm is off", "Turn on Invalid Signal on the Alarms tab in DashBoard."]], "k": "warning"}]});

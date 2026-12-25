@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Pro Convert AES67 user manual (PDF)", "https://www.magewell.com/files/documents/User_Manual/Pro_Convert_AES67_User_Manual_en_US.pdf", "copyright 2024"]], "items": [
+{"id": "f1", "n": "You forgot the password of the web page", "p": [63], "do": [["You are a general user", "Ask your administrator to set a new one."], ["You are the administrator", "Connect the device by USB, open 192.168.66.1 in the browser and click \"Reset all settings\". This erases all settings."]], "k": "login reset"},
+{"id": "f2", "n": "The converter gets no power", "p": [57], "do": [["It needs 5 V, less than 2.1 A", "Use the supplied 5 V adapter by USB, or a PoE switch or PoE adapter."]], "k": "dead"}]});

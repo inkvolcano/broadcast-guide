@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice keypanel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}
+button{font:600 14px "Barlow Semi Condensed",Barlow,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+a{color:#8fe6e0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.bar button{min-height:40px;border:1px solid #59666a;border-radius:4px;background:none;padding:0 11px}[aria-pressed=true]{background:#eef2f2!important;color:#15191a}
+.p{background:#2f3234;border-radius:6px;padding:12px;display:grid;gap:14px}.p.light{background:#c9c6b9;color:#17191a}
+.ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.d{display:grid;gap:7px;align-content:start}canvas{width:100%;display:block;border-radius:4px}
+.r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;justify-items:center}
+.pb{width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;border:2px solid #14171855;padding:0;background:radial-gradient(circle,#d8dad2 26%,var(--c) 28% 62%,#d3d6d2 64%)}.pb:active{filter:brightness(1.25)}
+.lv{width:100%;max-width:52px;display:grid;grid-template-columns:minmax(0,1fr) 9px;gap:3px}.lv span{display:grid;gap:2px}.lv button{border:0;height:34px;padding:0;background:#767a7f;color:#fff;font-size:11px}.lv button:first-child{border-radius:16px 16px 4px 4px}.lv button+button{border-radius:4px 4px 16px 16px;background:#5a5e63}.lv button:active{background:#9a9fa4}.lv i{width:9px;height:9px;border-radius:50%;align-self:center;background:var(--c)}
+.low{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.kn{display:grid;gap:10px}.k1{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}.k1 button{height:48px;border:0;border-radius:24px;background:#565b5d;color:#fff;font-size:20px}.k1 button.big{font-size:15px}
+.lt{display:flex;flex-wrap:wrap;gap:3px 12px;font:600 14px "Barlow Semi Condensed",sans-serif}.lt span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#7a7f80;margin-right:5px}.lt span.on::before{background:#8dff33;box-shadow:0 0 5px #8dff33}
+.mt{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;height:12px}.mt i{background:#7a7f80;border-radius:1px}.mt i.on{background:#9cff2f}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pad button{min-height:44px;border:0;border-radius:6px;background:#63686c;color:#fff;font-size:17px;padding:0 2px}.pad button.f{background:#eceae0;color:#17191a;font-size:13px}.pad button.g{background:#7be33b}.pad button:active{filter:brightness(1.15)}.light .pad button{background:#f2f0e6;color:#17191a}.light .pad button.g{background:#7be33b}
+.hd{display:flex;flex-wrap:wrap;gap:6px}.hd button{min-height:44px;border:0;border-radius:4px;background:#eceae0;color:#17191a;padding:0 14px}.hd button[aria-pressed=true]{background:#c9e59b!important}
+.txt b{display:block;font:500 24px/1.3 "Share Tech Mono",ui-monospace,monospace;min-height:31px;overflow-wrap:anywhere}.txt div button{min-height:36px;padding:2px 9px;border:1px solid #c5cdcf;border-radius:4px;background:none;font-family:Barlow,sans-serif;font-weight:500}.txt{background:#fff;color:#15191a;border-radius:4px;padding:10px 12px}.txt[hidden]{display:none}.txt small{display:block;color:#4d5a5d;font-size:14px}.txt div{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px;max-height:150px;overflow:auto;position:relative}.txt .h{background:#15191a!important;color:#fff;border-color:#15191a}
+.note{margin:8px 0 0;font-size:14px;color:#b9c4c4;max-width:70ch}.say{margin-top:12px;min-height:118px}.say h3{font:600 20px "Barlow Semi Condensed",sans-serif;margin:0 0 3px}.say p{margin:0 0 5px;max-width:64ch}.say small{font-size:14px;color:#b9c4c4}
+@media(max-width:640px){body{padding:8px}.ds,.low{grid-template-columns:minmax(0,1fr)}.pb{max-width:46px}}
+</style></head><body><div id="a"></div><script src="lcd.js"></script><script src="menus.js"></script><script src="sim.js"></script></body></html>

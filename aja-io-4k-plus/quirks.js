@@ -1,5 +1,5 @@
 /* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
-Quirks({checked:'23 Dec 2026',items:[
+Quirks({checked:'24 Dec 2026',items:[
  {
   "id": "yuv",
   "n": "HDMI does not lock to YUV 4:2:2",

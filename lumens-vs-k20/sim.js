@@ -1,0 +1,88 @@
+/* Working copy of the VS-K20: the panel after the drawing on page 6, the setting menu after the tables and steps on pages 10 to 16. The screen of the real panel is only pictured with "USER PIN :", so the other texts use the words of the manual in our own arrangement. */
+try { const t = parent.document.documentElement.dataset.theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+const $ = i => document.getElementById(i), esc = t => String(t).replace(/[&<>"]/g, c => '&#' + c.charCodeAt() + ';');
+const FRESH = () => ({ scr: 'user', buf: '', cam: 1, pre: {}, item: 0, step: 0, ed: '', hms: 0, err: '', osd: 0, frz: 0, blc: 0, mir: 0, foc: 0, pw: 1, pin: { USER: '111111', ADMIN: '111111' }, ph: '', np: '', v: K20.map(m => m[2].map(r => r[3])), joy: [0, 0], tw: 0 });
+let S = FRESH();
+const item = () => K20[S.item], st = () => item()[2][S.step], MIR = ['Normal', 'Mirror', 'Flip', 'Mirror+Flip'];
+const say = (h, t, p) => $('say').innerHTML = `<b>${h}</b>${t} ${p ? `<a href="${K20_URL}#page=${p + 1}" target="_blank" rel="noopener">Manual p. ${p}</a>` : ''}`;
+
+/* ---------- the panel, in the coordinates of the drawing ---------- */
+{ const t = (x, y, s, v, o = '') => `<text x="${x}" y="${y}" font-size="${s}" ${o}>${v}</text>`, g = (k, n, h, c = 'k') => `<g data-k="${k}" class="${c}" tabindex="0" role="button" aria-label="${n}">${h}</g>`, two = (x, y, s, v) => { const a = v.split('|'); return a[1] ? t(x, y - 3, s, a[0]) + t(x, y + s, s, a[1]) : t(x, y + s * .36, s, v); };
+  const dot = (k, n, x, y, v = n) => g(k, n, `<circle class="f" cx="${x}" cy="${y}" r="48"/>` + two(x, y, 21, v)), box = (k, n, x, y, s = 46) => g(k, n, `<rect class="f" x="${x - 66}" y="${y - 48}" width="132" height="96" rx="20"/>` + t(x, y + s * .36, s, n)), Y = [321, 454, 587, 719];
+  $('p1').innerHTML = `<rect x="173" y="93" width="1000" height="870" rx="70" fill="#0c0d0f"/><rect x="560" y="140" width="350" height="72" rx="6" fill="#07080c" stroke="#24262a" stroke-width="3"/><text id="mini" x="578" y="188" font-size="34" style="text-anchor:start;fill:#e4ecf2;white-space:pre"></text>` + dot('cam', 'CAMERA', 272, Y[0]) + dot('call', 'CALL', 405, Y[0]) + dot('setup', 'SETUP', 272, Y[1]) + dot('set', 'SET', 405, Y[1]) + dot('blc', 'BACK LIGHT', 272, Y[2], 'BACK|LIGHT') + dot('mirror', 'MIRROR', 405, Y[2]) + dot('freeze', 'FREEZE', 272, Y[3]) + dot('lock', 'LOCK', 405, Y[3])
+    + '789456123'.split('').map((d, i) => box(d, d, 569 + i % 3 * 167, Y[Math.floor(i / 3)])).join('') + box('esc', 'ESC', 569, Y[3], 26) + box('0', '0', 736, Y[3]) + box('ent', 'ENTER', 903, Y[3], 26) + g('power', 'POWER', '<rect class="f" x="238" y="832" width="200" height="84" rx="42"/>' + t(338, 883, 26, 'POWER')) + '<path d="M200 802H1020" stroke="#aab0b4" stroke-width="3"/>';
+  const ar = (k, n, x, y, a) => g(k, n, `<circle class="f" cx="${x}" cy="${y}" r="42"/><path transform="translate(${x} ${y}) rotate(${a})" d="M0-18l18 30h-36z" fill="#e6e8ea"/>`, 'n'), tw = (k, n, x, d) => g(k, n, `<circle class="f" cx="${x}" cy="878" r="46"/><path transform="translate(${x} 878) scale(${d} 1)" d="M-17 12A21 21 0 1 1 17 12" fill="none" stroke="#e6e8ea" stroke-width="6"/><path transform="translate(${x + d * 17} 878) scale(${d} 1)" d="M-14 8h26l-9 20z" fill="#e6e8ea"/>`, 'n');
+  $('p2').innerHTML = `<path d="M1020 93H1640q70 0 70 70V890q0 73-70 73H1020z" fill="#0c0d0f"/><path d="M1020 802H1690" stroke="#aab0b4" stroke-width="3"/>` + [[1525, 152], [1552, 152], [1578, 152], [1512, 165], [1538, 165], [1565, 165], [1591, 165], [1525, 179], [1552, 179], [1578, 179]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#000" stroke="#5a5d62" stroke-width="2"/>`).join('')
+    + `<circle cx="1358" cy="522" r="256" fill="#141517" stroke="#9b9da1" stroke-width="30"/>` + ar('up', 'Joystick up', 1358, 332, 0) + ar('right', 'Joystick right', 1548, 522, 90) + ar('down', 'Joystick down', 1358, 712, 180) + ar('left', 'Joystick left', 1168, 522, 270) + `<g id="stick" style="cursor:grab;touch-action:none"><circle cx="1358" cy="522" r="135" fill="#1a1b1d" stroke="#3b3d41" stroke-width="9"/>${g('zf', 'Button on the joystick, zoom or focus', '<circle class="f" cx="1358" cy="522" r="52"/>', 'n')}</g>` + dot('menu', 'MENU', 1640, 321) + dot('brt-', 'BRT-', 1075, 719) + dot('brt+', 'BRT+', 1640, 719) + tw('ccw', 'Turn the joystick counterclockwise', 1290, -1) + tw('cw', 'Turn the joystick clockwise', 1426, 1); }
+
+/* ---------- the screen ---------- */
+const stars = b => '*'.repeat(b.length), pad = n => String(n).padStart(2, '0');
+function line() { if (!S.pw) return ''; const s = S.scr;
+  if (s == 'user' || s == 'lock') return 'USER PIN :' + (S.err || stars(S.buf)); if (s == 'admin') return 'ADMIN PIN:' + (S.err || stars(S.buf)); if (s == 'home') return '▷▭' + S.cam + (S.buf ? '   ' + S.buf : ''); if (s == 'list') return item()[0];
+  const [n, k, o] = st(); if (S.err) return S.err; if (k == 'num') return n + ' ' + S.ed; if (k == 'opt') return (n == item()[0] ? '' : n + ' ') + S.ed; if (k == 'time') { const a = S.ed.split(':'); return a.map((x, i) => i == S.hms ? '[' + x + ']' : x).join(':'); } if (k == 'calib') return n; if (k == 'yes') return o.map(x => x == S.ed ? '<' + x + '>' : x).join(' '); if (k == 'pin') return S.ph == '' ? S.ed : S.ph + ':' + stars(S.buf); return n; }
+
+/* ---------- the setting menu ---------- */
+const enter = () => { S.scr = 'step'; S.ed = S.v[S.item][S.step]; S.buf = ''; S.hms = 0; S.ph = ''; S.err = ''; const r = st(); say(r[0], r[4], item()[1]); };
+const list = i => { S.scr = 'list'; S.item = (i + K20.length) % K20.length; S.step = 0; S.err = ''; S.buf = ''; say(item()[0], item()[2].length > 1 ? 'Holds ' + item()[2].length + ' steps. Move the joystick to the right or press ENTER to open it.' : item()[2][0][4], item()[1]); };
+function confirm() { const r = st(), k = r[1];
+  if (k == 'num') { const n = +S.ed; if (!n || n > r[2]) { S.err = 'ERROR'; S.ed = ''; return say('ERROR', 'The number must be 1 to 255.', 12); } S.ed = String(n); }
+  if (k == 'pin') { if (!S.ph) { S.ph = 'OLD PIN'; S.buf = ''; return say('OLD PIN', 'Type the code that you use now and press ENTER. Here it is ' + S.pin[S.ed] + '.', 14); }
+    if (S.ph == 'OLD PIN') { if (S.buf != S.pin[S.ed]) { S.buf = ''; S.err = 'ERROR'; return say('ERROR', 'The code is wrong. Type it again.', 14); } S.ph = 'NEW PIN'; S.buf = ''; return say('NEW PIN', 'Type a new code and press ENTER. Leave it empty to switch the protection off.', 14); }
+    if (S.ph == 'NEW PIN') { S.np = S.buf; S.buf = ''; S.ph = 'CONFIRM'; return say('CONFIRM', 'Type the new code again and press ENTER.', 14); }
+    if (S.buf != S.np) { S.err = 'PIN NOT MATCH'; S.ph = 'NEW PIN'; S.buf = ''; return say('PIN NOT MATCH', 'The two codes are not the same. Type the new code again.', 14); }
+    S.pin[S.ed] = S.np; S.err = 'OK!'; S.ph = 'done'; S.buf = ''; return say('OK!', S.np ? 'The new code works from now on.' : 'The protection with this code is off.', 14); }
+  if (k == 'yes') { if (r[0] == 'DEFAULT SETUP' && S.ed == 'YES') { const i = S.item; S = FRESH(); S.scr = 'list'; S.item = i; return say('Factory settings', 'All settings of the panel are back at the factory settings. The codes too.', 16); } const e = S.ed; list(S.item); return say(e, r[0] == 'DEFAULT SETUP' ? 'Nothing changes.' : e == 'SAVE' ? 'The panel keeps the new calibration.' : 'The old calibration stays.', K20[S.item][1]); }
+  if (k == 'info') return list(S.item); if (k != 'calib') S.v[S.item][S.step] = S.ed;
+  if (S.step < item()[2].length - 1) { S.step++; enter(); } else { const h = item()[0], v = S.ed; list(S.item); if (k != 'calib') say(h + (item()[2].length > 1 ? '' : ': ' + v), item()[2].length > 1 ? 'The settings of this camera are ready. The panel goes back to the menu.' : 'The setting is saved.', item()[1]); } }
+function menuKey(k) { const r = S.scr == 'step' && st(); if (S.err) { const e = S.err; S.err = ''; if (S.ph == 'done') { list(S.item); return; } if (k == 'ent' || k == 'esc') return; }
+  if (S.scr == 'list') { if (k == 'up') return list(S.item - 1); if (k == 'down') return list(S.item + 1); if (k == 'right' || k == 'ent') return enter(); if (k == 'left' || k == 'esc' || k == 'setup') { S.scr = 'home'; return say('Camera ' + S.cam, 'You control this camera again.', 12); } return; }
+  const t = r[1], dg = /^\d$/.test(k);
+  if (t == 'num') { if (dg) { S.ed = S.fresh === S.step ? (S.ed + k).slice(0, 3) : k; S.fresh = S.step; return; } if (k == 'esc' && S.fresh === S.step && S.ed) { S.ed = S.ed.slice(0, -1); return; } S.fresh = null; }
+  if (t == 'opt' || (t == 'pin' && !S.ph)) { const o = r[2], i = o.indexOf(S.ed); if (k == 'up') return S.ed = o[(i - 1 + o.length) % o.length]; if (k == 'down') return S.ed = o[(i + 1) % o.length]; }
+  if (t == 'pin' && S.ph) { if (dg) return S.buf = (S.buf + k).slice(0, 6); if (k == 'esc') { if (S.buf) return S.buf = S.buf.slice(0, -1); return list(S.item); } if (k != 'ent') return; }
+  if (t == 'yes' && (k == 'left' || k == 'right')) return S.ed = r[2][k == 'left' ? 0 : 1];
+  if (t == 'time') { const a = S.ed.split(':'), M = S.hms ? 60 : 24, put = v => { a[S.hms] = pad(v); S.ed = a.join(':'); }; if (dg) { const v = +(S.buf + k); if (v < M) put(v); S.buf += k; if (S.buf.length > 1) { S.buf = ''; if (S.hms < 2) S.hms++; } return; } if (k == 'up') return put((+a[S.hms] + 1) % M); if (k == 'down') return put((+a[S.hms] - 1 + M) % M); if (k == 'right' && S.hms < 2) return S.buf = '', S.hms++; if (k == 'left' && S.hms) return S.buf = '', S.hms--; }
+  if (t == 'calib') { if (k == 'ent') return confirm(); if (k == 'esc') return list(S.item); return; }
+  if (k == 'right' || k == 'ent') return confirm(); if (k == 'left' || k == 'esc') return list(S.item); }
+
+/* ---------- all buttons ---------- */
+function key(k) { const hold = k.endsWith('!'); k = k.replace('!', ''); S.joy = { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1] }[k] || [0, 0]; S.tw = k == 'cw' ? 1 : k == 'ccw' ? -1 : 0;
+  if (k == 'off') { S = FRESH(); return say('The panel starts', 'It asks for the user code. The factory code is 111111.', 12); }
+  const dg = /^\d$/.test(k);
+  if (['user', 'lock', 'admin'].includes(S.scr)) { S.err = ''; const w = S.scr == 'admin' ? 'ADMIN' : 'USER'; if (dg) return S.buf = (S.buf + k).slice(0, 6), say(w + ' PIN', 'Type the code and press ENTER. The factory code is 111111.', 12); if (k == 'esc') { if (S.buf) return S.buf = S.buf.slice(0, -1); if (w == 'ADMIN') S.scr = 'home'; return; }
+    if (k == 'ent') { if (S.buf != S.pin[w]) { S.buf = ''; S.err = 'ERROR'; return say('Wrong code', 'Type the right code. The factory code is 111111.', 12); } S.buf = ''; if (w == 'ADMIN') { list(0); return say('The setting menu', 'Move the joystick up or down to choose. Move it to the right or press ENTER to open.', 12); } const l = S.scr == 'lock'; S.scr = 'home'; return say(l ? 'The panel is open again' : 'Camera ' + S.cam, 'The screen shows the sign of a camera and its number.', l ? 6 : 12); } return say(S.scr == 'lock' ? 'The panel is locked' : 'First type the code', 'The factory code is 111111. Then press ENTER.', S.scr == 'lock' ? 6 : 12); }
+  if (S.scr == 'list' || S.scr == 'step') return menuKey(k);
+  const n = +S.buf, use = () => S.buf = '';
+  if (dg) { S.buf = (S.buf + k).slice(-3); return say('Number ' + S.buf, 'Now press CAMERA, CALL or SET.', 6); }
+  if (k == 'esc') { if (S.osd && !S.buf) { S.osd = 0; return say('ESC', 'Leaves the menu.', 6); } S.buf = S.buf.slice(0, -1); return say('ESC', 'Deletes a digit, or leaves a menu.', 6); }
+  if (S.osd && ['up', 'down', 'left', 'right', 'ent'].includes(k)) return say('Menu of the camera', { up: 'Goes to the option above.', down: 'Goes to the next option.', right: 'Opens the submenu or confirms.', left: 'Goes back or leaves the menu.', ent: 'Confirms.' }[k] + ' You see this menu on the picture of the camera.', 7);
+  switch (k) {
+    case 'cam': if (!n) return say('CAMERA', 'Type the number of the camera first.', 6); use(); if (n > 255) return S.buf = '', say('No such number', 'Camera numbers go from 1 to 255.', 12); S.cam = n; S.osd = 0; return say('Camera ' + n, 'You now control this camera.', 6);
+    case 'call': if (!n) return say('CALL', 'Type the number of the position first.', 6); use(); return say('Position ' + n, S.pre[S.cam + '.' + n] ? 'The camera goes to this position.' : 'Nothing is saved under this number in this copy.', 6);
+    case 'set': if (!n) return say('SET', 'Type a number first. Press short to save, hold to clear.', 6); use(); if (hold) { delete S.pre[S.cam + '.' + n]; return say('Position ' + n + ' cleared', 'You held SET.', 6); } S.pre[S.cam + '.' + n] = 1; return say('Position ' + n + ' saved', 'The camera keeps this position. Hold SET to clear it.', 6);
+    case 'setup': S.scr = 'admin'; use(); return say('ADMIN PIN', 'Type the admin code and press ENTER. The factory code is 111111.', 12);
+    case 'mirror': S.mir = (S.mir + 1) % 4; return say('Picture: ' + MIR[S.mir], 'Each press goes to the next one: ' + MIR.join(', ') + '.', 6);
+    case 'blc': S.blc ^= 1; return say('Back light compensation ' + (S.blc ? 'on' : 'off'), 'Helps when there is bright light behind the subject.', 6);
+    case 'freeze': S.frz ^= 1; return say(S.frz ? 'The picture stands still' : 'The picture moves again', 'Press FREEZE again to change it.', 6);
+    case 'lock': S.scr = 'lock'; use(); return say('The panel is locked', 'Type the user code and press ENTER to open it.', 6);
+    case 'power': return say('POWER', 'Switches the camera on or off, not the panel.', 6); case 'brt-': return say('BRT-', 'Makes the picture darker.', 6); case 'brt+': return say('BRT+', 'Makes the picture lighter.', 7);
+    case 'menu': S.osd = 1; return say('Menu of the camera', 'It shows on the picture of the camera. Move through it with the joystick.', 7);
+    case 'zf': S.foc ^= 1; return say(S.foc ? 'Turning now sets the focus' : 'Turning now zooms', S.foc ? 'The cross light near the joystick is on.' : 'The cross light near the joystick is off.', 7);
+    case 'cw': return S.foc ? say('Focus', 'Turning changes the focus. The manual writes “Focus Near/Far” and does not say which way is near.', 7) : say('Zoom in', 'You turn the joystick clockwise.', 7); case 'ccw': return S.foc ? say('Focus', 'Turning changes the focus. The manual writes “Focus Near/Far” and does not say which way is near.', 7) : say('Zoom out', 'You turn the joystick counterclockwise.', 7);
+    case 'left': case 'right': return say('Pan', 'The camera turns ' + k + '.', 7); case 'up': case 'down': return say('Tilt', 'The camera looks ' + k + '.', 7); case 'ent': return say('ENTER', 'Confirms a choice in the menu.', 6); } }
+
+/* ---------- drawing and messages ---------- */
+const stick = () => $('stick').setAttribute('transform', `translate(${S.joy[0] * 60} ${-S.joy[1] * 60})`), post = () => { try { parent.postMessage({ sim: { h: $('w').offsetHeight, state: { lcd: line(), joy: S.joy, tw: S.tw } } }, '*'); } catch (e) {} };
+function draw() { const t = line(); $('lcd').textContent = t || ' '; $('mini').textContent = t; stick(); post(); }
+let back = 0; const relax = () => { clearTimeout(back); back = setTimeout(() => { S.joy = [0, 0]; S.tw = 0; draw(); }, 900); }, press = k => { key(k); draw(); relax(); };
+{ let tm = 0, el = null, held = 0; const end = f => { if (!el) return; clearTimeout(tm); const k = el.dataset.k; el.classList.remove('down'); el = null; if (f && !held) press(k); };
+  $('pan').addEventListener('pointerdown', e => { const b = e.target.closest('[data-k]'); if (!b) return; el = b; held = 0; b.classList.add('down'); if (b.dataset.k == 'set') tm = setTimeout(() => { held = 1; press('set!'); }, 1500); });
+  addEventListener('pointerup', e => end(el && e.target.closest && e.target.closest('[data-k]') == el)); addEventListener('pointercancel', () => end(0));
+  $('pan').addEventListener('keydown', e => { const b = e.target.closest('[data-k]'); if (b && (e.key == 'Enter' || e.key == ' ')) { e.preventDefault(); press(b.dataset.k + (e.shiftKey && b.dataset.k == 'set' ? '!' : '')); } }); }
+{ const s = $('stick'); let o = null; s.addEventListener('pointerdown', e => { if (e.target.closest('[data-k]')) return; o = [e.clientX, e.clientY]; s.setPointerCapture(e.pointerId); }); s.addEventListener('pointermove', e => { if (!o) return; const q = 60 * $('p2').clientWidth / 804; let x = (e.clientX - o[0]) / q, y = -(e.clientY - o[1]) / q; const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } S.joy = [x, y]; stick(); post(); });
+  const up = () => { if (!o) return; o = null; const [x, y] = S.joy; if (Math.hypot(x, y) > .5) press(Math.abs(x) > Math.abs(y) ? x > 0 ? 'right' : 'left' : y > 0 ? 'up' : 'down'); else { S.joy = [0, 0]; draw(); } }; s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); }
+const home = () => { S.scr = 'home'; S.buf = ''; S.err = ''; S.ph = ''; S.osd = 0; S.fresh = null; };
+const run = q => { home(); q.split(',').forEach(key); draw(); relax(); };
+$('keys').addEventListener('click', e => { const q = e.target.dataset.q; if (q) run(q); });
+addEventListener('message', e => { const g = e.data && e.data.guide; if (!g) return; if (g.act) { if (S.scr != 'home') home(); return press(g.act); } if (!g.go) return; const a = g.go.split(':'); if (a[0] == 'k') return run(g.go.slice(2)); home(); const i = Math.max(0, K20.findIndex(m => m[0] == a[1])), j = K20[i][2].findIndex(r => r[0] == a[2]); list(i); S.step = Math.max(0, j); enter(); draw(); });
+addEventListener('resize', draw); say('The panel starts', 'It asks for the user code. Type 111111 and press ENTER, or choose an example below the panel.', 12); draw(); document.fonts && document.fonts.ready.then(draw);

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}
+button,input{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;color:inherit;touch-action:manipulation}button{cursor:pointer}:focus-visible{outline:3px solid #ff8a5f;outline-offset:2px}a{color:#8fe6e0}h2{font:600 20px "Barlow Semi Condensed",sans-serif;margin:16px 0 8px}small{font-size:14px;color:#b9c4c4}
+#pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.sys{background:#d4d2c8;color:#24302f;border-radius:10px;padding:10px 12px 14px}.sys h3{margin:0 0 8px;font:700 17px "Barlow Semi Condensed",sans-serif;color:#0a5f5c}
+.mt{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;margin:6px 0}.mt span{grid-column:1/-1;font-weight:600;font-size:15px}.mt button,.ev button,.seg button{min-height:44px;border:1px solid #69787a;border-radius:6px;background:#f2f1ea;color:#1d2827}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#17120f;padding:5px;border-radius:3px;height:32px}.bar i{background:#214c47}.bar i:nth-child(9){background:#5d5b45}.bar i:nth-child(10){background:#5a171b}.bar i.on{background:#2ee6a0}.bar i.on:nth-child(9){background:#ffb52e}.bar i.on:nth-child(10){background:#ff4a44}
+.sc{display:grid;grid-template-columns:repeat(10,1fr);margin:0 55px;font-size:12px;text-align:center;font-weight:600}
+.seg{border:0;padding:0;margin:10px 0 0}.seg legend{font-weight:600;font-size:15px;padding:0}.seg div{display:flex;gap:4px;flex-wrap:wrap}.seg button{flex:1 1 44px;padding:0 4px}.seg [aria-pressed=true],.ev [aria-pressed=true]{background:#0c6864;color:#fff;border-color:#0c6864}
+.dk .seg button,.ev button{background:#30383a;color:#eef2f2;border-color:#66757a;padding:0 13px}.dk .seg [aria-pressed=true]{background:#0f7f79}
+.ev{display:flex;flex-wrap:wrap;gap:9px}.sys .ev{margin-top:10px}.sys .ev button{flex:1 1 120px;background:#f2f1ea;color:#1d2827}.sys .ev [aria-pressed=true]{background:#0c6864;color:#fff}
+#pw{display:inline-block;width:11px;height:26px;border-radius:2px;background:#22463f;vertical-align:middle;margin-right:9px}#pw.on{background:#35e08a;box-shadow:0 0 10px #35e08a}
+#say{min-height:50px;margin:12px 0 0;max-width:64ch}.vb{display:flex;gap:10px;margin-bottom:12px}.vb button{flex:1;height:56px;border:0;border-radius:7px;background:#655c93;color:#fff;font-style:italic;box-shadow:0 5px 0 #3e3762;user-select:none;-webkit-user-select:none;touch-action:none}.vb button.in{transform:translateY(4px);box-shadow:0 1px 0 #3e3762;background:#584f84}
+.tr{display:grid;grid-template-columns:78px 1fr;gap:2px 8px;align-items:center}.tr label{font-weight:600;font-size:15px}.tr input{width:100%;height:36px;accent-color:#0c6864}.left{height:20px;background:#17120f;border-radius:3px;padding:4px;margin-top:4px}.left i{display:block;height:100%;background:#ffb52e;width:0}
+</style></head><body><p id="pwl" style="margin:0 0 10px"><i id="pw"></i><b id="pwt"></b></p><div id="pan"></div><p id="say" aria-live="polite"></p><small id="pg"></small><div id="ex" class="dk"></div><script src="sim.js"></script></body></html>

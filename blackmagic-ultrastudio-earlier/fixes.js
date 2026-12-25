@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Desktop Video manual (PDF)", "https://www.shot.org/mirrors/misc/mindcandydvd.com/pub/drivers/Blackmagic%20Design/Desktop_Video_Manual_201306.pdf", "June 2013"]], "items": [
+{"id": "f1", "n": "Desktop Video asks to update the internal software", "msg": 1, "p": [7, 8, 10], "do": [["The card or box has older software than the driver", "Agree to the update."]], "k": "firmware, driver, DeckLink, UltraStudio"},
+{"id": "f2", "n": "The selected video format is not compatible with the current project", "msg": 1, "p": [17], "do": [["Your clip has another format than the project in Media Express", "Follow the message to use the format of the clip."]], "k": "import, Media Express"}]});

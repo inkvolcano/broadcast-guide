@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Prism Jetpack practice page</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap"><link rel="stylesheet" href="../teradek-prism-shared/ui.css"></head><body>
+<script src="../teradek-prism-shared/fields.js"></script><script src="../teradek-prism-shared/ui.js"></script><script src="touch.js"></script><script>
+{
+const Q = ['Prism Jetpack Quick Start Guide', '1972115-prism-jetpack-quick-start-guide'], S = (id, n, d, more, k) => ({ id, n, d, say: [n, more, Q], ...k });
+PRISM_UI({ extra: JetTouch, units: [{ id: '880', n: 'Prism Jetpack (880)', model: 'Prism Jetpack', enc: 4, inputs: ['SDI 1', 'SDI 2', 'SDI 3', 'SDI 4', 'HDMI'], sdi2: 1, jet: 1, wifi: 1, modems: 8, drives: ['SD card', 'USB drive'] }],
+ front: { tab: 'Front buttons', note: 'The manual describes these screens in words and pictures only the first one, so they are shown as text here, in the order of the manual.',
+  keys: [['up', '▲', 'prev', '', 'grid-area:1/2'], ['left', '◀', 'left', '', 'grid-area:2/1'], ['ok', 'OK', 'ok', '', 'grid-area:2/2'], ['right', '▶', 'ok', '', 'grid-area:2/3'], ['down', '▼', 'next', '', 'grid-area:3/2'], ['okh', 'Hold', 'hold', '', 'grid-column:1/4'], ['menu', 'Menu', 'next', '', 'grid-column:1/4']],
+  screens: [
+   S('main', 'Main', 'The current stream settings and the resolution.', 'The first screen.', {}),
+   S('stream', 'Stream mode', 'Go live or stop.', 'Starts the stream.', { ok: ['Live', 'Starts the stream.'] }),
+   S('rec', 'Recording', 'The state of the recording.', 'Hold to switch the recording on or off.', { hold: ['Recording switched on or off', 'You need a card or a drive.'] }),
+   S('wifi', 'WiFi', 'The Wi-Fi network in use.', 'Switches between AP, the unit’s own network, and Client, to join yours.', { ok: ['WiFi: AP or Client', 'Choose Client to join your own network.'], left: ['Back to the screens', 'Leaves the menu.'] }),
+   S('eth1', 'Ethernet 1', 'The address of the first network port.', 'Type this address in your browser to open the web page. By default this port gets its address from your network.', { ok: ['Ethernet 1: DHCP or Static', 'Switches between DHCP and Static.'], left: ['Back to the screens', 'Leaves the menu.'] }),
+   S('eth2', 'Ethernet 2', '172.16.2.1', 'By default this port gives an address to your computer. Then open 172.16.2.1 in your browser.', { ok: ['Ethernet 2: DHCP or Static', 'Switches between DHCP and Static.'], left: ['Back to the screens', 'Leaves the menu.'] }),
+   S('bat', 'Battery Status', 'The charge of the battery.', 'Shows the state and the level.', {}),
+   S('modem', 'Modem', 'The name of the carrier.', 'Here you can change to the other SIM card. The manual names the screens A and B.', { ok: ['Modem: change the SIM card', 'Switches to the other SIM card of this modem.'], left: ['Back to the screens', 'Leaves the menu.'] }),
+   S('fw', 'Firmware version', 'The name of the unit and the firmware version.', 'Holding here gives a factory reset.', { hold: ['Hold: factory reset', 'All settings go back to their first values.'] })
+  ] } });
+document.addEventListener('change', e => { if ('pos' in e.target.dataset) JetTouch.act(['pos', e.target.value]); });
+}
+</script></body></html>

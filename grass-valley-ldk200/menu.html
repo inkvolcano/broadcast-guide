@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDK 200 viewfinder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#d{position:relative;max-width:560px;margin:0 auto;container-type:inline-size;font-family:Arial,Helvetica,sans-serif}
+#vf{position:relative;aspect-ratio:570/532;background:#808080;border:1cqw solid #000}
+#vf .b{all:unset;position:absolute;cursor:pointer;display:grid;place-items:center;width:9.6%;height:6%;background:#fff;color:#111;border:1px solid #000;font-size:2.9cqw;line-height:1;white-space:nowrap}
+#vf .b.on{background:#ffd23c;font-weight:700}#vf .b.w{font-size:2.4cqw}
+#vf button:focus-visible,#m button:focus-visible{outline:3px solid #0b62b5;outline-offset:1px}
+#s{position:absolute;left:10.4%;top:15.1%;width:80%;height:69.3%;background:#ccc;border-radius:1.6cqw;overflow:hidden}
+#s button{padding:0}.m{all:unset;position:absolute;cursor:pointer}
+.m.hit{box-shadow:0 0 0 3px #0b62b5}
+#zoom{left:2%;top:1%}#iris{right:2.5%;top:1%}#zoom,#iris{width:6.4%;height:5.4%;background:#fff;border:1px solid #000!important}
+#zebra{left:73%;top:3%;width:10%;height:94%;background:repeating-linear-gradient(45deg,transparent 0 1.9cqw,#111 1.9cqw 2.15cqw)}
+#safe{left:6%;top:9.6%;width:88.5%;height:83.5%;border:.55cqw solid #fff!important;pointer-events:none}#safe i{position:absolute;pointer-events:auto;left:-1.6%;top:20%;width:3.2%;height:60%}
+.c{height:3%;left:4%;width:91%;background:linear-gradient(90deg,#111 60%,transparent 0) center/1.5cqw .5cqw repeat-x}#cadre{top:18.5%}#cadre2{top:82%}
+#cross{left:46%;top:45%;width:8%;height:10%;background:linear-gradient(90deg,#111 60%,transparent 0) center/1.2cqw .4cqw repeat-x,linear-gradient(#111 60%,transparent 0) center/.4cqw 1.2cqw repeat-y}
+#bar{position:absolute;left:1.7%;top:95%;width:63.5%;height:3.2%;border:.45cqw solid #111;border-left:0;background:linear-gradient(90deg,#fff 27%,#ccc 0)}#bar::after{content:'';position:absolute;left:65%;top:-60%;width:1.4%;height:220%;background:#fff}
+#msg{left:6.4%;top:65%;width:45%;height:7.6%;background:#fff;border:1px solid #000!important}
+#t{position:absolute;left:12.5%;top:66%;color:#fff;font-weight:700;font-size:4.3cqw;white-space:nowrap;text-shadow:0 0 2px #555;pointer-events:none}
+#w i{position:absolute;top:44%;width:2.2%;height:5%;background:#fff;border:1px solid #000}#w i:first-child{left:43%}#w i:last-child{left:53%}
+#m{aspect-ratio:470/376;background:#fff;border:2px solid #000;color:#111;position:relative;overflow:hidden}
+#l,#n{position:absolute;font-size:4.7cqw;line-height:5.35cqw}#l{left:9%;right:7%;top:6.4cqw}#n{left:5%;top:38.6cqw;white-space:pre}
+#l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7% 1fr 6% auto;width:100%;height:5.35cqw;align-items:center;white-space:nowrap}#l span:last-child{text-align:right}
+.a{display:inline-block;width:0;height:0;border:1.9cqw solid transparent;border-left:2.7cqw solid #111;border-right:0;vertical-align:-.35cqw}
+#x{min-height:4.2em;font-size:16px;color:#eef1f0}p{margin:10px 0 0;font-size:14px;color:#c6cccb}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.k div{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#212427;border-radius:6px;padding:6px}.k b{grid-column:1/-1;font:600 14px Barlow,Arial;color:#c6cccb}
+.k button{min-height:44px;padding:4px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k .o{grid-column:1/-1}
+.k button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}
+@media(min-width:620px){.k{grid-template-columns:repeat(4,1fr)}}[hidden]{display:none!important}
+</style></head><body>
+<div id="d"><div id="vf" role="group" aria-label="Viewfinder display"><div id="s"><button class="m" id="zebra" aria-label="Zebra pattern"></button><button class="m c" id="cadre" aria-label="Cadre marker"></button><button class="m c" id="cadre2" data-z="cadre" aria-label="Cadre marker"></button><button class="m" id="safe" aria-label="Safe area marker"><i></i></button><button class="m" id="cross" aria-label="Center marker"></button><button class="m" id="zoom" aria-label="Zoom indication"></button><button class="m" id="iris" aria-label="Iris indication"></button><button class="m" id="msg" aria-label="Message box"></button><div id="bar"></div><div id="w" hidden><i></i><i></i></div><div id="t" role="status"></div></div></div>
+<div id="m" role="group" aria-label="System menu" hidden><div id="l"></div><div id="n"></div></div></div>
+<p id="x" aria-live="polite"></p>
+<div class="k">
+<div><b>Menu: Rotary and Select</b><button data-a="up">Up</button><button data-a="down">Down</button><button class="o" data-a="press">Select</button></div>
+<div><b>Gain</b><button data-a="g1">Up</button><button data-a="g-1">Down</button><b>Filter switches</b><button data-a="nd1">ND</button><button data-a="fx1">Effect</button></div>
+<div><b>Color temperature</b><button data-a="w1">Up</button><button data-a="w-1">Down</button><b>White Balance</b><button class="o" data-a="aw">Press</button></div>
+<div><b>Exposure Time</b><button data-a="e1">Up</button><button data-a="e-1">Down</button><b>Black Stretch</b><button class="o" data-a="bs">On / Off</button></div>
+</div>
+<p>Redrawn from the pictures on pages 4-8 and 5-5 (display) and 6-3 (Main and Lens menu). The gray pictures in the manual do not show what a lit lamp looks like; yellow means lit here. The bar at the bottom is in the pictures too, but the manual does not explain it. Only the menus with a picture open. The rest is described in the list.</p>
+<script src="menus.js"></script><script>
+{const $=i=>document.getElementById(i),A=[...LDK200M.flatMap(t=>t.items)],info=g=>A.find(x=>x.go==g);
+const G=['-','0','+','++','+++'],WB=['3200K','5600K','7500K','FL','AW1','AW2','AWC'],ND=['1: clear','2: ND 1/4 (2 stops)','3: ND 1/16 (4 stops)','4: ND 1/64 (6 stops)'],EX=['Nom.','Var.','Crt','Film','1/200','1/500','1/1000','50 Hz','60 Hz'];
+const LP=[['-','gain'],['+','gain'],['++','gain'],['REC','rec'],['TAPE','tape'],['BATT','batt'],['ND/RE','nd'],['3.2','wb'],['5.6','wb'],['7.5','wb'],['FL','wb'],['AW1','wb'],['AW2','wb'],['!','non']];
+const lamps=LP.map(([n,g],i)=>{const b=document.createElement('button');b.className='b'+(n=='ND/RE'?' w':'');b.textContent=n;b.dataset.z=g;b.style.left=(5.2+13.2*(i%7))+'%';b.style.top=i<7?'4.2%':'89%';b.setAttribute('aria-label',n+' lamp');$('vf').append(b);return b});
+const MAIN={n:'MAIN',r:[['Menu off','exec'],...['VF','Lens','Video','Install','Files','Security','Diagnostics','Service'].map(n=>[n])]},LENS={n:'LENS',r:[['TOP'],['PREVIOUS'],['Lens type','Std',['Std']],['Auto Iris','On',['On','Off']],['Peak/Average',65],['Auto iris setp.',35],['Mom. iris setp.',50],['Extended Iris']]};
+const FX=['A: clear','B: Star 4P, four-point star','C: Star 6P, six-point star','D: soft focus'];let fx=0,g=1,w=0,nd=0,ex=0,bs=0,aw=0,text='',hit='',msg='',menu='',cur=MAIN,i=0,win=0,edit=false;
+const say=m=>msg=m,tri=()=>{const s=document.createElement('i');s.className='a';return s},pg=x=>x.p?' Page '+(x.p<33?'4-'+(x.p-22):x.p<39?'5-'+(x.p-32):'6-'+(x.p-38))+'.':'';
+function draw(){
+ const on=[g==0,g==2||g==4,g>=3,0,0,0,nd>0,w==0,w==1,w==2,w==3,w==4,w==5,ex||bs||w==3||w==6];
+ lamps.forEach((b,j)=>{b.classList.toggle('on',!!on[j]);b.style.boxShadow=hit&&b.dataset.z==hit?'0 0 0 3px #0b62b5':''});
+ for(const e of document.querySelectorAll('#s .m'))e.classList.toggle('hit',(e.dataset.z||e.id)==hit);
+ $('vf').hidden=menu=='open';$('m').hidden=menu!='open';
+ $('t').textContent=text;$('msg').style.visibility=text?'hidden':'';$('w').hidden=!aw||aw==3;for(const q of ['zebra','cross','cadre','cadre2','zoom','iris'])$(q).style.visibility=aw||menu=='armed'?'hidden':'';
+ if(menu=='open'){$('l').replaceChildren();$('n').textContent='MENU:   '+cur.n;cur.r.slice(win,win+5).forEach((r,j)=>{const e=document.createElement('button'),c=[0,1,2,3].map(()=>document.createElement('span')),h=win+j==i;if(h&&!edit)c[0].append(tri());c[1].textContent=r[0];if(h&&edit)c[2].append(tri());if(r.length==1)c[3].append(tri(),tri());else c[3].textContent=r[1];e.append(...c);e.setAttribute('aria-label',r[0]+(r.length>1?', '+r[1]:', opens a menu')+(h?', cursor':''));e.onclick=()=>{if(h)act('press');else if(!edit){i=win+j;item();draw()}};$('l').append(e)})}
+ $('x').textContent=msg||'Tap a lamp or a mark to read what it means, or use the controls below.';
+ parent.postMessage({sim:{h:document.body.offsetHeight+4}},'*')}
+const fit=()=>{if(i<win)win=i;if(i>win+4)win=i-4},enter=(m,j)=>{cur=m;i=j;win=m==LENS?2:0;fit();edit=false;item()};
+function item(){const r=cur.r[i],x=info((cur==MAIN?'m-':'l-')+r[0]);say(r[0]=='TOP'?'Goes to the main menu.':r[0]=='PREVIOUS'?'Goes back to the menu you were in before.':x.what+pg(x))}
+function act(a){hit='';
+ if(['up','down','press'].includes(a)){aw=0;text='';
+  if(menu!='open'){if(a!='press')say('Press Select first to open the menu.');else if(menu=='armed'){menu='open';enter(MAIN,0)}else{menu='armed';text='Menu off';say('Press Select again while "Menu off" shows, and the main menu appears.')}return draw()}
+  const r=cur.r[i];
+  if(a!='press'){const d=a=='up'?-1:1;if(edit)r[1]=Math.max(0,Math.min(99,r[1]-d));else{i=Math.max(0,Math.min(cur.r.length-1,i+d));fit();item()}}
+  else if(edit){edit=false;item()}
+  else if(r[0]=='Menu off'){menu='';say('You left the menu.')}
+  else if(r[0]=='TOP')enter(MAIN,0);else if(r[0]=='PREVIOUS')enter(MAIN,2);
+  else if(r[0]=='Lens')enter(LENS,2);
+  else if(r.length==1){item();msg='The manual has no picture of this menu, so it does not open here. '+msg}
+  else if(r[0]=='Lens type'){item();msg+=' The manual shows Std only, not how it writes wide angle, so it does not change here.'}
+  else if(r[2]){r[1]=r[2][r[1]==r[2][0]?1:0];item()}
+  else{edit=true;say('The cursor stands in front of the value. Turn the Rotary to change it, from 00 to 99, and press Select.')}
+  return draw()}
+ menu='';text='';if(a!='aw')aw=0;
+ if(a[0]=='g'){g=Math.max(0,Math.min(4,g+ +a.slice(1)));hit='gain';say('Gain '+G[g]+(g==1?', always 0 dB.':'. The camera first shows the current value in dB. ')+['It can be -6 or -3 dB.','','It can be 6, 9, 12 or 18 dB.','It can be 9, 12, 18 or 24 dB.','It can be 30 or 36 dB.'][g]+' Page 6-6.')}
+ else if(a=='fx1'){fx=(fx+1)%4;say('Effect filter '+FX[fx]+'. The viewfinder shows the position for a few seconds, but the manual has no picture of that message. Page 4-4.')}
+ else if(a=='nd1'){nd=(nd+1)%4;hit='nd';say('Filter '+ND[nd]+'. Page 4-4.')}
+ else if(a=='aw'){if(w<3||w==6){aw=0;say('The White Balance switch only works with FL, AW1 or AW2. Choose one with the color temperature switch first. Page 4-5.')}
+  else{aw=aw%3+1;text=['','AWHITE: window','AWHITE: running','AWHITE OK: 3700K'][aw];say(['','Aim so that the white surface is between the two small boxes, then press the switch again.','The camera measures. On the camera this ends by itself within a few seconds; press again here to go on.','Done. The temperature is stored in '+WB[w]+'. 3700K is the example from the manual.'][aw]+' Page 5-5.')}}
+ else if(a[0]=='w'){w=Math.max(0,Math.min(6,w+ +a.slice(1)));text='White balance : '+WB[w];hit='wb';say(['For studio lighting.','For outdoors, clouded.','For outdoors, clear blue sky.','Memory for fluorescent light. The ! lamp lights.','Memory 1.','Memory 2.','Continuous measurement. No white balance lamp lights. The ! lamp lights.'][w]+(w<6?' Page 5-5.':''))}
+ else if(a[0]=='e'){ex=(ex+ +a.slice(1)+EX.length)%EX.length;hit='non';say('Exposure time: '+EX[ex]+'.'+(ex?' The ! lamp lights.':'')+' Page 4-6.')}
+ else if(a=='bs'){bs=1-bs;hit='non';say('Black stretch is '+(bs?'on. The ! lamp lights.':'off.')+' Page 4-5.')}
+ draw()}
+function go(z){z=String(z);edit=false;aw=0;text='';if(z[1]=='-'&&'ml'.includes(z[0])){menu='open';const m=z[0]=='m'?MAIN:LENS;enter(m,m.r.findIndex(r=>r[0]==z.slice(2)));hit=''}
+ else if(/^aw\d/.test(z)){menu='';hit='';if(w<3||w==6)w=4;aw=+z[2]-1;return act('aw')}
+ else{menu='';hit=z;const x=info(z);say(x.what+pg(x))}draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('#s .m,#vf .b').forEach(b=>b.onclick=()=>go(b.dataset.z||b.id));
+addEventListener('message',e=>{if(e.source!=parent)return;const q=e.data?.guide;if(!q)return;if(q.go!=null)go(q.go);if(q.act)act(q.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw()}
+</script></body></html>

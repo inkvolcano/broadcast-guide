@@ -425,5 +425,5 @@ for(const q of off)q.home.remove(q.obj)}
 /* two extras that also need what another extra puts on: open input covers need the monitor unit, an empty bay needs the open cover */
 for(const [a,b] of [['mon','monopen'],['batt','empty']]){for(const q of k.extras[a].on)k.extras[b].on.push({obj:q.obj,home:{add:o=>q.home.add(o),remove(){}}});for(const q of k.extras[a].off)if(!k.extras[b].off.some(w=>w.obj==q.obj))k.extras[b].off.push(q)}
 /* the grip taken off: the same grip, moved to the side, so that its lock screw and plug can be seen */
-k.extras.solo={on:k.extras.grip.on.map(q=>{const x=q.obj.position.x;return {obj:q.obj,home:{add:o=>{o.position.x=x-90;q.home.add(o)},remove:o=>{o.position.x=x}}}}),off:[...k.extras.grip.off]};
+k.extras.solo={on:k.extras.grip.on.map(q=>{const x=q.obj.position.x;return {obj:q.obj,home:{add:o=>{o.position.x=x-90*S;q.home.add(o)},remove:o=>{o.position.x=x}}}}),off:[...k.extras.grip.off]};
 };

@@ -1,0 +1,8 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Axient Digital PSM guide (PDF)", "https://pubs.shure.com/view/guide/ADPSM/en-US.pdf", "version 2.2, 2026-E"]], "items": [
+{"id": "f1", "n": "Sudden dips in RF channel quality", "p": [22], "do": [["Metal objects near the bodypack or antennas touch or grind against each other", "Keep metal out of the line of sight and place the antennas away from it."], ["The bodypack sits on metal of the clothing", "Move the bodypack."], ["Cymbals on a drum kit cause it", "Use felts on both sides and nylon or rubber sleeves on the arms."], ["It keeps happening", "Use another frequency."]], "k": "interference dropouts"},
+{"id": "f2", "n": "The power light is red", "p": [9], "do": [["The battery is low, or there is a battery error", ""]], "k": "led"},
+{"id": "f3", "n": "A \"!\" shows at the key icon", "p": [53], "do": [["There is an encryption error", ""]]},
+{"id": "f4", "n": "The charger's Error light flashes amber", "p": [65], "do": [["The battery is below 0 or above 60 °C, or it may be discharged beyond recovery", "Check the temperature. If it is fine, contact Shure service."]], "k": "charging led"},
+{"id": "f5", "n": "The Error light stays amber on four chargers", "p": [66], "do": [["More than four chargers are linked", "Remove the extra ones."]], "k": "charging led"},
+{"id": "f6", "n": "The charger stops at 80%", "p": [66], "do": [["The battery is too warm", "Let it cool below 45 °C to charge it fully."]], "k": "charging red"}]});

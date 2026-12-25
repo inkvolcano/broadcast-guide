@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["H2n Operation Manual (PDF)", "https://www.zoom.co.jp/sites/default/files/products/downloads/pdfs/E_H2n.pdf", "H2n-5000-3"]], "items": [
+{"id": "f1", "n": "No sound, or the output is very quiet", "p": [44], "do": [["", "Check the connection and the volume of your monitoring system."], ["The volume of the recorder is low", "Turn it up."]], "k": "no audio"},
+{"id": "f2", "n": "The recorded sound is very quiet or can't be heard", "p": [44], "do": [["The microphones point the wrong way, or the recording mode does not fit", "Check both."], ["The MIC GAIN is too low", "Turn it up."], ["A CD player or other device on LINE IN is too soft", "Raise its level."]], "k": "level"},
+{"id": "f3", "n": "You can't record", "p": [44], "do": [["The card is full", "Free some space."], ["\"Hold is On\" shows", "Turn off the hold function."]], "k": "recording"},
+{"id": "f4", "n": "The computer does not recognize the recorder", "p": [44], "do": [["The operating system is not supported", "Check it."], ["The operation mode was not chosen", "Choose it on the recorder."]], "k": "usb"}]});

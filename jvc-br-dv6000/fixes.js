@@ -1,0 +1,21 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["JVC BR-DV6000U instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LLT0033-001C-H.pdf", "LLT0033-001C-H"]], "items": [
+{"id": "f1", "n": "LOW VOLTAGE", "msg": 1, "p": [97], "do": [["The voltage of the power supply is low. The unit turns off after a while", "Check the voltage."]], "k": "power"},
+{"id": "f2", "n": "HEAD CLEANING REQUIRED!", "msg": 1, "p": [97], "do": [["The video head is dirty", "Clean it with the head cleaning tape."], ["It stays after cleaning", "The recording, the tape or the head may be bad."]], "k": "noise clogged"},
+{"id": "f3", "n": "UNPLUG MAIN POWER, PLUG BACK IN AFTER A WHILE", "msg": 1, "p": [97], "do": [["There was a system error at the start. OPERATE blinks green", "Unplug the power cord, wait a while and plug it in again."]], "k": "hang freeze"},
+{"id": "f4", "n": "CONDENSATION ON DRUM", "msg": 1, "p": [98], "do": [["There is moisture on the drum", "Leave the power on and wait until the message goes away."]], "k": "0201 damp"},
+{"id": "f5", "n": "WARNING 3200, 3300 or 4100", "msg": 1, "p": [98], "do": [["The tape can't be loaded, unloaded or ejected", "Turning the power off and on can clear it, but may damage the tape. Consult your JVC dealer."]], "k": "cassette stuck jam"},
+{"id": "f6", "n": "DEFECTIVE TAPE! 5605 to 5609", "msg": 1, "p": [98], "do": [["The tape is broken", "Press EJECT, take the cassette out and use another tape."]], "k": "cassette snapped"},
+{"id": "f7", "n": "WARNING 5702 or 5802", "msg": 1, "p": [98], "do": [["A sensor for the end or the beginning of the tape has an error", "Turning the power off and on can clear it, but may damage the tape. Consult your JVC dealer."]], "k": "cassette"},
+{"id": "f8", "n": "WARNING 7001 to 7401", "msg": 1, "p": [98], "do": [["The drum, the capstan or a reel does not turn as it should", "Turning the power off and on can clear it, but may damage the tape. Consult your JVC dealer."]], "k": "motor failure capstan reel"},
+{"id": "f9", "n": "The unit behaves strangely", "p": [98], "do": [["Noise from outside can disturb its microcomputer", "Turn the power off and on again."]], "k": "hang freeze"},
+{"id": "f10", "n": "The unit does not turn on", "p": [99], "do": [["The AC adapter is not connected correctly", "Check it."]], "k": "no power dead"},
+{"id": "f11", "n": "Recording is not possible", "p": [99], "do": [["The slide of the cassette is at SAVE", "Set it to REC."]], "k": "write protect tape"},
+{"id": "f12", "n": "The buttons on the unit do not work", "p": [99], "do": [["OPERATION LOCK is on in the SYSTEM [2/2] menu", "Set it to OFF."], ["In REMOTE mode only the buttons chosen under LOCAL FUNCTION work", "Choose them in the menu."]], "k": "keys locked"},
+{"id": "f13", "n": "SERIAL REMOTE does not work", "p": [99], "do": [["REMOTE SEL SER is OFF in the REMOTE [1/2] menu", "Set it to ON or LOC+REM."]], "k": "rs-232"},
+{"id": "f14", "n": "Noise in the playback picture, or the sound drops out", "p": [99], "do": [["The tape is damaged", "Use another one."], ["The head is dirty", "Clean it with the head cleaning tape."]], "k": "dropouts"},
+{"id": "f15", "n": "The timecode is wrong when you record from DV", "p": [99], "do": [["", "Check TC DUPLICATE in the menu for the timecode."]], "k": "time code copy"},
+{"id": "f16", "n": "The OPERATE button does not turn on the power", "p": [99], "do": [["The unit is set to remote control, and LOCAL FUNCTION is not at ALL KEYS", "Switch the unit back to its own controls."]], "k": "no power"},
+{"id": "f17", "n": "Editing can't be controlled over the JVC bus", "p": [99], "do": [["It is switched off", "Set REMOTE SEL JVC to ON in the REMOTE (1/2) menu."]], "k": "remote"},
+{"id": "f18", "n": "The unit can't be controlled over the DV terminal", "p": [99], "do": [["REMOTE SEL DV is OFF in the REMOTE (1/2) menu", "Set it to ON or LOC+REM."]], "k": "firewire"},
+{"id": "f19", "n": "The unit starts to record or play when it is turned on", "p": [99], "do": [["The TIMER switch on the back is at REC or PLAY", "Set the switch before you turn on the power."]], "k": "by itself"}]});

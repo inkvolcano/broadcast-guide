@@ -89,7 +89,7 @@ function buildCam(k,model){
   for(const z of [-21,21])FA(k.screw(2.4*U),z,25.6-(z>0?2:0),4)}
  /* mount ring with its lever */
  {const g=new T.Group;const r=ring(30,26.4,6,mG);r.rotation.y=-PI/2;put(g,r,3.2,0,0);g.add(around(60,.2,30,5,.8,1,m1));
-  const lv=skin([0,.35,.7,1].map((t,i)=>fillet([[-4.6+t*.6,-4],[-4.6+t*.6,4],[2.4,4.4],[2.4,-4.4]],1.4).map(([x,y])=>[x,y+4.4+t*2,28+t*13.6])),m1,3);g.add(lv);g.position.y=CY*U;root.add(g);P('locklever',g,{turn:1,el:'x',zoom:8,n:[-.6,.2,1],at:[-1*U,6*U,36*U]})}
+  const lv=skin([0,.35,.7,1].map((t,i)=>fillet([[-4.6+t*.6,-4],[-4.6+t*.6,4],[2.4,4.4],[2.4,-4.4]],1.4).map(([x,y])=>[x,y+4.4+t*2,28+t*13.6])),m1,3);g.add(lv);g.position.y=CY*U;root.add(g);P('locklever',g,{turn:1,zoom:8,n:[-.6,.2,1],at:[-1*U,6*U,36*U]})}
 
  /* ---------- controls on the operator's side, page 14 ---------- */
  {const S=(o,px,y,z)=>L(o,lx(px),y,z),yk=ly(381);
@@ -108,7 +108,7 @@ function buildCam(k,model){
   {const x=lx(376),y=ly(545);L(rbox(18.8,27.6,2.6,2,m2),x,y,40.6);const X0=(p)=>lx(p),z=43.3;L(txt('ND FILTER',1.45),x,ly(509),z);[['2',370,530],['1',370,546],['OFF',364,561]].forEach(([t,p,q])=>L(txt(t,1.5),X0(p),ly(q),z));
    L(k.frame(7*U,18.4*U,.8*U,.6*U,1*U,mG),lx(387),y,43.2);L(rbox(5.4,16.8,.3,.8,slotM),lx(387),y,43.1);const n=new T.Group;n.add(rbox(4.8,6.6,2,.5,btnM));for(const q of [-1.8,0,1.8])put(n,box(4.8,.5,.5,mG),0,q,2);L(n,lx(387),y,43.3);P('nd',n,{zoom:5})}
   /* SHUTTER dial, MENU / STATUS button */
-  {const g=RD(443,517);put(g,rbox(8.6,14.6,.8,1.2,m2),0,0,0);put(g,rbox(4.6,12.4,.3,.6,slotM),0,0,.8);const w=new T.Group;const c=cyl(6.4,3,mG);c.rotation.y=PI/2;put(w,c,-1.5,0,0);const b=[];for(let i=0;i<32;i++)b.push([2.8,.6,.6,new T.Matrix4().makeRotationX(i/32*2*PI).multiply(new T.Matrix4().makeTranslation(0,6.5*U,0))]);w.add(many(b,btnM));put(g,w,0,0,-3.6);P('shutter',w,{turn:1,el:'x',zoom:6,n:[0,.2,1],at:[0,0,6*U]});
+  {const g=RD(443,517);put(g,rbox(8.6,14.6,.8,1.2,m2),0,0,0);put(g,rbox(4.6,12.4,.3,.6,slotM),0,0,.8);const w=new T.Group;const c=cyl(6.4,3,mG);c.rotation.y=PI/2;put(w,c,-1.5,0,0);const b=[];for(let i=0;i<32;i++)b.push([2.8,.6,.6,new T.Matrix4().makeRotationX(i/32*2*PI).multiply(new T.Matrix4().makeTranslation(0,6.5*U,0))]);w.add(many(b,btnM));put(g,w,0,0,-3.6);P('shutter',w,{turn:1,zoom:6,n:[0,.2,1],at:[0,0,6*U]});
    const l=RD(443,486,.3);l.add(txt('SHUTTER',1.4));const q=RD(462,554,.3);put(q,txt('MENU',1.4),1.4,0,.3);const d=RD(443,547,.3);d.add(cyl(.8,.2,W));
    const s=RD(443,581);s.add(collar(5.9));put(s,ring(4.9,4.1,1.2,m3),0,0,.2);const u=roundBtn(4,2.2,btnM,1);put(s,u,0,0,.3);P('status',u,{press:1,zoom:5});const t=RD(444,609,.3);t.add(txt('STATUS',1.4))}
   /* format plate with the HDV and DV lamps */
@@ -299,7 +299,7 @@ function buildCam(k,model){
   /* arm from the front block, with the slide mounting ring in it */
   const body=new T.Group;root.add(body);const A=(z,s)=>rr(-87+s,-73.6-s,172.6+s,212.4-s,3).map(([x,y])=>[x,y,z]);body.add(flat([A(18.6,.6),A(19.4,0),A(70.4,0)],m1));
   {const a=cyl(18.4,10,m1);a.rotation.y=PI/2;put(body,a,-64,yc,34)}
-  const q=new T.Group;const a=ring(19.8,11,10,mG);a.rotation.y=-PI/2;q.add(a);q.add(around(56,-5,19.9,9.4,.9,1.1,m1));put(root,q,-62.8,yc,38.6);P('vfslide',q,{turn:1,el:'x',zoom:9,n:[.8,.3,1],at:[-5*U,14*U,14*U]});
+  const q=new T.Group;const a=ring(19.8,11,10,mG);a.rotation.y=-PI/2;q.add(a);q.add(around(56,-5,19.9,9.4,.9,1.1,m1));put(root,q,-62.8,yc,38.6);P('vfslide',q,{turn:1,zoom:9,n:[.8,.3,1],at:[-5*U,14*U,14*U]});
   body.add(flat([[70.4,.8],[71.4,0],[80,0],[80.8,.8]].map(([z,s])=>rr(-87+s,-34-s,170.8+s,214-s,4).map(([x,y])=>[x,y,z])),m2));
   P('vf',body,{zoom:13,n:[-1,.2,.5],at:[-87*U,yc*U,30*U]});
   /* elbow: seen from above with one corner cut off */
@@ -341,16 +341,16 @@ function buildCam(k,model){
   const radial=(o,x,r,a)=>{const w=new T.Group;put(w,o,0,0,r);w.rotation.x=-a;put(root,w,x,CY,0);return w};
   ax([[3,0],[3,25],[-1,25],[-1,30],[-5,30],[-5,24],[-14,24],[-14.4,27]],k.mat('#585d60',{metalness:.55,roughness:.6}));ax([[-14.4,27],[-14.8,28],[-26,28],[-26.4,27.4]],m1);
   /* macro ring with its tab */
-  {const tab=side([[-31,-4],[-21,-4.6],[-20,4],[-30,4.6]],6,mG,1);const w=radial(tab,0,26,.56);gp0('macro',[am(44,-20.5,28.2,10,1.1,1.6,rub,.9,5.4),w],{turn:1,el:'x',zoom:8,n:[0,.5,1],at:[-25*U,CY*U+16*U,28*U]});const t=txt('MACRO',1.7);t.rotation.z=PI/2;radial(t,-17.6,28.4,.42)}
+  {const tab=side([[-31,-4],[-21,-4.6],[-20,4],[-30,4.6]],6,mG,1);const w=radial(tab,0,26,.56);gp0('macro',[am(44,-20.5,28.2,10,1.1,1.6,rub,.9,5.4),w],{turn:1,zoom:8,n:[0,.5,1],at:[-25*U,CY*U+16*U,28*U]});const t=txt('MACRO',1.7);t.rotation.z=PI/2;radial(t,-17.6,28.4,.42)}
   /* back focus ring with its fixing screw */
-  {const s=new T.Group;s.add(cyl(3.2,7,met));put(s,cyl(3.4,5,mG),0,0,4);const w=radial(s,-33.6,27,-.6);gp0('backfocus',[ax([[-26.4,27.6],[-26.8,28.4],[-40,28.4],[-41,29]],m1),w],{turn:1,el:'x',zoom:8,n:[0,-.2,1],at:[-33.6*U,CY*U-18*U,30*U]})}
+  {const s=new T.Group;s.add(cyl(3.2,7,met));put(s,cyl(3.4,5,mG),0,0,4);const w=radial(s,-33.6,27,-.6);gp0('backfocus',[ax([[-26.4,27.6],[-26.8,28.4],[-40,28.4],[-41,29]],m1),w],{turn:1,zoom:8,n:[0,-.2,1],at:[-33.6*U,CY*U-18*U,30*U]})}
   ax([[-41,29],[-46,32.6],[-49,32.6]],m1);
-  gp0('irisring',[ax([[-49,31.6],[-49.2,33],[-54.4,33],[-54.6,31.6]],mG),am(110,-51.8,33,4.6,.8,1,rub)],{turn:1,el:'x',zoom:8,n:[0,.5,1],at:[-51.8*U,CY*U+22*U,25*U]});
+  gp0('irisring',[ax([[-49,31.6],[-49.2,33],[-54.4,33],[-54.6,31.6]],mG),am(110,-51.8,33,4.6,.8,1,rub)],{turn:1,zoom:8,n:[0,.5,1],at:[-51.8*U,CY*U+22*U,25*U]});
   ax([[-54.6,31],[-69,31]],m1);
-  {const pin=new T.Group;pin.add(cyl(3.4,5,m1));put(pin,cyl(3.6,9,met),0,0,4);const b=[];for(let i=0;i<18;i++){const a=i/18*2*PI;b.push([.5,.5,7,new T.Matrix4().makeTranslation(Math.cos(a)*3.7*U,Math.sin(a)*3.7*U,9*U)])}pin.add(many(b,mG));const pw=radial(pin,-76,32,.5);gp0('zoomring',[ax([[-69,31],[-69.4,33.6],[-86,33.6],[-86.4,31]],mG),am(72,-75,33.6,9.4,1,1.6,rub),pw],{turn:1,el:'x',zoom:9,n:[0,.5,1],at:[-76*U,CY*U+19*U,36*U]})}
+  {const pin=new T.Group;pin.add(cyl(3.4,5,m1));put(pin,cyl(3.6,9,met),0,0,4);const b=[];for(let i=0;i<18;i++){const a=i/18*2*PI;b.push([.5,.5,7,new T.Matrix4().makeTranslation(Math.cos(a)*3.7*U,Math.sin(a)*3.7*U,9*U)])}pin.add(many(b,mG));const pw=radial(pin,-76,32,.5);gp0('zoomring',[ax([[-69,31],[-69.4,33.6],[-86,33.6],[-86.4,31]],mG),am(72,-75,33.6,9.4,1,1.6,rub),pw],{turn:1,zoom:9,n:[0,.5,1],at:[-76*U,CY*U+19*U,36*U]})}
   ax([[-86.4,31],[-96,31],[-97,33.4],[-112.6,33.4],[-113,32]],m1);{const h=ring(2.8,1.8,.6,met);radial(h,-91,31,0)}
   /* focus ring: three rows of rounded blocks */
-  {const l=[];for(let i=0;i<34;i++)for(let j=0;j<3;j++)l.push([6.4,1.4,4.4,new T.Matrix4().makeRotationX(i/34*2*PI).multiply(new T.Matrix4().makeTranslation((-117.4-j*7.1)*U,35.6*U,0))]);const sl=many(l,rub);sl.position.y=CY*U;gp0('focusring',[ax([[-113,33],[-113.4,35.6],[-135.6,35.6],[-136,34]],mG),sl],{turn:1,el:'x',zoom:10,n:[0,.5,1],at:[-124*U,CY*U+24*U,26*U]})}
+  {const l=[];for(let i=0;i<34;i++)for(let j=0;j<3;j++)l.push([6.4,1.4,4.4,new T.Matrix4().makeRotationX(i/34*2*PI).multiply(new T.Matrix4().makeTranslation((-117.4-j*7.1)*U,35.6*U,0))]);const sl=many(l,rub);sl.position.y=CY*U;gp0('focusring',[ax([[-113,33],[-113.4,35.6],[-135.6,35.6],[-136,34]],mG),sl],{turn:1,zoom:10,n:[0,.5,1],at:[-124*U,CY*U+24*U,26*U]})}
   ax([[-136,34.4],[-144,38],[-144.4,40]],m1);ax([[-144.4,40],[-145,43.6],[-150.4,44],[-150.8,45.4]],m2);
   /* hood: round at the back, a rectangle with cut corners at the front */
   const hd=new T.Group;root.add(hd);const n=96,O=(x,r,f,s=1)=>Array.from({length:n},(_,i)=>{const t=i/n*2*PI,c=Math.abs(Math.cos(t)),q=Math.abs(Math.sin(t)),w=61.5*s,h=50.6*s,R=Math.min(w/Math.max(c,1e-6),h/Math.max(q,1e-6),(16*w+12*(h-16*s))/(16*c+12*q)),v=r+(R-r)*f;return [x,CY+Math.sin(t)*v,Math.cos(t)*v]});

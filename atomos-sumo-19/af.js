@@ -1,0 +1,2 @@
+/* which recorder this is; the shared screen and practice code are in atomos-ninja-flame */
+window.AF = {"n": "Sumo19", "u": "SUMO19", "sdi": "6G-SDI", "inp": 3, "col": "#35c335", "left": "02:43:00", "xlr": 1, "lev": ["Line Level (-10dBV)", "Mic Level (-40dBu)", "Pro Level (+24dBu)"], "ltc": "genlock", "ed": "September 2017", "doc": "https://www.lensrentals.com/product-assets/62d76a5c-7c20-452c-bf13-f7a3ef9136ea/sumo-user-manual.pdf", "id": "su", "fmt": "4KUHDp24"};

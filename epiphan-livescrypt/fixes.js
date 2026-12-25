@@ -1,0 +1,10 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["LiveScrypt User Guide (PDF)", "https://www.epiphan.com/userguides/pdfs/Epiphan-Livescrypt-UserGuide.pdf", "UG123-03, release 1.0, 14 December 2020"]], "items": [
+{"id": "f1", "n": "No sound comes from an audio source", "p": [73], "do": [["The wrong input is selected", "Check that you use the right audio input."], ["There is no signal", "Look at the audio meter, or listen on the 3.5 mm jack at the front."]], "k": "no audio"},
+{"id": "f2", "n": "No sound from an SD-SDI source", "p": [73], "do": [["Embedded audio of SD-SDI is not supported", "Set the source to another format, up to 3G."]], "k": "no audio"},
+{"id": "f3", "n": "The sound in the headphones can't be heard", "p": [73], "do": [["The gain does not suit the audio source", "Adjust the audio gain."]], "k": "level low headphone"},
+{"id": "f4", "n": "The sound in the headphones is late", "p": [73], "do": [["A slight delay is normal, because the device processes the sound", ""]], "k": "latency delay"},
+{"id": "f5", "n": "The connected monitor is not recognized", "p": [73], "do": [["Older Ubuntu systems have poor support for HDMI 2.0", "Connect the monitor before you turn the device on."]], "k": "no picture hdmi"},
+{"id": "f6", "n": "LiveScrypt does not start when you turn it on", "p": [73], "do": [["There is no power", "Check that the power cable is in a working outlet."], ["An HDMI cable gets in the way", "Take the HDMI cables off the outputs and try again."]], "k": "dead boot"},
+{"id": "f7", "n": "The system does not start up properly", "p": [73], "do": [["A USB stick is in a USB port and conflicts with the internal disk", "Take out all USB sticks and start again."]], "k": "boot usb"},
+{"id": "f8", "n": "The connection to the network or to Epiphan Cloud fails", "p": [74], "do": [["", "Open Settings > System > Network and look at the network diagnostics: cable, DNS, internet, remote login and Epiphan Cloud."]], "k": "internet offline"}]});

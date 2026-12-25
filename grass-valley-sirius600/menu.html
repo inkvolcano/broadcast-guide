@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control module switches</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 Barlow,Arial,sans-serif;color:#eef4f1;background:#1d4a33;padding:14px}
+h3{margin:0 0 8px;font-size:16px}section{margin-bottom:20px;border-radius:8px}section.hit{outline:2px solid #ffd34d;outline-offset:6px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.bank{background:#16191b;border-radius:5px;padding:8px 8px 6px;display:flex;gap:4px;flex:none}
+.bank div{text-align:center;font-size:12px}.sw{display:block;width:26px;height:44px;border:1px solid #596064;background:#2c3134;border-radius:3px;position:relative;padding:0;cursor:pointer;margin:3px 0}
+.sw i{position:absolute;left:4px;right:4px;height:17px;background:#f4f6f4;border-radius:2px;top:4px;transition:top .12s}.sw[aria-checked=true] i{top:21px}.sw[disabled]{opacity:.35;cursor:default}
+.txt{flex:1 1 280px;margin:0;padding:0;list-style:none;min-width:0}.txt li{padding:2px 6px;border-radius:4px}.txt li.on{background:#ffffff24}.txt b{font-weight:600}.note{margin:8px 0 0;font-size:14px;color:#d5e6dc}
+.hx{display:grid;grid-template-columns:repeat(8,minmax(0,58px));gap:6px}.hx div{text-align:center}.kn{width:100%;aspect-ratio:1;background:#d9dcda;border:0;border-radius:4px;padding:5%;cursor:pointer;display:block}
+table{border-collapse:collapse;width:100%;max-width:560px;margin-top:8px;font-size:14px}td,th{text-align:left;padding:3px 8px;border-bottom:1px solid #ffffff30}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}.seg button{font:inherit;color:inherit;background:#16191b;border:1px solid #596064;border-radius:5px;padding:5px 10px;cursor:pointer}.seg button[aria-pressed=true]{background:#f4f6f4;color:#16191b}
+button:focus-visible{outline:2px solid #ffd34d;outline-offset:2px}
+</style></head><body>
+<section id="sw2"><h3>SW2 on the processor board</h3><div class="row"><div class="bank"></div><ul class="txt"></ul></div></section>
+<section id="dip"><h3>Configuration switches on the carrier card</h3><div class="row"><div class="bank"></div><ul class="txt"></ul></div><p class="note" id="t34"></p></section>
+<section id="lev"><h3>Cross point level, A to H</h3><div class="seg" id="fr"></div><div class="hx"></div><p class="note">Tap a switch to turn it one step.</p><table></table></section>
+<section id="jmp"><h3>Jumpers</h3><div id="jj"></div></section>
+<script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),st={hit:'',v:{},fr:'620',lv:[0,0,0,0,0,0,0,0],j5:'RS485',j7:'RS485'},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FR=[['620','Sirius 620'],['630','Sirius 630'],['610','Sirius 610, square'],['610n','Sirius 610, not square']];
+const bank=(id,L,n,off)=>{$(id+' .bank').innerHTML=Array.from({length:n},(_,i)=>{const k=id[1]+(i+1),x=L.find(r=>r[0]==k);return `<div>${i+1}<button class="sw" role="switch" data-s="${k}" aria-checked="${!!st.v[k]}" aria-label="Switch ${x?x[1]:(i+1)+', not used'}" ${x?'':'disabled'}><i></i></button>${st.v[k]?'ON':'OFF'}</div>`}).join('');
+ $(id+' .txt').innerHTML=L.map(([k,n,a,b])=>`<li class="${st.hit==k?'on':''}">${n}: <b>${st.v[k]?b:a}</b></li>`).join('')};
+const dial=v=>{let t='';for(let i=0;i<16;i++){const a=i/16*2*Math.PI;t+=`<text x="${50+36*Math.sin(a)}" y="${54-36*Math.cos(a)}" text-anchor="middle" font-size="12" fill="#14533a">${i.toString(16).toUpperCase()}</text>`}return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#9fd3b8"/>${t}<circle cx="50" cy="50" r="24" fill="#f4f6f4"/><g transform="rotate(${v*22.5} 50 50)"><path d="M50 28 58 42H53V70H47V42H42Z" fill="#5a6063"/></g></svg>`};
+function draw(){bank('#sw2',SIRIUS_SW2,8);bank('#dip',SIRIUS_DIP,8);$('#t34').innerHTML='3 and 4 together: <b>'+SIRIUS_34[(st.v.d3?'1':'0')+(st.v.d4?'1':'0')]+'</b>'+(!!st.v.s1!=!!st.v.d1?'<br>Switch 1 here and switch 1 of SW2 differ. They must be the same.':'');
+ $('#fr').innerHTML=FR.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k==st.fr}">${n}</button>`).join('');
+ const N=st.fr=='610n',q=st.fr=='630'?32:16,o=N?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+ $('.hx').innerHTML=o.map(i=>`<div><button class="kn" data-h="${i}" aria-label="Switch ${'ABCDEFGH'[i]}, position ${st.lv[i].toString(16).toUpperCase()}">${dial(st.lv[i])}</button>${'ABCDEFGH'[i]}</div>`).join('');
+ $('#lev table').innerHTML=`<tr><th>Switch</th><th>${N?'Card slots':'Inputs and outputs'}</th><th>Position</th><th>Meaning</th></tr>`+o.map(i=>{const v=st.lv[i],a=i*q+1,b=a+q-1,slot=(15-2*i)+' and '+(16-2*i);let m;
+  if(N){const inp=v>7;m=inp?(`Inputs ${113-16*i} to ${128-16*i}, level ${v-7}`):i<4?`Outputs ${i*16+1} to ${i*16+16}, level ${v+1}`:'Not valid: these slots only take input cards (8 to F)'}
+  else if(st.fr=='610'&&i>3)m=v?'Leave this one at 0':'Not used';else m=v<8?'Level '+(v+1):'Only 0 to 7 are given for this frame';
+  return `<tr><td>${'ABCDEFGH'[i]}</td><td>${N?slot:st.fr=='610'&&i>3?'–':a+' to '+b}</td><td>${v.toString(16).toUpperCase()}</td><td>${m}</td></tr>`}).join('');
+ $('#jj').innerHTML=[['j5','PL5 and PL6',['NETWORK','RS485'],{NETWORK:'The Ethernet port works. RS485 port 2 is off.',RS485:'RS485 port 2 works. Ethernet is off.'}],['j7','PL7',['RS232','RS485'],{RS232:'Serial port 3 is set for an unbalanced connection.',RS485:'Serial port 3 is set for a balanced connection.'}]].map(([k,n,o,t])=>`<div>${n}<br><span class="seg" role="group" aria-label="${n}">${o.map(x=>`<button data-j="${k}" data-x="${x}" aria-pressed="${st[k]==x}">${x}</button>`).join('')}</span> ${t[st[k]]}</div>`).join('');
+ const s={s:'sw2',d:'dip',l:'lev',j:'jmp'}[st.hit[0]];document.querySelectorAll('section').forEach(x=>x.classList.toggle('hit',x.id==s));parent.postMessage({sim:{h:document.body.scrollHeight+4}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,sel=Object.entries(d).map(([k,v])=>`[data-${k}="${v}"]`).join('');if(d.s){st.v[d.s]=!st.v[d.s];st.hit=d.s}if(d.f){st.fr=d.f;st.hit='lv'}if(d.h){st.lv[d.h]=(st.lv[d.h]+1)%16;st.hit='lv'}if(d.j){st[d.j]=d.x;st.hit=d.j}draw();$(sel)?.focus({preventScroll:true})});
+const go=g=>{if(g=='lv4')st.fr='610';if(g=='lvn')st.fr='610n';if(g=='lv'&&st.fr[2]=='0'&&st.fr.length==3&&st.fr!='630')st.fr='620';st.hit=g[0]=='l'?'lv':g;draw();$('section.hit')?.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.go!=null)go(g.go);if(g.act)go(g.act)});
+draw();addEventListener('load',draw);addEventListener('resize',draw);document.fonts?.ready.then(draw);
+</script></body></html>

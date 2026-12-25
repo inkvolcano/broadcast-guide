@@ -1,0 +1,5 @@
+/* 3D model of the Lumens VC-BC701P: shared body (lumens-shared/box.js) with this camera's own rear, measured in the drawing on page 6 of the manual. x to the right seen from behind, y from the bottom, in mm. */
+const BOXPORTS = [['rj45', 'lan', -12, 54.3, { t: [['ETHERNET', -12, 63.2, 2]] }], ['jack', 'audioout', 4.8, 54.7, { t: [['AUDIO', 4.8, 63.2, 2], ['OUT', 4.8, 60.4, 2]] }], ['jack', 'audioin', 19.1, 54.7, { t: [['AUDIO', 19.1, 63.2, 2], ['IN', 19.1, 60.4, 2]] }],
+  ['screw', '', -10.1, 40.6], ['hdmi', 'hdmi', -10, 30.6, { t: [['HDMI OUT', -10, 35.7, 2]] }], ['led', 'power', 3.5, 31.1], ['dc', 'dc', 14.5, 33.6, { t: [['DC IN', 14.5, 43.3, 2], ['12V', 13.4, 40.5, 2], ['+', 7.7, 36.8, 1.7], ['−', 7.7, 30.5, 1.7]] }], ['pin', 'reset', -23, 28.9],
+  ['din8', 'rs232out', -10.1, 15, { t: [['RS-232 OUT', -10.1, 23.3, 2]] }], ['din8', 'rs232in', 9.9, 15, { t: [['RS-232 IN', 9.9, 23.3, 2]] }]];
+function BOX(k) { LumensBox(k, { col: { body: '#040405', ink: '#e8eaeb', metal: '#4d5054' }, ports: BOXPORTS }); }

@@ -1,0 +1,47 @@
+/* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
+Quirks({checked:'25 Dec 2026',items:[
+ {
+  "id": "login",
+  "n": "Login page does not let you in",
+  "who": "maker",
+  "now": "fixed",
+  "ver": "Older Blue Pill software",
+  "what": "Even with the right password, the login page can come back again and again.",
+  "fix": "Use another web browser. Then update the software on the Settings tab.",
+  "src": [
+   [
+    "SKAARHOJ wiki, Troubleshooting",
+    "https://wiki.skaarhoj.com/books/blue-pill-reactor/chapter/troubleshooting"
+   ]
+  ]
+ },
+ {
+  "id": "fall",
+  "n": "Red message after an update",
+  "who": "maker",
+  "now": "open",
+  "ver": "skaarOS newer than 1.3-pre1 with System Manager older than 1.0.7",
+  "what": "The System Manager then runs in a fallback mode.",
+  "fix": "Update system-manager and hardware-manager on the Packages page, then reboot.",
+  "src": [
+   [
+    "SKAARHOJ wiki, Troubleshooting",
+    "https://wiki.skaarhoj.com/books/blue-pill-reactor/chapter/troubleshooting"
+   ]
+  ]
+ },
+ {
+  "id": "roll",
+  "n": "No way back to an older skaarOS",
+  "who": "maker",
+  "now": "design",
+  "ver": "Blue Pill panels",
+  "what": "It is not possible, even when the whole system is written again.",
+  "src": [
+   [
+    "SKAARHOJ wiki, Troubleshooting",
+    "https://wiki.skaarhoj.com/books/blue-pill-reactor/chapter/troubleshooting"
+   ]
+  ]
+ }
+]});

@@ -1,0 +1,6 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Lumens VC-B10U Installation Manual, English (PDF)", "https://www.mylumens.com/Download/VC-B10U-Installation%20Manual-English-2023-0214.pdf", "February 2023"]], "items": [
+{"id": "f1", "n": "There is no picture from the camera", "p": [16], "do": [["", "Replace the USB cable."], ["", "Check that the computer has detected the camera and that it is connected correctly."]], "k": "no image video black screen"},
+{"id": "f2", "n": "The remote control does not work", "p": [16], "do": [["", "Connect the camera to the computer and start the video software."], ["", "Watch the LED on the camera: it flashes when it receives the remote."]], "k": "infrared"},
+{"id": "f3", "n": "The picture flickers or freezes on a Mac", "p": [16], "do": [["You use Mac OS X 10.10 or older", "Set DIP1 at the bottom of the camera to ON."]], "k": "apple usb"},
+{"id": "f4", "n": "The resolution is low", "p": [16], "do": [["", "Choose a higher resolution in the video conference software. Some programs, such as Skype, don't offer this."]], "k": "quality blurry"}]});

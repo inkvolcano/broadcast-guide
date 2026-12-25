@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Cyanview VP4 manual (web pages)", "https://support.cyanview.com/docs/products/vp4/", ""]], "items": [
+{"id": "f1", "n": "Both lights on the VP4 are red", "u": ["Maker's page on this", "https://support.cyanview.com/docs/products/vp4/"], "do": [["It is off or has not started", "Check the power."]], "k": "LED, no power"},
+{"id": "f2", "n": "The first light is green, but the second stays red or flashes", "u": ["Maker's page on this", "https://support.cyanview.com/docs/products/vp4/"], "do": [["The VP4 has power but does not finish starting", "Turn it off and on once with a good power supply."], ["It stays", "Contact Cyanview with the serial number and a short video of the lights."]], "k": "LED, boot"}]});

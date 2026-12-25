@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["BirdDog X4 Ultra Manual (PDF)", "https://birddog.tv/wp-content/uploads/2024/11/BirdDog-X4-Ultra-Manual.pdf", "April 2026"]], "items": [
+{"id": "f1", "n": "The monitor shows no picture", "p": [29], "do": [["", "Check the power supply and its voltage; the power light must stay on."], ["", "Switch the camera off and on, and watch whether it tests itself."], ["", "Check the video cable and the connection to the display."]], "k": "no image black"},
+{"id": "f2", "n": "The picture shakes", "p": [29], "do": [["", "Mount the camera firmly, and check for vibrating machines nearby."]], "k": "jitter"},
+{"id": "f3", "n": "The browser shows no video", "p": [29], "do": [["", "Use a modern browser such as Chrome, Firefox or Safari."]], "k": "no picture web"},
+{"id": "f4", "n": "You can't open the camera in the browser", "p": [29], "do": [["", "Check that the computer's network works; reconnect the network plugs and restart the camera."], ["", "Check that the IP address, the subnet mask and the gateway fit your network, and that no address is used twice."]], "k": "network web login"},
+{"id": "f5", "n": "You forgot the IP address or the password", "p": [29], "do": [["", "Try the default address 192.168.100.100 with the default password that the manual gives."]], "k": "login"}]});

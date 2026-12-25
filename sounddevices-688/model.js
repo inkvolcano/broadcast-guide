@@ -1,0 +1,33 @@
+/* 3D model of the Sound Devices 688. Size 320 x 53 x 198 mm (page 151). Case: sounddevices-shared/model6.js, the same as the 664.
+   Front, sides and back are measured in the line drawings on pages 10 to 14 and in photos of the front and the right side (page 143). */
+function SD688(k) {
+  const M = S6Case(k, { name: '688', bays: 1, scr: [[-28.4, 20.9], [-28.4, -21.1], [-9.9, .1]] }), { P, Q, F, L, R, B, T } = M, { put } = P, HX = p => (p - 550.5) * .2082, HY = p => (991.5 - p) * .2;
+  const col = (S, n) => { if (!S.pw) return ''; const t = S.st[S.st.length - 1]; if (t.id == 'ch' && t.arg == n - 1) return '#f5d020'; const [a, b] = S6.level(S, n + ''); return b == null ? '' : S.lim[n] && a != null ? '#ffae00' : '#3df03d'; };
+  for (let i = 0; i < 6; i++) { const C = M.ch(i), n = i + 1 + '', p = (id, ob, x, y, q) => C.part(id, ob, x, y, .1, q);
+    p('pfl' + n, M.tog(), 191, 274); C.it('PFL', 174, 299, 2.3); p('led' + n, M.lamp(1.5, S => col(S, i + 1)), 267, 274); p('pan' + n, M.dot(), 357, 293, { turn: 1 }); C.it('L', 309, 316, 2.3); C.it('R', 408, 316, 2.3);
+    p('fad' + n, M.fader(), 267, 426, { turn: 1 }); C.put(M.fticks(), 267, 426); C.it('0', 267, 329, 2.5); C.it(n, 196, 340, 5, 'center', undefined, 600);
+    p('trim' + n, M.silver(), 186, 547, { turn: 1 }); C.put(Q.ticks(6.6, 7.7, 12, 0, -45, 225), 186, 547); p('fad' + (i + 7), M.fader(5.9, 8), 351, 548, { turn: 1 }); C.put(Q.ticks(6.3, 7.1, 12, 0, -45, 225), 351, 548); p('led' + (i + 7), M.lamp(1.4, S => col(S, i + 7)), 275, 552); C.it(i + 7 + '', 280, 588, 3, 'center', undefined, 600); C.wire([[298, 594], [332, 594]], .35);
+    if (!i) { const m = new T.Group; m.add(P.cy(1.1, .1, P.HOLE)); C.part('mic', m, 159, 452, .06); C.it('MIC', 139, 424, 2.1); C.wire([[139, 436], [139, 446], [148, 446]], .35); C.it('TRIM', 128, 490, 2.1); C.wire([[134, 500], [134, 508], [141, 514]], .35); } }
+  F.part('rec', M.trans(), 826, 296, .1); F.it('REC', 826, 251, 2.3); { const tri = (x, d) => [0, 5].forEach(o => F.wire([[x + d * (o - 3), 289], [x + d * (o + 3), 296], [x + d * (o - 3), 303]], .45)); tri(872, 1); tri(780, -1); F.wire([[822, 334], [822, 347], [831, 340.5], [822, 334]], .4); }
+  F.part('meters', M.btn(), 826, 402, .1); F.it('METERS', 826, 446, 2.3); F.it('ARM', 877, 468, 2.3); F.wire([[852, 424], [877.5, 446], [877.5, 453]], .4); F.wire([[877.5, 484], [877.5, 491], [857, 513]], .4); F.it('SELECT', 826, 490, 2.3); F.part('sel', M.enc(), 826, 547, .1, { turn: 1 });
+  F.part('lcd', M.screen(49.4, 37.1, 54.4, 39.4), 1139.5, 402, .1, { zoom: 6 });
+  F.it('POWER', 1408, 254, 2.3); F.part('power', M.tog(6.8, 3.9), 1408, 284, .1); F.it('OFF', 1384, 311, 2.1); F.it('ON', 1434, 311, 2.1); F.it('TC', 1389, 329, 2.1); F.part('tcled', M.lamp(1.4, S => S.pw ? '' : '#3a7bff'), 1388, 348, .1); F.part('pled', M.lamp(1.4, S => S.pw ? '#3df03d' : ''), 1429, 348, .1);
+  F.part('menu', M.btn(), 1408, 402, .1); F.it('MENU', 1408, 446, 2.3); F.it('FILE', 1437, 468, 2.2); F.wire([[1433, 424], [1438, 432], [1438, 452]], .4); F.wire([[1438, 482], [1438, 506]], .4); F.part('hp', M.enc(), 1408, 547, .1, { turn: 1 });
+  F.part('sled', M.lamp(1.4, S => S.pw && (S.hp == 'SLATE' || S.com || S.tone) ? '#3df03d' : ''), 945, 590, .1); for (const x of [901, 1180]) F.put(P.cy(.8, .1, P.HOLE), x, 593, .06); F.it('MIC', 978, 588, 2.2); F.part('mt', M.tog(), 1021, 588, .1); F.it('TONE', 1072, 588, 2.2); F.it('RTN', 1212, 588, 2.2); F.part('abc', M.tog(), 1257, 588, .1); F.it('FAV', 1300, 588, 2.2); F.part('clip', M.lamp(1.4, S => S.pw && S.vol > 15 ? '#ff2a1a' : ''), 1334, 590, .1); F.phones(1361, 587, 3.4);
+  /* left side */
+  M.left(['7', '8', '9', '10', '11', '12']); L.it('LINE\nINPUTS', 560, 351, 2.1); L.wire([[95, 382], [95, 350], [500, 350]]); L.wire([[614, 350], [1023, 350], [1023, 382]]); L.it('SLATE\nMIC IN', 1234, 353, 2.1); L.wire([[1168, 385], [1195, 349], [1202, 349]]); L.phones(1652, 128, 4); L.phones(1392, 446, 4);
+  /* right side */
+  const r = { ...R, ...M.sub(R.g, HX, HY) }; r.part('tc', Q.lemo(), 391, 991, .4); r.it('TC', 390, 1031, 2.4); r.part('ha', Q.x10(), 461, 934, .4); r.part('hc', Q.x10(), 461, 1050, .4); r.it('AES 5-8', 511, 886, 2.3); r.it('RTN A', 513, 975, 2.5); r.it('L,R OUT', 461, 992, 2.6); r.it('RTN C', 513, 1098, 2.5);
+  [['x1', 565, 'X1'], ['x2', 641, 'X2'], ['x3', 718, 'X3'], ['x4', 794, 'X4'], ['x5', 871, 'X5/X6'], ['comrtn', 949]].forEach(([id, x, t]) => { r.part(id, Q.ta(3), x, 912, .4); if (t) r.it(t, x - (id == 'x5' ? 17 : 0), 958, 2.4); });
+  r.part('tapemini', Q.mini(), 579, 992, .4); r.part('rtnb', Q.mini(), 579, 1070, .4); r.it('TAPE\nOUT', 536, 1014, 2.4); r.wire([[523, 1029], [550, 1029], [563, 1012]]); r.it('RTN B', 580, 1037, 2.4); r.part('outl', M.xlrm(), 670, 1038, .4); r.part('outr', M.xlrm(), 793, 1038, .4); r.it('L', 637, 1096, 4); r.it('R', 757, 1096, 4); r.it('(AES 1,2)', 669, 976, 2.3); r.it('MENU', 731, 971, 2.3); r.it('(AES 3,4)', 792, 976, 2.3); r.wire([[693, 976], [713, 971]]); r.wire([[748, 971], [768, 976]]);
+  { const g = new T.Group, m = k.mat('#b9bcbc', { metalness: .85, roughness: .32 }), n = 60, im = new T.InstancedMesh(new T.BoxGeometry(P.u(.4), P.u(.4), P.u(8)), m, n), q = new T.Matrix4; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; q.makeRotationZ(a); q.setPosition(P.u(Math.cos(a) * 10.9), P.u(Math.sin(a) * 10.9), P.u(5)); im.setMatrixAt(i, q); } g.add(im); g.add(P.cy(10.9, 9, m)); put(g, P.cy(10.9, 1.6, m, { top: 9.8 }), 0, 0, 9); put(g, P.cy(4.4, 1.2, m), 0, 0, 10.6); put(g, P.cy(2.2, 1.4, P.NI), 0, 0, 11.8);
+    /* the steel cable that keeps the cap on the mixer */
+    const c = new T.CatmullRomCurve3([[0, 0, 13], [-3, 4, 14.5], [-12, 14, 17], [-17, 27, 17], [-13, 41, 14], [-2, 48, 11], [8, 45, 9], [13, 30, 8], [14, 8, 6], [13.5, -2, 2]].map(v => new T.Vector3(...v.map(P.u)))), w = k.mat('#c9ccce', { metalness: .8, roughness: .35 }); g.add(new T.Mesh(new T.TubeGeometry(c, 120, P.u(.75), 10), w)); const e = (x, y, z, a) => { const b = P.rb(4, 11, 1.8, 1.6, w, .3); b.rotation.z = a; put(g, b, x, y, z); }; e(-3.5, 4.5, 13.4, .65); e(13.6, 3, .6, 0);
+    r.part('batt', g, 909, 996, .4, { zoom: 7 }); }
+  r.part('dc', M.hir4(), 951, 1077, .4); { const h = P.cy(3.4, .5, BLKH(), { seg: 6 }); r.put(h, 879, 1081, .3); }
+  for (const [t, y] of [['COM/RTN', 966], ['10-18 VDC', 1026]]) { const q = P.text(t, 2.2, { color: '#e9ebec', w: 500 }); q.rotation.z = Math.PI / 2; put(R.g, q, HX(972), HY(y), .55); }
+  function BLKH() { return P.dark('#1b1c1e', .5); }
+  /* back */
+  B.part('wcin', P.bnc(11), 486, 245, .1); B.part('wcout', P.bnc(11), 613, 245, .1); B.it('WORD\nCLOCK', 550, 219, 2.1); B.it('IN', 522, 278, 2); B.it('OUT', 655, 278, 2);
+  M.end();
+}

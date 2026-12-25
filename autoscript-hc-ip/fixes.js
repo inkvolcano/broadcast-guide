@@ -1,0 +1,7 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HC-IP User Guide (PDF)", "https://autoscript.tv/wp-content/uploads/2022/11/a9009-4981_3_pdf_1.pdf", "publication A9009-4981/3"]], "items": [
+{"id": "f1", "n": "The unit does not power up", "p": [14], "do": [["The network cable gives no power", "Use a suitable PoE injector."], ["", "Check that the cable is firmly locked in the PoE input."], ["", "Use a good Cat5 or Cat6 cable."]], "k": "dead no power"},
+{"id": "f2", "n": "It is on, but does not control the text", "p": [14], "do": [["", "Check all connections to the controllers."], ["", "Check that the device is switched on in the Devices window of the software."], ["", "Use a good Cat5 or Cat6 cable."]], "k": "prompter scroll no control"},
+{"id": "f3", "n": "The unit hangs and does not react", "p": [14], "do": [["", "Restart it: take the PoE connection off and put it back."]], "k": "frozen reboot"},
+{"id": "f4", "n": "The software does not find the unit on the network", "p": [14], "do": [["", "Check that no IP gateway sits between the unit and the software."], ["The unit is already connected to another network", "Disconnect it there."], ["You added it by hand", "Check the details in Manually Add Device."]], "k": "discover ip not found"},
+{"id": "f5", "n": "The IP address can't be set correctly", "p": [14], "do": [["", "Check that the address is right and not used by another device."]], "k": "network conflict"}]});

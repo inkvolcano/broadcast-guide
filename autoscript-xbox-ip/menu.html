@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XBox-IP practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,Arial,sans-serif}h2{font-size:16px;margin:0 0 8px}section{margin:0 0 20px}button,select,input{font:inherit}
+.c{display:flex;flex-wrap:wrap;gap:8px}.c button{background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 11px;min-height:40px;cursor:pointer}.c button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.bx{background:#242628;border:5px solid #3b3d40;border-bottom-width:9px;border-radius:14px 14px 4px 4px;height:74px;margin:10px 0 6px;display:flex;align-items:center;padding:0 26px;font-weight:600;font-size:25px;color:#3f6fa8;max-width:520px}.bx.lit{color:#58b4ff;text-shadow:0 0 14px #2a8df0}
+p{margin:6px 0}.s{color:var(--soft)}.w{background:#5b5b5b;color:#fff;font-size:13px;border:1px solid #2b2b2b;max-width:620px;margin:0 0 12px;overflow-x:auto}.w header{display:flex;justify-content:space-between;align-items:center;padding:5px 8px}.w.a header{background:#fff;color:#222}.w.m header{background:#8fabbd;color:#26343c;justify-content:center;position:relative}
+.tb{display:flex;gap:6px;padding:6px 8px;border-top:1px solid #8b8b8b}.tb button,.tb i{width:38px;height:38px;border:0;background:#b9b9b9;color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}.tb button{cursor:pointer}.tb i{background:#8d8d8d}.tb i:last-child{margin-left:auto;background:#b9b9b9}
+table{border-collapse:collapse;width:100%;min-width:430px}th{background:#262626;text-align:left;font-weight:500;padding:6px 8px;white-space:nowrap}td{background:#000;padding:5px 8px;white-space:nowrap}.a tr[tabindex]{cursor:pointer}.a tr[tabindex]:hover td,.a tr[tabindex]:focus td{background:#16415c}.dot{display:inline-block;width:9px;height:9px;border-radius:9px;background:#5bd143}
+.gap{height:70px}.ft{display:flex;justify-content:flex-end;gap:6px;padding:6px}.ft button{background:#000;color:#fff;border:1px solid #cfcfcf;padding:6px 12px;min-height:36px;cursor:pointer}
+.f{display:grid;grid-template-columns:120px 1fr;gap:2px;padding:4px}.f>*{padding:6px 8px;min-width:0;min-height:36px}.f label,.f b{background:#2f2f2f;font-weight:500}.f select{background:#a8a8a8;color:#111;border:0}.f input{background:#f4f4f4;color:#222;border:0}.hi{outline:3px solid #e0101c!important;outline-offset:2px}.w.m{max-width:360px}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}</style></head>
+<body><div id="w"><section id="s-light"><h2>Connect the box</h2><div class="c" id="b"></div><div class="bx" id="x">autoscript</div><p id="t" aria-live="polite"></p></section>
+<section id="win"><h2>Add it in WinPlus-IP</h2><div id="v"></div><p id="n" class="s" aria-live="polite"></p></section></div>
+<script>
+try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const FOUND=[['EVO-IP','206','172.18.3.206','TEST19-1000206','B827EB1ADC86','0.0.0.43'],['EVO-IP','204','172.18.3.204','TEST19-1000204','B827EBD4750B','0.0.0.43'],['HC-IP','My Controller','172.18.3.18','124','A4ADB837F90D','1.0.0.97'],['EVO-IP','208','172.18.3.34','TEST19-1000207','B827EBF39C54','0.0.0.43']];
+const S={poe:0,dc:0,app:0,win:'devices',type:'',name:'',ip:'',hi:'',msg:'Click the plus to start.',dev:[['205','XBox-IP',1]]};let lh=0,blink=0,last='';
+const net=()=>S.poe,pow=()=>S.poe||S.dc,light=()=>!pow()?'off':net()&&S.app?'on':net()?'flash':'?';
+function send(){const l=light();parent.postMessage({sim:{state:{light:l=='?'?'off':l,blink:!!blink}}},'*')}
+function size(){const h=Math.ceil($('#w').getBoundingClientRect().height)+30;if(Math.abs(h-lh)>1){lh=h;parent.postMessage({sim:{h}},'*')}}
+function draw(f){const l=light();
+ $('#b').innerHTML=[['poe','Network cable with PoE'],['dc','12 V supply'],['app','WinPlus-IP connected']].map(([a,n])=>`<button data-a="${a}" aria-pressed="${!!S[a]}" class="${S.hi=='s:'+a?'hi':''}">${n}: ${S[a]?'on':'off'}</button>`).join('');
+ $('#x').className='bx'+(l=='on'||l=='flash'&&blink?' lit':'')+(S.hi=='s:light'?' hi':'');
+ $('#t').textContent={off:'No light: the box has no power.',flash:'Flashing: the box has power and network, but no connection to WinPlus-IP.',on:'Steady blue: the box is connected to the network and to WinPlus-IP.','?':'The box has power but no network. The guide does not say what the light does then.'}[l];
+ const h=x=>S.hi==x?' class="hi"':'';let v='';
+ v+=`<div class="w"><header><span>Devices</span></header><div class="tb"><button data-a="plus" aria-label="Add a device"${h('w:plus')}>+</button><i></i><i></i><i></i><i></i></div><table${h('w:list')}><tr><th>Name</th><th>Type</th><th>Status</th></tr>${S.dev.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td><td>${d[2]?'<span class="dot" role="img" aria-label="green"></span>':''}</td></tr>`).join('')}</table><div style="height:26px"></div></div>`;
+ if(S.win=='found')v+=`<div class="w a"><header><span>Add Discovered Device</span></header><table${h('w:found')}><tr>${['Type','Name','IP Address','Serial Number','Physical Address','Software Version'].map(x=>`<th>${x}</th>`).join('')}</tr>${FOUND.map((d,i)=>`<tr tabindex="0" data-i="${i}">${d.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="gap"></div><div class="ft"><button data-a="manual"${h('w:manual')}>Add Manual Device</button><button data-a="close">CLOSE</button></div></div>`;
+ if(S.win=='manual')v+=`<div class="w m"><header>Manually Add Device</header><div class="f"><label for="ty">Device Type</label><select id="ty"${h('w:type')}><option value="">Select Device Type</option>${['XBox-IP','HC-IP'].map(x=>`<option${S.type==x?' selected':''}>${x}</option>`).join('')}</select>${S.type?`<b>Device Type</b><span>${S.type}</span><label for="nm">Name</label><input id="nm" value="${esc(S.name)}"${h('w:name')}><label for="ip">I.P Address</label><input id="ip" value="${esc(S.ip)}"${h('w:ip')}>`:''}</div><div class="gap"></div><div class="ft">${S.type?`<button data-a="apply"${h('w:apply')}>APPLY</button>`:''}<button data-a="cancel">CANCEL</button></div></div>`;
+ $('#v').innerHTML=v;$('#n').textContent=S.msg;if(f)$(f)?.focus();send();size()}
+function add(n,t){S.dev.push([n,t,0]);S.win='devices'}
+function act(a){S.hi='';if(a=='power'){S.poe=1;S.app=0}else if(a=='app'){S.app=+!S.app;if(S.app)S.poe=1}else if(a=='poe'||a=='dc')S[a]=+!S[a];
+ else if(a=='plus'){S.win='found';S.msg='Double-click a device to add it. With the keyboard, press Enter on it.'}
+ else if(a=='manual'){S.win='manual';S.type=S.name=S.ip='';S.msg='Choose the device type.'}
+ else if(a=='close'||a=='cancel'){S.win='devices';S.msg='Click the plus to start.'}
+ else if(a=='apply'){if(!S.name.trim()||!S.ip.trim())S.msg='Enter a name and an IP address first.';else{add(S.name.trim(),S.type);S.msg='The device is now in the Devices panel. The guide does not say what its status shows at first.'}}}
+function pick(i){const d=FOUND[i];if(!S.dev.some(x=>x[0]==d[1]))add(d[1],d[0]);S.win='devices';S.hi='';S.msg=d[0]+' '+d[1]+' is now in the Devices panel.';draw()}
+function go(g){const [a,b]=g.split(':');if(a=='s'){if(!['light','poe','dc'].includes(b))return false}else if(b=='plus'||b=='list')S.win='devices';else if(b=='found'||b=='manual')S.win='found';else if(['type','name','ip','apply'].includes(b)){S.win='manual';if(b!='type')S.type=S.type||'XBox-IP'}else return false;S.hi=g;draw();const e=$('.hi');if(e&&parent!=window)try{parent.document;}catch(x){}return !!e}
+addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){act(a.dataset.a);draw(`[data-a="${a.dataset.a}"]`)}});
+addEventListener('dblclick',e=>{const r=e.target.closest('[data-i]');if(r)pick(r.dataset.i)});addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('[data-i]'))pick(e.target.dataset.i)});
+addEventListener('change',e=>{if(e.target.id=='ty'){S.type=e.target.value;S.hi='';S.msg=S.type?'Enter the name and IP address, then click APPLY.':'Choose the device type.';draw('#ty')}});addEventListener('input',e=>{if(e.target.id=='nm')S.name=e.target.value;if(e.target.id=='ip')S.ip=e.target.value});
+addEventListener('message',e=>{const m=e.data?.guide;if(!m)return;if(m.go!=null)go(m.go);if(m.act!=null){act(m.act);draw()}});addEventListener('resize',size);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm)blink=1;else setInterval(()=>{if(light()=='flash'){blink^=1;$('#x').classList.toggle('lit',!!blink);send()}},600);
+window.__sim={go,act,S};draw();document.fonts?.ready.then(size);
+</script></body></html>

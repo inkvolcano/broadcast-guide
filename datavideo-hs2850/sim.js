@@ -1,7 +1,7 @@
 /* Working copy of the HS-2850: buttons and on-screen menu. Lines and values: menus.js, from the instruction manual. */
 (()=>{
 const $=(q,e=document)=>e.querySelector(q),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PDF='https://www.markertek.com/Attachments/Manuals/Datavideo/HS-2850-12-Manual.pdf',{M,B,own,IN,PV,HM}=SM,{W,H,mk}=Pic,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PDF='http://resource.datavideo.com/Instruction_Manuals/HS-2850_E12_A4_EN.pdf',{M,B,own,IN,PV,HM}=SM,{W,H,mk}=Pic,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cells=[],lists={[PV]:IN,wb:[1,2,3,4,5,6]};M.forEach((m,mi)=>m.rows.forEach((r,ri)=>r[1].forEach((c,ci)=>{cells.push({c,mi,ri,ci,r,row:r[0]||[...m.rows.slice(0,ri)].reverse().find(q=>q[0])?.[0]});if(c.k=='list'&&/sel$/.test(c.id))lists[c.id]=c.v})));
 const V={};for(const {c} of cells)if(c.d!==undefined){if(c.sel)for(const o of lists[c.sel])V[o+'|'+c.id]=c.d;else V[c.id]=c.d}for(let i=1;i<7;i++)V[i+'|we']=i;const D0={...V},MON=M.findIndex(m=>m.mon);
 const row12=()=>[...Array(13).keys()];
@@ -48,14 +48,14 @@ function status(){const c=$('#wi'),g=c.getContext('2d');g.fillStyle='#000';g.fil
 const nm=i=>i==13?'BG':'button '+i;
 function count(){const n='Input '+S.pgm;if(S.pgm<13&&S.timer&&V[n+'|te']=='On')cd={t:performance.now(),n:V[n+'|tv']};else cd=null}
 function done(){[S.pgm,S.pst]=[S.pst,S.pgm];if(S.pst<13)S.onp=S.pst;count()}
-const HOLD={fs:'Now press an input on the PRESET row.',aux:'Now press 1 or 2 on the PROGRAM row, for AUX 1 or AUX 2.',xv:'Now press the button that you want to change, on the PROGRAM row.',xa:'Now press the button that you want to change, on the PROGRAM row.'};
+const HOLD={fs:'Now press an input on the PRESET row.',aux:'Now press 1 or 2 on the PROGRAM row, for AUX 1 or AUX 2.',xv:'Now press the input that you want to move, on the PROGRAM row.',xa:'Now press the input that you want to move, on the PROGRAM row.'};
 const end=(id,t)=>{S.hold=null;S.blip=id;note=t;setTimeout(()=>{if(S.blip==id){S.blip=null;ui()}},1500)};
 /* which buttons of a row wait for a press while another button is held */
 const waits=(r,i)=>{const h=S.hold;if(!h||i>12&&h.k!='aux')return 0;if(h.k=='aux')return r=='p'?!h.n&&i<3:!!h.n&&i<13;if(h.k=='xv'||h.k=='xa')return r=='p'?!h.n:!!h.n;return r=='q'};
 function held(r,i){const h=S.hold,id=r+i;if(!waits(r,i))return note='Press one of the flashing buttons, or press the first button again to stop.';
  if(h.k=='fs'){S.fs[i]=+!S.fs[i];delete frz[i];return end(id,S.fs[i]?`Button ${i} now shows its still picture. The grey card stands in for the picture that you load with the SEConfig software.`:`Button ${i} is live again.`)}
  if(h.k=='aux'){if(r=='p'){h.n=i;return note=`AUX ${i} now has input ${S.aux[i]}. Press another input on the PRESET row.`}S.aux[h.n]=i;return end(id,`AUX ${h.n} now has input ${i}. To see it on an SDI output, choose AUX ${h.n} in the menu under Outputs Mode and Standard.`)}
- if(h.k=='xv'||h.k=='xa'){if(r=='p'){h.n=i;return note=`Button ${i}: now press the input on the PRESET row.`}S[h.k][h.n]=i;const two=h.k=='xv'&&S.xv.filter(x=>x==i).length>1;return end(id,`Button ${h.n} now has the ${h.k=='xv'?'picture':'sound'} of input ${i}.`+(two?' That input is now behind two buttons. The manual warns that this gives broken pictures in the multiview.':''))}
+ if(h.k=='xv'||h.k=='xa'){if(r=='p'){h.n=i;return note=`Input ${i}: now press the button that must get it, on the PRESET row.`}S[h.k][i]=h.n;const two=h.k=='xv'&&S.xv.filter(x=>x==h.n).length>1;return end(id,`Button ${i} now has the ${h.k=='xv'?'picture':'sound'} of input ${h.n}.`+(two?' That input is now behind two buttons. Page 21 allows this, but page 79 says that it gives broken small pictures in the multiview.':''))}
  S.src[h.n]=i;end(id,`${h.n<3?'PIP '+h.n:'DSK '+(h.n-2)} now uses input ${i}.`)}
 function press(id,long){note='';info={b:own(id)};const m=/^([pq])(\d+)$/.exec(id);
  if(m){const i=+m[2],r=m[1];if(S.hold){held(r,i);return ui()}S.menu=S.menu&&M[S.mi].mon?1:0;S.cur=null;S.edit=0;if(run||S.bar>0&&S.bar<1){note='The rows do not react while a transition is running.';return ui()}if(r=='p'){if(S.pgm!=i){S.pgm=i;count()}}else{S.pst=i;if(i<13)S.onp=i}}

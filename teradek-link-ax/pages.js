@@ -1,0 +1,2 @@
+/* The articles of Teradek's online manual that this guide uses. */
+const PAGE = { qs: ['Link AX Quick Start Guide', '1687013-link-ax-quick-start-guide'], ext: ['Extend Your WiFi Range with Multiple Link AX Units', '1705465-extend-your-wifi-range-with-multiple-link-ax-units'], spec: ['Link AX Technical Specifications', '1752399-link-ax-technical-specifications'] }, PAGE_URL = k => 'https://guide.teradek.com/a/' + PAGE[k][1];

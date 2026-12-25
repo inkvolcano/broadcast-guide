@@ -18,7 +18,7 @@ const tabs=HS_M.map(([b,fs],m)=>{const items=[],byF={};
  return {n:b.length>1?'ME1 and ME2':b[0],p:fs[0][1],what:ABOUT[m]||'',items}});
 const common='main frame AV-HS60U2 and menu panel AV-HS60C3. Every button, lever, connector and menu setting is explained from the official manual, with a menu panel you can practise on.';
 Guide({title:'Panasonic AV-HS6000',maker:'Panasonic',intro:'Live switcher with two mix effect rows: control panel AV-HS60C2, '+common,example:'chroma key',
- manual:{url:'https://pro-av.panasonic.net/manual/pdf/AV-HS6000(VQT5J51A-8(E)).pdf',name:'AV-HS6000 Operating Guide, VQT5J51A-8(E)',size:'PDF, 206 pages'},
+ manual:{url:'https://pro-av.panasonic.net/manual/pdf/AV-HS6000(VQT5J51A-8(E)).pdf',name:'AV-HS6000 Operating Guide, VQT5J51A-8(E)',size:'206 pages'},
  sources:[{n:'Dimension drawing by the maker (shape and places of the 3D model)',url:'https://pro-av.panasonic.net/en/download/dimension/pdf/hs6000_dimension.pdf'},{n:'Brochure by the maker (photos: colours)',url:'https://pro-av.panasonic.net/en/download/brochure/pdf/av-hs6000.pdf'}],
  dist:30,center:[0,0,0],floor:-1.6,
  models:[{id:'c2',n:'With panel AV-HS60C2',over:{}},{id:'c4',n:'With panel AV-HS60C4',over:{views:HS_VIEWS(1),intro:'Live switcher with two mix effect rows: compact control panel AV-HS60C4, '+common}}],

@@ -1,0 +1,53 @@
+/* 3D models of the Autoscript wireless scroll controls. Millimetres, 1 mm = .062 units; x = right, y = up from the table, the end with the lanyard or battery = +z.
+   wc: WC-IP controller 120 x 40 x 20 mm, front from the drawing on page 11, shape from page 4; WB-IP base station 116 x 73 x 25 mm, front from page 8, top from page 5 (user guide of 2024).
+   whc: WHC-IP hand control 65 x 20 x 15 mm, front from page 9, shape from page 5; WHC-REC receiver, the same housing as the WB-IP (user guide of 2018). Finish from the cover photos. */
+function WIRELESS(k, id) {
+  const T = k.T, s = .062, P = HDParts(k, s), Q = IPParts(k, P), { cy, rg, bx, rb, put, pl, HOLE } = P, wc = id != 'whc', root = new T.Group; k.scene.add(root); root.position.y = -10 * s;
+  const GREY = P.dark('#1f2224', .6), BLK = P.dark('#121416', .55), DK = P.dark('#0b0c0e', .4), INK = '#e6e8e9', BLUE = '#1f8fe0', W = P.ink(INK);
+  const flat = (all, y) => { const g = new T.Group; g.rotation.x = -Math.PI / 2; g.position.y = y * s; all.add(g); return g; };
+  const COL = { blue: '#2f8dff', flash: '#2f8dff', fast: '#2f8dff', slow: '#2f8dff', red: '#ff3a2c', redf: '#ff3a2c', green: '#3fd04a', greenf: '#3fd04a' }, lamp = (m, key, dark) => k.screens.push(S => { const v = S[key], on = v && v != 'off' && (/^(blue|red|green)$/.test(v) || S.blink); m.color.copy(P.C(on ? COL[v] : dark)); });
+  const stroke = (p, w, m) => { const g = new T.Group; for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), o = bx(l + w * .6, w, .05, m); o.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]); put(g, P.flat(o), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0); } return g; };
+  /* closed housing with rounded outline: rings = [height, inset, ...] */
+  const shell = (outline, rings, m) => { const n = outline.length, nr = outline.map((_, i) => { const a = outline[(i + n - 1) % n], b = outline[(i + 1) % n], x = b[1] - a[1], z = a[0] - b[0], l = Math.hypot(x, z) || 1; return [x / l, z / l]; }), sg = outline.reduce((q, a, i) => { const b = outline[(i + 1) % n]; return q + a[0] * b[1] - b[0] * a[1]; }, 0) > 0 ? 1 : -1; return Q.skin(rings.map(([h, d]) => outline.map(([x, z], i) => [x - nr[i][0] * d * sg, h, z - nr[i][1] * d * sg])), m, true, true); };
+
+  /* base station or receiver */
+  { const all = new T.Group; root.add(all); all.position.set((wc ? 30 : 17) * s, 0, 0); const o = P.rr(116, 73, 13, 0, 0, 10);
+    all.add(shell(o, [[1, 3.5], [1.6, 2], [3, .7], [5, 0], [7.5, .1], [10, .55], [12, 1.1], [12.2, 2.2]], BLK)); all.add(shell(o, [[12.2, 2.4], [12.7, 2.4], [12.7, 1.1], [14.5, .7], [17, .15], [19.6, 0], [22, .6], [23.6, 2.2], [24.5, 5], [25, 9.5]], BLK));
+    for (const x of [-42, 42]) for (const z of [-24, 24]) { const f = cy(5, 1.2, P.dark('#0a0b0c', .85)); f.rotation.x = -Math.PI / 2; f.position.set(x * s, 0, z * s); all.add(f); }
+    const t = flat(all, 25); put(t, P.holed(P.shape(P.rr(81, 54.4, 1.4)), [P.rr(78.4, 51.8, .6).reverse()], .35, P.dark('#1b1e20', .4), .12), 0, 0, -.1); put(t, rb(78.4, 51.8, .1, .6, P.dark('#0d0f10', .35)), 0, 0, 0);
+    const n = Q.name(42, BLUE); put(t, n, 4.3, -1.2, .14); const m = new T.MeshBasicMaterial({ color: '#24282d' }), l = P.flat(cy(2, .25, m)); put(t, l, -.7, 19, .1); k.part('bstatus', l, { zoom: 6 }); lamp(m, 'base', '#24282d');
+    const f = k.face(all, 'left', 0, 0, 36.5 * s), cap = P.rr(91.2, 15.9, 7.9, 0, 0, 10); put(f, pl(cap, 1.3, P.dark('#0f1113', .5), .3), 0, 12.45, -1.2);
+    const part = (i, o, x, y) => { put(f, o, x, y, .25); k.part(i, o, { zoom: 5 }); }, tx = (q, x, y, h = 1.9) => put(f, P.text(q, h, { color: INK, w: 600 }), x, y, .3);
+    { const g = new T.Group; g.add(rg(1.9, 1.5, .1, P.PLB)); g.add(cy(1.5, .08, HOLE)); part('breset', g, -25.8, 12.4); }
+    const led = () => { const c = P.C('#5fae35'); return cy(1.55, .35, new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .35, roughness: .4 })); }; part('bdata', led(), -13.9, 15.6); part('blink', led(), -13.9, 10.4); tx('ACT', -7, 15.4); tx('LINK', -6.6, 10.3);
+    for (const [q, y] of [['PoE', 16], ['PD', 12.5], ['Port', 9.1]]) tx(q, 13, y, 1.7);
+    { const g = new T.Group, j = P.rj45(1); g.add(rg(.1, .05, .01, W)); j.scale.set(.76, .92, 1); put(g, rb(15, 12, .1, .3, W), 0, 0, 0); put(g, j, 0, 0, .05); part('bpoe', g, 25.9, 14.2); } }
+
+  if (wc) { const all = new T.Group; root.add(all); all.position.set(-56 * s, 0, 0); all.rotation.y = .12;
+    const side = Q.line([[-55, 17.9], [-37, 18.9], [-17.7, 19.6], [6, 19.95], [52, 19.95]]), R = 8.2, o = []; for (let i = 0; i <= 12; i++) { const x = 12.8 - i * 25.6 / 12; o.push([x, -60 + 1.2 * (x / 12.8) ** 2 * 1]); }
+    for (let i = 1; i <= 7; i++) { const a = i / 7 * 1.5; o.push([-13.4 - Math.sin(a) * 4.4, -54.3 - Math.cos(a) * 4.4]); } for (let z = -50; z <= 50; z += 10) o.push([-side(z), z]); for (let i = 1; i <= 9; i++) { const a = i / 9 * Math.PI / 2; o.push([-11.75 - Math.cos(a) * R, 51.4 + Math.sin(a) * R]); } for (let i = 1; i < 6; i++) { const x = -11.75 + i * 23.5 / 6; o.push([x, 59.6 + .4 * (1 - (x / 11.75) ** 2)]); }
+    for (let i = 9; i >= 1; i--) { const a = i / 9 * Math.PI / 2; o.push([11.75 + Math.cos(a) * R, 51.4 + Math.sin(a) * R]); } for (let z = 50; z >= -50; z -= 10) o.push([side(z), z]); for (let i = 7; i >= 1; i--) { const a = i / 7 * 1.5; o.push([13.4 + Math.sin(a) * 4.4, -54.3 - Math.cos(a) * 4.4]); }
+    all.add(shell(o, [[1, 3.6], [2, 2.6], [3.8, 1.5], [6.5, .5], [9.2, 0], [9.4, .35], [9.7, .35], [9.9, 0], [12, .15], [13.8, .7], [15.2, 1.6], [16, 2.6], [16.35, 3.6]], GREY));
+    const t = flat(all, 16.35), X = a => (a - 300) * .1178, Y = a => (1050 - a) * .1178, key = (i, p, extra) => { const q = p.map(([a, b]) => [X(a), Y(b)]), c = [0, 1].map(a => q.reduce((z, v) => z + v[a], 0) / 4), l = q.map(v => [v[0] - c[0], v[1] - c[1]]), g = new T.Group, tilt = Math.abs(c[0]) > 5 ? .03 * Math.sign(c[0]) : 0; put(t, pl(l.map(v => [v[0] * 1.09, v[1] * 1.09]), .3, DK, .1), ...c, -.25); g.add(pl(l.map(v => [v[0] * .95, v[1] * .95]), 1.5, GREY, .45)); if (extra) put(g, extra, 0, 0, 1.55); put(t, g, ...c, -.2); k.part(i, g, { zoom: 5 }); k.screens.push(S => g.position.z = (S.press == i ? -.9 : -.2) * s); };
+    key('prev', [[162, 762], [229, 753], [229, 832], [162, 824]], stroke([[1.2, 2.2], [-1.7, 0], [1.2, -2.2]], .35, W)); key('next', [[371, 753], [438, 762], [438, 824], [371, 832]], stroke([[-1.2, 2.2], [1.7, 0], [-1.2, -2.2]], .35, W));
+    key('f1', [[162, 883], [229, 891], [229, 959], [162, 951]]); key('f2', [[371, 891], [438, 883], [438, 951], [371, 959]]);
+    { const g = new T.Group; g.add(stroke([[-2.3, 1.6], [2.3, 1.6]], .35, W)); g.add(stroke([[-2.3, -1.4], [0, 1.4], [2.3, -1.4]], .35, W)); key('top', [[262, 891], [340, 891], [331, 963], [270, 963]], g); }
+    { const g = new T.Group, wl = (w, h, b) => { const p = []; for (let i = 0; i <= 10; i++) { const x = w / 2 - i * w / 10; p.push([x, h / 2 + b * (1 - (2 * x / w) ** 2)]); } for (let i = 0; i <= 10; i++) { const x = -w / 2 + i * w / 10; p.push([x, -h / 2 - b * (1 - (2 * x / w) ** 2)]); } return p; };
+      put(t, pl(wl(11.7, 11, 1.4), .3, DK, .1), 0, Y(792), -.2); const cap = pl(wl(9.2, 9.4, 1.1), 3, GREY, .5); put(g, cap, 0, 0, 0); for (let i = 0; i < 11; i++) put(g, bx(8.2, .4, .35, BLK), 0, -4.4 + i * .88, 3); put(t, g, 0, Y(792), 0); k.part('stick', g, { zoom: 5 }); }
+    { const m = new T.MeshBasicMaterial({ color: '#24282d' }), l = P.flat(rb(5.2, 1.5, .15, .75, m)); put(t, l, 0, Y(995), .05); k.part('status', l, { zoom: 5 }); lamp(m, 'light', '#24282d'); }
+    { const n = Q.name(29, BLUE); n.rotation.z = Math.PI / 2; put(t, n, -11.5, -26.6, .12); const b = Q.badge(5, INK); put(t, b, 9.5, -49.5, .12); }
+    const e = k.face(all, 'left', 0, 0, 59.8 * s); { const g = P.usbc(); g.scale.setScalar(.95); put(e, g, 2.4, 9.6, .2); k.part('usbc', g, { zoom: 5 }); }
+    { const g = new T.Group, h = new T.Mesh(new T.TorusGeometry(3.4 * s, 1.1 * s, 10, 24, Math.PI), GREY); h.rotation.x = Math.PI / 2; g.add(h); put(all, g, 1, 4.2, 58.6); k.part('lanyard', g, { zoom: 5, n: [0, .5, 1], at: [0, 0, 3.4 * s] }); } }
+  else { const all = new T.Group; root.add(all); all.position.set(-62 * s, 0, 0); all.rotation.y = .12; const o = P.rr(20, 65, 4.4, 0, 0, 8), Y = a => 32.5 - a;
+    const S1 = P.dark('#23272b', .5); all.add(shell(o, [[4.8, 2], [5.2, .8], [6.2, 0], [13.2, 0], [14.2, .4], [14.7, 1.2], [14.8, 2]], S1));
+    const t = flat(all, 14.8), top = P.rr(18.4, 19, 3.6, 0, 0, 8); put(t, pl(top, .25, P.dark('#0b0c0d', .28), .1), 0, Y(10.2), -.12);
+    { const g = new T.Group; put(t, rg(5.8, 5.55, .06, P.dark('#3a3e42', .4)), 0, Y(9.9), .14); g.add(cy(2.9, .1, HOLE)); put(g, cy(2.3, 1.2, BLK), 0, 0, .1); put(g, cy(1.9, .9, P.dark('#2c3034', .4), { top: 1.5 }), 0, 0, 1.3); put(g, rg(1, .6, .15, P.PLB), 0, 0, 2.2); put(t, g, 0, Y(9.9), .14); k.part('stick', g, { zoom: 4 }); }
+    { const m = new T.MeshBasicMaterial({ color: '#3a4046' }), l = P.flat(rb(.9, 4, .1, .45, m)); put(t, l, 7.8, Y(9.9), .15); k.part('status', l, { zoom: 4 }); lamp(m, 'light', '#3a4046'); }
+    const key = (i, y, sym) => { const g = new T.Group; put(t, cy(5.75, .1, HOLE), 0, y, -.05); g.add(cy(5.5, .5, P.dark('#0e1012', .4))); put(g, sym, 0, 0, .54); put(t, g, 0, y, 0); k.part(i, g, { zoom: 4 }); k.screens.push(S => g.position.z = (S.press == i ? -.3 : 0) * s); };
+    key('prev', Y(27.9), stroke([[1.2, 2.5], [-1.5, 0], [1.2, -2.5]], .55, W)); key('next', Y(40), P.flat(rg(2.7, 2.15, .05, W)));
+    { const g = new T.Group, c = [...P.rr(20.3, 18.6, 4.4, 0, 0, 8).filter(([, z]) => z > 0), [-10.15, -9.3], [-5, -9.3], [0, -9.3], [5, -9.3], [10.15, -9.3]]; const b = shell(c, [[4.9, .8], [6, 0], [13.4, 0], [14.45, .4], [14.95, 1.1], [15, 1.9]], S1); g.add(b); put(all, g, 0, 0, 23.35); k.part('cover', g, { zoom: 5, n: [0, 1, .2], at: [4 * s, 14.9 * s, 2 * s] }); put(t, bx(19.4, .25, .06, HOLE), 0, Y(46.4), .02); }
+    { const e = k.face(all, 'right', 0, 0, -32.5 * s), g = rb(8, 3, .5, 1.5, P.dark('#0e1012', .4)); put(e, g, 0, 10.5, 0); k.part('power', g, { zoom: 4 }); }
+    /* clip on the back */
+    { const g = new T.Group, m = P.dark('#17191b', .5), strip = Q.skin([[-24, 3.6], [-22, 2.6], [-10, 1.1], [8, .3], [24, .2], [31, .8], [32.4, 2.4]].map(([z, y]) => [[-7, y, z], [7, y, z], [7, y + 1.5, z], [-7, y + 1.5, z]]), m); g.add(strip); const pin = cy(1.4, 14, m); pin.rotation.y = Math.PI / 2; pin.position.set(-7 * s, 3.4 * s, 22 * s); g.add(pin); put(g, bx(13, 3, 6, m), 0, 3.2, 19.5); all.add(g); k.part('clip', g, { zoom: 5, n: [-1, .1, 0], at: [-7 * s, 1.6 * s, -4 * s] }); } }
+  P.backlight(k.scene); P.finish(root);
+}

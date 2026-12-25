@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["iAM-AUDIO User Guide (PDF)", "https://www.hhb.co.uk/wp-content/uploads/user_manual_20180604151758_58752.pdf", "Part 821808, Revision F, 2017"]], "items": [
+{"id": "f1", "n": "A source or destination does not show on the network", "p": [63], "do": [["", "Restart the iAM-AUDIO, then the unit that is missing, then the network."]], "k": "ravenna"},
+{"id": "f2", "n": "You can't open the web page of a source or destination", "p": [63], "do": [["The IP address changed or is typed wrong", "Look it up on the Cloud page of a device that works."], ["", "Clear the cache of the browser."], ["", "Check the network traffic, for example with Wireshark."]], "k": "ravenna network"},
+{"id": "f3", "n": "You can't route to a destination", "p": [63], "do": [["", "Delete all destinations on the Destinations tab and route again."], ["", "Check that the source is on."], ["", "Check on the Dashboard that sources and destinations have no timing errors."]], "k": "ravenna no sound"}]});

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice copy of the LDK 4700 display and buttons</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1e20;color:#eef1f0;font:16px/1.45 Barlow,Arial,sans-serif;padding:14px}
+#p{display:flex;gap:26px;align-items:center;justify-content:center;background:#a9afb1;border-radius:4px;padding:18px 12px;max-width:520px;margin:0 auto}
+canvas{width:180px;height:126px;border:3px solid #15181a;border-radius:3px}#b{display:grid;grid-template-columns:52px 52px;grid-template-rows:52px 52px;gap:10px 14px}
+#b button{all:unset;box-sizing:border-box;width:52px;height:52px;border-radius:50%;border:2px solid #15181a;background:#d4d8d9;color:#101214;text-align:center;font-size:20px;line-height:48px;cursor:pointer;touch-action:manipulation;user-select:none}#b button:active{background:#fff}#b button:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+#s{grid-column:2;grid-row:1/3;align-self:center}#d{grid-column:1;grid-row:2}#m{max-width:520px;margin:12px auto 0;min-height:4.4em}
+</style></head><body><div id="p"><canvas id="c" width="360" height="252" role="img"></canvas><div id="b"><button id="u" aria-label="Up">▲</button><button id="s" aria-label="Select"></button><button id="d" aria-label="Down">▼</button></div></div><p id="m" role="status"></p>
+<script src="menus.js"></script><script src="model.js"></script><script>
+{const $=i=>document.getElementById(i),I=['CA','SC','HP','ST','OF'],N=Object.fromEntries(DLM[0].items.map(x=>[x.at,x.n]));
+let cam=6,it=4,ed=false,n=cam,st='SO',see=false,msg='',live=false;
+const disp=()=>!ed?(I[it]=='OF'?String(cam):I[it]):I[it]=='CA'?String(n):I[it]=='ST'?(see?'--':st):I[it];
+const text=()=>msg||(!ed?(I[it]=='OF'?'The menu is off, and the display shows the camera number. Press ▲ or ▼ to go through the items. Number 6 is the example in the guide.':N[I[it]]+'. Press select to open it, or ▲ or ▼ for the next item.'):{CA:'Choose a number with ▲ or ▼. Press select to set it.',SC:'Shift the subcarrier phase with ▲ or ▼. Hold the button for bigger steps. Press select to leave.',HP:'Shift the H-phase with ▲ or ▼. Hold the button for bigger steps. Press select to leave.',ST:see?'Here the base unit shows the version number. The guide gives no example. Press select to leave.':(st=='SO'?'SO is the software. ':'FI is the firmware. ')+'Press ▲ or ▼ for the other one, and select to see its number.'}[I[it]]);
+function draw(){const t=disp();DigiSeg($('c').getContext('2d'),360,252,t);$('c').setAttribute('aria-label','Display: '+t);$('m').textContent=text();parent.postMessage({sim:{h:document.body.offsetHeight+4,...(live&&{state:{d:t}})}},'*')}
+function act(a,big){live=true;msg='';const d=a=='up'?1:-1;
+ if(a=='press'){if(!ed){if(I[it]=='OF')msg='The menu is off. Press ▲ or ▼ first.';else{ed=true;n=cam;st='SO';see=false}}else if(I[it]=='ST'&&!see)see=true;else{if(I[it]=='CA'){cam=n;it=4;msg='The new camera number is set.'}ed=false}}
+ else if(!ed){it=(it-d+I.length)%I.length}
+ else if(I[it]=='CA')n=Math.max(0,Math.min(99,n+d));else if(I[it]=='ST'){if(!see)st=st=='SO'?'FI':'SO'}
+ else msg=(I[it]=='HP'?(big?'A big step. On the real unit the display shows the change. The guide gives no values.':'A fine step. The display does not show it.'):(big?'A bigger step.':'A small step.')+' The guide does not say what the display shows.')+' Press select to leave.';
+ draw()}
+for(const [i,a] of [['u','up'],['d','down']]){let t=0,held=0;const b=$(i),stop=()=>{clearInterval(t);t=0};b.onpointerdown=()=>{held=0;stop();t=setInterval(()=>{held=1;act(a,true)},450)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{stop();if(!held)act(a);held=0}}
+$('s').onclick=()=>act('press');
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.go){const i=I.indexOf(g.go);if(i>=0){it=i;ed=i<4;n=cam;st='SO';see=false;msg='';draw()}}else if({'f-up':1,'f-down':1,'f-sel':1}[g.act])act({'f-up':'up','f-down':'down','f-sel':'press'}[g.act]);else if(['up','down','press'].includes(g.act))act(g.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw()}
+</script></body></html>

@@ -1,0 +1,7 @@
+/* What the SD11 has: 32 inputs, 12 busses (3 mono and 3 stereo auxes, the same for groups), 12 graphic EQs, two layers of four banks (SD11 User Manual p. 14, 21, 65). Load before sdui.js. */
+const SDCFG = (() => { const seq = (k, a, b) => Array.from({ length: b - a + 1 }, (_, i) => k + (a + i)), pad = a => [...a, ...Array(12 - a.length).fill(0)];
+  return { frame: '#d9e020', name: 'SD11', sw: '1.0.426', inputs: 32, nm: 3, ns: 3, mst: 'G4', buses: 13, geq: 12, geqf: 12, nogc: 1, s2m: 0, rate: '48.0kHz', ports: ['0:Local I/O', '1:Rack 1', '3:MADI'],
+    banks: { L: [['Ch 1-12', 'Input Chan', seq('I', 1, 12)], ['Ch 13-24', 'Input Chan', seq('I', 13, 24)], ['Ch 25-32', 'Input Chan', pad(seq('I', 25, 32))], ['CGs/Mast', '', [...seq('C', 1, 8), 0, 0, 0, 'G4']]],
+      R: [['Grp / Aux', 'Outputs', [...seq('G', 1, 6), ...seq('A', 1, 6)]], ['Matrix 1-8', 'Matrix Outp', pad(seq('X', 1, 8))], ['TB In', 'Talkback In', pad(['B1'])], ['', '', pad([])]] },
+    v2: { diag: { p: [103, 104, 105, 106, 107], qf: '3544', psu: [['5V', '5.1', 118, 220], ['+12V', '12.3', 190, 220], ['48V', '48', 118, 245], ['-12V', '11.9', 190, 245]], hw: [['SD11 Surf...', '32', '18', 'act'], ['SD11 Loc...', '148', '11', 'act']], env: ['19', '1.0', '1.5', '2.5', '3.4', '5.1'], temp: '36', code: [['01/04/2011', '01/04/2011'], ['31/03/2011', '31/03/2011'], ['28/03/2011', '28/03/2011']], mc: '577', ports: [['1', '1:Rack 1', 'm1', 'OK', '57', '08/03/11', 'mic', 'mic', 'mic', 'mic', '', '', '', 'lin', 'lin'], ['3', '3:MADI', 'm3', '', '56']], pr: [0, 2] } } };
+})();

@@ -1,0 +1,62 @@
+/* SKAARHOJ Rack Pro 3. Facts: the maker's user manual of 15 November 2026. p = printed page, PDF page = p + 1.
+   e = parts measured on the hardware diagram and the cover photo, 10 pixels per mm (see ../skaarhoj-air-fly/auto.js) */
+{
+const D = { name: "Rack Pro 3", sku: "RACK-PRO-3-V1B", case: "pro", w: 483, cx: 2464.5, s: 0.03, size: "483 x 44 mm, body 49 mm deep, 64 mm with the encoders", date: "15 November 2026", mb: "5 MB", usb: false, pg: {"d": -1, "feat": 8, "tab": 12, "dia": 12, "draw": 11, "earth": [10, 11]},
+ intro: "A rack panel with 16 square buttons with a clear cap and four encoders, all with displays. It can control routers, switchers and other devices. It is 1U high, for a 19-inch rack, and can also stand on a table. The connections are on the left end, in a free space of 50 mm so that the cables stay out of the way. It weighs 620 g.",
+ views: {"left": {"n": "Left half", "az": 0, "el": 58, "d": 9, "t": [-3.6225, 1, 0]}, "right": {"n": "Right half", "az": 0, "el": 58, "d": 9, "t": [3.6225, 1, 0]}},
+ unsure: ["The right end, the rear and the bottom are not pictured in color, so they are plain black. Their shape follows the drawing."],
+ gaps: ["The displays on the cover photo show test texts and test pictures, not a working configuration."],
+ dist: 18,
+ endView: {"n": "Connections", "az": -90, "el": -5, "d": 6, "t": [-5.16, 0.6599999999999999, 0]},
+ parts: [
+  { id: "cap", n: "Buttons", what: "Sixteen buttons with a clear square cap (the maker calls it a hard cap or NKK button). The configuration decides what each one does and its color.", ids: "1 to 16", k: "nkk hard cap key toets knop router crosspoint source destination video hub" },
+  { id: "enc", n: "Encoders", what: "Four rotary controls with a ring of light and a display above each.", ids: "17 to 20", k: "knob rotary value draaien" },
+  { id: "oledenc", n: "Encoder displays", what: "Show the function and value of the encoder below them.", spec: [["Size", "64 x 48 pixels"]], k: "screen value scherm" },
+  { id: "oled", n: "Button displays", what: "16 small OLED displays with the label of the button below them. One of the displays shows the IP address after the panel connects to the network.", spec: [["Size", "64 x 48 pixels"]], k: "screen oled label scherm ip address", p: [8, 12, 16] }
+ ],
+ e: [
+  ["o", "oled", 323, 123, 150, 116, null, "*Percent|299%"],
+  ["o", "oled", 540, 123, 150, 116, null, "*dB|999dB"],
+  ["o", "oled", 758, 123, 150, 116, null, "*Frames|1234f"],
+  ["o", "oled", 976, 123, 150, 116, null, "*Reciproc|1/999"],
+  ["o", "oled", 1193, 123, 150, 116, null, "*Kelvin|9999K"],
+  ["o", "oled", 1411, 123, 150, 116, null, "*[Empty!]| "],
+  ["o", "oled", 1628, 123, 150, 116, null, "*Float3|-3.276"],
+  ["o", "oled", 1846, 123, 150, 116, null, "*Float2|-32.76"],
+  ["o", "oled", 2064, 123, 150, 116, null, "*Float2|-2.76"],
+  ["o", "oled", 2281, 123, 150, 116, null, "[Fine]| "],
+  ["o", "oled", 2499, 123, 150, 116, null, "*Title String| "],
+  ["o", "oled", 2716, 123, 150, 116, null, "Title String| "],
+  ["o", "oled", 2934, 123, 150, 116, null, "Title string|Text1Label"],
+  ["o", "oled", 3152, 123, 150, 116, null, "Title string|Text1Label\n "],
+  ["o", "oled", 3369, 123, 150, 116, null, "Title string|Text1Label\nText2Label"],
+  ["o", "oled", 3587, 123, 150, 116, null, "Title string| \nText2Label"],
+  ["o", "oledenc", 3804, 123, 150, 116, null, "Title string|Val1: 123\nVal2: 456"],
+  ["o", "oledenc", 4022, 123, 150, 116, null, "|TextLabel1\nTextLabel2"],
+  ["o", "oledenc", 4240, 123, 150, 116, null, "|Text1\nText2"],
+  ["o", "oledenc", 4457, 123, 150, 116, null, "|ABCDEFGHIJ"],
+  ["c", "enc", 3814, 304, 130, 130, "#f7f7f7"],
+  ["c", "enc", 4032, 304, 130, 130, "#d1d1d1"],
+  ["c", "enc", 4250, 304, 130, 130, "#cfcfcf"],
+  ["c", "enc", 4467, 304, 130, 130, "#c485d1"],
+  ["h", "cap", 314, 285, 168, 168, "#94b4ee"],
+  ["h", "cap", 531, 285, 168, 168, "#94b4ee"],
+  ["h", "cap", 749, 285, 168, 168, "#94b4ee"],
+  ["h", "cap", 967, 285, 168, 168, "#5992ff"],
+  ["h", "cap", 1184, 285, 168, 168, "#c291ee"],
+  ["h", "cap", 1402, 285, 168, 168, "#ad51ff"],
+  ["h", "cap", 1619, 285, 168, 168, "#c291ee"],
+  ["h", "cap", 1837, 285, 168, 168, "#c291ee"],
+  ["h", "cap", 2055, 285, 168, 168, "#c291ee"],
+  ["h", "cap", 2272, 285, 168, 168, "#c291ee"],
+  ["h", "cap", 2490, 285, 168, 168, "#aaedee"],
+  ["h", "cap", 2707, 285, 168, 168, "#aaedee"],
+  ["h", "cap", 2925, 285, 168, 168, "#80fcff"],
+  ["h", "cap", 3143, 285, 168, 168, "#abedee"],
+  ["h", "cap", 3360, 285, 168, 168, "#eeeeee"],
+  ["h", "cap", 3578, 285, 168, 168, "#eeeeee"]
+ ],
+ gapsAll: ['The side drawing shows the connections on the left end as outlines. It does not name them. Their kind follows from the picture of the standard connections on page 10.', 'The manual does not say which functions the buttons have in each configuration. It refers to the wiki of SKAARHOJ for that.', 'The pages Configuration (beta) and Simulator are only named in the menu bar. They are not pictured, so the copy does not open them.', 'The manual says the panel can also start on 5 V from Micro USB together with a network cable (4.2.1), while 3.5.1 describes that port only for communication.']
+ };
+Guide(SkPage(D));
+}

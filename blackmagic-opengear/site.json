@@ -2,5 +2,5 @@
  "name": "Blackmagic openGear converters",
  "maker": "Blackmagic Design",
  "type": "converter",
- "view": "front"
+ "view": "main"
 }

@@ -1,0 +1,10 @@
+/* Menu on the screen of the OIP-N60D: table on printed page 8, picture of Status on page 5, lights on page 4. */
+window.LUMWEB = OIPWEB('n60');
+{ const F = ['Off', 'Follow Stream', 'Follow Routing', 'Follow Dante'], FT = ' Stream: the sound of the network camera. Dante: a Dante device. Routing: the audio input of an OIP-N40E.';
+window.OSD = { doc: OIPURL.n60, p: 8, sp: 5, lp: 4, start: 1,
+  menu: [{ n: 'Source', w: 'Choose what the device shows.', rows: [{ n: 'Source List', w: 'Shows the list of sources.' }, { n: 'Blank Screen', w: 'Shows a black screen.' }, { n: 'Scan', w: 'Looks for sources again.' }] },
+    { n: 'Output', w: 'Sound and picture of the outputs.', rows: [{ n: 'HDMI Audio From', w: 'The sound on HDMI OUT.' + FT, o: F, d: 'Off' }, { n: 'Audio Out From', w: 'The sound on AUDIO OUT.' + FT, o: F, d: 'Off' }, { n: 'HDMI Output', w: 'The picture size of HDMI OUT.', o: ['By Pass', 'Native EDID', ...['4K', '1080p', '720p'].flatMap(r => ['60', '59.94', '50', '30', '29.97', '25'].map(f => r + '@' + f))], d: 'Native EDID' }] },
+    { n: 'Network', w: 'The network address of the device.', rows: [{ n: 'IP Mode', w: 'DHCP: the network gives the address. Static: you type it yourself. The manual does not explain Auto.', o: ['Static', 'DHCP', 'Auto'], d: 'DHCP' }, { n: 'IP Address', w: 'The address of the device.', v: '192.168.100.200', ip: 1 }, { n: 'Netmask', w: 'The size of the network.', v: '255.255.255.0', ip: 1 }, { n: 'Gateway', w: 'The address of the router.', v: '192.168.100.254', ip: 1 }] },
+    { n: 'Status', w: 'Shows the network address and firmware version. Type this IP address in a browser to open the web page.', status: 1 }],
+  status: [['IP Address', '192.168.4.147'], ['Netmask', '255.255.255.0'], ['Gateway', '192.168.4.254'], ['MAC ID', 'dc:e2:ac:03:50:3'], ['HDMI Output', ''], ['FW Version', '0IA0.00k']],
+  lights: [{ id: 'start', n: 'Starting', power: 'red', w: 'Only POWER is on. It is red.' }, { id: 'use', n: 'In use', power: 'red', status: 'green', w: 'POWER is red and STATUS is green, with and without a signal.' }] }; }

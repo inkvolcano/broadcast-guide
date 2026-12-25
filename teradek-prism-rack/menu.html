@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Prism rack practice page</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap"><link rel="stylesheet" href="../teradek-prism-shared/ui.css"></head><body>
+<script src="../teradek-prism-shared/fields.js"></script><script src="../teradek-prism-shared/ui.js"></script><script>
+{
+const Q1 = ['Prism Quick Start Guide', '1529769-prism-quick-start-guide'], Q2 = ['Prism Duplex Quick Start Guide', '1895708-prism-duplex-quick-start-guide'], X = { wifi: 0, modems: 0, usba: 0, bt: 0 };
+const S = (id, n, d, more, k, a = Q1) => ({ id, n, d, say: [n, more, a], ...k });
+PRISM_UI({ units: [{ id: '877', n: 'Duplex card, SDI (877)', model: 'Prism 877', enc: 4, inputs: ['SDI 1'], sdi2: 1, drives: ['SD card', 'NVMe drive'], ...X }, { id: '877h', n: 'Duplex card, HDMI (877)', model: 'Prism 877', enc: 4, inputs: ['HDMI'], drives: ['SD card', 'NVMe drive'], ...X }, { id: '853', n: '4K encoder card (853)', model: 'Prism 853', enc: 1, inputs: ['SDI 1'], drives: [], ...X }, { id: '873', n: '4K decoder card (873)', model: 'Prism 873', dec: 1, enc: 0, inputs: [], drives: [], ...X }],
+ front: { tab: 'Joystick', note: 'The manual pictures the input screen, the output screen and the network screen, and names the menu Network Settings. It does not picture the rest, so the screens are shown as text here. The real card can have another order and more screens.',
+  keys: [['up', '▲', 'prev', '', 'grid-area:1/2'], ['back', '◀', 'back', '', 'grid-area:2/1'], ['ok', 'Press', 'ok', '', 'grid-area:2/2'], ['fwd', '▶', 'ok', '', 'grid-area:2/3'], ['down', '▼', 'next', '', 'grid-area:3/2']],
+  screens: [
+   S('in', 'Input, or Output on a decoder', 'The format of the picture, for example 4K30-DCI.', 'The top line says if the card is an encoder or a decoder.', {}, Q2),
+   S('w1', 'Wired 1', 'The address of the card on network port 1.', 'Type this address in your browser to open the web page of the card. Every card has its own address.'),
+   S('w2', 'Wired 2', 'The address of the card on network port 2.', 'Works like Wired 1.'),
+   S('net', 'Network Settings', 'Choose a wired connection and its IP Mode.', 'Press the joystick to open it.', { ok: ['Network Settings: Wired 1, Wired 2. IP Mode: DHCP, Static', 'DHCP is the default. With Static you type the address yourself, here or on the web page.'], back: ['Back to the screens', 'Goes to the previous menu.'] })
+  ] } });
+}
+</script></body></html>

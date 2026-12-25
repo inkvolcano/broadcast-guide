@@ -1,0 +1,12 @@
+/* Practice page for a device without list menus: MINI({ W, H, px, max, frame, keys:[[row label,[[act,name,heldAct,light,aria],...]],...], hint, and all of LXShell (lectrosonics-dsr4/shell.js) }).
+   A light is the name of a value in leds(); r, g and o colour the button, 1 marks it as pressed.
+   Touch screens: hot() gives the areas that react now, [x, y, w, h, act, label]. They work on the picture and also stand below it as buttons. An act that ends in ':' gets the place in the area, 0 to 1 (a slider); as a button it gets no number. */
+function MINI(o) {
+  const N = o.hot ? o.pool || 16 : 0;
+  document.body.innerHTML = `<div id="w"><div id="fr" style="${o.max ? 'max-width:' + o.max + 'px;' : ''}${o.frame ? 'background:' + o.frame + ';border-color:' + o.frame : ''}"><canvas id="cv" width="${o.W * o.px}" height="${o.H * o.px}" role="img" tabindex="0" aria-label="Display"></canvas></div><div id="say" aria-live="polite"></div>` + (N ? `<div class="row hot" role="group" aria-label="On the display">${'<button class="b" data-a="_" hidden></button>'.repeat(N)}</div>` : '') + o.keys.map(([l, bs]) => `<div class="row" role="group" aria-label="${l}">` + bs.map(([a, n, h, t, lab]) => `<button class="b" data-a="${a}"${h ? ` data-h="${h}"` : ''}${t ? ` data-l="${t}"` : ''}${lab ? ` aria-label="${lab}"` : ''}>${n}</button>`).join('') + '</div>').join('') + `<p class="h">${o.hint || ''}</p></div>`;
+  const leds = o.leds, pool = [...document.querySelectorAll('.hot .b')]; let ho = '';
+  const touch = () => { const H = o.hot(), seen = {}, L = H.filter(h => h[5] && !seen[h[4]] && (seen[h[4]] = 1)), k = JSON.stringify(L.map(h => [h[4], h[5]])); if (k == ho) return; ho = k; pool.forEach((b, i) => { const h = L[i]; b.hidden = !h; b.dataset.a = h ? h[4] : '_'; b.textContent = h ? h[5] : ''; }); };
+  const paint = () => { if (N) touch(); const L = leds ? leds() : {}; document.querySelectorAll('[data-l]').forEach(b => { const v = L[b.dataset.l]; b.dataset.on = v && v !== 1 ? v : ''; if (v === 1 || b.dataset.p) { b.dataset.p = 1; b.setAttribute('aria-pressed', !!v); } }); return L; };
+  if (N) o.hit = (x, y) => { const h = o.hot().slice().reverse().find(([a, b, w, q]) => x >= a && x <= a + w && y >= b && y <= b + q); if (h) o.act(h[4].endsWith(':') ? h[4] + Math.max(0, Math.min(1, (x - h[0]) / h[2])).toFixed(3) : h[4]); else o.miss?.(x, y); };
+  const s = LXShell({ ...o, leds: paint }); document.fonts?.ready.then(() => { s.show.f = 1; s.show(); }); return s;
+}

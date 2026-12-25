@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CR-X500 practice menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #86d3d1;outline-offset:1px}[hidden]{display:none!important}
+#cv{display:block;width:100%;max-width:820px;margin:0 auto;background:#000;touch-action:manipulation;cursor:pointer}
+#say{min-height:3em;padding:9px 14px;background:#1d2021;border-bottom:1px solid #303436;margin:0;font-size:15px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px 14px;padding:11px 14px}
+.ct>div>b{display:block;font-weight:500;font-size:13px;color:#a9b0b1;margin-bottom:3px}.sg{display:flex;gap:4px}
+.sg button{flex:1;min-height:38px;padding:3px 7px;border:1px solid #454b4d;border-radius:5px;background:#26292b;font-size:14px}.sg button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#86d3d1}.ct output{float:right;color:#e8ebea}
+.note{margin:0;padding:0 14px 11px;font-size:13.5px;color:#a9b0b1}
+#bench{border-top:1px solid #303436;padding:12px 14px 16px}#bench h2{font-size:17px;font-weight:600;margin:0 0 3px}#bench p{margin:0 0 9px;font-size:14px;color:#c0c6c7}
+#bench select{width:100%;min-height:40px;padding:5px 8px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.row{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:9px}
+#one{background:#1d2021;border:1px solid #303436;border-radius:7px;padding:10px 12px}#one b{font-weight:600}#one p{margin:3px 0 0}#one .lock{color:#ffc27a}#one .v{display:flex;gap:10px;align-items:center;margin-top:8px}#one output{min-width:52px;text-align:right}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<canvas id="cv" role="img" aria-label="Copy of the custom picture menu"></canvas>
+<p id="say" aria-live="polite"></p>
+<div class="ct" id="ct"></div>
+<p class="note">These buttons and sliders are our own. The camera is worked from an operation unit, and the manual does not say which of its buttons do what.</p>
+<section id="bench"><h2>All settings</h2><p>The manual pictures only the lists of Preset and Gamma. The other settings are in this plain list, not in a copy of the menu.</p><div class="row"><select id="tab" aria-label="Group"></select><select id="it" aria-label="Setting"></select></div><div id="one"></div></section>
+<script src="menus.js"></script>
+<script>
+/* Canon CR-X500 practice menu. Screen: the two pictures on p. 14. Names, ranges and factory values: p. 15-18. Camera functions and formats: p. 20. Movement: p. 10 and 21. */
+{const $=s=>document.querySelector(s),model=/x5002a/.test(location.search)?'x5002a':'x5001a',M=window.CRX500_MENUS.map(t=>({...t,items:t.items.filter(x=>x.go&&(!x.m||x.m.includes(model)))})),all={},v={},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+M.forEach((t,i)=>t.items.forEach(x=>{all[x.go]=x;x.t=i}));
+const reset=()=>{for(const g in all)if(/^(cp|black|knee|sharp|skin|color|corr)\|/.test(g))v[g]=all[g].def};for(const g in all)v[g]=all[g].def??'';reset();
+const S={on:true,pan:0,tilt:0,row:0,cur:0};let msg='This is the Preset list. Choose a look with the arrow buttons or tap a line.',cur='cp|Preset';
+const LIST=['cp|Preset','cp|Gamma'],opts=x=>x.opts.split(', '),rng=x=>{const m=/^(-?\d+)°? to (-?\d+)°?$/.exec(x.opts);return m&&[+m[1],+m[2]]},pre=()=>v['cp|Preset'],
+ gam=()=>pre()=='Off'?v['cp|Gamma']:pre().split(' : ')[0].replace('Normal1','Normal 1 (Standard)'),
+ spc=()=>pre()=='Off'?v['cp|Color Space']:pre().split(' : ')[1]+' Gamut';
+/* when a setting cannot be used: p. 14-18 */
+const lock=x=>{const g=gam(),n=x.n,hd=/^(PQ|HLG|Canon Log 3)$/.test(g),wd=hd||g=='Wide DR';if(!S.on&&!/^head/.test(x.go))return 'The camera is off.';
+ if(/^(Gamma|Color Space|Color Matrix)$/.test(n)&&pre()!='Off')return 'Set Preset to Off first.';if(n=='HLG Color'&&g!='HLG')return 'Only when Gamma is HLG.';
+ if(/^Black: /.test(n)&&g=='Canon Log 3')return 'Not available when Gamma is Canon Log 3.';if(/^(Black Gamma|Knee): /.test(n)&&wd)return 'Not available when Gamma is Wide DR, PQ, HLG or Canon Log 3.';if(/Over 100%/.test(n)&&hd)return 'Not available when Gamma is PQ, HLG or Canon Log 3.';
+ if(n=='Low Key Satur.: Level'&&v['black|Low Key Satur.: Activate']!='On')return 'Set Activate to On first.';if(/^Knee: (Automatic|Slope|Point|Saturation)/.test(n)&&v['knee|Knee: Activate']!='On')return 'Set Activate to On first.';return ''};
+/* ---- the pictured screen, 555 x 253 ---- */
+const cv=$('#cv'),W=555,Ht=254,R0=52,RH=25.25,OR='#ff9000';
+function screen(){const d=Math.min(2,devicePixelRatio||1)*1.5;cv.width=W*d;cv.height=Ht*d;const c=cv.getContext('2d');c.scale(d,d);c.fillStyle='#000';c.fillRect(0,0,W,Ht);if(!S.on)return;
+ const T=(s,x,y,z=16,a='left',f='#fff')=>{c.fillStyle=f;c.textAlign=a;c.textBaseline='middle';c.font=`500 ${z}px "Barlow Semi Condensed",Barlow,Arial,sans-serif`;c.fillText(s,x,y)};
+ c.fillStyle='#2f2f2f';c.fillRect(0,0,W,27);c.fillStyle='#a3a3a3';c.fillRect(0,0,46,27);c.strokeStyle='#d8d8d8';c.lineWidth=1.5;c.fillStyle='#d8d8d8';c.fillRect(13,5,21,18);T('CP',23.500,14.500,14,'center','#a3a3a3');
+ c.strokeStyle='#cfcfcf';c.lineWidth=1.3;c.beginPath();c.moveTo(524.500,8.500);c.lineTo(535.500,19.500);c.moveTo(535.500,8.500);c.lineTo(524.500,19.500);c.stroke();
+ c.fillStyle='#3b3b3b';c.fillRect(0,28,W,21);c.fillStyle=OR;c.fillRect(0,30,18.500,19);T('1',9,40,14,'center');T('Custom Picture',535.500,39.500,16.500,'right');
+ c.fillStyle='#262626';for(let i=1;i<8;i++)c.fillRect(0,R0+i*RH-.7,W,1.400);
+ const x=all[LIST[S.row]],o=opts(x),y=R0+S.row*RH,off=Math.max(0,Math.min(o.length-8,S.cur-7));
+ c.fillStyle=OR;c.fillRect(0,y,18.500,RH);c.fillRect(536,R0+(S.cur-off)*RH,W-536,RH);
+ c.fillStyle='#000';c.fillRect(18.500,y+1.500,258,RH-3);c.fillRect(276,R0,260,RH*8);
+ c.strokeStyle=OR;c.lineWidth=2.200;c.beginPath();c.moveTo(18.500,y);c.lineTo(275,y);if(S.row)c.lineTo(275,R0);c.lineTo(S.row?275:18.500,R0);c.moveTo(275,R0);c.lineTo(537,R0);c.lineTo(537,R0+RH*8-1);c.lineTo(275,R0+RH*8-1);c.lineTo(275,y+RH);c.lineTo(18.500,y+RH);c.stroke();
+ T(x.n,35,y+RH/2+.5,16.500);for(let i=0;i<8&&i+off<o.length;i++){const Y=R0+i*RH+RH/2+.5,s=o[i+off];if(i){c.fillStyle='#1c1c1c';c.fillRect(277,R0+i*RH-.7,258,1.200)}if(s==v[x.go]){c.fillStyle='#fff';c.beginPath();c.moveTo(283.500,Y-6.500);c.lineTo(287,Y-6.500);c.lineTo(290.500,Y);c.lineTo(287,Y+6.500);c.lineTo(283.500,Y+6.500);c.fill()}T(s,295,Y,16.500)}
+ if(o.length>8){c.fillStyle='#777';c.fillRect(531.500,R0+3,2.600,RH*8-7);c.fillStyle='#f2f2f2';c.fillRect(531.500,R0+3+off/o.length*(RH*8-7),2.600,8/o.length*(RH*8-7))}}
+/* ---- controls ---- */
+const sg=(l,a)=>`<div><b>${l}</b><div class="sg">${a.map(([n,k,p,lab])=>`<button data-k="${k}"${p==null?'':` aria-pressed="${p}"`}${lab?` aria-label="${lab}"`:''}>${n}</button>`).join('')}</div></div>`;
+function ctl(){$('#ct').innerHTML=sg('Menu line',[['Preset','row:0',S.row==0],['Gamma','row:1',S.row==1]])+sg('Choose and confirm',[['▲','up',null,'Up'],['▼','down',null,'Down'],['↵','set',null,'Confirm']])+sg('Power switch',[['START','power:1',S.on],['STOP','power:0',!S.on]])+
+ [['pan','Pan',-170,170],['tilt','Tilt',-50,30]].map(([k,n,a,b])=>`<div><b>${n} <output id="o${k}">${S[k]}°</output></b><input type="range" id="${k}" min="${a}" max="${b}" step="1" value="${S[k]}" aria-label="${n}"${S.on?'':' disabled'}></div>`).join('')}
+function bench(){const x=all[cur],l=lock(x),r=rng(x);$('#tab').innerHTML=M.filter(t=>t.id!='head').map(t=>`<option value="${t.id}"${x.t==M.indexOf(t)?' selected':''}>${esc(t.n)}</option>`).join('');$('#it').innerHTML=M[x.t].items.map(q=>`<option value="${esc(q.go)}"${q.go==cur?' selected':''}>${esc(q.n)}</option>`).join('');
+ const none=x.def==null&&v[cur]=='';$('#one').innerHTML=`<b>${esc(x.n)}</b><p>${esc(x.what)}</p>${l?`<p class="lock">${esc(l)}</p>`:''}<div class="v">${r?`<input type="range" id="val" min="${r[0]}" max="${r[1]}" step="1" value="${v[cur]}" aria-label="${esc(x.n)}"${l?' disabled':''}><output>${v[cur]}</output>`:`<select id="val" aria-label="${esc(x.n)}"${l?' disabled':''}>${none?'<option value="" selected>Start value not in the manual</option>':''}${opts(x).map(o=>`<option${o==v[cur]?' selected':''}>${esc(o)}</option>`).join('')}</select>`}</div>`}
+const post=()=>parent.postMessage({sim:{h:document.body.scrollHeight,state:{on:S.on,pan:S.pan,tilt:S.tilt}}},'*');
+function draw(){screen();ctl();bench();$('#say').textContent=msg;post()}
+const place=()=>{const x=all[LIST[S.row]];S.cur=Math.max(0,opts(x).indexOf(v[x.go]))};
+function put(x,val){const l=lock(x);if(l)return msg=l;v[x.go]=val;if(x.go==LIST[S.row])place();
+ msg=x.go=='cp|Preset'?(val=='Off'?'Preset is off. Now you can set Gamma, Color Space and Color Matrix yourself.':`Preset ${val} is on. It sets the gamma curve, the color space and the color matrix.`):x.go=='cp|Activate Other Settings'&&val=='Off'?'The manual says to leave this at On. On the real camera the menu can now no longer be used until you turn the camera off and on.':/^cp/.test(x.go)?`${x.n}: ${val}. The picture now uses ${gam()} and ${spc()}.`:`${x.n}: ${val}.`}
+function power(on){if(S.on==on)return msg=on?'The camera is already on.':'The camera is already off.';S.on=on;if(on){place();msg='The camera is on. On the real camera it takes about 20 seconds until the picture is steady. The custom picture settings are back at their factory values.'}else{reset();S.row=0;S.cur=0;msg='The camera is off. The custom picture settings go back to their factory values.'}}
+function act(k){const [a,b]=k.split(':');if(a=='power')power(b=='1');else if(!S.on)msg='The camera is off. Set the power switch to START.';
+ else if(a=='row'){S.row=+b;place();cur=LIST[S.row];msg=S.row?(pre()=='Off'?'This is the Gamma list.':'This is the Gamma list. To choose a curve here, first set Preset to Off.'):'This is the Preset list.'}
+ else if(a=='up'||a=='down'){const n=opts(all[LIST[S.row]]).length;S.cur=Math.max(0,Math.min(n-1,S.cur+(a=='up'?-1:1)));cur=LIST[S.row];msg=opts(all[cur])[S.cur]+'. Press ↵ to choose it.'}
+ else if(a=='set'){cur=LIST[S.row];put(all[cur],opts(all[cur])[S.cur])}
+ else if(a=='pan'||a=='tilt'){S[a]=+b;msg=a=='pan'?`Pan ${b}°. The head turns up to 170° each way.`:`Tilt ${b}°. The housing goes from 50° down to 30° up.`}draw()}
+function open(g){if(g=='head|Pan'||g=='head|Tilt'){const k=g.slice(5).toLowerCase();msg=k=='pan'?'Move the Pan slider and watch the 3D model.':'Move the Tilt slider and watch the 3D model.';draw();$('#'+k).focus({preventScroll:true});return}if(g=='head|Power'){msg='START turns the camera on, STOP turns it off.';return draw()}
+ if(!all[g])return;cur=g;const i=LIST.indexOf(g);if(i>=0){S.row=i;place()}msg=lock(all[g])||`${all[g].n}. Choose a value ${i>=0?'on the screen or ':''}in the list below.`;draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;act(k);document.querySelector(`button[data-k="${k}"]`)?.focus({preventScroll:true})});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='pan'||t.id=='tilt'){S[t.id]=+t.value;$('#o'+t.id).textContent=t.value+'°';post()}else if(t.id=='val'&&t.type=='range'){put(all[cur],t.value);t.nextElementSibling.textContent=t.value;$('#say').textContent=msg;screen()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='tab'){open(M.find(q=>q.id==t.value).items[0].go);$('#tab').focus()}else if(t.id=='it'){open(t.value);$('#it').focus()}else if(t.id=='val'&&t.tagName=='SELECT'){if(t.value)put(all[cur],t.value);draw();$('#val').focus()}});
+cv.addEventListener('click',e=>{if(!S.on){msg='The camera is off. Set the power switch to START.';return draw()}const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,i=Math.floor(((e.clientY-r.top)/r.height*Ht-R0)/RH);if(i<0||i>7)return;if(x<275)return i<2&&act('row:'+i);const o=opts(all[LIST[S.row]]),off=Math.max(0,Math.min(o.length-8,S.cur-7));if(o[i+off]){S.cur=i+off;act('set')}});
+addEventListener('message',e=>{const m=e.data?.guide;if(e.source!=parent||!m)return;if(m.go)open(m.go);if(m.act)act(m.act)});
+let w0=0;new ResizeObserver(()=>{if(innerWidth!=w0){w0=innerWidth;screen();post()}}).observe(document.documentElement);document.fonts?.ready.then(()=>{screen();post()});draw();
+window.__sim={act,open,draw,S,v,all,lock,M,get msg(){return msg}}}
+</script></body></html>

@@ -1,5 +1,5 @@
 /* From forums and support pages, not from the manual. Format: CONVENTIONS.md, "Known quirks". */
-Quirks({checked:'23 Dec 2026',items:[
+Quirks({checked:'24 Dec 2026',items:[
  {
   "id": "last",
   "n": "Last ProRes clip damaged when the card is full",

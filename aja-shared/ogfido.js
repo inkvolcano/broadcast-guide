@@ -18,7 +18,7 @@ OGCard.more=({k,P,M,G,col})=>{const {put,cy,rg,rb,bx,pl,NI,NI2,GOLD,HOLE}=P,T=k.
    else{const face=G();for(const [i,e] of [[0,1],[1,-1]]){const h=G(),o=p.dir?.[i];if(o){put(h,bx(4.9,5.8,.1,HOLE),0,0,.03);put(h,cy(1.25,.5,CER),0,-.3,.04);put(h,rg(1.9,1.3,.12,NI2),0,-.3,.05);put(h,bx(2,1.3,.12,HOLE),0,3.3,.03)}else{put(h,rb(5.3,6.4,1,.3,CAST,.2),0,.1,0);put(h,bx(3.4,.5,.1,NI2),0,1.5,1)}put(m,h,e*3.15,-.2,D);if(o&&p.f?.[i])k.part(p.f[i],h,{zoom:3});
      if(st&&o){const t=P.flat(pl(o=='out'?[[-1.2,-.8],[1.2,-.8],[0,.9]]:[[-1.2,.8],[1.2,.8],[0,-.9]],.05,P.ink('#ffffff'))),q=G();t.rotation.x=Math.PI/2;q.add(t);put(m,q,e*4.2,5.0,6)}}
     if(st){put(m,rb(13.4,.55,2.2,.1,LBL,.05),0,4.5,4.9);for(const e of [-1,0,1])put(m,bx(1.7,.1,1.6,HOLE),e*4.3,4.32,3)}
-    else{for(const e of [-1,1]){put(m,bx(.55,.55,8.6,NI2),e*6.5,4.4,.5);put(m,bx(.55,9,.55,NI2),e*6.5,0,8.9)}put(m,bx(13.4,.55,.55,NI2),0,-4.4,8.9);put(m,rb(8.4,1.1,1.7,.35,BLUE,.2),0,4.5,8.1);for(const e of [-1,1])put(m,bx(1.5,.1,2.2,HOLE),e*3.6,4.32,2.2)}}
+    else{for(const e of [-1,1]){put(m,bx(.55,.55,8.6,NI2),e*6.5,4.4,.5);put(m,bx(.55,9,.55,NI2),e*6.5,0,8.9)}put(m,bx(13.4,.55,.55,NI2),0,-4.4,8.9);put(m,rb(8.4,1.1,1.7,.35,p.mm?M.blk:BLUE,.2),0,4.5,8.1);for(const e of [-1,1])put(m,bx(1.5,.1,2.2,HOLE),e*3.6,4.32,2.2)}}
    const h=lay(m,Ht/2+.4),o=G();o.add(h);put(g,o,LEN,0,0);if(p.id)k.part(p.id,cage,{zoom:4});return Object.assign(g,{userData:{}})},
   bnce(p){const g=G(),b=G(),z=p.kind=='g'?6.4:6.9;let end;
    if(p.kind=='g'){// jack that lies on the board: dark insulator, round metal body, thread, bayonet end

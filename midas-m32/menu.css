@@ -1,0 +1,4 @@
+/* Additions to the X32 menu page for the Midas M32 family: the drawn screen answers to a press. */
+#pic { cursor: default; touch-action: manipulation; }
+#pic.on { cursor: pointer; }
+.list { margin: 0 0 10px; padding-left: 20px; }

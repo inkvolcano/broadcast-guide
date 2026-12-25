@@ -1,0 +1,35 @@
+/* Shared parts for the Trilogy guides (Gemini, panels, Mentor, Mercury). 1 unit = 1/S mm. */
+window.TL=(k,S)=>{
+ const T=THREE,m=v=>v*S,b=BM(k,S),L={T,m,b};
+ const lin=L.lin=c=>new T.Color(c).convertSRGBToLinear(),mat=L.mat=(c,o={})=>new T.MeshStandardMaterial({color:lin(c).multiplyScalar(o.metalness>.5?.8:.42),envMapIntensity:o.metalness>.5?.85:.25,roughness:.65,metalness:.05,side:T.DoubleSide,...o});
+ const steel=L.steel=(c='#d6d1c7')=>mat(c,{metalness:.88,roughness:.26}),blk=L.blk=(o={})=>mat('#141618',o),flat=L.flat=c=>new T.MeshBasicMaterial({color:lin(c),side:T.DoubleSide}),nk=L.nk=()=>steel('#dcd8cf');
+ const at=L.at=(g,o,x,y,z=0)=>k.put(g,o,m(x),m(y),m(z)),turn=L.turn=(p,mt,n=44)=>k.mesh(b.lathe(p,n),mt);
+ L.txt=(g,t,x,y,h,o={})=>at(g,k.text(t,{h:m(h*1.27),color:'#eef1f1',w:600,...o}),x,y,o.z??.08);
+ const ccw=p=>p.reduce((a,q,i)=>{const r=p[(i+1)%p.length];return a+q[0]*r[1]-r[0]*q[1]},0)<0?p.slice().reverse():p,shp=L.shp=(p,hs=[])=>{const s=k.shape(ccw(p).map(q=>q.map(m)));hs.forEach(h=>{const a=new T.Path;ccw(h).slice().reverse().forEach((q,i)=>i?a.lineTo(m(q[0]),m(q[1])):a.moveTo(m(q[0]),m(q[1])));a.closePath();s.holes.push(a)});return s};
+ const rr=L.rr=(x,y,w,h,r)=>{const o=[];for(const [cx,cy,a] of [[w/2-r,h/2-r,0],[-w/2+r,h/2-r,1],[-w/2+r,-h/2+r,2],[w/2-r,-h/2+r,3]])for(let i=0;i<=8;i++){const t=(a+i/8)*Math.PI/2;o.push([x+cx+r*Math.cos(t),y+cy+r*Math.sin(t)])}return o};
+ L.circ=(x,y,r,n=48,ry=r)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i/n*6.28318),y+ry*Math.sin(i/n*6.28318)]);
+ L.glow=(mt,c,off,i=.8)=>{mt.color.copy(lin(c||off)).multiplyScalar(c?.8:.42);mt.emissive.copy(lin(c||'#000000'));mt.emissiveIntensity=c?i:0};
+ const ink=L.ink=(g,p,c='#eef1f1',z=.06,hs=[])=>{const o=k.mesh(new T.ShapeGeometry(shp(p,hs)),flat(c));o.castShadow=false;o.userData.ink=1;return at(g,o,0,0,z)};
+ L.line=(g,x0,y0,x1,y1,w=.35,c='#eef1f1',z=.07)=>{const l=Math.hypot(x1-x0,y1-y0)+w,o=ink(g,rr(0,0,l,w,w*.4),c,z);o.rotation.z=Math.atan2(y1-y0,x1-x0);o.position.x=m((x0+x1)/2);o.position.y=m((y0+y1)/2);return o};
+ L.hex=(r,h,z=0)=>{const o=k.cyl(m(r),m(h),nk(),{seg:6});o.position.z=m(z);return o};
+ /* cross screw */
+ L.cs=(g,x,y,z=0,r=2.9,mt)=>{const o=new T.Group;o.add(turn([[r+.5,0],[r+.5,.12],[r,.12],[r*.92,.7],[r*.5,1.1],[0,1.2]],mt||mat('#1b1d1e',{roughness:.45}),28));for(const a of [.2,.2+Math.PI/2]){const c=k.box(m(r*1.1),m(.6),m(.12),flat('#0a0b0b'));c.rotation.z=a;c.position.z=m(1.18);o.add(c)}return at(g,o,x,y,z)};
+ /* D connector. w is the width of the metal shell: 38.9 for 25 pins, 16.9 for 9 pins */
+ L.dsub=(w,n,male)=>{const g=new T.Group,o=(W,H,s)=>shp([[-W/2,H/2],[-W/2+s,-H/2],[W/2-s,-H/2],[W/2,H/2]]);at(g,k.ext(shp(rr(0,0,w+13.4,12.4,1)),m(.7),steel('#cfcbc1'),m(.1)),0,0,0);g.add(at(g,k.ext(o(w,8.4,1.6),m(5),steel('#d9d5ca'),m(.7)),0,0,.6));at(g,k.ext(o(w-1.8,6.8,1.3),m(.2),male?flat('#141718'):mat('#1c1f21',{roughness:.7}),0),0,0,5.7);const a=Math.ceil(n/2),p=2.77;for(let j=0;j<n;j++){const t=j<a,X=t?(j-(a-1)/2)*p:(j-a-(n-a-1)/2)*p;at(g,k.cyl(m(male?.5:.72),m(male?.9:.1),male?steel('#d9c48e'):flat('#000'),{seg:12}),X,t?1.42:-1.42,5.9)}for(const s of [-1,1]){at(g,L.hex(2.6,4.4),s*(w/2+4.1),0,.7);at(g,k.cyl(m(1.3),m(.1),flat('#15181a')),s*(w/2+4.1),0,5.15)}return g};
+ /* network socket; up: latch on top. leds: colours of the two lights */
+ L.rj=(up,o={})=>{const g=new T.Group,q=new T.Group,W=o.w||16.8,H=o.h||14;g.add(k.ext(shp(rr(0,0,W,H,.4)),m(o.d||1.6),o.mt||steel('#d2cec3'),m(.15)));const Z=(o.d||1.6)+.2;q.add(k.ext(shp([[-5.9,4],[5.9,4],[5.9,-3],[3.1,-3],[3.1,-4.2],[1.8,-4.2],[1.8,-5.3],[-1.8,-5.3],[-1.8,-4.2],[-3.1,-4.2],[-3.1,-3],[-5.9,-3]]),m(.1),flat('#030404'),0));for(let j=0;j<8;j++)at(q,k.box(m(.42),m(2.6),m(.1),steel('#c9a94f')),(j-3.5)*1.02,2.4,.12);if(up)q.rotation.z=Math.PI;at(g,q,0,o.y||0,Z);(o.leds||[]).forEach((c,i)=>at(g,k.box(m(3),m(1.8),m(.3),mat(c)),(i?1:-1)*(W/2-2.6),(up?1:-1)*(H/2-1.4),Z));return g};
+ L.bnc=()=>{const g=new T.Group;g.add(L.hex(8.2,2.4));g.add(turn([[6.2,2.4],[6.2,3.6],[4.85,3.8],[4.85,11.6],[4.5,12],[4,12],[3.9,3]],nk(),44));at(g,k.cyl(m(3.95),m(.2),flat('#0a0b0b')),0,0,3.6);g.add(turn([[2.6,3.6],[2.6,9],[1.2,9.2],[1.1,8.6],[0,8.6]],mat('#e8e4da'),28));at(g,k.cyl(m(.7),m(.1),steel('#d9b765')),0,0,8.75);for(const s of [-1,1]){const p=k.cyl(m(1.05),m(1.5),nk(),{seg:14});p.rotation.y=Math.PI/2;p.rotation.x=0;const h=new T.Group;h.add(p);at(g,h,s*5.3,0,8.6)}return g};
+ /* mains inlet. ears: with the two screw ears left and right */
+ L.iec=(ears,rot)=>{const g=new T.Group,i=new T.Group;if(ears){at(g,k.ext(shp([[-13.5,13.2],[13.5,13.2],[24.6,5.4],[25.6,2],[25.6,-2],[24.6,-5.4],[13.5,-13.2],[-13.5,-13.2],[-24.6,-5.4],[-25.6,-2],[-25.6,2],[-24.6,5.4]]),m(3),blk({roughness:.55}),m(.4)),0,0,0);for(const s of [-1,1])L.cs(g,s*20,0,3.3,2.8,steel())}else g.add(k.ext(shp(rr(0,0,31,24,1.6)),m(3),blk({roughness:.55}),m(.4)));const s=[[-12,-8.4],[12,-8.4],[12,3.6],[7.6,8.4],[-7.6,8.4],[-12,3.6]];at(i,k.ext(shp(s),m(.1),flat('#030404'),0),0,0,3.4);at(i,k.ext(shp(s.map(([a,c])=>[a*.8,c*.78])),m(1),blk(),m(.1)),0,0,3.5);for(const [x,y] of [[0,2.6],[-7,-1.8],[7,-1.8]])at(i,k.box(m(1.6),m(4.4),m(1.6),steel('#cfcac0')),x,y,4.2);if(rot)i.rotation.z=rot;g.add(i);return g};
+ /* 5 pin XLR socket, as on the fronts */
+ L.xlr5=(o={})=>{const g=new T.Group,r=o.r||11.6;g.add(turn([[r+.9,0],[r+.9,1.2],[r+.2,2],[r-1.4,2],[r-1.7,1.2]],o.ring||nk(),64));g.add(turn([[r-1.7,1.2],[r-1.9,.6],[r-2.6,1.4],[0,1.4]],mat('#111314',{roughness:.7}),52));for(let j=0;j<5;j++){const a=(200+j*35)*Math.PI/180;at(g,k.cyl(m(1.25),m(.06),flat('#000')),5.2*Math.cos(a),5.2*Math.sin(a)+.6,1.42)}return g};
+ return L};
+/* 3 pin XLR sockets in a black flange (26 x 31 mm), as on the rears. n: pins */
+{const T0=window.TL;window.TL=(k,S)=>{const L=T0(k,S),{T,m,mat,steel,blk,flat,at,turn,shp,rr,circ,cs}=L;
+ L.xlr=(male,o={})=>{const g=new T.Group,w=o.w||26.4,h=o.h||31.5,cy=o.cy??0,n=o.n||3;const pl=o.mt||blk({roughness:.5});
+  g.add(k.ext(shp(rr(0,-cy,w,h,o.r||3),[circ(0,0,10.2)]),m(2),pl,m(.3)));
+  for(const s of o.sc||[-1,1])cs(g,s*(w/2-3.4),-cy-s*(h/2-3.7),2.2,2.3,steel());
+  const pin=n==3?[[-3.9,.4],[3.9,.4],[0,-3.7]]:n==4?[[-3.4,2.6],[3.4,2.6],[-3.4,-2.8],[3.4,-2.8]]:Array.from({length:n},(_,j)=>{const a=(200+j*140/(n-1))*Math.PI/180;return[5.2*Math.cos(a),5.2*Math.sin(a)+.6]});
+  if(male){g.add(turn([[11.6,2.2],[11.4,3.4],[10,3.4],[9.7,2.6],[9.6,.2]],pl,56));at(g,k.cyl(m(9.6),m(.1),flat('#07080a')),0,0,.3);for(const [x,y] of pin)at(g,turn([[1.15,0],[1.15,1.7],[.7,2.3],[0,2.4]],steel('#dccb9e'),16),x,y,.4);at(g,k.box(m(3),m(1),m(2),flat('#050506')),0,9.2,2.6)}
+  else{g.add(turn([[11.9,2.2],[11.7,4],[10.6,4.3],[8.9,4.3],[8.8,1]],pl,56));at(g,turn([[8.1,.4],[8.1,3.6],[7.6,3.9],[0,3.9]],blk({roughness:.7}),48),0,0);for(const [x,y] of pin)at(g,k.cyl(m(1.5),m(.1),flat('#000')),x,y,3.95);if(o.push!==0){at(g,k.ext(shp(rr(0,14.6,8.6,5.4,2.3)),m(4),steel('#b9b6ae'),m(.5)),0,-cy>0?0:0,1.6);const t=k.text('PUSH',{h:m(2),color:'#3a3a38',w:600});at(g,t,0,14.6,6.2)}}
+  return g};return L}}

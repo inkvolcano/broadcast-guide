@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Model 5601ACO2 Automatic Changeover Unit Manual, version 1.2", "https://evertz.com/resources/manuals/?id=251", "September 2017"]], "items": [
+{"id": "f1", "n": "The lights beside the switches flash and the unit stops switching over", "p": [31], "do": [["There were more than two changes within 0.5 second, for example because an output is shorted", "Remove the cause, and move one of the three switches to enable it again."]], "k": "led changeover"},
+{"id": "f2", "n": "A changeover took place, but both masters look good now", "p": [25], "do": [["The signal came back before you could see it", "Press the button beside the LEDs to see the status just before the changeover."]], "k": "history lost"}]});

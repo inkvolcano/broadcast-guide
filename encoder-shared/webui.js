@@ -1,0 +1,80 @@
+/* Working copy of an encoder's web pages or front display. One data file per device (ui.js) holds pages and settings;
+   this file draws them and makes the setting list for the guide (EWtabs).
+
+   C = { css, start, hint, signed, state, recs:{id:{n:count, page, mk:(i)=>extra values}}, pages, dialogs, act, shell(V,body), sign(V), strip:rows, out(S,V)=>state for the model, enter(V,page,key), ready(V) once at the start, pl(p) text for a page that is not a number }
+   page   = { id, n, p, tab, rec, back, title(S,r), bar:[button], rows, list, apply }   apply: changes count only after Apply
+   button = [label, action, look, hidden(S,r), greyed(S,r)]   look: 1 = main button
+   list   = { rec, cols:[[label, (r,i,S)=>html]], open:page, acts:(r)=>[...], none }     action list per line, carried out by Apply
+   row    = { k, n, y, v, o, u, r:[min,max], ph, w, p, if:(S,r)=>, dis:(S,r)=>, sw, html, ln, at, now, cls }   now: works at once, without Apply
+   y: sel rad text num pass chk sw range info btn sec sub note html area. sec with k = heading with a switch. */
+/* numbers whose limits are not in the manual: EWnr(C, 'page/key page/key') says so in the text of the setting and leaves the limits out of the list */
+const EWnr=(C,l)=>{const L=l.split(' ');for(const g of C.pages)for(const r of g.rows||[])if(r.r&&(L.includes(g.id+'/'+r.k)||L.includes(r.r.join('-')))){r.w+=r.r[1]==65535?` The manual gives no range; ${r.r[0]} to 65535 are the usual limits.`:' The manual gives no range. The limits in this copy are our own.';r.rs=0;r.nr=1}return C};
+const EWf=(f,...a)=>typeof f=='function'?f(...a):f;
+const EWtabs=C=>{const T=[],by={};for(const g of C.pages){if(!g.rows&&!g.w)continue;const t=g.tab||g.n;let x=by[t];if(!x){x=by[t]={n:t,p:g.p,items:[]};T.push(x)}const add=(rows,id,at0)=>{let at=at0,sec=at0;for(const r of rows||[]){if(r.y=='sec'||r.y=='sub'){at=r.n;if(r.y=='sec')sec=r.n}if(r.w)x.items.push({n:r.ln||r.n,at:r.at||(r.y=='sec'?at0:at),what:r.w,...(r.opts||Array.isArray(r.o)?{opts:r.opts||r.o.join(', ')}:r.r&&!r.nr?{opts:r.r.map(v=>v.toLocaleString('en-US')).join(' to ')+(r.u?' '+r.u:'')}:{}),p:r.p||g.p,go:id+'/'+r.k})}};
+  if(g.w)x.items.push({n:g.n,at:t,what:g.w,p:g.p,go:g.id+'/'});add(g.rows,g.id,g.n);for(const [d,D] of Object.entries(C.dialogs||{}))if(D.on==g.id)add(D.rows,g.id,D.t)}return T.filter(t=>t.items.length)};
+function EW(C){
+ const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),clone=o=>JSON.parse(JSON.stringify(o)),root=document.createElement('div');document.body.append(root);
+ const S={cur:{}},P=Object.fromEntries(C.pages.map(g=>[g.id,g])),rowsOf=[];
+ for(const g of C.pages)for(const r of g.rows||[])rowsOf.push([r,g,null]);for(const [d,D] of Object.entries(C.dialogs||{}))for(const r of D.rows||[])rowsOf.push([r,P[D.on]||{},d]);for(const r of C.strip||[])rowsOf.push([r,{},null]);
+ const pgs=p=>{const a=[].concat(p??[]);return C.pl?a.map(C.pl).join(', '):'manual page '+a.join(', ')};
+ const recOf=(r,g,d)=>d?C.dialogs[d].rec:g.rec;
+ const blank=id=>{const o={};for(const [r,g,d] of rowsOf)if(recOf(r,g,d)==id&&r.k&&r.y!='html'&&!(r.k in o))o[r.k]=(r.y&&r.y!='info'?EWf(r.v):typeof r.v=='function'?'':r.v)??'';return o};
+ for(const [r,g,d] of rowsOf)if(r.k&&r.y!='html'&&!recOf(r,g,d)&&!(r.k in S))S[r.k]=(r.y&&r.y!='info'?EWf(r.v):typeof r.v=='function'?'':r.v)??'';
+ for(const [id,q] of Object.entries(C.recs||{})){S[id]=[];S.cur[id]=0;for(let i=0;i<(q.n||0);i++)S[id].push({...blank(id),...EWf(q.mk,i)})}
+ Object.assign(S,clone(C.state||{}));
+ let down=0,wait=0,page=C.start||C.pages[0].id,dlg=null,msg='',hot='',signed=!!C.signed,sent='',draft=null,saved=null,pend={};
+ const rec=(id=P[page]?.rec)=>id?(draft&&draft.id==id?draft.o:S[id][S.cur[id]]):S;
+ const target=()=>dlg&&C.dialogs[dlg]?(C.dialogs[dlg].rec?rec(C.dialogs[dlg].rec):S):rec()||S;
+ const snap=()=>{const g=P[page];saved=g&&g.apply?JSON.stringify(g.rec?rec():S):null};
+ const leave=()=>{const g=P[page];if(draft){draft=null;saved=null;return}if(!saved||!g?.apply)return;const o=g.rec?rec():S,b=JSON.parse(saved);const keys=(g.rows||[]).filter(r=>r.k&&r.y!='info'&&!r.now).map(r=>r.k),ch=keys.filter(k=>JSON.stringify(o[k])!=JSON.stringify(b[k]));if(ch.length){for(const k of ch)o[k]=b[k];msg='You left the page without '+(C.applyWord||'Apply')+', so your last change was not kept.'}saved=null};
+ const dirty=()=>{const g=P[page];if(draft)return true;if(g?.list&&Object.keys(pend).length)return true;if(!saved)return false;const o=g.rec?rec():S,b=JSON.parse(saved);return (g.rows||[]).some(r=>r.k&&!r.now&&JSON.stringify(o[r.k])!=JSON.stringify(b[r.k]))};
+ const V={S,E,rec,get page(){return page},get dlg(){return dlg},get hk(){return hot},get draft(){return draft},get signed(){return signed},set signed(v){signed=v},dirty,blank,
+  go(id,i){leave();const g=P[id];if(g.rec){if(i==null)i=S.cur[g.rec]||0;if(!S[g.rec][i])return V.make(id);S.cur[g.rec]=i}page=id;dlg=null;hot='';pend={};snap()},
+  make(id,o){leave();const g=P[id];page=id;dlg=null;hot='';draft={id:g.rec,o:{...blank(g.rec),...EWf(C.recs[g.rec].mk,S[g.rec].length),...o}};saved='x'},
+  apply(){if(draft){S[draft.id].push(draft.o);S.cur[draft.id]=S[draft.id].length-1;draft=null}else if(P[page].list){const l=P[page].list,del=[];for(const [i,a] of Object.entries(pend))l.run(V,S[l.rec][i],a,+i)=='drop'&&del.push(+i);S[l.rec]=S[l.rec].filter((_,i)=>!del.includes(i));pend={}}snap()},
+  open(d){dlg=d},close(){dlg=null},say(t){msg=t},hot(k){hot=k},draw,post};
+ const st=document.createElement('style');st.textContent=`/* the guide shows this frame on a dark panel, in light and in dark mode */
+ :root{color-scheme:dark;background:#2a2c2f}*{box-sizing:border-box}body{margin:0;font:14px/1.4 "Barlow",Arial,sans-serif;--pt:#e4e8ea;--pl:#66707a;--pb:#1b1f23}
+ button,input,select,textarea{font:inherit;color:inherit}.strip{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--pt);padding:10px 12px}.strip label{display:flex;gap:6px;align-items:center}.strip select,.strip button{background:var(--pb);color:var(--pt);border:1px solid var(--pl);border-radius:6px;padding:6px 10px;min-height:34px}.strip option{background:var(--pb);color:var(--pt)}.strip .hot{outline:2px solid #ffcf3e;outline-offset:2px;border-radius:6px}
+ .w{position:relative;border-radius:8px;overflow:hidden}.ex{padding:12px 12px 10px;color:var(--pt);min-height:46px}.r[data-row]{cursor:default}.r.hot,.hotl{box-shadow:0 0 0 2px #ffcf3e;border-radius:3px}:focus-visible{outline:2px solid #ffcf3e;outline-offset:1px}
+ .rg{display:flex;flex-wrap:wrap;gap:4px 16px}.rg label{display:flex;gap:6px;align-items:center}.ov{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;justify-content:center;align-items:flex-start;padding:48px 12px 16px;z-index:5}.say{position:relative;z-index:6;background:#fff7d6;color:#3b3108;padding:9px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center}.say button{border:1px solid #b79b2f;background:none;border-radius:4px;padding:4px 12px;cursor:pointer}
+ ${C.css||''}`;document.head.append(st);
+ const ctl=(r,o)=>{const a=`data-k="${r.k}" id="f-${r.k}" aria-label="${E(r.n||r.ln)}"`,v=o[r.k],x=EWf(r.dis,S,o)?' disabled':'',u=r.u||r.r&&r.rs?`<span class="u">${E(r.u||'')}${r.rs?' ('+r.r.join(' - ')+')':''}</span>`:'';
+  switch(r.y){case 'text':case 'num':case 'pass':return `<input type="${r.y=='pass'?'password':'text'}"${r.y=='num'?' inputmode="numeric" class="n"':r.wide?' class="wd"':''} ${a} value="${E(v)}" placeholder="${E(r.ph||'')}"${x} autocomplete="off">${u}`;
+   case 'area':return `<textarea ${a} rows="4"${x}>${E(v)}</textarea>`;
+   case 'sel':{const l=EWf(r.o,S,o);return `<select ${a}${x}>${v===''||!l.includes(v)?`<option value="">${E(v===''?r.ph||'–':v)}</option>`:''}${l.map(q=>`<option${q==v?' selected':''}>${E(q)}</option>`).join('')}</select>${u}`}
+   case 'chk':return `<input type="checkbox" ${a}${v?' checked':''}${x}>${r.cl?`<label for="f-${r.k}">${E(r.cl)}</label>`:''}`;
+   case 'rad':return `<span class="rg" role="radiogroup" aria-label="${E(r.ln||r.n)}">${EWf(r.o,S,o).map((q,i)=>`<label><input type="radio" name="g-${r.k}" id="f-${r.k}${i?'-'+i:''}" data-k="${r.k}" value="${E(q)}"${q==v?' checked':''}${x}>${E(q)}</label>`).join('')}</span>`;
+   case 'sw':return `<button class="sw" role="switch" aria-checked="${!!v}" ${a}${x}><i></i><b>${v?'ON':'OFF'}</b></button>`;
+   case 'range':return `${r.sv?`<output class="rv">${E(v)}</output>`:''}<input type="range" ${a} min="${r.r[0]}" max="${r.r[1]}" value="${E(v)}">`;
+   case 'btn':return `<button class="b${r.g?' g':''}" ${a}${x}>${E(r.b||r.n)}</button>`;
+   default:{const q=EWf(r.v,S,o);return `<output>${r.raw?q:E(q===''||q==null?'–':q)}</output>`}}};
+ const row=(r,o)=>{if(r.if&&!r.if(S,o))return '';const h=(r.k&&r.k==hot?' hot':'')+(r.cls?' '+r.cls:''),d=r.k?` data-row="${r.k}"`:'';
+  if(r.y=='sec')return `<div class="sec${h}"${d}><span>${E(r.n)}</span>${r.sw?ctl({...r,y:'sw'},o):''}</div>`;if(r.y=='sub')return `<div class="sub${h}"${d}>${E(r.n)}</div>`;if(r.y=='note')return `<div class="note">${E(EWf(r.n,S,o))}</div>`;if(r.y=='html')return `<div${d} class="${h}">${r.html(V,o)}</div>`;
+  return `<div class="r${h} y-${r.y||'info'}"${d}><label${r.y&&r.y!='info'?` for="f-${r.k}"`:''}>${E(r.y=='btn'&&r.b?r.n:r.y=='btn'?'':r.n)}</label><span class="c">${ctl(r,o)}</span></div>`};
+ const btns=(l,o)=>(l||[]).filter(b=>!(b[3]&&b[3](S,o))).map(b=>`<button class="b${b[2]==1?' g':b[2]?' '+b[2]:''}" data-b="${b[1]}"${b[1]=='apply'&&!dirty()||b[4]&&b[4](S,o)?' disabled':''}${b[5]?` aria-label="${E(b[5])}"`:''}>${b[0][0]=='<'?b[0]:E(b[0])}</button>`).join('');
+ const list=(l,g)=>{const q=S[l.rec];return `<div class="tb"><table><thead><tr>${l.cols.map(c=>`<th>${c[0]}</th>`).join('')}${l.acts?'<th>Action</th>':''}</tr></thead><tbody>${q.map((r,i)=>`<tr>${l.cols.map(c=>`<td>${c[1](r,i,S,V)}</td>`).join('')}${l.acts?`<td>${l.acts(r).length?`<select data-act="${i}" aria-label="Action">${['None',...l.acts(r)].map(a=>`<option${pend[i]==a?' selected':''}>${a}</option>`).join('')}</select>`:''}</td>`:''}</tr>`).join('')||`<tr><td colspan="9" class="none">${E(l.none||'')}</td></tr>`}</tbody></table></div>`};
+ const body=()=>{const g=P[page],o=rec();return `${g.bar||g.title?`<div class="bh">${g.back?`<button class="bk" data-p="${g.back}" aria-label="Back">‹</button>`:''}<b>${E(EWf(g.title,S,o,V)||'')}</b><span>${btns(g.bar,o)}</span></div>`:''}${g.list?list(g.list,g):''}${(g.rows||[]).map(r=>row(r,o)).join('')}`};
+ function draw(){wait=0;const ae=document.activeElement,id=ae&&root.contains(ae)&&(ae.id?'#'+CSS.escape(ae.id):ae.dataset.b?`[data-b="${ae.dataset.b}"]`:ae.dataset.p?`[data-p="${ae.dataset.p}"]`:''),pos=ae?.selectionStart,end=ae?.selectionEnd;
+  /* a number that is being typed is kept when the page is drawn again */
+  if(id&&ae.inputMode=='numeric'&&ae.dataset.k&&/^\d+$/.test(ae.value)){const r=find(ae.dataset.k),n=+ae.value;if(r&&(!r.r||n>=r.r[0]&&n<=r.r[1]))target()[r.k]=n}
+  const D=dlg&&C.dialogs[dlg],o=D?(D.rec?rec(D.rec):S):S,f=rowsOf.filter(([r])=>r.k==hot&&r.w),x=f.find(([r,g])=>g==P[page])||f[0],g=P[page];
+  const inner=signed?C.shell(V,body()):C.sign(V);
+  root.innerHTML=`${C.strip?`<div class="strip">${C.strip.map(r=>r.y=='note'?`<span>${E(r.n)}</span>`:`<label class="${r.k==hot?'hot':''}" data-row="${r.k}">${E(r.n)} ${ctl(r,S)}</label>`).join('')}</div>`:''}<div class="w">${msg?`<div class="say" role="status"><span>${E(msg)}</span><button data-ok="1">OK</button></div>`:''}${inner}${D?`<div class="ov"><div class="dg" role="dialog" aria-label="${E(D.t)}"><header>${E(D.t)}</header><div class="in">${(D.rows||[]).map(r=>row(r,o)).join('')}</div><footer>${btns(D.bar,o)}</footer></div></div>`:''}</div><div class="ex" aria-live="polite">${x?`<b>${E(x[0].ln||x[0].n)}</b>. ${E(x[0].w)} <small>(${pgs(x[0].p||x[1].p)})</small>`:signed&&g.w?`<b>${E(g.n)}</b>. ${E(g.w)} <small>(${pgs(g.p)})</small>`:signed?'':E(C.hint||'')}</div>`;
+  if(id){const e=root.querySelector(id);e?.focus({preventScroll:true});if(pos!=null&&e?.type=='text')try{e.setSelectionRange(pos,end)}catch(_){}}const q=root.querySelector('.dg'),w=root.querySelector('.w');if(q)w.style.minHeight=q.offsetTop+q.offsetHeight+24+'px';post()}
+ function post(){const s=C.out?C.out(S,V):{},m=JSON.stringify([root.offsetHeight,s]);if(m==sent)return;sent=m;parent.postMessage({sim:{h:Math.ceil(root.getBoundingClientRect().height)+6,state:s}},'*')}
+ const find=k=>{const c=rowsOf.filter(([r])=>r.k==k);return (dlg&&c.find(([,,d])=>d==dlg)||c.find(([,g,d])=>!d&&g==P[page])||c[0])?.[0]};
+ const set=(k,v)=>{const r=find(k),o=C.strip?.includes(r)?S:target();if(!r){S[k]=v;return later()}hot=k;msg='';if(r.y=='num'&&v!==''){const n=+String(v).replace(/[, ]/g,'');if(!Number.isFinite(n)||r.r&&(n<r.r[0]||n>r.r[1])){msg=`${r.ln||r.n}: ${r.r?`use ${r.r[0].toLocaleString('en-US')} to ${r.r[1].toLocaleString('en-US')}`:'use a number'}.`;return draw()}v=n}const old=o[k];o[k]=v;r.on?.(V,v,o,old);later()};
+ /* a click may be on its way to another field: draw again only after it has landed. With the Tab key the focus moves first */
+ const later=()=>{if(!down)return setTimeout(draw);wait=1;const b=root.querySelector('[data-b=apply]');if(b&&dirty())b.disabled=false};addEventListener('pointerdown',()=>{down=1},true);for(const n of ['click','pointercancel'])addEventListener(n,()=>{down=0;if(wait&&document.activeElement?.tagName!='SELECT'){wait=0;setTimeout(draw)}});addEventListener('focusout',()=>{if(wait&&!down){wait=0;setTimeout(draw)}});
+ const act=a=>{const i=a.indexOf(':'),n=i<0?a:a.slice(0,i),q=i<0?undefined:a.slice(i+1);msg='';if(n=='apply'){const g=P[page];if(g.check){const t=g.check(S,rec(),V);if(t){msg=t;return}}const was=draft;V.apply();g.applied?.(V,rec(),was);C.applied?.(V,page)}else if(n=='dlg'){dlg=q;hot=''}else if(n=='close')dlg=null;else C.act[n]?.(V,q)};
+ root.addEventListener('submit',e=>{e.preventDefault();C.act.sign?.(V,root);draw()});
+ root.addEventListener('click',e=>{const b=e.target.closest('button,a[data-p],a[data-b]');if(!b){const r=e.target.closest('[data-row]');if(r&&!/INPUT|SELECT|TEXTAREA|OPTION/.test(e.target.tagName)&&e.target.tagName!='LABEL'&&hot!=r.dataset.row){hot=r.dataset.row;draw()}return}if(b.tagName=='A')e.preventDefault();const d=b.dataset;
+  if(d.ok)msg='';else if(d.p){msg='';const [p,i]=d.p.split(':');V.go(p,i==null?undefined:+i);C.enter?.(V,p)}else if(d.b)act(d.b);else if(b.getAttribute('role')=='switch')return set(d.k,!target()[d.k]);else if(d.k){hot=d.k;msg='';find(d.k).run?.(V,target())}else return;draw()});
+ root.addEventListener('focusin',e=>{const k=e.target.dataset?.k;if(k&&hot!=k&&e.target.tagName=='SELECT'){hot=k;const x=find(k),g=P[page];const ex=root.querySelector('.ex');if(x?.w&&ex)ex.innerHTML=`<b>${E(x.ln||x.n)}</b>. ${E(x.w)} <small>(${pgs(x.p||g.p)})</small>`}});
+ root.addEventListener('input',e=>{const t=e.target,k=t.dataset.k,b=root.querySelector('[data-b=apply]');if(k&&b&&P[page].apply&&!t.closest('.strip'))b.disabled=false;if(k&&(t.type=='text'&&t.inputMode!='numeric'||t.type=='password'||t.tagName=='TEXTAREA')){target()[k]=t.value;hot=k}});
+ root.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.act){t.value=='None'?delete pend[d.act]:pend[d.act]=t.value;return draw()}if(!d.k)return;set(d.k,t.type=='checkbox'?t.checked:t.type=='range'?+t.value:t.value)});
+ root.addEventListener('keydown',e=>{if(e.key=='Escape'&&dlg){dlg=null;draw()}});
+ addEventListener('message',e=>{const g=e.data?.guide;if(!g)return;msg='';if(g.act!=null&&C.act[String(g.act).split(':')[0]]){act(String(g.act));return draw()}signed=true;dlg=null;let[p,k]=String(g.go??g.act).split('/');if(!P[p])return;C.route?.(V,p,k);const f=rowsOf.find(([r,x])=>r.k==k&&x==P[p]);V.go(p);msg='';C.enter?.(V,p,k);if(f){hot=k;if(f[2])dlg=f[2]}
+  const r=f&&f[0];r?.show?.(V,target());if(f)hot=k;draw();root.querySelector(`[data-row="${CSS.escape(k||'-')}"]`)?.scrollIntoView({block:'nearest'})});
+ if(location.hash=='#base')signed=true;C.ready?.(V);V.go(page);new ResizeObserver(()=>{sent='';post()}).observe(root);draw();window.__ew=V;return V}

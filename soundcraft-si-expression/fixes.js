@@ -1,0 +1,13 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Official Si Expression user manual (PDF)", "https://goknight.com/content/documentation/773707.pdf", "version 2.0, October 2014, copy at goknight.com"]], "items": [
+{"id": "f1", "n": "No sound: a solo is active", "p": [124], "do": [["The SOLO CLR button is red: other channels may be muted", "Press SOLO CLR, and check the mode in the SOLO menu."]], "k": "no audio pfl"},
+{"id": "f2", "n": "No sound: the input is not patched right", "p": [124], "do": [["", "Check in the INPUTS menu that the physical input goes to the input channel, and in FADER SETUP that the right control channel controls it."]], "k": "no audio routing"},
+{"id": "f3", "n": "You want to find where the signal stops", "p": [124], "do": [["", "Look at the input and output meters. If the input is patched and the gain is up, the input meter must move."]], "k": "no sound no audio"},
+{"id": "f4", "n": "Two channels with the same signal cancel each other", "p": [124], "do": [["", "Turn the phase of one channel with PHASE. If the sound comes back, look for the cause, such as a wrongly wired balanced cable."]], "k": "thin sound no sound polarity"},
+{"id": "f5", "n": "No sound: the gate stays closed", "p": [125], "do": [["The threshold is too high", "Switch the gate off as a test."]], "k": "no audio"},
+{"id": "f6", "n": "No sound: an insert does not return the signal", "p": [125], "do": [["", "Check on the INSERT page that send and return are patched and that the signal comes back from the external device."]], "k": "no audio"},
+{"id": "f7", "n": "No sound: the channel is off or muted", "p": [125], "do": [["The ON button is not lit, or it is red because of a mute group", "Press ON, or switch the mute group off."]], "k": "no audio"},
+{"id": "f8", "n": "No sound: the fader is down", "p": [125], "do": [["", "Raise the fader. Check the pre/post setting of the mix bus too."]], "k": "no audio"},
+{"id": "f9", "n": "No sound: the channel is panned to a missing output", "p": [125], "do": [["", "Set the pan to the middle."]], "k": "no audio left right"},
+{"id": "f10", "n": "No sound: the signal is not routed", "p": [126], "do": [["", "Check the LR and MONO buttons, and check that the send to the mix bus is turned up."]], "k": "no audio routing"},
+{"id": "f11", "n": "No sound: the output patch is wrong", "p": [126], "do": [["", "Select the bus master channel and check its patch in the OUTPUTS menu. Do the same checks for the output channel."]], "k": "no audio"}]});

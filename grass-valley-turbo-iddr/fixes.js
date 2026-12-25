@@ -1,0 +1,9 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["Turbo iDDR User Guide, software 2.3 (Thomson Grass Valley)", "https://archive.org/download/manualzilla-id-6892850/6892850.pdf", "071-8401-02, 12 January 2007"]], "items": [
+{"id": "f1", "n": "The status bar flashes with a message", "p": [110, 111], "do": [["There is a problem with the software or a part of the machine", "Read all messages in Tools, System Status."]], "k": "error alert icon"},
+{"id": "f2", "n": "Media disks are full. Cannot record the clip.", "msg": 1, "p": [111], "do": [["", "Delete media that you do not need."]], "k": "storage recording"},
+{"id": "f3", "n": "The system drive is at full capacity.", "msg": 1, "p": [111], "do": [["", "Delete files that you do not need and restart the disk recorder."]], "k": "storage"},
+{"id": "f4", "n": "A message about fragmentation", "msg": 1, "p": [278], "do": [["The disks are fragmented after many short clips", "Defragment them when the machine is not in use. This can take a day or more."], ["You do not need the media", "Clear the file system. All media is then lost."]], "k": "slow storage"},
+{"id": "f5", "n": "You can't preview a clip while it records", "p": [137], "do": [["All play channels are in use", "Free a play channel."]], "k": "warning"},
+{"id": "f6", "n": "A loop recording stops or shows a warning", "p": [126], "do": [["The storage is nearly full. The space for the loop is not reserved", "Delete media."]], "k": "disk full"},
+{"id": "f7", "n": "There is no connection with another iDDR", "p": [275, 276], "do": [["", "Test the address with ping."], ["The computer name is not typed exactly the same", "Correct it under System, Configuration, Remote."]], "k": "network streaming"}]});

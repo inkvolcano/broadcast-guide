@@ -1,0 +1,52 @@
+/* The touchscreen and the buttons of the RS 3. All of it from the user manual v1.2, except where it names the release notes; p = page.
+ scr = the page of the screen; other = the manual describes the screen in words only; btn = a button.
+ v = choices the manual names. def = the default, only where the manual gives it. */
+const MENUS={frame:'menu.html',title:'Touchscreen',tabs:[
+{n:'Home',c:'screen',scr:'home',what:'The first page. Swipe down for the control center, up for the gimbal settings, left for the create screen.',items:[
+ {id:'status',n:'Battery level',at:'Home, top right',p:18,what:'Shows how full the battery of the gimbal is. The icon changes when a normal or a quick charger is connected. The picture in the manual shows 20%.'},
+ {id:'cam',n:'Camera status',at:'Home, top left',p:18,what:'You see this icon when the camera is connected by cable or Bluetooth.',k:'connected'},
+ {id:'cal',n:'Auto Tune',at:'Home',p:[15,18],what:'Tunes the motors to your camera. It shows three values, one for the stiffness of each axis. Do this after you balance the camera or change the lens or the focal length, or when the gimbal shakes. Put the gimbal on a steady flat surface and do not move it. It takes about 15 to 30 seconds. Shaking and sounds are normal.',v:['Normal','SuperSmooth'],exp:{Normal:'For most situations.',SuperSmooth:'For fast movement. Use the lens-fastening support, and put it on before Auto Tune.'},opts:'Stiffness too high: the gimbal may shake. Stiffness too low: it works less well',k:'auto calibration motor strength vibration'},
+ {id:'mode',n:'Follow Mode',at:'Home',p:[18,19],what:'Chooses which axes follow the grip. You switch between PF, PTF and FPV with the switch on the side. On the screen you can change FPV to 3D Roll 360, Portrait or Custom. The manual draws this tile with 3D Roll.',v:['PF','PTF','FPV','3D Roll 360','Portrait','Custom'],exp:{PF:'Pan follow. Only the pan axis follows the grip. For walk-through shots, arc shots or moving from left to right.',PTF:'Pan and tilt follow. For moving up and down or on a slant.',FPV:'Pan, tilt and roll follow. For rotating the camera or shooting from a low angle.','3D Roll 360':'The tilt axis turns 90° and the lens points up. Then the joystick turns the camera through 360°. Push the joystick left or right twice quickly and it goes on by itself. Press the trigger twice or three times to stop.',Portrait:'For vertical pictures. Hold the gimbal vertical. The joystick does not work.',Custom:'You choose per axis if it follows. With all three axes off, the gimbal is in Lock mode.'},k:'pan tilt roll lock custom portrait vertical'},
+ {id:'speed',n:'Follow Speed',at:'Home',p:19,what:'Sets how fast the gimbal follows. For Custom, tap the icon at the top right of the screen. The manual draws this tile with Fast.',v:['Fast','Medium','Slow','Custom'],k:'slow medium quick'},
+ {id:'balance',n:'Balance Status',at:'Home',p:18,what:'Shows with colored bars if the camera is in balance. To check the pan axis, tilt the gimbal 15° to the left or right.',opts:'Green: balanced. Yellow: slightly out of balance. Red: badly out of balance. Balance that axis again',k:'unbalanced color'}]},
+{n:'Control center',c:'screen',scr:'cc',what:'Swipe down from the home page.',items:[
+ {id:'lock',n:'Screen Lock',at:'Control center',p:20,what:'Locks the touchscreen, so that nothing happens when you touch it by accident. Swipe up to unlock it.',k:'locked unlock'},
+ {id:'bt',n:'Bluetooth',at:'Control center',p:[11,20],what:'Tap Connect to pair the gimbal with the camera. The icon turns blue when the camera is connected. The gimbal can connect to one camera at a time.',k:'pair camera wireless'},
+ {id:'silent',n:'Silent Mode',at:'Control center',p:20,what:'Turns the sounds and the alert tone off. You still hear the motors and the axis locks.',v:['On','Off'],k:'beep mute'},
+ {id:'set',n:'System Settings',at:'Control center',p:20,what:'Opens the system settings.',list:2,k:'system'}]},
+{n:'System settings',c:'screen',scr:'other',what:'Open these with the nut icon in the control center.',items:[
+ {id:'s-selfie',n:'Disable Selfie',at:'System settings',p:20,what:'Prevents that you turn the camera to yourself by accident and spoil a recording. Three presses on the trigger then do nothing.',k:'180'},
+ {id:'s-orbit',n:'Orbit Follow',at:'System settings',p:20,what:'Smoother movement when you shoot in an arc.',v:['On','Off'],k:'arc circle'},
+ {id:'s-lock',n:'Auto Lock',at:'System settings',p:[17,20],what:'Chooses how the axes move and lock when you turn the gimbal on or off, or use sleep mode.',opts:'Power on or off: recenter and lock, fold and lock, or no movement. Sleep mode: recenter and lock, or no movement. Set at first: fold and lock for power, recenter and lock for sleep mode',k:'axis fold recenter'},
+ {id:'s-push',n:'Push Mode',at:'System settings',p:20,what:'Lets you turn the tilt and pan axis by hand.',v:['On','Off'],k:'manual hand'},
+ {id:'s-horiz',n:'Horiz Calibration',at:'System settings',p:20,what:'Use this when the camera is not level while the gimbal is steady. Still not level: use Tune Manually.',k:'horizon level tilted drift'},
+ {id:'s-fmend',n:'Focus Motor Endpoints',at:'System settings',p:20,what:'Here you calibrate the focus motor. You can also set the endpoints by hand, or turn them off.',k:'calibrate follow focus'},
+ {id:'s-check',n:'Gimbal Auto Check',at:'System settings',p:20,what:'Checks the gimbal and shows its status.',k:'error test fault'},
+ {id:'s-reset',n:'Restore Parameters',at:'System settings',p:20,what:'Sets the gimbal settings and the Bluetooth password back to the default.',k:'reset default factory'},
+ {id:'s-lang',n:'Language',at:'System settings',p:[20,38],what:'Eleven languages.',opts:'Simplified Chinese. English. Traditional Chinese. Japanese. Korean. French. German. Brazilian Portuguese. Spanish. Thai. Russian',k:'taal'},
+ {id:'s-info',n:'Device Info',at:'System settings',p:20,what:'Shows the serial number, the name and the Bluetooth information.',k:'serial number'},
+ {id:'s-fw',n:'Firmware Version',at:'System settings',p:20,what:'Shows the firmware version of the gimbal and the accessories. You update with the Ronin app.',k:'update software'}]},
+{n:'Gimbal settings',c:'screen',scr:'gs',what:'Swipe up from the home page. The manual draws the first page.',items:[
+ {id:'jspeed',n:'Joystick Speed',at:'Gimbal settings',p:20,what:'How fast the joystick turns the gimbal. The higher the value, the faster. For Custom, tap the icon at the top right. The picture in the manual shows Slow.',v:['Fast','Medium','Slow','Custom']},
+ {id:'jsmooth',n:'Joystick Smoothness',at:'Gimbal settings',p:20,what:'How directly the gimbal reacts. The lower the value, the more directly. The picture in the manual shows Slow.'},
+ {id:'dialf',n:'Dial Functions',at:'Gimbal settings',p:[17,20],what:'Chooses what the front dial does.',v:['Focus motor','Cable-driven focus/zoom','ISO','Aperture','Shutter speed','Roll axis','Pan axis','Tilt axis'],def:'Cable-driven focus/zoom',k:'focus front dial zoom'},
+ {id:'dials',n:'Dial Speed',at:'Gimbal settings',p:20,what:'Sets how fast the front dial reacts. The picture in the manual shows 50.',k:'speed'},
+ {id:'dsmooth',n:'Dial Smoothness',at:'Gimbal settings',scr:'other',p:20,what:'The higher the value, the smoother the change.'},
+ {id:'rdial',n:'Reverse Dial',at:'Gimbal settings',scr:'other',p:20,what:'Turns the direction of the front dial around.',k:'direction invert'},
+ {id:'mbtn',n:'M Button',at:'Gimbal settings',scr:'other',p:[16,20],what:'Chooses what one press on the M button does. Since the firmware of February 2023 it can also be the C1 or Fn1 button of the Sony A7S3, A7M3 and ZV-1 and the Nikon Z50 and Z6II. That is in the release notes.',v:['Screen lock','Photo capture'],def:'Screen lock',k:'custom c1 fn1'}]},
+{n:'Create screen',c:'screen',scr:'create',what:'Swipe left from the home page.',items:[
+ {id:'c-tl',n:'Timelapse',at:'Create',p:21,what:'The gimbal takes a photo at a set interval and stops by itself. You set the duration, the interval and the frame rate. With Motionlapse the camera moves between up to five waypoints.',k:'motionlapse interval'},
+ {id:'c-tr',n:'Track',at:'Create',p:21,what:'Films a move past up to 10 waypoints. Move the gimbal by hand or with the joystick and tap + for each one. Duration is the time to the next waypoint. Stay time is how long the gimbal waits there.',k:'waypoint move'},
+ {id:'c-pa',n:'Panorama',at:'Create',p:21,what:'Takes a series of photos that you join on a computer. The time between photos must be one second longer than the shutter time.',v:['3x3','180°','720 VR','Custom'],exp:{'3x3':'Takes the photos in the set range.','180°':'Takes the photos in the set range.','720 VR':'Set the sensor type, focal length, overlap and interval.',Custom:'Set the range, sensor type, focal length, overlap and interval.'},k:'stitch vr'}]},
+{n:'Buttons',c:'power',scr:'btn',what:'What the buttons on the gimbal do.',items:[
+ {id:'b-on',n:'Power button: press and hold',at:'Gimbal',p:[8,16],what:'Turns the gimbal on or off. Page 8 says two seconds.'},
+ {id:'b-sleep',n:'Power button: press once or twice',at:'Gimbal on',p:[16,17],what:'Sleep mode on or off. The axes lock by themselves.'},
+ {id:'b-m',n:'M button: press once',at:'Gimbal on',p:16,what:'Locks or unlocks the screen. You can choose another function on the screen.'},
+ {id:'b-sport',n:'M button: press and hold',at:'Gimbal on',p:16,what:'Sport mode. The gimbal follows much faster, for sudden and fast movement.'},
+ {id:'b-sport2',n:'M button: hold, and press the trigger twice',at:'Gimbal on',p:16,what:'Keeps Sport mode on. Do it again to leave Sport mode.'},
+ {id:'b-cal',n:'M button and trigger: hold both',at:'Gimbal on',p:[15,16],what:'Starts Auto Tune. Let go when it starts.'},
+ {id:'b-rec',n:'Camera control button',at:'Camera connected',p:16,what:'Press halfway for autofocus, press once to start or stop recording, and hold to take a photo.'},
+ {id:'b-t0',n:'Trigger: press and hold',at:'Gimbal on',p:16,what:'Lock mode. The gimbal does not follow the grip. Tap the screen to stay in Lock mode, then you can let go.'},
+ {id:'b-t1',n:'Trigger: press once',at:'Ronin Image Transmitter connected',p:16,what:'Starts ActiveTrack.',k:'tracking'},
+ {id:'b-t2',n:'Trigger: press twice',at:'Gimbal on',p:16,what:'Turns the camera back to the center.'},
+ {id:'b-t3',n:'Trigger: press three times',at:'Gimbal on',p:16,what:'Turns the gimbal 180°, so that the camera points at you.'}]}]};

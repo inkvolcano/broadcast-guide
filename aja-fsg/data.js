@@ -1,0 +1,16 @@
+/* AJA FSG module: the settings on the host card and the menus of the practice page. Facts from the manuals of the FSG (pages 3 to 5), the R20AD (pages 6 to 9) and the R20CE (pages 7 to 10).
+   Pages of a host card manual are written as 100 + page. */
+const FSGD={
+ man:{name:'FSG Frame Sync/Genlock Module, Installation and Operation Guide',url:'https://www.aja.com/pdf/support/manuals_conv/AJA_manual_FSG.pdf',date:'June 2010'},
+ host:{r20ad:{t:'R20AD',n:'R20AD decoder, analog to SDI',url:'https://www.aja.com/support/item-download/665/AJA_manual_R20AD.pdf',b1:107,ref:[108,109],tim:109},
+  r20ce:{t:'R20CE',n:'R20CE encoder, SDI to analog',url:'https://www.aja.com/support/item-download/666/AJA_manual_R20CE.pdf',b1:107,ref:[108,109],tim:[109,110]}},
+ fn:[{n:'Bank select',w:'Goes to the other list of functions. The functions of the FSG are in bank 1.',o:'Up: bank 1. Down: bank 0'},
+  {n:'Set default delay',w:'Puts the frame sync back to its factory settings. Always start with this.',o:'Up or down: set the default delay'},
+  {n:'Set line delay',w:'Moves the output in time by whole lines.',o:'Up: later. Down: earlier'},
+  {n:'Set pixel delay',w:'Moves the output in time by pixels. The first four steps are a quarter of a pixel.',o:'Up: later. Down: earlier'},
+  ...Array(10).fill(null),{n:'Store or recall',w:'Keeps the settings, or brings back what you kept.',o:'Up: store. Down: recall'},{n:'Restore defaults',w:'Puts the default settings back.'}]};
+const FSG_LIST=id=>{const H=FSGD.host[id],HX=i=>i.toString(16).toUpperCase(),dn=id=='r20ad'?'Up: restore the default settings':'Up or down: restore the default settings';
+return [{id:'mode',n:'Mode',p:H.tim,what:'The card chooses the mode by itself: it depends on whether it finds a reference.',items:[{n:'Genlock mode',what:'The card finds a reference. The output locks to it, and you set the time difference to the reference.',opts:'Reference found',p:H.tim,go:'mode/g'},{n:'Delay mode',what:'The card finds no reference. You set the delay from the input to the output. The default is about one frame.',opts:'No reference, or the reference select jumper is lifted',p:H.tim,go:'mode/d'}]},
+ {id:'b1',n:'Bank 1',p:H.b1,what:'Turn the rotary switch of the card to the function, then move the toggle under it.',items:FSGD.fn.map((f,i)=>f&&{n:`${HX(i)}: ${f.n}`,what:f.w,opts:f.o||dn,p:H.b1,go:'b1/'+i}).filter(Boolean)},
+ {id:'jp',n:'Jumper J3',p:H.ref,what:'Small caps on pins on the card. Set them before the card goes into the frame.',items:[{n:'Reference select',what:'Where the reference comes from. Without the cap the card works in delay mode.',opts:'FRAME: the reference connector of the frame. LOOP: J4 and J5 of the card. Lifted: delay mode',p:[...H.ref,...[H.tim].flat()].filter((x,i,a)=>a.indexOf(x)==i),go:'jp/ref'},{n:'Termination',what:'If the reference cable ends in this card.',opts:'OFF: no termination. ON: 75 ohm',p:H.ref,go:'jp/term'}]},
+ ...(id=='r20ce'?[{id:'fine',n:'Fine timing',p:H.tim,what:'A small screw at the front of the R20CE, not a function of the rotary switch.',items:[{n:'Fine timing adjust',what:'Moves the output a very small bit, for an exact match.',opts:'40 nanoseconds earlier to 40 nanoseconds later',p:H.tim,go:'fine'}]}]:[])]};

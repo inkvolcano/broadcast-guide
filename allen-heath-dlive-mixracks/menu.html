@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>dLive screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="../allen-heath-avantis/look.js"></script><script src="../allen-heath-dlive-s-class/dlook.js"></script><script src="../allen-heath-dlive-s-class/manual.js"></script><script src="../allen-heath-dlive-s-class/screens.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(DLSCR, { start: 'ioin', w: 1024, h: 768 }), min: 620, page: DLM.page, plab: DLM.label, libPage: 'T/Library Manager',
+  groups: { bank: 'Bank', proc: 'Processing', meters: 'Meters', fx: 'FX', io: 'I/O', route: 'Routing', gang: 'Ganging', home: 'Home', scenes: 'Scenes', rack: 'MixRack', surf: 'Surface', util: 'Utility', port: 'I/O Port options' },
+  keys: [['turn-1', 'Screen rotary: left'], ['turn1', 'Screen rotary: right']], lib: {}, slots: {}, bar: DLSCR.$bar || ''
+});
+</script></body></html>

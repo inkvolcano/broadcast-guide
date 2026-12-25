@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "25 Dec 2026", "man": [["XTnano Hardware Technical Reference Manual (EVS)", "https://archive.org/details/manualzilla-id-5710062", "version 14.00, June 2015"]], "items": [
+{"id": "f1", "n": "LED 1 on the H3X board is red", "u": ["Maker's page on this", "https://archive.org/details/manualzilla-id-5710062/page/n67/mode/1up"], "do": [["The board made an error while it started", ""]], "k": "led boot fault"},
+{"id": "f2", "n": "A disk light is off or blinks slowly", "u": ["Maker's page on this", "https://archive.org/details/manualzilla-id-5710062/page/n70/mode/1up"], "do": [["Off: the disk is not spinning. Slowly: it runs, but is not used in the RAID", ""]], "k": "led storage"},
+{"id": "f3", "n": "The ERR light of the disks is red", "u": ["Maker's page on this", "https://archive.org/details/manualzilla-id-5710062/page/n70/mode/1up"], "do": [["There are errors in the data between the RAID controller and the disks", ""]], "k": "led storage raid"}]});

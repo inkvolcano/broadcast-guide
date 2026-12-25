@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HDCU1700 operation manual (PDF)", "https://www.adorama.com/col/productManuals/SOHDCU1700L.pdf", "Sony, 1st edition, revised 4, 2018. This copy is hosted by Adorama, a dealer"]], "items": [
+{"id": "f1", "n": "The red OPEN light on the CCU is on", "p": [8], "do": [["No camera is connected to the CAMERA connector", "Connect the camera cable."]], "k": "CABLE ALARM, no camera"},
+{"id": "f2", "n": "You get REF NONE or REF INVALID alarms on the CCU", "p": [36], "do": [["The second reference input has no good signal", "Check that signal. If you do not use it, set the SUB REF alarms to OFF in the ALARM SETTINGS menu."]], "k": "genlock, sync"},
+{"id": "f3", "n": "The camera messages do not show on the screen", "p": [36], "do": [["MESSAGE is set to OFF or WARNING", "Set it to ALL in the DISPLAY menu of the CCU."]], "k": "diagnostics"}]});

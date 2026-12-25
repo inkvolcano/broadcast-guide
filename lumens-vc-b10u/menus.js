@@ -1,0 +1,2 @@
+/* The VC-B10U has no menu on the screen, only the small remote (manual pages 11 to 13). */
+window.CARD = { url: 'https://www.mylumens.com/Download/VC-B10U-Installation%20Manual-English-2023-0214.pdf', off: 1, p: { remote: 11, save: 12, clear: 12, brt: 12, move: 13, zoom: 13, last: 13, home: 13, led: 7 }, last: 'freeze', call: 0, home: 'enter', wide: 110, max: 8, homeText: 'A short press goes back to the default picture size.' };

@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Bolt 6 User Manual (PDF)", "https://www.lensrentals.com/product-assets/5f4553a4-419c-48fc-9598-e0ba87bcffd6/Bolt_6.pdf", "2024"]], "items": [
+{"id": "f1", "n": "The transmitter and receiver do not pair", "p": [8], "do": [["", "Keep them about six feet (2 m) apart while pairing."], ["Other units disturb the pairing", "Pair by cable with Bolt Manager."]], "k": "link connect"},
+{"id": "f2", "n": "Broadcast Not Supported", "msg": 1, "p": [12], "do": [["The transmitter is in Broadcast Mode, and this receiver can't use it", "Use a Bolt 6 XT MAX receiver, or switch Broadcast Mode off."]], "k": "pair link"},
+{"id": "f3", "n": "Other equipment disturbs the link", "p": [11, 12], "do": [["", "Choose the mode for the longest range (one fine antenna); the picture quality is slightly lower."], ["The 5 GHz band is crowded", "Use the 6 GHz band. It is meant for indoor use only."]], "k": "interference dropouts"}]});

@@ -1,5 +1,5 @@
 /* Datavideo SE-1200MU in 3D. All numbers are millimetres, scale 1/40 unit per mm.
-   Size: case 440 x 44 x 214.8 mm, feet 5 mm, connectors stand 20 mm out (manual, page 63).
+   Size: case 440 x 44 x 214.8 mm, feet 5 mm, connectors stand 20 mm out (manual, page 87).
    Positions were measured in the drawings on pages 9 and 63 (5.93 px per mm). Colours: photos of an earlier unit.
    X = from the left edge of the case as you look at that side, H = height above the bottom plate. */
 function buildSE1200(k){
@@ -50,10 +50,10 @@ function buildSE1200(k){
   g.lineWidth=.35;g.strokeRect(330.6,Y(8.4),2.8,3.2);g.beginPath();g.moveTo(330.2,Y(8.8));g.lineTo(333.8,Y(8.8));g.moveTo(329.8,Y(9.4));g.lineTo(334.2,Y(4.8));g.moveTo(334.2,Y(9.4));g.lineTo(329.8,Y(4.8));g.stroke();g.fillRect(330,Y(4.2),4,.9)});
 
  /* ---------- front ---------- */
- {const g=new T.Group;g.add(rb(15.1,21.2,1.3,.6,BLK,.3));put(g,rb(10.6,16.4,.1,.4,HOLE),0,0,1.3);const red=k.mat('#6d0c10',{roughness:.5,metalness:0}),o=new T.Group;
+ {const g=new T.Group;g.add(rb(15.1,21.2,1.3,.6,BLK,.3));put(g,rb(10.6,16.4,.1,.4,HOLE),0,0,1.3);const red=k.mat(col('#8a1a1e'),{roughness:.5,metalness:0}),o=new T.Group;
   /* rocker, pressed at the ON side */
   const pr=k.ext(new T.Shape([[-7.9,0],[7.9,0],[7.9,1.3],[.2,2.2],[-7.9,5]].map(p=>new T.Vector2(u(p[0]),u(p[1])))),u(9.8),red,u(.25));pr.rotation.set(Math.PI/2,Math.PI/2,0);pr.position.set(u(-4.9),0,0);o.add(pr);put(g,o,0,0,1);
-  const t1=P.text('ON',2.6,{color:'#f3f3f1'}),t2=P.text('OFF',2.6,{color:'#f3f3f1'});t1.rotation.x=-.11;t2.rotation.x=.33;put(g,t1,0,3.9,2.95);put(g,t2,0,-4.2,4.95);put(F,g,x(20.05),y(17.5),0);k.part('power',g,{at:[0,0,u(4)]})}
+  const t1=P.text('ON',2.6,{color:'#f3f3f1'}),t2=P.text('OFF',2.6,{color:'#f3f3f1'});t1.rotation.x=-.11;t2.rotation.x=-.33;put(g,t1,0,3.9,2.95);put(g,t2,0,-4.2,4.95);put(F,g,x(20.05),y(17.5),0);k.part('power',g,{at:[0,0,u(4)]})}
  {const g=new T.Group;g.add(rg(2.8,1.7,.8,STEEL));g.add(cy(1.7,.7,k.mat('#25282c',{roughness:.3})));put(F,g,x(35.1),y(14.1),0)}
 
  /* ---------- rear ---------- */

@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Bolin EXU248N & EXU420N User Guide (PDF)", "https://www.lensrentals.com/product-assets/f8cc7aec-9414-4973-bd71-491edeb36aed/EXU248N%20&%20EXU420N%20User%20Guide.pdf", "2025"]], "items": [
+{"id": "f1", "n": "You forgot the password of the camera", "p": [37], "do": [["", "Download the IPCSearch tool from Bolin's website, select the camera and click \"Forgot Password\". Send the key it shows to Bolin support."]], "k": "login reset"}]});

@@ -1,0 +1,63 @@
+/* Lumens OIP-A60C. Facts: the maker's user manual 1.0. p = printed page, PDF page = p + 1. Size: product page. */
+{
+const T = (n, say, steps, x) => ({ n, say, steps, ...x });
+Guide({
+ title: 'Lumens OIP-A60C', maker: 'Lumens', example: 'video wall, route, LCD',
+ intro: 'A controller for OIP-A60E encoders and OIP-A60D decoders. In its web page you choose which picture goes to which screen, build video walls and set up all the boxes. Turn the 3D model, tap a part to read what it does, or practise with the copy of its web page.',
+ manual: { url: A60URL.c, name: 'Lumens OIP-A60C User Manual, English, version 1.0, for firmware 1.8.0 (PDF)', offset: 1, note: 'Page numbers are the ones printed in the manual. The link opens the PDF one page further, on the same page.' },
+ sources: [{ n: 'Lumens, product page of the OIP-A60C (photos and size)', url: 'https://www.mylumens.com/en/Products_detail/1167/OIP-A60C' }],
+ dist: 15, center: [0, 0, 0], floor: -.6,
+ views: { main: { n: 'Front and top', az: -22, el: 28, d: 15 }, front: { n: 'Front', az: 0, el: 4, d: 12.5 }, rear: { n: 'Rear', az: 180, el: 4, d: 12.5 }, side: { n: 'Side', az: 78, el: 10, d: 11 }, top: { n: 'Top', az: 0, el: 89, d: 14 } },
+ groups: [{ id: 'front', n: 'Front', zoom: 6 }, { id: 'rear', n: 'Rear', zoom: 6 }, { id: 'case', n: 'Case', zoom: 8 }],
+ controls: [
+  { id: 'power', n: 'Power light', label: 'POWER', g: 'front', what: 'Tells if the box has power.', pos: [['On', 'Has power'], ['Off', 'No power']], p: 3, k: 'led' },
+  { id: 'status', n: 'Status light', label: 'STATUS', g: 'front', what: 'Tells if the box works.', pos: [['On', 'Works normally'], ['Off', 'No power, or still starting']], p: 3, k: 'led' },
+  { id: 'usb', n: 'USB sockets', label: 'USB 2.0', g: 'front', what: 'Only for the factory. A keyboard, mouse or stick does not work here.', p: [3, 40], k: 'keyboard mouse' },
+  { id: 'lcd', n: 'LCD screen', label: 'No label', g: 'front', what: 'Shows the addresses of AV (AV:) and CONTROL (C:) and the firmware version. You can switch it off in the web page.', p: [3, 33], go: 'web:o5', k: 'display ip address' },
+  { id: 'reset', n: 'Reset hole', label: 'RESET', g: 'front', what: 'Puts all settings back to the factory settings.', use: 'With the power on, hold it with a pointed tool for at least 5 seconds. The box restarts.', warn: 'You lose your own settings.', p: 3, go: 'web:o6', k: 'factory default pin' },
+  { id: 'dc', n: 'Power input', label: '12V', g: 'rear', what: 'For the power adapter. Not needed when the switch gives PoE.', spec: [['Power', '12 V DC, 2 A']], p: 4, k: 'adapter stroom' },
+  { id: 'av', n: 'AV network port', label: 'AV(POE)', g: 'rear', what: 'To the network switch of the encoders and decoders. Gets its address from the network (DHCP). Only this port takes power from a PoE switch.', p: 4, go: 'web:a1', k: 'ethernet rj45 lan poe' },
+  { id: 'ctl', n: 'Control network port', label: 'CONTROL', g: 'rear', what: 'To the network of your computer or another control system. It has a fixed address from the factory.', spec: [['IP address', '192.168.100.229'], ['Subnet mask', '255.255.255.0'], ['Gateway', '192.168.100.1, switched off']], p: 4, go: 'web:a6', k: 'ethernet rj45 lan crestron' },
+  { id: 'rs232', n: 'RS-232 terminal', label: 'RS232', g: 'rear', what: 'Six terminals. DEBUG is for service, CTRL is for serial control. Both use G. 12V and G give power to another device.', spec: [['DEBUG', '115,200 bps, 8 data bits, no parity, 1 stop bit'], ['CTRL', '9,600 bps, 8 data bits, no parity, 1 stop bit'], ['12V', '12 V DC, up to 0.5 A']], warn: 'With the power adapter, restart the box after you change from DEBUG to CTRL.', p: 4, k: 'serial tx rx' },
+  { id: 'vents', n: 'Air slots', label: 'No label', g: 'case', what: 'Let the warm air out, on both sides. Keep them free.', p: 41, k: 'cooling heat ventilation' },
+  { id: 'mount', n: 'Screw holes for the brackets', label: 'No label', g: 'case', what: 'For the two brackets in the box, with two screws on each side. The manual does not say which holes you use.', p: 5, k: 'mounting rack wall montage' }
+ ],
+ tasks: [
+  T('Send a picture to a screen', 'route switch source display matrix', ['Open the web page, then Routing.', 'Click the square where the encoder and the decoder meet. Green is on.'], { p: 8, go: 'web:rg' }),
+  T('Send one picture to all screens', 'to all same source everywhere', ['Open the web page, then Routing.', 'Press To All in the line of the encoder. Press again to clear it.'], { p: 8, go: 'web:ra' }),
+  T('Send sound, USB or IR to another screen than the picture', 'separate audio usb serial breakaway', ['Open the web page, then Routing.', 'Switch All Follows Video off.', 'Open the tab of the signal and click the squares.'], { p: 8, go: 'web:af' }),
+  T('Bring sound from a screen back to the source', 'audio return arc spdif', ['Open the options of the decoder, then Audio. Choose HDMI or TOSLINK at Source Select.', 'On the page Routing, open Audio Return Routing and click the square.'], { p: [9, 18], go: 'web:rr' }),
+  T('Build a video wall', 'videowall multiple screens create', ['Open the web page, Video Wall, then Configuration.', 'Press Create a new Video Wall, choose Standard Video Wall, and type a name, rows and columns.', 'Press Create Layout, type a name and press OK.', 'Drag the decoders to their places and press Save & Apply.'], { p: [10, 11], go: 'web:w2' }),
+  T('Put a source on the video wall', 'videowall encoder assign', ['Open Video Wall, tab Video Wall, and choose the wall.', 'Put encoders on the screens and press Apply.'], { p: 12, go: 'web:w1' }),
+  T('Show one big picture over more screens', 'combine videowall 2x2', ['Select two screens next to each other, or two opposite corners.', 'Press Combine, type a name, then Save & Apply.'], { p: 11, go: 'web:we' }),
+  T('Split a combined screen', 'undo combine videowall', ['Press Edit Layout.', 'Click … at the top right of the screen, choose Split, then Save & Apply.'], { p: 12, go: 'web:wf' }),
+  T('Change the settings of one encoder or decoder', 'option device setup', ['Open Status and choose Encoders or Decoders.', 'Click the icon Option in its line.'], { p: 13, go: 'web:s2' }),
+  T('Change many devices at once', 'batch bulk all', ['Open Batch Configuration.', 'Choose a tab, then Decoders or Encoders, and tick the devices.'], { p: 26, go: 'web:b1' }),
+  T('Update the firmware of encoders and decoders', 'upgrade software', ['Open Batch Configuration, Firmware.', 'Tick the devices and upload the file for that model.', 'Press Upgrade and wait until they have restarted.'], { p: 29, go: 'web:bp' }),
+  T('Update the firmware of the controller', 'upgrade software', ['Open General.', 'Choose the file and press Upgrade & Reboot.'], { p: 33, go: 'web:o2' }),
+  T('Open the web page', 'login password browser first time admin', ['Read the address on the LCD screen and type it in a browser.', 'Log in with admin and 9999.', 'Type a new password. The box asks for it until you do.'], { p: 6, part: 'lcd' }),
+  T('Connect a computer straight to the box', 'direct cable control port 192.168.100.229', ['Use the socket CONTROL.', 'Give the computer a free address that begins with 192.168.100.', 'Open 192.168.100.229 in a browser.'], { p: 6, part: 'ctl' }),
+  T('Set a fixed IP address', 'static ip dhcp vast', ['Open Network and switch DHCP off.', 'Type the addresses and press Apply & Reboot.'], { p: 34, go: 'web:a2' }),
+  T('Give decoders or encoders fixed addresses', 'static ip range batch', ['Open Batch Configuration, IP Address.', 'Tick the devices and leave DHCP off.', 'Type the first and last address, enough for all devices, and press Apply & Reboot.'], { p: 26, go: 'web:ba' }),
+  T('Switch the screens on or off from here', 'display power cec rs232 standby monitor', ['Open Batch Configuration, Sink Power.', 'Switch CEC or RS-232 on and type the commands.', 'Press Send to try them.'], { p: [30, 31], go: 'web:k1' }),
+  T('Change the password', 'admin login wachtwoord', ['Open User Management.', 'Type the old password and twice the new one: 8 to 24 characters with a small letter, a capital, a digit and a special sign.', 'Press Apply & Logout.'], { p: [6, 37], go: 'web:u2' }),
+  T('Forgot the password', 'lost login locked out vergeten', ['Ask your Lumens dealer or service center.'], { p: 40 }),
+  T('I am logged out too soon', 'session timeout', ['Open User Management and change the two times at Session Expiration.'], { p: 37, go: 'web:u5' }),
+  T('Save the settings in a file', 'backup export import configuration', ['Open General.', 'Press Export Configuration. Import Configuration loads the file again.'], { p: 33, go: 'web:o4' }),
+  T('Switch the front screen off', 'lcd led display dark', ['Open General, LED Screen.', 'Choose Off and press Apply.'], { p: 33, go: 'web:o5' }),
+  T('Control the box from another system', 'crestron telnet ssh api serial', ['Over the network: Telnet port 23, Telnet over TLS port 992 or SSH port 10022. The last two have the password admin.', 'Or connect TX, RX and G of CTRL, 9,600 bps.'], { p: [4, 35], go: 'web:ad' }),
+  T('No picture after you made a route', 'no video multicast black', ['Give the encoder and the decoder the same Multicast Address Prefix and port.', 'Check the settings of the switch.'], { p: 39, go: 'web:em2' }),
+  T('Set up the network switch', 'igmp snooping querier jumbo frame eee', ['Use a managed switch with 1 Gbps on every port, and 10 Gbps between switches.', 'Switch on IGMP Snooping with Fast Leave, and IGMP Querier with a valid address and IGMPv2.', 'Set Jumbo Frame to 8,000 bytes or more.', 'Switch EEE and other power saving off.'], { p: 39, part: 'av' }),
+  T('Some USB devices do not work', 'usb not detected too many', ['An encoder takes at most seven USB devices. Take some away.'], { p: 39 }),
+  T('Find a device in the rack', 'identify find me blink', ['Open the options of the device, then Commands.', 'Press Find Me.'], { p: 23, go: 'web:dc4' }),
+  T('Send a log to service', 'export system log', ['Open General and press Export System Log.'], { p: 33, go: 'web:o7' }),
+  T('Reset to factory settings', 'default erase fabrieksinstellingen', ['Hold RESET with a pointed tool for at least 5 seconds.', 'Or open General and press Reset to Factory.'], { p: [3, 33], part: 'reset', go: 'web:o6', warn: 'You lose your own settings.' }),
+  T('Mount the box', 'install bracket rack montage', ['Switch the box off.', 'Screw the brackets to the sides, two screws on each side.', 'Fix them with your own screws.'], { p: 5, part: 'mount' })
+ ],
+ menus: { title: 'Practice web page', intro: 'A working copy of the web page. The page itself has no other menu.', frame: 'menu.html', tabs: [WEBUI.tab(LUMWEB[0])] },
+ modelNote: 'Built from the photos and the size on the maker’s product page, 215 x 25 x 120 mm, and checked with the drawings on pages 3 and 4 of the manual.',
+ unsure: ['The depth is 120.2 mm on the product page. The heights of the connectors are measured in the photos.'],
+ gaps: ['The manual shows only the name of the pages Preset and About.', 'The underside is not in any picture, so it is plain on the model.', 'The brackets are in the box, but not on the model.', 'The maker’s name on the lid is left out of the model.'],
+ build: k => LumensA60(k, 'c')
+});
+}

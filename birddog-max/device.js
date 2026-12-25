@@ -1,0 +1,77 @@
+/* BirdDog MAX. Facts: the maker's manual (edition 31 March 2026, PDF page = printed page + 2) and BirdDog's own 3D file. */
+{
+const T = (n, say, steps, o) => ({ n, say, steps, ...o }), I = (n, go, p, what) => ({ n, go, p, what });
+Guide({
+ title: 'BirdDog MAX', maker: 'BirdDog', example: 'preset, usb webcam, ip address, white balance',
+ intro: 'A remote-controlled 4K camera with 12 times zoom for rooms and small studios. It sends video over the network (NDI), HDMI and USB, and one network cable can power it.',
+ manual: { url: PTZ_URL, name: 'BirdDog MAX User Manual (PDF)', date: '31 March 2026', offset: 2, note: 'The maker’s own manual, on birddog.tv.' },
+ sources: [{ n: 'BirdDog MAX technical specifications (birddog.tv)', url: 'https://birddog.tv/max-techspecs/' }],
+ dist: 15, center: [0, 0, 0], floor: -4.21,
+ views: { main: { n: 'Camera', az: 28, el: 12, d: 15 }, front: { n: 'Front', az: 0, el: 0, d: 15 }, side: { n: 'Display side', az: 90, el: 0, d: 15 }, left: { n: 'Other side', az: -90, el: 0, d: 15 }, rear: { n: 'Rear', az: 180, el: 0, d: 15 }, conn: { n: 'Connections', az: 180, el: 3, d: 8.5, t: [0, -3.2, -3.4] }, reara: { n: 'Rear, angled', az: 150, el: 20, d: 15 }, top: { n: 'Top', az: 0, el: 88, d: 15 }, under: { n: 'Underside', az: 0, el: -88, d: 15 } },
+ groups: [{ id: 'cam', n: 'Camera', zoom: 13 }, { id: 'rear', n: 'Video and network', zoom: 6 }, { id: 'ctl', n: 'Power and control', zoom: 6 }, { id: 'under', n: 'Underside and mounting', zoom: 11 }],
+ start: { n: 'Pick a part', what: 'Drag to turn the camera. Tap a part to read what it does. The arrows on the practice remote below also move this model.' },
+ controls: [
+  { id: 'lens', n: 'Lens', label: 'No label', g: 'cam', what: 'Zooms 12 times.', spec: [['Focal length', '3.42 to 40.02 mm'], ['Iris', 'F1.88 (wide) to F3.77 (zoomed in)'], ['Width of the view', '80.56 to 7.89 degrees'], ['Sensor', 'Sony 1/2.8 inch CMOS, 8.29 megapixels']], p: 4, go: 'k:zf+', k: 'zoom iris focus objectief wide tele', try: [['Zoom in', 'zf+'], ['Zoom out', 'zf-']] },
+  { id: 'halo', n: 'Tally light', label: 'No label', g: 'cam', what: 'The edge round the front of the head. The manual calls it the tally light, but does not say when it lights or in which colours.', p: 2, k: 'tally halo led lamp on air' },
+  { id: 'head', n: 'Camera head', label: 'BirdDog at the back', g: 'cam', what: 'Holds the lens and tilts up and down. The slots in it let warm air out.', spec: [['Tilt', '90 degrees up and down'], ['Speed', '0.1 to 60 degrees per second']], p: [2, 4], go: 'k:up', k: 'tilt kantelen motor', try: [['Tilt up', 'up'], ['Tilt down', 'down']] },
+  { id: 'arms', n: 'Turning part', label: 'No label', g: 'cam', what: 'Turns the camera left and right.', spec: [['Pan', '175 degrees to each side'], ['Speed', '0.1 to 80 degrees per second']], p: [2, 4], go: 'k:right', k: 'pan rotate draaien', try: [['Turn left', 'left'], ['Turn right', 'right'], ['Home', 'home']] },
+  { id: 'eink', n: 'E-ink display', label: 'No label', g: 'cam', what: 'Shows the name, the IP address and the video format, with a QR code.', use: 'Scan the QR code to open the web page of the camera.', p: [2, 12], go: 'web:dash', k: 'screen ip address qr code scherm adres' },
+  { id: 'window', n: 'Infrared window', label: 'BirdDog', g: 'cam', what: 'The sensor for the remote control is behind this dark strip. Point the remote at it.', p: 2, k: 'infrared ir remote sensor not working afstandsbediening' },
+  { id: 'powerled', n: 'Power and standby light', label: 'No label', g: 'cam', what: 'Shows whether the camera is on or in standby. The manual does not explain the colours.', p: 2, k: 'led indicator lamp power standby' },
+  { id: 'base', n: 'Base', label: 'No label', g: 'cam', what: 'The part that stands still. The rear sockets are in it.', spec: [['Weight', '1.43 kg'], ['Power use', '13 W at most'], ['Temperature', '0 to 40 degrees C']], p: 4, k: 'size weight gewicht power consumption' },
+  { id: 'lan', n: 'Network and power', label: 'PoE/LAN', g: 'rear', what: 'Sends NDI video and takes control over the network. A PoE switch also powers the camera through this cable.', spec: [['Speed', '10 or 100 Mbps'], ['Power', 'PoE (802.3af)'], ['Streams', 'NDI HX2, RTSP, RTMP'], ['Control', 'VISCA over IP, NDI'], ['Address without DHCP', '192.168.100.100']], p: [2, 4, 13], go: 'web:net', k: 'ethernet ip poe ndi visca stream rtsp rtmp netwerk internet' },
+  { id: 'hdmi', n: 'HDMI output', label: 'HDMI', g: 'rear', what: 'Sends video to a screen or a switcher.', spec: [['Highest format', '2160p at 30 frames']], p: [2, 4, 7], go: 'm:Image:Video Format', k: 'video output monitor screen no image beeld 4k' },
+  { id: 'usb', n: 'USB-C', label: 'USB3.0', g: 'rear', what: 'Sends video to a computer, where the camera works as a webcam (UVC). A USB cable is in the box.', use: 'USB Mode in the Image menu changes how the video is sent: ISOC or BULK.', p: [2, 3, 4, 7], go: 'm:Image:USB Mode', k: 'webcam uvc teams zoom computer laptop usb type-c' },
+  { id: 'pinhole', n: 'Small hole', label: 'No label', g: 'ctl', what: 'A small hole above the USB socket. The manual draws it but does not say what it is for.', p: 2, k: 'reset pinhole' },
+  { id: 'dc', n: 'Power input', label: 'DC12V', g: 'ctl', what: 'For the power supply from the box. You do not need it when the network gives PoE.', spec: [['Voltage', '12 V DC, 2 A at most']], p: [2, 3, 4], k: 'adapter psu voeding stroom' },
+  { id: 'rs232', n: 'RS232 control', label: 'RS232', g: 'ctl', what: 'For a joystick or controller with a serial cable. You can link several cameras in a chain.', spec: [['Connector', 'RJ45'], ['Pin 3', 'GND'], ['Pin 7', 'TX'], ['Pin 8', 'RX'], ['Speed', '2400, 4800, 9600 or 38400 baud'], ['Languages', 'VISCA, Pelco-D, Pelco-P']], warn: 'This is not a network socket, although it looks the same.', p: [2, 4, 8, 10], go: 'm:Communication:Protocol', k: 'serial joystick visca pelco controller daisy chain pinout rs485' },
+  { id: 'tabs', n: 'Mounting tabs', label: 'No label', g: 'under', what: 'Two tabs with a slot at the rear. The size drawing shows them, but the manual does not explain them.', p: 14, k: 'bracket mount beugel' },
+  { id: 'mount', n: 'Tripod threads', label: 'No label', g: 'under', what: 'Threads for a tripod or a bracket.', spec: [['Size', '1/4 inch (20 UNC)']], use: 'BirdDog’s wall bracket: screw it to the wall, then turn the camera clockwise onto it.', p: [11, 14], k: 'tripod statief screw schroef 1/4 wall mount muur' },
+  { id: 'feet', n: 'Rubber ring', label: 'No label', g: 'under', what: 'The camera stands on this ring. Put it on a level surface, sloping less than 15 degrees.', p: 11, k: 'foot level surface table tafel' },
+  { id: 'vents', n: 'Cooling slots', label: 'No label', g: 'under', what: 'Openings for air in the underside. The manual does not describe them; they are in the maker’s 3D file.', p: 14, k: 'cooling heat ventilation koeling' },
+  { id: 'ring', n: 'Edge of the underside', label: 'No label', g: 'under', what: 'The black edge under the base.', p: 14, k: 'base edge' }
+ ],
+ tasks: [
+  T('Switch the camera on', 'start power on aanzetten', ['Connect a network cable with PoE, or the 12 V supply.', 'If the camera is in standby, press the power key on the remote.'], { p: [4, 5], part: 'dc', go: 'k:power,power' }),
+  T('Find the IP address', 'ip address find camera adres vinden', ['Look at the e-ink display on the side of the camera.'], { p: 12, part: 'eink', go: 'web:d2', note: 'The address is 192.168.100.100 when the network has no DHCP.' }),
+  T('Open the web page', 'login birdui browser password qr code inloggen wachtwoord', ['Scan the QR code on the e-ink display, or type the IP address in a browser.', 'Type the password birddog, in small letters, and click OK.'], { p: 12, go: 'web:dash', part: 'eink' }),
+  T('Give the camera a fixed IP address', 'static ip network vast adres', ['Open Network on the web page.', 'Set Configuration Method to STATIC.', 'Fill in the address, the mask and the gateway and click APPLY.'], { p: 13, go: 'web:cm', part: 'lan' }),
+  T('Rename the camera', 'name hostname naam wijzigen', ['Open Network on the web page.', 'Type a name that no other device has, with a to z, 0 to 9 and a hyphen. Click APPLY.', 'Go to the Dashboard and reboot the camera.'], { p: 13, go: 'web:bn', note: 'Windows needs the Bonjour service to find the camera by its name.' }),
+  T('Save and call a preset', 'save position store shot recall positie opslaan', ['Turn and zoom the camera to the shot.', 'Press [PRESET] and then a number from 0 to 9.', 'Press only that number to go back to the shot.'], { p: 9, go: 'k:preset,1', note: 'The camera holds 255 presets; the remote reaches ten.' }),
+  T('Erase a preset', 'delete remove clear preset wissen', ['Press [RESET] and then the number.'], { p: 9, go: 'k:reset,1' }),
+  T('Set the video format', 'resolution frame rate 1080p 50 60 resolutie beeldformaat', ['Press [MENU] and open Image.', 'Go to Video Format and choose with the left and right arrows.'], { p: 7, go: 'm:Image:Video Format' }),
+  T('Use the camera as a webcam', 'usb webcam teams zoom computer', ['Connect the USB-C socket to the computer.', 'Choose the camera in your meeting program.', 'If the picture does not work well, try the other setting of USB Mode in the Image menu.'], { p: [4, 7], go: 'm:Image:USB Mode', part: 'usb' }),
+  T('Lower gain', 'less noise gain ruis minder', ['Press [MENU] and open Exposure.', 'Set Mode to Manual.', 'Lower Gain.'], { p: 6, go: 'm:Exposure:Gain:Manual' }),
+  T('Make the picture brighter by hand', 'exposure iris shutter dark belichting donker', ['Press [MENU] and open Exposure.', 'Set Mode to Manual.', 'Choose a lower F number at Iris, a slower Shutter or more Gain.'], { p: 6, go: 'm:Exposure:Iris:Manual' }),
+  T('Make a dark subject brighter', 'backlight window dark face tegenlicht', ['Press [BACKLIGHT ON/OFF] on the remote. Press it again to stop.'], { p: 5, go: 'k:blight' }),
+  T('Set the white balance', 'white balance colour orange blue witbalans kleur', ['Press [MENU] and open Color.', 'Set WB Mode to VAR and choose a colour temperature, or to Manual and set Rgain and Bgain.'], { p: 7, go: 'm:Color:Color Temp:VAR' }),
+  T('Stop lamps from flickering', 'flicker 50hz 60hz banding flikkeren knipperen', ['Press [MENU] and open Exposure.', 'Set Flicker to 50Hz or 60Hz, the same as your mains.'], { p: 6, go: 'm:Exposure:Flicker:Auto' }),
+  T('Turn the picture upside down', 'flip ceiling hang plafond ondersteboven mirror', ['Press [MENU] and open Image.', 'Set Flip to On. Mirror swaps left and right.'], { p: 7, go: 'm:Image:Flip' }),
+  T('Correct reversed left and right', 'wrong direction arrows invert reverse omgekeerd', ['Hold [L/R SET] on the remote for 10 seconds.'], { p: 5, go: 'k:lr' }),
+  T('Focus by hand', 'manual focus sharp scherpstellen handmatig', ['Press [MANUAL] on the remote.', 'Press [FAR] or [NEAR] until the picture is sharp.', 'Press [AUTO] to let the camera focus again.'], { p: 9, go: 'k:manual,far' }),
+  T('Use one remote for several cameras', 'more cameras multiple remote id meerdere', ['Set RC Address in the Communication menu of each camera to 1, 2, 3 or 4.', 'Press that number under CAMERA SELECT on the remote.'], { p: [8, 9], go: 'm:Communication:RC Address:Pelco-D' }),
+  T('Connect a joystick with a serial cable', 'rs232 visca pelco controller joystick', ['Connect pin 3 to GND, pin 7 (TX) to RX and pin 8 (RX) to TX of the controller.', 'Set the same Protocol, Address and Baudrate on both.'], { p: [8, 10], go: 'm:Communication:Baudrate:Pelco-D', part: 'rs232' }),
+  T('Mount the camera on a wall', 'wall bracket muur ophangen', ['Screw the wall bracket to the wall.', 'Turn the camera clockwise onto the bracket.'], { p: 11, part: 'mount' }),
+  T('Calibrate the movement', 'ptz reset recalibrate position wrong kalibreren', ['Press [PTZ RESET] on the remote.'], { p: 5, go: 'k:ptrst' }),
+  T('Go back to the factory settings', 'factory reset default fabrieksinstellingen', ['Press [MENU] and open Restore Default.', 'Choose Yes.'], { p: 8, go: 'm:Restore Default:Restore?' })
+ ],
+ menus: { title: 'Remote control, menu and web page', intro: 'A working copy of the remote, of the menu that the camera shows on its picture, and of its web page. Only what the manual pictures is drawn.', frame: 'menu.html', tabs: [
+  ...PTZTABS([['Exposure', 'Exposure'], ['Color', 'Color'], ['Image', 'Image'], ['Communication', 'Communication'], ['Information', 'Information'], ['Restore Default', 'Restore']]).map(t => ({ ...t, items: t.items.filter(i => i.n != '[Return]') })),
+  { n: 'Remote buttons', p: 5, items: [I('[AI]', 'k:ai', 5, 'Auto framing.'), I('Dashed frame', 'k:track', 5, 'Auto tracking.'), I('Eye', 'k:lock', 5, 'Lock.'), I('Door', 'k:exit', 5, 'Stops AI tracking.'), I('[UP]', 'k:flipup', 5, 'Flips the image.'), I('[DOWN]', 'k:flipdown', 5, 'Flips the image.'), I('[L/R SET]', 'k:lr', 5, 'Hold for 10 seconds to swap left and right.'), I('[BACKLIGHT ON/OFF]', 'k:blight', 5, 'Switches backlight compensation on or off.'), I('[PTZ RESET]', 'k:ptrst', 5, 'Calibrates the movement again.')] },
+  WEBUI.tab(PTZWEB[0]) ] },
+ modelNote: 'Built from measurements in BirdDog’s own 3D file of this camera and from its product photos. It shows the white version.',
+ unsure: ['No colour photo of the underside was found, so the model shows it in plain gray with a tag.', 'The lens elements behind the front glass are a simple stand-in.', 'The e-ink display shows the values of a product photo. The QR code and the bird are left out.', 'The manual shows the remote only as a line drawing, so its colours are not known.'],
+ gaps: [
+  'The manual pictures the menus as tables. Where a table shows a choice such as Off/On, this copy shows the same until you change it.',
+  'The picture of the main menu (page 6) does not have Communication, but page 8 shows that menu. This copy opens it only from the list and from the search.',
+  'The menu pictures write the video format as 1090P60. The text says 1080P60, and this copy follows the text.',
+  'The iris in the menu goes from F1.6 to F9.6. The specifications give F1.88 as the widest.',
+  'The four AI keys on the remote are only named: auto framing, auto tracking, lock and exit. The keys UP and DOWN are both described as "Flip image".',
+  'Of the web page, the manual pictures the Dashboard and the top of the Network page. The other pages are named only.',
+  'The specifications give 171.6 x 192.6 x 171.6 mm as the size. The size drawing and the 3D file say 144 mm wide, about 168 mm high and 154 mm deep. The model follows the 3D file.',
+  'The socket says USB3.0 and has the shape of USB-C. The specifications say Type-C, UVC 1.1.',
+  'The picture in the copy is a practice pattern. Most picture settings do not change it.'
+ ],
+ build: BIRDMAX
+});
+}

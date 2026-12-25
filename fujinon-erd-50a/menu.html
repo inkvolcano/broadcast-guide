@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Working copy of the LCD menu of the Fujinon ERD-50A-D01</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:940px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:18px}
+.board{display:grid;grid-template-columns:auto minmax(0,340px) auto;gap:20px 30px;align-items:center;justify-content:center;padding:20px;background:#25282a;border-radius:8px}
+canvas{display:block;width:100%;border:7px solid #0b0c0d;border-radius:4px}
+.pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,50px);gap:5px}.pad button,.vol button{border:1px solid #5a6163;border-radius:6px;background:#33383a;font-weight:600;min-height:44px}.pad button:active,.vol button:active{background:#4a5154}.pad .c{border-radius:27px}
+.cap{margin:0 0 8px;font-size:15px;text-align:center}.pad+button,.wide{margin-top:8px;width:100%;min-height:44px;border:1px solid #5a6163;border-radius:6px;background:#33383a}
+.vol{display:grid;grid-template-columns:52px 52px;gap:8px;justify-items:stretch;justify-content:center}.knob{grid-column:1/3;justify-self:center;width:82px;height:82px;border-radius:50%;background:#3d4244;border:5px solid #1a1c1d;position:relative}.knob::after{content:"";position:absolute;left:33px;top:4px;width:6px;height:14px;border-radius:3px;background:#0d0e0f}
+.row{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0 0 6px;font-weight:600;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{min-height:42px;min-width:52px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}
+#say{min-height:3.1em;margin:0;padding:11px 14px;font-size:15px;background:#1f2324;border-radius:4px}
+input[type=range]{width:100%;min-height:32px;accent-color:#86d3d1}
+.lens{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:15px;align-items:center}.bar{height:10px;background:#2b2f31;position:relative;border-radius:2px}.bar i{position:absolute;top:-4px;width:4px;height:18px;background:#fff1dc;transform:translateX(-2px)}.bar u{position:absolute;top:0;height:10px;background:#5d6a6a}.ends{display:flex;justify-content:space-between;font-size:13px;color:#b5bcbd}
+@media(max-width:700px){main{padding:12px}.board{grid-template-columns:auto auto;padding:14px 10px;gap:16px 14px}.board>.s{grid-column:1/3;grid-row:1;max-width:320px;justify-self:center;width:100%}}
+</style></head><body><main><p id="say" aria-live="polite"></p>
+<div class="board"><div><p class="cap">AUX volume</p><div class="vol"><div class="knob" id="knob"></div><button data-a="vol:-1" aria-label="Turn the AUX volume counterclockwise">↺</button><button data-a="vol:+1" aria-label="Turn the AUX volume clockwise">↻</button></div></div>
+<div class="s"><canvas id="lcd" width="768" height="768" role="img" aria-label="LCD monitor"></canvas></div>
+<div><p class="cap">LCD operation lever</p><div class="pad"><span></span><button data-a="key:u" aria-label="Lever up">▲</button><span></span><button data-a="key:l" aria-label="Lever left">◀</button><button class="c" data-a="key:p">Press</button><button data-a="key:r" aria-label="Lever right">▶</button><span></span><button data-a="key:d" aria-label="Lever down">▼</button><span></span></div><button data-a="key:h">Hold 1 second</button></div></div>
+<div class="lens"><b>Zoom of the lens</b><div><div class="bar"><u id="lim"></u><i id="bz"></i></div><div class="ends"><span>Wide</span><span>Tele</span></div></div></div>
+<div class="row" id="row"></div></main>
+<script src="lcd.js"></script>
+<script>
+/* Working copy of the LCD menu. Source: LCD Monitor User Manual BF00023534-203, PDF p. 4 to 34. Start values: the shaded cells of the table on PDF p. 5. */
+{const $=q=>document.querySelector(q),J=o=>JSON.parse(JSON.stringify(o)),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const FN=['NON','PSET1','PSET2','PSET3','ZLIMIT','FHLD','QZOOM','STBI','RET1','RET2','RET3','RET4','MIC','WIPE','AF','P-P','VTR','MAC CTR'];
+const fresh=()=>({fn:{AUX1:'NON',AUX2:'NON',STBI:'STBI',RET1:'RET1',RET2:'RET2'},vol:'NON',mac:{p:0,s:0},pm:['Z/F','Z/F','Z/F'],sw:{STBI:'ALT',AF:'MOM',MIC:'ENG',RET:'MOM'},zl:[0,1],zc:{A:['DEF',50],B:['DEF',50],N:['DEF',50]},zp:'N',bct:'OFF',ext:'1x'});
+const nm=i=>i?'00'+i:'DEF',allU=()=>[...Array(10)].map((_,i)=>({name:nm(i),lock:0,c:fresh()}));
+let U=allU(),cur=0,G={lcd:'ON',clr:'W'},P=[null,null,null],st=[],bl=1,back=null,msgT=0,on={},pul={},vol=0,ring=0,goal=null,msg='',lens={z:.3,iris:.5,ff:.5};
+const c=()=>U[cur].c,top=()=>st.at(-1),up=(n=1)=>{st.splice(st.length-n,n)};
+/* ---- the lists ---- */
+const TOP=['USER','AUX SET','AUX VOL','MAC CTR','MEMO','SWITCH','Z LMT SET','ZCURVE','Z PATT','RBF','BCTSET','EXT','OTHER'];
+const choice=(title,o,get,set,ind=1)=>({t:'list',title,ch:1,sel:Math.max(0,o.indexOf(get())),pad:o.length<4?1:0,rows:()=>o.map(s=>({s,ck:s==get(),ind,go:0})),set:i=>set(o[i])});
+const sc={
+ top:()=>({t:'list',title:'SETTING',id:'top',sel:0,rows:()=>TOP.map(s=>({s,...({USER:{vu:cur},'AUX VOL':{v:c().vol},'Z PATT':{v:c().zp},BCTSET:{v:c().bct},EXT:{v:c().ext}})[s]}))}),
+ USER:()=>({t:'list',title:'USER',id:'user',sel:cur,rows:()=>U.map((u,i)=>({s:u.name,u:i,ck:i==cur,lk:u.lock}))}),
+ one:i=>({t:'list',title:()=>U[i].name,hu:i,id:'one',i,sel:0,rows:()=>['SELECT','RESET','COPY',...(i?['NAME','LOCK']:[])].map(s=>({s,go:s=='SELECT'?0:1}))}),
+ copy:i=>({t:'list',title:'COPY',id:'copy',i,sel:i==1?2:1,rows:()=>U.map((u,j)=>({s:u.name,u:j,lk:u.lock,st:!j||j==i||u.lock}))}),
+ 'AUX SET':()=>({t:'list',title:'AUX SET',id:'aux',sel:0,rows:()=>Object.entries(c().fn).map(([s,v])=>({s,v}))}),
+ fn:k=>choice(k,FN,()=>c().fn[k],v=>c().fn[k]=v),
+ 'AUX VOL':()=>choice('AUXVOL',['IRIS','NON'],()=>c().vol,v=>c().vol=v),
+ 'MAC CTR':()=>({t:'mac',title:'MAC CTR',sel:0}),
+ MEMO:()=>({t:'list',title:'MEMO',id:'memo',sel:0,rows:()=>[0,1,2].map(i=>({s:'PSET'+(i+1),v:c().pm[i]}))}),
+ pm:i=>({...choice('PSET'+(i+1),['Z+F','Z/F'],()=>c().pm[i],v=>c().pm[i]=v),id:'pm',i,rows:()=>['Z+F','Z/F'].map(s=>({s,ck:s==c().pm[i],ind:1}))}),
+ SWITCH:()=>({t:'list',title:'SWITCH',id:'sw',sel:0,rows:()=>Object.entries(c().sw).map(([s,v])=>({s,v}))}),
+ sw:k=>choice(k,k=='MIC'?['PD','ENG']:['ALT','MOM'],()=>c().sw[k],v=>c().sw[k]=v),
+ 'Z LMT SET':()=>({t:'zl',title:'ZLIMIT SET',sel:0}),
+ ZCURVE:()=>({t:'list',title:'ZCURVE',id:'zc',sel:0,rows:()=>['A','B','N'].map(k=>{const [m,n]=c().zc[k];return {s:'CURVE-'+k,v:m=='ADJUST'?two(n):m}})}),
+ cv:k=>({t:'list',title:'CURVE-'+k,id:'cv',k,ch:1,sel:['DEF','CUSTOM','ADJUST'].indexOf(c().zc[k][0]),rows:()=>['DEF','CUSTOM','ADJUST'].map(s=>({s,ck:s==c().zc[k][0],ind:1,go:s=='ADJUST'?1:0,...(s=='ADJUST'?{v:two(c().zc[k][1])}:{})})),set(i){c().zc[k][0]=['DEF','CUSTOM','ADJUST'][i]}}),
+ 'Z PATT':()=>choice('Z PATT',['W','STD','N'],()=>c().zp,v=>c().zp=v),
+ RBF:()=>({t:'msg',id:'rbf',title:'RBF',l:['PLEASE SET','RBF']}),
+ BCTSET:()=>choice('BCT',['ON','OFF'],()=>c().bct,v=>c().bct=v),
+ EXT:()=>choice('EXT',['1x','1.2x'],()=>c().ext,v=>{c().ext=v;if(v=='1.2x')flash(['1.2x USE','ONLY UA80'],()=>{},'1.2x only does something on lenses of the UA80 series. On other lenses the extender stays 1x.')}),
+ OTHER:()=>({t:'list',title:'OTHER',id:'other',sel:0,rows:()=>[{s:'ALL RESET'},{s:'LCD',v:G.lcd,sun:1},{s:'LCDCLR',v:G.clr}]}),
+ lcd:()=>choice('LCD',['ON','OFF'],()=>G.lcd,v=>{G.lcd=v}),
+ clr:()=>{const o=choice('LCDCLR',['WHITE','BLACK'],()=>G.clr=='W'?'WHITE':'BLACK',v=>G.clr=v[0]);return o},
+ dlg:(l,o,yes)=>({t:'dlg',l,o,sel:1,yes}),
+ dial:(title,d,set,ch,dir)=>({t:'dial',title,d:[...d],sel:0,set,ch,dir})};
+const two=n=>String(n).padStart(2,'0');
+/* a message that goes away by itself after a second */
+const flash=(l,then,m)=>{clearTimeout(msgT);if(m)msg=m;ov={t:'msg',l};msgT=setTimeout(()=>{ov=null;msgT=0;then&&then();show()},FT)};
+let ov=null,FT=1100;
+const who=i=>[i,U[i].name],locked=()=>{flash([who(cur),'LOCKED'],0,'This user is locked, so nothing changes. Unlock it first: USER, the user, LOCK.');return 1};
+/* right or short press on the marked line */
+const enter=()=>{const s=top();if(!s){return}if(s.t=='list'){const r=s.rows()[s.sel];
+ if(s.id=='top'){const k=r.s;if(U[cur].lock&&!['USER','AUX SET','MEMO','SWITCH','ZCURVE','OTHER'].includes(k))return locked();st.push(sc[k]());msg=INFO[k]||'';return}
+ if(s.id=='user'){st.push(sc.one(s.sel));return msg='SELECT uses this user. '+(s.sel?'You can also give it a name or lock it.':'DEF has no name and no lock, and starts from the default settings each time the power comes on.')}
+ if(s.id=='one'){const i=s.i;if(r.s=='SELECT'){cur=i;st=[sc.top()];return msg='User '+(i||'DEF')+' is in use. What you set from now on is stored for this user.'}
+  if(U[i].lock&&(r.s=='RESET'||r.s=='NAME')){flash([who(i),'LOCKED'],0,'This user is locked. Unlock it first with LOCK.');return}
+  if(r.s=='RESET')st.push(sc.dlg([who(i),'RESET OK?'],['RESET','CANCEL'],()=>{const l=U[i].lock;U[i]={name:nm(i),lock:l,c:fresh()};up(2);flash([[i,''],'RESET DONE'],0,'This user has the default settings again, and its first name.')}));
+  if(r.s=='COPY')st.push(sc.copy(i));if(r.s=='NAME')name(i);
+  if(r.s=='LOCK'){const w=U[i].lock?'UNLOCK':'LOCK';st.push(sc.dlg([who(i),w+' OK?'],[w,'CANCEL'],()=>{U[i].lock=U[i].lock?0:1;up(2);flash([who(i),w+'ED'],0,U[i].lock?'Locked: a lock shows next to the user, and its settings can’t be changed.':'Unlocked: the settings can be changed again.')}))}return}
+ if(s.id=='copy'){if(r.st)return;const i=s.i,j=s.sel;st.push(sc.dlg(['COPY OK?',[j,U[j].name,'→']],['COPY','CANCEL'],()=>{U[j].c=J(U[i].c);up(4);const u=sc.USER();u.sel=j;st.push(u);const l=['COPY DONE',who(i),'↓',who(j)];clearTimeout(msgT);ov={t:'msg',l};msg='The settings of the other user are overwritten. Then you can change its name.';msgT=setTimeout(()=>{ov=null;msgT=0;name(j);show()},FT)}));return}
+ if(s.id=='aux'){if(U[cur].lock)return locked();st.push(sc.fn(r.s));return msg='Choose the job of '+r.s+'. There are 18, on five pages.'}
+ if(s.id=='memo'){if(U[cur].lock)return locked();st.push(sc.pm(s.sel));return msg='Z+F: zoom and focus go to the preset together. Z/F: zoom or focus goes on its own.'}
+ if(s.id=='pm'){const i=s.i;s.set(s.sel);st.push(sc.dlg(['PRESET'+(i+1),'MEMORY OK?'],['MEMORY','CANCEL'],()=>{P[i]=lens.z;up(2);flash(['PRESET'+(i+1),'MEMO RUN'],0,'The position of the lens is stored in preset '+(i+1)+'. All users share the preset positions.')}));return msg='MEMORY stores where the lens is now. CANCEL goes back without storing.'}
+ if(s.id=='sw'){if(U[cur].lock)return locked();st.push(sc.sw(r.s));return msg=r.s=='MIC'?'PD talks to the producer while you hold the switch. ENG switches the line to the engineer on and off.':'ALT: each press switches it on or off. MOM: on for as long as you press.'}
+ if(s.id=='zc'){if(U[cur].lock)return locked();st.push(sc.cv('ABN'[s.sel]));return msg='DEF is the standard curve, the same as 50. CUSTOM needs a curve that was loaded into the lens.'}
+ if(s.id=='cv'&&r.s=='ADJUST'){const k=s.k;s.set(2);st.push(sc.dial('CURVE-'+k,two(c().zc[k][1]),d=>{c().zc[k][1]=+d.join('')},'0123456789',-1));return msg='Up and down change the digit, left and right move to the other digit.'}
+ if(s.id=='other'){if(s.sel==0){st.push(sc.dlg(['SETTINGS','ALL RESET OK?'],['RESET','CANCEL'],()=>{U=allU();cur=0;G={lcd:'ON',clr:'W'};P=[null,null,null];on={};st=[sc.top()];flash(['ALL RESET','DONE'],0,'Everything has the default settings, users 1 to 9 too.')}));return msg='This also resets users 1 to 9.'}st.push(s.sel==1?sc.lcd():sc.clr());return}
+ if(s.ch){s.set(s.sel);up()}}
+ else if(s.t=='dlg'){if(s.sel==0)s.yes();else{up();msg='Cancelled. Nothing changed.'}}
+ else if(s.t=='dial'){if(s.sel<s.d.length-1)s.sel++;else{s.set(s.d);up()}}
+ else if(s.t=='zl'||s.t=='mac'){s.sel?up():s.sel=1}
+ else if(s.id=='rbf')up()};
+const NC='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ ',name=i=>{st.push(sc.dial('NAME',U[i].name.padEnd(3),d=>{U[i].name=d.join('')},NC,1));msg='Three characters: letters, digits or a blank. Up and down change it, left and right move.'};
+const INFO={'AUX SET':'Give each switch its own job.','AUX VOL':'IRIS: the AUX volume opens the iris clockwise and closes it counterclockwise.','MAC CTR':'Turn the AUX volume to set POSITION, then move down for SPEED. AUX1 switches the macro on and off here.',MEMO:'Choose how each preset works and store its position.',SWITCH:'Choose whether a switch stays on or only works while you press it.','Z LMT SET':'Turn the AUX volume to set the limit on the wide side, then move down for the tele side.',ZCURVE:'How the zoom speed rises when you turn the thumb ring. Each curve can be changed.','Z PATT':'The dead zone: how far the thumb ring turns before the zoom starts.',RBF:'Turn the AUX volume to adjust the flange focal length. Follow the steps in the manual of your lens.',BCTSET:'Breathing compensation keeps the picture size the same while you focus. A setting on the lens goes first.',EXT:'The magnification of the extender in the lens.',USER:'DEF and nine users, each with their own settings.'};
+const move=d=>{const s=top();if(!s)return;if(s.t=='list'){const r=s.rows();let i=s.sel+d;while(r[i]&&r[i].st)i+=d;if(r[i])s.sel=i}else if(s.t=='dlg'||s.t=='zl'||s.t=='mac')s.sel=cl(s.sel+d);else if(s.t=='dial'){const n=s.ch.length,k=s.ch.indexOf(s.d[s.sel]);s.d[s.sel]=s.ch[(k+d*s.dir+n)%n]}};
+const left=()=>{const s=top();if(!s)return;if(s.id=='top')return;if(s.t=='dial'){if(s.sel)s.sel--;else{s.set(s.d);up()}return}if(s.ch&&s.t=='list'&&!(s.id=='cv'&&s.sel==2&&c().zc[s.k][0]=='ADJUST'))s.set(s.sel);up()};
+/* ---- one screen as plain data for lcd.js ---- */
+const scr=()=>{const inv=G.clr=='B'?1:0;if(ov)return {...ov,inv,bl:1,...(st.length?{}:{inv:inv?0:1})};const s=top();
+ if(!s)return {t:'check',u:cur,name:U[cur].name,lock:U[cur].lock,inv,bl,rows:['AUX1','AUX2','STBI'].map(k=>{const f=c().fn[k];return [f,state(f)?1:0]})};
+ if(s.t=='list'){const r=s.rows(),n=r.length,b=s.id=='top'?0:1,pg=n>4?Math.floor(s.sel/4):0;let q=n>4?r.slice(pg*4,pg*4+4):s.ch&&n<4?[null,...r]:r;q=q.slice(0,4);const title=typeof s.title=='function'?s.title():s.title;
+  return {t:'list',title,hu:s.hu??null,inv,bl:1,lock:s.id=='one'?U[s.i].lock:s.id=='top'?U[cur].lock:0,back:b,page:n>4||s.id=='user'?`${pg+1}/${Math.ceil(n/4)}`:'',up:s.sel>0?1:0,dn:s.sel<n-1?1:0,rows:q,sel:n>4?s.sel%4:s.ch&&n<4?s.sel+1:s.sel}}
+ if(s.t=='dlg')return {t:'dlg',l:s.l,o:s.o,sel:s.sel,inv,bl:1};if(s.t=='dial')return {t:'dial',title:s.title,d:s.d,sel:s.sel,back:s.sel?0:1,inv,bl:1};
+ if(s.t=='zl')return {t:'zl',title:s.title,back:1,sel:s.sel,w:c().zl[0],te:c().zl[1],inv,bl:1};if(s.t=='mac')return {t:'mac',title:s.title,back:1,sel:s.sel,p:c().mac.p,s:c().mac.s,on:on['MAC CTR']?1:0,inv,bl:1};
+ return {t:'msg',id:s.id,title:s.title,back:1,l:s.l,inv,bl:1}};
+/* ---- the switches ---- */
+const state=f=>f!='NON'&&(on[f]||pul[f]),NAME={ZLIMIT:'The zoom limit',FHLD:'F number hold',STBI:'The stabilizer',MIC:'The intercom',AF:'Autofocus',VTR:'The recorder','MAC CTR':'The macro','P-P':'Push-pull'};
+const pulse=(f,t)=>{pul[f]=1;msg=t;show();setTimeout(()=>{pul[f]=0;show()},1000)};
+const press=(k,h)=>{const s=top();if(s&&s.t=='mac'&&k=='AUX1'){on['MAC CTR']=on['MAC CTR']?0:1;return msg='The macro is '+(on['MAC CTR']?'on.':'off.')}
+ const f=c().fn[k],n=NAME[f],m=/^PSET(\d)/.exec(f),alt=()=>{on[f]=on[f]?0:1;msg=n+(on[f]?' is on.':' is off.')},mode=f.startsWith('RET')?c().sw.RET:c().sw[f];
+ if(f=='NON')return msg=k+' has no function yet. Choose one in AUX SET.';
+ if(m){const i=m[1]-1;if(h){P[i]=lens.z;const l=['PRESET'+m[1],'MEMO RUN'];return flash(l,0,'The position of the lens is stored in preset '+m[1]+'.')}if(P[i]==null)return msg='Nothing is stored in preset '+m[1]+' in this panel. Hold the switch for a second to store a position.';for(const q of [1,2,3])on['PSET'+q]=0;on[f]=1;goal=P[i];return msg='The lens goes to preset '+m[1]+'. Turn the thumb ring to cancel it.'}
+ if(f=='MIC'){if(c().sw.MIC=='PD')return pulse(f,'You talk to the producer for as long as you hold the switch.');on[f]=on[f]?0:1;return msg='The line to the engineer is '+(on[f]?'on.':'off.')}
+ if(f=='QZOOM')return pulse(f,'Quick zoom: the zoom works at its highest speed for as long as you press.');
+ if(f=='WIPE')return pulse(f,h?'The wiper keeps wiping while you hold the switch. Only on lenses with a built-in wiper.':'The wiper wipes once. Only on lenses with a built-in wiper.');
+ if(f=='VTR'){on[f]=on[f]?0:1;return msg='The recorder '+(on[f]?'starts.':'stops.')}
+ if(f=='P-P'){on[f]=on[f]?0:1;return msg='The lens changes between uniaxial (push-pull) and servo operation.'}
+ if(['STBI','AF'].includes(f)||f.startsWith('RET')){const w=n||'Return '+f.slice(3);if(mode=='MOM')return pulse(f,w+' is on for as long as you press the switch (MOM).');on[f]=on[f]?0:1;return msg=w+(on[f]?' is on':' is off')+'. Each press changes it (ALT).'}alt()};
+const bar=()=>{$('#bz').style.left=lens.z*100+'%';const z=c().zl,o=on.ZLIMIT;$('#lim').style.left=(o?z[0]:0)*100+'%';$('#lim').style.width=(o?z[1]-z[0]:0)*100+'%'};
+let last='';const show=()=>{const q=scr(),cv=$('#lcd');ERD_LCD(cv.getContext('2d'),768,768,q);cv.setAttribute('aria-label','LCD monitor: '+(q.t=='check'?q.rows.map((r,i)=>['AUX1','AUX2','STBI'][i]+' '+r[0]+' '+(r[1]?'on':'off')).join(', '):[q.title||'',...(q.rows||[]).map((r,i)=>r?(i==q.sel?'selected ':'')+r.s+' '+(r.v||''):''),...(q.l||[]).flat()].join(' ')));
+ $('#say').textContent=msg||(top()?'Move the lever. Left goes back, hold it in for a second to store everything and leave.':'This is Check mode, the screen after the power comes on. Hold the lever in for one second to open the settings.');bar();$('#knob').style.transform=`rotate(${vol}deg)`;
+ const j=JSON.stringify({scr:q,vol,ring,...X});if(j!=last){last=j;parent.postMessage({sim:{state:{x:JSON.parse(j)}}},'*')}};
+const X={lx:0,ly:0,lp:0,ext:0};let lt=0;const tilt=(x,y,p)=>{X.lx=x;X.ly=y;X.lp=p;clearTimeout(lt);lt=setTimeout(()=>{X.lx=X.ly=X.lp=0;show()},260)};
+const snap=()=>{back=J({U,cur,G})};
+const act=a=>{const [t,k]=[a.slice(0,a.indexOf(':')),a.slice(a.indexOf(':')+1)];const ovn=ov;
+ if(t=='key'){tilt(k=='l'?-1:k=='r'?1:0,k=='u'?1:k=='d'?-1:0,k=='p'||k=='h'?1:0);if(ovn)return show();msg='';
+  if(k=='h'){if(st.length){while(st.length){const s=top();if(s.t=='dial')s.set(s.d);else if(s.ch&&s.t=='list'&&s.id!='pm')s.set(s.sel);if(ov){clearTimeout(msgT);ov=null}st.pop()}bl=G.lcd=='ON'?1:0;msg='Stored. The screen is back in Check mode.'}else{snap();st=[sc.top()];msg='Setting mode. Up and down choose a line, right or a short press opens it.'}}
+  else if(!st.length){if(k=='p'){bl=bl?0:1;msg='A short press in Check mode switches the backlight '+(bl?'on.':'off.')}else msg='In Check mode the lever only works when you press it. Hold it in for one second to open the settings.'}
+  else if(k=='u')move(-1);else if(k=='d')move(1);else if(k=='l')left();else if(top().t=='dlg'&&k=='r')msg='Press the lever to choose.';else if(top().id=='rbf'&&k=='r');else enter()}
+ else if(t=='idle'){if(st.length&&back){U=back.U;cur=back.cur;G=back.G;st=[];msg='Nothing was done for 2 seconds, so the changes are dropped and the screen is back in Check mode. In this panel that only happens with this button.'}else msg='In Check mode nothing happens.'}
+ else if(t=='vol'){vol+=k*24;const s=top(),d=+k;msg='';if(s&&s.t=='zl'){const z=c().zl;s.sel?z[1]=cl(z[1]+d*.06,.58,1):z[0]=cl(z[0]+d*.06,0,.42);msg='The limit moves. It can’t be set close to the middle of the zoom range.'}
+  else if(s&&s.t=='mac'){const m=c().mac,q=s.sel?'s':'p';m[q]=cl(m[q]+d*.1);msg=s.sel?'SPEED: how fast the lens moves, from S to F.':'POSITION: focus or amount of blur, from MAC. to F.f.'}
+  else if(s&&s.id=='rbf')msg='The flange focal length changes. Watch the picture, and press the lever or move it left when it is sharp.';
+  else if(!s&&c().vol=='IRIS')msg=d>0?'The iris opens.':'The iris closes.';else msg=s?'The AUX volume does nothing on this screen.':'The AUX volume has no function. Set AUX VOL to IRIS to control the iris with it.'}
+ else if(t=='sw'||t=='hold')press(k,t=='hold');
+ else if(t=='ring'){ring=cl(+k,-1,1);if(ring){let r='';for(const q of [1,2,3])if(on['PSET'+q]){on['PSET'+q]=0;r='The preset is cancelled. '}goal=null;msg=r+'Zooming to '+(ring>0?'tele':'wide')+'.'}else msg='The zoom stops.';if($('#ring'))$('#ring').value=ring*100}
+ show()};
+const F=(n,l)=>`<fieldset><legend>${n}</legend><div class="sw">${l.map(([t,a])=>`<button data-a="${a}">${t}</button>`).join('')}</div></fieldset>`;
+$('#row').innerHTML=`<fieldset><legend>Thumb ring</legend><input type="range" id="ring" min="-100" max="100" value="0" aria-label="Thumb ring, wide to tele"><div class="ends"><span>Wide</span><span>Tele</span></div></fieldset>`+F('AUX1 switch',[['Press','sw:AUX1'],['Hold','hold:AUX1']])+F('AUX2 switch',[['Press','sw:AUX2'],['Hold','hold:AUX2']])+F('STABI switch (STBI)',[['Press','sw:STBI'],['Hold','hold:STBI']])+F('Return switches',[['RET1','sw:RET1'],['RET2','sw:RET2']])+F('Time',[['Do nothing for 2 seconds','idle:1']]);
+setInterval(()=>{let h=0;const [a,b]=on.ZLIMIT?c().zl:[0,1];if(ring&&goal==null){const o=lens.z;lens.z=cl(lens.z+ring*(pul.QZOOM?.03:.012),Math.min(a,o),Math.max(b,o));h=o!=lens.z}if(goal!=null){const d=goal-lens.z;if(Math.abs(d)<.02){lens.z=goal;goal=null}else lens.z+=Math.sign(d)*.02;h=1}if(h)bar()},50);
+/* jump: "AUX SET|AUX1", "USER|1|NAME" */
+const go=g=>{clearTimeout(msgT);ov=null;msg='';const p=g.split('|');if(!st.length)snap();st=[];if(p[0]=='check')return bl=1,show(),true;st=[sc.top()];for(const q of p){const s=top();if(s.t!='list')return false;const r=s.rows(),i=s.id=='user'?+q:r.findIndex(x=>x.s==q);if(!r[i])return show(),false;s.sel=i;if(s.ch)break;const n=st.length;enter();if(st.length==n&&!ov){show();return false}}show();return true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+$('#ring').addEventListener('input',e=>act('ring:'+e.target.value/100));for(const n of ['change','pointerup'])$('#ring').addEventListener(n,()=>{if(ring)act('ring:0')});
+$('.pad').addEventListener('keydown',e=>{const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(k){e.preventDefault();act('key:'+k)}});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();document.fonts&&document.fonts.ready.then(()=>show());
+window.__sim={act,go,X,scr,get U(){return U},get cur(){return cur},get on(){return on},get lens(){return lens},get msg(){return $('#say').textContent},fast(){FT=1}}}
+</script></body></html>

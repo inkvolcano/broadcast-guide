@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Cyanview NIO manual (web page)", "https://support.cyanview.com/docs/products/nio/", ""]], "items": [
+{"id": "f1", "n": "The NIO does not appear in the RCP", "u": ["Maker's page on this", "https://support.cyanview.com/docs/products/nio/"], "do": [["It is not on the same network", "Connect the NIO and the RCP to the same switch. It then shows up in light gray by itself."]], "k": "not found, GPIO, discovery"}]});

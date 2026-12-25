@@ -1,0 +1,5 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["DJI High-Bright Remote Monitor User Guide v1.6 (PDF)", "https://dl.djicdn.com/downloads/transmission/20230809/DJI_High-Bright_Remote_Monitor_User_Guide_v1.6_.pdf", "August 2023"]], "items": [
+{"id": "f1", "n": "There is no picture from the transmitter", "p": [8], "do": [["The devices are not linked", "Choose Link Device on the monitor, and hold the menu dial of the transmitter until its light blinks red and green."]], "k": "pairing, linking, no signal"},
+{"id": "f2", "n": "The colors look wrong after a color calibration", "p": [17], "do": [["The imported calibration does not fit", "Choose Reset Settings in the Color Calibration menu."]], "k": "LUT, calibration"},
+{"id": "f3", "n": "The LiDAR focus is a little off", "p": [18], "do": [["The lens mount shifts the focus", "Adjust the flange distance in the Ronin app."]], "k": "soft, focus"}]});

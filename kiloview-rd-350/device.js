@@ -1,0 +1,40 @@
+/* Kiloview RD-350 and RD-260. Facts: quick start guide V2.0 of both cards (printed page = PDF page less 1), brochure of the frames. Web page settings: D350/D260 user manual. */
+{
+const K = KVcarddev, T = K.T, U = K.U, A = ['d350'], B = ['d260'];
+Guide({ ...K.base,
+ title: 'Kiloview RD-350 and RD-260', example: 'multiview, ndi, ip address, hdmi',
+ intro: 'Cards for the Kiloview RU01, RU03 and RU03S frames. They turn video streams from the network into an HDMI and an SDI picture, and can show several streams on one screen.',
+ manual: { url: U + '2025/11/RD-260RD-350-Quick-Start-Guide-En-LG.pdf', name: 'RD-350 and RD-260 quick start guide V2.0 (PDF)', date: 'V2.0', size: '11 pages', offset: 1, note: 'Kiloview has no full manual for these cards. Their web page is the one of the D350 and D260, small boxes with the same functions, so the settings below link to that manual.' },
+ sources: [{ n: 'D350 and D260 user manual V2.1, for the web page (PDF)', url: U + '2025/08/D350-D260-Decoder-User-Manual-V2.120250528.pdf' }, ...K.frames, { n: 'RN-40 data sheet, for the size of a card (PDF)', url: K.DS }],
+ models: [{ id: 'd350', n: 'RD-350 (4K)', over: { title: 'Kiloview RD-350' } }, { id: 'd260', n: 'RD-260 (HD)', over: { title: 'Kiloview RD-260' } }],
+ groups: [{ id: 'front', n: 'Front', zoom: 7 }],
+ start: { n: 'Pick a part', what: 'Drag to turn the card. Tap a part to read what it does. Below you can practise on a working copy of its web page.' },
+ controls: [
+  { id: 'screws', n: 'Thumb screws', label: 'No label', g: 'front', what: 'Hold the card in the frame. Push the card in along the slots at both sides, then tighten both screws by hand.', spec: K.spec, p: [2, 3], k: 'install card kaart plaatsen frame schroef' },
+  { id: 'reset', n: 'Reset button', label: 'R in a circle', g: 'front', what: 'Puts all settings back to the factory settings.', use: 'Press it in the hole for more than 5 seconds.', p: [2, 10], go: 'reset/fact', k: 'factory reset wachtwoord vergeten fabriek' },
+  { id: 'net1', n: 'Network port 1', label: 'NET 1', g: 'front', what: 'Connects the card to the network, for the streams and the web page.', spec: [['Speed', '1000 Mbps'], ['Factory address', '192.168.1.168']], p: [2, 4], go: 'net/dy1', k: 'lan ethernet rj45 netwerk' },
+  { id: 'net2', n: 'Network port 2', label: 'NET 2', g: 'front', what: 'A second network port with its own address.', spec: [['Speed', '1000 Mbps'], ['Factory address', '192.168.2.168']], p: [2, 4], go: 'net/dy2', k: 'lan ethernet rj45 netwerk' },
+  ...[[A, '4K'], [B, 'HD']].map(([m, f]) => ({ id: 'hout', n: 'HDMI output', label: 'OUT', g: 'front', m, what: 'Gives a picture with sound to a monitor. HDMI and SDI can show the same or another picture.', spec: [['Largest format', f]], p: [2, 3, 8], go: 'home/vout', k: 'video uit monitor scherm tv' })),
+  { id: 'sout', n: 'SDI output', label: 'OUT', g: 'front', what: 'Gives the picture and sound to a monitor or switcher with SDI. It works at the same time as HDMI.', spec: [['Connector', 'BNC']], p: [2, 3, 8], go: 'home/vout', k: 'bnc video uit monitor' },
+  { id: 'usbc', n: 'USB-C port', label: 'USB sign', g: 'front', what: 'For add-ons. The quick start guide does not say which.', p: 2, k: 'usb type-c' },
+  { id: 'line', n: 'Audio output', label: 'LINE OUT', g: 'front', what: 'Gives the sound as an analog signal. Choose LineOut at Audio Output on the web page.', spec: [['Connector', '3.5 mm jack']], p: 2, go: 'home/aout', k: 'audio geluid jack headphone' }
+ ],
+ tasks: [
+  T('Put the card in a frame', 'install, insert, rack, plaatsen, inbouwen', ['Line up the card with the slots at both sides and push it straight in.', 'Tighten both thumb screws by hand.', 'To take it out, loosen the screws and pull the card straight out.'], [2, 3], { c: ['screws'] }),
+  T('Open the web page', 'log in, ip address, browser, settings, inloggen', ['Give your computer an address that starts with 192.168.1, but not 168 at the end.', 'Type 192.168.1.168 in Chrome, Edge or Safari. On network port 2 it is 192.168.2.168.', 'Accept the user agreement and sign in. The first user name and password are both admin.'], 4, { c: ['net1'] }),
+  T('Show a stream on a monitor', 'decode, play, ndi, srt, output, tonen', ['Open the web page. At Source, click + to make a group, then + next to that group.', 'Choose Network Stream, NDI or RTMP Server, fill in the fields and click OK.', 'Drag the source to the output window.', 'At Video Output, tick HDMI or SDI. Do the same at Audio Output, because the sound is off at first.'], [6, 7, 8], { c: ['hout', 'net1'], go: 'home/addsrc' }),
+  T('Look at a source before you use it', 'preview, voorbeeld, controleren', ['Drag the source from the list to the preview at the left of it.', 'Is there no picture? The preview can not show H.265 or B-frames, and only works on the normal address of the card.'], 7, { go: 'home/prev' }),
+  T('Show more streams on one screen', 'multiview, split, windows, raster, pip', ['On Home, open the layout list and pick a layout, or choose Add Layout.', 'Drag a source to each window.', 'The RD-350 shows up to 12 streams, the RD-260 up to 4.'], 8, { go: 'home/lay' }),
+  T('Send HDMI and SDI another picture', 'two outputs, independent, verschillend beeld', ['Click output1, put a source in the window and tick HDMI at Video Output.', 'Click output2, put another source in it and tick SDI.'], 8, { c: ['hout', 'sout'], go: 'home/oc' }),
+  T('Change the output format', 'resolution, 4k, 1080p, 59.94, frame rate', ['On Home, click the three dots on the output tab.', 'Pick a format that your monitor can show and click OK.'], 8, { go: 'home/resb' }),
+  T('Get a smoother picture', 'latency, delay, stutter, buffer, vertraging', ['Click the gear of the source.', 'Take a longer Playback Buffer. Streams from the internet need more than streams in your own network.'], 6, { go: 'home/pb' }),
+  T('Set a fixed IP address', 'static, dhcp, netwerk, vast adres', ['Look up the address, net mask and gateway of your computer.', 'Open Settings, Network Settings and set IP Obtain Mode to Manual.', 'Fill in a free address in the same network, with the same net mask and gateway.', 'Click Apply.'], [5, 6], { go: 'net/dy1' }),
+  T('Go back to factory settings', 'reset, restore, fabrieksinstellingen, wachtwoord vergeten', ['Hold the reset button on the front for more than 5 seconds.', 'Or open Settings, System Reset on the web page.', 'User name and password become admin, the addresses 192.168.1.168 and 192.168.2.168, and the video and sound settings are lost.'], 10, { c: ['reset'], go: 'reset/fact' }),
+  T('Update the firmware', 'upgrade, software, bijwerken', ['Download the file for your card from Kiloview.', 'Open Settings, Firmware Upgrade and choose the file.', 'Click Firmware Upgrade. Do not take the power away.'], 9, { go: 'fw/up' })
+ ],
+ menus: { title: 'The web page', intro: 'A working copy of the D350 web page. The quick start guide of the cards pictures the same windows. Nothing you do here changes a real card.', frame: 'menu.html', tabs: RD_T },
+ modelNote: 'Built 132 mm wide, 19.2 mm high and 148.65 mm deep with the SDI connector. Kiloview gives this size for the RN-40, a card for the same slot. ' + K.size,
+ unsure: [...K.unsure, 'The parts at the back edge were placed after the drawing in this guide and a photo of the RMG-300 v2, a card with the same front.'],
+ gaps: ['The quick start guide shows HDMI 1, HDMI 2 and SDI at the outputs, because its picture comes from the D350. The cards have one HDMI output. The copy keeps the page as pictured.', 'The guide says that the card shows its address on a screen. The card has no screen.', 'The largest layout of each card is not documented. The copy offers the layouts of the D350 and D260.', 'On the real page you drag a source to a window. In this copy you click the source first and then the window.', 'Practice source A and B are not real sources. A dash means that your card fills in the value.'],
+ build: (k, m) => KVcard(k, m == 'd260' ? 'rd260' : 'rd350') });
+}

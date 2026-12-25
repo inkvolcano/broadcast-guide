@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HZK24-300mm / HZK14-100mm Operation Manual (PDF)", "https://asset.fujifilm.com/global/files/2026-04/61de684a763f2c4d5af64ed7c78acde2/hzk24-300mm_hzk14-100mm.pdf", "BB00058108-301. English: PDF pages 37 to 66. Drawings: 100 to 102"]], "items": [
+{"id": "f1", "n": "The picture goes out of focus when you zoom", "p": [43], "do": [["The back focus (flange focal length) does not match the camera", "Adjust it, always when you put the lens on a camera for the first time."]], "k": "soft blurry"}]});

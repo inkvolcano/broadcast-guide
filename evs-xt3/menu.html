@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVS XT3 setup screens, practice copy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0f1113;color:#eceded;font:15px/1.4 Barlow,Roboto,Arial,sans-serif;padding:12px}
+.s{position:relative;width:100%;aspect-ratio:8/5}.s canvas{width:100%;height:100%;display:block}.s button{position:absolute;background:none;border:0;padding:0;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:-3px}.s button:hover{background:#ffffff24}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.k button,select{min-height:44px;min-width:48px;padding:0 12px;border:1px solid #6a6d72;border-radius:6px;background:#e4e5e3;color:#17181b;font:600 14px Barlow,Arial,sans-serif;cursor:pointer}select{width:100%;margin-top:10px}
+p{margin:6px 0;color:#c9cccf}#m{min-height:64px;color:#fff}</style></head><body>
+<div class="s"><canvas id="c" width="1600" height="1000"></canvas><div id="h"></div></div>
+<select id="pg" aria-label="Go to a screen"></select>
+<div class="k" role="group" aria-label="Keyboard"></div>
+<div id="m" aria-live="polite"></div>
+<p>Practice copy of the screens you see with a monitor and keyboard on the server, copied from the pictures in the configuration manual, version 11.01, and for the monitoring screens version 14.00. Names, addresses and numbers are the examples in those pictures. EVS blurred the last part of the version number, shown here as xx.xx.</p>
+<script src="screens.js"></script><script src="../evs-shared/oldsetup.js"></script><script>EVSOLD.mount({k:'xt',pg:{m1:296,m3:301,m4:303,m5:304,x1:306,x2:308}})</script></body></html>

@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["HyperDeck ISO Recorder 100G manual (PDF)", "https://documents.blackmagicdesign.com/UserManuals/HyperDeckISORecorder100GManual.pdf", "December 2026"]], "items": [
+{"id": "f1", "n": "The setup program shows no signal for a 2110 receiver", "p": [39], "do": [["A stream is routed, but nothing arrives", "Check the sender and the network."], ["No stream is routed", "Click the pencil icon and choose a sender."]], "k": "SMPTE 2110, no video"}]});

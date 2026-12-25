@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menus of the Kayenne</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1e20;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:0 0 10px}.row button{font:inherit;color:inherit;background:#33393c;border:1px solid #6b7478;border-radius:5px;padding:5px 10px;cursor:pointer}.row button[aria-pressed=true]{background:#eef1f0;color:#16181a}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+#w{overflow-x:auto;border-radius:6px;background:#0a0c0d;border:8px solid #0a0c0d}#z{position:relative;margin:0 auto}#z canvas{display:block;width:100%;height:100%}
+#z button{all:unset;position:absolute;cursor:pointer;border-radius:4px}#z button:hover{box-shadow:inset 0 0 0 2px #ffffff55}#z button:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+#msg{min-height:3em;margin:10px 0 6px;max-width:900px}[hidden]{display:none!important}
+#e{width:min(100%,430px);margin:0 auto;background:#1d191b;padding:4.5%;border-radius:4px;display:grid;grid-template-columns:repeat(5,1fr) .16fr 1fr 1fr;gap:7px 6px;align-items:center;font:700 16px/1 "Courier New",Courier,monospace;color:#c9d84a}
+#e .d{background:#060706;grid-column:1/6;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;padding:5px 0;align-self:stretch;align-items:center}#e .top{display:block;text-align:left;padding:5px 8px;white-space:pre}
+#e button{all:unset;box-sizing:border-box;aspect-ratio:1;cursor:pointer;border-radius:4px;background:#85888b;box-shadow:inset 0 0 6px #0006;text-align:center;font:600 clamp(9px,2.7vw,12px)/1.05 "Barlow Semi Condensed",Arial,sans-serif;color:#1b1c1d;display:flex;align-items:center;justify-content:center;white-space:pre-line}
+#e button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap"></head><body>
+<div class="row" id="top"></div><div id="w"><div id="z"><canvas></canvas><div id="b"></div></div></div><div id="e" hidden></div><p id="msg" role="status"></p><div class="row" id="more"></div>
+<script src="screens.js"></script>
+<script>
+const $=s=>document.querySelector(s),S=KAY_SCREENS,st={mode:'app',id:'keyer',hist:['keyer'],v:{},num:{},msg:''};
+const name=s=>s.replace(/\s+/g,' ').trim();
+function open(id,msg){st.mode='app';st.id=id;st.hist=[id,...st.hist.filter(q=>q!=id)];st.msg=msg||S.list[id].what+' (page '+S.list[id].p+')'}
+const say=t=>()=>{st.msg=t};
+/* what a touch does; only what the manual says */
+function hits(){const D=S.list[st.id],v=st.v[st.id]??={},H=[];const add=(x,y,w,h,l,f,on)=>H.push({x,y,w,h,l,f,on});
+ S.cats.forEach((c,i)=>{if(!c)return;const t=S.order.find(k=>S.list[k].cat==c);add(178+i*54.7,554,51,43,c+' menu',()=>{if(c==D.cat)return;if(t)open(t);else st.msg='The '+c+' menu is not in this copy.'},c==D.cat)});
+ D.subs.forEach((c,i)=>{if(!c)return;const t=S.order.find(k=>S.list[k].cat==D.cat&&S.list[k].subs[S.list[k].sub]==c);add(D.subx-26+i*54.6,495,51,43,c,()=>{if(i==D.sub)return;if(t)open(t);else st.msg=D.cat+', '+c+': this menu is not in this copy.'},i==D.sub)});
+ st.hist.slice(0,8).forEach((n,i)=>add(14,72+i*47,52,43,'History: '+S.list[n].n,()=>open(n),!i));
+ add(5,458,106,25,'Clear History',()=>{st.hist=[st.id];st.msg='The list with menus that you opened is empty again. It holds up to 45 menus.'});add(5,495,51,45,'History',say('History mode: the buttons above open the menus that you visited before, up to 45. (page 204)'),true);
+ add(58,495,52,45,'Favorites',say('Favorites mode holds 10 pages of 12 menu buttons that you choose yourself: go to a menu, touch an empty button, then touch Learn. This copy only has History. (page 205)'));
+ add(5,553,50,43,'eDPM',say('Changes to the menus of the optional eDPM, which have a brown background. They are not in this copy. (page 201)'));add(57,553,50,43,'SWR',say('The menus of the switcher itself. You are in them now.'),true);
+ [2,66,132].forEach((x,i)=>D.q[i]&&add(x,0,60,45,'Quick tab '+D.q[i],say('Quick tab: opens a see-through menu over this one for a quick change. Touch it again to close it. (page 206)')));
+ (D.knobs||[]).forEach(([l,x,y])=>add(927,y+12,72,32,l+' '+x,say(l+': turn the knob next to it, or touch the value to type a number. (pages 200 and 208)')));
+ (D.tabs?D.tabs[0]:[]).forEach((l,i)=>{const [,on,x0,y0,p]=D.tabs;add(x0+i*p-1,y0,76,30,l,()=>{if(i!=on)st.msg='The tab '+l+' is not in this copy.'},i==on)});
+ D.items.forEach((o,i)=>{const s=v[i]??o.s,l=name(o.l||'Empty');
+  if(o.t=='r')add(o.x,o.y,o.w,o.h,l+(o.g=='k'||o.g=='sl'?', '+name(o.d||''):''),()=>{D.items.forEach((q,j)=>{if(q.t=='r'&&q.g==o.g)v[j]=j==i?1:0});st.msg=o.d||l+'.'},!!s);
+  else if(o.t=='o')add(o.x,o.y,o.w,o.h,l,()=>{v[i]=s?0:1;st.msg=l+' is now '+(s?'off':'on')+'. '+(o.d||'')},!!s);
+  else if(o.t=='b')add(o.x,o.y,o.w,o.h,l,()=>{const d=o.d||'';if(d.startsWith('num:')){let n=st.num[st.id]??'900';const k=d.slice(4);n=k=='CE'?'':k=='back'?n.slice(0,-1):(n.length>2?'':n)+k;st.num[st.id]=n;st.msg='Register number: '+(n||'empty')+'.'}else st.msg=o.dim&&!d?l+' is gray in the picture: it cannot be used now.':d||l+'. The manual shows this button but does not explain it here.'});
+  else if(o.t=='u'&&o.d)add(o.x,o.y,o.w,o.h,o.d.split('.')[0],say(o.d))});
+ return H}
+/* Local E-MEM module, photos on pages 131 and 133 */
+const E={num:0,p:7,b:3,r:732,kf:{},want:'',lrn:0,ty:''};
+const OR='#e39a63',BL='#7b8fe6',GR='#85888b',LI='#cfc4dd';
+function lem(){const std=!E.num,R=std?[['LRN','7','8','9','BNK3'],['SEQ','4','5','6','BNK2'],['DIS','1','2','3','BNK1'],['BNK','.','\u00d8','','BNK\u00d8']]:[['LRN','7','8','9','CLR'],['SEQ','4','5','6','DEL'],['DIS','1','2','3',''],['','.','\u00d8','+/-','ENT']];
+ const L=[['EMEM','#f3c477','The normal mode: recall and change effect memories.'],['Deleg','#4f8fe0','Chooses which M/E this row of the panel controls.'],['Panel\nMem',LI,'Learn and recall panel memories.'],['Trans\nRate',LI,'Set the length of the transitions.'],['Page',LI,'p'],['Menu \u25be',LI,'Opens the E-MEM & Timeline menu on the menu panel.'],['Macro','#e8b445','The keys now recall macros instead of effects.'],['Auto\nRun',LI,'On: an effect runs as soon as you recall it.'],['',GR,'No function given in the manual.'],['Rev',OR,'Runs the effect backwards.'],['',GR,'No function given in the manual.'],['Rwd',OR,'Goes back to the start of the effect.'],['',GR,'No function given in the manual.'],['Run',OR,'Runs the effect that is recalled.']];
+ const kf=E.kf[E.r]||0,txt=`${E.p}${E.b} ${String(E.ty||String(E.r).padStart(3,'0')).padEnd(3)} KF\u00d8${kf||'\u00d8'}`;let h='';
+ const key=(l,c,a,f,on)=>`<button style="background:${c};${on?'filter:brightness(1.25)':''}" data-e="${f}" aria-label="${a}">${l}</button>`,W=i=>'<i></i>'+key(L[i][0],L[i][1],name(L[i][0])||'Blank button','m'+i)+key(L[i+1][0],L[i+1][1],name(L[i+1][0])||'Blank button','m'+(i+1));
+ const lab=q=>`<div class="d">${R[q].map(t=>`<span>${t}</span>`).join('')}</div>`;const col=(q,c)=>{const t=R[q][c];if(!t)return GR;if(std){if(c==4)return +t.slice(-1).replace('\u00d8',0)==E.b?'#e0d6ec':GR;return OR}return c==0?(t=='.'?BL:OR):c==4||t=='+/-'?GR:BL};
+ const keys=q=>R[q].map((t,c)=>key('',col(q,c),t||'Blank button','k'+q+c,std?t.replace('\u00d8',0)==String(E.r%10)&&c&&c<4:0)).join('');
+ h+=`<div class="d top">${txt}</div>`+W(0)+lab(0)+'<i></i><i></i><i></i>'+keys(0)+W(2)+lab(1)+'<i></i><i></i><i></i>'+keys(1)+W(4)+lab(2)+W(6)+keys(2)+W(8)+lab(3)+W(10)+keys(3)+W(12);
+ $('#e').innerHTML=h;return {R,L}}
+function press(f){const {R,L}=lem();if(f[0]=='m'){const m=L[f.slice(1)];if(m[2]=='p'){if(E.num){st.msg='In the numeric mode you do not need Page: type the whole number, then ENT. (page 133)';return}E.want='page';st.msg='Now press 0 to 9 for the page (page 7 holds registers 700 to 799).'}else st.msg=m[2];return}
+ const t=(R[f[1]][f[2]]||'').replace('\u00d8','0'),pad=n=>String(n).padStart(3,'0');
+ const take=n=>{if(E.lrn){E.kf[n]=1;E.lrn=0;st.msg='The settings are learned in register '+pad(n)+'. KF now shows that the register is not empty.'}else st.msg='Register '+pad(n)+' is recalled.'+(E.kf[n]?'':' KF\u00d8\u00d8 means that it is empty: learn something in it first with LRN.');E.r=n;E.p=Math.floor(n/100);E.b=Math.floor(n/10)%10};
+ if(!t){st.msg='This button has no function here.';return}
+ if(t=='LRN'){E.lrn=!E.lrn;st.msg=E.lrn?(E.num?'Type the register number, then ENT.':'Now press the number of the register. You can still choose a page and a bank first.'):'Learning is stopped.';return}
+ if(t=='SEQ'){st.msg='Plays a chain of registers. To make one: LRN, SEQ, the registers in order, then LRN. (page 129)';return}if(t=='DIS'){st.msg='Effects dissolve. For its length press LRN, DIS, Trans Rate. (page 184)';return}
+ if(E.num){if(/^\d$/.test(t)){E.ty=(E.ty.length>2?'':E.ty)+t;st.msg='Typed: '+E.ty+'. Press ENT to '+(E.lrn?'learn':'recall')+'. Missing digits count as zeros in front.'}else if(t=='CLR'){E.ty='';st.msg='All digits are removed.'}else if(t=='DEL'){E.ty=E.ty.slice(0,-1);st.msg='The last digit is removed.'}else if(t=='ENT'){if(E.ty){const n=+E.ty;E.ty='';take(n)}else st.msg='Type a number first.'}else st.msg=t=='.'?'The dot separates seconds, frames and fields when you type a time.':'For adding to or taking from a value.';return}
+ if(t=='BNK'){E.want='bank';st.msg='Now press 0 to 9 for the bank (bank 3 holds registers 30 to 39 of this page).';return}
+ if(t.startsWith('BNK')){E.b=+t[3];E.want='';st.msg='Bank '+E.b+'. Pressing this button twice gives bank '+(E.b+4)+'.';const now=performance.now();if(E.last==t&&now-E.lt<500){E.b+=4;st.msg='Pressed twice: bank '+E.b+'.';E.last=''}else{E.last=t;E.lt=now}return}
+ if(t=='.'){st.msg='The dot separates seconds, frames and fields when you type a time.';return}
+ if(E.want){E[E.want=='page'?'p':'b']=+t;st.msg=(E.want=='page'?'Page ':'Bank ')+t+' is chosen. Press a number to '+(E.lrn?'learn in':'recall')+' a register.';E.want='';return}
+ take(E.p*100+E.b*10+ +t)}
+let HH=[];
+function draw(){const fi=document.activeElement?.dataset,sc=$('#w').scrollLeft,app=st.mode=='app';$('#w').hidden=!app;$('#e').hidden=app;
+ $('#top').innerHTML=[['app','Menu application'],['lem','Local E-MEM keys']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${st.mode==k}">${t}</button>`).join('');
+ if(app){const cw=$('#w').clientWidth,W=Math.max(620,Math.min(1100,cw)),H=W*.604,r=Math.min(2,devicePixelRatio||1);$('#z').style.width=W+'px';$('#z').style.height=H+'px';const c=$('canvas');c.width=W*r*(W<800?1.4:1);c.height=c.width*.604;KAY_CANVAS(c.getContext('2d'),c.width,c.height,st.id,{hist:st.hist,v:st.v[st.id],num:st.num[st.id]});
+  HH=hits();$('#b').innerHTML=HH.map((q,i)=>`<button data-i="${i}" ${q.on==null?'':`aria-pressed="${q.on}"`} style="left:${q.x/10}%;top:${q.y/6.04}%;width:${q.w/10}%;height:${q.h/6.04}%"></button>`).join('');[...$('#b').children].forEach((b,i)=>b.setAttribute('aria-label',HH[i].l));$('#w').scrollLeft=sc;
+  $('#more').innerHTML='<span>Screens in this copy:</span>'+S.order.map(k=>`<button data-g="${k}" aria-pressed="${st.id==k}">${S.list[k].n}</button>`).join('')}
+ else{lem();$('#more').innerHTML='<span>Way of typing a register:</span>'+[[0,'Page, bank, register'],[1,'Whole number']].map(([k,t])=>`<button data-n="${k}" aria-pressed="${E.num==k}">${t}</button>`).join('')}
+ $('#msg').textContent=st.msg;if(fi)for(const k of ['i','e','g','n','m'])if(fi[k]!=null){document.querySelector(`[data-${k}="${fi[k]}"]`)?.focus({preventScroll:true});break}
+ parent.postMessage({sim:{h:document.body.scrollHeight+4,state:app?st.id:'lem'}},'*')}
+const toLem=()=>{st.mode='lem';st.msg='A copy of the Local E-MEM keys from the photos on pages 131 and 133. Register 732 is recalled: page 7, bank 3, number 2.'};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.i!=null)HH[d.i].f();else if(d.g)open(d.g);else if(d.e)press(d.e);else if(d.n!=null){E.num=+d.n;E.ty='';E.want='';st.msg=E.num?'Numeric mode: type up to three digits, then ENT. It is switched on in User Setups, Panel Prefs, Panel User Interactions. (pages 130 to 134)':'Standard mode: Page, bank and register each have one digit. (page 131)'}else if(d.m=='lem')toLem();else if(d.m)open(st.id);else return;draw()});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;const t=g.go??g.act;if(t=='lem'){toLem();draw()}else if(t&&S.list[t]){open(t);draw()}});
+open('keyer');draw();addEventListener('load',draw);addEventListener('resize',draw);
+</script></body></html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control panel and iControl windows of the Kaleido-Modular-X</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1e20;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#w{overflow-x:auto}#z{position:relative;margin:0 auto;overflow:hidden}
+#s{position:absolute;left:0;top:0;width:600px;transform-origin:0 0;color:#000;font:11px/13px Arial,"Liberation Sans",sans-serif;overflow:hidden}
+#s>*{position:absolute;white-space:pre}#s button,#s input,#s select{font:11px Arial,"Liberation Sans",sans-serif;color:#000;margin:0}
+#s .win{background:#cbcbcb;border:1px solid #1d6f86;box-shadow:inset 0 0 0 1px #9fd4e4}#s .tt{background:linear-gradient(#e4eefa,#a9c5e6);font:12px/24px "Segoe UI",Arial;padding-left:24px}#s .tt:before{content:"";position:absolute;left:5px;top:8px;width:14px;height:8px;background:#0a9a1a;border:1px solid #333}#s .tt.p{padding-left:6px}#s .tt.p:before{display:none}
+#s .b{border:1px solid;border-color:#fff #555 #555 #fff;outline:1px solid #888;background:linear-gradient(#efefef,#c4c4c4);cursor:pointer;padding:0 3px;height:22px}#s .b.on{background:linear-gradient(#8d8d8d,#a5a5a5)}#s .b.l{text-align:left}#s .b.t{outline:0;height:15px;border-radius:3px 3px 0 0}#s .x{all:unset;box-sizing:border-box;position:absolute;height:15px;background:linear-gradient(#e59a86,#c0361c);color:#fff;border:1px solid #6d1c0e;border-radius:3px;font:700 11px/12px Arial;text-align:center;cursor:pointer}
+#s .f{height:24px;border:1px solid;border-color:#777 #eee #eee #777;background:#fff;padding:0 2px;border-radius:0}#s .g{height:24px;border:1px solid;border-color:#777 #eee #eee #777;padding:5px 2px;overflow:hidden}#s .box{border:1px solid #888;box-shadow:inset 1px 1px #fff,1px 1px #fff}#s .cap{background:#cbcbcb;padding:0 3px}#s .h{font-weight:700;font-size:12px;text-align:center}#s .bo{font-weight:700}
+#s .lg{border-radius:50%;background:#7d6a98;color:#fff;font:700 13px/20px Arial;letter-spacing:4px;text-align:center}#s .ic{border-radius:50%;background:radial-gradient(circle at 40% 30%,#8bee6b,#138a0c 70%);border:1px solid #063;font:9px/19px Arial;text-align:center}
+#s .ic.q{background:#dfe5e9;border-color:#8a959c;color:#5d6a72;font:700 18px/24px Arial}#s .pan{background:#26292c;border-radius:4px}#s .lcd{background:#58691f;color:#0f1707;font:600 30px/44px "DejaVu Sans Mono",Menlo,Consolas,monospace;padding:8px 10px;box-shadow:0 0 0 14px #101214;border-radius:2px}#s .pl{color:#d5d9da;font:600 13px/16px Arial}
+#s .k{all:unset;box-sizing:border-box;position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 45% 35%,#2b2e31,#050607 70%);box-shadow:0 0 0 5px #3d4246;cursor:pointer}#s .k:active{background:#000}
+#s :focus-visible{outline:3px solid #d02090;outline-offset:1px;z-index:3}
+#msg{min-height:3em;margin:10px 0 6px;max-width:760px}.m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin-top:6px}.m button{font:inherit;color:inherit;background:#33393c;border:1px solid #6b7478;border-radius:5px;padding:5px 10px;cursor:pointer}.m button[aria-pressed=true]{background:#eef1f0;color:#16181a}.m button:focus-visible{outline:2px solid #ffd34d;outline-offset:2px}
+</style></head><body><div id="w"><div id="z"><div id="s"></div></div></div><p id="msg" role="status"></p><div id="more"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;'}[c]));
+/* ---- control panel: the menu lists of pages 38 to 40. what = text under the panel; pick = list of values; ip = address to edit */
+const V=(n,what)=>({n,what}),IPT='The manual does not show how the panel edits the numbers, so the copy stops here. [+] and [–] change the value, SEL confirms it.',
+ IP=n=>({n,what:'Press SEL to edit.',sub:[V('EDIT','Press SEL to change the address.')]}),
+ PICK=(n,L,d,k,what)=>({n,what,pick:L,def:d,key:k});
+const HEAD=n=>({n,what:'The panel shows a list of resolutions here. * marks the current one. The manual does not picture the list. See "Output resolutions" in the guide for the formats.',sub:[V('{RESOLUTIONS}','A real card shows its list of resolutions here, with * at the current one.')]});
+const inputs=()=>Array.from({length:16},(_,i)=>V(`${i+1} {FORMAT}`,'A real card shows the format of input '+(i+1)+' here.'));
+const SFP={n:'SFP CONFIG',what:'The SFP ports are not yet supported.',sub:[1,2,3,4].map(i=>PICK('SFP OUT '+i,['ON','OFF'],0,'sfp'+i,'The SFP ports are not yet supported.'))};
+const UHD=()=>PICK('4K UHD PRESCALER',['ENABLE','DISABLE'],1,'uhd','For the IN-16-Q card. Press SEL to choose ENABLE or DISABLE.');
+const CFG=()=>({n:'CONFIG',what:'Press SEL to open it.',sub:[UHD(),SFP]});
+const MENU={
+O:[{n:'STATUS',what:'Press SEL to open it.',sub:[V('{CARD STATUS}','A real card shows its status here.')]},V('{CARD VERSION}','A real card shows its software version here.'),
+ {n:'RESOLUTION',what:'Press SEL to open it.',sub:[HEAD('HEAD1'),HEAD('HEAD2')]},V('{LINK STATE}','A real card shows the state of its network link here.'),
+ {n:'FANS',what:'Press SEL to open it.',sub:[V('{CPU FAN STATUS}','A real card shows the status of this fan here.'),V('{FPGA FAN STATUS}','A real card shows the status of this fan here.')]},
+ {n:'NETWORK SETTINGS',what:'Press SEL to open it.',sub:[IP('FRAME IP ADDRESS'),IP('NETMASK'),IP('DEFAULT GW'),PICK('LINK MODE',['Auto-negotiate','100Mbps half-duplex','100Mbps full-duplex'],0,'link','Press SEL to change it. Auto-negotiate is the start value.'),IP('OUTPUT A IP'),IP('OUTPUT B IP'),V('{POSITION}','A real card shows its position here. You cannot change it.'),V('{MAC ADDRESS}','A real card shows its hardware address here. You cannot change it.')]}],
+I:[{n:'STATUS',what:'Press SEL to open it.',sub:[{n:'CARD STATUS',what:'Press SEL to see it.',sub:[V('{CARD STATUS}','A real card shows its status here.')]},{n:'INPUT STATUS',what:'Press SEL to see the 16 inputs.',sub:inputs()}]},CFG(),V('{CARD VERSION}','A real card shows its software version here.')],
+P:[{n:'STATUS',what:'Press SEL to open it.',sub:[{n:'CARD STATUS',what:'Press SEL to see it.',sub:[V('{CARD STATUS}','A real card shows its status here. The manual also lists OFF.')]},{n:'INPUT STATUS',what:'Press SEL to see the 16 inputs.',sub:inputs()},{n:'REF STATUS',what:'Press SEL to see it.',sub:[V('{REF STATUS}','A real card shows EXTERNAL, URS, FREE RUN or FLEXBRIDGE here.')]}]},CFG(),V('{CARD VERSION}','A real card shows its software version here.')]};
+for(const k in MENU){const w=L=>L.forEach(x=>{if(x.n=='EDIT')x.edit=1;x.sub&&w(x.sub)});w(MENU[k])}
+const st={s:'panel',msg:'',v:{},c:{},m:'O',path:[0],ed:null,val:{},two:'',jl:['jini://10.8.4.133/'],js:-1};let h='',acts=[],HT=300,WD=600;
+const list=()=>{let L=MENU[st.m];for(const i of st.path.slice(0,-1))L=L[i].sub;return L},cur=()=>list()[st.path[st.path.length-1]];
+function key(k){const c=cur(),L=list(),e=st.path.length-1;st.two='';
+ if(st.ed!=null){const n=c.pick?.length||1;if(k=='+'||k=='-'){if(c.pick)st.ed=(st.ed+(k=='-'?1:n-1))%n}else if(k=='ESC')st.ed=null;else{const v=st.ed;st.val[c.key]=v;st.ed=null;if(c.key=='uhd'){st.two='uhd';st.m=v==0?'P':'I';st.path=[1,0]}}return}
+ if(k=='+'||k=='-')st.path[e]=(st.path[e]+(k=='-'?1:L.length-1))%L.length;else if(k=='ESC'){if(e)st.path.pop();else st.two='top'}
+ else if(c.pick)st.ed=st.val[c.key]??c.def;else if(c.edit)st.two='ip';else if(c.sub)st.path.push(0);else st.two='end'}
+const text=()=>{const c=cur();if(st.two=='uhd')return [c.pick[st.val.uhd],'A few seconds later, the second line of a real panel says that the card restarts in 20 seconds. The manual does not give the exact words.'];
+ if(st.ed!=null)return [c.pick[st.ed],'Change it with [+] or [–]. SEL confirms, ESC keeps the old value.'];
+ if(st.two=='ip')return [c.n,IPT];if(st.two=='end')return [c.n,'This is a value to read. '+c.what];if(st.two=='top')return [c.n,'This is the main menu. ESC does not close it: press SELECT on the card again.'];return [c.n,(c.pick&&st.val[c.key]!=null?'Now set to '+c.pick[st.val[c.key]]+'. ':'')+c.what]};
+const pos=(x,y,w,q)=>`left:${x}px;top:${y}px;`+(w!=null?`width:${w}px;`:'')+(q!=null?`height:${q}px;`:''),
+ T=(x,y,t,c='',w,q)=>h+=`<div class="${c}" style="${pos(x,y,w,q)}">${esc(t)}</div>`,
+ B=(x,y,w,t,f,o={})=>{acts.push(f);h+=`<button data-i="${acts.length-1}" class="${o.c||'b'}" style="${pos(x,y,w,o.h)}" ${o.a?`aria-label="${o.a}"`:''}>${esc(t)}</button>`},
+ F=(k,x,y,w,d,a,q=20)=>h+=`<input data-v="${k}" class="f" style="${pos(x,y,w,q)}" value="${esc(st.v[k]??d)}" aria-label="${a}" autocomplete="off">`,
+ S=(k,x,y,w,d,L,a)=>h+=`<select data-v="${k}" style="${pos(x,y,w,22)}" aria-label="${a}">${L.map(t=>`<option ${t==(st.v[k]??d)?'selected':''}>${esc(t)}</option>`).join('')}</select>`,
+ C=(k,x,y,a)=>h+=`<input type="checkbox" data-c="${k}" style="${pos(x,y,13,13)}" ${st.c[k]?'checked':''} aria-label="${a}">`,
+ say=m=>()=>{st.msg=m};
+const PATHS={out:['O',[0]],o1:['O',[1]],o2:['O',[2]],o3:['O',[3]],o4:['O',[4]],...Object.fromEntries([0,1,2,3,4,5,6,7].map(i=>['o5'+i,['O',[5,i]]])),in:['I',[0,0]],i1:['I',[0,1]],uhd:['I',[1,0]],sfp:['I',[1,1]],iv:['I',[2]],pref:['P',[0,2]]};
+const go=(s,m='')=>()=>{st.msg=m;if(PATHS[s]){st.s='panel';st.m=PATHS[s][0];st.path=[...PATHS[s][1]];st.ed=null;st.two=''}else st.s=s;st.c.add=0};
+/* ---- the panel, page 38 */
+function panel(){WD=600;HT=306;T(8,66,'','pan',584,230);T(308,8,'','pan',284,70);const X=p=>8+(p-367)*1.03,Y=p=>8+(p-245)*1.03;
+ T(X(451)-4,Y(364)-4,'','lcd',310,96);const [a]=text();h=h.replace(/<\/div>$/,esc(a.slice(0,16))+'</div>');
+ T(X(735),Y(285)-8,'CONTROLLER','pl');T(X(885),Y(347)-9,'+','pl');T(X(885),Y(463)-9,'–','pl');T(X(800),Y(373)-8,'ESC','pl');T(X(898),Y(373)-8,'SEL','pl');
+ [['CONTROLLER',857,287],['+',857,347],['ESC',834,405],['SEL',893,405],['-',857,463]].forEach(([k,x,y])=>B(X(x)-17,Y(y)-17,34,'',()=>{st.msg='';k=='CONTROLLER'?st.msg='This button selects the controller card. The manual does not describe its menu.':key(k)},{c:'k',a:k=='-'?'Minus':k=='+'?'Plus':k}));if(!st.msg)st.msg=text()[1]+(a.length>16?' The full text is "'+a+'". The display has 16 characters per line.':'')}
+/* ---- iControl windows, pages 41 to 46 */
+const NOX='Closes the window.',frame=(x,y,w,q,t,p)=>{T(x,y,'','win',w,q);T(x+1,y+1,t,'tt '+(p?'p':''),w-2,24)};
+const base=(t,on,hh)=>{WD=546;HT=hh;frame(0,0,546,hh,t);B(508,6,30,'✕',say(NOX),{c:'x',a:'Close'});T(4,26,'','box',12,hh-32);T(124,26,'','box',4,hh-32);T(130,28,'','box',402,42);T(426,28,'Miranda','lg',104,20);T(133,32,'CTRL','ic',22,22);T(134,54,'REM');
+ if(!st.c.nav){B(18,210,105,'Output Settings',go('isettings'),{c:'b l '+(on==1?'on':''),h:26});B(18,237,105,'Network Settings',go('inet'),{c:'b l '+(on==2?'on':''),h:26});B(18,hh-39,105,'Info',go('info'),{c:'b l '+(on==3?'on':''),h:24})}
+ B(4,hh/2-14,12,st.c.nav?'◂':'▸',()=>{st.c.nav=!st.c.nav;st.msg=st.c.nav?'The buttons are hidden. Click here again to show them.':''},{h:28,a:'Hide or show the navigation area'})};
+const RL=['1920x1080 @60Hz (HDTV)'];
+const row=(y,t,k,v,ed,x0=133,x1=291,w=193)=>{T(x0,y+4,t,'bo');ed?F(k,x1,y,w,v,t.replace(':','')):T(x1,y,v,'g',w,20);if(!ed)h=h.replace(/class="g" style="([^"]*)">([^<]*)<\/div>$/,'class="g" style="$1padding-top:3px">$2</div>')};
+const info=(x,y,D,x1,w)=>D.forEach(([t,k,v,e],i)=>row(y+i*23,t,k,v,e,x,x1,w));
+const dlg=(x,y,w,q,t)=>frame(x,y,w,q,t,1);
+const SC={panel,
+isettings(){base('KMX-OUT [ SLOT : 17]',1,440);T(130,89,'Output Settings','h',400);[1,2].forEach((n,i)=>{const y=137+i*124;T(172,y,'','box',316,90);T(176,y-6,'Output '+n,'cap');C('d'+n,185,y+15,'Output '+n+': Use Detected Monitor Resolution');T(201,y+15,'Use Detected Monitor Resolution');T(177,y+41,'Detected Resolution');T(280,y+35,'1920x1200@60Hz - Based on EDID','g',205);T(177,y+67,'Output Resolution');S('r'+n,280,y+62,202,RL[0],RL,'Output '+n+': Output Resolution')});
+ if(!st.msg)st.msg=st.c.d1||st.c.d2?'This output now follows the display. If the display does not send its data, the output uses Output Resolution.':'Check the box to follow the display. The manual pictures one resolution in the list only.'},
+inet(){base('KMX-3901-OUT [ SLOT : 2]',2,566);T(130,89,'Network Settings','h',400);T(205,162,'','box',250,188);T(209,156,'IP Config','cap');[['Frame IP Address','10.5.3.135'],['Mask','255.255.255.0'],['Gateway','10.5.3.1'],['Output A IP Address','10.5.3.136'],['Output B IP Address','10.5.3.137']].forEach(([t,v],i)=>{T(208,176+i*25.5,t);F('n'+i,320,170+i*25.5,130,v,t,24)});T(208,303,'Link Mode');S('lm',320,298,130,'Auto-negotiate',['Auto-negotiate','100Mbps half-duplex','100Mbps full-duplex'],'Link Mode');T(208,329,'Position');T(320,323,'Output A','g',130);
+ B(204,378,125,'Cancel',()=>{for(const k of ['n0','n1','n2','n3','n4','lm'])delete st.v[k];st.msg='The old values are back.'});B(332,378,125,'Apply',say('The card now uses these values. They work for the network port of the output card, not for the ports of the controller.'))},
+info(){base('KMX-OUT [ SLOT : 17]',3,566);T(130,89,'Info','h',400);info(133,170,[['Label:','l','KMX-OUT',1],['Short label:','sl','KMX-OUT',1],['Source ID:','si','',1],['Device type:','','KMX-3901-OUT'],['Comments:','co','-SDI OUT modular multiviewer output module',1],['Manufacturer:','','Miranda Technologies Inc.'],['Vendor:','','Miranda Technologies Inc.'],['Service version:','','1.00']],300,230);B(300,356,230,'Details...',go('details'));B(133,383,160,'Advanced...',go('adv'));if(!st.msg)st.msg='You can type in the white boxes. The manual also names a Remote system administration button, but its picture of this window does not show it.'},
+details(){WD=420;HT=170;dlg(0,0,418,166,'Details');B(376,6,30,'✕',go('info'),{c:'x',a:'Close'});T(12,34,'i','ic q',26,26);[['Manufacturing process','0971-0100-100'],['Firmware version','7.00 build 5203'],['Service version','1.00'],['Panel version','1.00']].forEach(([a,b],i)=>{T(60,38+i*22,a,'bo');T(205,38+i*22,b,'bo')});B(190,132,36,'OK',go('info'))},
+adv(){WD=290;HT=130;dlg(0,0,286,126,'Advanced');B(248,6,30,'✕',go('info'),{c:'x',a:'Close'});T(12,34,'i','ic q',26,26);T(56,34,'Long ID:','bo');T(56,48,'SOLO_DCE2-93_Densite_SLOT_17_143','g',216);B(124,88,36,'OK',go('info'));if(!st.msg)st.msg='The Long ID is the address of this card in the iControl network.'},
+jini(){WD=420;HT=236;frame(0,0,262,222,'Joining Locators : KMX-OUT');B(224,6,28,'✕',go('info'),{c:'x',a:'Close'});T(6,30,'','f',248,150);st.jl.forEach((t,i)=>B(8,32+i*20,244,t,()=>{st.js=i;st.msg='Selected. Click Remove to take it off the list.'},{c:'b l '+(st.js==i?'on':''),h:18}));B(64,190,52,'Add',()=>{st.c.add=1;st.msg='Type the address of the server, like this: jini://<ip_address>'});B(120,190,74,'Remove',()=>{if(st.js<0)st.msg='First click a service in the list.';else{st.jl.splice(st.js,1);st.js=-1;st.msg='The service is off the list.'}});
+ if(st.c.add){dlg(110,70,296,122,'Input');B(368,76,30,'✕',()=>{st.c.add=0},{c:'x',a:'Close Input'});T(122,106,'?','ic q',26,26);T(166,106,"Enter a new locator's URL",'bo');F('url',166,122,224,'jini://10.5.5.245/','New locator',20);B(188,154,56,'OK',()=>{const u=st.v.url||'jini://10.5.5.245/';if(st.jl.length<7&&!st.jl.includes(u))st.jl.push(u);st.c.add=0;st.msg='The card is now registered on this lookup service.'});B(252,154,56,'Cancel',()=>{st.c.add=0})}if(!st.msg)st.msg='The lookup services on which this card is registered.'},
+icard(){inp(1);T(4,206,'No controls available on this card.','bo');if(!st.msg)st.msg='For input cards, iControl only gives information.'},
+iinfo(){inp(2);info(6,110,[['Label:','il','KMX-IN-16-D',1],['Short label:','isl','KMX-I16D',1],['Source ID:','isi','',1],['Device type:','','KMX-3901-IN-16-D'],['Comments:','ico','16 IN modular multiviewer inp',1],['Manufacturer:','','Miranda Technologies Inc.'],['Vendor:','','Miranda Technologies Inc.'],['Service version:','','1.00']],116,150);B(116,296,150,'Details...',say('The manual pictures the Details window of an output card only.'));B(6,322,108,'Advanced...',say('The manual pictures the Advanced window of an output card only.'));if(!st.msg)st.msg='You can type in the white boxes. The end of the comment falls outside the box in the manual.'}
+};
+function inp(n){WD=276;HT=412;frame(0,0,274,408,'KMX-IN-16-D [ SLOT : 2]');B(236,6,30,'✕',say(NOX),{c:'x',a:'Close'});B(6,30,42,'Card',go('icard'),{c:'b t '+(n==2?'on':''),h:17});B(50,30,40,'Info',go('iinfo'),{c:'b t '+(n==1?'on':''),h:17});T(4,47,'','box',266,355)}
+const MORE=[['Control panel, after SELECT on:',[['out','Output card'],['in','Input card'],['pref','4K UHD prescaler']]],['iControl:',[['isettings','Output Settings'],['inet','Network Settings'],['info','Info'],['jini','Joining Locators'],['iinfo','Input card']]]];
+function draw(){const f=document.activeElement?.dataset?.i,sc=$('#w').scrollLeft;h='';acts=[];SC[st.s]();$('#s').innerHTML=h;const S0=$('#s').style;S0.height=HT+'px';S0.width=WD+'px';$('#msg').textContent=st.msg;
+ const on=k=>st.s=='panel'?PATHS[k]?.[0]==st.m:k==st.s;$('#more').innerHTML=MORE.map(([t,L])=>`<div class="m"><span>${t}</span>`+L.map(([k,n])=>`<button data-g="${k}" aria-pressed="${on(k)}">${n}</button>`).join('')+'</div>').join('');
+ const W=$('#w').clientWidth,z=Math.max(st.s=='panel'?.5:.66,Math.min(1.35,W/WD));S0.transform=`scale(${z})`;$('#z').style.width=WD*z+'px';$('#z').style.height=HT*z+'px';$('#w').scrollLeft=sc;if(f!=null)document.querySelector(`[data-i="${f}"]`)?.focus({preventScroll:true});
+ parent.postMessage({sim:{h:document.body.scrollHeight+4,state:{lcd:st.s=='panel'?[text()[0],'']:['','']}}},'*')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.i!=null){const m=st.msg;acts[d.i]();if(st.msg==m&&st.s!='panel')st.msg=''}else if(d.g)go(d.g)();else return;draw()});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.v)st.v[d.v]=t.value;else if(d.c){st.c[d.c]=t.checked;st.msg='';draw()}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;const t=g.go??g.act;if(t&&(PATHS[t]||SC[t])){go(t)();draw()}});
+draw();addEventListener('load',draw);addEventListener('resize',draw);
+</script></body></html>

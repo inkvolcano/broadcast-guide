@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SXU-1 working screens</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px;z-index:3}
+#w{max-width:600px;margin:0 auto;display:grid;gap:12px}
+/* the unit: key panel with display on the left, knob on the right (manual p. 10) */
+#u{display:grid;grid-template-columns:minmax(0,300px) 84px;justify-content:center;gap:18px;background:#16181a;border:1px solid #3c4144;border-radius:10px;padding:14px;color:#fff}
+.pn{background:#0a0b0c;border:1px solid #2c3033;border-radius:8px;padding:8px 0;display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-items:center;row-gap:6px;position:relative}
+.nv{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#fff 0 6px,#101112 7px 19px,#fff 20px 22px,transparent 23px)}.nv:active{filter:brightness(.7)}
+.rc{width:56px;height:56px;border-radius:50%;background:#b11a24;font:600 15px/1 "Barlow Semi Condensed",Barlow,sans-serif}.pw{width:50px;height:50px;border-radius:50%;background:#1d1f21;display:grid;place-items:center}.pw svg{width:24px}
+#led{position:absolute;left:50%;top:32px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+#sc{margin:6px 0;border:5px solid #000;border-radius:5px;background:#000}#sc canvas{display:block;width:100%;touch-action:none}
+.nm{grid-column:1/-1;font:500 30px/1.1 Barlow,sans-serif}
+.sd{display:grid;gap:8px;align-content:center;justify-items:center;font:600 13px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;text-align:center}.sd button{width:72px;height:64px;background:#e4e5e0;color:#111;border-radius:8px;font-size:16px;line-height:1.2}
+#ps{width:12px;height:110px;border:1px solid #6a7276;border-radius:6px;position:relative}#ps i{position:absolute;left:-4px;right:-4px;height:4px;background:#7fdedb;border-radius:2px}#ps b{position:absolute;left:1px;right:1px;background:#4b6a69}
+.xb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.xb span{font-weight:600;flex-basis:100%}.xb button{border:2px solid var(--ink);border-radius:5px;min-height:44px;padding:0 12px;font-weight:600}.xb [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#say{border-top:3px solid var(--ok);background:var(--soft);padding:12px 14px;border-radius:0 0 6px 6px}#say h3{margin:0 0 4px;font:600 21px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}#say p{margin:0 0 6px}#say a{color:var(--ok);font-weight:600}#say .n{color:var(--mut);font-size:15px;margin:0}
+@media(max-width:420px){#u{gap:10px;padding:9px;grid-template-columns:1fr 66px}.sd button{width:62px}}
+</style></head><body><div id="w"><div id="u"><div>
+<div class="pn"><button class="rc" data-a="rec">REC</button><i id="led" role="img"></i><button class="pw" data-a="power" aria-label="Power button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8M7 6.4a7.4 7.4 0 1 0 10 0"/></svg></button><button class="nv" data-a="k0"></button><button class="nv" data-a="k1"></button></div>
+<div id="sc"><canvas width="660" height="400" role="img"></canvas></div>
+<div class="pn"><button class="nv" data-a="k2"></button><button class="nv" data-a="k3"></button><span class="nm">SXU-1</span></div></div>
+<div class="sd"><span>CONTROL KNOB</span><button data-a="f:1" aria-label="Turn the control knob one way">▲<br>turn</button><div id="ps" role="img"><b></b><i></i></div><button data-a="f:-1" aria-label="Turn the control knob the other way">▼<br>turn</button><span>Bar: lens position, not on the unit</span></div></div>
+<div class="xb" id="xl"></div><div class="xb" id="xc"></div><div id="say" aria-live="polite"></div></div>
+<script src="lcd.js"></script><script src="menus.js"></script><script>
+{
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const url='https://www.arri.com/resource/blob/42848/486c18c74de380bace4c673a53ceb6c3/sxu-1-sup-1-0-user-manual-data.pdf#page=',pg=a=>[].concat(a).map(n=>`<a href="${url+n}" target="_blank" rel="noopener">page ${n}</a>`).join(', ');
+const all=SXUMENU.tabs.flatMap(t=>t.items),by=Object.fromEntries(all.map(x=>[x.go,x])),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* values as on ARRI's pictures */
+const V={ch:5,last:5,axis:0,tor:[2,2,0],dir:[1,0,0],mode:'AUTO',bl:7,link:'bars',cam:'ready'};
+const AX=['Focus','Iris','Zoom','off'],ML=[['Radio Channel','radio'],['Lens Axis','axis'],['Motor Torque','torque'],['Motor Direction','dir'],['Backlight','light'],['Firmware','fw'],['System Info','info']];
+let S='home',r=0,top=0,on=1,init=0,cal=0,pop='',bk=1,note='',foc=null,P=50,K=50,lim=null,kl=null,tm=[],upd=0;
+const later=(f,t)=>tm.push(setTimeout(f,t)),stop=()=>{tm.forEach(clearTimeout);tm=[];pop=''};
+const rows=(L)=>{top=cl(top,Math.max(0,r-2),r);return {lines:L.slice(top,top+3),sel:r-top}},ud=(n)=>[r>0?'UP':'',r<n-1?'DOWN':''];
+const ST={ready:['Ready to roll','green'],pre:['Pre-recording','flashes red'],rec:['Recording','red'],err:['Error','flashes green and red'],none:['Disconnected','off']};
+/* what the display shows now */
+function lcd(){if(!on)return {off:1,k:[]};let o;
+ if(S=='home'){const b=(x,w)=>x&&x.b==null&&!bk?'':w;o={k:[cal?(bk?'CALIBRATING':''):'CAL','MENU',b(lim,'LIMIT'),b(kl,'K-LIM')],ch:V.ch<0?V.last+'':V.ch+'',ax:V.axis<3?AX[V.axis].toUpperCase():'',sig:init?(bk?'init':''):V.ch<0||V.link=='wire'?'':V.link,lim:lim?.b!=null,klim:kl?.b!=null}}
+ else if(S=='menu'){const [u,d]=ud(7);o={k:[u,'HOME',d,'ENTER'],...rows(ML.map(m=>m[0]))}}
+ else if(S=='radio'){const n=r-1;o=n<0?{k:['','HOME','ON',V.ch==-1?'':'SET'],val:'OFF'}:{k:['UP','HOME',n<7?'DOWN':'',n==V.ch?'':'SET'],val:n+''}}
+ else if(S=='axis'){const [u,d]=ud(4);o={k:[u,'HOME',d,r==V.axis?'':'SET'],...rows(AX)}}
+ else if(S=='torque'||S=='dir'){const [u,d]=ud(3);top=0;o={k:[u,'HOME',d,'CHANGE'],lines:AX.slice(0,3).map((a,i)=>[a+':',S=='dir'?['Left','Right'][V.dir[i]]:V.tor[i]||'n/a']),sel:r}}
+ else if(S=='light')o={k:['UP','HOME',V.bl?'DOWN':'','MODE'],top:V.mode,val:V.bl+(V.mode=='AUTO'?' max':'')};
+ else if(S=='fw')o={k:['HOME','BACK','UPDATE','UPDATE'],lines:['AppName: SXU-1','Version: 01.00.00','Date: Dec 19 2013']};
+ else o={k:['HOME','BACK','',''],lines:['Version: xx.yy.zz','Date: Oct dd yyyy','MAC: xx yy zz']};
+ o.pop=pop;return o}
+function paint(){const o=lcd(),c=$('#sc canvas'),g=c.getContext('2d');SXLCD.draw(g,660,400,o);
+ for(let i=0;i<4;i++)$(`[data-a=k${i}]`).setAttribute('aria-label',(i<2?'Upper ':'Lower ')+(i%2?'right':'left')+' key: '+(o.k[i]||'no function'));
+ c.setAttribute('aria-label',o.off?'Display off':[...o.k,...(o.lines||[]).flat(),o.top,o.val,o.ax,o.sig,o.pop].filter(Boolean).join(', '));
+ const L=!on||V.cam=='none'&&!upd?'#333':upd||V.cam=='err'?(bk?'#ff2a2a':'#1fd14b'):V.cam=='rec'?'#ff2a2a':V.cam=='pre'?(bk?'#ff2a2a':'#333'):'#1fd14b';$('#led').style.background=L;$('#led').setAttribute('aria-label','Status light');
+ return o}
+function ui(){const o=paint(),q=(id,n,L,cur)=>$(id).innerHTML=`<span>${n}</span>`+L.map(([v,t])=>`<button data-a="${v}" aria-pressed="${v==cur}">${t}</button>`).join('');
+ const f=document.activeElement?.dataset?.a;
+ q('#xl','Try a connection',[['l:bars','Radio link'],['l:rdy','No link yet'],['l:wire','LCS cable']],'l:'+V.link);q('#xc','Try a camera status',Object.entries(ST).map(([k,[n]])=>['c:'+k,n]),'c:'+V.cam);if(f&&/^[lc]:/.test(f))$(`[data-a="${f}"]`)?.focus({preventScroll:true});
+ $('#ps i').style.top=`calc(${100-P}% - 2px)`;const b=$('#ps b');if(lim?.b!=null){b.style.top=100-Math.max(lim.a,lim.b)+'%';b.style.height=Math.abs(lim.a-lim.b)+'%'}else b.style.height=0;
+ const x=foc||by[{home:'chn',menu:'radio'}[S]||S];$('#say').innerHTML=(note?`<p><b>${esc(note)}</b></p>`:'')+(S=='menu'&&!foc?`<h3>MENU</h3><p>Go through the list with UP and DOWN and open a line with ENTER. HOME takes you back.</p><p class="n">Manual ${pg(18)}</p>`:`<h3>${esc(x.n)}</h3><p>${esc(x.what)}</p>${x.opts?`<p>Choices: ${esc(x.opts)}.</p>`:''}${x.warn?`<p><b>Watch out:</b> ${esc(x.warn)}</p>`:''}<p class="n">${x.at=='HOME'||x.at=='Power button'?'On: ':'Under: '}${esc(x.at)}. Manual ${pg(x.p)}</p>`);
+ tell(o)}
+const tell=o=>parent.postMessage({sim:{h:document.body.scrollHeight+4,state:{lcd:o||lcd(),rec:V.cam=='rec'}}},'*');
+const home=()=>{S='home';r=top=0},open=s=>{S=s;top=0;r=s=='radio'?V.ch+1:s=='axis'?V.axis:s=='torque'||s=='dir'?1:0};
+function calib(){cal=1;note='The motor turns the lens ring from one end to the other.';ui();later(()=>{cal=0;note='CAL is back: calibration is done.';ui()},3000)}
+function boot(){stop();on=1;home();init=1;cal=0;upd=0;foc=by.on;note='The unit starts. Wait for the calibration.';ui();later(()=>{init=0;calib()},1800)}
+function off(){stop();on=0;init=cal=0;lim=kl=null;note='The unit is off. Press the power button to switch it on.';ui()}
+/* CAL and power need a three second hold: count down while the key is held */
+function hold(txt,done){stop();let n=3;const t=()=>{if(!n){pop='';return done()}pop=txt+n--;ui();later(t,1000)};t()}
+const setL=(x,p,w)=>{if(!x){note=`${w} blinks. Turn the knob to the second place and press ${w} again.`;return {a:p}}if(x.b==null){if(Math.abs(x.a-p)<4){note='Turn the knob first, then press '+w+' again.';return x}note='The limits are set.';return {a:x.a,b:p}}note='The limits are gone.';return null};
+function act(a,quick){const [c,v]=a.split(':');
+ if(c=='l'){V.link=v;note=v=='wire'?'A cable on the LCS socket switches the radio off. The camera now powers the unit.':v=='rdy'?'rdy: the unit is ready but has no link to a camera.':'The bars show the strength of the radio link.';foc=by.conn;if(on)home();return ui()}
+ if(c=='c'){V.cam=v;note=`${ST[v][0]}: the light is ${ST[v][1]}.`.replace('is flashes','flashes');foc=null;return ui()}
+ if(c=='power'){if(!on)return boot();if(quick)return off();foc=by.offp;note='Keep it pressed.';return hold('Power off in: ',off)}
+ if(!on){note='The unit is off. Press the power button first.';return ui()}
+ if(upd||init){note=upd?'Never press a button while an update runs.':'The unit is still starting.';return ui()}
+ if(c=='rec'){V.cam=V.cam=='rec'?'ready':'rec';note=V.cam=='rec'?'The camera records. The light is red.':'The camera stopped. The light is green.';foc=null;return ui()}
+ if(c=='f'){foc=S=='home'?foc:null;if(V.axis==3){note='The lens axis is off: the lens stays where it is.';return ui()}const R=lim?.b!=null?Math.abs(lim.a-lim.b):100,Q=kl?.b!=null?Math.abs(kl.a-kl.b):100,p0=P;P=cl(P+v*8*R/Q,lim?.b!=null?Math.min(lim.a,lim.b):0,lim?.b!=null?Math.max(lim.a,lim.b):100);note=P==p0?(R<100||Q<100?'This is a limit.':'This is the end of the lens ring.'):`The ${AX[V.axis].toLowerCase()} motor turns.`;return ui()}
+ const i=+a[1],w=lcd().k[i];note='';foc=null;if(!w){note='No word on the display: this key does nothing now.';return ui()}
+ if(S=='home'){if(i==1){stop();cal=0;open('menu');return ui()}
+  if(i==0){if(cal)return ui();foc=by.cal;if(quick)return calib();note='Keep it pressed.';return hold('Calibrate in: ',calib)}
+  if(i==2){foc=by.limit;lim=setL(lim,P,'LIMIT')}else{foc=by.klim;kl=setL(kl,P,'K-LIM')}return ui()}
+ if(w=='HOME'){home();return ui()}if(w=='BACK'){const p=ML.findIndex(m=>m[1]==S);S='menu';r=p;top=Math.max(0,p-1);top=Math.min(top,4);return ui()}
+ if(w=='UP'||w=='DOWN'||w=='ON'){if(S=='light'){if(w=='UP'&&V.bl==7)note='The manual does not say if there is a level above 7.';V.bl=cl(V.bl+(w=='UP'?1:-1),0,7)}else r+=w=='UP'?-1:w=='ON'?V.last+1:1;return ui()}
+ if(w=='ENTER')open(ML[r][1]);
+ else if(w=='SET'){if(S=='radio'){V.ch=r-1;if(V.ch>=0)V.last=V.ch;note=V.ch<0?'The radio is off.':'Channel '+V.ch+' is set. The camera must use the same channel.'}else{V.axis=r;note=r==3?'All lens axes are off.':'The knob now controls '+AX[r].toLowerCase()+'. The other axes are off.'}}
+ else if(w=='CHANGE'){if(S=='dir')V.dir[r]^=1;else if(V.tor[r])V.tor[r]=V.tor[r]%4+1;else note='n/a: no motor is connected for this axis.'}
+ else if(w=='MODE')V.mode=V.mode=='AUTO'?'FIX':'AUTO';
+ else if(w=='UPDATE'){upd=1;foc=by.fw;note='On the unit you press both UPDATE keys at the same time. The light flashes red and green while the update runs.';later(boot,4000)}
+ ui()}
+function go(g){const q=by[g];if(!q)return;stop();on=1;init=cal=upd=0;note='';home();if(ML.some(m=>m[1]==g))open(g);if(g=='on'){off();note='Press the power button.'}if(g=='conn')V.link='bars';if(g=='offp')note='Hold the power button for three seconds.';if(g=='cal')note='Hold the upper left key for three seconds.';foc=q;ui()}
+/* press and release, by pointer or keyboard */
+let held=null;const HO=a=>on&&(a=='power'||a=='k0'&&S=='home'),dn=a=>{held=HO(a)?a:null;act(a)},upk=()=>{if(!held)return;held=null;if(pop){const w=pop.startsWith('Cal')?'The calibration is stopped.':'The unit stays on.';stop();note='You let go too early. '+w;ui()}};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(b&&e.button==0&&HO(b.dataset.a)){b.dataset.h=1;dn(b.dataset.a)}});for(const t of ['pointerup','pointercancel'])addEventListener(t,upk);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.h){delete b.dataset.h;return}act(b.dataset.a)});
+document.addEventListener('keydown',e=>{const a=e.target.dataset?.a;if(a&&/^( |Enter)$/.test(e.key)&&(HO(a)||held)){e.preventDefault();if(!e.repeat&&!held)dn(a)}});addEventListener('keyup',e=>{if(held){e.preventDefault();upk()}});addEventListener('blur',upk);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-a]'))e.preventDefault()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.go)go(g.go);else if(g.act)act(g.act,1)});
+setInterval(()=>{bk^=1;if(init||cal||upd||S=='home'&&(lim&&lim.b==null||kl&&kl.b==null)||/pre|err/.test(V.cam))paint()},450);
+document.fonts?.load('20px "Barlow Semi Condensed"').then(()=>ui(),()=>{});
+new ResizeObserver(()=>tell()).observe(document.body);window.__m={act,go,V,all,lcd,get S(){return S},stop};ui();
+}
+</script></body></html>

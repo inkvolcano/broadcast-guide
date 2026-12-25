@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AU-EVA1 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2;padding-bottom:10px}
+#lcd{position:relative;height:362px;background:#000;color:#e9eae8;font:400 18px/1.2 "Open Sans Condensed","Segoe UI",Arial,sans-serif;overflow:hidden}
+#lcd button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+#bar{height:28px;padding:5px 10px 0;background:#434343;color:#d6d7d5;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side{position:absolute;left:0;top:28px;bottom:0;width:66px}#lcd .sq{position:absolute;left:9px;width:48px;height:44px;border:1px solid #8b8c8a;border-radius:3px;display:grid;place-items:center;background:#0009;text-align:center;font-size:15px}
+#lcd .sq:disabled{color:#777;border-color:#444;cursor:default}.sq svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+#li{position:absolute;left:66px;right:0;top:28px}.r{display:flex!important;align-items:center;width:100%;height:41.7px;padding:0 10px!important;gap:10px;border-bottom:1px solid #6f706e!important;white-space:nowrap}
+.r b{font-weight:400;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.r i{font-style:normal;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;max-width:55%}#lcd .r.a{background:#e8c228;color:#141414}#lcd .r.g{color:#8f908e}
+#pop{position:absolute;right:12px;min-width:128px;max-width:72%;background:#111;border:1px solid #9a9b99;border-radius:4px;overflow:hidden}
+#pop button{display:flex;align-items:center;width:100%;height:36px;padding:0 14px 0 4px;white-space:nowrap}#pop s{text-decoration:none;width:26px;flex:none;text-align:center}#lcd #pop .a{background:#e8c228;color:#141414}
+#pic{position:absolute;inset:0;background:linear-gradient(160deg,#3c4a50,#6c7467 60%,#8a7f63)}#path{position:absolute;left:0;right:0;top:0;padding:3px 10px;font-size:12px;background:#000a}
+#num{position:absolute;left:9px;top:158px;height:44px;min-width:190px;padding:10px 16px;background:#23264e;border:1px solid #5c6090;border-radius:3px;text-align:center}
+#off{margin:0;padding:150px 20px 0;text-align:center;position:relative;color:#fff;text-shadow:0 1px 3px #000}
+.h{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#434343;padding:0 3px}.h>*{min-width:0}#lcd .h button{background:#ececea;color:#111;height:44px;text-align:center;overflow:hidden;white-space:nowrap}
+#lcd .h.t button{border-radius:9px 9px 0 0;margin-top:3px}#lcd .h.b button{border-radius:0 0 9px 9px;margin-bottom:3px}#lcd .h button.y{background:#f8d20c}.h span{height:28px;padding-top:4px;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden}
+#lcd .h.big button{height:72px;font-size:clamp(20px,5vw,34px)}.h.big small{font-size:.55em;font-weight:600}.h.big em{font:400 15px/1.5 "Segoe UI",Arial,sans-serif;display:inline-block;text-align:left}.h.big em u{text-decoration:none;background:#434343;color:#fff;padding:0 4px}
+#mid{height:156px;position:relative;font-size:15px}.h.n button{background:#666!important;color:#e9eae8!important;height:52px!important}#lcd .h.n button.y{background:#f8cb05!important;color:#111!important}
+#mid p{position:absolute;margin:0;white-space:nowrap}#txt{padding:10px;font-size:15px;line-height:1.75;height:252px;overflow:hidden}#txt b{font-weight:400;display:inline-block;width:146px;white-space:nowrap}
+.mt{display:inline-flex;gap:2px;vertical-align:middle}.mt i{width:5px;height:12px;background:#3a3a3a}.mt i.o{background:#e9eae8}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;padding:0 10px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#33373a;color:#eef2f2;cursor:pointer}
+.k button:hover{background:#3f4447}button:focus-visible,#lcd:focus-visible{outline:3px solid #6fc7cb;outline-offset:-3px}#say{margin:0;min-height:4.2em;padding:0 12px}
+@media(max-width:560px){#lcd{font-size:15px}#mid{font-size:12px}.r{padding:0 7px!important}#bar{font-size:12px}#txt{font-size:12.5px}#txt b{width:116px}.mt{gap:1px}.mt i{width:2.5px}.h.n button{font-size:13px!important}}
+</style></head><body>
+<div id="lcd" tabindex="0" role="group" aria-label="Camera menu. Use the arrow keys, Enter and Escape."></div>
+<div class="k"><button data-a="menu">MENU</button><button data-a="up">Turn multidial up</button><button data-a="down">Turn multidial down</button><button data-a="press">Press multidial</button><button data-a="exit">EXIT</button><button data-a="home">HOME</button><button data-a="view">VIEW</button><button data-a="info">INFO</button><button data-a="thumb">THUMBNAIL</button><button data-a="option">Hold EXIT, press MENU</button></div>
+<p id="say" aria-live="polite"></p>
+<script src="menus1.js"></script><script src="menus2.js"></script>
+<script>
+/* Simulator of the LCD monitor (manual p. 66-73 and 142). Menu: one list with the path above it, a yellow cursor, a small window with EXIT and the options,
+   and a separate screen over the picture for single values. HOME and INFO show the screens and values that the manual pictures. Eight lines on a page. */
+const M=window.EVA_MENUS,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),ROWS=8;
+const UP='<svg viewBox="0 0 24 24"><path d="M12 5 20 19H4Z"/></svg>',DN='<svg viewBox="0 0 24 24"><path d="M12 19 20 5H4Z"/></svg>',BK='<svg viewBox="0 0 24 24"><path d="M4 8H16a5 5 0 0 1 0 11H7M9 3 4 8l5 5"/></svg>';
+/* tree: every line is {n, what, kids} or {n, it} */
+const leaf=it=>({n:it.n,it}),group=q=>{const out=[];let d=null;for(const i of q.items){if(i.h!=null){d=i.h?{n:i.h,what:i.what,kids:[]}:null;if(d)out.push(d)}else(d?d.kids:out).push(leaf(i))}return out};
+const T=M.map(m=>({n:m.n,what:m.what,kids:m.scr.flatMap(q=>q.n?[{n:q.n,what:q.what,kids:group(q)}]:group(q))}));
+const val=new Map,num=x=>parseFloat(x.replace('−','-').replace('+',''));
+let scr='view',on=false,opt=false,path=[],cur=[0],ed=null,sub='',cell=0,tab=0;
+const main=()=>T.filter(x=>x.n!='OPTION'&&(x.n!='THUMBNAIL'||scr=='thumb'));
+function opts(it){if(it.vals)return it.vals;return it.vals=(it.opts||'').split(/, (?![^(]*\))/).filter(Boolean).flatMap(o=>{
+ const r=o.match(/^([^…]+)…([^(]+)(?:\((\d*\.?\d+)[^)]*step\))?$/);if(!r)return [o];it.view=true;
+ const a=num(r[1]),b=num(r[2]);if(isNaN(a)||isNaN(b))return [];const dec=Math.max(...[r[1],r[2],r[3]||''].map(x=>(x.match(/\.(\d+)/)||['',''])[1].length)),unit=r[2].trim().replace(/^[−+-]?[\d.]+/,''),st=+r[3]||(dec?10**-dec:1),pad=/^0\d+$/.test(r[1])?r[1].length:0;
+ return Array.from({length:Math.round((b-a)/st)+1},(_,i)=>{const v=a+i*st;return (v<-1e-9?'−':'')+Math.abs(v).toFixed(dec).padStart(pad,'0')+unit})})}
+const get=it=>val.get(it)??it.def??'';
+/* the shutter page lists the lines of the chosen MODE only (picture on p. 72) */
+const list=()=>{const p=path.at(-1);if(!p)return main();if(p.n!='SHUTTER')return p.kids;const m=get(p.kids[1].it),x=m=='deg'?/ sec$/:/ deg$/;return p.kids.filter(k=>!x.test(k.n))};
+const lock=r=>!path.length&&scr=='thumb'&&/^(CAMERA|SCENE FILE) SETTINGS$/.test(r.n);
+/* HOME and INFO as pictured: [value, name, what it does] */
+const E=['EXIT','','Goes back to the HOME screen.'],N=['','',''];
+const HOME={FPS:{p:66,c:[['23.98fps','VALUE','The frame rate, from the registered values. It cannot be chosen while VFR is OFF.'],['OFF','VFR','Switches variable frame rate recording on and off.'],N,N,N,E]},
+COLOR:{p:67,c:[['V-Log','MAIN COLOR','The colour of the recording and of the whole camera: V-Log or SCENE1 to SCENE5.'],N,E,['V-Log','SDI OUT','The colour of the picture at SDI OUT: V-Log or V-709 while the main colour is V-Log.'],['V-Log','HDMI OUT','The colour of the picture at HDMI: V-Log or V-709 while the main colour is V-Log.'],['V-Log','LCD OUT','The colour of the picture on the LCD monitor: V-Log or V-709 while the main colour is V-Log.']]},
+SHUTTER:{p:67,c:[['180.0deg','VALUE','The shutter, from the registered values. It cannot be chosen while the shutter is OFF.'],['ON','ON/OFF','Switches the shutter on and off.'],N,N,N,E]},
+EI:{p:68,c:[['800 ISO','NATIVE ISO','The sensitivity.'],['NATIVE ONLY','ISO SELECT','Which sensitivity values you can choose.'],N,N,N,E]},
+AUDIO:{p:68,c:[['INPUT1','CH1 IN','The sound for audio channel 1.'],['INPUT2','CH2 IN','The sound for audio channel 2.'],N,['MIC','INPUT1 SEL','The kind of signal at AUDIO INPUT 1.'],['LINE','INPUT2 SEL','The kind of signal at AUDIO INPUT 2.'],E]}};
+const CELLS=['FPS','COLOR','SHUTTER','EI','AUDIO','WB'],BIG=['23<small>.98 fps</small>','V-Log','180.0<small>deg</small>','<em><u>NATIVE</u><br>ISO</em> 800','<em><u>CH1</u> INT(L)<br><u>CH2</u> INT(R)</em>','3200 <small>K</small>'];
+const HW=['The frame rate. Press for the FPS screen.','The colour setting. Press for the COLOR screen.','The shutter. Press for the SHUTTER screen.','The sensitivity. Press for the EI screen.','The sound for each channel. Press for the AUDIO screen.','The white balance. On the camera this opens the VIEW screen, where you choose the value.'];
+const TABS=['DIAGNOSTICS','SWITCHES','VERSION','NETWORK','AUDIO','MEDIA'],TW=['The state of the camera, such as warnings.','The function of each USER button.','The model name, the serial number and the firmware version.','The settings and the connection of the wireless network.','The sound settings and what each channel records.','Information about the SD cards.'];
+const cells=(from,cls,names,vals,at,down)=>{const b=vals.map((v,i)=>`<button tabindex="-1" class="${from+i==at?'y':''}" data-c="${from+i}" ${v?'':'disabled aria-label="Empty"'}>${v}</button>`).join(''),s=names?names.map(n=>`<span>${n}</span>`).join(''):'';return `<div class="h ${cls}">${down?s+b:b+s}</div>`};
+const meter='<span class="mt" aria-hidden="true">'+Array.from({length:20},(_,i)=>`<i class="${i<9?'o':''}"></i>`).join('')+'</span>';
+function screen(){if(scr=='home'&&!sub)return cells(0,'t big',CELLS.slice(0,3),BIG.slice(0,3),cell)+`<div id="mid"><p style="left:2%;top:14px">4096x2160 / 23.98p</p><p style="left:2%;top:44px">422LongG 150M</p><p style="left:36%;top:14px">P ① 56min</p><p style="left:36%;top:44px">&nbsp;&nbsp;&nbsp;② 49min</p><p style="left:61%;top:29px;border:1px solid #888;padding:0 5px">RELAY</p><p style="right:2%;top:14px">A007</p><p style="right:2%;top:40px">C001</p><p style="left:2%;top:92px;font-size:1.15em">TCG 09:44:57:01</p><p style="left:36%;top:84px">CH1 ${meter}</p><p style="left:36%;top:106px">CH2 ${meter}</p><p style="right:2%;top:80px;text-align:center">SDI · HDMI · LCD<br>V-Log V-Log V-Log</p></div>`+cells(3,'b big',CELLS.slice(3),BIG.slice(3),cell,1);
+ if(scr=='home'){const c=HOME[sub].c;return cells(0,'t',c.slice(0,3).map(x=>x[1]),c.slice(0,3).map(x=>x[0]),cell)+'<div style="height:209px"></div>'+cells(3,'b',c.slice(3).map(x=>x[1]),c.slice(3).map(x=>x[0]),cell,1)}
+ if(scr=='info'){const L={0:[['WARNING/ALERT','Non'],['INFO/ERROR','Non'],['TOTAL OPERATION','45h'],['IRIS DIAL','0T']],4:[['CH1 SELECT','INPUT1 MIC +48V -60dB LOWCUT:OFF'],['CH2 SELECT','INPUT2 LINE 4dB'],['CH1 LEVEL','MANUAL LIMITER:OFF'],['CH2 LEVEL','AUTO'],['HEAD ROOM','20dB'],['MONITOR','STEREO DELAY:RECORDING VOL:70']]}[tab];
+  return cells(0,'t n',0,TABS.slice(0,3),tab)+`<div id="txt">${L?L.map(l=>`<b>${l[0]}</b>: ${l[1]}<br>`).join(''):'The manual does not show this page.'}</div>`+cells(3,'b n',0,TABS.slice(3),tab,1)}
+ return `<div id="pic"></div><p id="off">${scr=='thumb'?'Thumbnail screen. The clips are not copied here.':'VIEW screen, with the camera picture.'}<br>Press MENU to open the menu.</p>`}
+function draw(){let say='',h='';
+ if(!on){h=screen();say=scr=='home'?sub?(HOME[sub].c[cell][2]+' Manual page '+HOME[sub].p+'.'):HW[cell]+' The values are those in the manual, page 66.':scr=='info'?TW[tab]+(tab==0?' The values are those in the manual, page 69.':tab==4?' The values are those in the manual, page 142.':''):scr=='thumb'?'Press THUMBNAIL again for the VIEW screen.':'Here HOME opens the HOME screen. VIEW and INFO work as USER 2 and USER 3 while this screen is shown.'}
+ else{const R=list(),c=cur.at(-1),r=R[c],P=['MENU',...path.map(p=>p.n)].join('>');
+  if(ed&&ed.it.view){h=`<div id="pic"></div><div id="path">${esc(P+'>'+r.n)}</div><button class="sq" style="top:30px" data-a="press">SET</button><button class="sq" style="top:98px" data-a="up" aria-label="Up">${UP}</button><div id="num">${esc(opts(ed.it)[ed.i])}</div><button class="sq" style="top:218px" data-a="down" aria-label="Down">${DN}</button><button class="sq" style="top:300px" data-a="exit" aria-label="Back">${BK}</button>`;say=(r.it.what||'')+' Turn the multidial to change the value and press it to confirm. EXIT leaves without saving.'}
+  else{const a=Math.floor(c/ROWS)*ROWS;h=`<div id="bar">${esc(P)}</div><div id="side"><button class="sq" style="top:92px" data-a="up" aria-label="Up">${UP}</button><button class="sq" style="top:172px" data-a="down" aria-label="Down">${DN}</button><button class="sq" style="top:270px" data-a="exit" aria-label="Back">${BK}</button></div><div id="li">${R.slice(a,a+ROWS).map((x,i)=>`<button tabindex="-1" class="r ${a+i==c?'a':''} ${lock(x)?'g':''}" data-l="${a+i}"><b>${esc(x.n)}</b>${x.it?`<i>${esc(get(x.it))}</i>`:''}</button>`).join('')}</div>`;
+   if(ed){const L=['EXIT',...opts(ed.it)],n=8,b=Math.floor(ed.i/n)*n;h+=`<div id="pop" style="top:${Math.max(4,Math.min(30+(c-a)*41.7,354-36*Math.min(n,L.length)))}px">${L.slice(b,b+n).map((o,i)=>`<button tabindex="-1" class="${b+i==ed.i?'a':''}" data-o="${b+i}"><s>${b+i&&o==get(ed.it)?'✓':''}</s>${esc(o)}</button>`).join('')}</div>`}
+   say=r?r.it?r.it.what+(r.it.warn?' '+r.it.warn:''):r.what||'':'';if(r&&lock(r))say='This menu cannot be set while the thumbnail screen is open.'}}
+ $('#lcd').innerHTML=h;$('#say').textContent=say;
+ parent.postMessage({sim:{h:document.documentElement.offsetHeight+4,state:{on,scr,sub,cell,tab,title:['MENU',...path.map(p=>p.n)].join('>'),lines:on?list().map((r,i)=>[i==cur.at(-1),r.n,r.it?get(r.it):'']):[],ed:ed&&(ed.it.view?opts(ed.it)[ed.i]:ed.i)}}},'*')}
+function press(){const r=list()[cur.at(-1)];if(!r)return;
+ if(ed){const o=opts(ed.it);if(ed.it.view)val.set(ed.it,o[ed.i]);else if(ed.i)val.set(ed.it,o[ed.i-1]);ed=null;return}
+ if(r.kids){if(!lock(r)){path.push(r);cur.push(0)}return}
+ const o=opts(r.it);if(!o.length)return;const i=o.findIndex(x=>x==get(r.it)||r.it.view&&num(x)===num(get(r.it)));ed={it:r.it,i:r.it.view?Math.max(0,i):i<0?1:i+1}}
+function close(){on=false;path=[];cur=[0];ed=null;opt=false}
+function act(a){const step={up:-1,down:1}[a];
+ if(a=='menu'){if(on)close();else on=true}
+ else if(a=='option'){close();on=opt=true;path=[T.at(-1)];cur=[0,0]}
+ else if(a=='home'){close();scr='home';sub='';cell=0}
+ else if(a=='view'){if(!on)scr='view',sub=''}
+ else if(a=='info'){if(!on){if(scr=='info')tab=(tab+1)%6;else if(scr=='home'){scr='info';tab=0}}}
+ else if(a=='thumb'){close();scr=scr=='thumb'?'view':'thumb';sub=''}
+ else if(on){if(a=='press')press();
+  else if(a=='exit'){if(ed)ed=null;else if(path.length>(opt?1:0)){path.pop();cur.pop()}else close()}
+  else if(step){const n=ed?opts(ed.it).length+(ed.it.view?0:1):list().length,z=Math.max(0,Math.min(n-1,(ed?ed.i:cur.at(-1))+step));if(ed)ed.i=z;else cur[cur.length-1]=z}}
+ else if(scr=='home'){const c=sub?HOME[sub].c:CELLS;if(step){let z=cell;do z+=step;while(c[z]&&sub&&!c[z][0]);if(c[z])cell=z}
+  else if(a=='press'){if(!sub){if(cell==5)scr='view';else{sub=CELLS[cell];cell=0}}else if(c[cell][0]=='EXIT'){cell=CELLS.indexOf(sub);sub=''}}
+  else if(a=='exit'&&sub){cell=CELLS.indexOf(sub);sub=''}}
+ else if(scr=='info'&&step)tab=Math.max(0,Math.min(5,tab+step));
+ draw()}
+function go(x){const [t,b,i]=x.split('.').map(Number),it=M[t]?.scr[b]?.items[i];if(!it||it.h!=null)return;close();on=true;scr=M[t].n=='THUMBNAIL'?'thumb':'view';opt=M[t].n=='OPTION';
+ const find=(L,P,C)=>{for(let j=0;j<L.length;j++){if(L[j].it==it){path=P;cur=[...C,j];return 1}if(L[j].kids&&find(L[j].kids,[...P,L[j]],[...C,j]))return 1}};find(opt?[T.at(-1)]:main(),[],[]);
+ if(path.at(-1)?.n=='SHUTTER'){const m=it.n.match(/ (deg|sec)$/);if(m)val.set(path.at(-1).kids[1].it,m[1]);cur[cur.length-1]=list().findIndex(r=>r.it==it)}draw()}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s),b=q('[data-a]'),l=q('[data-l]'),o=q('[data-o]'),c=q('[data-c]');if(b)return act(b.dataset.a);
+ if(o){ed.i=+o.dataset.o;return act('press')}
+ if(l){ed=null;cur[cur.length-1]=+l.dataset.l;return act('press')}
+ if(c){if(scr=='info'){tab=+c.dataset.c;return draw()}cell=+c.dataset.c;if(!sub||HOME[sub].c[cell][0]=='EXIT')act('press');else draw()}});
+$('#lcd').addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowRight:'press',Enter:'press',Escape:'menu',ArrowLeft:'exit'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);act('menu');
+</script></body></html>

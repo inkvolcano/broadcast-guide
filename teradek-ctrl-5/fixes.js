@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Teradek User Guide: Controllers (web pages)", "https://guide.teradek.com/a/1960428-ctrl-5-quick-start-guide", "read December 2026"]], "items": [
+{"id": "f1", "n": "The light is orange", "u": ["Maker's page on this", "https://guide.teradek.com/a/1960428-ctrl-5-quick-start-guide"], "do": [["The controller is not connected to a receiver", "Pair it with the receiver."]], "k": "led"},
+{"id": "f2", "n": "A RED camera can't be controlled", "u": ["Maker's page on this", "https://guide.teradek.com/a/1960428-ctrl-5-quick-start-guide"], "do": [["The serial communication of the camera is set wrong", "Set it to RCP (Redlink Command Protocol)."]], "k": "camera control"}]});

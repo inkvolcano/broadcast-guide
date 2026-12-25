@@ -1,0 +1,11 @@
+const SIM={ics22:{pn:'#39454e',rows:[['Front panel',[['cw','Call Waiting'],['tk','Talk']]]],s:()=>({p:1,t:0,sel:0,mic:0,spk:1,w:0,c:0,vx:0,a:0}),
+ on:s=>s.p==2?{cw:"ys"}:s.p?{cw:s.w?'yf':(s.c||s.a)&&'y',tk:s.t&&(s.vx&&!s.mic?'r':'g')}:{},
+ btn:s=>[['talk','Talk',s.t],['ab','Answer Back',s.a],['sel',`Path ${s.sel?'B':'A'}`,0],['mic',s.mic?'Headset microphone':'Panel microphone',0],['spk','Speaker',s.spk],['wait','Someone calls',s.w],['sig','Call signal comes in',s.c],['vox','You speak, VOX is set',s.vx],['net','Matrix connected',s.p==1]],
+ act:{talk:s=>(s.t^=1)?'Talk is green: '+(s.spk&&!s.vx?'the speaker goes softer while you talk. ':'')+'A short press keeps it on. Hold the button to talk only while you press.':'Talk is off.',
+  ab:s=>s.w?(s.w=0,s.a=1,'You are connected to the caller who waited longest. The light stays on. Hold Answer Back while you speak.'):s.a?(s.a=0,'The call has ended. You are back at your own path.'):'No call is waiting, so this sends a call signal to path '+(s.sel?'B':'A')+'. The light is on while you press.',
+  sel:s=>(s.sel^=1)?'You now talk to and hear path B.':'You now talk to and hear path A.',mic:s=>(s.mic^=1)?'The headset microphone is chosen. VOX works only with the panel microphone.':'The panel microphone is chosen.',
+  spk:s=>(s.spk^=1)?'The speaker is on.':'The speaker is off. You hear the intercom in the headset only. Tones do not sound in the speaker.',
+  wait:s=>(s.w^=1)?'Call Waiting flashes: somebody who is not on A or B calls you. Press Answer Back.':'No call is waiting.',sig:s=>(s.c^=1)?'Call Waiting stays on: a call signal comes in.':'The call signal has ended.',
+  vox:s=>(s.vx^=1)?(s.mic=0,s.t=1,'Talk is red: VOX hears you in the panel microphone and makes the speaker softer.'):'You stop speaking. Talk is green again while it is on.',
+  net:s=>(s.p=s.p==1?2:1)==1?'The panel has found the matrix. The light stops flashing.':'Call Waiting flashes slowly: the panel has lost the matrix. Check the cables, and check that the matrix is on.'},
+ go:{ok:[],talk:['talk'],call:['wait'],ans:['wait','ab'],sig:['sig'],vox:['vox'],lost:['net']},ok:'The panel is ready. Path A is chosen and the speaker is on.',src:'After pages 9 to 13, 17 and 21 of the manual.'}};

@@ -36,6 +36,7 @@ Guide({title:'Canon XA15 and XA11',maker:'Canon',example:'set the sound level by
  "The maker's name is left off, and the marks of HDMI, HD, AVCHD, SDXC and Dolby are written as plain text. The battery shown is the BP-820.",
  "The model does not show the ring turning, the lens barrier closing or the viewfinder being pulled out. The colour of the reflections in the glass is not a measured colour.",
  "The manual pictures some screens only. Most pages with choices are not pictured, so the practice screen shows those as a plain list. The language list is pictured for its first page only.",
+ "On the zoom screen the camera also has buttons for START/STOP and the digital tele-converter. The manual names them but does not picture them, so the practice screen leaves them out there.",
  "The manual has pictures of the audio scenes, the recording programs and the cinema filters. The practice screen has simple signs and numbers in their place.",
  "The manual does not give the range of the gain, the AGC limit, the exposure compensation, the microphone level and the cinema filter settings. F1.8, 1/250, 0 dB and microphone level 70 come from its pictures or tables of other settings. They are not confirmed factory values.",
  "The manual contradicts itself about the built-in microphone attenuator. Page 80 names Automatic as the only factory setting, page 119 marks both Automatic and Off.",

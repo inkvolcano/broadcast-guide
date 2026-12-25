@@ -1,5 +1,5 @@
-/* 3D model shared by the Panasonic AW-UE70, AW-HE42 and AW-HE40 (same body). HE42_BUILD(k,{id:'ue70'|'he42'|'he40h'|'he40s',white:true|false}).
-   Scale: 1 unit = 24 mm, built in millimetres. Measured from the maker's drawings cad_data/AW-UE70_cad.pdf and AW-HE42_cad.pdf (160 x 187 x 179 mm); the rear of the AW-HE40 from page 40 of its Basics manual. Colours: brochure aw-ue70.pdf.
+/* 3D model shared by the Panasonic AW-UE70, AW-HE42 and AW-HE40 (same body). HE42_BUILD(k,{id:'ue70'|'un70'|'he42'|'he40h'|'he40s',white:true|false}).
+   Scale: 1 unit = 24 mm, built in millimetres. Measured from the maker's drawings cad_data/AW-UE70_cad.pdf, AW-UN70_cad.pdf (the same) and AW-HE42_cad.pdf (160 x 187 x 179 mm); the rear of the AW-HE40 from page 40 of its Basics manual. Colours: brochure aw-ue70.pdf.
    x to the right as seen from the front, y up from the bottom edge of the pedestal, z towards the lens; the pan axis is x = 0, z = 0. Rear panel positions (a, b): a to the right as seen from behind, b up. */
 window.HE42_BUILD=(k,{id,white})=>{
  const E0=/^he40/.test(id),SD=id=='he40s',t=PAN_TOOLS(k,white),{T,mt,BODY,PANEL,BLK,GLOSS,DEEP,SEAM,SIL,STEEL,WH,MILK,RUB,skin,fan,lathe,rc,plate,rb,rect,holed,tube,G,tx,mix,lerp,screw,bnc,hdmi,rj,jack,lz}=t;
@@ -106,7 +106,7 @@ window.HE42_BUILD=(k,{id,white})=>{
    const gr=(m,o,e)=>{const r=[];for(const y of [48.6,60,70,80,84.4,86,87.4,88.6,89.3,89.7].map(v=>v-e)){const w0=lerp(y,[[48,7.15],[84.4,5.3]])-e,w=y>84.4-e?Math.max(.05,w0*Math.sqrt(Math.max(0,1-((y-84.4+e)/5.35)**2))):w0;r.push(lin(-w,w,8).map(z=>[s*(A(y)*Math.sqrt(1-(z/B(y))**2)+o),y,z]))}return add(skin(r,m,{flip:s>0}))};gr(mt(SEAM),.04,0);gr(mt(white?'#d3d7d7':'#17191c',{roughness:.6}),.09,.35)}
   /* edge of the scoop */
   sm([...lin(60.8,73,8).map(y=>[-xd(y),y]),[0,0]].slice(0,-1).map(([x,y])=>[x,y,front(x,y)+.03]));sm(lin(60.8,73,8).map(y=>[xd(y),y,front(xd(y),y)+.03]));
-  if(id=='ue70')add(k.put(new T.Group,(()=>{const o=tx('4K',4.6,{color:white?'#8b9195':'#aab0b4',weight:600});o.rotation.x=-Math.atan(.928);return o})(),0,69.6,front(0,69.6)+.25));
+  if(/^u/.test(id))add(k.put(new T.Group,(()=>{const o=tx('4K',4.6,{color:white?'#8b9195':'#aab0b4',weight:600});o.rotation.x=-Math.atan(.928);return o})(),0,69.6,front(0,69.6)+.25));
   k.part('tally',k.put(g,rb(10,2,1.6,.4,mt(white?'#26282b':'#0b0c0e',{roughness:.2}),.15),0,60.4,B(60.4)-1.2),{zoom:6,n:[0,.35,1]});
   k.part('pan',g,{at:[0,68,54],zoom:15,n:[.6,.25,1]})}
 

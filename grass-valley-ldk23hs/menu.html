@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LDK 23HS mkII viewfinder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#d{max-width:520px;margin:0 auto;container-type:inline-size;font-family:Arial,Helvetica,sans-serif}
+#vf{position:relative;aspect-ratio:633/600;background:#666;border-radius:5cqw}
+button{font-family:inherit}
+.b{all:unset;position:absolute;cursor:pointer;color:#fff;font-size:3.9cqw;line-height:1;padding:1.6cqw 1cqw;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:1px 1px 0 #000;border-radius:3px}
+.b.on{background:#1c1c1c}.b.on.r{color:#ff7a70}.b.on.g{color:#74e08a}.b.on.y{color:#ffe05c}
+#s{position:absolute;left:6.6%;top:14.3%;width:87%;height:70.4%;background:linear-gradient(90deg,#999,#e6e6e6);border-radius:2.6cqw;overflow:hidden}
+#s.w:before,#s.w:after{content:'';position:absolute;left:0;right:0;height:13%;background:#4c4c4c;top:0}#s.w:after{top:auto;bottom:0}
+.m{all:unset;position:absolute;cursor:pointer}
+#safe{left:4.6%;top:5.4%;width:90.5%;height:88.5%;border:.6cqw solid #fff!important;pointer-events:none}#s.w #safe{top:17%;height:66%}
+#safe i{position:absolute;left:-2%;top:25%;width:4%;height:50%;pointer-events:auto}
+.c{left:2%;width:96%;height:4%;background:linear-gradient(90deg,#333 45%,transparent 0) center/5.4cqw .7cqw repeat-x}#c1{top:12%}#c2{top:84.5%}
+#s.w .c{width:4%;height:86%;top:7%;background:linear-gradient(#fff 45%,transparent 0) center/.7cqw 4.4cqw repeat-y;left:10%}#s.w #c2{left:85%}
+#cross{left:45%;top:44%;width:9%;height:11%;background:linear-gradient(#333,#333) center/5cqw .8cqw no-repeat,linear-gradient(#333,#333) center/.8cqw 5cqw no-repeat}
+#zebra{left:73%;top:1%;width:9.5%;height:97%;background:repeating-linear-gradient(-30deg,#8a8a8a 0 1cqw,transparent 1cqw 2.1cqw)}
+.t{color:#fff;font-size:4cqw;text-shadow:1px 1px 0 #111;top:6%;padding:.6cqw}#zoom{left:31%}#iris{left:47%}#focus{left:66%}
+#s.w .t{top:18%}
+.hit{outline:3px solid #0b62b5!important;outline-offset:1px}
+#o{position:absolute;inset:0;background:#fff;color:#111;font-size:5.4cqw;line-height:6.4cqw}
+#o button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7% 1fr 7% auto;width:100%;height:8.6cqw;align-items:center;white-space:nowrap}
+#l{position:absolute;left:8%;right:9%;top:5%}#l span:last-child{text-align:right}
+#n{position:absolute;left:14%;bottom:4%;display:flex;gap:14cqw}
+.p #l button{height:7.6cqw;grid-template-columns:44% 12% 1fr}.p #l button span:last-child{text-align:right}
+#k{position:absolute;left:11%;top:38%;font-weight:700}.p{font-weight:700}
+.a{display:inline-block;border:1.9cqw solid transparent;border-left:2.8cqw solid #111;border-right:0;vertical-align:-.3cqw}
+#aw{position:absolute;inset:0;font-weight:700}#aw b{position:absolute;bottom:14%}#aw i{position:absolute;top:44%;width:3%;height:7%;border:2px solid #111}
+button:focus-visible{outline:3px solid #0b62b5!important;outline-offset:1px}
+#x{min-height:5.6em;font-size:16px;color:#eef1f0}p{margin:10px 0 0;font-size:14px;color:#c6cccb}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.k div{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#212427;border-radius:6px;padding:6px;align-content:start}.k b{grid-column:1/-1;font:600 14px Barlow,Arial;color:#c6cccb}
+.k button{min-height:44px;padding:4px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k .o{grid-column:1/-1}
+@media(min-width:620px){.k{grid-template-columns:repeat(4,1fr)}}[hidden]{display:none!important}
+</style></head><body>
+<div id="d"><div id="vf" role="group" aria-label="Viewfinder display"><div id="s"><button class="m" id="zebra" aria-label="Zebra pattern"></button><button class="m c" id="c1" data-z="cadre" aria-label="Cadre marker"></button><button class="m c" id="c2" data-z="cadre" aria-label="Cadre marker"></button><button class="m" id="safe" aria-label="Safe area marker"><i></i></button><button class="m" id="cross" aria-label="Center marker"></button><button class="m t" id="zoom" aria-label="Zoom indication">31</button><button class="m t" id="iris" aria-label="Iris indication">F3.7</button><button class="m t" id="focus" aria-label="Focus indication">f00</button><div id="o" role="group" aria-label="Menu on the display" hidden><div id="k"></div><div id="l"></div><div id="n"><span></span><span></span></div><div id="aw"></div></div></div></div></div>
+<p id="x" aria-live="polite"></p>
+<div class="k">
+<div><b>Menu: Rotary and Select</b><button data-a="up">Up</button><button data-a="down">Down</button><button class="o" data-a="press">Select</button></div>
+<div><b>Gain</b><button data-a="gain-1">Up</button><button data-a="gain1">Down</button><b>Filter</b><button data-a="filter-1">Up</button><button data-a="filter1">Down</button></div>
+<div><b>Col temp</b><button data-a="ctemp-1">Up</button><button data-a="ctemp1">Down</button><b>Auto white</b><button class="o" data-a="awb">AWB</button></div>
+<div><b>Color bars</b><button class="o" data-a="bars">Bars</button><b>Standard file</b><button class="o" data-a="std">STD file (hold 3 s)</button></div>
+</div>
+<p>Redrawn from the pictures on pages 4-8 (display), 5-3 to 5-5 (gain, filter, color temperature, auto white) and 6-3 (Main and Operate menu). The other menus follow the tables on pages A-3 to A-8 and use the same look; the manual has no picture of them. Values in the display, such as 31 and F3.7, are the ones in the manual's picture. A colored lamp means lit.</p>
+<script src="menus.js"></script><script>
+{const $=i=>document.getElementById(i),F=L23F,V=p=>F(p).val,disp=g=>LDK23M[0].items.find(x=>x.go==g),pg=p=>{const c=[[61,'A'],[55,6],[47,5],[33,4]].find(c=>p>=c[0]);return ' Page '+c[1]+'-'+(p-c[0]+1)+'.'};
+const lamps=[['BATT',38,8.4,'','batt'],['REC',50,8.4,'r','rec'],['TAPE',62.5,8.4,'y','tape'],['RE',87.5,8.4,'g','re'],['-',12,92.5,'g','gain'],['+',20,92.5,'g','gain'],['++',29,92.5,'g','gain'],['AW2',53,92.5,'g','wb'],['AW1',65,92.5,'g','wb'],['3,2',77,92.5,'g','wb'],['5,6',87.5,92.5,'g','wb']].map(([n,x,y,c,z])=>{const b=document.createElement('button');b.className='b '+c;b.textContent=n;b.style.left=x+'%';b.style.top=y+'%';b.dataset.z=z;b.setAttribute('aria-label',n+' lamp');$('vf').append(b);return b});
+let hit='',msg='',mode='',cur=L23R,i=0,win=0,edit=0,ew=0,last=null;                       // mode: '', menu, gain, filter, ctemp, awb
+const P={gain:'Operate / Gain / Gain dB',filter:'VF/Lens / Lens / Filter',ctemp:'Operate / Gain / Ctemp'},T={gain:'Gain dB',filter:'Filter',ctemp:'Ctemp'},I='Install / Gain / ';
+const steps=()=>[V(I+'++='),V(I+'+='),'0',V(I+'-=')],list=k=>k=='gain'?steps():F(P[k]).l;
+const lev=()=>+V('Install / User Lev'),ok=o=>{if(!o.c)return true;const [n,v]=o.c.split('='),q=o.up.sub.find(s=>s.n==n);return ok(q)&&v.split('|').includes(q.val)};
+const rows=()=>{const r=cur.sub.filter(s=>s.ul<=lev());return cur==L23R?r:[{n:'Top',nav:1},{n:'Previous',nav:1},...r]};
+const tri=()=>{const s=document.createElement('i');s.className='a';return s};
+const set=(o,v)=>{o.val=v;if(o.path==P.gain)F('Setup / Gain / Gain dB').val=v;if(o.path=='Setup / Gain / Gain dB')F(P.gain).val=v;
+ for(const [a,b] of [['Operate / Knee','Setup / Knee / Knee'],['Operate / Contour / Contour','Setup / Contour / Contour'],['Operate / Contour / Contour Src','Setup / Contour / Cont Src']]){if(o.path==a)F(b).val=v;if(o.path==b)F(a).val=v}};
+const about=o=>o.nav?(o.n=='Top'?'Goes to the main menu.':'Goes back to the menu you were in before.')+pg(57):o.what+(ok(o)?'':' It shows --- now, because it only works with '+o.c.replace('=',' on ').replace('|',' or ')+'.')+(o.l||o.r?' Choices: '+L23W(o)+'.':'')+(o.def?' Start value: '+o.def+'.':'')+pg(o.p);
+const fit=()=>{const n=rows().length;i=Math.max(0,Math.min(n-1,i));if(i<win)win=i;if(i>win+4)win=i-4;win=Math.max(0,Math.min(win,Math.max(0,n-5)))};
+const enter=(m,j)=>{cur=m;edit=0;i=j;win=m==L23R?0:2;fit();msg=about(rows()[i])};
+const btn=(cells,label,f)=>{const e=document.createElement('button');e.append(...cells.map(c=>{const s=document.createElement('span');c instanceof Array?s.append(...c):s.append(c);return s}));e.setAttribute('aria-label',label);e.onclick=f;$('l').append(e)};
+const popup=(name,num,L,v)=>{const j=Math.max(0,L.indexOf(v));ew=Math.max(0,Math.min(L.length-5,Math.max(j-4,Math.min(ew,j))));$('o').className='p';$('k').textContent=name;L.slice(ew,ew+5).forEach((x,q)=>btn(['',ew+q==j?[tri()]:'',x],x+(ew+q==j?', chosen':''),()=>{pick(L[ew+q])}));const s=$('n').children;s[0].textContent=num;s[1].textContent=(j+1)+'-'+L.length};
+function pick(v){if(mode=='menu'){const o=rows()[i];if(v==o.val)return act('press');set(o,v)}else{if(mode=='ctemp')F('Operate / Gain / Autowh').val='Off';set(F(P[mode]),v)}told();draw()}
+const FN={Clr:'clear',2:'ND 0.6',3:'ND 1.2',4:'ND 1.8',5:'four-point star',6:'six-point star',Cap:'closed'},CN={'3k2':'3200 K, for studio lighting','5k6':'5600 K, for outdoors, clouded','7k5':'7500 K, for outdoors, clear blue sky',aw1:'memory 1',aw2:'memory 2'};
+function told(){if(mode=='gain')msg='Gain '+V(P.gain)+' dB. On the camera the list goes away 1 second after you let go of the switch.'+pg(49);if(mode=='filter')msg='Filter '+V(P.filter)+': '+FN[V(P.filter)]+'. The filter wheel moves at once.'+pg(50);if(mode=='ctemp')msg='Color temperature '+CN[V(P.ctemp)]+'.'+pg(50)}
+function draw(){
+ const g=V(P.gain),st=steps(),w=V(P.ctemp),bars=V('Operate / Test / Cbar')=='On',saw=V('Operate / Test / Sawt')=='On',mk=n=>V('VF/Lens / Vf Inst / Markers / '+n)=='On',ind=n=>V('VF/Lens / Vf Inst / Indicat. / '+n+' Ind')=='On';
+ const on=[0,0,0,V('VF/Lens / Lens / Range Ext')=='On',g==st[3],g==st[1],g==st[0],w=='aw2',w=='aw1',w=='3k2',w=='5k6'];
+ lamps.forEach((b,j)=>{b.classList.toggle('on',!!on[j]);b.classList.toggle('hit',b.dataset.z==hit)});
+ $('s').className=V('Operate / Sensor / Asp Ratio / select')=='169'&&!mode?'w':'';
+ const show={zebra:hit=='zebra'||V('VF/Lens / Vf Inst / Zebra / Zebra')!='Off'&&!bars,c1:mk('Cadre')&&!bars&&!saw,c2:mk('Cadre')&&!bars&&!saw,safe:mk('Safe Ar')&&!bars&&!saw,cross:mk('C cross')&&!bars&&!saw,zoom:hit=='zoom'||ind('Zoom'),iris:hit=='iris'||ind('Iris'),focus:hit=='focus'||ind('Focus')};
+ for(const n in show){$(n).hidden=!(show[n]||($(n).dataset.z||n)==hit);$(n).classList.toggle('hit',($(n).dataset.z||n)==hit)}
+ $('o').hidden=!mode;$('o').className='';$('l').replaceChildren();$('k').textContent='';$('aw').replaceChildren();for(const s of $('n').children)s.textContent='';
+ if(T[mode]){const v=V(P[mode]),L=list(mode);popup(T[mode],F(P[mode]).num,L,v)}
+ else if(mode=='awb'){const z=(t,s,o)=>{const e=document.createElement(t);e.textContent=s;Object.assign(e.style,o);$('aw').append(e)};z('b','Autowh',{left:'11%'});z('b',V('Operate / Gain / Autowh'),{right:'14%'});if(V('Operate / Gain / Autowh')=='Win'){z('i','',{left:'46%'});z('i','',{left:'51%'})}}
+ else if(mode=='menu'){const R=rows();if(edit&&R[i].l){popup(R[i].n,R[i].num||'',R[i].l,R[i].val)}
+  else{R.slice(win,win+5).forEach((r,j)=>{const h=win+j==i,v=r.nav||r.sub?'>>':r.v=='text'?'':!ok(r)?'---':r.v[0]=='?'?'':r.val;btn([h&&!edit?[tri()]:'',r.n,h&&edit?[tri()]:'',v],r.n+(v=='>>'?', opens a menu':v?', '+v:'')+(h?', cursor':''),()=>{if(h)act('press');else{edit=0;i=win+j;msg=about(r);draw()}})});
+   const s=$('n').children;s[0].textContent=cur==L23R?'0':cur.num||'';s[1].textContent=(i+1)+'-'+R.length}}
+ $('x').textContent=msg||'Press Select to open the menu, or tap a lamp or a mark to read what it means.';
+ parent.postMessage({sim:{h:document.body.offsetHeight+4}},'*')}
+function act(a){hit='';const m=a.match(/^(gain|filter|ctemp)(-?1)$/);
+ if(m){const k=m[1],L=list(k);if(mode!=k){mode=k;edit=0;ew=0;told()}else{const j=L.indexOf(V(P[k]));if(j<0)set(F(P[k]),'0');else set(F(P[k]),L[Math.max(0,Math.min(L.length-1,j+ +m[2]))]);if(k=='ctemp')F('Operate / Gain / Autowh').val='Off';told()}}
+ else if(a=='awb'){edit=0;const A=F('Operate / Gain / Autowh'),w=V(P.ctemp);if(!/aw/.test(w)){mode='';msg='The AWB button only works with AW1 or AW2. Choose one with the Col temp switch first.'+pg(36)}
+  else{A.val=mode!='awb'||A.val=='Off'||A.val=='Fai'?'Win':A.val=='Win'?'On':'Off';mode='awb';msg={Win:'Fill the window with something white, then press AWB again.',On:'The camera measures. On the camera this ends by itself within a few seconds; press AWB here to go on.',Off:'Done. The color temperature is stored in '+w.toUpperCase()+'.'}[A.val]+pg(51)}}
+ else if(a=='bars'){const c=F('Operate / Test / Cbar');c.val=c.val=='On'?'Off':'On';mode='';msg='The color bars are '+(c.val=='On'?'on. Black stretch, white limiter, zebra, safe area and cadre are off and the filter wheel is on Cap. The manual has no picture of the bars, so they are not drawn here.':'off.')+pg(49)}
+ else if(a=='std'){const w=o=>o.sub.forEach(s=>{if(s.sub)w(s);else s.val=s.def});w(F('Operate'));w(F('Setup'));set(F(P.filter),'Clr');mode='';edit=0;msg='The standard values are back. Here that is the start values of the Operate and Setup menus and the clear filter. It only works when the camera is not on air.'+pg(48)}
+ else if(mode!='menu'){mode='menu';edit=0;if(last){cur=last.cur;i=last.i;win=last.win;fit();msg=about(rows()[i])}else enter(L23R,0)}
+ else{const R=rows(),o=R[i];
+  if(a!='press'){const d=a=='up'?-1:1;if(edit&&o.r){const n=Math.max(o.r[0],Math.min(o.r[1],(+o.val||0)-d));o.val=o.def&&o.def.length==2?String(n).padStart(2,'0'):String(n)}else if(edit){const j=o.l.indexOf(o.val);set(o,o.l[Math.max(0,Math.min(o.l.length-1,j+d))])}else{i+=d;fit();msg=about(rows()[i])}}
+  else if(edit){edit=0;msg=about(o);if(o.n=='User Lev'){i=rows().indexOf(o);fit()}if(/=$/.test(o.n)&&+V(I+'+=')>=+V(I+'++='))msg='The + step must be lower than the ++ step.'+pg(59)}
+  else if(o.nav){if(o.n=='Top'||cur==L23R)enter(L23R,0);else{const u=cur.up,c=cur;enter(u,0);i=rows().indexOf(c);fit();msg=about(c)}}
+  else if(o.sub)enter(o,2);
+  else if(o.v=='text')msg=about(o);
+  else if(o.v[0]=='?')msg=o.what+' The table lists: '+o.v.slice(1)+'. This copy can\'t know the value, so it stays empty.'+pg(o.p);
+  else if(!ok(o))msg=about(o);
+  else if(o.path==P.gain||o.path=='Setup / Gain / Gain dB'){mode='gain';ew=0;told();msg+=' You can only choose the four steps from the Install menu.'}
+  else if(o.l&&o.l.length==2){set(o,o.l[o.val==o.l[0]?1:0]);msg=about(o)}
+  else{edit=1;ew=0;msg=o.r?'The cursor stands in front of the value. Turn the Rotary to change it and press Select.'+pg(58):'Turn the Rotary to choose a value and press Select.'+pg(58)}
+  last={cur,i,win}}
+ draw()}
+function go(z){z=String(z);hit='';edit=0;if(z.startsWith('v-')){mode='';hit=z.slice(2);const x=disp(z);msg=x.what+pg(x.p)}
+ else if(z=='p-awb'){mode='';if(!/aw/.test(V(P.ctemp)))set(F(P.ctemp),'aw1');F('Operate / Gain / Autowh').val='Off';return act('awb')}
+ else if(z.startsWith('p-')){mode=z.slice(2);ew=0;told()}
+ else{const o=F(z);if(!o)return;if(o.ul>lev())F('Install / User Lev').val='4';mode='menu';cur=o.up;i=rows().indexOf(o);win=cur==L23R?0:2;fit();msg=about(o);last={cur,i,win}}draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+document.querySelectorAll('#s>.m,#vf>.b').forEach(b=>b.onclick=()=>go('v-'+(b.dataset.z||b.id)));
+addEventListener('message',e=>{if(e.source!=parent)return;const q=e.data?.guide;if(!q)return;if(q.go!=null)go(q.go);if(q.act)act(q.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw()}
+</script></body></html>

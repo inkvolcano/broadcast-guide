@@ -1,0 +1,3 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["VTW-350HS operation manual (PDF)", "https://www.adorama.com/col/productManuals/FAVTW350HS.pdf", "1st edition, 17 September 2014"]], "items": [
+{"id": "f1", "n": "The genlock status shows NONE or UNLOCK", "p": [15], "do": [["NONE: there is no signal at GENLOCK IN", "Connect a reference signal."], ["UNLOCK: it is another type than you chose", "Choose the right type (BB or TRI), or change the signal. The box then shows LOCK."]], "k": "sync, reference"}]});

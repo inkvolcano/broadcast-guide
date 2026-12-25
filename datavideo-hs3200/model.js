@@ -1,27 +1,33 @@
-/* Datavideo HS-3200 in 3D. The case is in case.js. Buttons: drawing on page 13; rear: drawing on page 12; strip under the screen: dimension drawing on page 148. */
+/* Datavideo HS-3200 in 3D. The case is in case.js. Buttons, strip under the screen: drawing on page 14; rear: page 13; sizes: page 167 (manual edition E16). */
 function buildHS3200(k){
  const C=HSCase(k),{T,P,u,put,rb,cy,bx,rg,pl,top,st,tp,sp,RZ,cA,cB,on,col,dk,HOLE,BODY,BLK,STEEL,INK,tx,sheet,group,button,re,rx,ry,rp}=Object.assign(C,{P:C});
- /* panel(a) = X, panelD(b) = D from the pixels of the drawing on page 13 (3.04 px per mm) */
- const X=p=>(p-690.5)/3.04,D=p=>248.7-(p-127.5)/3.04,o=S=>S.on||{},fl=a=>S=>o(S)[a]?(a=='bg'?'r':'n'):0;
+ /* panel(a) = X, panelD(b) = D from the pixels of the panel drawing in the first edition (3.04 px per mm); page 14 of E16 has the same places */
+ const X=p=>(p-690.5)/3.04,D=p=>248.7-(p-127.5)/3.04,L=id=>S=>S.L?.[id]?(/^(bg|rec|str|rs)$/.test(id)?'r':'n'):0;
  const hi=(id,part,t,a,b,f,q={})=>button(tp,id,part,t,X(a),D(b),17.1,17.1,f,{z:RZ,...q});
  const R1=294,R2=363.5;
- hi('u1','user','USER\n1',187.5,R1,S=>S.user==1?'n':0);hi('u2','user','USER\n2',187.5,R2,S=>S.user==2?'n':0);hi('shift','shift','SHIFT',293,R1,S=>S.shift?'n':0,{hs:2});hi('fs','fs','FS',293,R2,S=>S.fs?'n':0,{hs:2.3});
- hi('menu','menu','MENU',368,R1,S=>S.menu?'n':0,{hs:2});hi('enter','enter','ENTER',488.5,R1,()=>0,{hs:2});hi('up','arrows','au',428.5,R1,()=>0,{icon:1});hi('lt','arrows','al',368,R2,()=>0,{icon:1});hi('dn','arrows','ad',428.5,R2,()=>0,{icon:1});hi('rt','arrows','ar',488.5,R2,()=>0,{icon:1});
- [564,624,684.5,745].forEach((a,i)=>{const n=i+1;hi('g'+n,'keypgm',`KEY ${n}\nPGM`,a,R1,fl('g'+n));hi('v'+n,'keypvw',`KEY ${n}\nPVW`,a,R2,fl('v'+n))});
- hi('l1','logo','LOGO\n1',805,R1,fl('l1'));hi('l2','logo','LOGO\n2',805,R2,fl('l2'));
- [881,941].forEach((a,i)=>{const n=i+5;hi('g'+n,'dsk',`DSK ${i+1}\nPGM`,a,R1,fl('g'+n));hi('v'+n,'dsk',`DSK ${i+1}\nPVW`,a,R2,fl('v'+n))});
- hi('bg','bg','TRANS\nBG',1064,R1,fl('bg'),{hs:1.8});[1124.5,1185,1245].forEach((a,i)=>{hi('e'+(100+i),'dve','DVE\n'+(i+1),a,R1,S=>S.wn==100+i&&S.tr!='MIX'?'n':0);hi('w'+[1,2,32][i],'wsel',['h1','v1','heart'][i],a,R2,S=>S.wn==[1,2,32][i]?'n':0,{icon:1})});hi('rev','rev','REV',1064,R2,fl('rev'),{hs:2.2});
+ hi('u1','user','USER\n1',187.5,R1,L('u1'));hi('u2','user','USER\n2',187.5,R2,L('u2'));hi('shift','shift','SHIFT',293,R1,L('shift'),{hs:2});hi('fs','fs','AUX\nFS',293,R2,L('fs'),{hs:1.9});
+ hi('menu','menu','MENU',368,R1,L('menu'),{hs:2});hi('enter','enter','ENTER',488.5,R1,()=>0,{hs:2});hi('up','arrows','au',428.5,R1,()=>0,{icon:1});hi('lt','arrows','al',368,R2,()=>0,{icon:1});hi('dn','arrows','ad',428.5,R2,()=>0,{icon:1});hi('rt','arrows','ar',488.5,R2,()=>0,{icon:1});
+ [564,624,684.5,745].forEach((a,i)=>{const n=i+1;hi('g'+n,'keypgm',`KEY ${n}\nPGM`,a,R1,L('g'+n));hi('v'+n,'keypvw',`KEY ${n}\nPVW`,a,R2,L('v'+n))});
+ hi('l1','logo','LOGO\n1',805,R1,L('l1'));hi('l2','logo','LOGO\n2',805,R2,L('l2'));
+ [881,941].forEach((a,i)=>{const n=i+5;hi('g'+n,'dsk',`DSK ${i+1}\nPGM`,a,R1,L('g'+n));hi('v'+n,'dsk',`DSK ${i+1}\nPVW`,a,R2,L('v'+n))});
+ hi('bg','bg','TRANS\nBG',1064,R1,L('bg'),{hs:1.8});[1124.5,1185,1245].forEach((a,i)=>{hi('e'+(100+i),'dve','DVE\n'+(i+1),a,R1,L('e'+(100+i)));hi('w'+[1,2,32][i],'wsel',['h1','v1','heart'][i],a,R2,L('w'+[1,2,32][i]),{icon:1})});hi('rev','rev','REV',1064,R2,L('rev'),{hs:2.2});
  /* the two rows */
- const NM=['BLK\nMATTE','1/\nSTILL 1','2/\nSTILL 2','3/\nFLEX',4,5,6,7,8,9,10,11,12];for(const [r,b,c] of [['p',575,'r'],['q',690,'g']]){tp(rb(245,21,.1,1,HOLE),X(173+(857-173)/2),D(b),.02);NM.forEach((t,i)=>button(tp,r+i,r=='p'?'pgm':'pvw',String(t),X(173+i*56.8),D(b),17.8,17.8,S=>(r=='p'?S.pgm:S.pst)==i?c:0,{hs:i<4?1.75:3}))}
- for(const [id,t,a] of [['clip','CLIP',1139.5],['mix','MIX',1200],['wipe','WIPE\nDVE',1260.5]])button(tp,id,id,t,X(a),D(554.5),13.8,13.8,S=>S.tr==({clip:'Clip',mix:'MIX',wipe:'WIPE'})[id]||(id=='wipe'&&S.tr=='DVE')?'n':0,{hs:1.8});
- button(tp,'ftb','ftb','FTB',X(1200),D(619),19,19,S=>S.ftb?'n':0,{hs:2.6});button(tp,'cut','cut','CUT',X(1139.5),D(690),19,19,S=>S.push=='cut'?'n':0,{hs:2.6});button(tp,'auto','auto','AUTO',X(1260),D(690),19,19,S=>S.push=='auto'?'n':0,{hs:2.6});
- for(const [b,hiend] of [[595,1],[706.5,0]]){const m=new T.MeshBasicMaterial({color:'#123'}),e=P.flat(rb(5.6,3,.3,.4,m));tp(rb(7,4.2,.1,.6,HOLE),X(1084.5),D(b),.02);tp(e,X(1084.5),D(b),.1);k.part('barled',e);on.push(S=>{const mv=S.bar>.01&&S.bar<.99||S.push=='auto',f=mv&&(S.dir>0?hiend:!hiend);m.color.copy(col(f?'#3cff6a':'#1d3b28'))})}
- /* small square button in the recess: one in the drawing on page 148 */
- button(tp,'lcd','lcd','',-196.2,157.5,9.6,9.6,S=>S.lcd?'n':0,{H:4});
+ const NM=['BLK\nMATTE','1/\nSTILL 1','2/\nSTILL 2','3/\nFLEX',4,5,6,7,8,9,10,11,12],N2={4:'4/\nMULTIV',5:'5/\nMULTIV 2',6:'6/\nPGM',7:'7/\nPVW',8:'8/\nPG+DSK',9:'9/\nCLN PGM',10:'10/\nCLN PVW'};for(const [r,b,c] of [['p',575,'P'],['q',690,'Q']]){tp(rb(245,21,.1,1,HOLE),X(173+(857-173)/2),D(b),.02);NM.forEach((t,i)=>button(tp,r+i,r=='p'?'pgm':'pvw',String(r=='q'&&N2[i]||t),X(173+i*56.8),D(b),17.8,17.8,S=>S[c]?.[i]||0,{hs:i<4||r=='q'&&N2[i]?1.75:3}))}
+ for(const [id,t,a] of [['clip','CLIP',1139.5],['mix','MIX',1200],['wipe','WIPE\nDVE',1260.5]])button(tp,id,id,t,X(a),D(554.5),13.8,13.8,L(id),{hs:1.8});
+ button(tp,'ftb','ftb','FTB',X(1200),D(619),19,19,L('ftb'),{hs:2.6});button(tp,'cut','cut','CUT',X(1139.5),D(690),19,19,()=>0,{hs:2.6});button(tp,'auto','auto','AUTO',X(1260),D(690),19,19,L('auto'),{hs:2.6});
+ for(const [b,hiend] of [[595,1],[706.5,0]]){const m=new T.MeshBasicMaterial({color:'#123'}),e=P.flat(rb(5.6,3,.3,.4,m));tp(rb(7,4.2,.1,.6,HOLE),X(1084.5),D(b),.02);tp(e,X(1084.5),D(b),.1);k.part('barled',e);on.push(S=>{const mv=S.bar>.01&&S.bar<.99||S.L?.auto,f=mv&&(S.dir>0?hiend:!hiend);m.color.copy(col(f?'#3cff6a':'#1d3b28'))})}
+ /* small square button in the recess, page 14 */
+ button(tp,'lcd','lcd','',-196.7,164.4,9.6,9.6,()=>0,{H:4});
 
  /* sloping strip */
  {const g=new T.Group;g.add(rb(9.4,25,.12,1,HOLE));g.add(k.frame(u(9.4),u(25),u(.7),u(.9),u(1),BLK));put(g,rb(3.4,23.4,1.6,.6,dk('#3a3d45'),.2),0,0,.05);sp(g,-158.3,264,.03);k.part('slot',g)}
- button(sp,'rec','rec','RECORD',-81.2,261.2,16.4,16.4,S=>S.rec?'r':0,{H:4.6,hs:1.9});button(sp,'str','str','STREAM',-60.6,261.2,16.4,16.4,S=>S.str?'r':0,{H:4.6,hs:1.9});
+ [['br','BITRATE',1.75],['rs','RECORD\n+\nSTREAM',1.7],['rec','RECORD',1.9],['str','STREAM',1.9]].forEach(([id,t,h],i)=>button(sp,id,id,t,-85.4+i*20.6,261.2,16.4,16.4,L(id),{H:4.6,hs:h}));
+ /* lights for the data rate: high, mid, low */
+ [284.7,279.7,274.7].forEach((d,i)=>{const e=P.flat(rb(2.6,1.7,.3,.3,new T.MeshBasicMaterial({color:'#33363c'})));sp(rb(3.6,2.7,.06,.5,HOLE),-89.7,d,.02);sp(e,-89.7,d,.06);k.part('brled',e);on.push(S=>e.material.color.copy(col(i==(S.br??1)?'#f2f4f6':'#33363c')))});
+ /* printing on the strip, page 14; the model name stands on a light box */
+ {const x0=-160,w=205,h=44;sheet(st,w,h,.1,x0+w/2,h/2,g=>{const x=a=>a-x0,y=d=>h-(d-248.7)/cB;g.lineWidth=.4;tx(g,'SD CARD',x(-145.2),y(269.5),1.9,{w:15});tx(g,'SLOT',x(-145.2),y(265.6),1.9,{w:9});
+  /* card sign with an arrow */g.beginPath();[[-148,261.8],[-144,261.8],[-142.4,260.2],[-142.4,256.6],[-148,256.6]].forEach((p,i)=>i?g.lineTo(x(p[0]),y(p[1])):g.moveTo(x(p[0]),y(p[1])));g.closePath();g.stroke();g.beginPath();g.moveTo(x(-148),y(254.8));g.lineTo(x(-141.4),y(254.8));g.moveTo(x(-143.4),y(253.6));g.lineTo(x(-141.4),y(254.8));g.stroke();
+  ['H','M','L'].forEach((t,i)=>tx(g,t,x(-85.4),y(284.7-i*5),1.7));tx(g,'MOBILE CAST',x(-6),y(277.7),5.4,{w:80});g.fillRect(x(37.4),y(286.5),.7,y(253.6)-y(286.5));g.fillStyle='#b9bdc2';g.fillRect(x(-12.2),y(267),24.2,y(263.3)-y(267));tx(g,'HS-3200',x(-.1),y(265.2),2.4,{w:20,c:'#1a1c22'});tx(g,'12-CH HD PORTABLE',x(-12.2),y(260),2,{a:'left',w:42.6});tx(g,'VIDEO STREAMING STUDIO',x(-12.2),y(256.2),2,{a:'left',w:48})},8)}
  C.monitor(id=>S=>id=='mmv'&&S.mon!='pgm'&&S.mon!='hdmi'||id=='mpgm'&&S.mon=='pgm'||id=='mhdmi'&&S.mon=='hdmi'?'r':0,id=>id=='mpwr'?'mpwr':/^m(up|down|menu|enter)$/.test(id)?'mnav':/^m(vd|vu|mute)$/.test(id)?'mvol':/^m(hdmi|mv|pgm)$/.test(id)?'msrc':/^m(blue|ptn)$/.test(id)?'mtest':'mview');
  C.jack('phones',D(325),4.4);C.jack('headset',D(542),3.4);
 
@@ -31,12 +37,12 @@ function buildHS3200(k){
   G(333.5,254,523.5,402,'MENU',12.6);G(529.5,254,839.5,402,'KEYER',14,{dx:-10.5});g.beginPath();g.moveTo(x(774.5),y(254));g.lineTo(x(774.5),y(402));g.stroke();g.clearRect(x(808)-6.6,y(254)-1.4,13.2,2.8);tx(g,'LOGO',x(808),y(254),1.75,{w:11.4});G(845.5,254,976.5,402,'DSK',9.2);G(1028.5,254,1281.5,402,'TRANS EFFECT',32)})}
  {const x0=30,x1=1350,y0=130,y1=836;sheet(top,(x1-x0)/3.04,(y1-y0)/3.04/cA,.14,X((x0+x1)/2),(D((y0+y1)/2)-100)/cA,g=>{const x=a=>(a-x0)/3.04,y=b=>(b-y0)/3.04/cA,G=(a,b,c,d,n,w,q)=>group(g,x(a),y(b),x(c)-x(a),y(d)-y(b),n,w,q);
   tx(g,'VOL.',x(64),y(246),1.7,{w:6.4});tx(g,'+',x(68),y(228),2);tx(g,'-',x(68),y(267),2.2);g.lineWidth=.4;for(const q of [-1,1]){g.beginPath();g.arc(x(100),y(247.5),10.6,Math.PI+q*.2,Math.PI+q*.92,q<0);g.stroke()}
-  tx(g,'LCD',x(80),y(344),1.9,{w:7.6});tx(g,'INTERCOM',x(98),y(505),1.9,{w:20});
-  for(const [t,b,w,c] of [['HEADPHONE',324,20.6,369],['HEADSET',542,15.4,577]]){tx(g,t,x(40),y(b),1.7,{w,r:Math.PI/2});g.lineWidth=.45;g.beginPath();g.arc(x(42),y(c),2,-Math.PI*.8,Math.PI*.8);g.stroke();for(const q of [-1,1])g.fillRect(x(42)-1.9,y(c)+q*1.7-.7,1.5,1.4)}
-  g.lineWidth=.32;G(134,535.5,890.5,615.5,'PROGRAM',21.6,{dx:5});G(134,649.5,890.5,729.5,'PRESET',16.6,{dx:5});G(1104,521.5,1296.5,735.5,'TRANSITION',25.6);
+  tx(g,'MUTE',x(92.5),y(408),1.7,{w:9.2});
+  for(const [t,b,w,c] of [['HEADPHONE',324,20.6,369]]){tx(g,t,x(40),y(b),1.7,{w,r:Math.PI/2});g.lineWidth=.45;g.beginPath();g.arc(x(42),y(c),2,-Math.PI*.8,Math.PI*.8);g.stroke();for(const q of [-1,1])g.fillRect(x(42)-1.9,y(c)+q*1.7-.7,1.5,1.4)}
+  g.lineWidth=.32;G(134,535.5,890.5,615.5,'PROGRAM',21.6,{dx:5});G(134,649.5,890.5,729.5,'PREVIEW',19.8,{dx:5});G(1104,521.5,1296.5,735.5,'TRANSITION',25.6);
   tx(g,'DIGITAL VIDEO SWITCHER',x(1174.5),y(771),3,{w:71});g.beginPath();g.moveTo(x(1057),y(781));g.lineTo(x(1290),y(781));g.stroke();tx(g,'4:2:2  FRAME SYNCHRONIZER',x(1174.5),y(791),2.1,{w:62})})}
 
- /* ---------- rear, page 12 ---------- */
+ /* ---------- rear, page 13 ---------- */
  const cut=[[218,592],[218,450],[620,450],[620,390],[1355,390],[1355,450],[1830,450],[1830,592]].map(([a,b])=>[rx(a),Math.max(ry(b),1.6)]);C.rear([cut]);
  re.add(pl(cut,10.3,C.REAR,.1));const lp=(e,a,b,z=0)=>put(re,e,rx(a),ry(b),10.4+z);
  sheet(re,440,131,.12+C.RD,0,66,g=>{const x=a=>rx(a)+220,y=b=>131.5-ry(b),t=(q,a,b,h=1.75,o)=>tx(g,q,x(a),y(b),h,o),box=(a,b,c,d,r=1.4)=>{g.beginPath();g.roundRect(x(a),y(b),x(c)-x(a),y(d)-y(b),r);g.stroke()},clr=(a,b,w)=>g.clearRect(x(a)-w/2,y(b)-1.5,w,3),ln=(a,b,c,d)=>{g.beginPath();g.moveTo(x(a),y(b));g.lineTo(x(c),y(d));g.stroke()};g.lineWidth=.35;
@@ -66,7 +72,7 @@ function buildHS3200(k){
  {const g=P.rj45();lp(g,1685,521);k.part('lan',g)}lp(cy(1.1,.1,HOLE),1745,533,.05);
  {const g=new T.Group;g.add(k.frame(u(6.6),u(14.2),u(1.1),u(.6),u(.6),STEEL));g.add(rb(5.8,13.4,.1,.3,HOLE));put(g,rb(2,11.4,.9,.2,k.mat('#e9ebec',{roughness:.5})),1.2,0,.1);for(let i=0;i<4;i++)put(g,bx(.2,1.2,.1,P.GOLD),.1,-3.8+i*2.5,.9);lp(g,1784,514);k.part('usb',g)}
 
- /* the multiview, mode 3 (page 19), with the red and green box of page 20 */
- C.screen((g,S)=>{const L=(HSMV[S.mv||3]||HSMV[3]),W=1280,H=720,cell=(x,y,w,h,t,c)=>{g.fillStyle='#1b1e26';g.fillRect(x*W+2,y*H+2,w*W-4,h*H-4);g.fillStyle='#e8eaee';g.font=`600 ${h>.35?46:30}px Barlow,Arial`;g.textAlign='center';g.fillText(t,(x+w/2)*W,(y+h/2)*H+12);if(c){g.strokeStyle=c;g.lineWidth=8;g.strokeRect(x*W+5,y*H+5,w*W-10,h*H-10)}};
+ /* the multiview, Preset 3 (page 58), with the red and green box of page 18 */
+ C.screen((g,S)=>{const L=(HSMV[S.mv]||HSMV['Preset 3']),W=1280,H=720,cell=(x,y,w,h,t,c)=>{g.fillStyle='#1b1e26';g.fillRect(x*W+2,y*H+2,w*W-4,h*H-4);g.fillStyle='#e8eaee';g.font=`600 ${h>.35?46:30}px Barlow,Arial`;g.textAlign='center';g.fillText(t,(x+w/2)*W,(y+h/2)*H+12);if(c){g.strokeStyle=c;g.lineWidth=8;g.strokeRect(x*W+5,y*H+5,w*W-10,h*H-10)}};
   L.forEach(([t,x,y,w,h])=>cell(x,y,w,h,String(t),typeof t=='number'?(S.pgm==t?'#ee1c24':S.pst==t?'#22b14c':0):0))});
 }

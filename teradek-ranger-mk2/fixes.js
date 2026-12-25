@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["Teradek User Guide: Ranger Mk II and Micro (web pages)", "https://guide.teradek.com/m/ranger_micro_mk_ii", "read December 2026"]], "items": [
+{"id": "f1", "n": "The Bolt App does not show the unit", "u": ["Maker's page on this", "https://guide.teradek.com/a/1673762-troubleshooting-faq"], "do": [["Bluetooth is off; that is the standard setting", "Switch Bluetooth on, on the unit and on the phone."]], "k": "app connect"},
+{"id": "f2", "n": "No picture over an SDI or HDMI cable", "u": ["Maker's page on this", "https://guide.teradek.com/a/1673762-troubleshooting-faq"], "do": [["The cable can't carry 6G or 12G video, or it is damaged inside", "Use a suitable cable (HDMI 2.0) and check your cables regularly."]], "k": "no signal 4k"}]});

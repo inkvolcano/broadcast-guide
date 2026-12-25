@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>OCU-1 working screens</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626);--ok:light-dark(#00605f,#7fdedb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px;z-index:3}
+#w{max-width:600px;margin:0 auto;display:grid;gap:12px}
+/* the unit seen by the user: three buttons on top, round display in the middle, wheel around it (manual p. 25) */
+#u{background:#16181a;border:1px solid #3c4144;border-radius:10px;padding:14px;color:#fff;display:grid;grid-template-columns:62px minmax(0,300px) 62px;gap:12px;justify-content:center;align-items:center}
+.bs{grid-column:1/-1;display:flex;justify-content:center;gap:16px}.bs button{width:58px;height:50px;border:3px solid var(--led,#f2f4f3);background:#0c0d0e;font:500 24px/1 Barlow,sans-serif;border-radius:8px}.bs [data-a="b1"]{border-radius:25px 8px 8px 25px}.bs [data-a="b3"]{border-radius:8px 25px 25px 8px}.bs.led{--led:#2f7dff}
+.wh{height:150px;background:repeating-linear-gradient(#2b2f31 0 7px,#0c0d0e 7px 12px);border-radius:8px;font:600 14px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}.wh span{background:#0c0d0e;display:block;padding:6px 0}
+#sc{border-radius:50%;border:clamp(12px,5vw,24px) solid #1f2223;overflow:hidden;aspect-ratio:1;background:#000}#sc canvas{display:block;width:100%;border-radius:50%;touch-action:none;cursor:pointer}
+.xb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.xb span{font-weight:600;flex-basis:100%}.xb button{border:2px solid var(--ink);border-radius:5px;min-height:44px;padding:0 12px;font-weight:600}.xb [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#say{border-top:3px solid var(--ok);background:var(--soft);padding:12px 14px;border-radius:0 0 6px 6px}#say h3{margin:0 0 4px;font:600 21px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}#say p{margin:0 0 6px}#say a{color:var(--ok);font-weight:600}#say .n{color:var(--mut);font-size:15px;margin:0}
+@media(max-width:420px){#u{grid-template-columns:44px 1fr 44px;gap:7px;padding:9px}}
+</style></head><body><div id="w"><div id="u">
+<div class="bs" id="bs"><button data-a="b1">1</button><button data-a="b2">2</button><button data-a="b3">3</button></div>
+<button class="wh" data-a="w:-1" aria-label="Turn the wheel to the left"><span>◀<br>wheel</span></button>
+<div id="sc"><canvas width="600" height="600" role="img" tabindex="0"></canvas></div>
+<button class="wh" data-a="w:1" aria-label="Turn the wheel to the right"><span>▶<br>wheel</span></button></div>
+<div class="xb" id="xg"></div><div class="xb" id="xc"></div><div class="xb" id="xl"></div><div id="say" aria-live="polite"></div></div>
+<script src="lcd.js"></script><script src="menus.js"></script><script>
+{
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const url='https://www.arri.com/resource/blob/77688/e0c8d05da36659dae1a640166a202675/ocu-1-manual-data.pdf#page=',pg=a=>[].concat(a).map(n=>`<a href="${url+n}" target="_blank" rel="noopener">page ${n}</a>`).join(', ');
+const all=OCUMENU.tabs.flatMap(t=>t.items),by=Object.fromEntries(all.map(x=>[x.go,x])),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SP=['1:4','1:2','1:1','2:1','4:1'],AX=['FOCUS','IRIS','ZOOM'],VAL=["2' 6.0''",'T5.6 2/10','50mm'],OT=['motor','btn','sys'];
+/* lists: names as the manual prints them. go = item to explain; sub = second list, null = the manual names no choices */
+const FN=['FIZ','OVR','REC','LIM','Max SPD','SPD +','SPD -','F/I','SET TO F','SET TO I','SET TO Z',...Array.from({length:12},(_,i)=>'UB '+(i+1)),'CTRL LCK','TCH LCK','FOC TRK','OFF'],FG=['fiz','ovr','recb','lim','maxs','spd','spd','fi','setto','setto','setto',...Array(12).fill('ub'),'clck','tlck','trk','offb'];
+const L={m:{hue:'#7f7dff',n:['Speed','Direction','Motor Side','Motor Torque','Axis'],g:['speed','dir','side','torque','axis'],sub:[SP,null,null,['1','2','3','4'],['Focus','Iris','Zoom']],key:['sp',0,0,'tq','ax']},
+ y:{n:['Language','Flip Display','Display ☀','Button ☀','OVR Mode','REC Indicator','Menu Control','Disp. Timeout','Status','Presets'],g:['lang','flip','disp','bbr','ovrm','reci','mctl','tout','stat','pre'],sub:[['English','Spanish','Chinese','German'],null,['1','2','3','4','5'],['1','2','3','4','5'],['ALWAYS','STBY ONLY'],null,['TOUCH ONLY','MULTI'],['NEVER','3 SEC','10 SEC','30 SEC'],null,['Save','Load']],key:['lang','flip','disp','bbr','om','ri','mc','to',0,0]}};
+const V={sp:2,tq:0,ax:0,lang:0,flip:0,disp:4,bbr:4,om:0,ri:1,mc:0,to:0,b:['UB 1','FIZ','OVR']};
+let T=0,st=[],pos=.629,lim={a:.28,b:.878},cam='green',wcu=0,ovr=0,cal=0,clk=0,tlk=0,pop='',note='',foc=null,seg=1,pt=0;
+const top=()=>st.at(-1),stby=()=>cam=='green';
+/* what the display shows now */
+function lcd(){const s=top(),c={col:V.ri||cam=='blue'?cam:'off',lo:lim?.b!=null?Math.min(lim.a,lim.b):0,hi:lim?.b!=null?Math.max(lim.a,lim.b):1,pos,flip:V.flip,dim:(4-V.disp)*.13,led:!!ovr};
+ if(!V.ri)c.col='off';
+ if(s)return {...c,scr:'list',list:s.list,sel:s.sel,hue:s.hue};if(pop)return {...c,scr:'pop',val:pop};if(cal&&T==0)return {...c,scr:'cal'};
+ if(T==1)return {...c,scr:'btn',keys:V.b.map(t=>t.toUpperCase().replace(/^(SPD) /,'$1'))};if(T==2)return {...c,scr:'sys'};
+ return {...c,scr:'motor',ax:AX[V.ax],val:wcu&&!ovr?'No control':VAL[V.ax],sub:ovr?'OVR':SP[V.sp],lock:clk}}
+function ui(){const o=lcd(),c=$('#sc canvas');OCLCD.draw(c.getContext('2d'),600,600,o);c.setAttribute('aria-label',o.scr=='list'?'Menu, '+o.list[o.sel]+' is selected':[o.ax,o.val,o.sub,...(o.keys||[]),o.scr=='sys'?'SYSTEM':''].filter(Boolean).join(', '));
+ $('#bs').classList.toggle('led',!!ovr);document.querySelectorAll('#bs button').forEach((b,i)=>b.setAttribute('aria-label',`Button ${i+1}: ${V.b[i]}`));
+ const f=document.activeElement?.dataset?.a,q=(id,n,A,cur)=>$(id).innerHTML=`<span>${n}</span>`+A.map(([v,t])=>`<button data-a="${v}"${cur===undefined?'':` aria-pressed="${[].concat(cur).includes(v)}"`}>${t}</button>`).join('');
+ const s=top();q('#xg','Touch the display',s?[['g:up','Swipe up'],['g:down','Swipe down'],['g:tap','Tap'],['g:right','Swipe right: back']]:[['g:left','Swipe left'],['g:right','Swipe right'],...(cal&&T==0?[['g:up','Swipe up'],['g:down','Swipe down']]:[]),...(T==1?[1,2,3].map(n=>['h:'+(n-1),'Hold field '+n]):[['g:hold','Hold 1 second']]),['g:tap','Tap']]);
+ q('#xc','Try a camera status',[['c:blue','No camera'],['c:grey','Not ready'],['c:green','Standby'],['c:orange','Pre-recording'],['c:red','Recording']],'c:'+cam);q('#xl','Try a situation',[['x:wcu','WCU-4 has control'],['x:cal','New motor connected']],[wcu&&'x:wcu',cal&&'x:cal']);
+ if(f&&/^[gchx]:/.test(f))$(`[data-a="${f}"]`)?.focus({preventScroll:true});
+ const x=foc||(s?by[s.go||s.g[s.sel]]:by[OT[T]]||{n:'SYSTEM screen',what:'Hold the display for one second to open the system settings.',at:'Swipe left from the button screen',p:33});
+ $('#say').innerHTML=(note?`<p><b>${esc(note)}</b></p>`:'')+`<h3>${esc(x.n)}</h3><p>${esc(x.what)}</p>${x.opts?`<p>Choices: ${esc(x.opts)}.</p>`:''}${x.warn?`<p><b>Watch out:</b> ${esc(x.warn)}</p>`:''}<p class="n">Where: ${esc(x.at)}. Manual ${pg(x.p)}</p>`;tell(o)}
+const tell=o=>parent.postMessage({sim:{h:document.body.scrollHeight+4,state:{lcd:o||lcd(),led:!!ovr,rec:cam=='red'}}},'*');
+const flash=t=>{pop=t;clearTimeout(pt);pt=setTimeout(()=>{pop='';ui()},1500)};
+const openL=k=>st.push({k,list:L[k].n,g:L[k].g,sel:0,hue:L[k].hue}),openB=n=>{seg=n;st.push({k:'b',list:FN,g:FG,sel:Math.max(0,FN.indexOf(V.b[n]))})};
+const setAx=n=>{V.ax=n;ovr=0;note=`The wheel now controls ${AX[n].toLowerCase()}.`};
+function fn(t){foc=by[FG[FN.indexOf(t)]];
+ if(t=='FIZ')setAx((V.ax+1)%3);else if(/^SET TO/.test(t))setAx('FIZ'.indexOf(t.at(-1)));else if(t=='F/I'){if(V.ax==2)note='The axis is zoom. Set the axis to focus or iris first.';else setAx(1-V.ax)}
+ else if(t=='OVR'){if(!wcu)note='You already have control. Try “WCU-4 has control” first.';else if(!ovr&&V.om&&!stby())note='OVR Mode is STBY ONLY: you can only take over while the camera is in standby.';else{ovr^=1;note=ovr?'You have control. The buttons light up blue.':'The WCU-4 has control again.'}}
+ else if(t=='REC'){if(cam=='blue'||cam=='grey')note='The camera cannot record now.';else{cam=cam=='red'?'green':'red';note=cam=='red'?'The camera records.':'The camera stopped.'}}
+ else if(t=='LIM'){if(!lim){lim={a:pos};note='The first limit is set. Turn the wheel and press again.'}else if(lim.b==null){if(Math.abs(lim.a-pos)<.02)note='Turn the wheel first, then press again.';else{lim.b=pos;note='The second limit is set.'}}else{lim=null;note='The limits are gone.'}}
+ else if(t=='Max SPD')note='As long as you hold the button, the motor runs at 4:1.';else if(t=='SPD +'||t=='SPD -'){V.sp=cl(V.sp+(t=='SPD +'?1:-1),0,4);note='The speed is now '+SP[V.sp]+'.'}
+ else if(t=='CTRL LCK'){clk^=1;note=clk?'The wheel is locked.':'The wheel works again.'}else if(t=='TCH LCK'){tlk^=1;note=tlk?'The touch screen is locked.':'The touch screen works again.';if(tlk)st=[]}
+ else if(t=='FOC TRK')note='The focus follows the measured distance. Let go and it stays there.';else if(t=='OFF')note='No function is on this button.';else note=`Camera user button ${t.slice(3)} is pressed. The camera decides what happens.`}
+function pick(){const s=top(),i=s.sel;if(s.k=='b'){V.b[seg]=FN[i];st=[];note=`Button ${seg+1} is now ${FN[i]}.`;return}
+ if(s.set){s.set(i);return}const D=L[s.k],sub=D.sub[i],key=D.key[i],go=D.g[i];foc=by[go];
+ if(go=='pre'){st.push({list:sub,sel:0,go,set:n=>{if(n)st.push({list:['Reset'],sel:0,go,set:()=>{reset();note='Factory settings are back. The locks are off.'}});else note='The manual does not picture the list with the five places.'}});foc=null;return}
+ if(sub){st.push({list:sub,sel:V[key],hue:s.hue,go,set:n=>{V[key]=n;st.pop();note=`${D.n[i].replace(' ☀','')} is now ${sub[n]}.`;if(key=='ax')ovr=0;if(key=='lang'&&n)note+=' This copy stays in English.'}});foc=null;return}
+ if(key){V[key]^=1;note=go=='flip'?(V.flip?'The picture is upside down.':'The picture is the right way up.'):V.ri?'The ring shows the camera status again.':'The ring no longer shows the camera status.';return}
+ note=go=='stat'?'The manual does not picture this screen.':'The manual does not name the choices of this setting.'}
+function reset(){Object.assign(V,{sp:2,tq:0,ax:0,lang:0,flip:0,disp:4,bbr:4,om:0,ri:1,mc:0,to:0,b:['UB 1','FIZ','OVR']});st=[];T=0;lim={a:.28,b:.878};pos=.629;clk=tlk=ovr=0;pop=''}
+function act(a){const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),v=a.slice(i+1);note='';foc=null;
+ if(c=='c'){cam=v;foc=by.gauge;return ui()}if(c=='x'){if(v=='wcu'){wcu^=1;ovr=0;st=[];T=0;foc=by.ovr;note=wcu?'The display shows No control. Press the button with OVR to take over.':'The WCU-4 is gone. The wheel has control.'}else{cal^=1;st=[];T=0;foc=by.cal}return ui()}
+ if(c=='w'){if(clk){flash('Control is Locked');foc=by.clck;return ui()}if(wcu&&!ovr){note='No control: the WCU-4 has this axis. Take it over with OVR.';return ui()}const p=pos,lo=lim?.b!=null?Math.min(lim.a,lim.b):0,hi=lim?.b!=null?Math.max(lim.a,lim.b):1;pos=cl(pos+v*[.01,.02,.04,.08,.16][V.sp],lo,hi);note=pos==p?'The motor is at '+(lim?.b!=null?'your limit.':'the end of the lens.'):'The white line follows the motor. The value stays as on ARRI’s picture.';return ui()}
+ if(/^b[123]$/.test(c)){if(top()&&V.mc){if(c=='b1')st.pop();else if(c=='b2')top().sel=(top().sel+1)%top().list.length;else pick();note=note||'MULTI: the buttons work in the menu. The manual does not say which button does what, so this copy picked an order.';return ui()}fn(V.b[+c[1]-1]);return ui()}
+ if(tlk){flash('Touch Lock');foc=by.tlck;note='The touch screen is locked. Press the button with TCH LCK to unlock it.';if(!V.b.includes('TCH LCK'))note='The touch screen is locked.';return ui()}
+ const s=top();if(c=='h'){T=1;st=[];openB(+v);note='Choose what button '+(+v+1)+' does.';return ui()}
+ if(s){if(v=='up')s.sel=cl(s.sel+1,0,s.list.length-1);else if(v=='down')s.sel=cl(s.sel-1,0,s.list.length-1);else if(v=='right'){st.pop()}else if(v=='tap')pick();else if(c=='r'){s.sel=cl(s.sel+ +v,0,s.list.length-1)}return ui()}
+ if(cal&&T==0&&(v=='up'||v=='down')){cal=0;note=v=='up'?'The motor is being calibrated.':'You skipped the calibration.';foc=by.cal;return ui()}
+ if(v=='left')T=(T+1)%3;else if(v=='right')T=(T+2)%3;else if(v=='hold'){if(T==1){openB(seg)}else openL(T?'y':'m')}else if(v=='tap'&&T==1){foc=by.ub;note=V.b.some(t=>/^UB/.test(t))?'On the unit you now see which function the camera has on this user button.':'There is no camera user button on this screen now.'}
+ ui()}
+function go(g){const q=by[g];if(!q)return;note='';pop='';st=[];cal=0;tlk=clk=0;V.flip=0;const [c,v]=q.s.split(/:(.*)/);T=c=='m'||c=='motor'||c=='cal'?0:c=='y'?2:1;
+ if(c=='cal')cal=1;if(c=='m'||c=='y'){openL(c);top().sel=+v;const sub=L[c].sub[v];if(sub)pick()}if(c=='b'){const i=FN.findIndex((_,n)=>FG[n]==g);openB(seg);top().sel=i;note='Tap to put this function on button '+(seg+1)+'.'}foc=q;ui()}
+/* real touches on the display */
+{const c=$('#sc canvas');let p=null,h=0;const xy=e=>{const r=c.getBoundingClientRect(),q=V.flip?-1:1;return [((e.clientX-r.left)/r.width*2-1)*q,((e.clientY-r.top)/r.height*2-1)*q]};
+ c.addEventListener('pointerdown',e=>{if(e.button)return;p=xy(e);p.t=0;try{c.setPointerCapture(e.pointerId)}catch{}h=setTimeout(()=>{if(!p)return;const x=p[0];p=null;if(top()){return}act(T==1?'h:'+(x<-.26?0:x>.26?2:1):'g:hold')},900)});
+ c.addEventListener('pointermove',e=>{if(p){const q=xy(e);if(Math.hypot(q[0]-p[0],q[1]-p[1])>.15)clearTimeout(h)}});
+ c.addEventListener('pointerup',e=>{clearTimeout(h);if(!p)return;const q=xy(e),x=q[0]-p[0],y=q[1]-p[1],y0=p[1];p=null;if(Math.hypot(x,y)<.15){const s=top(),d=y0<-.62?-2:y0<-.2?-1:y0<.14?0:y0<.5?1:2;return act(s&&d&&s.sel+d>=0&&s.sel+d<s.list.length?'r:'+d:'g:tap')}act('g:'+(Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down'))});
+ c.addEventListener('pointercancel',()=>{clearTimeout(h);p=null});c.addEventListener('contextmenu',e=>e.preventDefault());
+ c.addEventListener('keydown',e=>{const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'tap',' ':'hold'}[e.key];if(k&&!e.repeat){e.preventDefault();act('g:'+(k=='hold'&&top()?'tap':k))}})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.go)go(g.go);else if(g.act)act(g.act)});
+document.fonts?.load('20px "Barlow Semi Condensed"').then(()=>ui(),()=>{});
+new ResizeObserver(()=>tell()).observe(document.body);window.__m={act,go,V,all,lcd,L,FN};ui();
+}
+</script></body></html>

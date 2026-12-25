@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>BirdDog P4K practice remote</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ptz-shared/sim.css">
+<style>:root{--rw:240px;--rp:220px;--kf:#aeb1b4;--ks:#85898c;--kh:#c5c8ca;--kt:#3d4144}#rc .bd{fill:#d1d2d4;stroke:#939598}#rc .deco{fill:#bcc3c8;stroke:#a5a9ac;stroke-width:.6}#rc .ar{fill:none;stroke:#3d4144;stroke-width:1.1;pointer-events:none}</style></head><body><div id="w">
+<div><div id="tv"><canvas id="cv" width="1280" height="720" role="img" aria-label="Practice picture of the camera"></canvas><div id="osd" hidden></div></div>
+<p id="st"></p><div id="say" aria-live="polite"></div><div id="keys" role="group" aria-label="Examples"></div></div>
+<div id="rb"><svg id="rc" viewBox="0 0 10 10" role="group" aria-label="Remote control"></svg></div>
+</div><script src="../ptz-shared/art.js"></script><script src="../ptz-shared/bird-remote.js"></script><script src="../birddog-p400/menus.js"></script><script src="menus.js"></script><script src="../webui-shared/webui.js"></script><script src="../ptz-shared/birdui.js"></script><script src="web.js"></script><script src="../ptz-shared/sim.js"></script><script>WEBUI.mount({host:document.getElementById("w"),main:"Remote control and camera menu",specs:PTZWEB,post})</script></body></html>

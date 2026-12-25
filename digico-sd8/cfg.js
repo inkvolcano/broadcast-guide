@@ -1,0 +1,7 @@
+/* What the SD8 has: 60 inputs, by default 6 mono and 6 stereo auxes and the same for groups, a 12 by 12 matrix, 12 control groups, 12 graphic EQs, and three fader sections with two layers of four banks (SD8 User Manual p. 14, 21, 55, 56, 62). Load before sdui.js. */
+const SDCFG = (() => { const seq = (k, a, b) => Array.from({ length: b - a + 1 }, (_, i) => k + (a + i)), pad = a => [...a, ...Array(12 - a.length).fill(0)], ch = a => [`Ch ${a}-${a + 11}`, 'Input Chan', seq('I', a, a + 11)], E = () => ['', '', pad([])];
+  return { frame: '#101114', name: 'SD8', sw: '1.0.76', rows: 3, v1: 1, nofn: 1, secs: ['L', 'C', 'R'], inputs: 60, nm: 6, ns: 6, mst: 'G7', buses: 25, sproc: 1, geq: 12, geqf: 36, mi: 12, mo: 12, ncg: 12, cgs: 12, nogc: 1, s2m: 0, rate: '48.0kHz', ports: ['0:Local I/O', '1:Rack 1', '2:Rack 2'],
+    rack8: [...Array(6).fill(['MIC', 'Mic']), ...Array(5).fill(['', '']), ['LIN', 'Line'], ['', ''], ['', '']], dg: { p: [92, 93, 94, 95], ports: [['1', '1:Rack 1', 'm1', 'OK', '57', '12/12/06', 'mic', 'mic', 'mic', 'mic', 'mic', 'mic', '', '', '', '', '', 'lin'], ['2', '2:MADI', 'm2', '', '56']] },
+    banks: { L: [ch(1), ch(25), ch(49), E(), E(), E(), E(), E()], R: [ch(13), ch(37), E(), E(), E(), E(), E(), E()],
+      C: [['Aux 1-12', 'Aux Output', seq('A', 1, 12)], ['Grp 1-12', 'Group Outp', seq('G', 1, 12)], ['Matrix 1-12', 'Matrix Outp', seq('X', 1, 12)], ['CG 1-12', 'Control Gro', seq('C', 1, 12)], E(), E(), E(), E()] } };
+})();

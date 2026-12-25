@@ -1,0 +1,60 @@
+/* Marshall CV350-10X and CV350-10XB. Facts: quick start guide (page 1: connectors, joystick and data; page 2: table of the menu). */
+{
+const T = (n, say, steps, o) => ({ n, say, steps, ...o }), M = CVPOVMENU(), m = (g, r, v) => 'm:' + g + ':' + r + (v ? ':' + v : '');
+Guide({
+ title: 'Marshall CV350-10X', maker: 'Marshall', example: 'zoom, focus, white balance, output format',
+ intro: 'The CV350-10X is a small full HD camera with a 10x zoom lens and autofocus. It sends video over 3G-SDI and HDMI. You zoom, focus and open the menu with a joystick on the rear. The CV350-10XB is the same camera for 59.94 and 29.97 frames per second.',
+ manual: { url: CVMAN, page: CVPAGE, name: 'Marshall CV350-10XB/10X Quick Start Guide (PDF)', date: 'from Marshall’s website', offset: 0, note: 'The guide has two pages. The second page is the table of the menu.' },
+ dist: 18, center: [0, 0, 0], floor: -3.1,
+ views: { main: { n: 'Whole camera', az: 30, el: 18, d: 18 }, front: { n: 'Front', az: 0, el: 4, d: 14 }, rear: { n: 'Rear', az: 180, el: 0, d: 14.5 }, reara: { n: 'Rear, angled', az: 212, el: 20, d: 17 }, right: { n: 'Side', az: 90, el: 0, d: 16 }, left: { n: 'Side with the name', az: -90, el: 0, d: 16 }, top: { n: 'Top', az: 0, el: 84, d: 17 }, under: { n: 'Underside', az: 0, el: -84, d: 16 } },
+ groups: [{ id: 'cam', n: 'Camera', zoom: 9 }, { id: 'rear', n: 'Rear', zoom: 5 }],
+ start: { n: 'Pick a part', what: 'Drag to turn the camera. Tap a part to read what it does. The practice joystick below also moves the joystick on this model.' },
+ controls: [
+  { id: 'zlens', n: 'Zoom lens', label: 'No label', g: 'cam', what: 'A lens with 10x optical zoom and autofocus. Digital zoom adds up to 12x.', spec: [['Focal length', '4.7 to 47 mm'], ['Largest opening', 'F1.6 to F3.0'], ['Angle of view', '57.7 degrees wide, 6.4 degrees tele']], p: 1, go: 'k:up', k: 'zoom focus objectief inzoomen scherpstellen' },
+  { id: 'irfront', n: 'Remote receiver, front', label: 'No label', g: 'cam', what: 'Receives the signal of an infrared remote control. The guide does not describe the remote.', p: 1, k: 'ir infrared remote afstandsbediening' },
+  { id: 'thread', n: 'Hole for the mount', label: 'No label', g: 'cam', what: 'Screw hole for a mount on a wall or ceiling. The two small holes beside it have no explanation in the guide.', p: 1, k: 'tripod ceiling wall mount bracket plafond muur statief' },
+  { id: 'body', n: 'Case', label: 'Marshall', g: 'cam', what: 'The case of the camera.', spec: [['Size', '95.0 x 60.5 x 58 mm (deep, wide, high)'], ['Temperature', '-20 to 60 °C']], warn: 'The size drawing gives 93.7 mm for the case without connectors. With the SDI connector, the drawing looks deeper than the 95.0 mm it names.', p: 1, k: 'size housing maat behuizing' },
+  { id: 'joystick', n: 'Joystick', label: 'Arrows', g: 'rear', what: 'Without the menu: up zooms in, down zooms out, right focuses near and left focuses far. Pressing it makes the camera focus once, when One Push AF is on.', use: 'Hold it for 2 seconds to open the menu. In the menu, up and down choose a line, left and right change it, and pressing it selects or leaves.', p: 1, go: 'k:hold', k: 'osd menu zoom focus button knop', try: [['Hold, 2 seconds', 'hold'], ['Press', 'set'], ['Up', 'up'], ['Down', 'down'], ['Left', 'left'], ['Right', 'right']] },
+  { id: 'irrear', n: 'Remote receiver, rear', label: 'No label', g: 'rear', what: 'A second receiver for an infrared remote control.', p: 1, k: 'ir infrared remote afstandsbediening' },
+  { id: 'power', n: 'Power terminals', label: '1.PWR+, 2.PWR-', g: 'rear', what: 'Two spring terminals for the wires of a 12 V supply. Terminal 1 is plus, terminal 2 is minus.', spec: [['Voltage', '12 V DC (7 to 15 V)'], ['Uses', 'up to 6 W, 5.5 W while the lens moves, 4.8 W when it is still']], p: 1, k: 'power supply voeding stroom plus minus 12v' },
+  { id: 'rs485', n: 'RS-485 terminals', label: '3.RS485+, 4.RS485-', g: 'rear', what: 'Two spring terminals for a control panel, so you can set the camera from a distance.', spec: [['Protocols', 'Pelco-P, Pelco-D, VISCA'], ['Speed', '2400 to 115200 baud'], ['Camera number', '1 to 255']], p: [1, 2], go: m('DISPLAY CONTROL', 'ADDRESS'), k: 'visca pelco remote control rcp afstandsbediening' },
+  { id: 'led', n: 'Power light', label: 'No label', g: 'rear', what: 'Lights when the camera has power.', p: 1, k: 'led power lamp licht' },
+  { id: 'sdi', n: '3G/HD-SDI', label: '3G/HD-SDI', g: 'rear', what: 'The video output, for a switcher, recorder or monitor.', spec: [['CV350-10X', '1080p60, 50, 30, 25; 1080i60, 50; 720p60, 50'], ['CV350-10XB', '1080p59.94, 29.97; 1080i59.94; 720p59.94'], ['Signal', '800 mV, 75 ohm']], p: [1, 2], go: m('DISPLAY CONTROL', 'RESOLUTION'), k: 'video out bnc uitgang format resolution' },
+  { id: 'hdmi', n: 'HDMI', label: 'HDMI', g: 'rear', what: 'A second video output, for a monitor or recorder with HDMI.', p: 1, go: m('DISPLAY CONTROL', 'RESOLUTION'), k: 'video out monitor beeldscherm' }
+ ],
+ tasks: [
+  T('Zoom in or out', 'zoom tele wide inzoomen uitzoomen', ['Close the menu.', 'Hold the joystick up to zoom in, or down to zoom out.'], { p: 1, go: 'k:up', part: 'joystick' }),
+  T('Focus by hand', 'manual focus near far scherpstellen handmatig', ['Close the menu.', 'Hold the joystick to the right for near, or to the left for far.', 'To keep it by hand, open FOCUS CONTROL and set FOCUS MODE to MANUAL.'], { p: [1, 2], go: m('FOCUS CONTROL', 'FOCUS MODE', 'MANUAL'), part: 'joystick' }),
+  T('Focus once', 'one push af autofocus scherpstellen', ['Set FOCUS MODE to PUSH in FOCUS CONTROL.', 'Close the menu and press the joystick.'], { p: [1, 2], go: m('FOCUS CONTROL', 'FOCUS MODE', 'PUSH'), part: 'joystick' }),
+  T('Open the menu', 'osd settings instellingen joystick', ['Hold the joystick for 2 seconds.', 'Push up or down to choose a line, left or right to change it.', 'Press to select. Choose EXIT to leave.'], { p: 1, go: 'k:hold', part: 'joystick' }),
+  T('Change the output format', 'resolution frame rate 1080p 1080i 720p 25 50 60 resolutie beeldformaat', ['Open DISPLAY CONTROL.', 'Change RESOLUTION.'], { p: 2, go: m('DISPLAY CONTROL', 'RESOLUTION'), part: 'sdi' }),
+  T('Change the zoom speed', 'zoom speed slow fast zoomsnelheid', ['Open FOCUS CONTROL.', 'Set ZOOM SPEED from 0 to 7.'], { p: 2, go: m('FOCUS CONTROL', 'ZOOM SPEED') }),
+  T('Limit the zoom', 'zoom limit tele wide digital grens', ['Open FOCUS CONTROL.', 'Set TELE LIMIT and WIDE LIMIT.'], { p: 2, go: m('FOCUS CONTROL', 'TELE LIMIT') }),
+  T('Save a zoom and focus position', 'preset recall store positie opslaan', ['Open FOCUS CONTROL, then USER PRESET.', 'Choose a number, up to 32, and use SAVE.'], { p: 2, go: m('USER PRESET', 'USER PRESET') }),
+  T('Lower the gain, less noise', 'gain agc noise grain ruis versterking iso', ['Open AE CONTROL.', 'Lower AGC LIMIT.'], { p: 2, go: m('AE CONTROL', 'AGC LIMIT') }),
+  T('Picture too dark or too bright', 'exposure brightness level helderheid belichting te donker te licht', ['Open AE CONTROL.', 'Change BRIGHTNESS.'], { p: 2, go: m('AE CONTROL', 'BRIGHTNESS') }),
+  T('Set the iris', 'iris aperture diafragma opening', ['Open AE CONTROL.', 'Choose IRIS PRIORITY or MANUAL.', 'Set IRIS from 0 to 17.'], { p: 2, go: m('AE CONTROL', 'IRIS') }),
+  T('Set a fixed shutter speed', 'shutter speed sluitertijd motion blur', ['Open AE CONTROL.', 'Choose SHUTTER PRIORITY or MANUAL.', 'Set SHUTTER, from 1/2 to 1/40000.'], { p: 2, go: m('AE CONTROL', 'SHUTTER') }),
+  T('Stop flicker from lamps', 'flicker 50hz 60hz banding led light knipperen', ['Open AE CONTROL.', 'Set FLICKERLESS to ON.'], { p: 2, go: m('AE CONTROL', 'FLICKERLESS', 'ON') }),
+  T('Brighter picture in the dark', 'slow shutter low light sens-up dss donker nacht', ['Open AE CONTROL.', 'Set DSS (SENS-UP) to a slower speed.'], { p: 2, go: m('AE CONTROL', 'DSS (SENS-UP)') }),
+  T('Set the white balance', 'colour wrong blue yellow kleur witbalans', ['Go to WB CONTROL.', 'Choose AWB or ATW for automatic, or INDOOR or OUTDOOR.', 'For MANUAL, set BLUE and RED yourself.'], { p: 2, go: m('MENU', 'WB CONTROL') }),
+  T('Measure the white balance with a white paper', 'one push white card calibrate witbalans papier', ['Hold a white paper in front of the camera.', 'Set WB CONTROL to PUSH.', 'Press the joystick.'], { p: 2, go: m('MENU', 'WB CONTROL', 'PUSH') }),
+  T('Bright window behind the subject', 'backlight blc wdr contrast tegenlicht', ['Open BACK LIGHT.', 'Set WDR/BLC to WDR or BLC, or choose SPOT for one area.'], { p: 2, go: m('BACK LIGHT', 'WDR/BLC') }),
+  T('Black and white picture', 'monochrome night infrared zwart wit nacht', ['Open IMAGE CONTROL.', 'Set day and night to NIGHT.'], { p: 2, go: m('IMAGE CONTROL', 'DAY/NIGHT', 'NIGHT') }),
+  T('Turn or mirror the picture', 'flip rotate upside down mirror ceiling ondersteboven spiegelen omdraaien', ['Open IMAGE CONTROL.', 'Set IMAGE FLIP to MIRROR, FLIP or ROTATION.'], { p: 2, go: m('IMAGE CONTROL', 'IMAGE FLIP') }),
+  T('Sharper or softer picture', 'detail sharpness edge scherpte', ['Open IMAGE CONTROL.', 'Change SHARPNESS.'], { p: 2, go: m('IMAGE CONTROL', 'SHARPNESS') }),
+  T('More or less colour', 'saturation colour level kleur verzadiging', ['Open IMAGE CONTROL.', 'Change COLOR LEVEL.'], { p: 2, go: m('IMAGE CONTROL', 'COLOR LEVEL') }),
+  T('Reduce noise in low light', 'dnr noise reduction dark ruisonderdrukking', ['Open IMAGE CONTROL.', 'Set 3D-DNR to LOW, MIDDLE or HIGH.'], { p: 2, go: m('IMAGE CONTROL', '3D-DNR') }),
+  T('Hide a part of the picture', 'privacy mask cover verbergen masker', ['Open DISPLAY CONTROL, then PRIVACY.', 'Choose the mask, its size, place and colour.'], { p: 2, go: m('PRIVACY', 'MASK NO') }),
+  T('Control the camera over RS-485', 'visca pelco rs485 remote rcp id baud rate afstandsbediening', ['Connect the plus wire to terminal 3 and the minus wire to terminal 4.', 'Open DISPLAY CONTROL.', 'Set ADDRESS and BAUDRATE the same as on the controller.'], { p: [1, 2], go: m('DISPLAY CONTROL', 'BAUDRATE'), part: 'rs485' }),
+  T('Connect the power', 'power supply wires voeding aansluiten 12v', ['Take a 12 V DC supply.', 'Put the plus wire in terminal 1 and the minus wire in terminal 2.'], { p: 1, part: 'power' }),
+  T('Change the menu language', 'language french german spanish taal', ['Open DISPLAY CONTROL.', 'Change LANGUAGE.'], { p: 2, go: m('DISPLAY CONTROL', 'LANGUAGE') }),
+  T('Go back to the factory settings', 'factory reset default fabrieksinstellingen', ['Hold the joystick for 2 seconds to open the menu.', 'Go to RESET and press the joystick.'], { p: 2, go: m('MENU', 'RESET') })
+ ],
+ menus: { title: 'Joystick and camera menu', intro: 'A working copy of the joystick, with the menu as a plain list. The guide has a table of the menu, but no picture of it.', frame: 'menu.html', tabs: MARTABS(M) },
+ modelNote: 'Built to the sizes in the quick start guide, with positions measured in Marshall’s straight photos.',
+ unsure: ['No source shows the underside, or the side opposite the one with the name. They are plain here.', 'The glass inside the lens is a simple stand-in.'],
+ gaps: ['The guide does not give the settings of a new camera, so the lines start empty.', 'Marshall also names a longer operation manual. It did not open on 25 December 2026, so it is not used here.', 'Line names in small letters are not from the guide.', 'The practice picture only changes with NIGHT. It does not zoom or focus.'],
+ build: k => CVOLD(k, 'cv350')
+});
+}

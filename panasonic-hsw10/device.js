@@ -7,7 +7,7 @@ const opts=x=>{const a=x.a,def=x.d==null||x.d===''?'':` Factory setting: ${x.t==
 const walk=(l,path,at,p)=>l.flatMap((x,i)=>{if(x.dup)return[];const go=[...path,i];return x.t=='m'?walk(x.c,go,[...at,x.as||x.n],x.p):[{n:x.as||x.n,at:at.join(', '),what:x.what,p:x.p,go:go.join('.'),opts:opts(x)}]});
 const tabs=HSW_M.map((m,i)=>({n:m.n,p:m.p,what:m.what,items:walk(m.c,[i],[],m.p)}));
 Guide({title:'Panasonic AV-HSW10',maker:'Panasonic',intro:'Compact live switcher: every button, lever, connector and menu setting explained from the official manual, with an on-screen menu you can practise on.',example:'picture in picture',
- manual:{url:'https://pro-av.panasonic.net/manual/pdf/AV-HSW10PJ.EJ_full(DVQP3077UA)_E.pdf',name:'AV-HSW10 Operating Instructions, DVQP3077UA',size:'PDF, 162 pages'},
+ manual:{url:'https://pro-av.panasonic.net/manual/pdf/AV-HSW10PJ.EJ_full(DVQP3077UA)_E.pdf',name:'AV-HSW10 Operating Instructions, DVQP3077UA',size:'162 pages'},
  sources:[{n:'Maker drawing (shape and places of the 3D model)',url:'https://pro-av.panasonic.net/en/download/cad/cad_data/AV-HSW10_cad.pdf'},{n:'Maker product page (photos: colours)',url:'https://pro-av.panasonic.net/en/products/av-hsw10/'}],
  dist:20,center:[0,0,0],floor:-1.62,
  views:{hero:{n:'Overview',az:22,el:44,d:20},top:{n:'Panel',az:0,el:76,d:17.5},left:{n:'Buses',az:0,el:66,d:10.5,t:[-1.8,.8,.6]},right:{n:'Transitions',az:0,el:66,d:10.5,t:[2.9,.8,.6]},front:{n:'Front',az:0,el:8,d:22},side:{n:'Fan side',az:90,el:8,d:17},lside:{n:'Power side',az:-90,el:8,d:17},rear:{n:'Rear',az:180,el:10,d:21}},

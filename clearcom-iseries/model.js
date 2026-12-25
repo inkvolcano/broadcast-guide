@@ -1,8 +1,9 @@
 /* Clear-Com i-Series panels, 3D models. 1 unit = 20 mm. 482.6 x 45 x 210 mm (user guide page 68, datasheet page 2).
    Front measured on Clear-Com's square-on photo of the i-1430E (0.4195 mm for each pixel), rear on the photo of the i-1470E (0.3788 mm).
+   The i-1200E and i-1400E are the same case with paper label modules, checked on Clear-Com's photos.
    I-1410E and E-1410E: arrangement from the figures on page 15 of the user guide; rear of the E-1410E from the drawing on page 55. */
 function buildIS(k,id){
- const T=k.T,S=.05,m=v=>v*S,A=k.scene,EX=id=='e1410',PAD=/^i14[37]0$/.test(id),AUX=id=='i1470',PAPER=id=='i1110',NM={i1210:2,i1110:1}[id]||4,H=43,D=210,FZ=D/2,TH=11;
+ const T=k.T,S=.05,m=v=>v*S,A=k.scene,EX=id=='e1410',PAD=/^i14[37]0$/.test(id),AUX=id=='i1470',PAPER=/^i1(110|200|400)$/.test(id),NM={i1210:2,i1200:2,i1110:1}[id]||4,H=43,D=210,FZ=D/2,TH=11;
  const lin=c=>new T.Color(c).convertSRGBToLinear(),mat=(c,o={})=>new T.MeshStandardMaterial({color:lin(c).multiplyScalar(o.metalness>.5?.8:.5),envMapIntensity:o.metalness>.5?.85:.22,roughness:.65,metalness:.05,side:T.DoubleSide,...o});
  const BLUE='#363f5e',RB='#28365e',blue=(o={})=>mat(BLUE,{roughness:.72,...o}),steel=(c='#d6d4cd')=>mat(c,{metalness:.88,roughness:.28}),blk=(o={})=>mat('#15171a',{envMapIntensity:.12,...o}),flat=c=>new T.MeshBasicMaterial({color:lin(c),side:T.DoubleSide}),INK='#eef1f6';
  const at=(g,o,x,y,z=0)=>k.put(g,o,m(x),m(y),m(z)),turn=(p,mt,n=40)=>{const g=new T.LatheGeometry(p.map(([r,z])=>new T.Vector2(m(r),m(z))),n);g.rotateX(Math.PI/2);return k.mesh(g,mt)};
@@ -50,7 +51,7 @@ function buildIS(k,id){
   /* display: bezel and window with two lines of 24 characters */
   const d=k.group(g,0,m(-.6),0);
   if(!PAPER){d.add(k.frame(m(66.6),m(15.4),m(1.5),m(1.1),m(.8),blk({roughness:.35})));at(d,k.box(m(65.4),m(14.2),m(.2),blk()),0,0,-1.4);const w=at(d,k.screen(m(64.4),m(13.2),1030,(c,W,HH,s)=>isLCD(c,W,HH,s.pw===0?null:s.d?.[M])),0,0,-.6);P('disp',d,5)}
-  else{/* holder for paper labels: two strips between metal grooves */at(d,k.box(m(65.4),m(14.2),m(.3),blk()),0,0,-1.6);for(const y of [7,-7])at(d,k.box(m(65.4),m(.8),m(2.2),blue()),0,y,-.7);const w=at(d,k.screen(m(62.4),m(12.8),1000,(c,W,HH,s)=>isPaper(c,W,HH,s.paper||IS_LAB[0])),.4,0,-1.2);P('paper',d,5)}}
+  else{/* holder for paper labels: two strips between metal grooves */at(d,k.box(m(65.4),m(14.2),m(.3),blk()),0,0,-1.6);for(const y of [7,-7])at(d,k.box(m(65.4),m(.8),m(2.2),blue()),0,y,-.7);const w=at(d,k.screen(m(62.4),m(12.8),1000,(c,W,HH,s)=>isPaper(c,W,HH,IS_PAP[M])),.4,0,-1.2);P('paper',d,5)}}
  /* function key module */
  {const x0=135.5,x1=218,C=176.8;plate(x0,x1,EX?x0+2:x0+4,EX?x1-2:x1-3);if(!EX){const g=k.group(F,m(C),0,0),X=[-31.3,-17.05,-2.75,11.4],Y=i=>13.6-9.05*i,TX=(q,t,x,h,o={})=>txt(q,t,x,0,h,{color:'#22252a',w:500,z:2.16,...o});
   ['GN MIC','HS MIC','SPKR ON','LISTEN'].forEach((t,i)=>{const n=['gn','hs','sp','li'][i];P(['gnmic','hsmic','spkr','listen'][i],key(g,X[0],Y(i),11.5,6.3,s=>s.pw===0?null:s[n],q=>TX(q,t,0,2.05,{mw:9.4})),4,{press:1})});

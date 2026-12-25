@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice beltpack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#23282a;color:#eef2f2;font:16px/1.45 Barlow,system-ui,sans-serif;padding:14px}
+button{font:600 15px "Barlow Semi Condensed",Barlow,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}a{color:#8fe6e0}
+.pack{background:#131516;border-radius:14px;padding:14px;display:grid;gap:14px}.lab{color:#e0c07a;font:600 14px "Barlow Semi Condensed",sans-serif}
+.top{display:flex;gap:10px;align-items:flex-end;justify-content:space-between}.top>div{flex:1 1 0;display:grid;gap:5px;justify-items:center;text-align:center}.top button{width:100%;max-width:92px;height:54px;border:0;border-radius:10px;background:#8b8e90;color:#111;font-size:16px;touch-action:none}.top .o{border-radius:50%}.top .r{border-radius:50%;background:#050505;color:#eee;width:66px;height:66px;box-shadow:0 0 0 5px #2c2f31}.top button:active,.k button:active{filter:brightness(.75)}
+.l{display:inline-block;width:13px;height:13px;border-radius:50%;background:#5e6265;vertical-align:-2px}.l.on{background:#ff3a52;box-shadow:0 0 10px #ff3a52}.ll{display:flex;gap:10px;justify-content:center}
+.side{display:grid;grid-template-columns:minmax(66px,1fr) minmax(0,300px) minmax(66px,1fr);gap:12px;align-items:center;justify-content:center;border-top:1px solid #34393b;padding-top:14px}.k{display:grid;gap:12px}.k button{height:50px;border:0;border-radius:25px;background:#8b8e90;color:#111}.k .held{background:#ffe08a}
+canvas{width:100%;display:block;border-radius:4px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.bar button{min-height:44px;border:1px solid #59666a;border-radius:4px;background:#23282a;padding:0 11px}.bar [aria-pressed=true]{background:#ffe08a;color:#15191a}
+.say{min-height:150px;margin-top:12px}.say h3{font:600 20px "Barlow Semi Condensed",sans-serif;margin:0 0 3px}.say p{margin:0 0 5px;max-width:64ch}small{font-size:14px;color:#b9c4c4}
+@media(max-width:520px){body{padding:8px}.pack{padding:10px}.top{gap:6px}.top button{font-size:14px}.top .r{width:56px;height:56px}.side{gap:8px}}
+</style></head><body><div id="a"></div><script src="lcd.js"></script><script src="menus.js"></script><script src="belt.js"></script></body></html>

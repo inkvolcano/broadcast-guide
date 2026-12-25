@@ -18,7 +18,7 @@ const tabs=HS_M.map(([b,fs],m)=>{const items=[],byF={};
  return {n:b.length>1?'ME1 to ME4':b[0],p:fs[0][1],what:ABOUT[m]||'',items}});
 const common='main frame AV-HS73U2 and menu panel AV-HS60C3. Every button, lever, connector and menu setting is explained from the official manual, with a menu panel you can practise on.';
 Guide({title:'Panasonic AV-HS7300',maker:'Panasonic',intro:'Large live switcher with four mix effect rows: control panel AV-HS60C2, '+common,example:'chroma key',
- manual:{url:'https://pro-av.panasonic.net/manual/pdf/AV-HS7300E(DVQP1793XA)_E.pdf',name:'AV-HS7300 Operating Instructions, DVQP1793XA',size:'PDF, 213 pages'},
+ manual:{url:'https://pro-av.panasonic.net/manual/pdf/AV-HS7300E(DVQP1793XA)_E.pdf',name:'AV-HS7300 Operating Instructions, DVQP1793XA',size:'213 pages'},
  sources:[{n:'Dimension drawing by the maker (shape and places of the 3D model)',url:'https://pro-av.panasonic.net/en/download/dimension/pdf/hs7300_dimensions.pdf'},{n:'Brochure by the maker (photos: colours)',url:'https://pro-av.panasonic.net/en/download/brochure/pdf/av-hs7300.pdf'}],
  dist:30,center:[0,0,0],floor:-1.6,
  models:[{id:'c2',n:'With panel AV-HS60C2',over:{}},{id:'c4',n:'With panel AV-HS60C4',over:{views:HS_VIEWS(1),intro:'Large live switcher with four mix effect rows: compact control panel AV-HS60C4, '+common}}],

@@ -1,0 +1,9 @@
+/* AK-UCU500 web page and setup program: the shared blue page of the later AK-UCU600, whose pictures were made with an AK-UCU500, checked against the pictures in manual VQT5M18A. */
+window.WEBP=(()=>{const W=STUDIO_WEB('ucu600');W.pages=W.pages.filter(p=>p.set!='np'&&p.set!='admin');delete W.sets.np;delete W.sets.admin;
+ W.note=W.note.replace(/ Most of them show.*$/,'');for(const k of ['Product info.','System mode','First account'])delete W.intro[k];
+ const PG={123:106,125:109,126:110,127:111,128:112,130:115,131:115,132:116,133:117,134:118,139:123,140:124,142:126,145:129,146:130,119:103,120:104},f=p=>Array.isArray(p)?p.map(f):PG[p]??p;
+ for(const p of W.pages){p.p=f(p.p);if(p.id=='vip')p.p=[116,117,118];if(p.id=='net')p.p=[125,126];if(p.id=='back')p.p=130;if(p.id=='reset')p.p=129;if(p.id=='live')p.p=[109,110];if(p.id=='livej')p.p=109;
+  for(const i of p.items||[])i[2]=f(i[2]);for(const r of p.rows||[])if(r[2]?.p)r[2].p=f(r[2].p)}
+ const info=W.pages.find(p=>p.id=='info'),v='1.00-00-0.00';info.p=129;info.rows=[['Model no.','AK-UCU500'],['MAC address','00-80-45-2F-26-01'],['g','Firmware version'],['CPU Software',`SOFTWARE ${v}\nNETWORK ${v}`,{w:'Versions of the main software and the network software.'}],['FPGA',['UHD','HS','RETURN','MAIN','INCOM'].map(x=>`${x} FPGA ${v}`).join('\n'),{w:'Versions of the logic chips.'}],['/g'],['Viewer software installation counter','0',{w:'How often the viewer software was installed from this unit.'}]];
+ const vip=W.pages.find(p=>p.id=='vip');for(const r of vip.rows){const n=r[0],o=r[2];if(typeof o!='object'||!o)continue;o.p??=/^(H\.264 tr|Internet)/.test(n)?118:/^(Transmission p|Burst|Control t)/.test(n)?119:/^(Frame|Max bit|Refresh interval$|Image quality$)/.test(n)&&!/Quality 1/.test(r[1])?120:/^(Transmission t|Unicast)/.test(n)?121:/^Multicast/.test(n)?122:undefined;if(o.p===undefined)delete o.p}
+ return W})();

@@ -1,0 +1,16 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["JVC TM-1011G instructions (PDF)", "https://manuals.jvckenwood.com/download/files/LCT1989-001A-H.pdf", "20 pages, LCT1989-001A-H"]], "items": [
+{"id": "f1", "n": "The monitor does not turn on", "p": [16], "do": [["The plug is loose", "Push it in firmly."], ["The main power switch is off", "Turn it on."], ["On DC power the battery is empty", "Charge or replace it."]], "k": "no power, dead"},
+{"id": "f2", "n": "There is power but no picture", "p": [16], "do": [["The wrong input is chosen", "Choose the right input."], ["The cable is loose", "Connect it firmly."], ["The source is off or its output is set wrongly", "Check the source."], ["The monitor does not support the signal", "Check the list of formats in the manual."]], "k": "black screen"},
+{"id": "f3", "n": "There is no sound", "p": [16], "do": [["The volume is down", "Turn it up."], ["The cable is loose, or the source is off", "Check both."]], "k": "no audio"},
+{"id": "f4", "n": "Out of range", "msg": 1, "p": [5], "do": [["The monitor does not support this signal", "Check the list of formats in the manual."]], "k": "no picture"},
+{"id": "f5", "n": "No Sync", "msg": 1, "p": [5], "do": [["The wrong input is chosen or the cable is loose", "Check both."], ["The source sends no picture", "Turn it on and check its output."]], "k": "no picture, no signal"},
+{"id": "f6", "n": "The colors are wrong or missing", "p": [16], "do": [["The picture settings were changed", "Reset the picture adjustments."], ["The white balance is wrong", "Adjust or reset it."]], "k": "black and white"},
+{"id": "f7", "n": "The picture is blurred or unnatural", "p": [16], "do": [["The contrast or brightness is off", "Adjust it."]]},
+{"id": "f8", "n": "The buttons on the monitor do not work", "p": [8], "do": [["\"Control Lock\" is on", "Set it to \"Off\"."], ["External control, such as MAKE, controls the monitor", "Turn external control off."]], "k": "locked"},
+{"id": "f9", "n": "Some items are missing in the menu", "p": [8], "do": [["They do not apply to this input or signal", "Change the input or signal."]]},
+{"id": "f10", "n": "The screen goes blank and input lamps flash", "p": [3], "do": [["The monitor found a fault itself", "Note which lamps flash, turn the monitor off and give that to your dealer."], ["You turned it on again too soon", "Turn it off and wait at least 10 seconds."]], "k": "blinking"},
+{"id": "f11", "n": "The picture shakes", "p": [16], "do": [["A motor, transformer or other magnetic field is near", "Move the monitor away, or use another outlet."]], "k": "flicker"},
+{"id": "f12", "n": "Patches with wrong colors", "p": [7], "do": [["A speaker or magnet is near, or the monitor was moved while it was on", "Move the device away and press DEGAUSS. Wait 30 minutes between presses."]]},
+{"id": "f13", "n": "The picture shakes", "p": [16], "do": [["A strong magnetic field is close by", "Move that device away from the monitor."]], "k": "unstable, wobble"},
+{"id": "f14", "n": "You see the whole picture with dark edges around it", "p": [17], "do": [["UNDER SCAN is on", "Turn it off."]], "k": "small picture"}]});

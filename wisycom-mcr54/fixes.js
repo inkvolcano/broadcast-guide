@@ -1,0 +1,4 @@
+/* Problem solver: the maker's own fixes, from the manual. Made from fixes-source/ by the thread "Add problem solver to site". Do not edit here. */
+Fixes({"checked": "24 Dec 2026", "man": [["MCR54 / MCR54-DUAL user manual (PDF)", "https://wisycom.com/app/uploads/2024/10/MCR54-en-u14-A5.pdf", "October 2024"]], "items": [
+{"id": "f1", "n": "The sync with a transmitter fails", "p": [14], "do": [["The infrared windows do not face each other", "Hold them in front of each other and turn on IR on the transmitter."], ["The transmitter does not reach this frequency", "Choose a frequency inside its range."]], "k": "IR, pairing"},
+{"id": "f2", "n": "The Info menu shows a number above 0 at Diagnostic", "p": [22], "do": [["The receiver has alarms", "Press SEL to open the list. Each one has a short text and a code."]], "k": "alarm, error"}]});

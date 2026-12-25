@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCARLET-W 5K practice menus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+#lcd{display:block;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/10;background:#000;cursor:pointer}
+#ty{display:none;gap:8px;max-width:960px;margin:0 auto;padding:10px 14px;background:#26292b}#ty.on{display:flex}#ty input{flex:1;min-width:0;min-height:40px;border:1px solid #6b7173;border-radius:5px;background:#0e0f10;padding:4px 10px}#ty button{min-height:40px;padding:4px 18px;border:1px solid #454b4d;border-radius:5px;background:#34383a}
+#say{min-height:4.4em;margin:0 auto;padding:10px 14px;max-width:960px;background:#1b1e1f;font-size:15px}#say small{color:#a9b0b1}
+#pad{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:center;max-width:960px;margin:0 auto;padding:14px;background:#202223}
+#sd{display:grid;gap:8px;justify-items:center}#side{width:178px;height:142px;background:#000;border:1px solid #050606}#sd div{display:flex;gap:9px}
+#pad button{border:1px solid #050606;border-radius:5px;background:#34383a;box-shadow:inset 0 1px 0 #4c5153;min-width:40px;min-height:38px;padding:0 10px;font-weight:600}#pad button:active{background:#1c1e1f}#sd button{border-radius:50%;padding:0}#sd .w{border-radius:19px;padding:0 10px}
+#nav{display:grid;grid-template-columns:repeat(3,46px);gap:6px}#nav button{padding:0}.wh{display:grid;gap:8px}.wh button{min-width:120px}
+.bt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;max-width:960px;margin:0 auto;padding:12px 14px}.bt button{min-height:38px;padding:3px 14px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.bt #rec{border-color:#d1452c}.bt #rec[aria-pressed=true]{background:#d1452c}
+.bt label{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:#c9cfd0;min-height:34px}.bt input{width:18px;height:18px;accent-color:#86d3d1}
+.bt p{flex-basis:100%;margin:0;font-size:13.5px;color:#a9b0b1}
+@media(max-width:480px){#say{font-size:14px;padding:8px 10px}.bt,#pad{padding:10px}#pad{gap:12px}}
+</style></head><body>
+<canvas id="lcd" role="img" aria-label="Copy of a monitor with the menus of the camera"></canvas>
+<form id="ty"><input id="tx" aria-label="Value" autocomplete="off"><button>OK</button></form>
+<p id="say" aria-live="polite"></p>
+<div id="pad"><div id="sd"><canvas id="side" width="445" height="356" role="img" aria-label="Copy of the small screen of the DSMC2 SIDEKICK"></canvas><div><button data-k="A">A</button><button data-k="B">B</button><button data-k="C">C</button><button data-k="D">D</button><button data-k="AD" class="w">A+D</button></div></div>
+<div id="nav"><span></span><button data-k="UP" aria-label="Up">▲</button><span></span><button data-k="LT" aria-label="Left">◀</button><button data-k="ENT" aria-label="ENTER">●</button><button data-k="RT" aria-label="Right">▶</button><span></span><button data-k="DN" aria-label="Down">▼</button><span></span></div>
+<div class="wh"><button data-k="CCW">↺ Wheel</button><button data-k="CW">Wheel ↻</button></div><div class="wh"><button data-k="MENU">MENU</button><button data-k="MODE">MODE</button></div></div>
+<div class="bt"><button data-k="PWR">PWR/REC</button><button data-k="OFF">Hold PWR/REC</button><button data-k="REC" id="rec" aria-pressed="false">REC</button><button data-k="UK1">User 1</button><button data-k="UK2">User 2</button><button data-k="U12">User 1+2</button><label><input type="checkbox" data-o="lens">Lens that sends data</label><label><input type="checkbox" data-o="tc">Timecode signal connected</label><label><input type="checkbox" data-o="sync">Genlock signal connected</label>
+<p>The upper screen is the picture on a monitor, viewfinder or RED Touch LCD. Tap it, or use the wheel and the keys. The small screen and its keys are those of the DSMC2 SIDEKICK, a control unit for the side of the camera.</p></div>
+<script src="../red-shared/dsmc.js"></script><script src="../red-shared/dsmcmenus.js"></script><script src="../red-shared/dsmc2menus.js"></script><script src="menus.js"></script>
+<script>
+{const $=q=>document.querySelector(q),L=RedDSMC(DRG),S=L.start({}),cv=$('#lcd'),sd=$('#side');let sent='',w0=0,last=performance.now(),was='';
+const post=f=>{if(parent==window)return;const m=JSON.stringify(S);if(m==sent&&!f)return;sent=m;parent.postMessage({sim:{h:document.documentElement.offsetHeight,state:{lcd:m,rec:S.rec,med:S.med,pwr:S.pwr,evt:S.v['Settings/Recording/Indicator/SSD Tally Light']?1:0}}},'*')};
+const paint=()=>{L.draw(cv.getContext('2d'),cv.width,cv.height,S);if(sd)L.side(sd.getContext('2d'),445,356,S)};
+const show=()=>{paint();const s=$('#say');s.textContent=S.msg+' ';if(S.mp){const m=document.createElement('small');m.textContent='Guide p. '+S.mp;s.append(m)}$('#rec').setAttribute('aria-pressed',!!S.rec);for(const q of document.querySelectorAll('[data-o]'))q.checked=S.o[q.dataset.o];
+ const t=L.top(S),on=t?.t=='txt',id=on?t.p+S.st.length:'';$('#ty').className=on?'on':'';if(on&&id!=was){$('#tx').value=t.s;if(document.hasFocus()){$('#tx').focus({preventScroll:true});$('#tx').select()}}was=id;post()};
+const key=k=>{L.press(S,k);show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();L.hit(S,(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*600/r.height);show()});
+$('#ty').onsubmit=e=>{e.preventDefault();L.txtOK(S,$('#tx').value);show()};$('#tx').oninput=e=>{const t=L.top(S);if(t?.t=='txt'){t.s=e.target.value;paint();post()}};
+for(const q of document.querySelectorAll('[data-o]'))q.onchange=()=>{S.o[q.dataset.o]=q.checked;show()};
+addEventListener('message',e=>{const m=e.data?.guide;if(e.source!=parent||!m)return;if(m.go)L.go(S,m.go);if(m.act)for(const k of m.act.split('>')){if(k.startsWith('go:'))L.go(S,k.slice(3));else L.press(S,k)}show()});
+setInterval(()=>{const n=performance.now(),dt=Math.min(2,(n-last)/1000);last=n;if(document.hidden)return;if(L.tick(S,dt))post();paint()},250);
+const fit=()=>{if(innerWidth==w0)return;w0=innerWidth;cv.width=Math.min(1600,Math.round(cv.clientWidth*Math.min(2.5,devicePixelRatio||1)));cv.height=Math.round(cv.width*.625);show();post(1)};new ResizeObserver(fit).observe(document.documentElement);document.fonts?.ready.then(()=>{show();post(1)});Promise.all(['400 20px Roboto','500 20px Roboto','700 20px Roboto','400 20px "Barlow Semi Condensed"','500 20px "Barlow Semi Condensed"'].map(f=>document.fonts?.load(f))).then(paint,()=>{});fit();
+window.__sim={L,S,key,show}}
+</script></body></html>

@@ -1,0 +1,13 @@
+/* The display and the tally light of the 4K converters: manual pages 5 and 13. */
+try { const t = parent.document.documentElement.dataset.theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+const $ = i => document.getElementById(i), ID = document.documentElement.dataset.model, C = { green: '#12b352', red: '#e0161d', off: '#3a3d40' }, st = { tally: 'green', disp: true }; let T = [];
+const show = o => { Object.assign(st, o); $('lt').style.setProperty('--h', C[st.tally]); const c = $('lcd'); BD4KLCD(c.getContext('2d'), c.width, c.height, ID, st); post(); };
+const A = { boot: ['Start', 'The fan starts. After about 20 seconds the network light starts to flash. Another 20 seconds later the display comes on. This practice goes faster. The manual does not say what the light on the end does meanwhile.', 5, [[{ disp: false, tally: 'off' }, 0], [{ disp: true }, 3500]]],
+  read: ['Read the address', 'The last line shows the connector in use and the IP address. Type that address in a browser on your computer.', 5, [[{ disp: true }, 0]]],
+  ...(ID == 'quad' ? {} : { program: ['On air', 'Red: this picture is on air (program). Set Onboard Tally to On and use a video switcher that sends tally.', 13, [[{ tally: 'red', disp: true }, 0]]], preview: ['Next', 'Green: this picture is on preview.', 13, [[{ tally: 'green', disp: true }, 0]]], off: ['Tally off', 'The light no longer shows the tally.', 13, [[{ tally: 'off' }, 0]]] }) };
+$('keys').innerHTML = [['boot', 'Switch it on'], ['read', 'Read the IP address'], ['program', 'On air'], ['preview', 'On preview'], ['off', 'Tally off']].filter(([k]) => A[k]).map(([k, n]) => `<button data-k="${k}" aria-pressed="false">${n}</button>`).join('');
+function post() { try { parent.postMessage({ sim: { h: $('w').offsetHeight, state: { ...st } } }, '*'); } catch (e) {} }
+function press(k) { const a = A[k]; if (!a) return; T.forEach(clearTimeout); T = []; $('say').innerHTML = `<b>${a[0]}</b>${a[1]} <a href="${BD4K[ID].doc}#page=${a[2] + 2}" target="_blank" rel="noopener">Manual, page ${a[2]}</a>`; document.querySelectorAll('#keys button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k)); a[3].forEach(([o, t]) => t ? T.push(setTimeout(() => show(o), t)) : show(o)); post(); }
+$('keys').addEventListener('click', e => e.target.dataset.k && press(e.target.dataset.k));
+addEventListener('message', e => { const g = e.data && e.data.guide; if (!g) return; const k = g.act || (g.go || '').replace(/^k:/, ''); if (A[k]) press(k); });
+addEventListener('resize', post); $('say').innerHTML = '<b>Try the display</b>Choose what happens. The display and the light on the 3D model follow.'; show({});

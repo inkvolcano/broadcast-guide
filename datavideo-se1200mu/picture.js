@@ -1,4 +1,4 @@
-/* The pictures of the practice panel: sources, wipes, keys and the multiview. All drawn here, nothing from the manual except the layout of the multiview (page 17) and the wipe patterns (pages 27, 28). */
+/* The pictures of the practice panel: sources, wipes, keys and the multiview. All drawn here, nothing from the manual except the layout of the multiview (page 24) and the wipe patterns (page 39). */
 const Pic=(()=>{
 const W=384,H=216,mk=(w=W,h=H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const rgb=(l,s,h)=>{h=((h%360)+360)%360;const v=l/100*255,m=v*(1-s/100),x=v-(v-m)*Math.abs((h/60)%2-1)*1-0,q=Math.floor(h/60),y=m+(v-m)*(1-Math.abs((h/60)%2-1));return [[v,y,m],[y,v,m],[m,v,y],[m,y,v],[y,m,v],[v,m,y]][q].map(Math.round)};

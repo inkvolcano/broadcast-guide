@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mic 2 practice screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#s{position:relative;max-width:560px;aspect-ratio:1000/430;background:#000;border-radius:14px;overflow:hidden;border:10px solid #0c0d0e;touch-action:none;user-select:none}
+#s canvas{width:100%;height:100%;display:block}#s button{position:absolute;background:none;border:0;border-radius:12px}#s button:hover{background:#ffffff26}#s button.on{box-shadow:inset 0 0 0 3px #ff8a4d}
+#no{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:3% 8%;background:#000e;color:#dfe6e6}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button,.l button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600}.b button[aria-pressed=true]{background:#ff8a4d;color:#0f1717;border-color:#ff8a4d}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0;max-width:75ch}#p small{color:#b9c5c5;font-size:14px;display:block}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0}.l button{text-align:left}#p ul{margin:8px 0;padding-left:20px}#p label{display:block;margin:12px 0;max-width:360px}#p input{width:100%;height:44px;accent-color:#ff8a4d;display:block}[hidden]{display:none!important}
+</style></head><body><div id="w">
+<div id="s"><canvas width="1306" height="562"></canvas><div id="hot"></div><div id="no" hidden></div></div>
+<div class="b" id="g" role="group" aria-label="Pages"></div>
+<div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),T=MENUS.tabs,all=T.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x]));
+const L=M2_UI.L,TAB={rx:3,tx:4,gen:5},LV=['rx','tx','gen'],CH={Stereo:'S',Mono:'M','Safety Track':'Ms'};
+const st={tab:0,item:null,scr:'home',lv:'main',mi:0,ti:1,on:true,lock:false,msg:'',t:[{g:3,rec:true,nc:true},{g:2,rec:false,nc:true}]},pick={'r_mode':'Stereo','h-32':'Off'};pick['h-ch']='Stereo';pick.t_off='On';
+const face=()=>({scr:st.scr,off:!st.on,lv:st.lv,mi:st.mi,ti:st.ti,ch:CH[pick.r_mode],rg:2,bf:pick['h-32']=='On',t:st.t});
+const show=i=>{const t=T[i];st.tab=i;st.item=null;st.scr=t.scr;st.msg='';if(t.lv){st.lv=t.lv;st.mi=0}};
+const item=id=>{const x=by[id],t=T[x.ti];st.item=id;st.tab=x.ti;st.msg='';st.scr=x.scr||t.scr;if(t.lv)st.lv=t.lv;if(x.mi!=null)st.mi=x.mi};
+const hot=()=>!st.on||st.lock?[]:M2_UI.hot[st.scr]||[];
+const cur=()=>st.lv=='main'?null:L[st.lv][st.mi][0];
+const step=d=>{const n=L[st.lv].length;st.mi=(st.mi+d+n)%n;st.scr='menu';if(st.lv!='main')st.item=cur();else st.item=null};
+const open=()=>{if(st.lv=='main')show(TAB[LV[st.mi]]);else item(cur())};
+function dial(d){if(st.lock)return;if(st.scr=='menu'||st.scr=='brand'){d=='p'?open():step(d=='+'?1:-1);return}
+ st.msg=d=='p'?'Now turn the dial to change the gain. The manual does not say how you choose between the receiver and a transmitter, or how far the gain goes.':'Press the dial first.'}
+function act(a){if(!st.on&&a!='b-rp')st.on=true;
+ if(a=='sw-down')show(2);else if(a=='sw-up'||a=='sw-up2'){show(1);st.ti=a=='sw-up'?0:1}else if(a=='sw-home')show(0);else if(a=='nx')step(1);else if(a=='pv')step(-1);else if(a=='m-cur')open();
+ else if(by[a]){const x=by[a];if(st.item==a&&x.to!=null){show(1);st.ti=x.to;return}if(x.flip&&st.item==a)flip(x);item(a)}}
+const flip=x=>{const t=st.t[st.ti];t[x.flip]=!t[x.flip]};
+$('#g').innerHTML=T.map((t,i)=>`<button data-t="${i}">${esc(t.n)}</button>`).join('');
+const nm=i=>i=='m-cur'?(st.lv=='main'?L.main[st.mi][1]:by[cur()].n):by[i].n;
+function ui(){const x=by[st.item],t=T[st.tab],C=$('canvas');C.setAttribute('role','img');C.setAttribute('aria-label','Touchscreen of the receiver');M2_UI.draw(C.getContext('2d'),1306,562,face());
+ $('#no').hidden=st.on;$('#no').textContent='Receiver off';
+ $('#hot').innerHTML=hot().map(([i,l,tp,w,h])=>`<button data-a="${i}" class="${st.item==i?'on':''}" aria-label="${esc(nm(i))}" title="${esc(nm(i))}" style="left:${l/10}%;top:${tp/4.3}%;width:${w/10}%;height:${h/4.3}%"></button>`).join('');
+ document.querySelectorAll('#g button').forEach((b,i)=>b.setAttribute('aria-pressed',i==st.tab));
+ const dl='<div class="b" role="group" aria-label="Dial"><button data-d="-">Turn left</button><button data-d="+">Turn right</button><button data-d="p">Press the dial</button></div>';
+ let h='';if(st.scr=='menu')h+=`<div class="b"><button data-a="pv">Previous</button><button data-a="nx">Next</button>${st.lv=='main'?`<button data-a="m-cur">Open ${esc(nm('m-cur'))}</button>`:'<button data-a="sw-down">Back to the menu</button>'}</div>`;
+ if(st.lock)h+='<p><b>The screen is locked.</b> Press the power button to unlock it.</p>';
+ if(x){h+=`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.${x.src?' '+esc(x.src)+'.':''}</small><p>${esc(x.what)}</p>${x.opts?`<ul>${x.opts.split('. ').map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}`;
+  if(x.dial)h+=dl+(st.msg?`<p>${st.msg}</p>`:'');
+  if(x.pw)h+=`<div class="b"><button data-c="pw">${st.on?'Hold to turn off':'Hold to turn on'}</button>${st.on?'<button data-c="lk">Press once</button>':''}</div>`;
+  if(x.bt)h+=`<div class="b"><button data-c="bt">${x.lab}</button></div><p>${x.bt=='rec'?'Recording':'Noise reduction'} is ${st.t[0][x.bt]?'on':'off'}.</p>`;
+  if(x.flip)h+=`<div class="b"><button data-c="flip" aria-pressed="${!!st.t[st.ti][x.flip]}">${st.t[st.ti][x.flip]?'On':'Off'}</button></div>`;
+  if(x.v)h+=`<div class="b" role="group" aria-label="${esc(x.n)}">${x.v.map(v=>`<button data-v="${esc(v)}" aria-pressed="${pick[x.id]==v}">${esc(v)}</button>`).join('')}</div>${x.exp?`<p>${esc(x.exp[pick[x.id]])}</p>`:''}${/^h-|r_mode|t_off/.test(x.id)?'':'<small>The manual does not say which one is set at first.</small>'}`;
+  if(x.to!=null)h+='<div class="b"><button data-c="to">Open the controls</button></div>'}
+ else h+=`<h2>${esc(t.n)}</h2><p>${esc(t.what)}</p>`;
+ h+=`<div class="l">${st.tab==2?L.main.map((m,i)=>`<button data-t="${3+i}">${m[1]}</button>`).join(''):t.items.filter(q=>q.id!=st.item&&!q.hide).map(q=>`<button data-a="${q.id}">${esc(q.n)}</button>`).join('')}</div>`;$('#p').innerHTML=h;send()}
+const send=()=>parent.postMessage({sim:{h:$('#w').offsetHeight,state:face()}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sw)return;const d=b.dataset;
+ if(d.v){pick[st.item]=d.v;if(st.item=='h-ch')pick.r_mode=d.v;if(st.item=='r_mode')pick['h-ch']=d.v;if(st.item=='t_32')pick['h-32']=d.v;if(st.item=='h-32')pick.t_32=d.v}else if(d.d)dial(d.d);else if(d.c=='pw'){st.on=!st.on;st.lock=false}else if(d.c=='lk'){st.lock=!st.lock}else if(d.c=='to')act(st.item);else if(d.c=='flip')flip(by[st.item]);else if(d.c=='bt'){const k=by[st.item].bt;st.t[0][k]=!st.t[0][k]}
+ else if(d.t)show(+d.t);else act(d.a);ui()});
+let s0=null,sw=false;$('#s').addEventListener('pointerdown',e=>{s0=[e.clientX,e.clientY];sw=false});addEventListener('pointerup',e=>{if(!s0)return;const x=e.clientX-s0[0],y=e.clientY-s0[1];s0=null;if(Math.max(Math.abs(x),Math.abs(y))<40||!st.on||st.lock)return;sw=true;setTimeout(()=>sw=false,60);
+ const v=Math.abs(y)>Math.abs(x),r=$('#s').getBoundingClientRect();if(v)act(st.scr=='home'?(y>0?'sw-down':e.clientX-r.left<r.width/2?'sw-up':'sw-up2'):st.lv!='main'&&st.scr=='menu'?'sw-down':'sw-home');else if(st.scr=='menu')act(x<0?'nx':'pv');else return;ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;act(g.go||g.act);ui()});
+new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>
