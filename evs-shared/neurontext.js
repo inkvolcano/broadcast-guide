@@ -249,5 +249,5 @@ const T={
  rsrc:['Sources','Choose a source. The search field finds one by number or name.'],rdst:['Destinations','Choose a destination. The green text is the source that it has now.'],
  rtake:['Take (routing)','Makes the route from the chosen source to the chosen destination.']
 };
-T.ioda[2]=T.iora[2]='';
+T.ioda[2]=T.iora[2]=ANN;
 return{T,FMT,PATHS,range,p2,ANN}})();

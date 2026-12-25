@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PM5000 digital control section</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#22262c}body{font:500 15px/1.4 "Barlow Semi Condensed",Barlow,"Segoe UI",system-ui,sans-serif;color:#eceef0}main{max-width:900px;margin:0 auto;padding:10px;display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #9cc6ff;outline-offset:2px}
+.p{background:#3b4048;border:1px solid #5c636d;border-radius:10px;padding:14px;display:grid;grid-template-columns:112px 1fr 190px;gap:14px;align-items:start}
+.c{display:grid;gap:8px}.c>span,.a>span{font-size:12px;letter-spacing:.04em;color:#d3d8de;text-align:center}
+.b{min-height:46px;border-radius:5px;border:1px solid #858d98;background:#d9dcdf;color:#15181b;font-weight:600;font-size:13px;line-height:1.1;padding:12px 4px 4px;position:relative;width:100%}.b i{position:absolute;top:5px;left:50%;width:20px;height:5px;margin-left:-10px;border-radius:2px;background:#6a6f75}.b.on i{background:#ff3b22;box-shadow:0 0 6px #ff3b22}.b.pl{padding-top:4px}.b:hover,.n button:hover{filter:brightness(1.12)}
+.l{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;min-height:30px}.l i{width:11px;height:11px;border-radius:50%;background:#1a1d20;border:1px solid #81888f}.l.on i{background:#ffb02e}
+.s{background:#0a0b0d;border-radius:7px;padding:10px;display:grid;gap:8px}canvas{display:block;width:100%}.r{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.n{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.n button{min-height:50px;border-radius:5px;border:1px solid #858d98;background:#eceeef;color:#15181b;font-weight:700;font-size:18px;line-height:1}.n small{display:block;font-size:10px;font-weight:600;margin-top:3px;white-space:nowrap}.n .t{font-size:12px}
+.f{animation:f 1s steps(1) infinite}@keyframes f{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.f{animation:none}}
+.m{padding:12px;border-radius:8px;background:#2c323a;border:1px solid #505964;display:grid;gap:4px;min-height:112px;align-content:start}.m .y{color:#ffd257}.m small{font-size:13px;color:#cbd2d9}
+.h{display:flex;flex-wrap:wrap;gap:8px}.h p{width:100%;margin:0;font-size:13.5px;color:#d0d6dc}.h button{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #66707c;background:#2a3038;font-size:14px;text-align:left}.h button:hover,.h .on{background:#465160}.h b{color:#ff9a86;font-weight:600;margin-right:4px}
+@media(max-width:640px){.p{grid-template-columns:1fr;padding:9px}.p>.s1{order:-1}.c.k{grid-template-columns:repeat(3,1fr)}.c.k .l,.c.k>span{grid-column:1/-1;min-height:0}}
+</style></head><body><main>
+<div class="p" role="group" aria-label="Digital control section">
+<div class="c k"><div class="l" data-l="delay"><i></i>MONITOR DELAY</div><button class="b" data-k="util"><i></i>UTILITY</button><button class="b" data-k="title"><i></i>TITLE</button><button class="b" data-k="alpha"><i></i>ALPHABET</button><span>ASSIGN MODE</span><button class="b" data-k="vca"><i></i>VCA</button><button class="b" data-k="mute"><i></i>MUTE</button><button class="b" data-k="fade"><i></i>FADE TIME</button></div>
+<div class="c s1"><div class="g"><button class="b pl" data-k="undo">RECALL UNDO</button><button class="b pl" data-k="recall">RECALL</button></div>
+<div class="s" id="s"><div class="r"><canvas id="a" width="440" height="220" role="img"></canvas><canvas id="b" width="440" height="150" role="img"></canvas></div><canvas id="d" width="1080" height="150" role="img"></canvas></div>
+<div class="g"><button class="b" data-k="preview"><i></i>PREVIEW</button><button class="b pl" data-k="store">STORE</button></div></div>
+<div class="c"><div class="n" id="n"></div><div class="g"><button class="b pl" data-k="dec">DEC</button><button class="b pl" data-k="inc">INC</button></div></div></div>
+<div class="m" id="m" aria-live="polite"></div>
+<div class="h" id="o"></div><div id="u" class="c"></div>
+</main><script src="screens.js"></script><script>
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let s=PMAPP.fresh('c52'),bl=0;
+$('n').innerHTML=[['1','!“#'],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ']].map(([a,b])=>`<button data-k="${a}">${a}<small>${b}</small></button>`).join('')+'<button class="t" data-k="clear">CLEAR EXIT</button><button data-k="0">0<small>SPACE</small></button><button class="t" data-k="enter">ENTER</button>';
+$('o').innerHTML='<p>Things you do outside this section</p><button data-k="card">Memory card in or out</button><button data-k="pwstore">Switch on with STORE held</button><button data-k="pwmute">Switch on with ASSIGN MODE MUTE held</button>';
+{const G=[...new Set(PMAPP.U.slice(1).map(u=>u.c))];$('u').innerHTML=G.map(c=>`<div class="h"><p>${c}</p>${PMAPP.U.map((u,i)=>u&&u.c==c?`<button data-k="go:u:${i}" data-u="${i}"><b>U${String(i).padStart(2,'0')}</b>${esc(u.n)}</button>`:'').join('')}</div>`).join('')}
+function lcd(){const D=PMAPP.show(s);if(bl){if(D.sf)D.sc='   ';if(D.fl)D.par=[...D.par.padEnd(12)].map((c,i)=>i>=D.fl[0]&&i<D.fl[1]?' ':c).join('')}for(const [i,k] of [['a','scene'],['b','msg'],['d','par']]){const c=$(i);PMAPP.paint(c.getContext('2d'),c.width,c.height,D,k)}}
+function draw(){bl=0;lcd();const D=PMAPP.show(s),l=PMAPP.lamps(s),f=PMAPP.info(s);$('a').setAttribute('aria-label','Scene display: '+D.sc);$('b').setAttribute('aria-label','Message display: '+(D.msg||'empty'));$('d').setAttribute('aria-label','Parameter display: '+(D.par||'empty'));
+document.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',!!l[b.dataset.k]));document.querySelector('[data-l]').classList.toggle('on',l.delay);document.querySelectorAll('[data-u]').forEach(b=>b.classList.toggle('on',s.U&&s.un==b.dataset.u));document.querySelector('[data-k=card]').classList.toggle('on',!!s.card);
+$('m').innerHTML=`<b>${esc(f[0])}</b>`+(s.note?`<span class="y">${esc(s.note)}</span>`:'')+`<span>${esc(f[1])}</span><small>Manual page ${PMAPP.page(s).join(', ')}. The displays may have another letter shape on the console.</small>`;
+parent.postMessage({sim:{h:document.querySelector('main').offsetHeight+2,state:JSON.parse(JSON.stringify(s))}},'*')}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{bl=!bl;lcd()},450);
+function key(a){PMAPP.key(s,a);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){key(b.dataset.k);if(b.dataset.u&&$('s').getBoundingClientRect().top<0)$('s').scrollIntoView({block:'center'})}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide;if(!g)return;if(g.act)key(g.act);if(g.go){PMAPP.go(s,g.go);draw()}});addEventListener('resize',draw);draw();
+</script></body></html>

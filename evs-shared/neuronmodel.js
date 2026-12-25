@@ -22,7 +22,7 @@ window.NEURONBOX=(k,o)=>{
    g.fillStyle='#6a6e70';for(const [x,y] of [[190,30],[256.5,30],[190,313],[256.5,313],[190,441],[256.5,441],[190,556],[256.5,556],[223.4,8],[223.4,579]]){g.beginPath();g.arc(x*q,y*q,3.2*q,0,7);g.fill()}},{roughness:.45,metalness:.3});
   top.rotation.x=-Math.PI/2;k.part('case',k.put(root,top,0,(HH+.05)*u,0));
   const sd=()=>art(L,44,1600,(g,q)=>{g.fillStyle='#9a9d9e';g.fillRect(0,0,2e3,2e3);g.fillStyle='#1b1d1f';for(let r=0;r<3;r++)for(let i=0;i<10+(r==1);i++)hexr(g,(66+i*8.8-(r==1?4.4:0))*q,(22+r*6.4)*q,3.9*q);g.fillStyle='#6a6e70';for(const [x,y] of [[67,7],[184,7],[356,7],[519,7],[51,35],[197,35],[343,35],[436,35]]){g.beginPath();g.arc(x*q,y*q,2.6*q,0,7);g.fill()}},{roughness:.45,metalness:.3});
-  for(const s of [-1,1]){k.part('case',k.put(root,box(1.4,44,L,sheet),s*(B-.7)*u,0,0));const f=k.face(root,s<0?'front':'rear',s*(B+.06)*u,0,0),a=sd();if(s>0){const uv=a.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i))}k.part('vents',k.put(f,a,0,0,0),{zoom:9})}
+  for(const s of [-1,1]){k.part('case',k.put(root,box(1.4,44,L,sheet),s*(B-.7)*u,0,0));const f=k.face(root,s<0?'front':'rear',s*(B+.06)*u,0,0),a=sd();if(s>0){const uv=a.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i))}k.part('vents',k.put(f,a,0,0,0),{zoom:9,at:[(s<0?-1:1)*4.6,0,0]})}
   k.put(root,box(440,40,4,dark),0,0,(ZF-24)*u);k.put(root,box(440,40,4,dark),0,0,(ZR+24)*u)}
  /* ---- ears: always at the front ---- */
  for(const s of [-1,1]){const w=17,m=dc?sheet:paint,sh=k.shape([[-w/2,-HH],[w/2,-HH],[w/2,HH],[-w/2,HH]].map(p=>p.map(v=>v*u)));for(const y of [-15.9,15.9]){const h=new T.Path;h.absarc(-1.9*u,y*u,3.5*u,Math.PI/2,Math.PI*1.5);h.absarc(1.9*u,y*u,3.5*u,-Math.PI/2,Math.PI/2);sh.holes.push(h)}

@@ -19,7 +19,7 @@ function kit(S,sc){
   p(x,y,w,s,o={}){const z=o.z||11,m=Math.floor(w/(z*.55));let L=[],a='';for(const q of String(s).split(' ')){if((a+' '+q).trim().length>m){L.push(a.trim());a=q}else a+=' '+q}L.push(a.trim());L.forEach((q,i)=>d.t(o.a=='middle'?x+w/2:x,y+i*z*1.35,q,o));return L.length*z*1.35},
   hot(x,y,w,h,name,a,o={}){out+=`<g class="z" role="button" tabindex="${o.t??0}" data-a="${esc(a)}" aria-label="${esc(name)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/></g>`},
   help(x,y,w,h,k){use(k);d.hot(x,y,w,h,TX[k]?.[0]||k,'h:'+k)},
-  g(x,y,w,h,t,o={}){const c=o.c||GB,z=o.z||11;d.r(x,y,w,h,o.f,c,4);if(t){const tw=t.length*z*(o.b?.64:.56)+8;d.r(x+8,y-z/2-1,tw,z+3,o.bg||'#535353');d.t(x+12,y,t,{c:o.tc||(o.c?c:'#fff'),b:o.b,z,w:tw-8})}},
+  g(x,y,w,h,t,o={}){const c=o.c||GB,z=o.z||11;d.r(x,y,w,h,o.f,c,4);if(t){const tw=Math.min(w-14,t.length*z*(o.b?.64:.56)+8);d.r(x+8,y-z/2-1,tw,z+3,o.bg||'#535353');d.t(x+12,y,t,{c:o.tc||(o.c?c:'#fff'),b:o.b,z,w:tw-8})}},
   /* a choice list */
   sel(x,y,w,val,k,o={}){use(k);const id=o.id||d.id(),v=V[id]??val,h=o.h||17,f=o.f||(o.k?'#535353':'#fff'),tc=o.tc||(o.k?'#fff':'#111');d.r(x,y,w,h,f,o.s||'#cfcfcf',2);d.r(x+w-13,y,13,h,o.dis?'#6d6d6d':'#4a4a4a','#cfcfcf',2);d.r(x+w-9,y+4,5,h-8,o.dis?'#8a8a8a':'#e6e6e6',0,2);d.t(x+4,y+h/2+.5,v,{z:o.z||11,c:o.dis?'#9a9a9a':tc,w:w-19,b:o.b});if(!o.dis)d.hot(x,y,w,h,(TX[k]?.[0]||'')+': '+v,`d:${id}:${k}`,o);if(S.open==id)S.pop={x,y:y+h,w,k,id,v,opts:o.opts||TX[k][2]?.split('|')||[]};return v},
   /* a field. ro = read only (gray) */
@@ -65,6 +65,7 @@ function mount(){
  const go=(p,add)=>{const s=B.by[p];if(!s)return;if(add&&s.dlg)S.back.push(S.p);else if(!s.dlg)S.back=[];S.p=p;S.open=null;S.msg=s.n+'. '+s.what+page(s.p)};
  const say=k=>{const t=TX[k];if(t)S.msg=`${t[0]}. ${t[1]}${t[2]?` Choices: ${t[2].split('|').join(', ')}.`:''}${page(t[4]||B.by[S.p].p)}`};
  const act=a=>{const [k,...r]=a.split(':');
+  if(k=='go')return go(r.join(':'),1);
   if(k=='h'){S.open=null;return say(r[0])}
   if(k=='g'){const t=TX[r[1]];go(r[0],1);if(t)S.msg=t[1]+page(t[4]||B.by[r[0]].p);return}
   if(k=='tab')return go(r[0]);

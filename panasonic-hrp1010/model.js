@@ -74,7 +74,7 @@ window.RP1010_BUILD=k=>{const OLD=!!window.RP10_OLD,R=ROP_TOOLS(k),{T,m,mt,put,t
   const sc=screw(2,STEEL,.6);sc.rotation.x=PI/2;put(K,sc,0,-14.95,17);part('mped',put(L,K,0,0,0),{turn:1,zoom:3,at:[0,0,47]})}
  /* ---- connectors on the ledge behind the display, facing up ---- */
  {const C=new T.Group;C.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(-1,0,0),new T.Vector3(0,0,1),new T.Vector3(0,1,0)));C.position.set(0,109.7,0);M.add(C);/* here x = to the left seen from the front, y = z of the panel, z = up */
-  const N={n:[0,1,0],zoom:2.4,az:0,el:0},at=(o,x,z,h=.2)=>put(C,o,-x,z,h),W={color:OLD?'#26292c':'#dfe2e4'},X=OLD?[-31,-13.6,-19,36]:[-30.6,-13.5,0,26.6],LM=OLD?dull('#26292c'):m.WHT;
+  const N={n:[0,-.53,.85],zoom:2.4,az:0,el:.2},at=(o,x,z,h=.2)=>put(C,o,-x,z,h),W={color:OLD?'#26292c':'#dfe2e4'},X=OLD?[-31,-13.6,19,36]:[-30.6,-13.5,0,26.6],LM=OLD?dull('#26292c'):m.WHT;
   put(C,k.ext(sq(100,31.5,1),.3,OLD?mt('#b9c0c4',{metalness:.3,roughness:.5,envMapIntensity:.5}):m.EDGE,.05),0,16);
   part('lan',at(G([k.frame(16.6,13.8,3,.8,.4,NI)],[rect(15,12.2,.3,DEEP)],...[...Array(8)].map((_,i)=>[rect(.5,4.5,1.4,R.GOLD),(i-3.5)*1.2,-1.6,.3]),[rect(4.4,2,2.4,dull('#2e8f58')),-5,4.6,.3],[rect(4.4,2,2.4,dull('#a68c1e')),5,4.6,.3]),X[0],18.2),N);
   part('gnd',at(screw(4.2,NI,3),X[1],6.6),N);part('ccu',at(R.ccu(),X[2],OLD?16.6:17),N);part('preview',at(OLD?G([k.ring(5.5,4.3,2.2,NI)],[k.ring(4.2,3.5,5.6,NI)],[k.cyl(3.4,1.2,m.KN)],...[[-1.2,1.2],[1.2,1.2],[-1.2,-1.2],[1.2,-1.2]].map(([x,y])=>[k.cyl(.4,4.2,R.GOLD,{seg:16}),x,y,.8])):R.dsub9(),X[3],OLD?16.6:18.7),N);

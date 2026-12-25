@@ -1,6 +1,6 @@
 # Broadcast gear guide
 
-Interactive guides to 1716 broadcast and camera products from 84 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
+Interactive guides to 1733 broadcast and camera products from 86 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
 
 These are independent guides, not made or approved by the makers. Product names belong to their owners. The explanations are written in our own words; the manuals are linked, not included. Each guide says what could not be confirmed. "Known quirks" are user reports from other sources, kept apart from the manual content.
 
@@ -169,6 +169,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Allen & Heath Qu-16, Qu-24, Qu-32, Qu-Pac, Qu-SB](allen-heath-qu16/)
 - [Allen & Heath Qu-3, Qu-5, Qu-6, Qu-7 (also Qu-3D, Qu-5D, Qu-6D, Qu-7D)](allen-heath-qu5/)
 - [Allen & Heath SQ-5, SQ-6 and SQ-7](allen-heath-sq/)
+- [Allen & Heath ZEDi-8, ZEDi-10 and ZEDi-10FX](allen-heath-zedi/)
 
 ### Apantac
 
@@ -407,6 +408,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Canon XA55 and XA50](canon-xa55/)
 - [Canon XA65 and XA60](canon-xa65/)
 - [Canon XA75 and XA70](canon-xa75/)
+- [Canon XC15 and XC10](canon-xc15/)
 - [Canon XF105 and XF100](canon-xf105/)
 - [Canon XF205 and XF200](canon-xf205/)
 - [Canon XF305 and XF300](canon-xf305/)
@@ -707,6 +709,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [EVS LSM Remote](evs-lsm-remote/)
 - [EVS LSM-GO replay controller](evs-lsm-go/)
 - [EVS LSM-VIA replay controller](evs-lsm-via/)
+- [EVS Neuron BRIDGE](evs-neuron-bridge/)
 - [EVS XHub-VIA switch](evs-xhub-via/)
 - [EVS XHub3 hub](evs-xhub3/)
 - [EVS XS server](evs-xs/)
@@ -795,6 +798,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Grass Valley GV Korona (1, 2 and 3 M/E control panels)](grass-valley-korona/)
 - [Grass Valley Kahuna (Maverik panel, 9600 and 6400 mainframes, Mav Remote)](grass-valley-kahuna/)
 - [Grass Valley Karrera (3-ME 35 and 2-ME 25 control panels, menu panel)](grass-valley-karrera/)
+- [Grass Valley Kayak HD (1, 2 and 3 M/E panels, 4 RU and 8 RU frames)](grass-valley-kayak-hd/)
 - [Grass Valley Kayenne (4 M/E control panel, menu panel)](grass-valley-kayenne/)
 - [Grass Valley Kula (control surfaces, mainframes, Aux Panel, Mav Remote)](grass-valley-kula/)
 - [Grass Valley LDK 4410 base station (CCU)](grass-valley-ldk4410/)
@@ -1031,6 +1035,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [JVC RM-LP55](jvc-rm-lp55/)
 - [JVC RM-P210](jvc-rm-p210/)
 - [JVC RM-P2580](jvc-rm-p2580/)
+- [JVC SR-HD2500](jvc-sr-hd2500/)
 - [JVC SR-HD2700](jvc-sr-hd2700/)
 - [JVC TM-1011G, TM-1051DG](jvc-tm-1051dg/)
 - [JVC TM-A210G, TM-A170G, TM-A101G, TM-A140E, TM-A14E](jvc-tm-a210g/)
@@ -1147,6 +1152,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 ### Magewell
 
 - [Magewell Director Mini, Director One](magewell-director/)
+- [Magewell first-generation capture cards](magewell-first-capture-cards/)
 - [Magewell Pro Capture cards](magewell-pro-capture/)
 - [Magewell Pro Convert AES67](magewell-pro-convert-aes67/)
 - [Magewell Pro Convert Audio DX](magewell-pro-convert-audio-dx/)
@@ -1202,6 +1208,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Midas HD96-AIR](midas-hd96-air/)
 - [Midas M32 and M32 LIVE](midas-m32/)
 - [Midas M32R and M32R LIVE](midas-m32r/)
+- [Midas PRO X](midas-prox/)
 - [Midas PRO1](midas-pro1/)
 - [Midas PRO2 and PRO2C](midas-pro2/)
 - [Midas PRO3 and PRO9](midas-pro3/)
@@ -1244,6 +1251,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Panasonic AK-HCU250](panasonic-hcu250/)
 - [Panasonic AK-HCU3550](panasonic-hcu3550/)
 - [Panasonic AK-HCU355A](panasonic-hcu355a/)
+- [Panasonic AK-HRP1000](panasonic-hrp1000/)
 - [Panasonic AK-HRP1005](panasonic-hrp1005/)
 - [Panasonic AK-HRP1010](panasonic-hrp1010/)
 - [Panasonic AK-HRP1015](panasonic-hrp1015/)
@@ -1310,6 +1318,10 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Panasonic VariCam HS](panasonic-varicam-hs/)
 - [Panasonic VariCam LT](panasonic-varicam-lt/)
 
+### Phabrix
+
+- [Phabrix SxD](phabrix-sxd/)
+
 ### PreSonus
 
 - [StudioLive Series III 64S, 32S, 32SX, 32SC](presonus-studiolive-iii/)
@@ -1318,6 +1330,10 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 
 - [PTZOptics 30X-SDI](ptzoptics-30x-sdi/)
 - [PTZOptics Move 4K](ptzoptics-move-4k/)
+
+### QSC
+
+- [TouchMix-30 Pro, TouchMix-16, TouchMix-8](qsc-touchmix/)
 
 ### RED
 
@@ -1402,6 +1418,8 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Roland F-1](roland-f1/)
 - [Roland HT-RX01](roland-htrx01/)
 - [Roland HT-TX01](roland-httx01/)
+- [Roland M-5000](roland-m5000/)
+- [Roland M-5000C](roland-m5000c/)
 - [Roland P-1](roland-p1/)
 - [Roland P-10](roland-p10/)
 - [Roland P-20HD](roland-p20hd/)
@@ -1476,6 +1494,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Ross NK routers](ross-nk/)
 - [Ross openGear 12G fiber and HDMI converters](ross-og-sfp/)
 - [Ross openGear analog and audio distribution cards](ross-og-audio-da/)
+- [Ross openGear Ethernet switches](ross-og-ethernet/)
 - [Ross openGear fiber cards](ross-og-fiber/)
 - [Ross openGear OGX-FR frame](ross-opengear-ogx/)
 - [Ross openGear SDI distribution amplifiers](ross-og-sdi-da/)
@@ -1559,6 +1578,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [RTS UIO-256 input and output frame](rts-uio-256/)
 - [RTS WKP-1 wall keypanel](rts-wkp-1/)
 - [RTS Zeus and Zeus II](rts-zeus/)
+- [Telex BTR-300 and TR-300](rts-btr-300/)
 
 ### Sachtler
 
@@ -1741,6 +1761,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Sony HDCU3100](sony-hdcu3100/)
 - [Sony HXC-FZ90](sony-hxc-fz90/)
 - [Sony HXR-NX100](sony-hxr-nx100/)
+- [Sony HXR-NX5R](sony-hxr-nx5r/)
 - [Sony ILME-FR7](sony-ilme-fr7/)
 - [Sony ILME-FX3](sony-ilme-fx3/)
 - [Sony ILME-FX30](sony-ilme-fx30/)
@@ -1830,6 +1851,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [TASCAM DR-680MKII recorder](tascam-dr-680mkii/)
 - [TASCAM DR-701D recorder](tascam-dr-701d/)
 - [TASCAM DR-70D recorder](tascam-dr-70d/)
+- [TASCAM DR-V1HD video recorder](tascam-dr-v1hd/)
 - [TASCAM Model 12, 16 and 24](tascam-model/)
 - [TASCAM Sonicview 16 and 24](tascam-sonicview/)
 
@@ -1954,6 +1976,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Yamaha MTX3 / MTX5-D / MRX7-D](yamaha-mtx-mrx/)
 - [Yamaha NAI48-ES](yamaha-nai48-es/)
 - [Yamaha PM1D](yamaha-pm1d/)
+- [Yamaha PM5000](yamaha-pm5000/)
 - [Yamaha PM5D / PM5D-RH / DSP5D](yamaha-pm5d/)
 - [Yamaha QL5 and QL1](yamaha-ql/)
 - [Yamaha Ri8-D / Ro8-D](yamaha-ri8-ro8/)

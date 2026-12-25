@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TouchMix screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="screens.js"></script><script src="screens2.js"></script><script src="screens3.js"></script><script src="screens4.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(QSCR, { start: 'home', w: 1000, h: 860 }), page: p => 'https://cdn.adiglobaldistribution.us/pim/Original/10059/QB-TOUCHMX30_User%20Manual.pdf#page=' + (p + 9),
+  groups: { home: 'Home and menu', in: 'Input channel', out: 'Output channel (Main and Aux)', sub: 'Sub groups (30 Pro)', fx: 'Effects', rec: 'Recording and playback', wiz: 'Wizards and analyzer', scn: 'Scenes and groups', sys: 'Set-up, network and security' },
+  keys: [['home', 'Home'], ['menu', 'Menu'], ['recmt', 'Rec / Play', 'rec'], ['outaf', 'Anti-Feedback'], ['rta', 'RTA'], ['wizfx', 'Wizard'], ['phantom', 'Mic 48V'], ['auxov', 'Aux Overview'], ['fxmute', 'FX Mute'], ['mutegr', 'Mute Groups'], ['phones', 'Phones / Monitor'], ['copy', 'Copy (U7)'], ['paste', 'Paste (U8)'], ['turn-1', 'Encoder: left'], ['turn1', 'Encoder: right']],
+  lib: {}, slots: {}, bar: {}, min: 560, noPic: 'The manual has no picture of this screen, so it is not drawn here.'
+});
+</script></body></html>
