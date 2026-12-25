@@ -11,7 +11,8 @@ const models=c=>c.variants.length>1?count(c.variants.length,'model','models')+',
 const sd=$('#sd'),dd=$('#dd');
 
 /* ---------- home ---------- */
-$('#big span').textContent=`Search ${total.toLocaleString('en')} parts and menus`;
+/* the number of devices is counted from the list, so it follows every build */
+$('#find span').textContent=`Search ${count(C.length,'device','devices')}`;$('#big span').textContent=`Search ${total.toLocaleString('en')} parts and menus on ${count(C.length,'device','devices')}`;
 /* the questions on the home page: each one opens the search with these words */
 const FAQ=['Lower the gain','Picture too dark','Set white balance','Fade to black','Add phantom power'];
 const fill=(id,l)=>$(id+' ul').innerHTML=l.map(t=>`<li><button data-try="${esc(t)}">${esc(t)}</button></li>`).join('');fill('#faq',FAQ);
