@@ -87,7 +87,7 @@ Cancel | btn Cancel | ncancel | Forgets what you typed. | @46
 #rt RossTalk Setup @46 Control from another device over the network.
 == RossTalk Server
 Enable | chk ? | rten | Lets the card talk to other devices with RossTalk. | On: the card listens for commands; Off: no RossTalk | @33,46
-TCP Port | num 1..65535 =7788 | port | The port where the card listens. Set the same number in the other device. | @33,46
+TCP Port | num 1..65535 =7788 | port | The port where the card listens. Set the same number in the other device. The manual gives no range; 1 to 65535 are the usual limits of a port number. | @33,46
 Sessions | ro | sess | How many RossTalk connections there are. The most is 7. | @46
 #al Alarms @46 Which alarms the card gives.
 == Input A

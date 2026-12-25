@@ -11,15 +11,15 @@ const num=(id,d,r,x={})=>({id,k:'num',d,r,...x}),list=(id,d,v,x={})=>({id,k:'lis
 const L=(t,f,what,p,x={})=>({t,f:[].concat(f||[]),what,p:pg(p),...x}),E=(t='ESCAPE',go)=>({t,f:[],esc:1,go,what:t=='ESCAPE'?'Goes back one menu.':'Opens the next page of this menu.',p:pg(18)});
 const xy=(a,b)=>[num(a,0,[0,720],{pre:'X=',fmt:pad(3),ax:'x'}),num(b,0,[0,576],{pre:' , Y=',fmt:pad(3),ax:'y'})];
 const key=(q,p)=>[
- L('KEY LEVEL MAX. =',num(q+'mx',240,[0,255],{post:' (OFF WHITE )'}),'The upper limit of the key. Everything between the two limits becomes see-through.',p,{k:'luma key threshold clip level black background white'}),
- L('KEY LEVEL MIN. =',num(q+'mn',20,[0,255],{post:' (OFF BLACK )'}),'The lower limit of the key. To remove only a black background, the manual sets the upper limit to 50 and the lower limit to 0.',p,{k:'luma key threshold clip level black background'}),
- L('TRANSPARENT PT. =',num(q+'pt',20,[0,255],{post:' W [ ] B'}),'The manual prints this line with a value and a scale from W to B, but does not explain it.',p),
+ L('KEY LEVEL MAX. =',num(q+'mx',240,[0,255],{post:' (OFF WHITE )'}),'The upper limit of the key. Everything between the two limits becomes see-through. The manual gives no range; the limits in this copy are our own.',p,{k:'luma key threshold clip level black background white'}),
+ L('KEY LEVEL MIN. =',num(q+'mn',20,[0,255],{post:' (OFF BLACK )'}),'The lower limit of the key. To remove only a black background, the manual sets the upper limit to 50 and the lower limit to 0. The manual gives no range; the limits in this copy are our own.',p,{k:'luma key threshold clip level black background'}),
+ L('TRANSPARENT PT. =',num(q+'pt',20,[0,255],{post:' W [ ] B'}),'The manual prints this line with a value and a scale from W to B, but does not explain it. The manual gives no range; the limits in this copy are our own.',p),
  L('TRANSPARENCY =',num(q+'tr',0,[0,100]),'How far you can look through what is left of the title. 0 is solid; with a higher number the video behind it shows.',p,{k:'opacity watermark see through doorzichtig'}),
  L('WINDOW LEFT_TOP =',[num(q+'x0',0,[0,720],{pre:'X=',fmt:pad(3),ax:'x'}),num(q+'y0',0,[0,576],{pre:' , Y=',fmt:pad(3),ax:'y'})],'The upper left corner of the part that is used. What lies outside the window is left out.',p==23?[23,25]:p,{k:'crop mask matte window'}),
  L('WINDOW RIGHT_BOTTOM =',[num(q+'x1',720,[0,720],{pre:'X=',fmt:pad(3),ax:'x'}),num(q+'y1',576,[0,576],{pre:' , Y=',fmt:pad(3),ax:'y'})],'The lower right corner of the part that is used.',p==23?[23,25]:p,{k:'crop mask matte window'})];
 const logo=i=>({id:'logo'+i,n:`LOGO ${i} SETTING (LUMA KEY)`,up:'main',p:pg([25,26,27]),pic:i==1?1:0,rows:[
  L('1: SOURCE =',list(`g${i}src`,'LOGO FILE',['LOGO FILE',...CH]),'LOGO FILE shows the stored logo. With an input instead, the logo works as a second luma key.',[26,27],{k:'station logo bug second key'}),
- L('2: LOGO POSITION =',[num(`g${i}x`,i==1?10:138,[0,592],{pre:'X= ',ax:'x'}),num(`g${i}y`,7,[0,480],{pre:' , Y= ',ax:'y'})],'Moves the logo: X from left to right, Y from top to bottom.',[25,27],{k:'move logo place verplaatsen'}),
+ L('2: LOGO POSITION =',[num(`g${i}x`,i==1?10:138,[0,592],{pre:'X= ',ax:'x'}),num(`g${i}y`,7,[0,480],{pre:' , Y= ',ax:'y'})],'Moves the logo: X from left to right, Y from top to bottom. The manual gives no range; the limits in this copy are our own.',[25,27],{k:'move logo place verplaatsen'}),
  ...key('g'+i,26).map((r,j)=>({...r,t:(j+3)+': '+r.t.replace('KEY LEVEL MIN.','KEY LEVEL MAX.'),...(r.t.includes('LEVEL MIN')?{n:'KEY LEVEL MAX. (OFF BLACK)'}:{})})),
  L('9: COPY LOGO FILE. =',{id:`g${i}cp`,k:'text',d:'LOGO_'+i},`Copies the file logo${i}.bmp from the SD card into the switcher. Hold the down arrow for 2 seconds to start.`,26,{act:'copy'+i,foot:'Press ‘▼’ key 2 SEC = Start to copy.',k:'load logo sd card bmp own logo eigen logo'}),E()]});
 const P=[
