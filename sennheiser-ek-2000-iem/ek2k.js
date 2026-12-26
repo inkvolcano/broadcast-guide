@@ -1,0 +1,26 @@
+/* EK 2000 IEM: what differs from the EK IEM G4 (../sennheiser-ek-iem-g4/iem.js, loaded first). Pages are PDF pages of the 2000 IEM manual (09/2026). */
+var LCDBG='#f3942b',LCDOFF='#8a6a44';
+iemTree=()=>{const X={n:'Exit',exit:1},fl={flow:1,bank:'12',chan:'1',f:IEMF[11][0],free:16,p:[38,39]};
+ return [
+ {n:'Squelch',k:'sq',vals:Array.from({length:11},(_,i)=>5+2*i+' dB'),u:'dB',p:[35,36,37],what:'The radio level below which the receiver goes silent, so that you do not hear noise.',opts:'5 to 25 dBµV, in steps of 2 dB.',warn:'turn the volume to its minimum before you change it, and never change it during a live transmission. A very low value can give very loud noise.'},
+ {n:'Easy Setup',p:[38,39],what:'Finds free frequencies.',use:'Switch off all transmitters first. A low squelch value finds as many frequencies as possible, a high value the safest ones.',first:2,sub:[{n:'Reset List',none:1,p:39,what:'Deletes the list of free frequencies.'},{n:'Current List',...fl,what:'Shows the free frequencies of the last scan.'},{n:'Scan New List',...fl,scan:1,range:'558 . . . 626 MHz',what:'Scans for free frequencies and counts them in each bank.'},X]},
+ {n:'Frequency Preset',preset:1,p:42,what:'Sets the receiving frequency by its bank and channel.',opts:'Banks 1 to 20 are made by Sennheiser, up to 32 channels each. Your own frequencies are in U1 to U6.',use:'The transmitter must be on the same frequency.'},
+ {n:'Name',k:'name',text:1,max:10,p:43,what:'A name for the radio link.'},
+ {n:'Balance',k:'bal',vals:[...Array.from({length:15},(_,i)=>'L'+(15-i)),'L=R',...Array.from({length:15},(_,i)=>'R'+(i+1))],p:44,what:'The balance between left and right. In Focus mode, the mix of the two sounds.',opts:'31 steps: L15 to L1, L=R, R1 to R15.'},
+ {n:'Mode',k:'mode',vals:['Stereo','Focus'],wrap:1,w:1,p:45,what:'Stereo, or both channels mixed into one.',opts:'Stereo gives left and right as usual, and needs Stereo on the transmitter. Focus mixes both sides and sends the mix to both ears. Then Balance sets how loud each of the two is.',use:'When the transmitter is on Mono, Focus gives you only its left input.'},
+ {n:'High Boost',k:'eq',vals:['flat','8 dB'],fmt:x=>x=='flat'?'':x,wrap:1,p:46,what:'More treble.',opts:'Off, or 8 dB louder at 10 kHz.'},
+ {n:'Auto Lock',k:'lock',vals:'onoff',wrap:1,w:1,p:47,what:'Locks the keys, about 10 seconds after you go back to the home screen.',use:'To unlock it for a moment: press SET, then UP or DOWN, then SET again.'},
+ {n:'Advanced',t:'Advanced Menu',p:48,what:'More settings.',sub:[
+  {n:'Tune',tune:1,lo:558,hi:626,p:49,what:'Sets your own frequency for banks U1 to U6, 16 in each bank.',use:'Hold SET on this item to choose the bank and channel first.'},
+  {n:'Pilot Tone',k:'pt',vals:'onoff',wrap:1,p:[50,72],what:'Checks the pilot tone, a tone you cannot hear that the transmitter sends along. It helps the receiver to stay silent when there is no good signal.',use:'Switch it off when the transmitter is on Mono.'},
+  {n:'Limiter',k:'lim',vals:['Off','-18 dB','-12 dB','-6 dB'],w:1,p:51,what:'Limits the volume of the PHONES socket, to protect your hearing.',opts:'Off, -18, -12 or -6 dB. -18 dB is the lowest level.',warn:'with the limiter off, a loud sound can damage your hearing for good. Set it before you put the earphones in.'},
+  {n:'Volume Boost',k:'vb',vals:['0 dB','3 dB','6 dB'],u:'dB',p:52,what:'Makes the whole output louder.',opts:'0, +3 or +6 dB.',use:'Check that the sound is not distorted.'},
+  {n:'LCD Contrast',k:'lc',vals:['7','8','9','10'],end:'The manual only shows the values 7 and 10. This copy stops there.',p:53,what:'The contrast of the display.'},
+  {n:'Engineer Mode',p:[54,55],np:1,what:'Copies the settings of other EK 2000 IEM receivers as profiles, so that a sound engineer can listen in on every musician.',sub:[
+   {n:'Profiles List',none:1,p:[54,55],what:'Reads the settings of another receiver into one of 16 profiles.',use:'Choose a profile without a frequency and press SET. Then hold the infrared windows of the two receivers in front of each other. An SR 2000 IEM transmitter also works.'},
+   {n:'Load Profiles',k:'em',vals:'onoff',wrap:1,p:55,what:'Switches the profiles on. The home screen then shows an E, and UP and DOWN choose the profile.',use:'Without a saved profile it stays on Inactive. This copy has the two profiles of the picture in the manual.'},
+   {n:'Clear List',none:1,p:54,what:'Deletes all profiles.'},X]},
+  {n:'Reset',k:'reset',vals:['Yes'],hide:1,p:56,end:'The manual only shows Yes. Press ESC to leave without a reset.',what:'Puts the receiver back to its factory settings. This also deletes all profiles.'},
+  {n:'Software Revision',none:1,p:57,what:'Shows the software version.'},X]},X]}
+const EK2K=()=>iemEk({v:{name:'**2000**',pt:'Inactive',tf:'558.000'},p:{pMenu:[32,33],pLock:25,pSync:[106,107],pOff:24},h:[[27,28],[28,29],[29,30]],note:'This copy goes back to the values it started with. They follow the factory settings in the frequency sheet.'});
+const ek2kMenus={title:'Working menu',intro:'The display and keys. The screens are those on the pictures in the manual, and the frequencies come from the frequency table of range Gw.',frame:'menu.html',tabs:g4Tabs(iemTree(),34)};

@@ -251,10 +251,10 @@ Guide({title:'Sony PVM-X2400',maker:'Sony',intro:intro(24,'All settings are in t
  {t:'The manual does not explain the ten screws with arrows on the back of the screen part.',m:M24},
  'The picture on the working copy is a simple test picture of our own.',
  'The manual names only white, orange and grey for the menu text. The other colours of the menu here are our choice.',
- 'Some menus have more than one page and the manual draws only one. The rest follows the order of the tables.',
+ 'Some menus have more than one page and the manual draws only the first. The copy gives the later pages as a plain text list, not as a screen.',
  'The manual gives no factory value or range for many settings, so those stay empty or do not change.',
  'The drawing of F Key Setting on page 40 shows an older set of functions. The copy follows the table on pages 40 and 41.',
- 'The manual does not draw the small adjustment windows, the names of the F buttons on the screen, the signal format display or the place of the time code. The copy shows simple ones of our own, or none.',
+ 'The manual does not draw the small adjustment windows, the names of the F buttons on the screen, the signal format display or the place of the time code. The copy gives the values as plain text and shows the time code as dashes in a bar at the top or the bottom.',
  'The manual does not say if WFM and Vector can be on together. The copy shows one at a time.',
  'The manual does not say how large the two pictures of Side by Side are.'],
  sources:[['PVM-X2400',2400,''],['PVM-X2400, second picture',2400,'_1'],['PVM-X1800',1800,''],['PVM-X3200',3200,'']].map(([n,m,i])=>({n:'Sony product picture, '+n+' (hosted by Adorama)',url:img(m,i)}))});

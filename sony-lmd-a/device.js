@@ -216,7 +216,7 @@ Guide({title:'Sony LMD-A240',maker:'Sony',intro:intro(24,'Its screen is a little
  'The manual gives no name on the menu selection control and does not say what the other screws on the back are for.',
  'The picture on the working copy is a simple test picture of our own. The manual shows the menus in black and white, so their colours are our choice.',
  'The manual gives no factory value or range for many settings, so those stay empty or do not change.',
- 'The manual does not draw the small adjustment windows, the names of the F buttons on the screen or the signal format display. The copy shows simple ones of our own, or none.',
- 'The manual does not draw some menu pages. Those follow the order of the tables and say so.'],
+ 'The manual does not draw the small adjustment windows, the names of the F buttons on the screen or the signal format display. The copy gives those in plain text.',
+ 'The manual does not draw some menu pages. The copy gives those as a plain text list, not as a screen.'],
  sources:[['LMD-A240',240],['LMD-A220',220],['LMD-A170',170]].map(([n,m])=>({n:'Sony product picture, '+n+' (hosted by Adorama)',url:img(m)}))});
 }

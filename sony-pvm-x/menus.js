@@ -83,6 +83,8 @@ const usePre=(S,k,l)=>({...S,ix:{...S.ix,[k]:PRE().indexOf(V(S,0,0,l))}});
 const isOn=(S,f)=>f.startsWith('Ch.')&&!f.startsWith('Chr')?S.ix.ch==+f.slice(3)-1:f=='Quad View'?S.view=='quad':f=='Side by Side'?S.view=='side':/^Black Detail/.test(f)?V(S,7,0,'Black Detail Mode')==({High:'High','Mid.':'Middle',Low:'Low'})[f.slice(13)]:f=='Dynamic Cont. Dr.'?V(S,7,0,f)=='On':f=='Chr./Bright./Cont.'?S.adj=='cbc':f=='Volume'?S.adj=='vol':f=='Aperture'?S.adj=='ap':!!S.fn[f];
 
 /* ---------- drawing ---------- */
+/* page 2 and later of a group: the manual only draws the first page */
+const undrawn=S=>!!(S&&S.open&&!S.scr&&S.lv>1&&pgOf(rowsOf(S,S.m,S.g),S.r)>0);
 const PVM=(()=>{const F='"Noto Sans","Segoe UI",Barlow,Arial,sans-serif',OR='#f08a1c',WH='#f2f4f4',GR='#8a9092';
 /* our own test picture: a ramp, a landscape-like block and colour patches, so that the functions have something to work on */
 const pic=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,h*.62);g.addColorStop(0,'#2f6fb4');g.addColorStop(1,'#cfe0ea');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -147,5 +149,5 @@ const draw=(x,W,H,S)=>{const hit=[];x.save();x.clearRect(0,0,W,H);if(!S||!S.on||
  if(!busy){const at=(p,w,h)=>[/Left/.test(p)?W*.02:W*.98-w,/Top/.test(p)?H*.03:H*.97-h],w=W*.3,h=H*.42,wp=V(S,1,0,'WFM/VS'),ap=V(S,1,0,'ALM',1),on=S.fn.WFM||S.fn.Vector;if(on&&kind()!='int'){const[a,b]=at(wp,w,h);S.fn.WFM?wfm(x,S,src,a,b,w,h):vec(x,S,src,a,b,w,h)}else if(on){const[a,b]=at(wp,w,h);S.fn.WFM?wfm(x,S,base(V(S,1,2,'Pattern'),960,540),a,b,w,h):vec(x,S,base(V(S,1,2,'Pattern'),960,540),a,b,w,h)}
   if(S.fn.ALM){let[a,b]=at(ap,w,h);if(on&&ap==wp)b+=/Top/.test(ap)?h+H*.02:-h-H*.02;alm(x,S,a,b,w,h)}
   if(S.fn['Time Code']&&V(S,0,0,'Input Select')!='HDMI'){const b=V(S,3,0,'Position')=='Bottom',tw=W*.26,th=H*.07;x.fillStyle=V(S,3,0,'Transparency')=='Black'?'#000':'rgba(0,0,0,.5)';x.fillRect(W/2-tw/2,b?H*.9:H*.03,tw,th);text(x,'--:--:--:--',W/2,(b?H*.9:H*.03)+th/2,th*.62,WH,'center')}}
- if(S.scr=='chars'){const k=W/1100;chars(x,S,(W-716*k)/2,(H-430*k)/2,k,hit)}else if(S.scr=='list')list(x,S,W,H,hit);else if(S.open){const k=H*.93/530;menu(x,S,W*.03,H*.035,k,hit)}x.restore();return hit};
+ if(S.scr=='chars'){const k=W/1100;chars(x,S,(W-716*k)/2,(H-430*k)/2,k,hit)}else if(S.scr=='list')list(x,S,W,H,hit);else if(S.open&&!undrawn(S)){const k=H*.93/530;menu(x,S,W*.03,H*.035,k,hit)}x.restore();return hit};
 return{draw}})();

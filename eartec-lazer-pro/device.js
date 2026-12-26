@@ -1,0 +1,31 @@
+const U='https://eartec.com/wp-content/uploads/',ML=U+'2026/11/ET_Lazer-Pro-9-10-23.pdf',PG='https://eartec.com/programming-e-pak-lazer-pro-printable-instructions/',PD='https://eartec.com/product/lazer-pro-headset/';
+const WEB={prog:['Eartec, programming E-Pak and Lazer-Pro',PG],prod:['Eartec, Lazer-Pro product page',PD]};
+Guide({title:'Eartec Lazer-Pro',maker:'Eartec',intro:'Wireless bone conduction headset for the E-Pak beltpack. Your ears stay open.',example:'pair with the E-Pak',
+ manual:{name:'Eartec Lazer-Pro instructions',url:ML,date:'10 September 2023',page:p=>WEB[p]?WEB[p][1]:ML+'#page='+p,label:p=>WEB[p]?WEB[p][0]:'p. '+p},
+ views:{front:{n:'Front',az:-34,el:14,d:32},side:{n:'Right side',az:-90,el:4,d:32,t:[0,.4,.6]},ear:{n:'Buttons',az:-84,el:4,d:11,t:[-2,1.2,2.8]},cap:{n:'Microphone',az:148,el:14,d:13,t:[2.6,-3.2,8.6]},usb:{n:'USB port',az:20,el:-40,d:12,t:[1.9,.6,2.8]},face:{n:'From the front',az:0,el:4,d:28}},dist:32,center:[0,.4,.6],floor:-5.6,
+ groups:[{id:'ear',n:'Right ear piece',zoom:10},{id:'mic',n:'Microphone',zoom:11},{id:'rest',n:'Left ear piece and band',zoom:16}],
+ controls:[
+  {id:'power',n:'Power button',g:'ear',what:'Hold it until a voice says "power on". The headset then looks for the E-Pak by itself.',p:[2],k:'on off aan uit start'},
+  {id:'led',n:'Light',g:'ear',what:'Shows the state of the headset.',pos:[['Flashes red and blue','Pairing mode'],['Red','Charging'],['Blue','Full, when it is on the charger']],p:[2],k:'led lampje pairing charging'},
+  {id:'right',n:'Right ear piece',g:'ear',what:'The antenna is in this housing. Wear the E-Pak on your right side for the best connection.',p:[2],k:'antenna range antenne bereik'},
+  {id:'pad',n:'Bone conduction pad',g:'ear',what:'Rests in front of your ear and passes the sound on through your skin. The closer it is to the ear, the louder you hear it.',p:[1,2,'prod'],k:'speaker sound geluid volume open ear'},
+  {id:'volup',n:'Volume + button',g:'mic',what:'Louder.',p:[2],k:'louder harder geluid'},
+  {id:'voldn',n:'Volume - button',g:'mic',what:'Softer.',p:[2],k:'softer zachter geluid'},
+  {id:'screen',n:'Front of the microphone',g:'mic',what:'The side with the screen. It must face your mouth.',p:[2],k:'talk praten side'},
+  {id:'mic',n:'Microphone capsule',g:'mic',what:'Holds the microphone and the volume buttons.',p:[2],k:'microfoon'},
+  {id:'boom',n:'Microphone arm',g:'mic',what:'Flexible arm. Bend it so that the front of the microphone faces your mouth.',p:[2],k:'boom arm'},
+  {id:'usb',n:'USB charging port',g:'rest',what:'Micro USB. Connect it with the cable to a USB-A power source.',spec:[['Charging','1.5 hours'],['Talk time','Up to 8 hours']],p:[2],k:'charge opladen micro usb accu battery'},
+  {id:'left',n:'Left ear piece',g:'rest',what:'The USB charging port is in the bottom.',p:[2]},
+  {id:'hook',n:'Ear hooks',g:'rest',what:'Go over your ears. Water does not hurt the headset right away, but it is not waterproof: do not put it under water.',p:[2],k:'water resistant waterproof regen rain'},
+  {id:'neck',n:'Band behind the head',g:'rest',what:'Connects both sides behind your head.',p:[1,2],k:'nekband'},
+  {id:'label',n:'Eartec logo',g:'rest',what:'Logo of the maker.',p:[1]}],
+ extras:[{id:'red',n:'Red light on'},{id:'blue',n:'Blue light on'}],build:buildLZ,
+ tasks:[
+  {n:'Pair the headset with an E-Pak',say:'koppelen, connect, link, bluetooth, first use',steps:['Hold the power button of the E-Pak to switch it on.','Hold the blue pairing button of the E-Pak for 3 seconds, until it flashes fast.','Hold the power button of the Lazer-Pro until a voice says "power on". Its light flashes red and blue.','The voice says "connected" and the button on the E-Pak turns solid blue: paired.'],c:['power','led'],p:[2,'prog']},
+  {n:'Change the volume',say:'louder, softer, harder, zachter, geluid',steps:['Press the + or - button on the microphone capsule.','Move the ear pieces closer to your ears if it is still too soft.'],c:['volup','voldn','pad'],p:[2]},
+  {n:'Put the microphone in the right position',say:'they can not hear me, microphone, soft voice, microfoon, slecht te verstaan',steps:['Turn the side with the screen to your mouth.'],c:['screen','boom'],p:[2]},
+  {n:'Charge the headset',say:'opladen, battery, accu, usb, charging',steps:['Plug the micro USB cable into the port under the left ear piece.','Plug the other end into a USB-A power source.','Red means charging, blue means full. It takes 1.5 hours.','Charge it first if you have not used it for a long time.'],c:['usb','led'],p:[2]},
+  {n:'Get a better connection',say:'range, drops out, bereik, valt weg, noise, bad signal',steps:['Wear the E-Pak on your right side. The antenna is in the right ear piece.'],c:['right'],p:[2]}],
+ sources:[{n:'Eartec Lazer-Pro instructions (PDF, 2 pages)',url:ML},...Object.values(WEB).map(([n,url])=>({n,url})),{n:'All Eartec instructions',url:'https://eartec.com/instruction/'}],
+ modelNote:'Shape and places come from the pictures in the manual and Eartec\'s product pictures. Eartec gives no size, so the size of the model is an estimate.',
+ unsure:['The size of the headset. The manual and the product page do not give it.','What the small hole in the right ear piece is for. The manual does not name it.','The exact place of the USB port in the bottom of the left ear piece.','How to switch the headset off. The manual does not say.']});

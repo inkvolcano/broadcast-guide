@@ -1,0 +1,66 @@
+/* Marshall CV360-CGB. Facts: user manual of 2014 (p = page, the same number in the PDF); with a ref, the product page, whose numbered photo names every part of the rear. */
+{
+const T = (n, say, steps, o) => ({ n, say, steps, ...o }), M = CVPOVMENU(), m = (g, r, v) => 'm:' + g + ':' + r + (v ? ':' + v : ''), PP = { t: 'Product page', n: 'Marshall, product page of the CV360-CGB', s: 'marshall-usa.com', u: 'https://marshall-usa.com/discontinued/cameras/CV360-CGB.php' };
+Guide({
+ title: 'Marshall CV360-CGB', maker: 'Marshall', example: 'genlock, white balance, shutter speed, frame rate',
+ intro: 'The CV360-CGB is a compact full HD camera from 2014 that can lock to other cameras (genlock). It sends video over 3G-SDI, HDMI and an analog output. It takes CS-mount and C-mount lenses. You set it up with a small joystick button on the rear.',
+ manual: { url: CVMAN, page: CVPAGE, name: 'Marshall CV360-CGB User’s Manual (PDF)', date: '20 August 2014', offset: 0, note: 'Marshall no longer sells this camera. Its site sometimes shows a waiting page first.' },
+ sources: [{ n: 'Marshall, product page of the CV360-CGB, with a size drawing and a numbered photo of the rear', url: PP.u }],
+ dist: 15, center: [0, 0, 0], floor: -4.13,
+ views: { main: { n: 'Whole camera', az: 32, el: 18, d: 16 }, front: { n: 'Front', az: 0, el: 3, d: 15 }, rear: { n: 'Rear', az: 180, el: 0, d: 13.5 }, reara: { n: 'Rear, angled', az: 212, el: 18, d: 16 }, right: { n: 'Side', az: 90, el: 0, d: 15 }, top: { n: 'Top', az: 0, el: 86, d: 15 } },
+ groups: [{ id: 'cam', n: 'Camera', zoom: 9 }, { id: 'rear', n: 'Rear', zoom: 5 }],
+ start: { n: 'Pick a part', what: 'Drag to turn the camera. Tap a part to read what it does. The practice button below also moves the button on this model.' },
+ controls: [
+  { id: 'mount', n: 'Lens mount', label: 'No label', g: 'cam', what: 'For a CS-mount or C-mount lens. The photos of Marshall show a lens with its own drive for the iris.', use: 'Mount the lens. Connect the cable of a lens with a DC iris to IRIS on the rear.', ref: PP, k: 'lens objectief cs c-mount ring' },
+  { id: 'body', n: 'Case', label: 'Marshall', g: 'cam', what: 'The case of the camera, with a 1/3 inch sensor of 2.1 megapixels.', spec: [['Size', '59 x 59 x 60 mm'], ['Weight', '280 g'], ['Temperature', '-5 to 50 °C']], p: [3, 5], ref: PP, k: 'size weight maat gewicht behuizing sensor' },
+  { id: 'thread', n: 'Screw hole on top', label: 'No label', g: 'cam', what: 'For a bracket or a tripod. Marshall lists its mounts for this camera as 1/4-20.', ref: PP, k: 'tripod mount thread statief montage 1/4 inch' },
+  { id: 'joystick', n: 'Menu button', label: 'No label', g: 'rear', what: 'A small joystick for the menu. Hold it for 3 seconds to open the menu. Up and down choose a line, left and right change it, and pressing it opens the next page.', p: 6, ref: PP, go: 'k:hold', k: 'osd menu joystick set button knop', try: [['Hold', 'hold'], ['Press', 'set'], ['Up', 'up'], ['Down', 'down'], ['Left', 'left'], ['Right', 'right']] },
+  { id: 'sync', n: 'Sync switch', label: 'SYNC, SLAVE and MASTER', g: 'rear', what: 'Makes SYNC I/O an input or an output. SLAVE: the camera follows the sync that comes in. MASTER: the camera sends the sync to another camera.', use: 'Set GENLOCK in the menu SYSTEM to the same choice.', p: [9, 11], ref: PP, go: m('SYSTEM', 'GENLOCK'), k: 'genlock master slave esync switch schakelaar synchroniseren' },
+  { id: 'syncio', n: 'Sync input and output', label: 'SYNC I/O', g: 'rear', what: 'The genlock connector. The switch above it makes it an input or an output.', spec: [['Signal', 'Tri-level sync, 1.2 Vp-p, 75 ohm'], ['Works with', '1080p at 25, 29.97, 30, 50, 59.94 and 60']], warn: 'Genlock does not work with 720p, 1080i 50 and 1080i 60. One master with more than one slave needs a repeater for the sync signal.', p: [5, 11], ref: PP, go: m('SYSTEM', 'GENLOCK', 'Slave'), k: 'genlock tri-level sync esync bnc blackburst' },
+  { id: 'gl', n: 'Genlock light', label: 'GL', g: 'rear', what: 'Shows whether the camera is locked, when it is a slave. On: locked. Off: there is a problem. Blinking: the resolution or the signal is not supported.', p: 11, ref: PP, k: 'lock led lamp licht genlock' },
+  { id: 'pw', n: 'Power light', label: 'PW', g: 'rear', what: 'Shows that the camera has power.', ref: PP, k: 'led power lamp licht stroom' },
+  { id: 'hdmi', n: 'HDMI', label: 'HDMI', g: 'rear', what: 'A video output for a monitor or recorder with HDMI.', spec: [['Version', '1.3']], p: 5, ref: PP, go: m('SYSTEM', 'FRAME RATE'), k: 'video out monitor beeldscherm' },
+  { id: 'iris', n: 'Iris connector', label: 'IRIS', g: 'rear', what: 'For the cable of a lens with a DC iris. The camera then opens and closes the iris.', p: 7, ref: PP, go: m('MENU', 'IRIS', 'ALC'), k: 'dc iris auto iris lens diafragma' },
+  { id: 'sdi', n: 'SDI output', label: 'SDI OUT', g: 'rear', what: 'The video output, 3G-SDI or HD-SDI.', spec: [['1080p', '25, 29.97, 30, 50, 59.94, 60'], ['1080i', '50, 59.94, 60'], ['720p', '50, 59.94, 60'], ['Cable', '75 ohm, HD-SDI up to 100 m with 5C-HFBT']], p: [5, 9, 12], ref: PP, go: m('SYSTEM', 'FRAME RATE'), k: 'video out bnc uitgang format resolution 3g' },
+  { id: 'main', n: 'Main connector', label: 'MAIN', g: 'rear', what: 'For the main cable, with power, the analog video output and RS-232 control.', spec: [['Power', '12 V DC, 1 A'], ['Analog video', 'NTSC or PAL, 1.0 Vp-p']], warn: 'The manual does not give the numbers of the pins. Use only the power supply that belongs to the camera.', p: [3, 5], ref: PP, go: m('COM.', 'CAM ID'), k: 'power 12v rs232 cvbs composite cable voeding stroom' }
+ ],
+ tasks: [
+  T('Open the menu', 'osd settings instellingen joystick', ['Hold the button on the rear for 3 seconds.', 'Push up or down to choose a line, and press to open it.', 'Push left or right to change a value.', 'Choose EXIT to leave.'], { p: 6, go: 'k:hold', part: 'joystick' }),
+  T('Lock two cameras together', 'genlock sync master slave synchronize synchroniseren', ['On the first camera, set GENLOCK to Master and the switch SYNC to MASTER.', 'On the second camera, set GENLOCK to Slave and the switch to SLAVE.', 'Choose a 1080p frame rate.', 'Connect SYNC I/O of both cameras.', 'The light GL on the second camera goes on within 5 seconds.'], { p: [9, 11], go: m('SYSTEM', 'GENLOCK', 'Slave'), part: 'sync' }),
+  T('Genlock does not lock', 'genlock light off blinking no sync geen lock', ['Look at GL on the slave camera. Blinking means that the resolution or the signal is not supported.', 'Use 1080p. Genlock does not work with 720p and 1080i.', 'Check that the switch and GENLOCK in the menu match.', 'With more than one slave, use a repeater for the sync signal.'], { p: 11, go: m('SYSTEM', 'GENLOCK'), part: 'gl' }),
+  T('Change the output format', 'resolution frame rate 1080p 1080i 720p 25 50 60 resolutie beeldformaat', ['Open SYSTEM.', 'Choose 50, 59.9 or 60 Hz at FREQ.', 'Choose the resolution and frame rate at FRAME RATE.', 'A slave camera can not change its format.'], { p: [9, 11], go: m('SYSTEM', 'FRAME RATE'), part: 'sdi' }),
+  T('Lower the gain, less noise', 'gain agc noise grain ruis versterking iso', ['Open EXPOSUER.', 'Lower AGC. The highest step, 10, is 32 dB.'], { p: 7, go: m('EXPOSUER', 'AGC') }),
+  T('Picture too dark or too bright', 'exposure brightness level helderheid belichting te donker te licht', ['Open EXPOSUER.', 'Change BRIGHTNESS.', 'In the dark, SENS-UP gives a brighter picture.'], { p: 7, go: m('EXPOSUER', 'BRIGHTNESS') }),
+  T('Set the shutter speed', 'shutter speed sluitertijd motion blur', ['Open EXPOSUER.', 'Set SUTTER to MANUAL and press the button.', 'Choose the speed, from 1/30 to 1/30000.'], { p: 7, go: m('SUTTER MANUAL', 'SPEED') }),
+  T('Stop flicker from lamps', 'flicker 50hz 60hz banding led light knipperen', ['Open EXPOSUER.', 'Set SUTTER to FLICKER.'], { p: 7, go: m('EXPOSUER', 'SUTTER', 'FLICKER') }),
+  T('Set the iris to automatic', 'iris auto iris dc diafragma elc alc', ['Connect the cable of the lens to IRIS on the rear.', 'Set IRIS in the main menu to ALC.', 'For a lens without an iris drive, choose ELC. The electronic shutter then controls the light.'], { p: 7, go: m('MENU', 'IRIS', 'ALC'), part: 'iris' }),
+  T('Set the white balance', 'colour wrong blue yellow kleur witbalans', ['Go to WHITE BAL AUTO.', 'Choose AUTO, or AUTOext for outdoors and special lamps.', 'For MANUAL, press the button and set C-TEMP, R-GAIN and B-GAIN.'], { p: 10, go: m('MENU', 'WHITE BAL AUTO', 'MANUAL') }),
+  T('Measure the white balance once', 'one push white card preset calibrate witbalans papier', ['Go to WHITE BAL AUTO and choose PRESET.', 'Hold the button. The camera finds the best setting for this place and keeps it.'], { p: 10, go: m('MENU', 'WHITE BAL AUTO', 'PRESET') }),
+  T('Black and white picture', 'monochrome night infrared zwart wit nacht', ['Open DAY & NIGHT.', 'Set MODE to B/W, or to COLOR for colour.'], { p: 10, go: m('DAY & NIGHT', 'MODE', 'B/W') }),
+  T('Bright window behind the subject', 'backlight blc hlc wdr contrast tegenlicht', ['Go to BACKLIGHT.', 'Choose WDR or BLC.', 'HLC covers very bright spots.'], { p: 7, go: m('MENU', 'BACKLIGHT', 'WDR') }),
+  T('Turn or mirror the picture', 'flip rotate upside down mirror ondersteboven spiegelen omdraaien', ['Open IMAGE.', 'Use MIRROR for left and right, and FLIP for top and bottom.'], { p: 10, go: m('IMAGE', 'FLIP') }),
+  T('Zoom in digitally', 'digital zoom inzoomen dichterbij', ['Open IMAGE.', 'Change D-ZOOM, up to 16 times.'], { p: 10, go: m('IMAGE', 'D-ZOOM') }),
+  T('Sharper or softer picture', 'detail sharpness edge scherpte', ['Open IMAGE.', 'Change SHARPNESS.'], { p: 10, go: m('IMAGE', 'SHARPNESS') }),
+  T('More or less colour', 'saturation colour gain kleur verzadiging', ['Open IMAGE.', 'Change COLOR GAIN.'], { p: 10, go: m('IMAGE', 'COLOR GAIN') }),
+  T('Reduce noise in low light', 'dnr noise reduction dark ruisonderdrukking', ['Go to DNR in the main menu.', 'Choose LOW, MIDDLE or HIGH.'], { p: 10, go: m('MENU', 'DNR', 'LOW') }),
+  T('Steady a shaking picture', 'stabilizer dis shake trillen stabilisatie', ['Set DIS to ON and press the button.', 'Choose the RANGE. 30% zooms in 1.4 times.'], { p: 8, go: m('MENU', 'DIS', 'ON') }),
+  T('Hide a part of the picture', 'privacy mask box cover afdekken', ['Open IMAGE, then PRIVACY.', 'Switch on BOX or POLYGON and press the button.', 'Choose a box at ZONE NUM and set its place and size.'], { p: 8, go: m('PRIVACY', 'BOX', 'ON') }),
+  T('Show colour bars', 'test pattern color bar testbeeld kleurenbalk', ['Open SYSTEM.', 'Set COLOR BAR to ON.'], { p: 9, go: m('SYSTEM', 'COLOR BAR', 'ON') }),
+  T('Control the camera over RS-232', 'rs232 remote id baud rate afstandsbediening', ['Use the RS-232 wires of the main cable.', 'Open SYSTEM, then COM.', 'Set CAM ID and BAUDRATE the same as on the controller.'], { p: [5, 9], go: m('COM.', 'BAUDRATE'), part: 'main' }),
+  T('No picture', 'black blue screen no signal geen beeld zwart blauw', ['Check the plugs on SDI OUT and HDMI.', 'Does your monitor accept the resolution? Some monitors do not take 1080p 60 or 1080i.', 'Use a 75 ohm cable that is not too long.'], { p: 12, part: 'sdi' }),
+  T('Lines or breaks in the SDI picture', 'interference noise sdi dropout storing strepen uitval', ['Check the BNC plugs.', 'Use a 75 ohm cable. The manual gives 100 m as the longest length, with 5C-HFBT cable.'], { p: 12, part: 'sdi' })
+ ],
+ menus: { title: 'Button and camera menu', intro: 'A working copy of the button and the menu. The manual pictures only the main menu, without values. The pages behind it follow the lists in its text.', frame: 'menu.html', tabs: MARTABS(M) },
+ modelNote: 'Built to 59 by 59 by 60 mm, from the drawing on Marshall’s product page, with positions measured in Marshall’s straight photos of the side and the rear.',
+ unsure: ['No source shows the other side or the underside. A photo of Marshall shows the camera on a small stand, so there is a thread below too.', 'The label on top is left out. It can not be read in the photos.', 'No source shows the front without a lens. The mount follows the drawing, and its inside is a simple stand-in.', 'The colour of the two lights on the model is the one in the photo. They do not follow the menu copy.'],
+ gaps: [
+  'The manual does not picture or describe the parts of the rear. Their names come from the numbered photo on the product page.',
+  'The pages behind the main menu are drawn in the style of the main menu. The manual has them only as a list.',
+  'For many settings the manual does not say which value a new camera has. Those stay empty in the copy.',
+  'The manual gives no numbers for the pins of MAIN and IRIS, and no commands for RS-232.',
+  'The manual gives the same range, 2300 to 2800 K, for AUTO and AUTOext at the white balance, and does not explain the difference.',
+  'The caution on page 6 says to hold the button for 3 seconds. The text below it says to press it.',
+  'The practice picture only changes with B/W. Other settings do not change it.'],
+ build: k => CV360(k)
+});
+}

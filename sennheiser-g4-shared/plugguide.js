@@ -1,8 +1,8 @@
 /* Guides of the ew G4 plug-on transmitters. */
 function plugGuide(id){
  const d=G4DEV[id],p=d.p,old=d.s==1,S=g4TxShared(id),nm=id+' G4',mm=S.I('Mute Mode'),ph=old?'':S.I('PhantomPower48V'),X={x:'open'};
- const C=[{...S.display,g:'ctl'},{id:'ir',n:'Infrared window',g:'ctl',what:'Takes over the settings from the receiver.',use:'Hold it in front of the blue light of the receiver, within 10 cm.',p:[p.ov+1,old?440:442],k:'sync pair koppelen'},
-  {id:'set',n:'SET button',label:'SET',g:'end',what:'Opens the menu, opens an item and saves a setting.',use:'On the Tune item, hold it to choose the channel.',p:[p.ov+1,p.nav],k:'enter confirm ok',try:[['Press SET','set'],['Hold SET','set2']]},
+ const C=[{...S.display,g:'ctl'},{id:'ir',n:'Infrared window',g:'ctl',what:'Takes over the settings from the receiver.',use:'Hold it in front of the blue light of the receiver, within 10 cm.',p:[(p.ov2||p.ov+1),p.sync||(old?440:442)],k:'sync pair koppelen'},
+  {id:'set',n:'SET button',label:'SET',g:'end',what:'Opens the menu, opens an item and saves a setting.',use:'On the Tune item, hold it to choose the channel.',p:[(p.ov2||p.ov+1),p.nav],k:'enter confirm ok',try:[['Press SET','set'],['Hold SET','set2']]},
   {id:'down',n:'DOWN button',label:'▼',g:'end',what:'Previous value or menu item. On the home screen: another home screen.',p:[p.nav,p.h],k:'arrow',try:[['Press DOWN','down']]},{id:'up',n:'UP button',label:'▲',g:'end',what:'Next value or menu item. On the home screen: another home screen.',p:[p.nav,p.h],k:'arrow',try:[['Press UP','up']]},
   {id:'mute',n:'MUTE switch',label:'MUTE',g:'end',what:'Mutes the transmitter. The menu Mute Mode decides how.',pos:[['AF On/Off','Mutes the sound'],['RF On/Off','Switches off the radio signal'],['Disabled','Does nothing']],p:[p.af,p.rf+1,p.mm],k:'silence dempen',try:[['Slide the switch','mute']],go:mm},
   {...S.power,g:'end'},{id:'led',n:'Red light',g:'end',what:'Shows that the transmitter is on, and warns for the battery.',pos:[['On','Switched on'],['Flashing','The battery is almost empty']],p:[p.ov,p.bat],k:'led battery'},
@@ -21,4 +21,4 @@ function plugGuide(id){
    {n:'Mute the sound',say:'silence, dempen, geluid uit',steps:['Slide MUTE to the MUTE position. MUTE appears on the display.','Nothing happens? Set Mute Mode to AF On/Off.'],c:['mute'],go:mm,p:[p.af,p.mm]},
    {n:'Change the batteries',say:'accu, power, empty, batterij',steps:['Slide the battery cover in the direction of the arrow and open it.','Put in two AA batteries or the BA 2015. Look at the plus and minus.','Close the cover until it clicks.'],c:['door','batt'],p:[p.bat]},...S.tasks],
   gaps:S.gaps,unsure:['The inside of the battery compartment and how far the cover opens are drawn after a picture in the manual, without sizes.','The exact colour of the case, which is taken from the picture in the product specification.'],
-  modelNote:'The model follows the dimension drawing of Sennheiser: 42.4 mm square and 103.5 mm long.',build:k=>buildPlug(k,{s:d.s})}}
+  modelNote:'The model follows the dimension drawing of Sennheiser: 42.4 mm square and 103.5 mm long.',build:k=>buildPlug(k,{s:d.s,k2:d.k2,lcd:d.k2&&g2kLcd})}}

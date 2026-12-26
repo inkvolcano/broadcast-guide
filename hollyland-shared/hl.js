@@ -59,4 +59,8 @@ window.HL=function(k,U){
  H.bncG=(r=4.8,L=10,mt)=>{const g=new T.Group,gd=mt||k.mat('#c79a3c',{metalness:.85,roughness:.28});g.add(H.lathe([[0,0],[r*1.35,0],[r*1.35,1.6],[r*1.02,1.8],[r*1.02,L],[r*.84,L],[r*.84,1.8]],gd));g.add(H.cyl(r*.84,1.9,'#e9e4d6'));H.put(g,H.cyl(r*.42,L-3.4,'#efeadc'),0,0,1.9);H.put(g,H.cyl(r*.12,.1,'#141414'),0,0,L-1.5);for(const s of [-1,1]){const b=H.cyl(r*.2,r*.28,gd,{seg:14});b.rotation.set(-s*Math.PI/2,0,0);H.put(g,b,0,s*r*1,L*.62)}return g};
  /* locking DC socket, 2 mm pin */
  H.dcl=(r=4,L=3)=>{const g=new T.Group,st=k.mat('#8d9295',{metalness:.85,roughness:.35});g.add(H.cyl(r*1.18,1,st,{seg:6}));g.add(H.lathe([[r*.66,0],[r*.66,L],[r,L],[r,0]],st));g.add(H.cyl(r*.66,1.06,'#0a0b0c'));H.put(g,H.cyl(1,L-1.3,st),0,0,1.06);return g};
+ /* flat easy-install antenna, standing on y = 0: h high, w wide */
+ H.blade=(h,w,d1,d2)=>{const g=new T.Group,o=H.ccw([[-w*.36,0],[w*.36,0],[w*.38,h*.14],[w/2,h*.31],[w/2,h*.95],[w*.36,h],[-w*.36,h],[-w/2,h*.95],[-w/2,h*.31],[-w*.38,h*.14]]);H.put(g,H.plate(o,7.4,d1,.9),0,0,-3.7);for(const s of [0,1]){const f=H.group(g);f.rotation.y=s*Math.PI;H.put(f,H.box(w*.72,h*.6,.35,1,d2,.15),0,h*.63,3.6)}return g};
+ /* 1/4 inch thread seen from the front */
+ H.thread=(r=3.15)=>{const g=new T.Group;g.add(H.ring(r+2,r,.5,H.gold()));g.add(H.cyl(r,.05,'#000000'));for(let i=0;i<3;i++)H.put(g,H.ring(r+.05,r-.35,.06,'#8d763a'),0,0,.05+i*.12);return g};
  return H};

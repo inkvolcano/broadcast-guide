@@ -1,0 +1,62 @@
+/* Lumens OIP-D50C. Facts: the maker's user manual of June 2023. p = printed page, PDF page = p + 1. Size, power and HDMI format: the maker's data sheet. */
+{
+const T = (n, say, steps, x) => ({ n, say, steps, ...x });
+Guide({
+ title: 'Lumens OIP-D50C', maker: 'Lumens', example: 'macro, trigger, video wall',
+ intro: 'A controller for Lumens OIP-D encoders and decoders. You choose which picture goes to which screen, build video walls and make macros, on a screen connected to the box or in a browser. Turn the 3D model, tap a part to read what it does, or practise with the copy of its WebGUI.',
+ manual: { url: LUMURL, name: 'Lumens OIP-D50C User Manual, English, June 2023, version 0.49L (PDF)', offset: 1, note: 'Page numbers are the ones printed in the manual. The link opens the PDF one page further, on the same page.' },
+ sources: [{ n: 'Lumens, product page of the OIP-D50C (photos)', url: 'https://www.mylumens.com/en/Products_detail/1060/OIP-D50C' }, { n: 'Lumens OIP-D50C data sheet, August 2021 (size and power), copy at HDTV Supply', url: 'https://files.hdtvsupply.com/lumens-oip-d50c-ds.pdf' }],
+ dist: 15, center: [0, 0, 0], floor: -.6,
+ views: { main: { n: 'Front and top', az: -22, el: 36, d: 15.5 }, front: { n: 'Front', az: 0, el: 4, d: 13 }, rear: { n: 'Rear', az: 180, el: 4, d: 13 }, side: { n: 'Side', az: 70, el: 18, d: 11 }, top: { n: 'Top', az: 0, el: 89, d: 14 } },
+ groups: [{ id: 'front', n: 'Front', zoom: 6 }, { id: 'rear', n: 'Rear', zoom: 6 }, { id: 'case', n: 'Case', zoom: 8 }],
+ controls: [
+  { id: 'power', n: 'Power light', label: 'POWER', g: 'front', what: 'On when the box has power and is switched on.', p: 4, k: 'led' },
+  { id: 'ir', n: 'Window for the remote control', label: 'IR', g: 'front', what: 'Receives only the remote control of this box. Keys 1 to 8 run the macro of the trigger with the same number.', p: [4, 5, 15], go: 'web:t1', k: 'infrared receiver sensor preset' },
+  { id: 'irext', n: 'IR input', label: 'IR EXT', g: 'rear', what: 'For the infrared extender in the box, so that the signal reaches a device further away.', spec: [['Connector', '3.5 mm: tip IR, ring power, sleeve ground']], p: [4, 5], k: 'infrared extender' },
+  { id: 'ctrl5', n: 'Serial output', label: 'CONTROL', g: 'rear', what: 'Made for RS-232, RS-422 and RS-485. It does not work yet; the maker planned it for a later firmware.', p: 4, k: 'rs232 rs422 rs485 terminal' },
+  { id: 'rs232', n: 'RS-232 input', label: 'RS-232', g: 'rear', what: 'Another system can control the box here.', spec: [['T', 'TxD'], ['R', 'RxD'], ['Ground sign', 'GND'], ['Settings', '19200 baud, 8 data bits, no parity, 1 stop bit, no flow control']], p: [4, 5], k: 'serial crestron terminal' },
+  { id: 'trig', n: 'Trigger inputs', label: 'TRIGGER IN', g: 'rear', what: 'Eight contacts, such as a door switch or an alarm. A contact runs the macro that you chose for it.', warn: 'A contact needs at least 5 V DC to work.', p: [4, 15, 23], go: 'web:t1', k: 'contact closure gpio door switch' },
+  { id: 'hout', n: 'HDMI output', label: 'HDMI OUT', g: 'rear', what: 'For a screen that shows the WebGUI and the IP address of the box.', spec: [['Format', 'Up to 1080p60']], p: [4, 6, 8], k: 'monitor display' },
+  { id: 'lock', n: 'Threaded post above HDMI', label: 'No label', g: 'rear', what: 'A small post with a nut above the HDMI socket. The manual shows it, but does not explain it.', p: 4, k: 'cable lock screw' },
+  { id: 'usb', n: 'USB port', label: 'USB sign', g: 'rear', what: 'For a keyboard and mouse to use the WebGUI on the screen.', warn: 'Connect them before you switch the box on.', p: 4, k: 'keyboard mouse touch' },
+  { id: 'clan', n: 'Control network port', label: 'CTRL LAN', g: 'rear', what: 'To the network of your computer. Type the address of this port in a browser to open the WebGUI.', p: [4, 6, 8], go: 'web:nm', k: 'ethernet rj45' },
+  { id: 'olan', n: 'OIP network port', label: 'OIP LAN ( PoE )', g: 'rear', what: 'To the switch of the encoders and decoders. A PoE switch (802.3af) powers the box through this cable.', p: [4, 6], go: 'web:om', k: 'ethernet rj45 poe power' },
+  { id: 'reset', n: 'Reset button', label: 'No label', g: 'rear', what: 'A button in a small hole, for the factory settings.', use: 'Hold it for 3 seconds. The box restarts.', warn: 'You lose your own settings.', p: 4, go: 'web:k1', k: 'factory default pin' },
+  { id: 'dc', n: 'Power input', label: 'DC 5V', g: 'rear', what: 'For the power adapter in the box. You can screw the plug tight.', spec: [['Power', '5 V DC, 2.6 A']], p: [2, 4], k: 'adapter stroom' },
+  { id: 'vents', n: 'Air holes', label: 'No label', g: 'case', what: 'Small holes on the side let the warm air out. Keep them free.', p: 24, k: 'cooling heat ventilation' },
+  { id: 'mount', n: 'Mounting edges', label: 'No label', g: 'case', what: 'Edges with a slot and a hole, to screw the box down. The manual does not explain them. There are also four rubber feet in the box.', p: 2, k: 'bracket wall rack screw montage' }
+ ],
+ tasks: [
+  T('Connect the system', 'install setup first time', ['Connect OIP LAN to the switch of the encoders and decoders.', 'Connect a screen to HDMI OUT and a keyboard and mouse to USB. Do this before you switch the box on.', 'Or connect CTRL LAN to the network of your computer.'], { p: 6, part: 'olan' }),
+  T('Open the WebGUI in a browser', 'web page login ip address', ['Connect a screen to HDMI OUT to read the address of CTRL LAN.', 'Type it in a browser.', 'Open System and log in with admin and admin.'], { p: 8, part: 'clan', go: 'web:l1' }),
+  T('Send a picture to a screen', 'route switch source display', ['Open Monitor & Control, Video.', 'Drag an encoder to a decoder, a group or All.'], { p: 9, go: 'web:v1' }),
+  T('Stop the picture on a screen', 'clear black remove', ['Open Monitor & Control, Video.', 'Drag the decoder to Stop.'], { p: 9, go: 'web:vs' }),
+  T('Send only the sound to another screen', 'audio separate line in mic', ['Open Monitor & Control and choose HDMI Audio, Line In or Mic In.', 'Drag the encoder to the decoder.'], { p: [10, 11], go: 'web:he' }),
+  T('Use a keyboard and mouse at a screen', 'kvm usb pair computer', ['Open Monitor & Control, USB.', 'Drag the device to the computer under Host.'], { p: 11, go: 'web:u2' }),
+  T('Make a macro', 'preset scene create commands', ['Open Settings, Macro, and press +.', 'Type a name, choose a command, encoder and decoder, and press Add.', 'Press Save.'], { p: 14, go: 'web:a1' }),
+  T('Run a macro', 'start preset execute', ['Open Monitor & Control, Macro, and click its name.', 'Or press a key on the remote control, if you chose the macro for that trigger.'], { p: [13, 15], go: 'web:m1' }),
+  T('Run a macro with a button or door contact', 'trigger contact closure', ['Connect the contact to TRIGGER IN. It needs at least 5 V DC.', 'Open Settings, I/O Trigger, and choose the macro.'], { p: [4, 15, 23], part: 'trig', go: 'web:t1' }),
+  T('Run a macro at a set time', 'schedule timer automatic', ['Open Settings, Schedule, and press +.', 'Choose the macro, the mode and the time, and put Activate on Enable.', 'Press Save Schedule.'], { p: 16, go: 'web:d1' }),
+  T('Build a video wall', 'videowall multiple screens', ['Open Video Wall and press +.', 'Choose the encoder, the size and the real sizes of the screens.', 'Drag the decoders to their places.', 'Press Save Group, then Execute.'], { p: [21, 22], go: 'web:b1' }),
+  T('Group screens', 'device group decoders', ['Open Settings, Group, and press +.', 'Type a name, choose the decoders and press Save Group.'], { p: 14, go: 'web:g1' }),
+  T('Change the output format of a screen', 'resolution scaling 1080p', ['Open Scaling.', 'Drag the decoder to a format.'], { p: 21, go: 'web:z2' }),
+  T('Give an encoder another name', 'rename decoder', ['Open Encoder and press Settings under Device.', 'Type at most 12 characters and press Save. A decoder works the same way.'], { p: [17, 18], go: 'web:x3' }),
+  T('Find a box in the rack', 'hello blink identify locate', ['Open Encoder or Decoder.', 'Switch Hello on. The light on that box blinks.'], { p: [17, 19], go: 'web:enc3' }),
+  T('No picture on the screen', 'black screen no video geen beeld', ['Multicast On must be the same on the encoder and the decoder.', 'With an OIP-D50E and D50D, choose the same source on both: HDMI or VGA. Use the Mode button on the decoder.'], { p: 23, go: 'web:x5' }),
+  T('The picture is broken or black', 'artifacts blocks switch', ['Set Jumbo Frame on the switch to 8000 or more.', 'Switch IGMP Snooping on, with its settings for port, VLAN, Fast Leave and Querier.'], { p: [7, 23], part: 'olan' }),
+  T('The picture is late', 'delay latency lag', ['Jumbo Frame must be on in the encoder and the decoder. The manual names the command GET_JUMBO_MTU for this.', 'With an OIP-D50E and D50D, use the Mode button on the decoder to choose Video mode.'], { p: 23 }),
+  T('The mouse or touch screen reacts badly', 'usb slow kvm', ['Open Encoder or Decoder and press Settings under USB.', 'Try K/M Over IP and USB HID URB interval.'], { p: [17, 19], go: 'web:enc6' }),
+  T('Use less of the network', 'bandwidth bitrate', ['Open the Device settings of the encoder.', 'Choose a lower Bandwidth or Max Frame Rate.'], { p: 18, go: 'web:x8' }),
+  T('Set up the network switch', 'igmp snooping jumbo frame vlan', ['Use a Gigabit switch, not a home router.', 'Set the frame size to 8000 and IGMP Snooping on.', 'Give the video its own network.'], { p: [3, 7], part: 'olan' }),
+  T('Set the clock', 'time ntp timezone', ['Open Settings, Time.', 'Type a time server and press Save, then Sync. Without internet the clock is lost when the power goes off.'], { p: 15, go: 'web:q1' }),
+  T('Save the settings or copy them to another box', 'backup config export import', ['Open Maintenance.', 'Press Save Config. Upload Config loads the file, also in another OIP-D50C.'], { p: 22, go: 'web:k5' }),
+  T('Update the firmware', 'upgrade software', ['Open Maintenance.', 'Choose the .bin file and press Upgrade, or Upgrade All for the encoders and decoders.'], { p: 22, go: 'web:k6' }),
+  T('Reset to factory settings', 'default erase fabrieksinstellingen', ['Hold the reset button for 3 seconds.', 'Or open Maintenance and press Reset Controller.'], { p: [4, 22], part: 'reset', go: 'web:k1', warn: 'You lose your own settings.' })
+ ],
+ menus: { title: 'Practice WebGUI', intro: 'A working copy of the WebGUI. The box has no other menu.', frame: 'menu.html', tabs: [WEBUI.tab(LUMWEB[0])] },
+ modelNote: 'Built from the photos on the maker’s product page and the size in the data sheet, 231.5 x 25 x 108 mm with the mounting edges, and checked with the drawings on page 4 of the manual.',
+ unsure: ['The number and place of the air holes: they are too small in the photos to count.', 'The manual shows only DHCP under IP Mode, so the copy has no other choice there.', 'The lid says TRIGGER IN 4 3 2 1 and 5V above the RS-232 and CONTROL block. The rear numbers the pins differently.'],
+ gaps: ['The underside is not in any picture, so it is plain on the model.', 'The remote control, extender and feet are in the box, but not on the model.', 'The logos on the lid are left out of the model.', 'Some pictures in the manual come from older firmware (0.25L).', 'The manual names a tab Utility Program under System, but does not show it.'],
+ build: k => LumensD50C(k)
+});
+}

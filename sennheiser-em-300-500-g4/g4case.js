@@ -1,7 +1,7 @@
 /* Half-rack case of the ew G4 receivers. Sizes in mm from the dimension drawings in Sennheiser's product specifications.
    y = 0 is the underside of the case without the feet, x = 0 the middle, z the depth. */
 function G4case(k,o={}){
- const N=SN(k),T=k.T,W=o.W||212.1,H=41,D=168,zf=D/2,g=N.root();g.position.y=-H/2*N.U;const dk=N.paint('#2a2a29'),L=k.mat('#b9aea2',{roughness:.6,metalness:.15,envMapIntensity:.5}),blk='#1b1b1a';
+ const N=SN(k),T=k.T,W=o.W||212.1,H=41,D=168,zf=D/2,g=N.root();g.position.y=-H/2*N.U;const dk=N.paint('#2a2a29'),L=k.mat(o.front||'#b9aea2',{roughness:.6,metalness:.15,envMapIntensity:.5}),blk='#1b1b1a';
  k.put(g,k.rbox(W,H,D-7.6,2.8,dk,.4),0,H/2,-zf);k.put(g,k.rbox(W,H,8,2.8,L,1.1),0,H/2,zf-8);
  for(const z of [zf-38.4,zf-155.9])for(const s of [1,-1]){const c=N.screw(4.1,'#3a3b3b');c.rotation.y=s*Math.PI/2;c.position.set(s*(W/2-.2),19.3,z);g.add(c)}
  for(const x of [-85,85])for(const z of [zf-39,-zf+25]){const c=k.cyl(6.6,2.2,'#171717',{top:7.9});c.rotation.x=-Math.PI/2;c.position.set(x,-2.2,z);g.add(c)}

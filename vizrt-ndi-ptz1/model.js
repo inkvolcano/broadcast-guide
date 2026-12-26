@@ -1,0 +1,28 @@
+/* 3D model of the NewTek NDI-PTZ1 and NDIHX-PTZ2. Both have the body of the Lumens VC-A50PN (lumens-shared/body-a61.js): the size drawings in the manuals are the same, 174 wide, 185.5 high and 186.2 mm deep.
+   Colours and names from the photos in the manuals: PTZ1 page 1, PTZ2 cover, pages 1 and 12; rear from the photos on page 2. Hood traced from the side photo on page 12 of the PTZ2 manual (3.36 pixels a millimetre), its side cut-outs from the flat sheet on page 10.
+   Millimetres; y = up from the floor, lens towards +z. Returns the switch that fits or removes the hood. */
+function PTZ12(k, two) {
+  let hood = null, H1, yoke; k.screens.push(S => { if (S.dips === undefined) S.dips = two ? '0000' : '0010'; });
+  const ports = A50PORTS('', 1).map(q => q[4] && q[4].t ? [q[0], q[1], q[2], q[3], { ...q[4], t: q[4].t.filter(t => t[0] && !['LOCK', '+', '−'].includes(t[0])) }] : q);
+  const BLUE = '#0a93d4', EDGE = y => 73.468 + y * (0.5755 + y * (0.006021 + y * 0.00003142));
+  LumensA61(k, { small: 1, mods: ports, under: A50UNDER(k), col: { side: '#151617', body: '#191a1c', matte: 1, metal: '#2b2d30' }, head(kk, g, H) {
+    { const mat = kk.mat; kk.mat = (c, o) => mat.call(kk, c == '#d4d5d6' ? BLUE : c, c == '#d4d5d6' ? { ...o, metalness: 0, roughness: .42 } : o); headA50(kk, g, H); kk.mat = mat; } H1 = H; yoke = g.parent; const { s, grid, T } = H, BL = k.mat(BLUE, { roughness: .42, side: T.DoubleSide });
+    if (!two) return; hood = new T.Group; const BK = k.mat('#1b1c1e', { roughness: .7, side: T.DoubleSide }), r0 = 41.9, r1 = 42.9, back = t => { const a = (Math.abs(Math.abs(t > Math.PI ? t - 2 * Math.PI : t) - Math.PI / 2)) * r1 / 22; return 33 + (a < 1 ? 12.6 * Math.sqrt(1 - a * a) : 0); }, end = t => EDGE(Math.cos(t) * r1), wide = 5.4;
+    const at = (r, t, z) => [Math.sin(t) * r, Math.cos(t) * r, z], ring = (r, a, b, m) => { const o = grid(6, 160, (v, u) => { const t = u * Math.PI * 2, x = a(t), y = b(t); return at(r + (r1 - 42.9), t, x + (y - x) * v); }, m, hood, null); o.userData.ink = 0; return o; };
+    ring(r1, back, t => end(t) - wide, BK); ring(r1, t => end(t) - wide, end, BL); ring(r0, () => 49, t => end(t) - wide, BK); ring(r0, t => end(t) - wide, end, BL);
+    for (const [f, m] of [[end, BL], [back, BK]]) grid(1, 160, (v, u) => { const t = u * Math.PI * 2; return at(r0 + (r1 - r0) * v, t, f(t)); }, m, hood, null).userData.ink = 0;
+    g.add(hood); k.part('hood', hood, { zoom: 9, az: 40, el: 8, at: [0, 30 * s, 80 * s] }); } });
+  const { T, s, P, all, INK, put, lerp } = H1, W = '#d9dcde', AX = [[57, 70.4], [59, 71.2], [61.9, 75.6], [68.4, 79.1], [71.8, 79.9], [94.6, 77.7], [120, 75.2], [132, 72.2], [148, 67.3], [160.8, 62.3]], X = y => lerp(AX, y);
+  /* names on the arms, read from top to bottom */
+  const out = (e, y, z, o, up = .3) => { const q = new T.Group, d = X(y - 2) - X(y + 2); q.rotation.set(-Math.atan2(d, 4), e * Math.PI / 2, 0, 'YXZ'); q.position.set(e * (X(y) + up) * s, y * s, z * s); q.add(o); yoke.add(q); };
+  for (const e of [-1, 1]) { const c = document.createElement('canvas').getContext('2d'); c.font = '700 100px Barlow,Arial'; const t = 'NewTek', wd = [...t].map(x => c.measureText(x).width), sc = 54 / wd.reduce((a, b) => a + b, 0); let y = 135.3; [...t].forEach((x, i) => { const w = wd[i] * sc, o = P.text(x, 13, { color: W, w: 700 }), q = new T.Group; o.rotation.z = -Math.PI / 2; q.add(o); out(e, y - w / 2, 0, q); y -= w; });
+    out(e, 137.4, 0, P.flat(P.bx(20.5, .45, .05, P.ink(W))), .4); const m = new T.Group, el = []; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; el.push([Math.cos(a) * 6.5, Math.sin(a) * 9.8]); } m.add(P.pl(el, .1, P.ink(W))); put(m, P.pl([[-5.1, -6.7], [-2.5, -8.7], [-1.4, .6], [2.5, -7], [4.9, 4.7], [3.1, 8.5], [1.2, -.5], [-2.5, 7.7]], .1, P.ink('#141516')), 0, 0, .12); P.flat(m); m.rotation.z = -Math.PI / 2 - .12; out(e, 146.3, 0, m, .7); }
+  /* mark in front, on the slope between the arms */
+  { const at = (o, x, y) => { const r = 71.3 + (58.2 - 71.3) * (y - 56.6) / 16.6 + .3, a = Math.asin(x / r), q = new T.Group, i = new T.Group; i.rotation.x = -Math.atan2(13.1, 16.6); i.add(o); q.add(i); q.rotation.y = a; q.position.set(x * s, y * s, Math.cos(a) * r * s); yoke.add(q); }; for (const [t, x, h, w] of [['N', -12, 7, 600], ['D', -6, 7, 600], ['I', -1.6, 7, 600], ['H', 6.4, 5, 200], ['X', 11.2, 5, 200]]) at(P.text(t, h, { color: W, w }), x, 65); at(P.flat(P.bx(.35, 11.4, .05, P.ink(W))), 1.7, 65); }
+  /* signs on the rear: lock, USB, polarity */
+  { const F = k.face(all, 'right', 0, 0, -83.1 * s), I = P.ink(INK), bar = (x, y, w, h, a = 0) => { const o = P.flat(P.bx(w, h, .05, I)); o.rotation.z = a; put(F, o, x, y, .56); }, ring = (x, y, r, w) => put(F, P.flat(P.rg(r, r - w, .05, I)), x, y, .56);
+    bar(-61.2, 37.9, 3, 2.5); { const o = P.text('K', 1.9, { color: '#101113', w: 700 }); put(F, o, -61.2, 37.9, .64); } bar(-62.3, 39.9, .4, 1.4); bar(-60.1, 39.9, .4, 1.4); bar(-61.2, 40.5, 2.6, .4);
+    bar(-43.8, 38, 6.4, .35); ring(-47, 38, .75, .75); bar(-44.6, 38.6, 1.9, .3, .7); bar(-43, 39.2, 1.8, .3); ring(-42, 39.2, .5, .5); bar(-43.8, 37.4, 1.9, .3, -.7); bar(-42.2, 36.8, 1.8, .3); bar(-41.2, 36.8, .9, .9); put(F, P.pl([[0, -.7], [1.2, 0], [0, .7]], .05, I), -40.6, 38, .56);
+    for (const [y, m] of [[23.1, 1], [16.4, 0]]) { for (const [a, b, r] of [[-.6, .6, 1], [.6, .6, -1], [-.6, -.6, -1], [.6, -.6, 1]]) bar(-67.4 + a, y + b, 1.75, .22, r * Math.PI / 4); bar(-67.4, y, .9, .22); if (m) bar(-67.4, y, .22, .9); } ring(-67.4, 19.75, 1.25, .28); ring(-67.4, 19.75, .5, .5); bar(-67.4, 21.4, .22, .9); bar(-67.4, 18, .22, .9); }
+  return { set: v => { if (hood) hood.visible = v > .5; } };
+}

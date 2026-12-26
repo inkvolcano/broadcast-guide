@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Output switch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#1b1f21;--fg:#eef2f2;--mut:#a9b3b5;--key:#2d3336;--on:#87d3d0;--ink:#101414}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 Barlow,Arial,sans-serif;padding:14px}
+.top{display:flex;gap:14px;flex-wrap:wrap;align-items:center}h1{font-size:19px;margin:0}p{margin:6px 0 12px;color:var(--mut)}
+canvas{width:260px;max-width:100%;border-radius:4px;background:#1a0705}button{min-height:44px;min-width:44px;padding:8px 14px;border:0;border-radius:3px;background:var(--key);color:var(--fg);font:inherit;font-weight:600}
+button:focus-visible{outline:3px solid var(--on);outline-offset:2px}button[aria-pressed=true]{background:var(--on);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;border-top:1px solid #3a4245}th{font-weight:600}td b{color:var(--on);font-weight:600}thead th{color:var(--mut);border:0}
+.say{flex:1 1 260px;min-height:110px}h2{font-size:16px;margin:6px 0 4px}a{color:var(--on)}button small{display:block;font-weight:400;font-size:13px;opacity:.85}.knob{display:inline-flex;gap:3px}.knob button{font-size:18px}.knob button:nth-child(2){font-size:16px}
+</style></head><body><main id="m"></main>
+<script src="content.js"></script>
+<script>
+let st = { i: 0 };
+const table = rows => `<table><thead><tr><th>Output</th><th>Gets its sound from</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td><b>${b}</b></td></tr>`).join('')}</tbody></table>`;
+function draw() {
+  let h = '', out = { ...st };
+  h = `<h1>Output select switch</h1><p>This is the only setting on the box. Choose the position of the OUT switch on the left side. <a href="${MAN.url}#page=15" target="_blank" rel="noopener">Manual, page 15</a></p><div class="row">${OUTSEL.map((o, i) => `<button data-a="out:${i}" aria-pressed="${i == st.i}">${o}</button>`).join('')}</div>` + table([['XLR out 1-8', 'AES50 A ' + OUTSEL[st.i]], ['Ultranet 1-16', 'AES50 A 33-48'], ['AES50 A out 1-8', 'Inputs 1-8 of this box'], ['AES50 A out 9-16', 'Inputs 1-8 of a second DL8 on AES50 B']]);
+  const f = document.activeElement?.dataset?.a; document.querySelector('#m').innerHTML = h; if (f) document.querySelector(`[data-a="${f}"]`)?.focus({ preventScroll: true });
+  parent.postMessage({ sim: { h: document.querySelector('#m').offsetHeight + 30, state: out } }, '*');
+}
+function act(a) { const [f, v] = a.split(':'); if (f == 'out') st.i = +v; draw(); }
+function go(t) { st.i = +t.split('/')[1] || 0; draw(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) act(a); });
+addEventListener('message', e => { const g = e.data?.guide; if (g?.go) go(g.go); if (g?.act) act(g.act); });
+addEventListener('resize', () => parent.postMessage({ sim: { h: document.querySelector('#m').offsetHeight + 30 } }, '*'));
+document.fonts?.load?.('600 20px "Barlow Semi Condensed"').then(draw);
+go(location.hash.slice(1) || 'dl8/0');
+</script></body></html>

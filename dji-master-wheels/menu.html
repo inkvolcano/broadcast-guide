@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DJI Master Wheels practice screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#s{position:relative;display:flex;flex-direction:column;max-width:350px;height:560px;background:#fff;color:#111;border-radius:10px;overflow:hidden;border:12px solid #0c0d0e;font-size:15px;user-select:none}
+#s button{min-height:44px;background:none;border:0;padding:2px 4px}#s button:hover{background:#e6f1f1}.tl{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccc}.tl button{display:flex;align-items:center;gap:1px}.tl small{font-size:13px}.tl .w{font-size:12px;border:1px solid #111;border-radius:4px;padding:1px 4px}
+.pg{flex:1;overflow:auto;display:flex;flex-direction:column}.sg{display:flex;justify-content:space-between;align-items:center;padding:2px 12px!important;border-bottom:1px solid #ddd!important}.sg span{display:flex;align-items:center;gap:6px}.sg em{font-style:normal;border:1.5px solid #111;border-radius:3px;padding:0 5px;font-size:13px}
+.c3,#s .t3{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;justify-items:center;width:100%}.c3{padding:10px 0 4px;font-weight:600}#s .t3 span{display:grid;justify-items:center}#s .t3 b{font-weight:600;font-size:18px;line-height:1.1}
+.pg h3,.pg h4{margin:0;text-align:center;font-weight:600;font-size:20px;padding:8px;border-bottom:1px solid #ddd}.pg h4{border:0;font-size:18px}.tb{display:flex;justify-content:space-around;border-bottom:1px solid #ddd}.tb button{color:#666}.tb .on{color:#111;font-weight:600;box-shadow:inset 0 -3px #111}
+#s .vals{display:flex;justify-content:space-around;width:100%;padding:8px 2px}.q{display:grid;text-align:center}.q i{font-style:normal;color:#666;font-size:14px}.q b{font-size:22px;font-weight:600}.ft{margin-top:auto;display:flex;justify-content:space-between;padding:8px 12px;font-weight:600}.np{margin:auto;padding:24px;text-align:center;color:#333}#s [data-a].pick{box-shadow:inset 0 0 0 3px #c02530}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button,.l button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600}.b button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0}#p small{color:#b9c5c5;font-size:14px}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}.l button{text-align:left}#p ul{margin:8px 0;padding-left:20px}[hidden]{display:none!important}
+</style></head><body><div id="w">
+<div id="s"></div>
+<div class="b" id="g"></div>
+<div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),all=MENUS.tabs.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x]));
+const st={scr:'main',tab:0,item:null},pick={},NAV=Object.fromEntries(MENUS.tabs.map((t,i)=>['n'+i,i]));$('#g').innerHTML=MENUS.tabs.map((t,i)=>`<button data-a="n${i}">${esc(t.n)}</button>`).join('');
+const TOP={main:0,set:1,cus:2};let last;
+function go(s){st.scr=s;st.tab=TOP[s]??st.tab;st.item=null}
+function act(a){if(a in NAV){go(MENUS.tabs[NAV[a]].scr);st.tab=NAV[a]}else if(a.startsWith('to:'))go(a.slice(3));
+ else if(by[a]){const x=by[a];st.scr=x.scr||MENUS.tabs[x.ti].scr;st.item=a;st.tab=x.ti}}
+function ui(){const x=by[st.item],T=MENUS.tabs[st.tab],y=last==st.scr?($('.pg')?.scrollTop||0):0;$('#s').innerHTML=APP.html(st.scr,pick);$('.pg').scrollTop=y;
+ const el=st.item&&$('#s').querySelectorAll(`[data-a="${st.item}"]`);if(el&&el.length){el.forEach(q=>q.classList.add('pick'));const p=$('.pg'),a=el[0].getBoundingClientRect(),b=p.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)p.scrollTop+=a.top-b.top-40}last=st.scr;
+ for(const b of document.querySelectorAll('.b [data-a]'))if(b.dataset.a in NAV)b.setAttribute('aria-pressed',NAV[b.dataset.a]==st.tab);
+ let h='';if(x)h=`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.</small><p>${esc(x.what)}</p>${x.opts?`<ul>${x.opts.split('. ').map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}${x.v?`<div class="b" role="group" aria-label="${esc(x.n)}">${x.v.map(v=>`<button data-v="${esc(v)}" aria-pressed="${pick[x.id]==v}">${esc(v)}</button>`).join('')}</div>${x.exp&&pick[x.id]?`<p>${esc(x.exp[pick[x.id]])}</p>`:''}<small>${x.def?'Default in the manual: '+esc(x.def)+'.':'The manual does not say which one is set at first.'}</small>`:''}`;
+ else h=`<h2>${esc(T.n)}</h2><p>${esc(T.what)}</p>`;
+ h+=`<div class="l">${T.items.filter(q=>q.id!=st.item).map(q=>`<button data-a="${q.id}">${esc(q.n)}</button>`).join('')}</div>`;$('#p').innerHTML=h;send()}
+const send=()=>parent.postMessage({sim:{h:$('#w').offsetHeight,state:{scr:st.scr}}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)pick[st.item]=b.dataset.v;else act(b.dataset.a);ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;act(g.go||g.act);ui()});
+new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>

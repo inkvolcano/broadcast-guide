@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TriCaster small panels, practice panel</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap"><link rel="stylesheet" href="../vizrt-shared/sim.css"><style>#pn{min-width:var(--mw,800px)}#pn [data-t]{cursor:grab;touch-action:none}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}nav button{min-height:40px;padding:0 12px;border:1px solid #6d7a7c;border-radius:4px;background:none}nav [aria-pressed=true]{background:#7fdedb;color:#0f1717;font-weight:600}</style></head>
+<body><div id="w"><nav id="md" aria-label="Panel"></nav><p class="h sm">Swipe the panel sideways to reach every button.</p><div id="sc"><svg id="pn" role="group" aria-label="Panel"></svg></div><div id="say" aria-live="polite"></div><div id="ex" role="group" aria-label="Examples"></div><p id="st"></p></div>
+<script src="layout.js"></script><script src="behave.js"></script><script src="../vizrt-shared/cs-sim.js"></script><script>
+const Q=(location.hash.match(/m=(\w+)/)||[])[1],MD=[['c40','40 CS'],['mini','Mini CS'],['tcm','TC Mini CS']],kind=TC_D[Q]?Q:'mini';
+document.getElementById('md').innerHTML=MD.map(([i,n])=>`<button type="button" data-m="${i}" aria-pressed="${i==kind}">${n}</button>`).join('');
+document.getElementById('md').onclick=e=>{const b=e.target.closest('[data-m]');if(b){location.hash='m='+b.dataset.m;location.reload()}};
+const SIM=CSSim(TC_D[kind],MINIB(kind));
+/* a link for another panel: open that one first */
+addEventListener('message',e=>{const g=e.data&&e.data.guide&&e.data.guide.go;if(g){const t=/k:t-/.test(g);if(t!=(kind=='tcm')){sessionStorage.csgo=g;location.hash='m='+(t?'tcm':'mini');location.reload()}}});
+if(sessionStorage.csgo){const g=sessionStorage.csgo;delete sessionStorage.csgo;setTimeout(()=>SIM.go(g),60)}
+</script></body></html>

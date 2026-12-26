@@ -1,0 +1,57 @@
+/* Lumens MS-10. Facts: the maker's manual of June 2024. p = printed page, PDF page = p + 1. Made by lumens-tools/mkms10.py. */
+{
+const T = (n, say, steps, x) => ({ n, say, steps, ...x });
+Guide({
+ title: 'Lumens MS-10', maker: 'Lumens', example: 'keep everybody in the picture',
+ intro: 'A bar for meetings with a 4K camera, microphone and speaker in one. Turn the 3D model, tap a part to read what it does, or practise with the remote below.',
+ manual: { url: MSURL, name: 'Lumens MS-10 and MS-10S User Manual, English, June 2024 (PDF)', offset: 1, note: 'One manual for both models. Page numbers are the ones printed in the manual. The link opens the PDF one page further, on the same page.' },
+ sources: [{ n: 'Lumens, product page of the MS-10 (photos)', url: 'https://www.mylumens.com/en/Products_detail/1067/x' }],
+ dist: 17, center: [0, 0, 0], floor: -1.14,
+ views: { main: { n: 'Front', az: 24, el: 12, d: 17 }, front: { n: 'Straight front', az: 0, el: 0, d: 17 }, rear: { n: 'Rear', az: 180, el: 0, d: 17 }, conn: { n: 'Connections', az: 180, el: -34, d: 8.5 }, under: { n: 'From below', az: 180, el: -60, d: 17 }, side: { n: 'Side', az: 85, el: 4, d: 8 } },
+ groups: [{ id: 'front', n: 'Front', zoom: 8 }, { id: 'rear', n: 'Connections', zoom: 6 }, { id: 'under', n: 'Underside', zoom: 9 }, { id: 'case', n: 'Case', zoom: 14 }],
+ controls: [
+  {"id": "lens", "n": "Camera", "label": "No label", "g": "front", "what": "A wide camera. It does not turn: zoom and movement choose a part of the wide picture.", "p": [3, 10, 11], "spec": [["Pictures", "3840 x 2160, 1920 x 1080, 1280 x 720 or 640 x 360, at 30 or 25 frames"], ["Start setting", "1920 x 1080"], ["Digital zoom", "Not in 3840 x 2160"]], "go": "k:z+,z+", "k": "4k resolution zoom lens eptz"},
+  {"id": "ring", "n": "Status ring", "label": "No label", "g": "front", "what": "A ring of light around the camera that shows what the bar does.", "p": 3, "spec": [["Off", "No power, or no USB connection"], ["Green", "Ready, not in use"], ["Blue", "In use"], ["Red", "Sound off"], ["Green, grows or shrinks", "The volume changes"]], "go": "k:mute", "k": "led light colour lamp"},
+  {"id": "speaker", "n": "Speaker", "label": "No label", "g": "front", "what": "The speaker sits behind the cloth. The manual points at the left half.", "p": 3, "go": "k:v+", "k": "audio sound volume luidspreker"},
+  {"id": "mic", "n": "Microphone", "label": "No label", "g": "front", "what": "The built-in microphone sits behind the cloth. The manual points at the right half.", "p": 3, "go": "k:mute", "k": "audio sound microfoon"},
+  {"id": "dc", "n": "Power input", "label": "DC IN", "g": "rear", "what": "For the power adapter in the box.", "p": [2, 3], "k": "power supply 12v adapter"},
+  {"id": "lan", "n": "Network port", "label": "ETHERNET", "g": "rear", "what": "Gives the computer internet through the USB cable, like a USB network card.", "p": [3, 4], "spec": [["Windows 10", "Works by itself"], ["Windows XP, 7, 8", "Install the driver yourself"], ["Mac", "OS X 10.8 or later"], ["Linux", "Kernel up to 5.6"]], "k": "rj45 internet lan"},
+  {"id": "usb", "n": "USB 3.0 port", "label": "USB", "g": "rear", "what": "To the computer. Picture, sound and network go through this cable.", "p": [3, 4], "spec": [["Cable in the box", "USB 3.0, type B to type A"]], "k": "pc laptop webcam"},
+  {"id": "service", "n": "Service button", "label": "Service", "g": "rear", "what": "A button in a small hole for the firmware update.", "p": 3, "k": "engineering firmware"},
+  {"id": "slot", "n": "Small slot", "label": "A small sign", "g": "under", "what": "The product photo shows this slot. The manual does not explain it.", "p": 3, "k": "lock"},
+  {"id": "vents", "n": "Air slots", "label": "No label", "g": "under", "what": "A long row of slots lets the warm air out. Keep them free.", "p": 13, "k": "cooling ventilation heat"},
+  {"id": "thread", "n": "Tripod threads", "label": "No label", "g": "under", "what": "Each foot has a thread in its plate for a tripod or the TV bracket.", "p": [3, 4, 5], "k": "mount 1/4 screw bracket"},
+  {"id": "feet", "n": "Feet", "label": "No label", "g": "under", "what": "Two feet on hinges. They stand on a table or a cabinet, or hold the TV brackets.", "p": [3, 4], "k": "stand hinge mount"},
+  {"id": "body", "n": "Housing", "label": "No label", "g": "case", "what": "A long bar with cloth on the front.", "p": 5, "spec": [["Size", "602.25 mm wide, 73.7 mm deep, 94.01 mm high"], ["Weight", "1.5 kg"]], "k": "size weight dimensions"}
+ ],
+ tasks: [
+  T("Connect it to a computer", "usb webcam laptop install zoom teams start", ["Connect the power adapter to DC IN.", "Connect USB to the computer with the cable in the box.", "Choose MS-10 as camera, microphone and speaker in your meeting program."], {"p": [4, 10], "part": "usb"}),
+  T("Choose it in Skype", "skype settings audio video", ["Open Audio & Video in the settings.", "Choose Lumens MS-10 Camera and Lumens MS-10 Speakphone."], {"p": 10, "part": "mic"}),
+  T("Give the computer internet through the bar", "network ethernet lan usb adapter", ["Connect the network cable to ETHERNET.", "Windows 10 needs no driver. Older Windows does."], {"p": 4, "part": "lan"}),
+  T("Put it above or below a TV", "mount bracket wall tv screen hang", ["Screw the bar to the TV brackets.", "Screw the brackets to the back of the screen, with the metal sheets if you need them.", "Below a screen, use the L-shaped sheets.", "Put the bar as near to eye height as you can."], {"p": [4, 5], "part": "thread"}),
+  T("Keep everybody in the picture", "auto frame framing people group zoom automatic", ["Press the Auto Frame button on the remote, with three people in a frame.", "Or switch it on in the menu."], {"p": [6, 7], "go": "m:image/Auto Frame"}),
+  T("Zoom in and show another part", "zoom pan tilt eptz move", ["Press the magnifier with + on the remote.", "Move with the arrows. Without zoom they do nothing."], {"p": [6, 10], "go": "k:z+,right"}),
+  T("Go back to the whole picture", "home wide reset zoom", ["Press the house on the remote."], {"p": 6, "go": "k:z+,home"}),
+  T("Save a position", "preset store", ["Zoom and move to the position.", "Hold 1, 2 or 3 until the screen shows Save OK."], {"p": 10, "go": "k:z+,1!"}),
+  T("Go to a saved position", "preset recall call", ["Press 1, 2 or 3 briefly."], {"p": 6, "go": "k:1"}),
+  T("Switch the microphone off", "mute sound silence privacy", ["Press the microphone on the remote. The ring turns red.", "Press it again. The ring turns blue."], {"p": [3, 6], "go": "k:mute"}),
+  T("Reduce noise in the sound", "noise reduction hum fan", ["Hold the microphone button for 3 seconds. A sign on the screen shows ON or OFF."], {"p": 6, "go": "k:mute!"}),
+  T("Hide the picture", "mask privacy camera off", ["Press the eye on the remote."], {"p": 6, "go": "k:mask"}),
+  T("Change the volume", "loud soft speaker", ["Press the speaker buttons on the remote. The green light on the ring follows."], {"p": [3, 6], "go": "k:v+"}),
+  T("Make the picture brighter or darker", "brightness exposure light", ["Press the menu button and open IMAGE.", "Choose Brightness and change it with the arrows."], {"p": 7, "go": "m:image/Brightness"}),
+  T("Stop lamps from flickering", "flicker 50hz 60hz", ["Open IMAGE in the menu.", "Choose 50Hz or 60Hz at Anti Flicker."], {"p": 7, "go": "m:image/Anti Flicker"}),
+  T("Turn the picture upside down or mirror it", "flip mirror", ["Open SYSTEM in the menu.", "Switch on Flip or Mirror."], {"p": 7, "go": "m:system/Flip"}),
+  T("Control it from a computer", "software ptz controller", ["Install USB PTZ Camera Controller from the Lumens website."], {"p": 10, "part": "usb"}),
+  T("Reset to factory settings", "default", ["Open DEFAULTS in the menu and choose Confirm."], {"p": 7, "go": "m:defaults"}),
+  T("There is no picture", "no image black screen", ["Check the power and the USB cable. The ring must be green or blue.", "Try another USB cable."], {"p": [3, 12], "part": "ring"}),
+  T("The picture is not 4K", "low resolution blurry", ["The bar starts at 1920 x 1080. Choose a higher resolution in your meeting program. Not every program has that setting."], {"p": 12, "part": "lens"}),
+  T("The arrows on the remote do nothing", "pan tilt remote", ["Zoom in first. The arrows move only inside the wide picture."], {"p": 12, "go": "k:z+,right"}),
+  T("Auto Frame does not work", "framing 4k", ["Choose 1080p or 720p in your program. Auto Frame does not work in 4K."], {"p": 12, "part": "lens", "go": "m:image/Auto Frame"})
+ ],
+ menus: { title: 'Remote control and menu', intro: 'A working copy of the remote. The menu appears on the picture.', frame: 'menu.html', tabs: [{"n": "IMAGE", "p": 7, "items": [{"n": "Auto Frame", "go": "m:image/Auto Frame", "p": 7, "w": "Finds the people in the room and zooms so that they are in the middle of the picture. Choices: On, Off."}, {"n": "Brightness", "go": "m:image/Brightness", "p": 7, "w": "Choices: 0 to 14."}, {"n": "Contrast", "go": "m:image/Contrast", "p": 7, "w": "Choices: 0 to 14."}, {"n": "Hue", "go": "m:image/Hue", "p": 7, "w": "Choices: 0 to 14."}, {"n": "Saturation", "go": "m:image/Saturation", "p": 7, "w": "Choices: 0 to 14."}, {"n": "Sharpness", "go": "m:image/Sharpness", "p": 7, "w": "Choices: 0 to 15."}, {"n": "Gamma", "go": "m:image/Gamma", "p": 7, "w": "Choices: 0 to 4."}, {"n": "Gain", "go": "m:image/Gain", "p": 7, "w": "Choices: 0 to 14."}, {"n": "Anti Flicker", "go": "m:image/Anti Flicker", "p": 7, "w": "Against flicker from lamps. Choices: 50Hz, 60Hz."}, {"n": "Backlight Comp", "go": "m:image/Backlight Comp", "p": 7, "w": "Choices: On, Off."}]}, {"n": "SYSTEM", "p": 7, "items": [{"n": "Language", "go": "m:system/Language", "p": 7, "w": "Choices: 中文, English."}, {"n": "Mirror", "go": "m:system/Mirror", "p": 7, "w": "Choices: On, Off."}, {"n": "Flip", "go": "m:system/Flip", "p": 7, "w": "Choices: On, Off."}, {"n": "Expert Mode", "go": "m:system/Expert Mode", "p": 7, "w": "Shows a frame around the people it finds. That shows how well it works, and if something in the room disturbs it. Works with Auto Frame. Choices: On, Off."}, {"n": "Detection Sens.", "go": "m:system/Detection Sens.", "p": 7, "w": "How easily Auto Frame finds people. Choices: Low, Mid, High."}]}, {"n": "DEVICE INFO", "p": 7, "items": [{"n": "IR Address", "go": "m:info/IR Address", "p": 7, "w": "The manual gives no further text."}, {"n": "Firmware Version", "go": "m:info/Firmware Version", "p": 7, "w": "Shows the version."}]}, {"n": "DEFAULTS", "p": 7, "items": [{"n": "Defaults", "go": "m:defaults/Defaults", "p": 7, "w": "Goes back to the factory settings. Choices: Confirm."}]}] },
+ modelNote: 'Built from the size in the manual (page 5) and the maker’s product photos of the front, rear and underside.',
+ unsure: ["The feet, the hinge and the depth of the recess are measured in photos. Their exact sizes are not given.", "The number of air slots was counted in a photo where the feet hide a part of the row."],
+ gaps: ["The manual pictures only the main menu. The pages behind it are plain lists here, and the choice in use is not marked, because the manual does not say which one is set from the factory.", "The remote is not in 3D because the manual gives no size.", "The maker’s name on the front is left out of the model.", "Buttons and texts on this remote are the same as on the MS-10S. The button for Speaker Tracking works only on the MS-10S."],
+ build: k => LumensMS10(k, false)
+});
+}

@@ -1,0 +1,13 @@
+/* The four pages of the OLED screen that the DJI Focus manual draws: main page (p. 15), locked (p. 17), with a Zenmuse X5 (p. 19) and Settings (p. 14). Board: 671 x 408, the shape of the glass in the pictures.
+ The manual prints them dark on white. */
+const FOCUS_UI=(()=>{const F=(b,h)=>`${b} ${h}px Barlow,Arial,sans-serif`,K='#111';
+const tx=(c,s,x,y,h,al='left',f=K,b=500)=>{c.fillStyle=f;c.font=F(b,h);c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y)};
+const poly=(c,p)=>{c.beginPath();p.forEach((a,i)=>c[i?'lineTo':'moveTo'](...a));c.closePath()};
+const main=(c,m)=>{c.fillStyle=c.strokeStyle=K;c.lineWidth=2.5;if(m=='x5'){poly(c,[[60,60],[78,60],[90,48],[105,48],[105,58],[125,58],[125,66],[105,66],[105,77],[125,77],[125,85],[105,85],[105,95],[90,95],[78,84],[60,84]]);c.fill()}else[[57,40],[82,55],[108,72],[133,86]].forEach(([x,y])=>c.fillRect(x-2,y,4,102-y));
+ poly(c,[[487,48],[589,48],[589,98],[487,98],[487,86],[469,86],[469,60],[487,60]]);c.stroke();c.fillRect(522,55,60,36);
+ if(m=='main'){c.beginPath();c.roundRect(401,49,49,48,9);c.stroke();tx(c,'OK',425.5,74.5,31,'center')}
+ if(m=='lock'){c.beginPath();c.roundRect(408,69,39,31,4);c.fill();c.lineWidth=6;c.beginPath();c.arc(427.5,62,10,Math.PI,0);c.lineTo(437.5,71);c.moveTo(417.5,62);c.lineTo(417.5,71);c.stroke();c.lineWidth=2.5}
+ tx(c,'50.0%',328,172,60,'center');c.strokeRect(61,227,534,51);c.fillRect(69,234,272,37);if(m!='x5')tx(c,'Calibrate',46,340,59);tx(c,'Menu',585,340,59,'right')};
+const set=c=>{c.strokeStyle=K;c.lineWidth=2;c.setLineDash([38,10]);c.beginPath();c.moveTo(34,69);c.lineTo(222,69);c.moveTo(438,69);c.lineTo(620,69);c.stroke();c.setLineDash([]);tx(c,'Settings',323,62,49,'center');tx(c,'Power Off',23,138,49);c.fillStyle=K;c.fillRect(6,204,616,66);tx(c,'Connect Motor',19,235,49,'left','#fff');c.fillStyle=K;c.fillRect(632,104,2,206);tx(c,'Back',19,349,49);tx(c,'Select',605,349,49,'right')};
+return {draw(c,w,h,s={}){c.save();c.fillStyle=s.off?'#0b0c0d':'#f4f6f5';c.fillRect(0,0,w,h);if(!s.off){const z=Math.min(w/671,h/408);c.translate((w-671*z)/2,(h-408*z)/2);c.scale(z,z);s.scr=='set'?set(c):main(c,['lock','x5'].includes(s.scr)?s.scr:'main')}c.restore()},
+hot:{main:[['sig',5,6,19,22],['calst',58,8,11,19],['bat',69,8,21,19],['pct',35,32,28,20],['bar',8,54,82,17],['to:cal',5,74,40,20],['to:mot',62,74,28,20]],lock:[['lockic',59,8,9,19],['bat',69,8,21,19],['pct',35,32,28,20],['bar',8,54,82,17]],x5:[['x5con',7,8,14,19],['bat',69,8,21,19],['pct',35,32,28,20],['bar',8,54,82,17],['to:x5s',62,74,28,20]],set:[['s-off',1,26,91,17],['s-con',1,49,91,18],['to:main',1,77,20,18],['s-con',68,77,24,18]]}}})();

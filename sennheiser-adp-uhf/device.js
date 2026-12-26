@@ -1,0 +1,18 @@
+/* Sennheiser ADP UHF, passive directional antenna, two sizes. */
+Guide({title:'Sennheiser ADP UHF',maker:'Sennheiser',intro:'A flat "paddle" antenna for Evolution Wireless Digital receivers. It hears best in one direction. There is a large one for 470 to 1075 MHz and a small one for 1200 to 1800 MHz. It is passive: no power and no buttons.',example:'dir',
+manual:{url:EWM.v7.url,name:'Manual: Evolution Wireless Digital, EW-D, EW-DX and EW-DP (PDF)',date:'version 7.0, November 2026',size:'607 pages',note:'One manual covers the whole series; the page links open the pages for this antenna.'},
+sources:[ewdSpec('ADP UHF','EW-D_ADP_UHF_Product_Specification_v2.0_EN.pdf/7a43f0cae7b611f0bfb2beb43c66122a'),{n:'Leaflet of the ADP UHF',url:'https://assets.sennheiser.com/download/assets/ADP_UHF_Manual_03_2026.pdf/c2b9b670e7b411f0bc90768ee8e97aea'}],
+models:[{id:'a',n:'470 to 1075 MHz (large)',over:{dist:23}},{id:'b',n:'1200 to 1800 MHz (small)',over:{dist:16}}],
+views:{front:{n:'Front',az:-24,el:12},straight:{n:'Front, straight on',az:0,el:0},under:{n:'From below',az:14,el:-38},back:{n:'Back',az:190,el:8}},dist:23,center:[0,0,0],
+groups:[{id:'ant',n:'Antenna',zoom:16},{id:'con',n:'Connection and stand',zoom:9}],
+controls:[
+{id:'panel',n:'Antenna surface',g:'ant',what:'Receives the signal of the transmitters.',use:'Keep more than 5 m from the transmitters, at least 1 m from the other antenna and at least 0.5 m from a wall.',spec:[['Large one','470 to 1075 MHz, about 5 dBi, 319 x 310 mm, about 1100 g'],['Small one','1200 to 1800 MHz, about 6 dBi, 217 x 191 mm, about 172 g']],p:[66,214,289,563],k:'paddle fin directional richtantenne afstand'},
+{id:'dir',n:'Arrow MAIN DIRECTION',label:'MAIN DIRECTION',g:'ant',what:'Shows where the antenna hears best. Point it at the stage or the transmitters.',spec:[['Angle, large one','about 100°'],['Angle, small one','about 105°']],p:[214],k:'direction aim point richting richten'},
+{id:'label',n:'Type label',g:'ant',what:'Shows which of the two versions it is, and its frequency range.',p:[66],k:'frequency range versie'},
+{id:'bnc',n:'Antenna socket',g:'con',what:'Goes to the antenna input of the receiver, the EW-D AB booster or the EW-D ASA splitter.',use:'For a long cable, use the EW-D AB booster.',spec:[['Connector','BNC, 50 Ω'],['Power','None passes through it']],p:[214,289,508],k:'cable kabel connector rf out'},
+{id:'stand',n:'Stand adapter',g:'con',what:'Screws onto a microphone stand.',spec:[['Threads','5/8" and 3/8"']],p:[66],k:'thread mount statief schroefdraad'}],
+tasks:[{n:'Place the antennas',say:'position, distance, diversity, plaatsen, afstand, opstellen',steps:['Screw each antenna on a stand.','Point the arrow at the transmitters.','Keep more than 5 m to the transmitters.','Keep at least 1 m between the two antennas, and at least 0.5 m to a wall.'],c:['stand','dir','panel'],p:[214,289]},
+{n:'Connect the antennas',say:'aansluiten, cable, kabel, receiver',steps:['Connect one antenna to each of the two antenna inputs of the receiver.','Look up the cable length in the table. RG 58 cable around 500 MHz works up to 8 m without a booster.','For a longer cable, add an EW-D AB booster.'],c:['bnc'],p:[213,508]}],
+gaps:['Sennheiser shows no picture of the back.','The small hole at the top of the small antenna is in the drawing, but its use is not explained.','The maker logo is left out on purpose.'],
+unsure:['The form of the stand adapter and its back plate, from the side view in the drawing.','The two threads of the large antenna. The drawing only shows them on the small one.'],
+modelNote:'Sennheiser gives 319 x 310 mm and 217 x 191 mm.',build:buildADP});

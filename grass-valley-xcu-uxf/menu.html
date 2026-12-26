@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XCU UXF menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16181a;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+#vf{position:relative;max-width:560px;margin:0 auto;aspect-ratio:168/126;background:#fff;border:2px solid #000;outline:1px solid #596065;overflow:hidden;container-type:inline-size;font-family:Arial,Helvetica,sans-serif;color:#111}
+#l,#t{position:absolute;font-size:6.6cqw;line-height:9.2cqw}#l{left:9%;right:7%;top:11.6cqw}#t{left:9%;top:62cqw;white-space:pre}
+#l button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7% 1fr 6% auto;width:100%;height:9.2cqw;align-items:center;white-space:nowrap}#l span{overflow:hidden;text-overflow:clip}#l span:last-child{text-align:right}
+#l button:focus-visible{outline:2px solid #0b62b5}.a{display:inline-block;width:0;height:0;border:2.4cqw solid transparent;border-left:4.6cqw solid #111;border-right:0;vertical-align:-.3cqw;margin-right:1.4cqw}
+#x{min-height:3em}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.k button{min-height:46px;padding:4px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}.k button[aria-pressed=true]{background:#1573c4;border-color:#5fb0f5}
+.k button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}p{margin:10px 0 0;font-size:14px;color:#c6cccb}#x{color:#eef1f0;font-size:16px}
+#np{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:center;max-width:560px;margin:12px auto 0;padding:14px;background:#24282b;border:1px solid #596065;border-radius:14px}#sg{width:min(100%,300px);aspect-ratio:3/2;border:1px solid #6d7478;border-radius:4px}h2{max-width:560px;margin:18px auto 8px;font:600 17px Barlow,Arial}#x{max-width:560px;margin:12px auto}
+.pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}.pad button{border-radius:50%;margin:1px;background:#34393c;color:#eef1f0;border:1px solid #7d8589;font-size:16px;cursor:pointer}.nm{display:grid;gap:6px;font-size:15px}.nm b{font-weight:600}.nm button{min-height:44px;padding:4px 12px;background:#2d3134;color:#eef1f0;border:1px solid #596065;border-radius:4px;font:600 15px Barlow,Arial;cursor:pointer}#np button:focus-visible{outline:3px solid #8fe3ee;outline-offset:1px}
+</style></head><body>
+<div id="np" role="group" aria-label="Front panel"><canvas id="sg" width="540" height="360" role="img"></canvas><div class="pad"><button data-a="up" aria-label="Up" style="grid-area:1/2">&#9651;</button><button data-a="back" aria-label="Back" style="grid-area:2/1">&#9665;</button><button data-a="press" aria-label="Forward" style="grid-area:2/3">&#9655;</button><button data-a="down" aria-label="Down" style="grid-area:3/2">&#9661;</button></div><div class="nm"><button data-a="hold">Hold Forward for 2 seconds</button><button data-a="holdb">Hold Back</button></div></div>
+<p id="x" aria-live="polite"></p>
+<h2>Monitoring output</h2>
+<div id="vf" role="group" aria-label="XCU menu on the monitor"><div id="l"></div><div id="t"></div></div>
+<p>The front display follows the pictures on pages 26, 27, 28 and 60. The values on its five information screens are the ones in those pictures. The menu on the monitor follows page 29. All menus use the names, values and start values from the tables on pages 63 to 85. This copy lets you change everything. On a real XCU, your user level limits what you can change (page 30).</p>
+<script src="menus.js"></script><script src="disp.js"></script><script>
+{const $=i=>document.getElementById(i),val={},W=5,V=4;let live=false,cam=42,num=null,info=-1;
+/* st: num (camera number or information screen), sel, cam, disp (menu on the front display), mon (menu on the monitor), off (monitor control, menu closed) */
+let st='num',si=0,cur=XCUR,i=0,win=0,pick=null,msg='';
+const ro=x=>'?#'.includes(x.v[0]);
+const kind=x=>{if(!x.v||ro(x))return {};if(x.v=='exec')return {x:1};const m=x.v.match(/^(-?[\d.]+?)\.\.(-?[\d.]+) \((-?[\d.]+)\)$/);if(m)return {r:[+m[1],+m[2]],d:+m[3]};const l=x.v.split(', '),d=l.find(o=>o[0]=='*');return {l:l.map(o=>o.replace(/^\*/,'')),d:d&&d.slice(1)}};
+const CN=XCUF('Install > Cam Conn > Number'),rod=x=>x.v[0]=='?'?x.v.match(/\*([^,]+)/)?.[1]:undefined;
+const get=x=>x.id==CN?cam:val[x.id]??(ro(x)?rod(x):kind(x).d)??(x.v=='exec'?'Exec':'---');
+const rows=()=>st=='disp'?cur.kids:[...(cur==XCUR?[{n:'MENU OFF',act:'off'}]:[{n:'TOP',act:'top'},{n:'PREVIOUS',act:'back'}]),...(cur.kids||[])];
+const tri=()=>{const s=document.createElement('i');s.className='a';return s};
+function line(o,f){const e=document.createElement('button'),c=[0,1,2,3].map(()=>document.createElement('span'));if(o.on)c[0].append(tri());c[1].textContent=o.a||'';if(o.on2)c[2].append(tri());if(o.sub)c[3].textContent='>>';else c[3].textContent=o.b??'';e.append(...c);e.setAttribute('aria-label',[o.a,o.sub?'opens a submenu':o.b,o.on||o.on2?'cursor':''].filter(Boolean).join(', '));e.onclick=f;return e}
+const where=x=>x.p?' Page '+x.p.join(', ')+'.':'',can=v=>v.slice(1).replace('*','').replace(/(\d)\.\.(\d)/,'$1 to $2');
+const about=x=>x.act=='off'?'Push Forward to leave the menu.':x.act=='top'?'Goes to the main menu.':x.act?'Goes back to the menu you were in before.':x.what+(x.v&&x.v[0]=='?'?' Can show: '+can(x.v)+'.':'')+(x.kids?'':' Level: '+XCUL(x.lv)+'.')+where(x);
+const shot=()=>{const n=cam;if(st=='num')return info<0?{t:'num',n}:{t:'i'+info,n};if(st=='sel')return {t:'sel',i:si};if(st=='cam')return {t:'cam',n:num};if(st!='disp')return {t:'pad'};
+ const R=rows(),x=R[i],w=Math.max(0,Math.min(win,R.length-V));return {t:'menu',title:cur==XCUR?'Root':cur.n,rows:R.slice(w,w+V).map(o=>o.n),i:i-w,val:pick?String(pick.k.l?pick.k.l[pick.j]:pick.j):x.kids?'':String(get(x)),edit:!!pick}};
+const NM=['Transmission','Signals','Status','Audio','Intercom'];
+function draw(){$('l').replaceChildren();$('t').textContent='';let s='';
+ if(st=='num')s=info<0?'The display shows the camera number. Up and Down go to the information screens (page 60). Hold Forward for the selection menu (page 26).':'Information screen: '+NM[info]+'. Up and Down go round the five screens (page 60).';
+ if(st=='sel')s='Choose a line with Up and Down, and push Forward (page 26).';
+ if(st=='cam')s='Choose the number with Up and Down. Forward confirms, Back cancels (page 26).';
+ if(st=='off')s='The menu on the monitor is off. Push Forward to open it again. Hold Back to leave (page 28).';
+ const M=st=='mon',R=rows();
+ if(M||st=='disp'){const n=M?W:V;if(pick&&!pick.k.l&&typeof pick.j!='number')pick=null;i=Math.min(i,R.length-1);if(i<win)win=i;if(i>win+n-1)win=i-n+1;s=pick?'Choose a new value with Up and Down, then push Forward.'+(pick.k.l&&M?' The guide describes this list but has no picture of it.':''):about(R[i])}
+ if(M){$('t').textContent=cur.n;
+  if(pick&&pick.k.l){const L=pick.k.l,b=Math.max(0,Math.min(pick.j-2,L.length-W));L.slice(b,b+W).forEach((o,j)=>$('l').append(line({a:j?'':pick.x.n,b:o,on2:b+j==pick.j},()=>{if(b+j==pick.j)act('press');else{pick.j=b+j;draw()}})))}
+  else R.slice(win,win+W).forEach((x,j)=>{const here=win+j==i;$('l').append(line({a:x.n,sub:x.kids||['top','back'].includes(x.act),b:x.act=='off'?'':x.kids||x.act?'':pick&&here?pick.j:get(x),on:here&&!pick,on2:here&&pick},()=>{if(here)act('press');else if(!pick){i=win+j;msg='';draw()}}))})}
+ else{const e=document.createElement('p');e.style.cssText='color:#333;margin:6px 0;font-size:max(13px,4.4cqw);line-height:1.35';e.textContent='No menu here now. To open it, hold Forward, choose Menu (Monitoring) and push Forward.';$('l').append(e)}
+ $('x').textContent=msg||s;
+ for(const s of document.querySelectorAll('#l button span:nth-child(2)')){const f=s.clientWidth/s.scrollWidth;if(f<1)s.style.fontSize=(f*.985).toFixed(3)+'em'}
+ const d=shot();XDISP($('sg').getContext('2d'),540,360,d);$('sg').setAttribute('aria-label','Front display: '+(d.t=='menu'?d.title+', '+d.rows[d.i]+' '+d.val:d.t=='sel'?'Make selection, line '+(si+1):d.t=='cam'?'camera number '+num:d.t=='pad'?'XCU Menu control':info<0?'camera number '+cam:NM[info]));
+ parent.postMessage({sim:{h:document.body.scrollHeight+4,...(live&&{state:{d}})}},'*')}
+const enter=(n,k=0)=>{cur=n;win=0;i=st=='disp'?k:n==XCUR?1:2;if(st!='disp')win=n==XCUR?0:2};
+function act(a){msg='';live=true;const F=st=='disp'||st=='mon';
+ if(a=='hold'){pick=null;st='sel';si=0;return draw()}
+ if(a=='holdb'){if(st=='mon'||st=='off'){pick=null;st='num';info=-1}else msg='Holding Back is only described for the monitor menu (page 28).';return draw()}
+ if(st=='num'){if(a=='down')info=(info+1)%5;else if(a=='up')info=info<0?4:(info+4)%5;else if(a=='back'&&info>=0){info=-1;msg='The guide does not say how you leave the information screens. In this copy, Back does it.'}else if(a=='press')msg='Hold Forward for two seconds to open the selection menu (page 26).';return draw()}
+ if(st=='sel'){if(a=='up')si=Math.max(0,si-1);if(a=='down')si=Math.min(2,si+1);if(a=='back'){st='num';info=-1}if(a=='press'){if(si==0){st='cam';num=cam}else{st=si==1?'mon':'disp';enter(XCUR)}}return draw()}
+ if(st=='cam'){if(a=='up'||a=='down')num=Math.max(1,Math.min(99,num+(a=='up'?1:-1)));else{if(a=='press')cam=num;num=null;st='num';info=-1}return draw()}
+ if(st=='off'){if(a=='press'){st='mon';enter(XCUR)}else if(a=='back')msg='Hold Back to leave (page 28).';return draw()}
+ if(pick){const k=pick.k;if(a=='up'||a=='down'){const d=a=='up'?-1:1;if(k.l)pick.j=Math.max(0,Math.min(k.l.length-1,pick.j+d));else pick.j=Math.max(k.r[0],Math.min(k.r[1],pick.j-d*Math.max(1,Math.round((k.r[1]-k.r[0])/200))))}
+  else if(a=='press'){if(pick.x.id==CN)cam=pick.j;else val[pick.x.id]=k.l?k.l[pick.j]:pick.j;pick=null}else pick=null;return draw()}
+ const R=rows(),x=R[i];
+ if(a=='back'){if(st=='mon')msg='Hold Back to leave the menu (page 28). To go one menu back, use PREVIOUS or TOP.';else if(cur==XCUR){st='num';info=-1;msg='Back from the first menu. In this copy it goes to the camera number.'}else{const c=cur;enter(cur.up,cur.up.kids.indexOf(c))}return draw()}
+ if(a=='up'||a=='down')i=Math.max(0,Math.min(R.length-1,i+(a=='up'?-1:1)));
+ else if(x.act=='off')st='off';else if(x.act=='top')enter(XCUR);else if(x.act){const c=cur;enter(cur.up);i=rows().indexOf(c)}
+ else if(x.kids)enter(x);else{const k=kind(x);
+  if(k.x)msg=x.n+': on the XCU this carries out the action. '+x.what+where(x);else if(k.l&&k.l.length==2&&k.d)val[x.id]=k.l[get(x)==k.l[0]?1:0];
+  else if(k.l||k.r){const v=get(x);pick={x,k,j:k.l?Math.max(0,k.l.indexOf(v)):+v}}else msg=x.v[0]=='#'?'Here you fill in '+x.v.slice(1)+'. The guide does not show how, and gives no start value.'+where(x):'The XCU fills this in. It can show: '+can(x.v)+'.'+where(x)}
+ draw()}
+function go(g){live=true;let f=null;const w=n=>(n.kids||[]).forEach(k=>{if(k.id==g)f=k;w(k)});w(XCUR);if(!f)return;msg='';pick=null;if(st!='mon')st='disp';enter(f.kids?f:f.up);if(!f.kids)i=rows().indexOf(f);draw()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'back',ArrowRight:'press'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;if(g.go!=null)go(g.go);if(g.act)act(g.act)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw()}
+</script></body></html>

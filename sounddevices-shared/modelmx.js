@@ -51,7 +51,7 @@ function MXCase(k, o) {
 /* MixPre-3 and MixPre-6, first and second version. o: { six, gen, name } */
 function MXModel(k, o) {
   const six = o.six, g2 = o.gen == 2, W = six ? 166 : 144, D = six ? 118 : 110, K = six ? 4 : 3, f = D - 6.3 - (six ? 8 : 8), T = k.T;
-  const M = MXCase(k, { W, D, name: six ? 'MixPre-6' : 'MixPre-3', nx: six ? [41, 123] : [31, 114], col: g2 ? '#c6c9ca' : six ? '#4c82b4' : '#e8a024', knurl: g2, padc: g2 || six ? '#15171a' : '#2b2e32', waist: 10, grip: six ? 46.5 : 41, pad: six ? [29, 135, 24, 91] : [18, 126, 19.5, 88], hole: six ? [69.5, 56] : [58, 53.5],
+  const M = MXCase(k, { W, D, name: six ? 'MixPre-6' : 'MixPre-3', nx: six ? [41, 123] : [31, 114], nc: o.m ? '#e6e8e9' : 0, col: g2 ? '#c6c9ca' : six || o.m ? '#4c82b4' : '#e8a024', knurl: g2, padc: g2 || six || o.m ? '#15171a' : '#2b2e32', waist: 10, grip: six ? 46.5 : 41, pad: six ? [29, 135, 24, 91] : [18, 126, 19.5, 88], hole: six ? [69.5, 56] : [58, 53.5],
     out: [[W / 2 - .1, 0], [40, 0], [12, 0], [5, .1], [1.2, 1.8], [.1, 6], [2, 13], [5.5, 21], [8.6, 30], [10, 40], [10, D / 2 + 4], [9.6, D - 40], [8, D - 28], [5, D - 18], [1.6, D - 9], [.2, D - 5], [1.6, D - 1.4], [5, D - .1], [8.6, D - 1.6], [13, D - 6.5], [18, D - 10.5], [26, D - 13], [44, D - 13.6], [W / 2 - .1, D - 13.8]] });
   const { P, Q, block, root } = M, { rb, cy, rg, bx, pl, put, HOLE, NI, GOLD } = P, s = .05, F1 = D - 14.4, B0 = 11;
   /* body. The bay for the battery sled is at the rear */
@@ -73,7 +73,7 @@ function MXModel(k, o) {
 
   /* right side: X runs from the front to the rear */
   const R = M.face('rear', W / 2 - 10.5); M.bow(R, six ? 26 : 26, six ? 103 : 95, 1.6, 3.8, 32.2, M.BLK, .3); const hj = six ? [32.1, 47.9] : [45.3, 61.2];
-  R.part('hpout', M.mini(), hj[0], 10, .25); R.part('aux', M.mini(), hj[1], 10, .25); R.text('Aux / Mic In', hj[1], 17.2, 2); R.phones(hj[0] - 5, 16.4, 3.8); R.part('hp', M.hp(g2), six ? 33.8 : 33, 23, .25, { turn: 1 }); const tcx = six ? 49.9 : 53.5; R.part('tcin', M.hdmi(), tcx, 28, .25); R.text(g2 ? 'Cam TC In' : 'HDMI TC In', tcx, 25.1, 1.9);
+  R.part('hpout', M.mini(), hj[0], 10, .25); R.part('aux', M.mini(), hj[1], 10, .25); R.text('Aux / Mic In', hj[1], 17.2, 2); R.phones(hj[0] - 5, 16.4, 3.8); R.part('hp', M.hp(g2), six ? 33.8 : 33, 23, .25, { turn: 1 }); const tcx = six ? 49.9 : 53.5; if (!o.m) { R.part('tcin', M.hdmi(), tcx, 28, .25); R.text(g2 ? 'Cam TC In' : 'HDMI TC In', tcx, 25.1, 1.9); } else L.text('Off', six ? 83.2 : 75.4, 12.6, 2);
   (six ? [67, 89.9] : [80]).forEach((x, i) => { const n = i + 3; R.part('in' + n, M.sock(six), x, 16.9, .2); R.text(n + '', x - 8.4, 27.6, 3.6); R.screw(x - 9.8, 6.9); R.screw(x + 9.9, 26.9); });
 
   /* rear, seen from behind */
@@ -110,12 +110,12 @@ function MXModel10(k, o = {}) {
   const L = M.face('front', -W / 2 + 10.5); M.bow(L, 15, 150, 1.6, 3.8, 32.2, M.BLK, .3);
   [26.3, 49.2, 72, 94.9].forEach((x, i) => { L.part('in' + (i + 1), M.sock(1), x, 17, .2); L.text(i + 1 + '', x - 8.4, 28.4, 3.2); L.screw(x - 9.8, 7.5); L.screw(x + 10.2, 28); });
   const bnc = () => { const g = new T.Group; g.add(cy(7.4, .3, RAIL)); put(g, rg(6.9, 5.8, 1.6, NI), 0, 0, .2); put(g, rg(5, 4.2, 8, NI), 0, 0, .2); for (const x of [-1, 1]) put(g, cy(.75, 1, NI), x * 5.2, 0, 5.4); put(g, cy(4.2, .5, k.mat('#d9d2c4', { roughness: .6 })), 0, 0, .3); put(g, cy(2.2, 5.5, k.mat('#e4ddcf', { roughness: .6 })), 0, 0, .3); put(g, cy(.6, .3, GOLD), 0, 0, 5.8); return g; };
-  L.part('bncout', bnc(), 117.3, 10.7, .25); L.part('bncin', bnc(), 117.3, 26.2, .25); L.screw(110.8, 18, 1.8); L.screw(124.2, 18, 1.8); L.text('TC', 107.3, 6.8, 2); L.text('Out', 106.9, 9.2, 2); L.text('TC', 107.3, 22, 2); L.text('In', 107.6, 24.4, 2);
+  if (!o.m) { L.part('bncout', bnc(), 117.3, 10.7, .25); L.part('bncin', bnc(), 117.3, 26.2, .25); L.screw(110.8, 18, 1.8); L.screw(124.2, 18, 1.8); L.text('TC', 107.3, 6.8, 2); L.text('Out', 106.9, 9.2, 2); L.text('TC', 107.3, 22, 2); L.text('In', 107.6, 24.4, 2); }
   L.part('usba', M.usba(), 130.2, 10.3, .25); L.part('usbc', P.usbc(), 141.2, 15.8, .25); L.part('power', M.slide(), 144, 9.4, .25); L.text('On', 147.9, 12.9, 2); L.wire([[148, 7.8], [148, 11]], .3); L.text('USB', 135.8, 19.1, 2); L.wire([[130.4, 17.8], [130.4, 19], [133.2, 19]], .3); L.wire([[138.4, 19], [141.2, 19], [141.2, 18]], .3); L.part('out', M.mini(), 134.4, 26.7, .25); L.text('X1 / X2', 143.9, 27, 2);
 
   /* right side: X runs from the front to the rear */
   const R = M.face('rear', W / 2 - 10.5); M.bow(R, 26, 161.5, 1.6, 3.8, 32.2, M.BLK, .3);
-  R.part('hpout', M.mini(), 31.4, 10, .25); R.part('aux', M.mini(), 43.8, 10, .25); R.text('Aux / Mic In', 44.2, 17.3, 2); R.phones(26.4, 15.4, 3.4); R.part('hp', M.hp(1), 29.2, 24, .25, { turn: 1 }); R.part('tcin', M.hdmi(), 46.8, 29.1, .25); R.text(g2 ? 'Cam TC In' : 'HDMI TC In', 46.6, 26, 1.9);
+  R.part('hpout', M.mini(), 31.4, 10, .25); R.part('aux', M.mini(), 43.8, 10, .25); R.text('Aux / Mic In', 44.2, 17.3, 2); R.phones(26.4, 15.4, 3.4); R.part('hp', M.hp(1), 29.2, 24, .25, { turn: 1 }); if (!o.m) { R.part('tcin', M.hdmi(), 46.8, 29.1, .25); R.text(g2 ? 'Cam TC In' : 'HDMI TC In', 46.6, 26, 1.9); }
   R.part('outl', Q.ta(3), 59, 10.7, .25); R.part('outr', Q.ta(3, 1), 60.7, 26, .25); R.text('L', 53, 17.1, 2); R.text('R', 53.4, 21.4, 2);
   [78.6, 102, 125.2, 148.4].forEach((x, i) => { const n = i + 5; R.part('in' + n, M.sock(1), x, 17, .2); R.text(n + '', x - 8.6, 29.4, 3.2); R.screw(x - 10, 6.9); R.screw(x + 10, 27.6); });
 

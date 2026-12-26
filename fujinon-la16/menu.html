@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice controls of the LA16x8</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:none;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.tr{position:relative;height:30px;border-radius:4px;background:#232627}.tr i{position:absolute;top:3px;bottom:3px;width:6px;margin-left:-3px;border-radius:3px;background:#e8ebea;transition:left .25s}.tr b{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #ece93a}
+.tr span{position:absolute;top:5px;font-size:13px;color:#aab1b3}.tr span:first-child{left:22px}.tr span:nth-child(2){right:22px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0 0 6px;font-weight:600;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{min-height:42px;min-width:52px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.sw button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}.sw button.on{background:#86d3d1;color:#10201f;border-color:#86d3d1}
+.dip{display:grid;gap:6px;grid-template-columns:auto 4.6em minmax(0,1fr);align-items:center;font-size:15px}.dip button{min-height:34px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.dip button[aria-pressed=true]{background:#e8ebea;color:#141617}
+.dip span{color:#c0c6c7}.hi{outline:2px solid #ece93a;outline-offset:2px}
+#say{min-height:4.3em;margin:0;padding:11px 14px;font-size:15px;background:#1f2324;border-radius:4px}
+@media(max-width:560px){main{padding:12px}}
+.tr b.w{border-color:#86d3d1}#lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#33393b;margin-inline-end:7px;vertical-align:-1px}#lamp.on{background:#ff5a45}.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}.num{display:flex;gap:8px;align-items:center}.num b{min-width:3.4em;text-align:center}
+</style></head><body><main>
+<div class="bars" id="bars"></div><p id="say" aria-live="polite"></p><div class="row" id="row"></div></main>
+<script>
+/* Practice panel of the LA16x8BRM-XB1A. What each control does follows the manual, PDF p. 29-35. There is no display on the lens: this panel is our own layout. */
+{const $=q=>document.querySelector(q),X={zoom:0,foc:1,iris:1,mac:0,fa:0,am:'A',zsm:'S',rk:'',press:'',ff:0,blink:0};
+let run=0,bl=0,msg='',hi='',held='',rec=false,last='',tmo=0;
+const nm={zoom:['Zoom','8 mm','128 mm'],iris:['Iris','C','F1.9'],foc:['Focus','0.8 m','∞']},fig=Object.keys(nm);
+$('#bars').innerHTML=fig.map(f=>`<div class="bar"><span>${nm[f][0]}</span><div class="tr" id="b_${f}"><span>${nm[f][1]}</span><span>${nm[f][2]}</span><i></i></div></div>`).join('');
+const sw=(n,l)=>`<fieldset><legend>${n}</legend><div class="sw">${l.map(([t,a,h])=>`<button ${h?`data-h="${h}"`:`data-a="${a}"`}>${t}</button>`).join('')}</div></fieldset>`,rg=(n,f,a,b)=>sw(n,[[a,`ring:${f}:-0.1`],[b,`ring:${f}:+0.1`]]);
+$('#row').innerHTML=sw('Zoom seesaw lever',[['W','','rkW'],['T','','rkT']])+sw('Zoom servo/manual knob',[['SERVO','zsm:S'],['MANUAL','zsm:M']])+rg('Zoom ring','zoom','Wide','Tele')+sw('<i id="lamp"></i>F.f switch',[['Hold 3 seconds','ff:hold'],['Press','ff:press']])+rg('Focus ring','foc','Near','Far')+sw('Focus ring A',[['Normal','mac:0'],['Macro','mac:1']])+sw('Iris mode switch',[['A','am:A'],['M','am:M']])+rg('Iris ring','iris','Close','Open')+sw('Buttons',[['Hold iris momentary','','irisb'],['VTR','','vtr'],['RET','','ret']]);
+const cl=v=>Math.max(0,Math.min(1,v));
+const show=()=>{for(const f of fig)$(`#b_${f} i`).style.left=(1.5+97*X[f])+'%';for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(k in X&&k!='ff'&&v)b.setAttribute('aria-pressed',X[k]==v);}
+ for(const b of document.querySelectorAll('[data-a^="ff:"]'))b.classList.toggle('hi',hi=='ff');$('#lamp').className=X.ff&&X.blink?'on':'';for(const b of document.querySelectorAll('[data-h]'))b.classList.toggle('on',held==b.dataset.h);
+ $('#say').textContent=msg||'The rings stand at wide, far and open. The manual gives no start position for the zoom knob and the A/M switch. Here they start on SERVO and A.';
+ const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:{...X}}}},'*')}};
+const stop=()=>{clearInterval(run);run=0;X.rk=''},to=(t,v,end)=>{clearInterval(run);run=setInterval(()=>{const d=t-X.zoom;if(Math.abs(d)<=v){X.zoom=t;clearInterval(run);run=0;end&&end()}else X.zoom=+(X.zoom+Math.sign(d)*v).toFixed(4);show()},60)};
+const ffEnd=m=>{X.ff=0;X.blink=0;clearInterval(bl);clearTimeout(tmo);msg=m};
+const ff=k=>{X.press='ffsw';setTimeout(()=>{X.press='';show()},k=='hold'?900:300);
+ if(k=='hold'){if(X.ff){msg='The adjustment is running already. Focus, then press the F.f switch.';return}if(X.zsm!='S'){msg='Set the zoom servo/manual knob to SERVO first.';return}if(X.mac)msg='';stop();X.ff=1;X.blink=1;bl=setInterval(()=>{X.blink=X.blink?0:1;show()},500);tmo=setTimeout(()=>{ffEnd('Three minutes have passed without finishing. The lens leaves the adjustment mode.');show()},180000);msg='Adjustment mode: the F.f indicator blinks. The zoom goes to wide and then to tele. Focus on a star about 3 m away with the focus ring, then press the F.f switch.';to(0,.05,()=>setTimeout(()=>X.ff&&to(1,.05),200));return}
+ if(!X.ff){msg='A short press does nothing here. Hold the F.f switch for at least 3 seconds to start the adjustment.';return}
+ if(run){msg='Wait until the zoom has stopped, focus, then press the switch.';return}
+ if(X.ff==1){X.ff=2;msg='The zoom goes to wide. Focus again, then press the F.f switch.';to(0,.05)}else{ffEnd('Done: the zoom goes back to tele and the F.f indicator goes out. Still not sharp in normal use? Do it again.');to(1,.05)}};
+const press=b=>{held=b;X.press=/^rk/.test(b)?'':b;if(/^rk/.test(b)){X.rk=b[2];if(X.ff)msg='The adjustment of the flange focal length is running. Finish it with the F.f switch first.';else if(X.zsm=='M')msg='The zoom knob is on MANUAL, so the motor does not drive the zoom. Set it to SERVO.';else{msg=(b=='rkT'?'Zooming to tele. ':'Zooming to wide. ')+'On the lens, pressing deeper makes it faster.';to(b=='rkT'?1:0,.03,()=>{msg='The zoom is at its end.'})}}
+ if(b=='ret')msg='The viewfinder of the camera shows the return picture while you hold it, if the camera supports this switch.';if(b=='vtr'){rec=!rec;msg=(rec?'The recording starts. Press VTR again to stop.':'The recording stops.')+' The camera must support this switch.'}
+ if(b=='irisb')msg=X.am=='M'?'Automatic iris for as long as you hold the button.':'The switch is on A already, so the iris is automatic.';show()};
+const free=()=>{const b=held;held='';X.press='';if(/^rk/.test(b)&&!X.ff)stop();X.rk='';if(b=='irisb'&&X.am=='M')msg='Manual iris again.';show()};
+const act=a=>{const [t,k,v]=a.split(':');hi='';
+ if(t=='ring'){if(k=='zoom'&&X.zsm=='S')msg='Set the zoom knob to MANUAL before you turn the ring by hand.';else if(k=='iris'&&X.am=='A')msg='The iris is automatic. Set the iris switch to M before you turn the ring.';else if(k=='foc'&&X.mac){X.fa+=v>0?-1:1;msg='Macro: focus ring A turns endlessly. The scale of the focus ring stays where it was.'}else{if(k=='zoom')stop();X[k]=+cl(X[k]+(+v)).toFixed(3);msg={zoom:'Seen from the camera, clockwise goes to wide and counterclockwise to tele.',iris:'Seen from the camera, clockwise closes and counterclockwise opens.',foc:X.ff?'Focus until the star is sharp, then press the F.f switch.':'Seen from the camera, clockwise goes nearer and counterclockwise farther.'}[k]}}
+ else if(t=='ff')ff(k);else if(t=='hold'){press(k);return}else if(t=='free')return free();else if(t=='press'){press(k);setTimeout(free,350);return}else if(t=='rk'){press('rk'+k);setTimeout(free,900);return}
+ else if(t=='mac'){X.mac=+k;X.fa=0;msg=X.mac?'Macro: focus ring A slides forward until it clicks and covers the green ring. It now turns endlessly, for close-ups down to 0.05 m.':'Normal: focus ring A slides back until it clicks and the green ring shows. The focus returns to the figure at the index line.'}
+ else if(t=='am'){X.am=k;msg=k=='A'?'The iris follows the brightness of the scene.':'Turn the iris ring by hand.'}
+ else if(t=='zsm'){X.zsm=k;if(k=='M'&&!X.ff)stop();msg=k=='S'?'The seesaw lever and a zoom demand drive the zoom.':'Turn the zoom ring or its lever by hand.'}show()};
+const go=g=>{if(!/^ff/.test(g))return false;hi='ff';msg='Hold the F.f switch for 3 seconds to start the adjustment of the flange focal length.';show();return true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a);const h=e.target.closest('[data-h]');if(h&&e.detail===0){press(h.dataset.h);setTimeout(free,900)}});
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(h)press(h.dataset.h)});for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>held&&free());addEventListener('blur',()=>held&&free());
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,go,X,show,press,free}}
+</script></body></html>

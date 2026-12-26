@@ -1,10 +1,10 @@
 /* First TriCaster Mini, HD-4i (HDMI) and HD-4sdi. Sizes in mm in a group that is scaled: 1 mm = .036 units.
    Case 107.4 x 230.6 x 200.4 mm, glass 4.6 mm on both sides (User Guide p. 489). Front and back: measured in the picture of p. 27,
    the SDI connectors, the bracket and the prints of the motherboard panel in the photos of the quick start guide, the glass in the photo of ProVideo Coalition. */
-function mhBuild(k,id){
+function mhBuild(k,id,q0={}){
  const T=k.T,b=tmBits(k),L=obLib(k),{MET,B}=b,S=id=='sdi',R=new T.Group;R.scale.setScalar(.036);k.scene.add(R);
  const IN=o=>{const g=new T.Group;o.scale.setScalar(25.4);g.add(o);return g},up=o=>{o.rotation.z=-Math.PI/2;return IN(o)},W='#eceeee',
-  shell=k.mat(tmD('#2b4870',4.6),{metalness:.05,roughness:.62}),dk=L.P('#07080a');
+  shell=k.mat(tmD(q0.color||'#2b4870',4.6),{metalness:.05,roughness:.62}),dk=L.P('#07080a');
  {const g=new T.Group,s=k.rbox(200.4,230.6,107.4,8,shell,.5);s.rotation.y=Math.PI/2;s.position.x=-53.7;g.add(s);R.add(g);k.part('case',g,{at:[0,115.3,20],n:[0,1,.3],el:.7,zoom:14})}
  /* ---- large sides ---- */
  const X=x=>(x-858.5)*.3937,Y=y=>(315-y)*.388;
@@ -14,7 +14,7 @@ function mhBuild(k,id){
   {const p=[];for(let i=0;i<30;i++)for(const y of [-1,1])p.push([-84+i*5.8,y*108.9]);k.put(g,tmHex(k,p,2.1,'#000000',0),0,0,.6)}
   const q=new T.Group;k.put(q,k.rbox(183.5,211.5,3.9,2,L.P('#040506',{specular:'#3a3a3a',shininess:90}),.3),0,0,.6);
   for(const x of [644,1077])for(const y of [60,577]){k.put(q,k.cyl(4,1.4,MET),X(x),Y(y),4.4);k.put(q,k.cyl(1.9,.2,'#0b0c0d',{seg:6}),X(x),Y(y),5.75)}
-  if(s<0){const t=(w,h,x,y)=>{const m=k.text(w,{h,color:'#f4f6f6'});return k.put(q,m,x,y,4.62)};t('TriCaster Mini',8.4,X(733),Y(86));t(S?'HD-4sdi':'HD-4',4.2,X(S?783:789),Y(103));
+  if(s<0){const t=(w,h,x,y)=>{const m=k.text(w,{h,color:'#f4f6f6'});return k.put(q,m,x,y,4.62)};t(q0.name||'TriCaster Mini',8.4,X(q0.nx||733),Y(86));t(q0.sub||(S?'HD-4sdi':'HD-4'),4.2,X(S?783:789),Y(103));
    k.put(q,k.screen(44,12,420,(c,A,H)=>{c.fillStyle='#040506';c.fillRect(0,0,A,H);c.save();c.translate(A*.1,H/2);c.fillStyle='#1c9fd8';c.beginPath();c.ellipse(0,0,H*.32,H*.46,.25,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=H*.1;c.beginPath();c.moveTo(-H*.11,H*.2);c.lineTo(-H*.06,-H*.18);c.lineTo(H*.09,H*.18);c.lineTo(H*.14,-H*.2);c.stroke();c.restore();c.fillStyle='#fff';c.fillRect(A*.2,H*.04,2.5,H*.92);c.font=`700 ${H*.66}px Barlow,Arial`;c.textAlign='left';c.textBaseline='middle';c.fillText('NewTek',A*.225,H*.54)}),X(1007),Y(551),4.62);
    const d=new T.Group;d.add(k.box(155.8,87.6,.1,L.P('#15181c',{specular:'#333333',shininess:80})));const n=k.text('Case display',{h:5,color:'#8b9298'});k.put(d,n,0,4,.15);k.put(d,k.text('shows the picture you choose',{h:4,color:'#6d747a'}),0,-5,.15);k.put(q,d,X(860),Y(317),4.55);k.part('display',d,{zoom:11})}
   else k.put(q,k.text('No photo shows this side.\nThe drawing in the manual\nshows this panel, without print.',{h:6,color:'#c8a85a'}),0,0,4.62);
@@ -75,5 +75,5 @@ function mhBuild(k,id){
  {const g=new T.Group;pr('dc',b.dc(),771,595);tx('DC IN',771,687,2.7)}
  /* printed brackets */
  const br=(x,x1,y0,y1,s,t0,t1)=>{rc(x-1.5,y0,x+1.5,t0,W,.1,.1);rc(x-1.5,t1,x+1.5,y1,W,.1,.1);for(const y of [y0,y1])rc(Math.min(x,x1),y-1.5,Math.max(x,x1),y+1.5,W,.1,.1);tx(s,x,(t0+t1)/2,2.5,1).position.z=.25};
- br(50,76,688,1077,'DISPLAY',820,945);br(880,854,1248,1590,'INTERFACE / MULTIVIEW',1262,1545);
+ if(q0.video){tx('VIDEO 3',62,830,2.6,1);tx('VIDEO 2',862,1253,2.6,1);tx('VIDEO 1',862,1553,2.6,1)}else{br(50,76,688,1077,'DISPLAY',820,945);br(880,854,1248,1590,'INTERFACE / MULTIVIEW',1262,1545)}
 }

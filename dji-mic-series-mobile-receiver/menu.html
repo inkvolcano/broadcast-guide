@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DJI Mimo practice page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Barlow,Arial,sans-serif;color:#eef2f2;background:#26282b}#w{padding:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+#s{max-width:390px;background:#000;color:#f2f4f4;border-radius:22px;border:10px solid #15181b;user-select:none;padding:8px 10px 16px}
+#s button{min-height:44px;background:none;border:0;padding:6px 8px;color:inherit}.hd2{display:flex;justify-content:space-between;align-items:center;font-size:18px}.hd2>span{font-size:30px;width:44px}#s .cn{display:block;margin:14px auto;background:#0c2415;color:#5fd97a;border-radius:22px;padding:6px 22px;font-weight:600}.cap{margin:8px;color:#c3c9c9}.cd{background:#151617;border-radius:16px;padding:6px}
+#s .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;width:100%;text-align:left}.row b{font-weight:600}.row i{font-style:normal;color:#b0b7b7}.row small{flex:0 0 100%;color:#b0b7b7;font-size:14px}.e{display:flex;justify-content:space-between}.sg{display:flex;background:#2a2c2d;border-radius:8px;padding:2px}.sg span{padding:6px 14px;color:#b9c0c0}.sg .on{background:#fff;color:#111;border-radius:7px;font-weight:600}
+.tg{width:48px;height:26px;border-radius:13px;background:#55595a;position:relative}.tg:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}.tg.on{background:#66c06e}.tg.on:after{left:25px}.sl{flex:0 0 100%;height:22px;position:relative;display:flex;justify-content:space-between;align-items:center}.sl:before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;background:#555}.sl u{width:8px;height:8px;border-radius:50%;background:#555;position:relative}.sl em{position:absolute;left:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:#eee}#s [data-a].pick{box-shadow:inset 0 0 0 3px #ff5a5f}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b button,.l button{min-height:44px;padding:4px 13px;border:1.5px solid #7d8788;border-radius:4px;background:#1a1c1e;font-weight:600}.b button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
+h2{font:600 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 2px}#p p{margin:6px 0}#p small{color:#b9c5c5;font-size:14px}.l{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}.l button{text-align:left}#p ul{margin:8px 0;padding-left:20px}[hidden]{display:none!important}
+</style></head><body><div id="w">
+<div id="s"></div>
+<div class="b" id="g"></div>
+<div id="p" aria-live="polite"></div></div>
+<script src="ui.js"></script><script src="menus.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),all=MENUS.tabs.flatMap((t,ti)=>t.items.map(x=>({...x,ti}))),by=Object.fromEntries(all.map(x=>[x.id,x]));
+const st={scr:'main',tab:0,item:null},pick={},NAV=Object.fromEntries(MENUS.tabs.map((t,i)=>['n'+i,i]));$('#g').innerHTML=MENUS.tabs.map((t,i)=>`<button data-a="n${i}">${esc(t.n)}</button>`).join('');
+const TOP={main:0};let last;
+function go(s){st.scr=s;st.tab=TOP[s]??st.tab;st.item=null}
+function act(a){if(a in NAV){go(MENUS.tabs[NAV[a]].scr);st.tab=NAV[a]}else if(a.startsWith('to:'))go(a.slice(3));
+ else if(by[a]){const x=by[a];st.scr=x.scr||MENUS.tabs[x.ti].scr;st.item=a;st.tab=x.ti}}
+function ui(){const x=by[st.item],T=MENUS.tabs[st.tab],y=last==st.scr?($('.pg')?.scrollTop||0):0;$('#s').innerHTML=APP.html(st.scr,pick);$('.pg').scrollTop=y;
+ const el=st.item&&$('#s').querySelectorAll(`[data-a="${st.item}"]`);if(el&&el.length){el.forEach(q=>q.classList.add('pick'));const p=$('.pg'),a=el[0].getBoundingClientRect(),b=p.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)p.scrollTop+=a.top-b.top-40}last=st.scr;
+ for(const b of document.querySelectorAll('.b [data-a]'))if(b.dataset.a in NAV)b.setAttribute('aria-pressed',NAV[b.dataset.a]==st.tab);
+ let h='';if(x)h=`<h2>${esc(x.n)}</h2><small>${esc(x.at)}. Manual page ${[].concat(x.p).join(', ')}.</small><p>${esc(x.what)}</p>${x.opts?`<ul>${x.opts.split('. ').map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}${x.v?`<div class="b" role="group" aria-label="${esc(x.n)}">${x.v.map(v=>`<button data-v="${esc(v)}" aria-pressed="${pick[x.id]==v}">${esc(v)}</button>`).join('')}</div>${x.exp&&pick[x.id]?`<p>${esc(x.exp[pick[x.id]])}</p>`:''}<small>${x.def?'Default in the manual: '+esc(x.def)+'.':'The manual does not say which one is set at first.'}</small>`:''}`;
+ else h=`<h2>${esc(T.n)}</h2><p>${esc(T.what)}</p>`;
+ h+=`<div class="l">${T.items.filter(q=>q.id!=st.item).map(q=>`<button data-a="${q.id}">${esc(q.n)}</button>`).join('')}</div>`;$('#p').innerHTML=h;send()}
+const send=()=>parent.postMessage({sim:{h:$('#w').offsetHeight,state:{scr:st.scr}}},'*');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)pick[st.item]=b.dataset.v;else act(b.dataset.a);ui()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;act(g.go||g.act);ui()});
+new ResizeObserver(send).observe($('#w'));document.fonts?.ready.then(ui);ui();
+</script></body></html>

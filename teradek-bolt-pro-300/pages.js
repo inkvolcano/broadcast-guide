@@ -1,0 +1,2 @@
+/* The quick start guide of the Bolt Pro 300 is one sheet: two PDF pages without page numbers. The copy is at a rental company. */
+const G3 = 'https://delight.rent/upload/iblock/b63/Teradek%20Bolt%20Pro%20300.pdf', PAGE = { a1: ['Quick start guide, page 1', G3 + '#page=1'], a2: ['Quick start guide, page 2', G3 + '#page=2'], sh: ['Bolt Pro 300 at Adorama', 'https://www.adorama.com/used-teradek-bolt-pro-300-tx-rx-sdi-hdmi-wireless-video-transceiver-set-17dbm-eirp-transmitter-15dbm-eirp-receiver-rf-power-48khz-24-bit-pcm/p/us1881671'] }, PAGE_URL = k => PAGE[k][1];

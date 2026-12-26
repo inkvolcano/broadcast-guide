@@ -1,0 +1,10 @@
+/* Display of the SKM 5200-II, drawn after the pictures in the manual Publ. 11/10 p. 7 and 18 to 24: six 14-segment characters, RF, AF, CH, dB, MHz, Hz and the lock icon. */
+const S52C={0:'abcdefjk',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'fgecd',7:'abc',8:'abcdefg',9:'afgbcd',A:'abcefg',B:'abcdilo',C:'afed',D:'abcdil',E:'afged',F:'afge',H:'fegbc',I:'il',K:'fepjm',L:'fed',M:'fehjbc',N:'fehmbc',O:'abcdef',P:'abfeg',R:'abfegm',S:'afgcd',T:'ail',U:'bcdef',V:'fejk',W:'fekmbc',X:'hjkm',Y:'hjl',Z:'ajkd',G:'afedco',J:'bcde',Q:'abcdefm',o:'cdeg','-':'g',' ':''};
+function s52ch(g,ch,x,y,w,h){const t=h*.085,m=h/2,c=w/2,q=t*.55,P={a:[q,0,w-q,0],b:[w,q,w,m-q],c:[w,m+q,w,h-q],d:[q,h,w-q,h],e:[0,m+q,0,h-q],f:[0,q,0,m-q],p:[q,m,c-q,m],o:[c+q,m,w-q,m],h:[t,t,c-q,m-q],i:[c,t,c,m-q],j:[w-t,t,c+q,m-q],k:[t,h-t,c-q,m+q],l:[c,m+q,c,h-t],m:[w-t,h-t,c+q,m+q]};
+ for(const s of (S52C[ch]||'').replace('g','po')){const p=P[s];g.beginPath();g.moveTo(x+p[0],y+p[1]);g.lineTo(x+p[2],y+p[3]);g.lineWidth=t;g.stroke()}}
+/* 226 x 76 units. s: t text (a point goes behind a character), f flashing position or 'all', rf, af bars, ch, dB, mhz, hz, lock */
+function s52Draw(g,r,s,on=true){g.setTransform(r,0,0,r,0,0);g.fillStyle=s.lit===false||s.off?'#a5aba0':'#e6e2b4';g.fillRect(0,0,226,76);if(s.off)return;const INK='#14170f';g.strokeStyle=g.fillStyle=INK;let i=0;
+ for(const c of String(s.t||'').replace(/\.\s/g,'. ')){if(c=='.'){g.fillRect(12+(i-1)*31+25,38,3.4,3.4);continue}if(on||!(s.f=='all'||s.f===i))s52ch(g,c,14+i*31,7.5,19.5,33);else if(c==' '&&s.f===i&&!on)g.fillRect(14+i*31,39,20,3);i++}
+ g.textBaseline='middle';g.textAlign='left';g.font='700 16px Barlow,sans-serif';if(s.rf)g.fillText('RF',198,13);if(s.af!=null){g.fillText('AF',198,31);for(let b=0;b<s.af;b++)g.fillRect(14+b*12,10,5,28)}
+ if(s.ch)g.fillText('CH',98,60);if(s.dB)g.fillText('dB',132,60);if(s.mhz)g.fillText('MHz',161,60);if(s.hz)g.fillText('Hz',174,60);
+ if(s.lock&&(s.lock!='f'||on)){g.lineWidth=3;g.beginPath();g.arc(216,49,5,0,7);g.moveTo(216,54);g.lineTo(216,71);g.moveTo(216,70);g.lineTo(222,70);g.moveTo(216,64);g.lineTo(221,64);g.stroke()}}

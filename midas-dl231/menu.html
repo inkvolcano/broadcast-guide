@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Display menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap"><link rel="stylesheet" href="../midas-dl150/dlmenu.css"></head><body><main id="m"></main>
+<script src="content.js"></script><script src="../midas-dl150/dlrack.js"></script><script src="../midas-dl150/dlmenu.js"></script>
+<script>
+const STAR = 'A star at the end of the line means that this is not the present setting. Press SELECT to choose it.', opt = (t, val, p, h, w, items) => ({ t, val, mark: 'star', p, h, w: w + ' ' + STAR, items: items.map(n => ({ n })) });
+const sync = v => opt('Set AES Sync:', v, 34, 'Clock of AES50 ' + v[1].toUpperCase(), 'Chooses the clock for this pair of ports.', ['Sync from A', 'Sync from B', 'Internal Sync']);
+const reg = (c, i) => ({ t: `AES50 ${c} Reg ${i}:`, back: 1, p: 35, h: `Status register ${i} of AES50 ${c}`, items: [{ n: 'Hold Sel to clr', w: 'Hold SELECT to clear the value. A short press goes back.' }, { n: 'X: 091c0100', w: 'The value for port X. This number is the example from the guide.' }, { n: 'Y: 091c0100', w: 'The value for port Y. This number is the example from the guide.' }] });
+DLMenu({ manual: MAN, first: 'x/def', vals: { id: 0, sa: 0, sb: 0, src: 0, v48: 0, rate: 0 }, defPage: 9, defText: 'This is what the display normally shows: the model and the ID of the unit. Hold MENU for about two seconds to open the menu.',
+  def: (m, v) => ['Midas DL231 ' + (v.id + 1), ''],
+  root: { t: 'Select Menu:', wrap: 0, p: 9, items: [
+    { n: '1 MicSplit ID', h: 'Menu 1: MicSplit ID', w: 'Sets the network ID of the unit.', node: opt('Set Unit ID:', 'id', 34, 'Unit ID', 'A number from 1 to 8.', Array.from({ length: 8 }, (_, i) => 'MicSplitter ' + (i + 1))) },
+    { n: '2 AES50 Sync', h: 'Menu 2: AES50 Sync', w: 'Chooses how AES50 A and AES50 B are kept in step.', node: { t: 'Set AES Sync:', p: 34, w: 'Pick the pair of ports. A and B have the same choices.', items: [{ n: 'Channel A', node: sync('sa') }, { n: 'Channel B', node: sync('sb') }] } },
+    { n: '3 Output Source', h: 'Menu 3: Output Source', w: 'Chooses what the 24 outputs on the rear play.', node: opt('Output Source:', 'src', 34, 'Output source', 'The outputs can play either set of preamps or either AES50 connection.', ['MIC AMP A Input', 'MIC AMP B Input', 'AES A Input', 'AES B Input']) },
+    { n: '4 48V Control', h: 'Menu 4: 48 V Control', w: 'Chooses which side switches 48 V phantom power.', node: opt('Set 48V Control:', 'v48', 34, 'Phantom power control', 'Pick the side that switches phantom power.', ['Control From A', 'Control From B']) },
+    { n: '5 Sample Rate', h: 'Menu 5: Sample Rate', w: 'Sets the sample rate of the unit.', node: opt('Sample Rate:', 'rate', 35, 'Sample rate', '48 kHz or 96 kHz.', ['48k', '96k']) },
+    { n: '6 AES50 Status', h: 'Menu 6: AES50 Status', w: 'Lets you read and clear the AES50 values.', node: { t: 'Select AES Reg:', p: 35, h: 'AES50 status', w: 'Six status values for AES50 A and six for AES50 B. Press SELECT to open one.', items: ['A', 'B'].flatMap(c => [1, 2, 3, 4, 5, 6].map(i => ({ n: `AES50 ${c} Status ${i}`, node: reg(c, i) }))) } },
+    { n: '7 S/W Version', h: 'Menu 7: software version', w: 'Shows the software version.', node: { t: 'S/W Version:', back: 1, p: 35, h: 'Software version', items: [{ n: 'PRO2 G2.5rel-66', w: 'This version is the example from the guide.' }] } },
+    { n: '8 Reset All', h: 'Menu 8: Reset All', p: 35, w: 'Sets everything back to the factory values.', stop: 'On the real unit, SELECT sets everything back to the factory values. The guide does not picture what the display shows then, so this copy stops here.' }] } });
+</script></body></html>

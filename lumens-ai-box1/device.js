@@ -1,0 +1,61 @@
+/* Lumens AI-Box1. Facts: the maker's manual. p = printed page. Made by lumens-tools/mkai.py. */
+{
+const T = (n, say, steps, x) => ({ n, say, steps, ...x });
+Guide({
+ title: 'Lumens AI-Box1', maker: 'Lumens', example: 'let the camera go to who speaks',
+ intro: 'The CamConnect Pro box turns cameras to the person who speaks. Turn the 3D model, tap a part to read what it does, or practise with its two control windows below.',
+ manual: { url: AIURL, name: 'Lumens AI-Box1 and AI-Box1N User Manual, English 1.16 (PDF)', offset: 1, note: 'Page numbers are the ones printed in the manual. The link opens the PDF one page further, on the same page.' },
+ sources: [{ n: 'Lumens, product page of the AI-Box1 (photos, size and weight)', url: 'https://www.mylumens.com/en/Products_detail/1094/x' }],
+ dist: 15, center: [0, 0, 0], floor: -1.12,
+ views: { main: { n: 'Front', az: 28, el: 32, d: 14 }, front: { n: 'Straight front', az: 0, el: 0, d: 12 }, rear: { n: 'Sockets', az: 180, el: 0, d: 12 }, left: { n: 'Network side', az: -90, el: 0, d: 10.5 }, right: { n: 'Button side', az: 90, el: 0, d: 10.5 }, top: { n: 'Top', az: 0, el: 88, d: 14 } },
+ groups: [{ id: 'rear', n: 'Socket side', zoom: 7 }, { id: 'front', n: 'Light side', zoom: 7 }, { id: 'ends', n: 'Short sides', zoom: 6 }, { id: 'case', n: 'Case', zoom: 10 }],
+ controls: [
+  {"id": "power", "n": "Power", "label": "POWER", "g": "rear", "what": "USB-C socket for the power adapter.", "p": 3, "k": "supply voeding adapter"},
+  {"id": "reserve", "n": "Reference sound", "label": "RESERVE", "g": "rear", "what": "For a splitter cable, so that the box hears the sound of the other side and does not move a camera for it. The product page calls it a line input.", "p": [3, 34], "go": "web:e3", "k": "audio 3.5 mm jack line in"},
+  {"id": "hdmi", "n": "HDMI output", "label": "HDMI OUT", "g": "rear", "what": "To a screen. It shows the control window or the picture of the cameras.", "p": [3, 10], "go": "web:v1", "k": "monitor tv beamer"},
+  {"id": "usbout", "n": "USB output", "label": "USB OUT", "g": "rear", "what": "To the computer. The box is then a camera with the name Lumens CamConnect Processor.", "p": [3, 37], "go": "web:v1", "k": "webcam zoom teams pc usb-c"},
+  {"id": "vents", "n": "Air holes", "label": "No label", "g": "rear", "what": "Let the warm air out. Keep them free.", "p": 41, "k": "cooling ventilation"},
+  {"id": "led", "n": "Power light", "label": "POWER", "g": "front", "what": "Shows that the box is on. The manual does not explain its colours.", "p": 3, "k": "led lamp"},
+  {"id": "lan", "n": "Network port", "label": "ETHERNET", "g": "ends", "what": "To a network switch with the cameras and the microphones.", "p": 3, "go": "web:n1", "k": "rj45 lan poe switch"},
+  {"id": "usb3", "n": "USB 3.0 port", "label": "No label", "g": "ends", "what": "For a keyboard or a mouse. The blue socket.", "p": 3, "k": "keyboard muis"},
+  {"id": "usb2", "n": "USB 2.0 port", "label": "No label", "g": "ends", "what": "For a keyboard or a mouse. The white socket.", "p": 3, "k": "keyboard muis"},
+  {"id": "button", "n": "Power button", "label": "Power sign", "g": "ends", "what": "Switches the box on or off.", "p": 3, "k": "start on off aan"},
+  {"id": "grille", "n": "Round grille", "label": "CamConnect Pro", "g": "case", "what": "A round field of small holes in the lid. The manual does not explain it.", "p": 3, "k": "speaker fan"},
+  {"id": "mount", "n": "Mounting edges", "label": "No label", "g": "case", "what": "Edges with two long holes each, to screw the box down.", "p": 3, "k": "wall screw rack"},
+  {"id": "body", "n": "Housing", "label": "No label", "g": "case", "what": "A small black metal box.", "p": 3, "k": "size weight dimensions", "spec": [["Size", "126 x 70 x 30 mm, from the product page"], ["Weight", "0.8 lbs, from the product page"]]}
+ ],
+ tasks: [
+  T("Connect everything", "install cables setup start", ["Connect the array microphones and the cameras to a PoE switch, and the switch to ETHERNET.", "Connect USB OUT to the computer and HDMI OUT to a screen.", "Connect a keyboard and a mouse, then the power."], {"p": 3, "part": "lan"}),
+  T("Open the web page", "browser address login password", ["Type the address of the box in a browser on the same network.", "The password from the factory is 9999."], {"p": [16, 35], "go": "web:u2"}),
+  T("Connect a microphone", "shure sennheiser nureva yamaha audio-technica array ceiling", ["Choose the microphone at Device.", "Type its address at Device IP.", "Switch on Connect."], {"p": 16, "go": "web:m6"}),
+  T("Connect a camera", "ptz find search add", ["Open Camera List and press the magnifier.", "Switch on Connect behind the camera."], {"p": 26, "go": "web:c2"}),
+  T("Add a camera that is not found", "custom rtsp manual ip", ["Press Custom in the Camera List.", "Type the address and the RTSP port and press Add.", "It must send H.264 in 1080p or 720p."], {"p": 26, "go": "web:c4"}),
+  T("Let the camera go to who speaks", "voice tracking follow speaker automatic", ["Save the positions in the cameras.", "Choose a camera and a preset number for each place of the microphone.", "Switch on Voice Tracking."], {"p": [17, 18], "go": "web:t1"}),
+  T("Save a camera position", "preset store ptz", ["Switch Voice Tracking off first.", "Press PTZ behind the camera and turn it.", "Type a number and press Store."], {"p": [6, 18], "go": "scr:k4"}),
+  T("React only to louder sound", "sensitivity threshold noise trigger level", ["Change Audio Trigger Level. The best value depends on the make of the microphone."], {"p": 17, "go": "web:m7"}),
+  T("Go back to the wide picture in silence", "home position back no sound", ["Press Set at Back to Home.", "Choose the time, the camera and the position."], {"p": 17, "go": "web:b1"}),
+  T("Let the camera follow a person", "ai tracking center stage", ["Choose Continuous Tracking or Center Stage at AI Setting."], {"p": 18, "go": "web:wa"}),
+  T("Draw zones for the microphone", "zone setting map red dots", ["Press Zone Setting.", "Make sound in the room and look for the red dots.", "Draw the zones around them and give each a camera."], {"p": [19, 20], "go": "web:t3"}),
+  T("Use more than one microphone", "multiple mapping overview", ["Set Array Microphone Numbers to 2 or more and connect each one.", "Place them on the map in Mapping Overview.", "Draw the zones, add the cameras and press Save."], {"p": [23, 24, 25], "go": "web:m1"}),
+  T("Show two or four cameras in one picture", "split screen pbp multiview layout", ["Open Video Output Setting.", "Choose Cross or PBP and a layout.", "Choose a camera for each position."], {"p": 30, "go": "web:v8"}),
+  T("Show people who talk to each other", "conversation mode dialogue split", ["Open Conversation Mode and switch it on."], {"p": 27, "go": "web:o1"}),
+  T("Keep the chairman in the picture", "pin position fixed", ["Open Conversation Mode, Advanced.", "Switch on Pin Position and choose Chairman."], {"p": [28, 29], "go": "web:q8"}),
+  T("Start the picture", "video output begin stream", ["Press Start Video Output."], {"p": 30, "go": "web:vs"}),
+  T("Use it in Zoom, Teams or Skype", "webcam uvc usb meeting", ["Choose HDMI+UVC and start the video output.", "Choose Lumens CamConnect Processor as camera in the program."], {"p": 37, "part": "usbout", "go": "web:v1"}),
+  T("Watch the picture over the network", "rtsp stream vlc", ["Choose HDMI+RTSP.", "Open rtsp://<address of the box>:8557/h264 in a player. At most 4 can watch."], {"p": 29, "go": "web:v1"}),
+  T("Ignore the voice of the other side", "reference audio far end loudspeaker", ["Connect a splitter cable to RESERVE, the loudspeaker and the computer.", "Switch on Reference Audio Input."], {"p": [34, 35], "part": "reserve", "go": "web:e3"}),
+  T("Save all settings", "profile backup export", ["Press Save as New Profile.", "Or save a file with Configure File, Export."], {"p": [31, 36], "go": "web:l1"}),
+  T("Give the box a fixed address", "static ip dhcp network", ["Open Network, choose Static IP and type the address."], {"p": 30, "go": "web:n1"}),
+  T("Change the password", "security login", ["Open Settings, Web User."], {"p": 35, "go": "web:u3"}),
+  T("Update the firmware", "upgrade software", ["Open Settings, Maintenance.", "Choose the file at Firmware Update.", "If the update over the internet fails with a static address, change to DHCP and try again."], {"p": [36, 39], "go": "web:f3"}),
+  T("Reset to factory settings", "default erase", ["Press Reset at System Factory."], {"p": 36, "go": "web:f6"}),
+  T("A camera does not connect", "no camera found multicast", ["Check the power and that the camera is in the same network.", "Switch Multicast off on the web page of the camera."], {"p": 39, "go": "web:c1"}),
+  T("The camera moves while I save positions", "preset setup", ["Switch Voice Tracking off while you do that."], {"p": 39, "go": "web:t1"})
+ ],
+ menus: { title: 'Practice windows', intro: 'Working copies of the web page and of the window on the HDMI screen.', frame: 'menu.html', tabs: LUMWEB.map(s => WEBUI.tab(s)) },
+ modelNote: 'Built from the maker’s product photos of all four sides and the lid, and the size on the product page, 126 x 70 x 30 mm.',
+ unsure: ['The number of small holes in the round grille.'],
+ gaps: ["The underside is not in any picture, so it is plain on the model.", "The maker’s name on the lid is left out of the model.", "The manual is also for the AI-Box1N. It does not say how that model differs.", "The maps of Zone Setting and Mapping Overview are not copied. See pages 19 to 25.", "The lists of microphones and cameras in the practice windows hold only the names in the manual’s pictures.", "Some pictures in the manual are from older versions of the page, with a menu Intelligent Director."],
+ build: k => LumensAIBox(k)
+});
+}

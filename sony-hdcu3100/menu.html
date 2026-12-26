@@ -11,8 +11,13 @@ canvas{width:100%;aspect-ratio:960/617;display:block;background:#000;border-radi
 button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0f1112;border:1px solid #6b7376;border-radius:4px;min-height:44px;min-width:44px;padding:0 11px;cursor:pointer;touch-action:manipulation}
 button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
 .knob button{min-width:64px}.knob .push{background:#eef2f1;color:#0f1717}
+#list{background:#f4f6f5;color:#17191a;border-radius:4px;padding:14px 16px}#list h2{font:600 22px "Barlow Semi Condensed",Barlow,sans-serif;margin:2px 0 4px}#list p{margin:0 0 8px}#list .np{display:inline-block;background:#17191a;color:#fff;font-weight:600;font-size:14px;padding:2px 8px;border-radius:3px}
+#list .st{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#list .st span,#list .v span{display:inline-block;padding:3px 8px;border-radius:3px;border:1px solid transparent}#list .st span{border-color:#8b9492;cursor:pointer;padding:8px 12px}
+#list .r{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:4px 12px;border-top:1px solid #c6cccb;padding:7px 6px;cursor:pointer;align-items:center;min-height:44px}#list .r.w{grid-template-columns:1fr}#list .r>b{font-weight:600;overflow-wrap:anywhere}#list .sub>b{padding-left:20px}#list .v{display:flex;flex-wrap:wrap;gap:4px;overflow-wrap:anywhere}#list .h{cursor:default}
+#list .r.on{background:#dff1f0}#list span.on{background:#0f6f6c;color:#fff}#list span.ed{background:#a83216;color:#fff}#list .v .e{color:#5d6664}#list .v .e.on{color:#fff}[hidden]{display:none!important}
 </style></head><body><div id="wrap">
 <canvas id="c" width="960" height="617" tabindex="0" aria-label="Picture monitor on the PIX output"></canvas>
+<section id="list" hidden></section>
 <p id="src"></p>
 <div id="tip" aria-live="polite"></div>
 <div class="row">
@@ -42,9 +47,18 @@ const lim=(i,k)=>{const f=i.f[k];return i.n=='H-PHASE STEP'&&get('S04','GENLOCK 
 const live=i=>i.f.some(f=>f.k!='show'&&f.k!='head');
 const items=()=>s.pg.items;
 const val=(i,k)=>{const f=i.f[k];if(f.k=='run'||f.k=='head')return'';if(f.k=='show')return f.v;if(f.k=='num')return i.ip?String(i.v[k]).padStart(k?3:0):numText(f,i.v[k]);const o=opts(i,k);return o.length==1?o[0]:i.v[k]<0?'':o[Math.min(i.v[k],o.length-1)]};
-/* the parts of a value and where they stand, 36 letters on a line */
-const layout=i=>{const w=i.f.map((f,k)=>val(i,k)),out=[];let n=0;w.forEach((t,k)=>{const j=i.ip?(k?1:0):(k&&t&&i.f[k].k!='show'?2:0);n+=j;out.push([n,t]);n+=t.length});return{n,out}};
-
+/* ---------- plain text list, for menu pages that the manual describes in a table but does not draw ----------
+   rows: {n name, sub, on, v:[{t text, on, ed, e muted}], go(k)}. stops: [text, on, ed, go] */
+const plain=({title,text,stops=[],rows})=>{const b=$('list'),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},cls=o=>o.on?o.ed?'on ed':'on':'';b.textContent='';b.append(el('p','Not pictured in the manual','np'));if(title)b.append(el('h2',title));b.append(el('p',text));
+ if(stops.length){const d=el('div','','st');for(const[t,on,ed,go]of stops){const e=el('span',t,cls({on,ed}));e.onclick=go;d.append(e)}b.append(d)}
+ for(const r of rows){const d=el('div','','r'+(r.sub?' sub':'')+(r.on?' on':'')+(r.v.length?'':' w')+(r.go?'':' h'));d.append(el('b',r.n));if(r.v.length){const v=el('div','','v');r.v.forEach((o,k)=>{const e=el('span',o.t,(o.e?'e ':'')+cls(o));if(r.go)e.onclick=x=>{x.stopPropagation();r.go(k)};v.append(e)});d.append(v)}if(r.go)d.onclick=()=>r.go(0);b.append(d)}
+ b.hidden=false};
+/* the manual draws only the CCU MENU and page S01 */
+const drawn=()=>s.d!='menu'||s.kind!='page'||s.pg.no=='S01';
+const pick=(q,k)=>{const i=items()[q];if(s.ed!=null){const same=s.cur==q&&s.fld==k;push();if(same)return}if(!live(i)||i.f[k].k=='show'||i.f[k].k=='head'){const j=i.f.findIndex(f=>f.k!='show'&&f.k!='head');if(!live(i)||j<0){s.look=q;return show()}k=j}s.look=-1;s.cur=q;s.fld=k;push()};
+function asText(){const all=!drawn();cv.hidden=all;$('list').hidden=!all;if(!all)return;
+ plain({title:s.pg.no+' '+s.pg.t,text:`This is a plain list of the table on manual page ${s.pg.p}, not a copy of the screen.`,stops:[['Page '+s.pg.no,s.cur==-1&&s.look<0,s.ed=='page',()=>{s.look=-1;if(s.ed!=null)return push();s.cur=-1;push()}],['TOP',s.cur==-2&&s.look<0,0,()=>{s.ed=null;s.look=-1;s.cur=-2;push()}]],
+  rows:items().map((i,q)=>{const me=s.look<0&&s.cur==q,v=[];i.f.forEach((f,k)=>{if(f.k=='head')return;const t=val(i,k),e=f.k=='run'||f.k=='show';v.push({t:f.k=='run'?'Push to run':t||(f.k=='show'?i.f.length>1?'':'(empty)':'(no value)'),on:me&&s.fld==k,ed:s.ed!=null,e})});return{n:i.n,sub:i.sub,v:v.filter(o=>o.t),on:me||s.look==q,go:k=>pick(q,k)}})})}
 /* ---------- drawing, on the grid of 36 letters by 16 lines in the manual's figures ---------- */
 const K='#17191a',X=c=>45.6+c*24.3,Y=r=>27.5+r*37.1;
 const glyph=(ch,c,r)=>{const x=X(c),y=Y(r);if(ch=='㏈'){g.font=`700 25px ${F}`;g.fillStyle=K;g.save();g.translate(x+12,y);g.scale(.75,1);g.fillText('dB',0,0);return g.restore()}g.fillStyle=ch=='▒'?'#a8a8a8':K;if(ch=='□'){g.strokeStyle=K;g.lineWidth=2;g.strokeRect(x+2,y-9,18,18)}else if(ch=='◁'){g.strokeStyle=K;g.lineWidth=2;g.beginPath();g.moveTo(x+17,y-9);g.lineTo(x+4,y);g.lineTo(x+17,y+9);g.closePath();g.stroke()}else g.fillRect(x+1,y-10,20,20)};
@@ -52,20 +66,13 @@ const tx=(t,c,r,sq=1)=>{g.textBaseline='middle';g.textAlign='center';g.fillStyle
 const arrow=(c,r)=>{if(s.ed!=null){if(s.flash)tx('?',c,r);return}const a=X(c)+2,b=Y(r);g.fillStyle=K;g.fillRect(a,b-2.5,10,5);g.beginPath();g.moveTo(a+9,b-9);g.lineTo(a+21,b);g.lineTo(a+9,b+9);g.fill()};
 const S1=[['CABLE TYPE',2],['FIBER TRANSMIT RATE ',3],['OPTICAL SIGNAL      ',4],['BARS ',6],['TEST ',7],['STARTUP VIDEO SIGNAL',9]];
 let rows=[];
-function draw(){g.fillStyle=s.d=='off'?'#0c0e0f':'#f3f3f1';g.fillRect(0,0,960,617);rows=[];if(s.d=='off')return;
+function draw(){if(!drawn())return;g.fillStyle=s.d=='off'?'#0c0e0f':'#f3f3f1';g.fillRect(0,0,960,617);rows=[];if(s.d=='off')return;
  if(s.d=='disp'){const S=STATUS[s.st],HID=[[0,0,8,'CAMERA'],[0,9,20,'LENS FILE'],[0,26,27,'F DROP IND','MASTER GAIN'],[0,27,30,'EXTENDER'],[0,31,36,'IRIS'],[15,0,3,'MASTER GAIN'],[15,4,8,'ND FILTER'],[15,9,13,'CC FILTER'],[15,18,23,'MIC'],[15,26,36,'SHUTTER']];
   for(const r in S[3]){let l=S[3][r];if(!s.st)for(const[q,a,b,n]of HID)if(q==r&&get('V06',n)=='OFF')l=l.slice(0,a)+' '.repeat(b-a)+l.slice(b);tx(l,0,+r)}return}
  if(s.kind=='top'){tx('** CCU MENU **',0,0);MN.forEach((m,i)=>{tx(m,1,2+i);rows.push([2+i,i]);if(s.cur==i)arrow(0,2+i)});return}
  tx(`<${s.pg.t}>`,0,0);tx(s.pg.no,29,0);tx('TOP',33,0);if(s.cur==-1)arrow(28,0);if(s.cur==-2)arrow(32,0);
  const L=items();
- if(s.pg.no=='S01'){L.forEach((i,q)=>{const[n,y]=S1[q];tx(n+': '+val(i,0),1,y);rows.push([y,q]);if(s.cur==q)arrow(0,y)});return}
- /* a value that does not fit behind its name goes on the next line */
- const pos=[];let r=0;L.forEach((i,q)=>{const a=i.sub?2:1,la=layout(i),two=a+i.n.length+2+la.n>36;pos.push([r,a,la,two]);r+=two?2:1});
- if(s.cur>=0){const[b,,,t]=pos[s.cur];if(b<s.first)s.first=b;if(b+(t?1:0)>s.first+13)s.first=b+(t?1:0)-13}else s.first=s.cur<0&&s.look<0?0:s.first;if(s.cur>=0&&!L.slice(0,s.cur).some(live))s.first=0;
- L.forEach((i,q)=>{const[b,a,la,two]=pos[q],y=b-s.first+2,yv=y+(two?1:0),ok=n=>n>=2&&n<=15;if(ok(y)){tx(i.n+(la.n?':':''),a,y);rows.push([y,q])}
-  if(ok(yv)){if(two)rows.push([yv,q]);const sq=Math.min(1,33/la.n),x0=two?36-la.n*sq:a+i.n.length+2;la.out.forEach(([o,t],k)=>{tx(t,x0+o*sq,yv,sq);if(i.ip&&k)tx('.',x0+(o-1)*sq,yv,sq);if(live(i)&&i.f[k].k!='show')rows.push([yv,q,x0+o*sq,t.length*sq,null,k]);if(s.cur==q&&s.fld==k&&k)arrow(x0+(o-1)*sq,yv)})}
-  if(s.cur==q&&s.fld==0&&ok(y))arrow(a-1,y)});
- s.more=r>s.first+14?1:0}
+ if(s.pg.no=='S01'){L.forEach((i,q)=>{const[n,y]=S1[q];tx(n+': '+val(i,0),1,y);rows.push([y,q]);if(s.cur==q)arrow(0,y)});return}}
 const range=(i,k)=>{const f=i.f[k];if(f.k=='num'){const[a,b]=lim(i,k);return`${f.z?f.z+', '+(f.a+1):a} to ${b}${f.u}, factory ${f.z?'0':numText(f,f.d)}`}const o=opts(i,k);return o.join(', ')+(o.length<f.o.length?'':f.d>=0?`, factory ${o[f.d]}`:', the manual marks no factory value')};
 function tip(){let h,t;const e=$('tip');
  if(s.d=='off'){h='Monitor without text';t='Set the lever to DISP for the status screen or to MENU for the menu.'}
@@ -75,10 +82,9 @@ function tip(){let h,t;const e=$('tip');
  else if(s.cur==-2){h='TOP';t='Push to go to the CCU MENU, the list of the seven menus.'}
  else if(s.cur==-1){h=`${s.pg.no} ${s.pg.t}`;t=(s.ed=='page'?'Turn to flip through the pages, then push. ':'Push, then turn to go to another page. ')+s.pg.what}
  else{const i=items()[s.cur],f=i.f[s.fld];h=i.full;t=(i.note||(f.k=='run'?'Push to run this.':'The manual lists the choices but does not explain this item.'))+(f.k=='run'?'':i.ip?` Four numbers. Number ${s.fld+1}: 0 to 255, factory 0.`:' Choices: '+range(i,s.fld)+'.')}
- $('src').textContent=s.d=='menu'?s.kind=='top'||s.pg.no=='S01'?'Screen as drawn on manual page 11.':`The manual does not draw this page. The lines and values come from the table on page ${s.pg.p}. Their places on the screen are ours.`:s.d=='disp'?`Screen and values as drawn on manual page ${STATUS[s.st][0]}.`:'';
- if(s.d=='menu'&&s.more&&s.kind=='page'&&s.pg.no!='S01'&&!s.note)t+=' More lines follow below.';
+ $('src').textContent=s.d=='menu'?s.kind=='top'||s.pg.no=='S01'?'Screen as drawn on manual page 11.':'':s.d=='disp'?`Screen and values as drawn on manual page ${STATUS[s.st][0]}.`:'';
  if(s.note)[h,t]=s.note;e.textContent='';const b=document.createElement('b');b.textContent=h;e.append(b,t)}
-function show(){s.more=0;draw();tip();s.note=null;document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));
+function show(){asText();draw();tip();s.note=null;document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));
  if(parent!=self)parent.postMessage({sim:{h:$('wrap').offsetHeight,state:{d:s.d}}},'*')}
 
 /* ---------- operation ---------- */
@@ -125,6 +131,6 @@ const run=a=>({top(){s.ed=null;s.d='menu';Object.assign(s,{kind:'top',cur:0,look
 addEventListener('message',e=>{if(e.source!=parent)return;const m=e.data?.guide;if(!m)return;if(m.act)return run(m.act);if(m.go)go(m.go)});
 setInterval(()=>{if(s.d=='menu'&&s.ed!=null){s.flash=!s.flash;draw()}},450);
 document.fonts?.ready.then(()=>show());addEventListener('resize',()=>show());show();
-window.__sim={s,turn,push,cancel,lever,go,items,get,ALL,rows:()=>rows};
+window.__sim={drawn,isDrawn:p=>p.no=='S01',s,turn,push,cancel,lever,go,items,get,ALL,rows:()=>rows};
 }
 </script></body></html>

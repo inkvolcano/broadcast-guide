@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudioLive AI display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#26282b;color:#eef1f3;font:16px/1.4 Barlow,Arial,sans-serif}main{padding:12px;display:grid;gap:12px;max-width:760px;margin:auto}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:6px;background:#a9a9ad;color:#15171a;min-height:44px;padding:6px 6px;font-weight:600;font-size:15px;line-height:1.1}button:active{background:#d9d9dd}
+:focus-visible{outline:3px solid #7fd6e8;outline-offset:2px}h1{font:600 20px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}p{margin:0}a{color:#8fdcec}
+label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}select{width:100%;min-height:44px;background:#14181b;border:1px solid #6d767c;border-radius:6px;padding:0 8px}
+#unit{background:#17181a;border-radius:10px;padding:14px;display:grid;gap:12px}#pic{border:8px solid #0a0b0c;border-radius:6px;line-height:0;background:#2f8fe0}canvas{width:100%;display:block}
+.r1{display:grid;grid-template-columns:1fr 1fr 2.2fr 1fr 1fr;gap:8px;align-items:center}.pg{display:grid;gap:6px}.dial{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center;text-align:center;background:#54585d;border-radius:8px;padding:6px}.dial button{font-size:19px}.dial span{font-size:13px;padding:0 4px}
+.r2{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}[aria-pressed=true]{background:#ffcf9a}#ch [aria-pressed=true]{background:#8fc0ff}
+fieldset{border:1px solid #4d5358;border-radius:8px;padding:8px 10px 10px;margin:0}legend{font-size:14px;color:#c3cbd0;padding:0 4px}#ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}#ch button{font-size:14px;padding:2px}
+#info{background:#33383c;border-radius:6px;padding:12px;display:grid;gap:8px}#info small{color:#c3cbd0}#note{background:#e4f4f8;color:#0b1b24;border-radius:5px;padding:8px 10px;font-weight:500}
+@media(max-width:520px){#unit{padding:10px}.r1{grid-template-columns:1fr 1fr}.dial{grid-column:1/3;order:-1}.r2{gap:5px}.r2 button{font-size:13px;padding:4px 2px}}
+</style></head><body>
+<main><label><b>Page</b><select id="pick"></select></label>
+<label><b>Mixer</b><select id="size"><option value="32">32.4.2AI</option><option value="24">24.4.2AI</option><option value="16">16.4.2AI</option></select></label>
+<div id="unit"><div id="pic"><canvas width="1188" height="420" role="img" aria-label="Display of the mixer"></canvas></div>
+<div class="r1"><div class="pg"><button data-a="pgup">PG UP</button><button data-a="pgdn">PG DN</button></div><button data-a="prev">Prev</button><div class="dial" role="group" aria-label="Value knob"><button data-a="dn1" aria-label="Turn Value left">◀</button><span>Value</span><button data-a="up1" aria-label="Turn Value right">▶</button></div><button data-a="next">Next</button><button data-a="tap">TAP</button></div>
+<div class="r2"><button data-a="fx">FX</button><button data-a="scene">Scene</button><button data-a="system">System</button><button data-a="store">Store</button><button data-a="recall">Recall</button></div></div>
+<section id="info" aria-live="polite"></section>
+<fieldset><legend>Other buttons that change the display</legend><div class="r3"><button data-a="geq">GEQ</button><button data-a="load">Load</button><button data-a="save">Save</button></div></fieldset>
+<fieldset><legend>Select buttons</legend><div id="ch"></div></fieldset></main>
+<script src="lcd.js"></script>
+<script>
+(() => {
+  let M = SL.make(32); const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt() + ';'), PDF = 'https://albuquerquecentralnm.adventistchurch.org/file/903/StudioLiveAI+Owners+Manual.pdf', cv = $('canvas'), g = cv.getContext('2d');
+  const names = N => [...Array.from({ length: N }, (_, i) => [i + 1, 'Channel ' + (i + 1), i + 1]), ...[1, 2, 3, 4].map(i => ['S' + i, 'Subgroup ' + i, 'SUB' + i]), ...Array.from({ length: { 32: 14, 24: 10, 16: 6 }[N] }, (_, i) => [N > 0 && i > 8 ? 'A' + 'ABCDE'[i - 9] : 'A' + (i + 1), 'Aux ' + (i + 1), 'Aux ' + (i + 1)]), ...['A', 'B', 'C', 'D'].map(c => ['F' + c, 'Effect ' + c, 'FX ' + c]), ['MA', 'Main', 'Main']];
+  const chans = N => { $('#ch').innerHTML = names(N).map(([a, l, t]) => `<button data-a="ch${a}" aria-label="Select ${l}">${t}</button>`).join(''); };
+  chans(32);
+  $('#pick').innerHTML = Object.values(M.S).map(s => `<option value="${s.id}">${esc(s.n)}</option>`).join('');
+  let sent = '';
+  function show() {
+    M.draw(g, cv.width, cv.height); const s = M.S[M.st.scr], f = M.field(), scr = s.id; $('#pick').value = scr;
+    const lit = { fx: s.t == 'FX', scene: s.t == 'Scene', system: s.t == 'System', geq: /^geq/.test(scr), load: /load$/.test(scr), save: /[hq]save$/.test(scr) }; document.querySelectorAll('[data-a]').forEach(b => { const a = b.dataset.a; if (a in lit || /^ch\w/.test(a)) b.setAttribute('aria-pressed', a in lit ? !!lit[a] : a == 'ch' + M.st.ch); });
+    $('#info').innerHTML = `${M.st.note ? `<p id="note" role="status">${esc(M.st.note)}</p>` : ''}<h1>${esc(s.n)}</h1><p>${esc(s.what)}</p>${s.use ? `<p>${esc(s.use)}</p>` : ''}${f ? `<p><b>Lit now: ${esc(f.n)}${String(f.v).trim() ? ', ' + esc(f.v) : ''}.</b> ${f.opts ? 'Choices: ' + esc(f.opts.join(', ')) + '. ' : f.range ? esc(f.range[0]) + ' to ' + esc(f.range[1]) + '. ' : ''}${esc(f.more || '')}</p>` : ''}${s.warn ? `<p><b>Watch out.</b> ${esc(s.warn)}</p>` : ''}${s.drawn ? `<small>${esc(s.drawn)}</small>` : ''}<small>Owner's Manual: ${[].concat(s.p).map(n => `<a href="${PDF}#page=${n}" target="_blank" rel="noopener">page ${n - 4}</a>`).join(', ')}</small>`;
+    const m = JSON.stringify({ h: Math.ceil($('main').getBoundingClientRect().height), state: M.st }); if (m != sent) { sent = m; parent != window && parent.postMessage({ sim: JSON.parse(m) }, '*'); }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { M.act(b.dataset.a); show(); } });
+  $('#pick').addEventListener('change', e => { M.go(e.target.value); show(); });
+  $('#size').addEventListener('change', e => { const st = M.st.scr; M = SL.make(+e.target.value); chans(+e.target.value); M.go(st); show(); window.__sim.M = M; });
+  addEventListener('message', e => { const q = e.data && e.data.guide; if (!q) return; if (q.go) M.go(q.go); else if (q.act) M.act(q.act); show(); });
+  addEventListener('resize', show); document.fonts && document.fonts.ready.then(show);
+  show(); window.__sim = { M, show };
+})();
+</script></body></html>

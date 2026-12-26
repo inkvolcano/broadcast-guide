@@ -47,8 +47,9 @@ function G4(C){
  D.scr=()=>{if(!on)return {k:'off'};const L=list(),m=L[i];
   if(st=='menu')return {k:'menu',t:title(),a:L[(i+L.length-1)%L.length].n,b:m.n,c:L[(i+1)%L.length].n,sub:!!path.length,v:m.exit||m.sub||m.flow||m.act||m.hide?'':m.vals?(m.k=='ip'?(v.ip=='Automatic'?'0.  0.  0.  0':'192.168.178.100'):fmt(m,v[m.k])):m.text?v[m.k]:m.preset?'B.Ch: '+ch(v.b,v.c):m.tune?v.tf+' MHz':m.v||'',q:m.k=='eq'?v.eq:null,ic:m.ic};
   if(st=='stored')return {k:'stored',t:dlg.n};
+  if(st=='edit'&&m.none)return {k:'none'};
   if(st=='edit'){const r={k:'edit',t:m.et||m.n,ic:m.ic,w:m.w,n:m.text};
-   if(m.vals){const x=fmt(m,e),u=m.u||'';r.a=[[u&&x.endsWith(u)?x.slice(0,-u.length).trimEnd():x,sg?0:1],...(u?[[' '+u,0]]:[])];if(m.k=='eq')r.q=e;if(m.box)r.box=[!!v[m.k+'_s'],sg];if(m.k=='ip'){r.ip=e=='Automatic'?'0.  0.  0.  0':'192.168.178.100'}if(m.l2)r.b=[[m.l2,0]]}
+   if(m.vals){const x=fmt(m,e),u=m.u||'';r.a=[[u&&x.endsWith(u)?x.slice(0,-u.length).trimEnd():x,sg?0:1],...(u?[[' '+u,0]]:[])];if(m.k=='eq'||m.k=='lcut')r.q=e;if(m.box)r.box=[!!v[m.k+'_s'],sg];if(m.k=='ip'){r.ip=e=='Automatic'?'0.  0.  0.  0':'192.168.178.100'}if(m.l2)r.b=[[m.l2,0]]}
    else if(m.text)r.a=[[e.slice(0,sg),0],[e[sg]??' ',1],[e.slice(sg+1),0]];
    else if(m.preset){const c=String(e[1]).padStart(2,' ');r.l=1;r.a=[['B.Ch: ',0],[e[0].padStart(2,' '),!sg],['.',0],[c,sg==1]];r.b=[[freq(e[0],e[1])?freq(e[0],e[1])+' MHz':'',0]]}
    else if(m.tune){const [x,y]=e[2].split('.');r.f=1;r.a=[[x,sg==0],['.',0],[y,sg==1],[' MHz',0]];r.b=[['B.Ch: ',0],[C.uBanks>1?e[0]:'U',sg==2&&C.uBanks>1],['.',0],[String(e[1]).padStart(2,' '),sg==3||sg==2&&!(C.uBanks>1)]]}
@@ -68,6 +69,7 @@ function G4(C){
   if(q.exit)return {t:'Exit',x:path.length?'Goes back to the menu above.':'Goes back to the home screen.',p:C.pMenu};
   const none=q.none?(typeof q.none=='string'?q.none:'The manual describes this item, but shows no picture of it.'):0,x=[...m,q.what,...(q.use?[q.use]:[]),...(q.opts?[q.opts]:[]),...(q.warn?['Careful: '+q.warn]:[])];
   if(st=='menu')return {t:q.n,none:q.np?none||'The manual describes this menu, but shows no picture of it.':0,x:[...x,K.set1+' to open it.'],p:q.p};
+  if(st=='edit'&&q.none&&q.vals)x.push('Now: '+fmt(q,e)+(q.box?', and Sync is '+(v[q.k+'_s']?'ticked.':'not ticked.'):'.'));
   return {t:q.n,none,x:[...x,q.flow?'':q.text?'Turn to change the marked character, and press for the next one.'.replace('Turn',K.turn).replace('press',K.press):q.preset||q.tune?K.set1+' to go to the next part. After the last part it is saved.':st=='none'?'':K.chg+' to change it, '+K.set+' to save, '+K.esc+' to cancel.'].filter(Boolean),p:q.p}};
  D.values=()=>v;return D}
 /* list for the menu section of the page */

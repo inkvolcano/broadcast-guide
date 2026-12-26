@@ -1,0 +1,2 @@
+/* LiveU's quick start guide of the LU900Q: four web articles without page numbers. */
+const HA = 'https://support.liveu.tv/hc/en-us/articles/', PAGE = { over: ['Overview', HA + '49338669816731-LU900Q-Overview'], hw: ['Hardware overview', HA + '49338770303387-Hardware-Overview'], home: ['Home screen', HA + '49338730393499-Home-Screen'], work: ['Workflow', HA + '58082582940827-Workflow'], data: ['LU900Q data sheet', 'https://cdn-liveutv.pressidium.com/wp-content/uploads/2026/09/LU900Q_Datasheet.pdf'] }, PAGE_URL = k => PAGE[k][1];

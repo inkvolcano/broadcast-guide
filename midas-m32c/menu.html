@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M32C display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{--bg:#1b1f21;--fg:#eef2f2;--mut:#a9b3b5;--key:#2d3336;--on:#87d3d0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 Barlow,Arial,sans-serif;padding:14px}
+.top{margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}h1{font-size:19px;margin:0}p{margin:6px 0 12px;color:var(--mut)}
+canvas{display:block;width:180px;max-width:100%;border-radius:4px}button{min-height:44px;min-width:44px;padding:8px 14px;border:0;border-radius:3px;background:var(--key);color:var(--fg);font:inherit;font-weight:600}
+button:focus-visible{outline:3px solid var(--on);outline-offset:2px}.row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}button small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.say{flex:1 1 260px;min-height:110px}h2{font-size:16px;margin:6px 0 4px}a{color:var(--on)}p b{color:var(--fg)}figure{margin:0}figcaption{font-size:14px;color:var(--mut);max-width:180px}ol,ul{margin:4px 0 10px;padding-left:24px}li{padding:2px 6px}li[aria-current]{color:var(--on);font-weight:600}
+</style></head><body><main id="m"></main>
+<script src="content.js"></script><script src="core.js"></script>
+<script>
+const $ = s => document.querySelector(s), ORD = ['first', 'second', 'third', 'fourth']; let s = coreStart();
+function info() {
+  if (s.mode == 'start') return ['After you switch on', 'The display shows the model name. Press SELECT for the Setup pages. Hold it for 2 seconds to choose a scene.', null];
+  if (s.mode == 'scene') return ['Scene select', 'Turn SELECT to choose the next scene. Press it to load that scene.', ['“Scene” in bold', 'Current scene number', 'Number and name of the next scene, in small text']];
+  if (s.mode == 'locked') return ['Locked', 'Hold SELECT for 5 seconds to unlock.', ['LOCKED, on a red display']];
+  const x = CORE_SETUP[s.page]; if (!s.open) return ['Setup: ' + x.n, 'Turn SELECT to choose a page. Press it to open the page.', CORE_SETUP.map(c => c.n)];
+  return [x.n, x.what + (x.opts ? ` Choices: ${x.opts}.` : '') + (s.page > 4 && s.page < 8 ? ` You are at the ${ORD[s.field]} number.` : ''), s.page == 0 ? ['Load Show', 'Exit', 'Show files'] : s.page == 8 ? ['Lock Cancel, on a green display'] : null];
+}
+function draw() {
+  const [h, w, li] = info(), b = (a, t, sm, l) => `<button data-a="${a}"${l ? ` aria-label="${l}"` : ''}>${t}${sm ? `<small>${sm}</small>` : ''}</button>`, f = document.activeElement?.dataset?.a, st = s.mode == 'start', ol = s.mode == 'setup' && !s.open;
+  $('#m').innerHTML = `<div class="top">${st ? '<figure><canvas id="c" width="504" height="372" role="img" aria-label="Display with the name M32C"></canvas><figcaption>Redrawn from Midas’ product photo</figcaption></figure>' : ''}<div class="say" aria-live="polite"><h1>${h}</h1><p>${w} <a href="${MAN.url}#page=${st ? 6 : 8}" target="_blank" rel="noopener">Manual, page ${st ? 6 : 8}</a></p>${s.msg ? `<p><b>${s.msg}</b></p>` : ''}</div></div>
+  <div class="row" role="group" aria-label="SELECT knob">${b('turn:-1', '⟲', 'turn', 'Turn SELECT left')}${b('press', 'SELECT', 'press')}${b('hold', 'SELECT', 'hold 2 seconds')}${b('hold5', 'SELECT', 'hold 5 seconds')}${b('turn:1', '⟳', 'turn', 'Turn SELECT right')}${st ? '' : b('go:start', 'Start again')}</div>
+  ${li ? `<h2>${ol ? 'The Setup pages' : 'What the display shows'}</h2><${ol ? 'ol' : 'ul'}>${li.map((t, i) => `<li${ol && i == s.page ? ' aria-current="true"' : ''}>${t}</li>`).join('')}</${ol ? 'ol' : 'ul'}>` : ''}${st ? '' : '<p>The manual has no picture of the display here, so we list what it says.</p>'}`;
+  if (f) $(`[data-a="${f}"]`)?.focus({ preventScroll: true }); const c = $('#c'); if (c) coreScreen(c.getContext('2d'), 504, 372, s);
+  parent.postMessage({ sim: { h: $('#m').offsetHeight + 30, state: { core: { ...s } } } }, '*');
+}
+const act = a => { coreAct(s, a); draw(); };
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a) act(a); });
+addEventListener('message', e => { if (e.source != parent) return; const g = e.data?.guide; if (g?.go) act('go:' + g.go); if (g?.act) act(g.act); });
+addEventListener('resize', () => parent.postMessage({ sim: { h: $('#m').offsetHeight + 30 } }, '*')); document.fonts?.load?.('600 20px "Barlow Semi Condensed"').then(draw); if (location.hash.length > 1) act('go:' + location.hash.slice(1)); else draw();
+</script></body></html>

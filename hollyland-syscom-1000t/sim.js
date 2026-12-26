@@ -1,0 +1,17 @@
+/* What the keys of the Syscom 1000T beltpack do. Pages: PDF pages of the user manual V1.1.0 (printed page + 4). */
+(()=>{const M=S1Screen,U='https://download.hollyland.com/User_manual/SYSCOM%201000T/SYSCOM%201000T%20User%20Manual(English)%20V1.1.0.pdf',N={root:6,pair:8,tally:2,app:2,bri:1,bat:0,info:0};
+const open=(S,s)=>{S.scr=s;S.n=N[s]??0;S.sel=s=='pair'?S.id-1:s=='tally'?S.tally:s=='app'?S.app:0};
+const SAY={home:['Main screen','Signal, battery, number and state of this beltpack. The battery percentage shows only under 20%.',13],root:['Menu','Move with the left and right keys, press the middle key to open.',14],pair:['Select ID','Connect the beltpack to the base station with a USB cable first. Then choose a free number.',14],tally:['Tally Set','Switches the tally color on the display on or off.',15],app:['Application','Quiet or noisy surroundings. This also changes the background noise you hear.',14],bri:['Brightness','Choose the brightness with the up and down keys, confirm with the middle key.',15],bat:['Battery','The values are the ones in the drawing of the manual.',15],info:['Information','The values are the ones in the drawing of the manual.',15]};
+HLSim({url:U,devs:{belt:{w:405,h:645,key:'belt',max:230,label:'Display of the beltpack',arrows:1,color:'#1c1e20',S:M.belt0(),draw:M.belt,note:'Drawn after the manual. The manual does not show how a selected item looks, so the frames around it can differ on the real device.',
+ keys:()=>'<div class="pad"><button data-a="left" aria-label="Up or left">◀</button><button data-a="ok" aria-label="Menu, confirm">■</button><button data-a="right" aria-label="Down or right">▶</button></div><div class="col"><button data-a="hold">Hold ■<small>3 seconds: menu</small></button><button data-a="talk">Hold MUTE/TALK<small>talk</small></button><button data-a="mute">Double press MUTE/TALK<small>mute</small></button></div>',
+ hits(S){const h=[],a=(x,y,w,H,c,l)=>h.push([x*1.5,y*1.5,w*1.5,H*1.5,c,l]),s=S.scr;if(s=='home')return h;if(s=='root')M.ITEMS.forEach((k,i)=>a((i%2?200:76)-56,20+Math.floor(i/2)*138,112,106,'pick:'+i,M.NAMES[k]));else a(0,381,270,49,'pick:'+S.n,'Back');if(s=='pair')for(let i=0;i<8;i++)a(29+(i%3)*78,88+Math.floor(i/3)*92,56,64,'pick:'+i,'Number '+(i+1));if(s=='tally')[0,1].forEach(i=>a(i?142:48,134,72,160,'pick:'+i,i?'OFF':'ON'));if(s=='app')[0,1].forEach(i=>a(i?148:32,138,96,148,'pick:'+i,i?'Noisy':'Quiet'));return h},
+ say:S=>S.msg||SAY[S.scr],
+ act(a,S){S.msg=0;if(a=='hold'){open(S,'root');return}if(a=='talk'||a=='mute'){S.scr='home';S.st=a=='talk'?'TALK':'MUTE';S.msg=a=='talk'?['Talk','The others hear you now.',18]:['Mute','The others do not hear you. You still hear them.',18];return}
+  if(a.startsWith('pick:')){S.sel=+a.slice(5);a='ok'}const m=(a=='right'||a=='down')-(a=='left'||a=='up'),s=S.scr;if(s=='home')return;
+  if(s=='root'){if(m)S.sel=(S.sel+m+6)%6;if(a=='ok')open(S,M.ITEMS[S.sel]);return}
+  if(m)S.sel=Math.max(0,Math.min(S.n,S.sel+m));if(a!='ok')return;if(S.sel==S.n){open(S,'root');return}
+  if(s=='pair'){S.id=S.sel+1;S.scr='home';S.msg=['Number '+S.id,'“Pairing...” shows on both displays. Unplug the cable when both show “Pairing Successful”.',14]}
+  if(s=='tally'){S.tally=S.sel;S.msg=['Tally display '+(S.sel?'off':'on'),'Set.',15]}
+  if(s=='app'){S.app=S.sel;S.msg=[S.sel?'Noisy':'Quiet','Set for '+(S.sel?'noisy':'quiet')+' surroundings.',14]}
+  if(s=='bri')S.msg=['Brightness','The manual pictures only 40, 50 and 60%, so it stays at 50% in this copy.',15]},
+ go(g,S){S.msg=0;open(S,g)}}}})})();

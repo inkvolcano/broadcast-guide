@@ -45,6 +45,8 @@ function kit(S,sc){
    else if(q=='note'){d.c(x-3,y+5,3,c);d.l([[x,y+5],[x,y-7],[x+5,y-5],[x+5,y-1]],c,1.8)}
    else if(q=='gear'){d.c(x,y,4,0,c,3);for(let i=0;i<8;i++){const a=i*Math.PI/4;d.l([[x+Math.cos(a)*4,y+Math.sin(a)*4],[x+Math.cos(a)*7.5,y+Math.sin(a)*7.5]],c,2)}}
    else if(q=='pic'){d.r(x-8,y-7,16,13,'#111',0,2);d.c(x-3,y-3,1.7,'#ddd');d.raw(`<path d="M${x-6} ${y+4}l4-5 3 3 3-5 3 7z" fill="#ddd"/>`)}
+   else if(q=='hdr'){d.r(x-16,y-7,32,14,'none',c,2,1.6);d.t(x,y+.5,'HDR',{a:'middle',c,z:11,b:1})}
+   else if(q=='di'){for(let i=0;i<4;i++)d.l([[x-8,y-5+i*3.4],[x-1,y-5+i*3.4]],c,1.3);d.raw(`<path d="M${x+1} ${y+7}l4-14h4v14z" fill="${c}"/>`)}
    else if(q=='conv'){d.r(x-8,y-6,16,12,'none',c,1,1.6);d.t(x,y+.5,'↕',{a:'middle',c,z:11})}
    else if(q=='eye'){d.raw(`<ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="none" stroke="${c}" stroke-width="1.6"/>`);d.c(x,y,2.4,c)}},
   bnc(x,y,c){d.c(x,y,12,0,c,2.4);d.c(x,y,3,c);d.r(x-14,y-2,3,4,c);d.r(x+11,y-2,3,4,c)},

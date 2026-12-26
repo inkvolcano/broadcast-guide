@@ -1,0 +1,14 @@
+/* Copy of the preview screen. The quick start guides picture this one screen and name its parts; they do not picture what opens when you tap. */
+try { const R = parent.document.documentElement, f = () => { const t = R.dataset.theme; if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }; f(); new MutationObserver(f).observe(R, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) {}
+const $ = i => document.getElementById(i), S = { id: '3', on: '' }, MS = [['3x', 'EnGo 3x'], ['3', 'EnGo 3'], ['265', 'EnGo 265'], ['263', 'EnGo 263'], ['260', 'EnGo 260']];
+const NO = ' The guide does not picture what opens after a tap.', X = {
+  '': ['Preview screen', 'Tap a part of the screen to read what it is. The names come from the quick start guide.'],
+  power: ['Power source', 'The battery and how full it is. The guide does not picture other states.'], net: ['Network connections', 'A sign for every mobile modem, then WiFi and the network cable. The bars show the signal.'], menu: ['Menu', 'The arrow opens the menu of the transmitter.' + NO],
+  live: ['Go Live button', 'Starts the live video. Under it is the delay.' + NO], lst: ['Status of the live video', 'Ready means that the EnGo is not live yet.'], rec: ['Record button', 'Starts a recording. Under it is the bitrate.' + NO], rst: ['Status of the recording', 'Ready means that the EnGo is not recording yet.'], rmenu: ['Record menu', 'The settings for recording.' + NO], lmenu: ['Live menu', 'The settings for live video.' + NO] };
+$('ms').innerHTML = MS.map(m => `<button class="b" data-a="m:${m[0]}">${m[1]}</button>`).join('');
+$('hs').innerHTML = Object.entries(EN_UI).map(([n, [t, x, y, w, h]]) => `<button data-a="p:${n}" aria-label="${X[n][0]}" style="left:${x / 4.4}%;top:${y / 2.64}%;width:${w / 4.4}%;height:${h / 2.64}%"></button>`).join('');
+function act(a) { const [k, v] = a.split(':'); if (k == 'm') { S.id = v; S.on = ''; } if (k == 'p') S.on = v == 'home' ? '' : v; paint(); }
+function paint() { const c = $('cv'); ENGO_UI(c.getContext('2d'), c.width, c.height, S.id, S.on); document.querySelectorAll('#ms button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a == 'm:' + S.id)); const p = { '3x': 'p3x', 3: 'q3', 265: 'q265', 263: 'q263', 260: 'q260' }[S.id], [t, x] = X[S.on]; $('say').innerHTML = `<b>${t}</b>${x} <a target="_blank" rel="noopener" href="${PAGE_URL(p)}">${PAGE[p][0]}</a>`; try { parent.postMessage({ sim: { h: document.documentElement.scrollHeight, state: { ...S } } }, '*'); } catch (e) {} }
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+addEventListener('message', e => { const g = e.data?.guide; if (!g) return; if (g.theme) document.documentElement.dataset.theme = g.theme; if (g.go != null) g.go.split(',').forEach(act); if (g.act) act(g.act); }); addEventListener('resize', paint);
+paint(); document.fonts?.ready.then(paint);

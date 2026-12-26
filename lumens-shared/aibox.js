@@ -1,0 +1,28 @@
+/* 3D model of the Lumens AI-Box1. Millimetres. Size from the product page (126 x 70 x 30 with the mounting edges), positions measured in the maker's product photos. x = right as seen from that side, y = up from the underside. */
+function LumensAIBox(k) {
+  const T = k.T, s = .075, P = LumensConn(k, s), { rb, cy, rg, bx, put, pl } = P, all = new T.Group, HO = P.HOLE, W = 110, H = 29.5, D = 70, WH = '#f2f4f4'; k.scene.add(all); all.position.y = -H / 2 * s;
+  const VO = P.ink('#020303'), CASE = P.dark('#141517', .8), DK = P.dark('#0a0b0c', .5), RIM = P.dark('#33363a', .45), M = P.ink(WH);
+  { const r = 5, a = W / 2, o = [[-a, 0], [a, 0]]; for (let i = 0; i <= 10; i++) { const t = i / 10 * Math.PI / 2; o.push([a - r + r * Math.cos(t), H - r + r * Math.sin(t)]); } for (let i = 0; i <= 10; i++) { const t = Math.PI / 2 + i / 10 * Math.PI / 2; o.push([-a + r + r * Math.cos(t), H - r + r * Math.sin(t)]); }
+    const g = new T.Group; put(g, P.holed(P.shape(o), [], D, CASE, .4), 0, 0, -D / 2); all.add(g); k.part('body', g, { zoom: 11 }); }
+  { const g = new T.Group; for (const q of [-1, 1]) { const x0 = q * 54.5, x1 = q * 63, c = [[x0, -33], [x1 - q * 3, -33], [x1 - q, -32], [x1, -30], [x1, 30], [x1 - q, 32], [x1 - q * 3, 33], [x0, 33]]; if (q < 0) c.reverse(); const hs = [-22, 22].map(y => P.rr(4, 9, 2).map(p => [p[0] + q * 59, p[1] + y]).reverse()), m = P.holed(P.shape(c), hs, 1, CASE, .1); m.rotation.x = -Math.PI / 2; g.add(m); } all.add(g); k.part('mount', g, { zoom: 9, el: 40 }); }
+  const F = k.face(all, 'left', 0, 0, D / 2 * s + .002), B = k.face(all, 'right', 0, 0, -D / 2 * s - .002), U = k.face(all, 'top', 0, H * s + .002, 0), end = q => { const g = new T.Group; g.rotation.y = q * Math.PI / 2; g.position.x = q * (W / 2 * s + .002); all.add(g); return g; }, L = end(-1), R = end(1);
+  const at = new Map([[F, 0], [B, 180], [L, -90], [R, 90]]), part = (f, id, g, x, y, z = 4.5) => { k.part(id, g, { zoom: z, az: at.get(f), el: f == U ? 60 : 8 }); return put(f, g, x, y, .02); };
+  const dots = (f, xs, ys, r, id) => { const g = new T.Group, im = new T.InstancedMesh(new T.CircleGeometry(r * s, 16), VO, xs.length * ys.length), m = new T.Matrix4; let n = 0; for (const x of xs) for (const y of ys) im.setMatrixAt(n++, m.makeTranslation(x * s, y * s, .003)); g.add(im); put(g, bx(xs[xs.length - 1] - xs[0] + 3, 14, .02, new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })), (xs[0] + xs[xs.length - 1]) / 2, 14, .01); f.add(g); if (id) k.part(id, g, { zoom: 6, az: at.get(f) }); }, seq = (a, d, n) => Array.from({ length: n }, (_, i) => a + i * d), rows = [8.6, 12.1, 15.6, 19.1];
+  /* socket side */
+  const usbc = () => { const g = new T.Group; g.add(P.holed(P.shape(P.rr(9, 3.3, 1.6)), [P.rr(8.1, 2.4, 1.15).reverse()], .5, P.CHR, .05)); g.add(P.pl(P.rr(8.1, 2.4, 1.15), .05, HO)); put(g, bx(6, .7, .35, P.dark('#8d9196', .5)), 0, 0, .1); return g; };
+  part(B, 'power', usbc(), -38.6, 8.9); P.wt(B, 'POWER', -38.6, 12.8, 9.4);
+  { const g = P.jack35(2.9); part(B, 'reserve', g, -28.2, 9.9); P.wt(B, 'RESERVE', -28.2, 15.8, 10.2); }
+  { const g = new T.Group, o = [[-7.6, 2.9], [-7.6, -.7], [-5.6, -2.9], [5.6, -2.9], [7.6, -.7], [7.6, 2.9]], i = o.map(([x, y]) => [x * .93, y * .84]); g.add(P.holed(P.shape(o), [i.slice().reverse()].map(a => a), .6, P.CHR, .05)); g.add(pl(i, .06, HO)); put(g, bx(10.6, 1, .4, P.dark('#7d8186', .5)), 0, .3, .1); part(B, 'hdmi', g, -11.9, 10.7); P.wt(B, 'HDMI OUT', -11.9, 15.9, 12.4); }
+  part(B, 'usbout', usbc(), 5.8, 8.9); P.wt(B, 'USB OUT', 5.9, 12.8, 11.4); dots(B, seq(20.5, 3.6, 9), rows, .95, 'vents');
+  /* light side */
+  dots(F, seq(-49.5, 3.6, 9), rows, .95); { const g = new T.Group; g.add(cy(1.55, .5, k.mat('#6f9a78', { roughness: .35 }))); part(F, 'led', g, -13, 9.5); P.wt(F, 'POWER', -13, 14.2, 8.2); } const sc = (f, x, y, r = 1.9) => { const g = P.scr(r); put(f, g, x, y, .01); g.traverse(m => m.material && (m.material = m.material == HO ? HO : RIM)); }; sc(F, 0, 2.6, 1.3);
+  /* network end */
+  part(L, 'lan', P.eth('#c9b02c', '#4fae5a'), -3.6, 15.6, 5); P.wt(L, 'ETHERNET', -3.8, 24.2, 11.2);
+  { const g = new T.Group; put(g, P.usbA('#0d5fc0'), 0, 0, 0); part(L, 'usb3', g, 16.2, 20.8); const h = new T.Group; put(h, P.usbA('#e8eaeb'), 0, 0, 0); part(L, 'usb2', h, 16.2, 12.8); } sc(L, -20, 5.2); sc(L, 19.6, 5.2);
+  /* button end */
+  dots(R, seq(-25.2, 3.01, 11), [9.5, 12.95, 16.4, 19.85], .95); { const g = new T.Group; g.add(cy(3.9, .05, HO)); const b = new T.Mesh(new T.SphereGeometry(3.4 * s, 32, 16), DK); b.scale.z = .45; put(g, b, 0, 0, .4); for (const x of [-1.5, 1.5]) { put(g, bx(.5, 8.6, .05, HO), x, 7.2, 0); put(g, cy(.75, .05, HO), x, 11.6, 0); } part(R, 'button', g, 15.4, 10.4, 5); }
+  { const g = new T.Group, a = P.flat(new T.Mesh(new T.RingGeometry(1.55 * s, 1.95 * s, 40, 1, Math.PI * .68, Math.PI * 1.64), M)); g.add(a); put(g, P.flat(bx(.42, 2, .04, M)), 0, 1.2, 0); put(R, g, 23.2, 10, .02); } sc(R, -20.2, 4.8); sc(R, 19.6, 4.8);
+  /* lid */
+  { const g = new T.Group, pts = [], r = 20.4, q = 1.9; for (let j = -13; j <= 13; j++) for (let i = -13; i <= 13; i++) { const x = (i + (j & 1) / 2) * q, y = j * q * .866; if (Math.hypot(x, y) < r - .4) pts.push([x, y]); } g.add(P.flat(rg(21.6, r, .06, HO))); g.add(cy(r, .03, P.dark('#1c1e20', .6))); const im = new T.InstancedMesh(new T.CircleGeometry(.62 * s, 10), HO, pts.length), m = new T.Matrix4; pts.forEach((p, i) => im.setMatrixAt(i, m.makeTranslation(p[0] * s, p[1] * s, .006))); g.add(im); k.part('grille', g, { zoom: 8, el: 70 }); U.add(g); P.wt(U, 'CamConnect Pro', 27, -27.5, 42); }
+  P.backlight(k.scene); P.finish(all);
+}

@@ -59,7 +59,7 @@ Guide({title:'Fujinon UA 4K shoulder-camera lenses',maker:'Fujinon',example:'set
  'The auxiliary switches SW1-3, SW2-2 and SW2-4 have no explanation.',
  'The pins of the lens cable to the camera are not listed.',
  'The caps for the front and the rear are only mentioned. They are left out.',
- 'An older version of these lenses has the S6 drive unit. It has its own manual and is not in this guide.',
+ 'The versions of these lenses with the S6 drive unit, and the UA22x8, are in a guide of their own: “Fujinon UA 4K shoulder-camera lenses, S6 and S8 drive”.',
  'The practice panel starts with the switches as they leave the factory. The manuals give no start position for the A/M switch, the knobs and the speed. Here they start on A, S and step 4.'
  ],
  modelNote:'Built from the outline drawings in the manuals. Rings, scales, buttons and print were measured there. The colours follow the photos on the maker’s page. The maker’s name is left out.',

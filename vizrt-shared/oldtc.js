@@ -50,19 +50,25 @@ function tcOld2(k,A,q0={}){
  /* front, measured in the photo of the TriCaster 460 (Markertek), 58.5 dots per inch */
  const f=k.put(R,new T.Group,0,0,zf),fx=x=>(x-622)/58.5,fy=y=>(257-y)/58.5;
  for(const s of [-1,1]){const g=new T.Group;k.put(g,k.rbox(.74,3.6,1.15,.14,DK,.06),s*fx(1120),0,-.1);const x=new T.Shape;x.moveTo(-.45,-1.5);x.lineTo(.3,-1.5);x.lineTo(.3,1.5);x.lineTo(-.45,1.5);x.closePath();for(const y of [-.9,.9]){const h=new T.Path;h.absarc(.05,y,.13,-Math.PI/2,Math.PI/2,false);h.absarc(-.09,y,.13,Math.PI/2,Math.PI*1.5,false);x.holes.push(h)}const e=k.ext(x,.12,DK,.01);if(s<0)e.rotation.z=Math.PI;k.put(g,e,s*9.17,0,.1);f.add(g);k.part('u-ears',g,{at:[s*9,.2,.4],n:[0,0,1],zoom:7})}
- for(const y of [fy(165),fy(354)]){k.put(f,k.rbox(16.4,.46,.95,.06,DK,.04),0,y+(y<0?-.02:0),0)}
+ if(!q0.bar)for(const y of [fy(165),fy(354)]){k.put(f,k.rbox(16.4,.46,.95,.06,DK,.04),0,y+(y<0?-.02:0),0)}
  k.put(f,k.box(16.3,3,.04,P('#08090a')),0,0,0);
  const pan=(x0,x1,txt)=>{const w=fx(x1)-fx(x0);const g=new T.Group;g.add(k.box(w,2.78,.5,P('#17191b')));k.put(g,k.screen(w-.05,2.7,420,(c,a,b)=>{c.fillStyle='#1a1c1f';c.fillRect(0,0,a,b);if(txt=='logo')L.logo(c,a*.14,b*.79,a*.145);else{c.fillStyle='#e8eaea';c.font=`600 ${a*.14}px Barlow,Arial`;c.textAlign='right';c.fillText(txt,a*.84,b*.86)}}),0,0,.255);k.put(f,g,(fx(x0)+fx(x1))/2,fy(263),.28);k.part(txt=='logo'?'u-door':'u-model',g,{at:[0,0,.3],n:[0,0,1],zoom:8})};
- pan(148,275,'logo');pan(990,1097,q0.sub||(A?'TCXD460':'TCXD410'));
+ if(!q0.bar){pan(148,275,'logo');pan(990,1097,q0.sub||(A?'TCXD460':'TCXD410'))}
  const door=(s)=>{const w=s<0?fx(587)-fx(275):fx(990)-fx(657),g=new T.Group,m=v=>s<0?v:-v;
   k.put(g,k.rbox(w-.03,2.78,.42,.12,P('#191b1d'),.05),w/2,0,0);k.put(g,k.screen(w-.2,2.6,1100,(c,a,b)=>{const X=x=>(s<0?(x-275)/312:(x-657)/333)*a,Y=y=>(y-180)/165*b;c.fillStyle='#1a1c1f';c.fillRect(0,0,a,b);const hx=L.mesh(c,a,b,b*.028);
    for(const [y0,y1] of [[202,238],[279,314]])for(let i=0;i<7;i++){const x=s<0?312+i*31.5:935-i*31.5-22,t=s<0?1:-1,w2=6.5+i*.9,mid=(s<0?x+11:x+11),sl=(y0<250?1:-1)*t*(7-i)*1.2;c.fillStyle='#050607';const p=[[mid-w2,y0],[mid+w2,y0],[mid+w2+sl,y1],[mid-w2+sl,y1]];c.beginPath();p.forEach(([u,v])=>c.lineTo(X(u),Y(v)));c.fill();c.fillStyle=hx;c.beginPath();p.forEach(([u,v])=>c.lineTo(X(u),Y(v)));c.fill()}
    c.fillStyle='#060708';const u=s<0?[540,566]:[678,704];c.beginPath();if(s<0){c.moveTo(X(528),Y(202));c.quadraticCurveTo(X(556),Y(258),X(528),Y(316));c.lineTo(X(556),Y(316));c.quadraticCurveTo(X(582),Y(258),X(556),Y(202))}else{c.moveTo(X(716),Y(202));c.quadraticCurveTo(X(688),Y(258),X(716),Y(316));c.lineTo(X(688),Y(316));c.quadraticCurveTo(X(662),Y(258),X(688),Y(202))}c.fill();
    if(s<0){c.fillStyle='#f2f4f4';c.font=`${q0.ital?'italic ':''}600 ${b*.235}px Barlow,Arial`;c.textAlign='right';c.textBaseline='middle';c.fillText('TriCaster',X(527),Y(259))}}),w/2,0,.425);return g};
- {const g=door(-1);k.put(f,g,fx(275),fy(263),.16);k.part('u-door',g,{at:[1.8,.6,.45],n:[0,0,1],zoom:9})}
- const rd=k.put(f,new T.Group,fx(990),fy(263),.16);{const g=door(1);g.position.x=-(fx(990)-fx(657));rd.add(g);k.part('u-door',g,{at:[1.8,.6,.45],n:[0,0,1],zoom:9,...(OC?{}:{open:0})})}
+ if(!q0.bar){const g=door(-1);k.put(f,g,fx(275),fy(263),.16);k.part('u-door',g,{at:[1.8,.6,.45],n:[0,0,1],zoom:9})}
+ const rd=k.put(f,new T.Group,q0.bar?8.1:fx(990),q0.bar?0:fy(263),q0.bar?.3:.16);
+ if(q0.bar){/* one plate with a light strip: 3Play 440, measured in NewTek's photo (Markertek) */
+  const w=16.24,h=3.46,g=new T.Group;k.put(g,k.rbox(w,h,.3,.08,P('#0d0e11'),.04),0,0,0);k.put(g,k.screen(w-.1,h-.1,2200,(c,a,b)=>{c.fillStyle='#0b0c0f';c.fillRect(0,0,a,b);const y=b*.54,q=b*.16,x=a*.042,l=a*.912;c.save();c.shadowColor='rgba(30,70,255,.95)';c.shadowBlur=b*.16;c.fillStyle='#4a8dff';c.beginPath();c.arc(x+q/2,y+q/2,q/2,Math.PI/2,Math.PI*1.5);c.arc(x+l-q/2,y+q/2,q/2,-Math.PI/2,Math.PI/2);c.fill();c.restore();
+   c.fillStyle='#d8dcde';c.textBaseline='alphabetic';c.textAlign='left';c.font=`500 ${b*.265}px Barlow,Arial`;c.fillText('3Play',x,b*.385);const e=x+c.measureText('3Play').width;c.textAlign='right';c.font=`600 ${b*.05}px Barlow,Arial`;c.fillText(q0.sub,e-a*.004,b*.49);L.logo(c,a*.86,b*.845,b*.1,'#f4f6f6')}),0,0,.305);g.position.x=-w/2;rd.add(g);k.part('u-door',g,{at:[-3,1.2,.32],n:[0,0,1],zoom:13,open:0});
+  const s=new T.Group,m=k.mat('#eaf3ff',{emissive:'#7fb2ff',emissiveIntensity:.75}),bw=w*.912-.55;k.put(s,k.box(bw,.55,.015,m),0,0,0);for(const e of [-1,1])k.put(s,k.cyl(.275,.015,m),e*bw/2,0,0);k.put(g,s,w*(.042+.456-.5),h*(.5-.62),.31);k.part('u-bar',s,{at:[2,0,.02],n:[0,0,1],zoom:12,open:0});
+  const t=new T.Group;t.add(k.rbox(3.4,.62,.02,.08,P('#3a3423'),0));k.put(t,k.text('No photo of this part',{h:.24,color:'#f0d890'}),0,0,.03);k.put(f,t,-4,0,.03)}
+ else{const g=door(1);g.position.x=-(fx(990)-fx(657));rd.add(g);k.part('u-door',g,{at:[1.8,.6,.45],n:[0,0,1],zoom:9,...(OC?{}:{open:0})})}
  /* block with the lock and light signs, and what is behind the right door (quick start guide p. 8) */
- {const g=new T.Group;g.add(k.rbox(1.12,2.6,.55,.04,P('#0b0c0d'),.02));k.put(g,k.screen(1.02,2.5,320,(c,a,b)=>{c.fillStyle='#0a0b0d';c.fillRect(0,0,a,b);c.strokeStyle=c.fillStyle='#e8eaea';c.lineWidth=5;c.textAlign='center';
+ if(!q0.bar){const g=new T.Group;g.add(k.rbox(1.12,2.6,.55,.04,P('#0b0c0d'),.02));k.put(g,k.screen(1.02,2.5,320,(c,a,b)=>{c.fillStyle='#0a0b0d';c.fillRect(0,0,a,b);c.strokeStyle=c.fillStyle='#e8eaea';c.lineWidth=5;c.textAlign='center';
    const L1=a*.27,R1=a*.6,y1=b*.08,y2=b*.2,y3=b*.32;c.beginPath();c.arc(L1,y1-4,15,Math.PI*.8,Math.PI*2.2);c.lineTo(L1+7,y1+20);c.lineTo(L1-7,y1+20);c.closePath();c.stroke();for(const [x,y] of [[-28,-4],[28,-4],[-20,-26],[20,-26],[0,-32]])c.fillRect(L1+x-3,y1+y-3,6,6);
    c.beginPath();c.arc(R1,y1,20,0,7);c.stroke();c.beginPath();c.moveTo(R1,y1-10);c.lineTo(R1+10,y1+8);c.lineTo(R1-10,y1+8);c.closePath();c.stroke();
    for(let i=0;i<3;i++){c.beginPath();c.ellipse(L1,y2-14+i*13,17,7,0,0,i?Math.PI:7);c.stroke()}for(let i=0;i<6;i++){c.save();c.translate(R1,y2);c.rotate(i*Math.PI/3);c.beginPath();c.ellipse(0,-13,6,10,.4,0,7);c.stroke();c.restore()}
@@ -75,7 +81,7 @@ function tcOld2(k,A,q0={}){
   {const q=new T.Group;q.add(k.rbox(.68,.52,.06,.04,P('#17191b'),.01));const r=k.rbox(.52,.38,.08,.03,P('#1f2224'),.02);r.rotation.y=.12;k.put(q,r,0,0,.05);k.put(q,k.cyl(.04,.01,'#c9d2d6'),.12,0,.12);k.put(g,q,2.18,-.72,.02);id('u-power',q,[0,0,.2])}
   {const q=new T.Group,w=5.9;q.add(k.box(w,1.6,.2,P('#111314')));const pp=[];for(let r=0;r<4;r++)for(let i=0;i<8;i++)pp.push([-w/2+.46+i*.72,.5-r*.29,.101]);q.add(obMany(k,new T.BoxGeometry(.5,.12,.012),pp,BL));k.put(g,q,1.05+w/2,.5,.1);id('u-cage',q,[0,.2,.12],7)}
   {const w=4.2,q=new T.Group;q.add(k.box(w,.72,.1,P('#141617')));const pp=[];for(let r=0;r<2;r++)for(let i=0;i<5;i++)pp.push([-w/2+.42+i*.74,.15-r*.29,.051]);q.add(obMany(k,new T.BoxGeometry(.48,.12,.012),pp,BL));k.put(g,q,2.8+w/2,-.72,.05)}
-  {const q=new T.Group;q.add(k.screen(4.1,.32,900,(c,a,b)=>{c.fillStyle='#c4c6c4';c.fillRect(0,0,a,b);c.fillStyle='#17191a';c.font='700 26px Barlow,Arial';c.textBaseline='middle';c.fillText('NewTek',14,20);c.font='600 34px Barlow,Arial';c.fillText('TriCaster',40,50);c.fillRect(250,6,2,b-12);c.font='700 18px Barlow,Arial';c.fillText('REGISTRATION CODE:',262,50)}));q.rotation.x=-.9;k.put(g,q,2.4,-1.18,.26);id('u-label',q,[0,0,.1])}}
+  {const q=new T.Group;q.add(k.screen(4.1,.32,900,(c,a,b)=>{c.fillStyle='#c4c6c4';c.fillRect(0,0,a,b);c.fillStyle='#17191a';c.font='700 26px Barlow,Arial';c.textBaseline='middle';c.fillText('NewTek',14,20);c.font='600 34px Barlow,Arial';c.fillText(q0.stick||'TriCaster',40,50);c.fillRect(250,6,2,b-12);c.font='700 18px Barlow,Arial';c.fillText('REGISTRATION CODE:',262,50)}));q.rotation.x=-.9;k.put(g,q,2.4,-1.18,.26);id('u-label',q,[0,0,.1])}}
  /* back */
  const b=k.put(R,new T.Group,0,0,zb);b.rotation.y=Math.PI;const dy=A?0:556,dx=A?0:-4,F=L.side(b,842+dx,295+dy,90.5,88.6),{pr,tx,scr}=F,c=(x,y)=>F.c(x+dx,y+dy),ln=(...a)=>F.line(...a.map(([x,y])=>[x+dx,y+dy]));
  {const p=c(190,203);k.put(b,k.rbox(2.35,1.0,.05,.06,P('#0f1113'),.01),p[0],p[1],0);pr('u-ac',L.iec(),c(190,197),.04);scr(c(118,197),.11,.05);scr(c(262,197),.11,.05)}
@@ -96,7 +102,7 @@ function tcOld2(k,A,q0={}){
  for(const y of [315,344])pr('u-usb2',L.usb('#101112'),c(160,y),.016);pr('u-ps2',L.ps2(),c(158,383),.016);
  if(A){pr('u-dvga',L.d15('#d2d4d2'),c(270,335),.016);{const g=L.dvi(0,.62);pr('u-ddvi',g,c(262,391),.016)}pr('u-dhdmi',L.hdmi(),c(372,395),.016)}
  else{const g=new T.Group;k.put(g,k.rbox(2.35,1.0,.22,.03,P('#141618'),.02),0,0,0);for(const [x,y] of [[-.98,.37],[.98,.37],[-.98,-.37],[.98,-.37]])k.put(g,k.screw(.08),x,y,.22);k.put(g,k.box(.07,.3,.01,BL),-.02,0,.222);k.put(b,g,...c(305,363),.016);k.part('u-cover',g,{at:[0,.2,.24],n:[0,0,1],zoom:4})}
- for(const [x,y] of [[454,362],[454,389],[531,362],[531,389]])pr('u-usb3',L.usb('#2b62c4'),c(x,y),.016);pr('u-net',L.rj(),c(531,322),.016);
+ if(q0.play){pr('u-usb2',L.usb('#101112'),c(454,322),.016);pr('u-usb2',L.usb('#101112'),c(454,349),.016);pr('u-esata',L.usb('#b3202a'),c(454,385),.016);for(const y of [359,388])pr('u-usb3',L.usb('#2b62c4'),c(531,y),.016)}else for(const [x,y] of [[454,362],[454,389],[531,362],[531,389]])pr('u-usb3',L.usb('#2b62c4'),c(x,y),.016);pr('u-net',L.rj(),c(531,322),.016);
  for(const [x,y,m] of [[599,307,'#d9864a'],[641,307,'#5a8fd0'],[599,345,'#17191a'],[641,345,'#66b04a'],[639,383,'#e07aa8']])pr('u-mbaudio',L.mj(m),c(x,y),.016);pr('u-spdif',L.spdif(),c(597,386),.016);
  }
  /* graphics card */
@@ -115,4 +121,4 @@ function tcOld2(k,A,q0={}){
  if(A){for(const [x,n] of [[1443,2],[1502,3],[1558,4]])for(const [y,l] of [[256,'a'],[313,'b']]){pr('u-jin',L.jk(),c(x,y));tx(n+l,c(x-26,y+28),.13)}pt('AUDIO IN',1585,283,.12,1);pt('AUDIO OUT',1585,386,.12,1)}
  else{for(const [y,l] of [[256,'a'],[315,'b']]){pr('u-jin',L.jk(),c(1443,y));tx('2'+l,c(1417,y+28),.13)}tx('AUDIO IN',c(1503,238),.13);tx('AUDIO OUT',c(1503,363),.13)}
  pr('u-jout',L.jk(),c(1443,394));pr('u-jout',L.jk(),c(1500,394));pr('u-phones',L.jk(),c(1556,394));tx('2a',c(1417,423),.13);tx('2b',c(1474,423),.13);tx('PHONES',c(1553,427),.11);
- return {door:{set(v){rd.rotation.y=v*2.0;rd.position.z=.16+v*.35}}}}
+ return {door:{set(v){if(q0.bar){rd.rotation.y=v*1.75;rd.position.z=.3+v*.3;return}rd.rotation.y=v*2.0;rd.position.z=.16+v*.35}}}}

@@ -6,3 +6,5 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focu
 #say{background:#111416;border-bottom:2px solid #7fdedb;padding:12px 14px;margin:12px 0;min-height:104px}#say b{display:block;font-size:18px;font-weight:600}#say small{display:block;font-size:14px;color:#b7c2c4;margin-top:4px}
 #ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#ch button,#ex button{min-height:40px;padding:0 12px;border:1px solid #6d7a7c;border-radius:4px;background:none}#ch button[aria-pressed=true]{background:#7fdedb;color:#0f1717;font-weight:600}#ex{display:flex;flex-wrap:wrap;gap:6px}#ex button:hover,#ch button:hover{border-color:#7fdedb}
 #st{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-size:15px;color:#c7d0d2}#st span b{color:#fff;font-weight:600}p.h{margin:0 0 10px;font-size:15px;color:#b7c2c4}@media(min-width:980px){p.h.sm{display:none}}
+
+#mu{min-height:40px;margin-top:10px;padding:0 12px;border:1px solid #6d7a7c;border-radius:4px;background:none}#mu[aria-pressed=true]{background:#7fdedb;color:#0f1717;font-weight:600}

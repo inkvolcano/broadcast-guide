@@ -1,0 +1,61 @@
+/* Lumens DC-A11. Facts: the maker's manual. p = printed page. Made by lumens-tools/mkfly.py. */
+{
+const T = (n, say, steps, x) => ({ n, say, steps, ...x });
+Guide({
+ title: 'Lumens DC-A11', maker: 'Lumens', example: "connect the dongle",
+ intro: "The black wireless base with an antenna under the DC120 document camera, together sold as the DC120 Flyer. Turn the 3D model, tap a part to read what it does, or practise with its web page and program below.",
+ manual: { url: FLYURL, name: "Lumens DC-A11 User Manual, English, February 2013 (PDF)", offset: 1, note: 'Page numbers are the ones printed in the manual. The link opens the PDF one page further, on the same page.' },
+ sources: [{"n": "Data sheet of the DC120 Flyer with the DC-A11, April 2013 (photos, size and weight)", "url": "https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/DC120Wireless-Datasheet.pdf"}],
+ dist: 19.5, center: [0, 0, 0], floor: -1.12,
+ views: { main: { n: 'Overview', az: -28, el: 34, d: 19.5, t: [0, -.9, 1] }, top: { n: 'From above', az: 0, el: 88, d: 16 }, front: { n: 'Lights', az: 0, el: 48, d: 8, t: [0, .5, 3.4] }, left: { n: 'Switch side', az: -98, el: 10, d: 10 }, rear: { n: 'Sockets', az: 184, el: 2, d: 7.4, t: [0, -.2, -3] }, right: { n: 'Lock side', az: 118, el: 10, d: 10 }, under: { n: 'Underside', az: -30, el: -50, d: 16 } },
+ groups: [{"id": "rear", "n": "Rear sockets", "zoom": 6}, {"id": "sides", "n": "Sides", "zoom": 6}, {"id": "top", "n": "Top", "zoom": 8}, {"id": "case", "n": "Case", "zoom": 11}, {"id": "loose", "n": "Loose parts", "zoom": 6}],
+ controls: [
+  {"id": "lan", "n": "Network port", "label": "LAN", "g": "rear", "what": "Network socket. The manual names it, but gives no steps for a connection with a cable.", "p": 9, "k": "ethernet rj45 cable"},
+  {"id": "usb", "n": "USB port", "label": "USB sign", "g": "rear", "what": "Connects the DC120 document camera, with the USB connector holder or cable.", "p": [9, 24], "k": "camera cable aansluiten usb-a"},
+  {"id": "dc", "n": "Power input", "label": "DC IN", "g": "rear", "what": "For the power adapter, which charges the battery. Charge for 3 hours before the first use.", "p": [8, 11, 26], "k": "charge battery adapter opladen voeding"},
+  {"id": "hole", "n": "Fixing hole", "label": "No label", "g": "rear", "what": "The ball chain of the USB connector holder goes through this hole, so that the holder stays with the base.", "p": [9, 10], "k": "chain ketting lock usb"},
+  {"id": "switch", "n": "Power switch", "label": "ON, OFF", "g": "sides", "what": "Switches the base on or off.", "p": [9, 26], "k": "start aan uit on off"},
+  {"id": "lock", "n": "Security lock slot", "label": "Lock sign with K", "g": "sides", "what": "Slot for a Kensington security cable. The data sheet names it, the manual does not describe it.", "p": 9, "k": "kensington theft anti-theft"},
+  {"id": "lpower", "n": "Power light", "label": "POWER", "g": "top", "what": "Blue when the base is on.", "p": 11, "k": "led lamp on"},
+  {"id": "lbatt", "n": "Battery light", "label": "Battery sign", "g": "top", "what": "Shows how full the battery is.", "p": 11, "k": "led charge low power leeg", "spec": [["Off", "No power"], ["Blue", "Full"], ["Red", "Almost empty"], ["Flashing blue", "Charging"]]},
+  {"id": "latch", "n": "Latch", "label": "No label", "g": "top", "what": "Holds the DC120 on the base. The manual pictures it and shows how the camera goes on, but does not name this part.", "p": 24, "k": "lock click release vergrendeling"},
+  {"id": "lip", "n": "Raised edge", "label": "No label", "g": "top", "what": "Keeps the front of the camera in its place.", "p": 24, "k": "rim"},
+  {"id": "tray", "n": "Tray for the camera", "label": "No label", "g": "top", "what": "The DC120 stands in this opening.", "p": 24, "k": "place mount install"},
+  {"id": "holder", "n": "USB connector holder", "label": "No label", "g": "loose", "what": "Joins the USB port of the base to the USB port of the DC120. Its ball chain goes through the fixing hole. Shown beside the base.", "p": [10, 24], "k": "cable chain plug usb"},
+  {"id": "leg", "n": "Block at the side", "label": "No label", "g": "case", "what": "A black block low on the right side, as in the photo of the data sheet. The manual does not name it or say what it does.", "p": 9, "k": "foot support"},
+  {"id": "feet", "n": "Feet", "label": "No label", "g": "case", "what": "Feet under the base.", "p": 9, "k": "rubber"},
+  {"id": "wps", "n": "WPS button", "label": "WPS", "g": "sides", "what": "Press it, then hold the WPS button of the dongle for about 5 seconds within 30 seconds. The two then connect by themselves.", "p": [9, 28], "k": "pair connect button", "go": "web:p1"},
+  {"id": "reset", "n": "Reset button", "label": "RESET", "g": "sides", "what": "Hold it for 5 seconds to go back to the factory settings, also when you forgot the password.", "p": [9, 61], "k": "default factory erase password", "go": "web:f3"},
+  {"id": "lwps", "n": "WPS light", "label": "WPS", "g": "top", "what": "Shows the WPS connection.", "p": 11, "k": "led pair", "spec": [["Flashing red", "Looks for a connection"], ["Blue", "Connected"]]},
+  {"id": "antenna", "n": "Antenna", "label": "No label", "g": "top", "what": "Sends the picture to the dongle.", "p": 9, "k": "aerial signal range"},
+  {"id": "dongle", "n": "USB dongle", "label": "Ladibug, WPS", "g": "loose", "what": "Goes into a USB port of the computer and receives the picture. Its WPS button connects it to the base. Take off the protective film first.", "p": [9, 25, 28], "k": "stick receiver pair usb", "go": "util:v2"},
+  {"id": "body", "n": "Housing", "label": "No label", "g": "case", "what": "A black base with a battery. With the DC120 it is sold as the DC120 Flyer.", "p": 9, "k": "size weight dimensions battery", "spec": [["Size", "182 x 141 x 49 mm, 93 mm high with antenna, from the data sheet"], ["Weight", "535 g, from the data sheet"], ["Wireless", "2.4 GHz, up to 15 m, from the data sheet"], ["Battery", "8 hours with the DC120, charging takes 3 hours, from the data sheet"]]}
+ ],
+ tasks: [
+  T("Put the camera on the base", "install mount dc120 place", ["Set the DC120 in the tray of the base.", "Join the USB ports with the USB connection cable."], {"p": 24, "part": "holder"}),
+  T("Keep the USB holder on the base", "chain lose", ["Open the ball chain on the holder.", "Put it through the fixing hole and close it."], {"p": 10, "part": "hole"}),
+  T("Charge the battery", "power empty low opladen", ["Connect the adapter to DC IN.", "Charge for 3 hours before the first use.", "The battery light is blue when it is full."], {"p": [11, 26], "part": "dc"}),
+  T("Install the software", "program driver computer", ["Install Ladibug or Podium View.", "Install Wireless LAN Utility and restart the computer.", "Put the dongle in a USB port."], {"p": [12, 19, 25], "part": "dongle"}),
+  T("Connect the dongle with one button", "wps pair automatic wireless", ["Press WPS on the base.", "Within 30 seconds, hold WPS on the dongle for about 5 seconds.", "The light WPS flashes red and goes blue."], {"p": 28, "part": "wps"}),
+  T("Connect by hand", "manual connection timed out", ["Open Wireless LAN Utility on the computer.", "Open Available Network and double-click DC-A11.", "Press OK. The status must be Associated."], {"p": [31, 32], "go": "util:n0"}),
+  T("The button on the dongle does not work", "wps broken", ["Open Wi-Fi Protected Setup in Wireless LAN Utility and press Push Button Config.", "Press WPS on the base as well."], {"p": [55, 59], "go": "util:v2"}),
+  T("Open the web page of the base", "browser address login password settings", ["Close Ladibug or Podium View.", "Open 192.168.2.1 in a browser.", "Log in with Admin and Admin. Mind the capital letter."], {"p": 39, "go": "web:b1"}),
+  T("Change the name of the network", "ssid wifi rename two bases", ["Open the page Basic.", "Type a new SSID and press Apply.", "Switch the base off and on, then connect again."], {"p": [34, 39, 40], "go": "web:b1"}),
+  T("Protect the network with a password", "encryption wep wpa security", ["Open the page Basic and choose an Encryption Type.", "Type the key or passphrase and press Apply.", "Type the same one in Wireless LAN Utility when you connect."], {"p": [41, 42, 43], "go": "web:b3"}),
+  T("Remove the wireless password", "encryption none cancel", ["Open the page Basic and choose None at Encryption Type.", "Press Apply and connect again."], {"p": 51, "go": "web:b3"}),
+  T("Change the password of the web page", "admin login security", ["Open the page Admin.", "Type the new password twice and press Apply."], {"p": 39, "go": "web:u2"}),
+  T("Improve a weak signal", "slow interference channel disturbance", ["Put the base in an open place, without metal or walls between it and the computer.", "Keep away from microwave ovens, wireless phones and Bluetooth devices.", "Choose another channel on the page Basic."], {"p": [27, 61], "go": "web:b2"}),
+  T("Use two bases in one room", "second multiple disturb", ["Give each base its own SSID and another channel.", "Connect them one after the other."], {"p": [60, 61], "go": "web:b2"}),
+  T("Update the firmware", "upgrade software", ["Open the page Firmware.", "Press Browse, choose the file and press Upgrade.", "Do not switch the power off meanwhile."], {"p": 40, "go": "web:f2"}),
+  T("Reset to factory settings", "default forgot password erase", ["Hold RESET for 5 seconds, or press Restore Default on the page Firmware."], {"p": [58, 61], "part": "reset", "go": "web:f3"}),
+  T("Black picture in Ladibug", "firewall blocked frozen", ["Let the program through the firewall of the computer.", "Do not pull out the dongle while the program runs. Close the program first."], {"p": [35, 60]}),
+  T("No light comes on", "dead does not start power", ["The battery can be empty. Connect the adapter."], {"p": 59, "part": "lbatt"}),
+  T("The base connects but does not work", "no picture usb", ["Check the dongle and the USB connection between the base and the DC120.", "Connect again, then start the program."], {"p": 60, "part": "holder"})
+ ],
+ menus: { title: 'Practice page', intro: "Working copies of the web page of the base and of the program for the dongle.", frame: 'menu.html', tabs: LUMWEB.map(s => WEBUI.tab(s)) },
+ modelNote: "Built from the photos in the data sheet, the drawings in the manual (p. 9 and 10) and the size in the data sheet, 182 x 141 x 49 mm.",
+ unsure: ["How deep the tray is, and the exact place of the feet.", "The size of the USB connector holder and of the dongle."],
+ gaps: ["The underside is not in any picture, so it is plain on the model.", "The windows of the Mac program are not copied. See pages 20 to 23 and 33 to 50.", "The maker’s sign and the logo on the dongle are left out. Only the name Ladibug is on the model.", "The manual calls the connection to the camera a USB connection cable and also a USB connector holder.", "Lists in the practice page hold only the choices that the manual shows."],
+ build: k => LumensFlyer(k, { antenna: 1, dongle: 1 })
+});
+}

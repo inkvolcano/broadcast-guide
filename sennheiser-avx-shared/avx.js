@@ -1,0 +1,50 @@
+/* Sennheiser AVX: manual, displays, lights and what the buttons do. Used by the EKP AVX, SKM AVX and SK AVX guides. Pages are PDF pages of the AVX manual v2.2. */
+const AVXM={url:'https://docs.cloud.sennheiser.com/en-us/avx/avx_instruction_manual_02_2026_en.pdf',name:'Manual: Sennheiser AVX (PDF)',date:'version 2.2, February 2026',size:'105 pages'};
+const AVXS=[{n:'System specification AVX',url:'https://assets.sennheiser.com/download/assets/AVX_System_Specification_EN.pdf/59f65452ac4611f1a7eaee1ff22190b0'}];
+const avxPage=(n,u)=>({n:'Product page of the '+n+', with photos',url:'https://www.sennheiser.com/en-us/catalog/products/wireless-systems/'+u});
+/* display of the two transmitters, 300 x 160, after the pictures on p. 38, 46, 52 and 60 */
+const AW=300,AH=160;
+function avxLcd(g,z,s,zy){g.save();g.scale(z,zy||z);g.fillStyle=s&&s.on===false?'#5f6c64':'#a9bcae';g.fillRect(0,0,AW,AH);if(!s||s.on===false){g.restore();return}
+ const I='#1b231e',T=(t,x,y,q,al='center')=>{g.fillStyle=I;g.font='500 '+q+'px Barlow,Arial,sans-serif';g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)};if(s.scr=='text'){g.restore();return}
+ if(s.scr=='mute'){T('Muted',122,48,50);g.strokeStyle=I;g.lineWidth=3;g.beginPath();g.moveTo(206,40);g.lineTo(216,40);g.lineTo(234,26);g.lineTo(234,70);g.lineTo(216,56);g.lineTo(206,56);g.closePath();g.moveTo(200,74);g.lineTo(244,22);g.stroke();g.globalAlpha=.35}else T('AVX 1080',150,46,50);
+ g.strokeStyle=I;g.lineWidth=3;g.strokeRect(24,98,84,40);g.strokeRect(108,108,9,20);T('10 h',66,119,34);
+ g.beginPath();g.moveTo(192,92);g.lineTo(206,108);g.lineTo(220,92);g.moveTo(206,92);g.lineTo(206,138);g.stroke();g.fillStyle=I;for(let i=0;i<6;i++)g.fillRect(216+i*11,138-(6+i*6.4),7,6+i*6.4);g.restore()}
+/* control strip of the receiver, 600 x 190, after the drawings on p. 25, 27 and 68 */
+const EW=600,EH=190;
+function avxStrip(g,z,s={},zy){g.save();g.scale(z,zy||z);g.fillStyle='#2b2d2f';g.fillRect(0,0,EW,EH);const R=(x,y,w,h,c,r=6)=>{g.fillStyle=c;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill()},T=(t,x)=>{g.fillStyle='#e9ecec';g.font='600 26px Barlow,Arial,sans-serif';g.textAlign='center';g.fillText(t,x,166)};
+ R(14,24,572,104,'#1a1b1c',14);R(34,54,46,44,'#8f9496');for(let i=0;i<4;i++)R(112+i*44,40,22,72,avxC((s.bars||[])[i]),6);R(308,46,104,60,'#c4202b');g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.arc(360,78,14,-Math.PI*.3,Math.PI*1.3);g.moveTo(360,58);g.lineTo(360,76);g.stroke();R(440,40,22,72,avxC((s.led||{}).st),6);R(490,54,74,44,'#8f9496');T('AF Out',62);T('Check',360);T('Pair',527);g.restore()}
+const avxC=c=>({green:'#35e04f',red:'#ff3126',yellow:'#ffd02e'})[(c||'').split('!')[0]]||'#5d6264';
+/* one device: kind 'ekp', 'skm' (no mute switch), 'skms' or 'sk' */
+function AVX(kind){const tx=kind!='ekp',sk=kind=='sk';let on,oth,mute,m,af,bars,msg,p;
+ const base=()=>{m='';bars='';msg=''};(()=>{on=true;oth=true;mute=false;af=3;base()})();
+ const P=tx?(sk?{on:59,h:52,led:[53,54],mu:60,no:[54,63],bat:62}:{on:45,h:38,led:[39,40],mu:46,no:[40,49],bat:48}):{on:34,h:[25,27],led:[27,28],mu:28,no:28,bat:35},other=tx?'receiver':'transmitter';
+ const D={};D.act=a=>{msg='';if(a=='on'){if(!on){on=true;base();return}if(!tx){m='';bars='batt';return}msg=sk?'Hold On/Off to switch it off.':'Slide the button and hold it to switch it off.';return}
+  if(a=='off'){on=false;base();return}if(!on){if(a=='mute')mute=!mute;msg='Switch it on first.';return}
+  if(a=='oth'){oth=!oth;m='';return}if(a=='mute'){mute=!mute;m='';bars='';return}
+  if(a=='af'){m='';if(bars!='af'){bars='af';return}af=(af+3)%4;return}
+  if(a=='pair'){bars='';if(!oth){m='';msg='Nothing flashes, because the paired '+other+' is off or out of range.';return}m='id';return}if(a=='pair2'){bars='';m='pair';return}if(a=='ok'){oth=true;m='paired';return}if(a=='bad'){oth=false;m='fail';return}if(a=='esc'){base()}};
+ D.go=g=>{on=true;oth=true;mute=false;base();if(g=='mute'){mute=true}else if(g=='nolink')oth=false;else if(g=='af'||g=='batt')bars=g;else if(['id','pair','paired','fail'].includes(g)){m=g;if(g=='fail')oth=false}};
+ const st=()=>!on?'':m=='id'?'green!':m=='pair'?'green!':m=='fail'||!oth?'red':mute?'yellow':'green';
+ D.state=()=>({on,kind,mu:mute,led:{st:st()},scr:m||!oth?'text':mute?'mute':'home',bars:!on||!bars?[]:bars=='batt'?Array(4).fill('green'):[0,1,2,3].map(i=>i<=af?'red':'')});
+ D.draw=(g,z,s)=>tx?avxLcd(g,z,s):avxStrip(g,z,s);
+ const N=t=>tx?'The text "'+t+'" appears here. The manual names it, but shows no picture of the screen.':0,sw=(tx?'Receiver':'Transmitter');
+ D.info=()=>{const x=msg?[msg]:[],b=[[oth?'Switch the '+other+' off':'Switch the '+other+' on','oth'],...(tx?[]:[[mute?'Unmute the transmitter':'Mute the transmitter','mute']])];
+  if(!on)return {t:'Off',x:[...x,tx&&!sk?'Slide the On/Off button briefly towards the body to switch it on.':'Press the On/Off button briefly to switch it on.'],p:P.on};
+  if(m=='id')return {t:'Which devices belong together?',none:N('This is AVX 1080'),x:[...x,'The status lights of the paired receiver and transmitter flash green for 10 seconds.'+(tx?'':' The display of the transmitter shows "This is AVX" and the last four digits of the serial number of the receiver.')],p:67,btn:[['After 10 seconds','esc']]};
+  if(m=='pair')return {t:'Pairing',none:N('Press pair on receiver'),x:[...x,'The status light flashes green and red in turn. The old pairing is gone now. Hold Pair on the '+other+' too, within 120 seconds.'],p:[65,66],btn:[['Hold Pair on the '+other,'ok'],['Nothing answers','bad']]};
+  if(m=='paired')return {t:'Paired',none:N('Paired'),x:'It takes about 10 seconds. Then the status lights of both devices turn green.',p:66,btn:[['Go on','esc']]};
+  if(m=='fail')return {t:'Pairing failed',none:N('Pairing failed'),x:'The status light turns red. '+(tx?'After a moment the display shows "No Link".':''),p:66,btn:[['Go on','esc']]};
+  if(!oth)return {t:'No radio link',none:N(kind=='sk'||tx?'No Link':''),x:[...x,'The status light is red: the '+other+' is off or out of range.'],p:P.no,btn:b};
+  if(bars=='af')return {t:'Output level: '+['-30','-20','-10','0'][af]+' dBu',x:['The red lights show the level. Press AF Out again for one step lower. After the lowest step it goes back to the highest.','Switch off the automatic level control of the camera first.'],p:[68,69],btn:b};
+  if(bars=='batt')return {t:'Battery of the receiver',x:['The green lights show how much is left. This copy shows a full battery.','When the right light flashes red, less than 15 minutes are left.'],p:[27,35],btn:b};
+  if(mute)return {t:'Muted',x:[...x,'The status light is yellow on the transmitter and on the receiver.'],p:P.mu,btn:b};
+  return {t:'Radio link',x:[...x,tx?'The display shows the name of the link, the battery time and the signal at the receiver.':'The status light is green: there is a radio link, and the battery of the transmitter is good.'],more:tx?['The name is AVX with the last four digits of the serial number of the receiver. You cannot change it.','The status light is green.']:0,p:P.h,btn:b}};return D}
+const avxMenus=kind=>{const tx=kind!='ekp',L=[['Radio link','h',tx?'The normal display, with the name, battery time and signal.':'The status light is green.',tx?(kind=='sk'?52:38):27],['No radio link','nolink','The other device is off or out of range. The status light is red.',tx?(kind=='sk'?54:40):28],...(kind=='skm'?[]:[['Muted','mute','The transmitter is muted. The status light is yellow.',tx?(kind=='sk'?60:46):28]]),...(tx?[]:[['Output level','af','Shows and changes the level that goes to the camera: 0, -10, -20 or -30 dBu.',[68,69]],['Battery check','batt','Shows how full the battery of the receiver is.',35]]),['Which devices belong together','id','Press Pair briefly. The paired devices flash green.',67],['Pairing','pair','Hold Pair on both devices to make a new radio link.',65],['Paired','paired','The new link is made.',66],['Pairing failed','fail','No link could be made.',66]];
+ return {title:tx?'Working display':'Working buttons and lights',intro:tx?'The display and buttons. The two screens are those on the pictures in the manual. Other messages are given in words.':'The buttons and lights on the side of the receiver.',frame:'menu.html',tabs:[{n:'What it can show',p:[].concat(L[0][3])[0],items:L.map(([n,go,what,p])=>({n,go,what,p}))}]}};
+const avxSim=kind=>{const tx=kind!='ekp',s=kind=='sk'||!tx;SennSim({...(tx?{w:AW,h:AH,px:900,max:420,dark:false}:{w:EW,h:EH,px:1200}),dev:AVX(kind),fonts:['500 40px Barlow','600 40px Barlow'],keys:[...(tx?[]:[['AF Out','af']]),[s?'On/Off short':'On/Off: slide','on','On/Off button, short','r'],[s?'On/Off hold':'On/Off: slide and hold','off','Hold the On/Off button','r'],['Pair','pair','Pair button, short','','st'],['Pair hold','pair2','Hold the Pair button'],...(kind=='sk'||kind=='skms'?[['Mic / Mute','mute','Mute switch']]:[])]})};
+/* tasks that are the same for the three devices; c: names of the parts */
+const avxTasks=(kind,c)=>{const tx=kind!='ekp';return [
+ {n:'Make a new radio link',say:'pair, connect, sync, koppelen, verbinden',steps:['Switch on the receiver and the transmitter.','Hold Pair on one of them until its status light flashes green and red.','Hold Pair on the other one too, within 120 seconds.','Wait about 10 seconds until both status lights are green.'],c:c.pair,go:'pair',p:[65,66]},
+ {n:'See which devices belong together',say:'identify, which microphone, welke hoort bij',steps:['Switch all devices on.','Press Pair briefly.','The paired receiver and transmitter flash green for 10 seconds.'],c:c.pair,go:'id',p:[67]},
+ {n:'The status light is red',say:'no sound, no link, geen geluid, geen verbinding',steps:['Is the other device switched on?','Come closer, and keep a free line of sight.','Stay away from the base station of a DECT telephone.','If it still does not work, pair the devices again.'],c:c.led,go:'nolink',p:[tx?(kind=='sk'?54:40):28,64,65]},
+ {n:'Charge the battery',say:'accu, opladen, usb, charging',steps:c.charge,c:c.batt,p:[85,86]}]};

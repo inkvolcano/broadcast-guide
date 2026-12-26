@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RØDECaster Pro II screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap"></head><body>
+<script src="../allen-heath-sq/engine.js"></script><script src="screens.js"></script><script src="screens2.js"></script><script src="articles.js"></script><script src="../allen-heath-sq/sim.js"></script>
+<script>
+Sim({
+  M: AH.make(RSCR, { start: 'home', w: 640, h: 360 }), page: p => RART[p][1], plab: p => RART[p][0], min: 600,
+  noPic: 'The User Guide has no picture of this page, so it is not drawn here.',
+  groups: { home: 'Home and recording', start: 'First start', ch: 'Channel set-up', aph: 'APHEX processors', out: 'Outputs and display', pad: 'SMART pads', show: 'Show, recordings, system', app: 'RØDECaster App on a computer' },
+  keys: [['home', 'Home', 'home'], ['rec', 'REC'], ['chmic', 'Channel key', 'ch'], ['turn-1', 'Big knob left'], ['turn1', 'Big knob right'], ['padnew', 'New pad', 'pad'], ['outputs', 'Outputs', 'out'], ['shows', 'Show', 'show'], ['app', 'App', 'app']],
+});
+</script></body></html>

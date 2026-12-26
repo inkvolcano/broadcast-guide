@@ -1,0 +1,29 @@
+/* Kramer VP-791. Page numbers = printed pages of the manual (PDF page = printed page + 5). Menu tabs and tasks come from ../kramer-shared/osd-tabs.js */
+const OG = OSDGUIDE(791), pg = OG.pg;
+Guide({
+  title: 'Kramer VP-791', maker: 'Kramer', example: 'resolution, delay, keystone, test picture, network address',
+  intro: 'A small box that turns an SDI signal into DVI or HDMI at the resolution of your screen. It can also zoom and straighten the picture.',
+  manual: { url: 'https://archive.org/download/manualzilla-id-7198723/7198723.pdf', name: 'VP-791 User Manual (PDF)', date: 'Version K 1.4, 2011', offset: 5, note: 'Page links open the maker’s own manual, in the copy that the Internet Archive keeps.' },
+  sources: [{ n: 'Kramer’s photo of the top and both sides, used for this model', url: 'https://cdn.kramerav.com/web/images/products/zoom/vp-791.jpg' }],
+  dist: 17, center: [0, 0, 0], floor: -.8,
+  views: { main: { n: 'Overview', az: -24, el: 42, d: 17 }, front: { n: 'Side with the buttons', az: 0, el: 0, d: 12.5 }, keys: { n: 'Buttons', az: 0, el: 10, d: 4.5, t: [-2.4, 0, 3.2] }, rear: { n: 'Side with the outputs', az: 180, el: 0, d: 12.5 }, top: { n: 'Top', az: 0, el: 89, d: 14 }, angle: { n: 'Outputs, angled', az: 156, el: 30, d: 14 } },
+  groups: [{ id: 'menu', n: 'Buttons', zoom: 4 }, { id: 'vid', n: 'Picture in and out', zoom: 5 }, { id: 'ctl', n: 'Control and power', zoom: 5 }, { id: 'body', n: 'Housing', zoom: 10 }],
+  start: { n: 'Pick a part', what: 'Drag to turn the box. Tap a part to read what it does. Below you can practise on a working copy of the on-screen menu.' },
+  controls: [
+    { id: 'up', n: 'Up', label: 'UP', g: 'menu', what: 'Goes up in the menu and changes values.', use: 'With the menu closed and Test Pattern as input it shows another test picture.', pos: [['With Down', 'Unlocks the buttons'], ['With Menu', 'Sets the output to VGA']], p: 7, k: 'arrow navigate omhoog', try: [['Press', 'key:up'], ['Up + Down', 'combo:unlock'], ['Menu + Up', 'combo:vga']] },
+    { id: 'menu', n: 'Menu', label: 'MENU', g: 'menu', what: 'Opens the menu on the screen. In the menu it opens a line and confirms a value.', use: 'To leave, go to Exit and press Menu.', pos: [['With Down', 'Mode reset'], ['With Up and Down', 'Factory reset'], ['Held while switching on', 'Updater mode, for new firmware']], p: [7, 19], k: 'osd settings enter instellingen', try: [['Open the menu', 'start'], ['Press', 'key:menu'], ['Menu + Down', 'combo:mode']] },
+    { id: 'down', n: 'Down', label: 'DOWN', g: 'menu', what: 'Goes down in the menu and changes values.', use: 'With the menu closed and Test Pattern as input it shows another test picture.', p: 7, k: 'arrow navigate omlaag', try: [['Press', 'key:down']] },
+    { id: 'sdi', n: 'SDI in', label: '3G-SDI', g: 'vid', what: 'For the SDI signal of a camera, switcher or recorder.', spec: [['Connector', 'BNC, 75 ohm'], ['Signals', 'SD, HD and 3G SDI, 4:2:2'], ['Standards', 'SMPTE 259M-C, 292M, 424M'], ['Rates', '270 Mb, 1.485 Gb and 2.97 Gb']], p: 3, k: 'bnc camera serial digital input ingang', try: [['Menu: Input', 'osd Input']] },
+    { id: 'dviout', n: 'DVI and HDMI out', label: 'DVI/HDMI', g: 'vid', what: 'Goes to the screen or projector. For an HDMI screen, use a DVI to HDMI adapter cable.', warn: 'It looks like a DVI-I socket, but only gives a digital picture. A VGA adapter does not work.', spec: [['Connector', 'DVI-I, only DVI-D used'], ['HDMI', '1.3, up to 36 bit'], ['Resolutions', '640x480 up to 1920x1200']], p: [3, 8, 10], k: 'monitor projector output scherm uitgang', try: [['Resolution', 'osd Output>Display Type>Output Mode']] },
+    { id: 'lan', n: 'Network', label: 'LAN', g: 'ctl', what: 'Connects to a network. A web browser then shows the same menu.', use: 'Kramer’s Discovery Tool finds the unit under a name that starts with PV6M.', p: [8, 17, 18], k: 'ethernet ip web netwerk', try: [['Network Settings', 'osd System>Network Settings']] },
+    { id: 'usb', n: 'USB', label: 'USB', g: 'ctl', what: 'For new firmware from a PC, with the Kramer PC Updater.', p: [8, 19], k: 'firmware upgrade update' },
+    { id: 'rs232', n: 'RS-232', label: 'RS232', g: 'ctl', what: 'Serial control from a computer.', spec: [['Connector', '9-pin D-sub']], p: [2, 8], k: 'serial control serieel' },
+    { id: 'power', n: 'Power', label: '12VDC 30W', g: 'ctl', what: 'For the table top power supply.', spec: [['Supply', '12 V DC, 30 W, plus in the middle as printed'], ['Mains of the supply', '100 to 264 V AC, 50/60 Hz']], p: [3, 8], k: 'adapter voeding stroom' },
+    { id: 'case', n: 'Case', label: 'MegaTOOLS, SDI to DVI/HDMI Scaler', g: 'body', what: 'Metal box with rubber feet.', spec: [['Temperature', '0 to 40 °C'], ['Humidity', '0 to 95 %, no condensation']], warn: 'No parts inside that you can service.', p: [20], k: 'size housing behuizing' }
+  ],
+  tasks: OG.tasks, menus: OG.menus,
+  modelNote: 'Built from the maker’s straight photo of the top and both sides.',
+  unsure: ['The manual gives no size. The case is measured against the DVI socket in the photo: about 168 x 162 x 31 mm.', 'Only the holes in the left side can be seen in the photo. The right side is left plain, and the underside is not pictured.', 'How far the buttons stand out is estimated.'],
+  gaps: ['The manual names an input light that flashes while you reset or update, but no picture shows where it is.', 'The values in the menu are those in the pictures of the manual, not the factory settings. The text gives 2.2 as the factory setting for both gammas.', 'For DVI Range the picture shows Auto, while the text lists Default, Limited and Full.', 'For the button lock the manual gives two ways to unlock: Up and Down (page 7), and Menu, Up and Down (page 17).', 'The manual says a power cord comes with it, and also that it uses a 12 V supply.'],
+  build: VP791
+});

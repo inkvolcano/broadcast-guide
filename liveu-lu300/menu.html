@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LU300 practice page</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@500;700&family=Barlow:wght@400;500;600&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}#w{padding:14px}button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #2f7de1;outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.b{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--btn);color:var(--ink);font-weight:500}.b[aria-pressed=true],.b.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#say{margin:12px 0 0;min-height:70px}#say b{display:block}#say a{color:var(--ac);display:inline-block;padding:4px 12px 4px 0}
+#dsp{background:#101113;border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;max-width:640px;margin:0 0 12px}#dsp canvas{width:100%;display:block;border:1px solid #333}.ks{display:grid;grid-template-columns:repeat(3,56px);gap:8px;justify-items:center;color:#eee}.ks button{width:56px;height:56px;border-radius:50%;border:2px solid #555;background:#2b2d31;color:#fff;font-size:19px}.ks .jp{background:#17181a;border-color:#888;font-size:13px;font-weight:600}.ks .pw{grid-column:1/3}.ks small{font-size:12px;color:#c4c8cb}.ks span{display:contents}
+#ls{margin:0 0 12px}#ls h3{font-size:16px;margin:0 0 8px}
+@media(max-width:600px){#w{padding:8px}#dsp{grid-template-columns:1fr;justify-items:center}}</style></head><body><div id="w">
+<div id="un"><div id="dsp"><canvas id="cv" width="960" height="720" role="img" aria-label="Display of the LU300"></canvas><div class="ks">
+<button class="pw" data-a="play" aria-label="Power and play">▶</button><button data-a="back" aria-label="Back">↩</button><button data-a="jl" aria-label="Turn the JOG left">⟲</button><button class="jp" data-a="jp" aria-label="Press the JOG">JOG</button><button data-a="jr" aria-label="Turn the JOG right">⟳</button></div></div>
+<div id="ls"></div><div class="row" role="group" aria-label="Things outside the display"><button class="b" data-a="cam">Connect or unplug a camera</button></div></div>
+<div id="say" aria-live="polite"></div>
+</div><script src="pages.js"></script><script src="screen.js"></script><script src="sim.js"></script></body></html>

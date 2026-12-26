@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>OIP-D50C web page, working copy</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"><style>body{margin:0;font:15px/1.45 Barlow,sans-serif;background:transparent;color:#15181a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{color:#eef2f2}}:root[data-theme=dark] body{color:#eef2f2}#w{padding:2px}#w .wt{display:none}</style></head><body><div id="w"></div>
+<script src="../webui-shared/webui.js"></script><script src="menus.js"></script><script>
+/* the box has no other menu, so the web page always stays open */
+const M = WEBUI.mount({ host: document.getElementById('w'), main: '', specs: LUMWEB }); M.tab('web');
+/* follow the light or dark mode of the guide */
+if (parent != window) try { const r = parent.document.documentElement, d = document.documentElement, f = () => { const t = r.dataset.theme; t ? d.dataset.theme = t : delete d.dataset.theme; }; f(); new MutationObserver(f).observe(r, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) {}
+addEventListener('message', e => { if (e.source == parent && e.data && e.data.guide) M.tab('web'); });
+</script></body></html>

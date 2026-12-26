@@ -185,7 +185,7 @@ var CONTENT = {
     "The manual does not explain the Clear key of the Solo section or the ledge for a tablet.",
     { m: FIX, t: 'The manual does not explain the RTA key next to the screen.' },
     'The manual gives 85 W for the power use of all models. The label on the rear of the 32SX and 32SC in the photos says 75 W and 65 W.',
-    "The manual also covers the older blue StudioLive 32, 24 and 16. Their panels are not in this guide.",
+    "The manual also covers the older blue StudioLive 32, 24 and 16. They have their own guide on this site.",
     'The pages for DAW control are in separate manuals, so they are not in the copy of the touchscreen.',
   ],
   menus: { title: 'Touchscreen', frame: 'menu.html', p: 105, intro: "A working copy of the pages in the manual. Tap a key or a value, or change it with the encoder. The names and values are examples from the manual.", tabs: MENU_TABS },

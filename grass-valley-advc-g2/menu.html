@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Switches of the ADVC G2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17191b;color:#eef1f0;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+main{max-width:900px;margin:0 auto;display:grid;gap:14px}
+#p{background:#25282a;border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-start;justify-content:center}
+h2{font:600 15px/1.2 Barlow,Arial;margin:0 0 8px;text-align:center}
+.d{text-align:center}.d div{display:flex;align-items:center;gap:8px}
+button{font:600 18px/1 Barlow,Arial;color:#fff;background:#3a4043;border:1px solid #7f898d;border-radius:5px;min-width:36px;height:40px;cursor:pointer}
+.n{width:58px;height:58px;border-radius:50%;background:#e6e8e5;color:#141617;font:700 28px/58px Barlow Semi Condensed,Arial}
+#w{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}#w button{min-width:34px;width:100%;height:66px;padding:0;font-size:13px;display:grid;place-content:center;gap:6px}#w b{font-size:16px}#w [aria-pressed=true]{background:#9bd13c;color:#10140a;border-color:#c8f07a}
+#w .h{outline:3px solid #ffd34d;outline-offset:1px}
+label{display:block}select{font:inherit;width:100%;max-width:420px;padding:8px;background:#0f1112;color:#fff;border:1px solid #7f898d;border-radius:5px;margin-top:4px}
+#o{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+#o>div{border-top:2px solid #9bd13c;padding-top:8px}dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}dt{color:#b9c2c4}dd{margin:0}
+.big{font:700 32px/1.1 Barlow Semi Condensed,Arial;margin:0}i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#4a5053;margin-right:7px}i.on{background:#9bd13c}i.bl{background:#9bd13c;animation:b 1s steps(2) infinite}@keyframes b{50%{background:#4a5053}}
+@media(prefers-reduced-motion:reduce){i.bl{animation:none;background:none;border:3px solid #9bd13c}}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}small{color:#b9c2c4;font-size:14px}
+@media(max-width:560px){#w{grid-template-columns:repeat(6,1fr)}#p{padding:12px}}
+</style></head><body><main>
+<div id="p"><div class="d"><h2>OPERATION MODE</h2><div><button data-m="-1" aria-label="Mode switch back">−</button><span class="n" id="m"></span><button data-m="1" aria-label="Mode switch forward">+</button></div></div>
+<div><h2>DIP SW</h2><div id="w"></div></div></div>
+<label>Signal on the chosen input <select id="s"></select></label>
+<label><input type="checkbox" id="r" checked> A sync signal that fits is connected to Ref IN</label>
+<div id="o" aria-live="polite"></div>
+<small id="z"></small></main>
+<script src="switches.js"></script><script>
+const $=q=>document.querySelector(q);let m=0,w=Array(12).fill(0),sel=5,ref=1,hi=[];
+$('#w').innerHTML=w.map((_,i)=>`<button data-w="${i}"></button>`).join('');
+const led=(n,q)=>`<div><i class="${['','bl','on'][q]}"></i>${n}: ${['off','blinks','on'][q]}</div>`;
+function draw(){const L=G2.list(w),q=L[sel-1],o=G2.out(q,m),dn=m>0&&m<6,sd=o&&/^(480i|576i)/.test(o.a||''),comp=!sd||w[3];
+$('#m').textContent=m;document.querySelectorAll('[data-w]').forEach((b,i)=>{b.innerHTML=`<b>${i+1}</b>${w[i]?'ON':'OFF'}`;b.setAttribute('aria-pressed',!!w[i]);b.setAttribute('aria-label',`Switch ${i+1}, ${G2.N[i]}, ${w[i]?'on':'off'}`);b.className=hi.includes(i)?'h':''});
+$('#s').innerHTML=['No signal',...L.map(x=>x[0])].map((t,i)=>`<option value="${i}"${i==sel?' selected':''}>${t}</option>`).join('');
+const none=q&&dn&&!q[3],sync=w[0]?(w[1]?'Internal':'SDI input'):'Ref IN';
+$('#o').innerHTML=`<div><small>SDI OUT 1 and 2</small><p class="big">${!q?'No signal':o.s||'Not listed'}</p><small>ANALOG VIDEO OUT</small><p class="big">${!q?'No signal':o.a||(none?'Not listed':'No output')}</p>${q&&o.a?`<div>${comp?'As component: Y, Pb and Pr':'As composite on Y/CVBS, and as S-Video on S-Y and S-C'}</div>`:''}</div>
+<div><small>How it is set</small><dl><dt>Input</dt><dd>${w[1]?'HDMI':'SDI'}</dd><dt>Mode</dt><dd>${G2.M[m]}</dd>${o&&o.std?`<dt>Standard</dt><dd>${o.std}</dd>`:''}<dt>Sync</dt><dd>${sync}</dd>${!w[0]&&o&&o.ref?`<dt>Fits on Ref IN</dt><dd>${o.ref}</dd>`:''}<dt>Analog sound</dt><dd>Channels ${G2.ch(w)}, ${w[8]?'+4':'0'} dBu</dd><dt>3G-SDI type</dt><dd>${w[2]?'Level B':'Level A'}</dd>${sd?`<dt>SD black level</dt><dd>${w[4]?'7.5':'0'} IRE</dd>${comp?`<dt>SD component level</dt><dd>${w[5]?'Betacam':'SMPTE/EBU N10'}</dd>`:''}`:''}</dl></div>
+<div><small>Lights on the front</small>${led('Power',2)}${led('Down Conv.',dn?2:0)}${led('SDI IN',w[1]?0:q?2:1)}${led('HDMI IN',w[1]?q?2:1:0)}${led('Locked',!w[0]&&ref&&q&&!none?2:0)}</div>`;
+$('#z').textContent=(none?'The manual lists no down conversion for an SD signal. ':'')+(q&&!dn&&!q[1]?'Analog cannot carry this signal. Use down conversion for an analog picture. ':'')+`Meanings of the switches: pages 6 and 7. Outputs: page ${w[1]?15:16}. We start with every DIP switch off; the manual does not give the factory settings.`;
+parent.postMessage({sim:{h:document.documentElement.scrollHeight,state:{}}},'*')}
+const inp=()=>{sel=5};
+function go(t){const [k,x,y]=(t+'').split(':');hi=[];if(k=='m')m=+x;if(k=='s')sel=+x;if(k=='d'){hi=x.split(',').map(n=>n-1);if(y){const a=w[1];hi.forEach((n,i)=>w[n]=+y[i]);if(a!=w[1])inp()}}draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;hi=[];if(D.m)m=(m+ +D.m+10)%10;if(D.w){w[+D.w]^=1;if(D.w==1)inp()}draw()});
+$('#s').onchange=e=>{sel=+e.target.value;draw()};$('#r').onchange=e=>{ref=e.target.checked;draw()};
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data&&e.data.guide,t=g&&(g.go??g.act);if(t)go(t)});
+addEventListener('resize',draw);draw();document.fonts?.ready.then(draw);
+</script></body></html>

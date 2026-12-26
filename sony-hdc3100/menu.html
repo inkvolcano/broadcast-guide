@@ -11,8 +11,13 @@ canvas{width:100%;aspect-ratio:960/636;display:block;background:#000;border-radi
 button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0f1112;border:1px solid #6b7376;border-radius:4px;min-height:44px;min-width:44px;padding:0 11px;cursor:pointer;touch-action:manipulation}
 button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
 .knob button{min-width:64px}.knob .push{background:#eef2f1;color:#0f1717}
+#list{background:#f4f6f5;color:#17191a;border-radius:4px;padding:14px 16px}#list h2{font:600 22px "Barlow Semi Condensed",Barlow,sans-serif;margin:2px 0 4px}#list p{margin:0 0 8px}#list .np{display:inline-block;background:#17191a;color:#fff;font-weight:600;font-size:14px;padding:2px 8px;border-radius:3px}
+#list .st{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#list .st span,#list .v span{display:inline-block;padding:3px 8px;border-radius:3px;border:1px solid transparent}#list .st span{border-color:#8b9492;cursor:pointer;padding:8px 12px}
+#list .r{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:4px 12px;border-top:1px solid #c6cccb;padding:7px 6px;cursor:pointer;align-items:center;min-height:44px}#list .r.w{grid-template-columns:1fr}#list .r>b{font-weight:600;overflow-wrap:anywhere}#list .sub>b{padding-left:20px}#list .v{display:flex;flex-wrap:wrap;gap:4px;overflow-wrap:anywhere}#list .h{cursor:default}
+#list .r.on{background:#dff1f0}#list span.on{background:#0f6f6c;color:#fff}#list span.ed{background:#a83216;color:#fff}#list .v .e{color:#5d6664}#list .v .e.on{color:#fff}[hidden]{display:none!important}
 </style></head><body><div id="wrap">
 <canvas id="c" width="960" height="636" tabindex="0" aria-label="Viewfinder screen"></canvas>
+<section id="list" hidden></section>
 <p id="src"></p>
 <div id="tip" aria-live="polite"></div>
 <div class="row">
@@ -27,7 +32,7 @@ button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}
 {
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),F='"B612 Mono",Menlo,Consolas,monospace';
 const ALL=Object.values(MENU).flat(),pageOf=no=>ALL.find(p=>p.no==no);
-/* Every screen follows a drawing in the manual: viewfinder p. 20, status p. 21, menus p. 21 to 24. What the manual does not draw is told in words below the screen. */
+/* Every screen follows a drawing in the manual: viewfinder p. 20, status p. 21, menus p. 21 to 24. Menu pages that the manual does not draw are a plain text list. */
 /* every item keeps its values here, so changes survive moving between pages. Repeated pages share nothing on purpose. */
 for(const p of ALL)for(const i of p.items)i.v=i.f.map(f=>f.k=='num'||f.k=='opt'?f.d:0);
 const get=(no,n,k=0)=>{const i=pageOf(no).items.find(x=>x.n==n),f=i.f[k];return f.k=='opt'?f.o[i.v[k]]:i.v[k]};
@@ -41,6 +46,23 @@ const SH=['1/100','1/125','1/250','1/500','1/1000','1/2000','ECS'];let sh=-1,shO
 const lines=()=>s.kind=='top'?TOP:s.kind=='custom'?['EDIT PAGE',...Array.from({length:19},(_,i)=>`USER ${i+1} EDIT`)]:s.kind=='contents'?list(s.menu):s.pg.items;
 const val=(i,k)=>{const f=i.f[k];return f.k=='run'?'[ENTER]':f.k=='show'?'':f.k=='num'?numText(f,i.v[k]):f.o[i.v[k]]??''};
 
+/* ---------- plain text list, for menu pages that the manual describes in a table but does not draw ----------
+   rows: {n name, sub, on, v:[{t text, on, ed, e muted}], go(k)}. stops: [text, on, ed, go] */
+const plain=({title,text,stops=[],rows})=>{const b=$('list'),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},cls=o=>o.on?o.ed?'on ed':'on':'';b.textContent='';b.append(el('p','Not pictured in the manual','np'));if(title)b.append(el('h2',title));b.append(el('p',text));
+ if(stops.length){const d=el('div','','st');for(const[t,on,ed,go]of stops){const e=el('span',t,cls({on,ed}));e.onclick=go;d.append(e)}b.append(d)}
+ for(const r of rows){const d=el('div','','r'+(r.sub?' sub':'')+(r.on?' on':'')+(r.v.length?'':' w')+(r.go?'':' h'));d.append(el('b',r.n));if(r.v.length){const v=el('div','','v');r.v.forEach((o,k)=>{const e=el('span',o.t,(o.e?'e ':'')+cls(o));if(r.go)e.onclick=x=>{x.stopPropagation();r.go(k)};v.append(e)});d.append(v)}if(r.go)d.onclick=()=>r.go(0);b.append(d)}
+ b.hidden=false};
+/* pages the manual draws: p = manual page, r = lines as [height, letter width, [place, text, item, value]...], measured in the drawing (parts of the frame) */
+const LAY={"04":{"p":23,"r":[[0.168,0.0364,[[0.043,"VF"],[0.152,"DETAIL"],[0.407,":"],[0.516,"ON",0,0],[0.771,"25%",0,1]]],[0.247,0.0364,[[0.079,"CRISP"],[0.407,":"],[0.552,"0",1,0]]],[0.326,0.0364,[[0.079,"FREQUENCY"],[0.407,":"],[0.516,"9M",2,0]]],[0.406,0.0364,[[0.079,"FLICKER"],[0.407,":"],[0.516,"OFF",3,0]]],[0.485,0.0364,[[0.079,"AREA"],[0.407,":"],[0.516,"70%",4,0]]],[0.565,0.0364,[[0.079,"ZOOM"],[0.261,"LINK"],[0.407,":"],[0.516,"ON",5,0],[0.698,"100%",5,1]]],[0.644,0.0364,[[0.043,"COLOR"],[0.261,"DETAIL"],[0.516,":"],[0.625,"ON",6,0],[0.771,"BLUE",6,1]]],[0.723,0.0364,[[0.079,"PEAK"],[0.261,"COLOR"],[0.516,":"],[0.625,"ON",7,0]]],[0.803,0.0364,[[0.079,"CHROMA"],[0.334,"LEVEL"],[0.516,":"],[0.589,"100%",8,0]]]]},"07":{"p":17,"r":[[0.168,0.0364,[[0.043,"INDICATOR"],[0.443,":"],[0.516,"OFF",0,0]]],[0.247,0.0364,[[0.08,"MODE"],[0.443,":"],[0.516,"BOX",1,0],[0.735,"BOTTOM",1,1]]],[0.326,0.0364,[[0.08,"LEVEL"],[0.443,":"],[0.516,"3",2,0],[0.735,"QUICK",2,1]]],[0.406,0.0364,[[0.08,"GAIN"],[0.443,":"],[0.516,"50",3,0]]],[0.485,0.0364,[[0.08,"OFFSET"],[0.443,":"],[0.516,"50",4,0]]],[0.565,0.0364,[[0.043,"AREA"],[0.225,"MARKER"],[0.443,":"],[0.553,"ON",5,0]]],[0.644,0.0364,[[0.08,"SIZE"],[0.443,":"],[0.516,"MIDDLE",6,0]]],[0.724,0.0364,[[0.08,"POSITION"],[0.443,":"],[0.516,"CENTER",7,0]]],[0.803,0.0364,[[0.08,"POSITION"],[0.407,"H"],[0.443,":"],[0.516,"50",8,0]]],[0.883,0.0364,[[0.08,"POSITION"],[0.407,"V"],[0.443,":"],[0.516,"50",9,0]]]]},"05":{"p":18,"r":[[0.127,0.0331,[[0.041,"FOCUS"],[0.24,"POSITION"],[0.537,"METER"],[0.703,":"],[0.769,"ON",0,0]]],[0.201,0.0331,[[0.074,"NEAR"],[0.24,"LIMIT"],[0.504,":"],[0.57,"100",1,0],[0.703,"(0~999)"]]],[0.275,0.0331,[[0.074,"FAR"],[0.207,"LIMIT"],[0.504,":"],[0.57,"923",2,0],[0.703,"(0~999)"]]],[0.348,0.0331,[[0.074,"DIRECTION"],[0.504,":"],[0.57,"HOLIZONTAL",3,0]]],[0.422,0.0331,[[0.074,"SIZE"],[0.504,":"],[0.57,"NORMAL",4,0]]],[0.496,0.0331,[[0.074,"RULED"],[0.273,"LINE"],[0.504,":"],[0.603,"ON",5,0]]],[0.569,0.0331,[[0.074,"INDEX"],[0.273,"COLOR"],[0.504,":"],[0.57,"WHITE",6,0]]],[0.643,0.0331,[[0.074,"INDEX"],[0.273,"WIDTH"],[0.504,":"],[0.57,"1",7,0]]],[0.716,0.0331,[[0.074,"MARKER"],[0.306,"WIDTH"],[0.504,":"],[0.57,"1",8,0]]],[0.837,0.0278,[[0.041,"CURRENT"],[0.263,"FOCUS"],[0.43,"DIST"],[0.569,":"],[0.596,"_5.7M",9,0],[0.763,"18.7ft"]]],[0.903,0.0277,[[0.597,"236"],[0.708,"(0~999)"]]]]},"P01":{"p":24,"r":[[0.168,0.0364,[[0.079,"FLARE"],[0.37,":"],[0.479,"ON",0,0]]],[0.247,0.0364,[[0.079,"GAMMA"],[0.37,":"],[0.48,"ON",1,0]]],[0.326,0.0364,[[0.079,"BLK"],[0.225,"GAM"],[0.37,":"],[0.443,"OFF",2,0]]],[0.406,0.0364,[[0.079,"KNEE"],[0.37,":"],[0.48,"ON",3,0]]],[0.485,0.0364,[[0.079,"WHT"],[0.225,"CLIP"],[0.37,":"],[0.48,"ON",4,0]]],[0.565,0.0364,[[0.079,"DETAIL"],[0.37,":"],[0.48,"ON",5,0]]],[0.644,0.0364,[[0.079,"LVL"],[0.225,"DEP"],[0.37,":"],[0.48,"ON",6,0]]],[0.723,0.0364,[[0.079,"SKIN"],[0.261,"DTL"],[0.37,":"],[0.443,"OFF",7,0]]],[0.803,0.0364,[[0.079,"MATRIX"],[0.37,":"],[0.443,"OFF",8,0]]]]}};
+/* the manual draws the top menu, the contents list of OPERATION and these pages */
+const drawn=()=>s.d!='menu'||s.kind=='top'||s.kind=='custom'||(s.kind=='contents'?s.menu=='OPERATION':!!LAY[s.pg.no]);
+const word=(i,k)=>i.f[k].k=='run'?'Push to run':i.f[k].k=='show'?'(empty)':val(i,k)||'(no value)';
+const pick=(i,k)=>{if(s.ed!=null){const same=s.cur==i&&s.fld==k;push();if(same)return}s.cur=i;s.fld=k;push()};
+function asText(){const all=!drawn(),L=lines(),un=s.d=='menu'&&s.kind=='page'&&!all?L.map((_,i)=>i).filter(i=>!(LAY[s.pg.no].r.some(r=>r[2].some(g=>g[2]===i)))):[];cv.hidden=all;$('list').hidden=true;if(!all&&!un.length)return;
+ if(s.kind=='contents')return plain({title:s.menu+' menu',text:'The manual draws this kind of list only for the OPERATION menu. This is a plain list of the pages in this menu.',stops:s.top?[['TOP',s.cur==-2,0,()=>{s.cur=-2;push()}]]:[],rows:L.map((p,i)=>({n:label(s.menu,p)+' '+p.t,v:[],on:s.cur==i,go:()=>{s.cur=i;push()}}))});
+ const rows=(all?L.map((_,i)=>i):un).map(q=>{const i=L[q];return{n:i.n,v:i.f.map((f,k)=>({t:(i.ch?.length>1?i.ch[k]+' ':'')+word(i,k),on:s.cur==q&&s.fld==k,ed:s.ed!=null,e:f.k=='run'||f.k=='show'})),on:s.cur==q,go:k=>pick(q,k)}});
+ plain(all?{title:label(s.menu,s.pg)+' '+s.pg.t,text:`This is a plain list of the table on manual page ${s.pg.p}, not a copy of the screen.`,stops:[['Page '+label(s.menu,s.pg),s.cur==-1,s.ed=='page',()=>{if(s.ed!=null)return push();s.cur=-1;push()}],...(s.top?[['TOP',s.cur==-2,0,()=>{s.ed=null;s.cur=-2;push()}]]:[])],rows}:{text:`The table on page ${s.pg.p} also lists this for the page above. The drawing does not show it.`,rows})}
+
 /* ---------- drawing, on the 423 x 280 grid of the manual's figures ---------- */
 const K='#17191a',px=v=>v/423*960,py=v=>v/280*636;
 const tx=(t,x,y,o={})=>{g.font=`${o.b?700:400} ${o.z||42}px ${F}`;g.textAlign=o.a||'left';g.textBaseline='middle';g.fillStyle=o.c||K;g.fillText(t,px(x),py(y),o.w&&px(o.w))};
@@ -52,22 +74,26 @@ function view(){const v=n=>get('01',n)!='OFF',t=(n,x,y,w,a)=>v(n)&&tx(w,x/362*42
  if(s.msg)tx(s.msg,211,140,{a:'center',z:46})}
 function status(){tx('1080-59.94i',17,18);tx('ASSIGNABLE',15,40);tx(':OFF',222,40);[['!ND',':2'],['!FAN',':MAX'],['!EXT',':ON'],['!FORMAT',':1080-59.94i']].forEach(([a,b],i)=>{tx(a,18,85+i*22.4);tx(b,157,85+i*22.4)});
  tx('OPT LV CAM:',16,241,{w:166});tx('CCU:',182,263,{a:'right'});for(const y of[241,263]){for(let i=0;i<8;i++){const x=px(190+i*23.6),h=py(8);if(i<2){g.strokeStyle=K;g.lineWidth=3;g.strokeRect(x,py(y)-h,2*h,2*h)}else{g.fillStyle=i<5?'#b4b4b4':K;g.fillRect(x,py(y)-h,2*h,2*h)}}g.fillStyle=K;g.beginPath();g.moveTo(px(394),py(y-9));g.lineTo(px(377),py(y));g.lineTo(px(394),py(y+9));g.fill()}}
-function draw(){g.fillStyle='#f3f3f1';g.fillRect(0,0,960,636);if(s.d!='menu')return s.status?status():s.d=='display'?view():0;
+/* one part of a drawn line. ON, OFF and numbers keep the right edge of the drawing, words the left edge */
+const seg=(x,y,cw,t,i,k)=>{if(i!=null){const f=s.pg.items[i].f[k],v=f.k=='show'?t:val(s.pg.items[i],k);if(/^(ON|OFF|[-0-9.%]+)$/.test(t)&&/^(ON|OFF|[-0-9.%]+)$/.test(v)&&v.length<t.length+2)x+=(t.length-v.length)*cw;t=v;if(s.cur==i&&s.fld==k)arrow((x-cw*1.15)*423,y*280)}
+ [...t].forEach((c,q)=>tx(c,(x+q*cw)*423,y*280,{w:cw*423*1.05}))};
+function draw(){if(!drawn())return;g.fillStyle='#f3f3f1';g.fillRect(0,0,960,636);if(s.d!='menu')return s.status?status():s.d=='display'?view():0;
  const L=lines(),no=s.kind=='page'?label(s.menu,s.pg):s.kind=='custom'?'E00':'00';
  if(s.kind=='top')tx('<TOP MENU>',18,16);else{if(s.kind=='page')tx(`<${s.pg.t}>`,17,17,{w:248});else tx('CONTENTS',72,18);tx(no,333,17,{a:'right'});if(s.cur==-1)arrow(276,17);if(s.top){tx('TOP',411,17,{a:'right'});if(s.cur==-2)arrow(343,17)}}
  if(s.cur>=0){if(s.cur<s.first)s.first=s.cur;if(s.cur>s.first+9)s.first=s.cur-9}else s.first=0;
+ if(s.kind=='page'){for(const[y,cw,G]of LAY[s.pg.no].r)for(const[x,t,i,k]of G)seg(x,y+.04,cw,t,i,k);return}
  L.slice(s.first,s.first+10).forEach((it,j)=>{const i=s.first+j,y=YL(j);
   if(s.kind=='top'){if(s.cur==i)arrow(15,y);tx(i>2?'·'+it:it,34,y);return}
   if(s.kind!='page'){if(s.cur==i)arrow(13,y);tx(`${String(i+1).padStart(2,'0')}.`+(s.kind=='contents'?`<${it.t}>`:it),33,y,{w:384});return}
-  const n=it.f.length,sub=s.pg.no=='04'&&!['VF DETAIL','COLOR DETAIL'].includes(it.n)?15:0;tx(it.n,17+sub,y,{w:172-sub});tx(':',192,y);const wd=n>3?52:n>2?70:n>1?112:210;it.f.forEach((f,q)=>{const x=(n>2?210:216)+q*wd,me=s.cur==i&&s.fld==q;if(me)arrow(x-17,y);tx(val(it,q),x,y,{w:wd-(n>1?20:4)})})});
+});
  if(L.length>10){const up=s.first>0,x=24;g.fillStyle=K;for(const q of[0,17]){const a=px(x+q),b=py(40),d=up?-1:1;g.fillRect(a-3,b-13,6,26);g.beginPath();g.moveTo(a-10,b+d*2);g.lineTo(a,b+d*17);g.lineTo(a+10,b+d*2);g.fill()}}}
 function tip(){let h,t;const e=$('tip');
  if(s.d!='menu'){h=s.d=='display'?'DISPLAY: status text on':'DISPLAY: OFF';t=s.status?'Lines with "!" differ from what the "!" IND page calls normal. OPT LV shows the light level on the fibre. The values are Sony’s example.':s.d=='display'?'The VF DISPLAY page decides which texts appear here. Filter, white balance and gain follow the switches below. The other values are Sony’s example.':'No status texts on the picture.'}
  else if(s.kind=='page'){if(s.cur==-2){h='TOP';t='Push to go to the list of all menus.'}else if(s.cur==-1){h=s.pg.t;t=s.ed=='page'?'Turn to flip through the pages, then push.':'Push, then turn to go to another page. '+s.pg.what}
   else{const i=s.pg.items[s.cur],f=i.f[s.fld];h=i.n+(i.ch?' '+i.ch[s.fld]:'');t=(i.note||(f.k=='run'?'Push the knob to run this.':'The manual lists the choices but does not explain this item.'))+' '+(f.k=='show'?'You read or enter this on the camera. It is empty here because it depends on your camera.':f.k=='run'?'':'Choices: '+(f.k=='num'?`${f.z?f.z+', '+(f.a+1):f.a} to ${f.b}${f.u}, factory ${numText(f,f.d)}`:f.o.join(', ')+(f.d>=0?`, factory ${f.o[f.d]}`:', the manual marks no factory value'))+'.')}}
  else{h=s.kind=='top'?'TOP menu':s.kind=='custom'?'USER MENU CUSTOMIZE':s.menu+' contents';t=s.kind=='custom'?'Here you build your own USER menu. This copy only shows the list; "How to" explains the steps.':'Turn to a line and push to open it.'}
- $('src').textContent=s.d=='menu'?'Layout: manual pages 21 to 24. Items and factory values: pages 32 to 49.':s.status?'Layout and values: manual page 21.':s.d=='display'?'Layout: manual page 20.':'';if(s.note){h='The camera';t=s.note}e.textContent='';const b=document.createElement('b');b.textContent=h;e.append(b,t)}
-function show(keep){if(!keep&&!s.new)s.note=s.msg='';s.new=0;draw();tip();document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));for(const b of $('set').querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',st[b.dataset.s]==b.dataset.i);
+ $('src').textContent=s.d=='menu'?(!drawn()?'':s.kind!='page'?'Screen as drawn on manual page 22.':`Screen as drawn on manual page ${LAY[s.pg.no].p}${LAY[s.pg.no].n?`, where its page number is ${LAY[s.pg.no].n}. The menu list calls it page ${s.pg.no}`:''}. `)+(drawn()&&s.kind!='page'?'':'Items and factory values: manual page '+s.pg.p+'.'):s.status?'Layout and values: manual page 21.':s.d=='display'?'Layout: manual page 20.':'';if(s.note){h='The camera';t=s.note}e.textContent='';const b=document.createElement('b');b.textContent=h;e.append(b,t)}
+function show(keep){asText();if(!keep&&!s.new)s.note=s.msg='';s.new=0;draw();tip();document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==s.d));for(const b of $('set').querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',st[b.dataset.s]==b.dataset.i);
  const w=$('wrap').offsetHeight;if(parent!=self)parent.postMessage({sim:{h:w,state:{d:s.d}}},'*')}
 
 /* ---------- operation ---------- */
@@ -99,11 +125,12 @@ $('set').innerHTML=Object.entries(sw).map(([n,o])=>`<div class="sw"><span>${n}</
 $('set').onclick=e=>{const d=e.target.dataset;if(d.a)run(d.a);else if(d.s){st[d.s]=+d.i;if(d.s=='SHUTTER')shOn=0;if(s.d=='menu'||s.status)setD('display');show()}};
 cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*960,y=(e.clientY-r.top)/r.height*636;if(s.d!='menu')return;if(s.ed!=null)return push();
  if(y<72){if(s.kind=='top')return;if(x>775&&s.top)s.cur=-2;else if(x>610)s.cur=-1;else return;return push()}
- const i=s.first+Math.round((y/636*280-61)/22.4);if(i<s.first||i>=Math.min(lines().length,s.first+10))return;s.cur=i;s.fld=0;if(s.kind=='page'){const n=s.pg.items[i].f.length;s.fld=Math.max(0,Math.min(n-1,Math.floor((x-440)/px(n>3?52:n>2?70:n>1?112:210))))}push()};
+ if(s.kind=='page'){const R=LAY[s.pg.no].r.map(r=>[Math.abs(r[0]+.04-y/636),r[2].filter(g=>g[2]!=null)]).filter(r=>r[1].length).sort((a,b)=>a[0]-b[0])[0];if(R[0]>.06)return;const h=R[1].filter(g=>x/960>g[0]-.05).pop()||R[1][0];s.cur=h[2];s.fld=h[3];return push()}
+ const i=s.first+Math.round((y/636*280-61)/22.4);if(i<s.first||i>=Math.min(lines().length,s.first+10))return;s.cur=i;s.fld=0;push()};
 document.onkeydown=e=>{if(e.target.tagName=='BUTTON'&&e.key=='Enter')return;const k={ArrowUp:()=>turn(-1),ArrowLeft:()=>turn(-1),ArrowDown:()=>turn(1),ArrowRight:()=>turn(1),Enter:push,Escape:cancel}[e.key];if(k){e.preventDefault();k()}};
 addEventListener('message',e=>{if(e.source!=parent)return;const m=e.data?.guide;if(!m)return;if(m.act)return run(m.act);if(m.go){if(m.go.startsWith('act:')){const a=m.go.slice(4);if(/^(status|awb|abb|sel)$/.test(a))run('off');return run(a)}const[no,i]=m.go.split('|'),p=pageOf(no);if(p){setD('menu');s.top=true;open(p.menu,p,+i||0);show()}}});
 setInterval(()=>{if(s.d=='menu'&&s.ed!=null){s.flash=!s.flash;draw()}},450);
 document.fonts?.ready.then(()=>show(1));addEventListener('resize',()=>show(1));show();
-window.__sim={s,st,turn,push,cancel,run,get};
+window.__sim={ALL,drawn,LAY,s,st,turn,push,cancel,run,get};
 }
 </script></body></html>

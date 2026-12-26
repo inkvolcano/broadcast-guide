@@ -23,8 +23,12 @@ fieldset{border:1px solid #4d5558;border-radius:4px;margin:0;padding:8px 12px 12
 #rem i{height:1px;background:#6a7174}
 #rem .a{background:#a5acad;border-radius:8px}
 @media(max-width:700px){#wrap{grid-template-columns:minmax(0,1fr)}#rem{margin:auto}}
+#list{background:#f4f6f5;color:#17191a;border-radius:4px;padding:14px 16px}#list h2{font:600 22px "Barlow Semi Condensed",Barlow,sans-serif;margin:2px 0 4px}#list p{margin:0 0 8px}#list .np{display:inline-block;background:#17191a;color:#fff;font-weight:600;font-size:14px;padding:2px 8px;border-radius:3px}
+#list .st{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#list .st span,#list .v span{display:inline-block;padding:3px 8px;border-radius:3px;border:1px solid transparent}#list .st span{border-color:#8b9492;cursor:pointer;padding:8px 12px}
+#list .r{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:4px 12px;border-top:1px solid #c6cccb;padding:7px 6px;cursor:pointer;align-items:center;min-height:44px}#list .r.w{grid-template-columns:1fr}#list .r>b{font-weight:600;overflow-wrap:anywhere}#list .sub>b{padding-left:20px}#list .v{display:flex;flex-wrap:wrap;gap:4px;overflow-wrap:anywhere}#list .h{cursor:default}
+#list .r.on{background:#dff1f0}#list span.on{background:#0f6f6c;color:#fff}#list span.ed{background:#a83216;color:#fff}#list .v .e{color:#5d6664}#list .v .e.on{color:#fff}[hidden]{display:none!important}
 </style></head><body><div id="wrap">
-<div id="left"><div id="mon" role="application" aria-label="Monitor with the camera picture and menu"><svg id="pic" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="osd"></div></div><div id="msg" role="status"></div>
+<div id="left"><div id="mon" role="application" aria-label="Monitor with the camera picture and menu"><svg id="pic" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="osd"></div></div><div id="list" hidden></div><div id="msg" role="status"></div>
 <div id="now"><span id="pos"></span><button class="p" id="tally" aria-pressed="false">Tally signal</button></div>
 <div id="tip" aria-live="polite"></div>
 <fieldset><legend>Switches on the back of the camera</legend>
@@ -95,15 +99,24 @@ const stopPlay=()=>{if(tr.s=='play'||tr.s=='ready'){tr={...tr,s:'idle'};goal=nul
 const seen=p=>MENU[p].i.map((i,x)=>[i,x]).filter(([i])=>!i.f||i.f(v)),sel=()=>{if(pg==null)return null;const r=seen(pg).filter(([i])=>i.n&&!i.ro);return r[cur]?.[0]};
 const C=36,put1=(r,c,s,cls='',a='')=>`<${a?'button':'span'} ${a} class="${cls}" style="left:${(100-C*1.82)/2+c*1.82}cqw;top:${1.2+r*3.2}cqw">${s}</${a?'button':'span'}>`;
 const bar=(...a)=>a.map(([c,k,t])=>put1(16,c,`<span class="k">${k}</span>${t}`)).join('');
-const osd=()=>{let h='';if(on&&!busy&&open){
+/* ---------- plain text list, for menu pages that the manual describes in a table but does not draw ----------
+   rows: {n name, sub, on, v:[{t text, on, ed, e muted}], go(k)}. stops: [text, on, ed, go] */
+const plain=({title,text,stops=[],rows})=>{const b=$('list'),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},cls=o=>o.on?o.ed?'on ed':'on':'';b.textContent='';b.append(el('p','Not pictured in the manual','np'));if(title)b.append(el('h2',title));b.append(el('p',text));
+ if(stops.length){const d=el('div','','st');for(const[t,on,ed,go]of stops){const e=el('span',t,cls({on,ed}));e.onclick=go;d.append(e)}b.append(d)}
+ for(const r of rows){const d=el('div','','r'+(r.sub?' sub':'')+(r.on?' on':'')+(r.v.length?'':' w')+(r.go?'':' h'));d.append(el('b',r.n));if(r.v.length){const v=el('div','','v');r.v.forEach((o,k)=>{const e=el('span',o.t,(o.e?'e ':'')+cls(o));if(r.go)e.onclick=x=>{x.stopPropagation();r.go(k)};v.append(e)});d.append(v)}if(r.go)d.onclick=()=>r.go(0);b.append(d)}
+ b.hidden=false};
+/* the manual draws the first six lines of the SYSTEM menu and STATUS page 1. It only names the rest */
+const SYN=6,undrawn=()=>on&&!busy&&open&&(pg=='STATUS'&&stp>1||pg=='SYSTEM'&&cur>=SYN);
+const lists=()=>{if(pg=='STATUS'){const D={'MODEL NAME':'BRC-X400',NAME:'CAM1','IP ADDRESS':'192.168.0.100','SUBNET MASK':'255.255.255.0',GATEWAY:'192.168.0.254','SYSTEM MODE':fmt,'IR SELECT':ir,'SDI LEVEL':lv,'VISCA RATE':baud},P=d=>()=>nav(d,0),q=PAGES[stp-1];return plain({title:'STATUS, page '+stp+': '+(stp>11?'NETWORK':stp>10?'DEVICE INFO':q),text:'The manual names what this page shows, but has no picture of it.',stops:[['◀ Page '+(stp-1),0,0,P(-1)],...(stp<12?[['Page '+(stp+1)+' ▶',0,0,P(1)]]:[])],rows:stp<11?seen(q).filter(([i])=>i.h||i.n&&!i.ex).map(([i])=>i.n?{n:i.n,sub:i.l,v:[{t:text(q,i)||'no value given',e:!text(q,i)}]}:{n:i.h,v:[]}):MENU.STATUS.i.filter(i=>i.st==stp).map(i=>({n:i.n,v:[{t:D[i.n]||'depends on your camera',e:!D[i.n]}]}))})}
+ const a=seen(pg).filter(([i])=>i.n&&!i.ro).slice(SYN);plain({title:'SYSTEM, the other items',text:'The manual names these items, but its picture of the menu shows only the first six.',stops:[['▲ First six items',0,0,()=>{cur=SYN-1;say('');osd()}]],rows:a.map(([i],k)=>{const x=V[K(pg,i)],o=list(i),y=text(pg,i),at=f=>{cur=SYN+k;f?.();osd()};return{n:i.n,on:cur==SYN+k,v:(o.length&&o[0]?o:[y||'set with the switch on the back']).map(t=>({t,on:t===y})),go:n=>at(()=>{if(cur!=SYN+k||o.length<2||x===o[n])return;if(i.vf&&sw!='6')return step(i,1);change(i,o[n]);if(i.n=='REBOOT'&&o[n]=='EXEC')say('Press HOME (ENTER) on the remote to restart the camera.')})}})})};
+const osd=()=>{let h='';const U=undrawn();$('mon').hidden=U;$('list').hidden=!U;if(U)lists();else if(on&&!busy&&open){
  if(pg==null){h=put1(0,1,'&lt;MENU&gt;');PAGES.forEach((p,i)=>h+=put1(1+i,1,(i==cur?'&gt;':' ')+p,'',`data-m="${i}" aria-label="${esc(p)}"`));h+=bar([3,'▲▼','SELECT'],[14,'ENTER','NEXT'],[25,'MENU','EXIT'])}
- else if(pg=='STATUS'){const last2=stp>10,p=PAGES[stp-1],T=['EXPOSURE','COLOR','DETAIL','KNEE','GAMMA/VE','ZOOM/FOCUS','PICTURE/OPT.FILTER','PAN TILT/PRESET','VIDEO OUT','SYSTEM','DEVICE INFO','NETWORK'];
+ else if(pg=='STATUS'){const p=PAGES[stp-1],T=['EXPOSURE','COLOR','DETAIL','KNEE','GAMMA/VE','ZOOM/FOCUS','PICTURE/OPT.FILTER','PAN TILT/PRESET','VIDEO OUT','SYSTEM','DEVICE INFO','NETWORK'];
   h=put1(0,1,'&lt;STATUS&gt;'+T[stp-1])+put1(0,1,('PAGE'+stp).padStart(33));let r=1;
-  if(last2){const D={'MODEL NAME':'BRC-X400',NAME:'CAM1','SYSTEM MODE':fmt,'IR SELECT':ir,'SDI LEVEL':lv,'VISCA RATE':baud,'IP ADDRESS':'192.168.0.100','SUBNET MASK':'255.255.255.0',GATEWAY:'192.168.0.254'};MENU.STATUS.i.forEach((i,x)=>{if(i.st==stp){h+=put1(r,3,i.n,'',`data-i="${x}" aria-label="${i.n}"`)+put1(r,3,(D[i.n]||'').padStart(31));r++}})}
-  else for(const[i,x]of seen(MENU[p]===undefined?'EXPOSURE':p)){if(i.gap||i.ex){if(i.gap)r++;continue}h+=put1(r,(i.h?2:3)+(i.l||0),esc(i.h||i.n));if(i.n)h+=put1(r,3,esc(text(p,i)).padStart(31));r++}
+  for(const[i,x]of seen(MENU[p]===undefined?'EXPOSURE':p)){if(i.gap||i.ex){if(i.gap)r++;continue}h+=put1(r,(i.h?2:3)+(i.l||0),esc(i.h||i.n));if(i.n)h+=put1(r,3,esc(text(p,i)).padStart(31));r++}
   h+=bar([3,'◀▶','SELECT'],[25,'MENU','BACK'])}
  else{h=put1(0,1,'&lt;'+esc(pg)+'&gt;');let r=1,c=0;const M=MENU[pg],T={idle:'*ENTER TO REC/PLAY/DELETE*',set:'*SETTING (ENTER TO START REC)*',rec:'*RECORDING (ENTER TO STOP)*',ready:'*READY FOR PLAY (ENTER)*',play:'*PLAYING*'};
-  for(const[i,x]of seen(pg)){if(i.gap){r++;continue}if(i.h){h+=put1(r++,2,i.h);continue}if(i.ro)continue;const me=c++==cur,l=i.l||0;
+  for(const[i,x]of seen(pg)){if(i.gap){r++;continue}if(i.h){h+=put1(r++,2,i.h);continue}if(i.ro)continue;if(pg=='SYSTEM'&&c>=SYN)break;const me=c++==cur,l=i.l||0;
    h+=put1(r,1+l,(me?'&gt;':' ')+esc(i.n)+(M.trace&&i.c?':':''),'',`data-i="${x}" aria-label="${esc(i.n)}"`);if(i.c)h+=put1(r,13,i.c);else if(!i.ex){const t=esc(text(pg,i));h+=put1(r,34-Math.max(3,text(pg,i).length),t.padStart(3)||'   ','',`data-v="${x}" aria-label="${esc(i.n)}: ${t||'no value'}"`)}r++}
   if(M.trace){h+=put1(6,1,'RECORDED TRACE NO');for(let n=1;n<=16;n++)if(traces[n])h+=put1(n<9?7:8,8+(n-1)%8*3,String(n).padStart(2));h+=put1(12,1,T[tr.s])+put1(13,1,'ELAPSED TIME(SEC)')+`<span data-el="1" style="left:${(100-C*1.82)/2+27*1.82}cqw;top:${1.2+13*3.2}cqw">${(Math.floor(tr.t)+'/180').padStart(7)}</span>`}
   if(pg=='PICTURE PROFILE')h+=put1(14,2,'*ENTER TO RECALL*');

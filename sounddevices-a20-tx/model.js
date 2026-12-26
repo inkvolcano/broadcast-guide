@@ -1,0 +1,40 @@
+/* 3D model of the Astral TX. Size 85 x 64 x 18.1 mm (page 32). Measured in the drawings on pages 7 to 10. Millimetres: x to the right, y up, z to the front. */
+function ATXM(k) {
+  const s = .11, P = HDParts(k, s), Q = SDParts(k, P, s), T = k.T, { rb, cy, bx, rg, pl, put, NI, GOLD, HOLE } = P, U = P.u, root = new T.Group, INK = '#d9dcdd'; k.scene.add(root);
+  const CASE = P.dark('#141517', .6), IN = P.dark('#0b0c0d', .8), DUL = P.dark('#232527', .75), GR = k.mat('#8b9094', { roughness: .6 }), add = (id, o, q) => { k.part(id, o, q); return o; };
+  const X = p => (p - 384) * .299, Y = p => (208 - p) * .287, X2 = p => (p - 1198) * .372, Y2 = p => 42.5 - (p - 42) * .372, XT = p => (p - 250) * .1734, ZT = p => (p - 855) * .1734;
+  const arc = (x0, x1, y0, dy, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [x0 + (x1 - x0) * t, y0 + dy * 4 * t * (1 - t)]; }), CC = L => Q.ccw(L);
+  /* head and back */
+  const head = lo => CC([...arc(-30.4, 30.4, 40.6, 2), [31.2, 38], ...lo, [-31.2, 38]]), seam = [[31.9, 19.2], ...arc(31.9, -31.9, 19.2, -3.4).slice(1, -1), [-31.9, 19.2]];
+  { const g = new T.Group; put(g, pl(CC([...arc(-30.4, 30.4, 40.6, 2), [31.2, 38], [32, 18], [32, -40], [30.5, -42.5], [-30.5, -42.5], [-32, -40], [-32, 18], [-31.2, 38]]), 1.6, CASE, .8), 0, 0, -8.3);
+    put(g, pl(head([[31.9, 10], [-31.9, 10]]), 7.4, CASE, .3), 0, 0, -6.9); for (const d of [-1, 1]) put(g, bx(3.2, 52, 7.4, CASE), d * 30.3, -15.6, -3.2); put(g, rb(62.4, 3.4, 11.6, 1, CASE, .4), 0, -40.7, -7); root.add(g);
+    const h = new T.Group; put(h, pl(head(seam), 7.4, CASE, .9), 0, 0, .7); g.add(h);
+    const TR = k.mat('#a39d92', { metalness: .85, roughness: .32 }), c = new T.CatmullRomCurve3(arc(-30.6, 30.6, 39.9, 2).map(([x, y]) => new T.Vector3(U(x), U(y), 0))), tr = k.mesh(new T.TubeGeometry(c, 60, U(1.15), 10, false), TR); tr.scale.z = .7; put(g, tr, 0, 0, 8); for (const d of [-1, 1]) put(g, bx(.9, 2.2, 14, TR), d * 31, 39.4, 0);
+    for (const d of [-1, 1]) { const q = cy(d < 0 ? 5 : 5.6, 2.4, CASE, { top: d < 0 ? 4.7 : 5.2 }); q.rotation.x = -Math.PI / 2; put(g, q, XT(d < 0 ? 115 : 384), 40.4, ZT(853)); }
+    add('case', g, { zoom: 14 }); }
+  /* top: connectors, switch mounting points and lights */
+  { const top = new T.Group; root.add(top); const up = (id, o, x, z, y = 42, q) => { const g = new T.Group; o.rotation.x = -Math.PI / 2; g.add(o); if (id) add(id, g, { zoom: 7, el: .8, ...q }); return put(top, g, x, y, z); };
+    { const g = new T.Group; g.add(cy(3.8, 1, NI, { seg: 6 })); g.add(rg(3, 2.2, 6, NI)); for (let i = 0; i < 6; i++) put(g, rg(3.2, 2.9, .32, NI), 0, 0, 1.4 + i * .75); g.add(cy(2.3, 4.6, k.mat('#e9e7df', { roughness: .5 }))); put(g, rg(.75, .42, .5, GOLD), 0, 0, 4.5); up('ant', g, XT(115), ZT(850)); }
+    { const g = new T.Group; g.add(cy(4.6, 1, NI, { seg: 40 })); g.add(rg(3.5, 2.6, 4.6, NI)); for (let i = 0; i < 5; i++) put(g, rg(3.7, 3.4, .34, NI), 0, 0, 1.2 + i * .75); put(g, cy(2.6, 2.6, P.dark('#0b0c0d', .5)), 0, 0, .6); for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + i * Math.PI * 2 / 3; put(g, cy(.36, .3, GOLD), Math.cos(a) * 1, Math.sin(a) * 1, 3.1); } up('lemo', g, XT(384), ZT(856)); }
+    { const g = new T.Group; for (const p of [178, 321]) { const q = new T.Group; q.add(cy(1.9, .5, P.dark('#303336', .4))); put(q, cy(.7, .05, HOLE, { seg: 6 }), 0, 0, .5); put(g, q, XT(p), 0, 0); } up('mnt', g, 0, -ZT(843) * -1, 42.4); }
+    for (const [id, p, l] of [['ledq', 179, 'q'], ['leds', 320, 's']]) { const g = new T.Group, m = P.ink('#26292b'); g.add(P.flat(rb(4.3, 2.2, .3, 1.05, m))); up(id, g, XT(p), ZT(879), 42.6, { zoom: 5 }); k.screens.push(st => m.color.copy(P.C(st.sd && ATX.led(st.sd, l) || '#26292b'))); } }
+  /* front: screen and lights */
+  { const g = new T.Group, w = 41.6, h = 19.6; g.add(rb(w, h, .3, 3, P.dark('#050506', .3), .1)); put(g, k.screen(U(35), U(17.5), 768, (c, a, b, st) => { const S = st.sd || { ...ATX.start(), door: 0 }; ATX.draw(c, a, b, S.opt ? { ...S, v: 'home' } : ['main', 'set', 'sys', 'aud', 'priv', 'pair', 'fmtg', 'fmtok'].includes(S.v) ? S : { ...S, v: 'home' }); }), 0, 0, .42); add('lcd', g, { zoom: 8 }); put(root, g, X(383.5), Y(110), 9); }
+  for (const [id, p, l] of [['ledp', 290, 'p'], ['leda', 479, 'a']]) { const g = new T.Group, m = P.ink('#26292b'); g.add(cy(1.2, .12, HOLE)); g.add(P.flat(cy(.85, .25, m))); add(id, g, { zoom: 5 }); put(root, g, X(p), Y(126), 8.95); k.screens.push(st => m.color.copy(P.C(st.sd && ATX.led(st.sd, l) || '#26292b'))); }
+  /* behind the door */
+  { const g = new T.Group; put(g, bx(57, 48, .5, IN), 0, -15, -6.4); for (const p of [175, 215]) put(g, bx(56, .9, 4.6, IN), 0, Y2(p), -4); for (const p of [154, 195, 237]) { for (const a of [[2.9, .9], [.9, 2.9]]) put(g, P.flat(bx(...a, .08, P.ink(INK))), X2(1250), Y2(p), -6.05); put(g, rb(1, 5.4, 4.6, .3, GOLD, .1), X2(1270), Y2(p), -5.6); put(g, rb(.8, 5.4, 4.6, .3, k.mat('#c9ccce', { metalness: .85, roughness: .35 }), .1), X2(1129), Y2(p), -5.6); } add('bay', g, { zoom: 10, open: 1 }); root.add(g); }
+  { put(root, bx(61.6, 9.4, 1.2, IN), 0, 14.6, .8); [['red', 1139, 118, k.mat('#d8231c', { roughness: .45 })], ['bl', 1168, 121, GR], ['bc', 1197, 122, GR], ['br', 1227, 121, GR]].forEach(([id, a, b, m]) => { const g = new T.Group; g.add(cy(2.6, .6, P.dark('#2a2c2e', .5))); const c = cy(2.1, 1.6, m, { top: 1.8 }); g.add(c); g.scale.x = 1.2; add(id, g, { zoom: 5, open: 1 }); put(root, g, X2(a), Y2(b), 1.4); }); }
+  { const g = new T.Group; g.add(bx(13.4, .5, 1.6, P.dark('#6d7276', .4))); put(g, bx(11.6, .55, .8, HOLE), 0, 0, .1); add('sdc', g, { zoom: 5, open: 1 }); put(root, g, X2(1156), 9.7, -.9); }
+  for (const d of [-1, 1]) for (const y of [133]) { const q = rg(2.2, 1.2, 1, P.dark('#3a3d3f', .4)); put(root, q, d * 28.6, Y2(y), .5); }
+  /* battery door: hinged at the bottom, opens down */
+  const hinge = new T.Group; put(root, hinge, 0, Y(349), 6.6); const door = new T.Group; hinge.add(door); door.position.set(0, -U(Y(349)), -U(6.6));
+  { const g = new T.Group, L = CC([[-31.9, 18.9], ...arc(-31.9, 31.9, 18.9, -3.4).slice(1, -1), [31.9, 18.9], [32, -39.6], [30.4, -42.3], [-30.4, -42.3], [-32, -39.6]]); put(g, pl(L, 1.3, CASE, .7), 0, 0, 6.9); for (const d of [-1, 1]) put(g, bx(1.4, 57, 6.4, CASE), d * 31.2, -10.4, 3.8); door.add(g);
+    for (const p of [321, 365, 401]) put(g, bx(56, 1, 1.6, IN), 0, 42.5 - (p - 262) * .372 - 27, 5.6); for (const p of [1156, 1239]) put(g, Q.screw(1.6), X2(p), -20, 6.2);
+    put(g, rb(43.4, 5.7, .5, 1.4, HOLE, .1), 0, -39.3, 8.6); put(g, rb(42.6, 5.3, .7, 1.2, CASE, .2), 0, -39.5, 8.6); const l = new T.Group, h = 3.1; put(l, P.text('SOUND', h, { color: INK, align: 'left', w: 700 }), -18.2, 0, 0); put(l, P.text('DEVICES', h, { color: INK, align: 'left', w: 300 }), 2.6, 0, 0);
+    for (let i = 0; i < 3; i++) for (const d of [-1, 1]) { const u = .8, q = P.flat(new T.Mesh(new T.RingGeometry(U(u * (.7 + i)), U(u * (1.15 + i)), 28, 1, d > 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI), P.ink(INK))); put(l, q, d * u * .8 - .6, d * u * 1.3, 0); } l.rotation.z = Math.PI / 2; put(g, l, X(461), -15, 9.05);
+    add('door', g, { zoom: 12 }); const c = new T.Group; for (const d of [-1, 1]) put(c, rb(1.8, 7.4, 3.6, .8, DUL, .4), d * 32.6, Y(229), .8); add('catch', c, { zoom: 9, az: 1 }); door.add(c); }
+  /* sides and bottom */
+  { const c = new T.Group; for (const d of [-1, 1]) { const q = new T.Group; q.add(rg(1.1, .6, .2, NI)); q.add(cy(.6, .05, HOLE)); q.rotation.y = d * Math.PI / 2; put(c, q, d * 32, Y(229), -5.4); } root.add(c); add('clip', c, { zoom: 9, az: 1 }); const q = Q.screw(1.8); q.rotation.y = -Math.PI / 2; put(root, q, -32, Y(289), -2.2); }
+  { const g = new T.Group, u = new T.Group; g.add(rb(3.6, 9.6, .2, 1.7, P.dark('#1b1c1e', .8), .05)); const c = P.usbc(); c.rotation.z = Math.PI / 2; g.add(c); g.rotation.x = Math.PI / 2; u.add(g); add('usb', u, { zoom: 7, el: -.9 }); put(root, u, -28, -42.6, -1.4); }
+  P.backlight(root); P.finish(root); return { root, door: v => { hinge.rotation.x = v * 178 * Math.PI / 180; } };
+}

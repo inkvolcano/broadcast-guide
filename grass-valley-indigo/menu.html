@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Indigo touch screen and mixer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b2c2b;color:#f1f1ee;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}section{min-width:0;display:grid;gap:10px;align-content:start}
+canvas{width:100%;display:block;border-radius:8px;border:10px solid #a9aaa5;cursor:pointer}
+#n{grid-column:1/-1;margin:0;background:#f1f1ee;color:#1b1c1b;border-radius:6px;padding:8px 12px;min-height:2.6em}h2{font:700 17px/1.2 Barlow Semi Condensed,Arial;margin:0}h3{font:600 14px/1.2 Barlow,Arial;margin:6px 0 4px;color:#cfd0ca}
+button{font:700 14px/1.05 Barlow Semi Condensed,Arial;min-width:0;min-height:42px;border-radius:5px;border:2px solid #8a8b86;background:#e9e9e4;color:#1b1c1b;cursor:pointer;padding:2px}
+button.on{background:#ffd34d;border-color:#fff}button.air{background:#d3122e;color:#fff;border-color:#ff9aa8}button.pv{background:#1f8f35;color:#fff;border-color:#98e6a5}
+.ten{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.f{display:flex;flex-wrap:wrap;gap:6px}.f button{min-width:58px}.f .b{min-width:78px;min-height:54px;font-size:18px}
+#d{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#d div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}#d .x button{opacity:.4}
+#o{display:grid;grid-template-columns:1fr 1fr;gap:8px}#o div{border-radius:6px;padding:10px;background:#7d0a1d;min-height:84px}#o div+div{background:#155f25}#o b{font:700 26px/1.1 Barlow Semi Condensed,Arial;display:block}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}@media(max-width:480px){.ten{gap:2px}canvas{border-width:5px}#d button{font-size:12px}}
+</style></head><body><main><p id="n" role="status"></p>
+<section><h2>Touch screen</h2><canvas id="c" width="960" height="720" aria-label="Touch screen with menus"></canvas><div id="d"></div></section>
+<section><h2>Mixer buttons</h2><div id="o"><div>Program (on air)<b id="p1"></b><span id="p2"></span></div><div>Preview (next)<b id="v1"></b><span id="v2"></span></div></div>
+<div><h3>BACKGROUND: cuts at once</h3><div class="ten" id="bg"></div><h3>BACKGROUND PRESET: what comes next</h3><div class="ten" id="ps"></div></div>
+<div><h3>NEXT TRANSITION: what will change</h3><div class="f" id="nx"></div></div><div class="f" id="tr"></div></section>
+</main><script src="screens.js"></script><script>
+const P=INDIGO(),s=P.s,$=i=>document.getElementById(i),C=$('c').getContext('2d');
+const mk=(o,t,f,c)=>{const b=document.createElement('button');b.textContent=t;if(c)b.className=c;b.onclick=()=>{f();D()};$(o).append(b);return b};
+for(let i=1;i<11;i++){mk('bg',i,()=>P.me('pgm:'+i)).setAttribute('aria-label','Background '+i);mk('ps',i,()=>P.me('pst:'+i)).setAttribute('aria-label','Preset '+i)}
+['BGD','Key 1','Key 2'].forEach((t,i)=>mk('nx',t,()=>P.me('nx:'+i)));
+mk('tr','CUT',()=>P.me('cut'),'b');mk('tr','AUTO',()=>P.me('cut'),'b');mk('tr','Key 1 Cut',()=>P.me('kc:0'));mk('tr','Key 2 Cut',()=>P.me('kc:1'));mk('tr','FTB',()=>P.me('ftb'));
+for(let i=0;i<4;i++){const d=document.createElement('div');for(const [t,a,v] of [['−','turn left',-1],['Push','push',0],['+','turn right',1]]){const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',`Digipot ${i+1}: ${a}`);const f=()=>{const q=P.dp[i];s.note='';if(!q)s.note='This Digipot has no job on this page.';else if(v)q.t?q.t(v):s.note='Move the fader on the screen.';else if(q.p){q.p();s.note='Pushing a Digipot sets the value to its default.'}D()};let h;b.onclick=f;if(v){b.onpointerdown=()=>{let t=0;h=setInterval(()=>{if(++t>5)f()},50)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(h)}d.append(b)}$('d').append(d)}
+$('c').onclick=e=>{const b=e.target.getBoundingClientRect(),w=parseFloat(getComputedStyle(e.target).borderLeftWidth);P.tap((e.clientX-b.left-w)*640/(b.width-2*w),(e.clientY-b.top-w)*480/(b.height-2*w));D()};
+function D(){P.draw(C);[...$('d').children].forEach((d,i)=>d.className=P.dp[i]?'':'x');[...$('bg').children].forEach((b,i)=>b.className=s.pgm==i+1?'air':'');[...$('ps').children].forEach((b,i)=>b.className=s.pst==i+1?'pv':'');[...$('nx').children].forEach((b,i)=>b.className=s.nx[i]?'on':'');const T=$('tr').children;T[2].className=s.k[0]?'air':'';T[3].className=s.k[1]?'air':'';T[4].className=s.ftb?'air':'';
+ const K=a=>['Key 1','Key 2'].filter((_,i)=>a[i]).join(' and ')||'no keys';$('p1').textContent=s.ftb?'Black':'Source '+s.pgm;$('p2').textContent=s.ftb?'':'with '+K(s.k);$('v1').textContent='Source '+(s.nx[0]?s.pst:s.pgm);$('v2').textContent='with '+K(s.k.map((v,i)=>s.nx[i+1]?!v:v));
+ $('n').textContent=s.note||'Touch the screen, or press the buttons. The values on the screen are the examples of the manual.';parent.postMessage({sim:{h:document.documentElement.scrollHeight,state:JSON.parse(JSON.stringify(s))}},'*')}
+addEventListener('message',e=>{if(e.source!=parent)return;const a=e.data?.guide?.go??e.data?.guide?.act;if(a!=null){P.act(a);D()}});D();document.fonts?.ready.then(D);
+</script></body></html>

@@ -1,0 +1,40 @@
+/* The screen and the buttons of the RSC 2. All of it from the user manual v1.0; p = page. scr = home: drawn in the manual; other = the manual describes it in words only; btn = a button.
+ v = choices the manual names. def = the default, only where the manual gives it. */
+const MENUS={frame:'menu.html',title:'Screen',tabs:[
+{n:'Home',c:'screen',scr:'home',what:'The first page. Press the side dial to open the menu.',items:[
+ {id:'status',n:'Battery level',at:'Home, top right',p:16,what:'Shows how full the battery of the gimbal is. The picture in the manual shows 50.'},
+ {id:'charge',n:'Charging',at:'Home, top',p:16,what:'You see this icon while the battery charges.',k:'lightning'},
+ {id:'cam',n:'Camera cable',at:'Home, top',p:16,what:'You see this icon when a camera control cable is connected.',k:'connected'},
+ {id:'sport',n:'Sport mode',at:'Home, top',p:16,what:'You see this icon when Sport mode is on.'},
+ {id:'hd',n:'RavenEye',at:'Home, top',p:16,what:'You see HD when the DJI RavenEye Image Transmission System is connected.',k:'image transmission'},
+ {id:'prof',n:'User profile',at:'Home, top left',p:[16,18],what:'Shows the user profile in use. You can save three. Change with one press on the M button.',opts:'M1. M2. M3',k:'m1 m2 m3 preset'}]},
+{n:'Menu',c:'sdial',scr:'other',what:'Press the side dial to open the menu. Turn it to go through the lines and press it to choose. The back button goes back.',items:[
+ {id:'cal',n:'Auto Tune',at:'Menu',p:17,what:'Tunes the motors to the weight of your camera. Do this after balancing. With the lens-fastening strap on, you can turn on SuperSmooth first. You can change the stiffness on this screen.',k:'auto calibration motor strength vibration supersmooth'},
+ {id:'mode',n:'Follow Mode',at:'Follow Mode Settings',p:17,what:'Chooses which axes follow the grip. The home page in the manual shows PTF.',v:['PF','PTF','FPV','3D Roll 360','Portrait','Custom'],exp:{PF:'Pan follow. Only the pan axis follows the grip.',PTF:'Pan and tilt follow.',FPV:'Pan, tilt and roll follow.','3D Roll 360':'Turns the camera round and round while you film.',Portrait:'For vertical pictures.',Custom:'You choose per axis if it follows.'},k:'pan tilt roll custom portrait vertical'},
+ {id:'speed',n:'Follow Speed',at:'Follow Mode Settings',p:17,what:'Sets how fast the gimbal follows. The home page in the manual shows Med.',v:['Fast','Medium','Slow','Custom'],k:'slow medium quick'},
+ {id:'jspeed',n:'Joystick Speed',at:'Joystick Settings',p:17,what:'How fast the joystick turns the gimbal.',v:['Fast','Medium','Slow','Custom']},
+ {id:'jsmooth',n:'Joystick Smoothing',at:'Joystick Settings',p:17,what:'How directly the gimbal reacts. The lower the value, the more directly.'},
+ {id:'dialf',n:'Dial Functions',at:'Front Dial Settings',p:[17,18],what:'Chooses what the front dial does.',v:['Focus motor','Focus','ISO','Aperture','Roll axis'],def:'Focus',k:'focus front dial'},
+ {id:'dials',n:'Dial Speed',at:'Front Dial Settings',p:17,what:'Sets how fast the front dial reacts.',k:'speed'},
+ {id:'silent',n:'Silent Mode',at:'Advanced Settings',p:17,what:'Turns the sounds off, also the warning tone.',v:['On','Off'],k:'beep mute'},
+ {id:'s-selfie',n:'Disable Selfie',at:'Advanced Settings',p:17,what:'Prevents that you turn the camera to yourself by accident and spoil a recording. Three presses on the trigger then do nothing.',v:['On','Off'],k:'180'},
+ {id:'s-horiz',n:'Horiz Calibration',at:'Advanced Settings',p:17,what:'Use this when the camera is not level while the gimbal is steady. Still not level: use Tune Manually.',k:'horizon level tilted drift'},
+ {id:'s-check',n:'Gimbal Auto Check',at:'Advanced Settings',p:17,what:'Checks the gimbal and shows its status.',k:'error test fault'},
+ {id:'s-push',n:'Push Mode',at:'Advanced Settings',p:17,what:'Lets you turn the tilt and pan axis by hand.',v:['On','Off'],k:'manual hand'},
+ {id:'s-reset',n:'Restore the default settings',at:'Advanced Settings, More',p:17,what:'Sets the gimbal settings and the Bluetooth password back to the default.',k:'reset default factory'},
+ {id:'s-lang',n:'Language',at:'Advanced Settings, More',p:17,what:'The language of the screen.',v:['English','Simplified Chinese'],k:'chinese'},
+ {id:'s-info',n:'Device information',at:'Advanced Settings, More',p:17,what:'Shows information about the gimbal and the firmware version.',k:'firmware version'}]},
+{n:'Buttons',c:'power',scr:'btn',what:'What the buttons on the gimbal do.',items:[
+ {id:'b-on',n:'Power button: press and hold',at:'Gimbal',p:18,what:'Turns the gimbal on or off.'},
+ {id:'b-sleep',n:'Power button: press once or twice',at:'Gimbal on',p:18,what:'Sleep mode on or off.'},
+ {id:'b-m',n:'M button: press once',at:'Gimbal on',p:18,what:'Chooses a user profile.'},
+ {id:'b-m2',n:'M button: press twice quickly',at:'Gimbal on',p:18,what:'Portrait mode.'},
+ {id:'b-m3',n:'M button: press three times',at:'Gimbal on',p:18,what:'3D Roll 360 on or off. Push the joystick left or right twice to keep turning. Press the trigger twice to stop.'},
+ {id:'b-sport',n:'M button: press and hold',at:'Gimbal on',p:18,what:'Sport mode.'},
+ {id:'b-sport2',n:'M button: hold, and press the trigger twice',at:'Gimbal on',p:18,what:'Keeps Sport mode on. Do it again to leave Sport mode.'},
+ {id:'b-cal',n:'M button and trigger: hold both',at:'Gimbal on',p:18,what:'Starts Auto Tune.'},
+ {id:'b-rec',n:'Camera control button',at:'Camera connected by cable',p:18,what:'Press halfway for autofocus, press once to start or stop recording, and hold to take a photo.'},
+ {id:'b-t0',n:'Trigger: press and hold',at:'Gimbal on',p:18,what:'Lock mode.'},
+ {id:'b-t1',n:'Trigger: press once',at:'RavenEye on',p:18,what:'Starts ActiveTrack.',k:'tracking'},
+ {id:'b-t2',n:'Trigger: press twice',at:'Gimbal on',p:18,what:'Turns the camera back to the center.'},
+ {id:'b-t3',n:'Trigger: press three times',at:'Gimbal on',p:18,what:'Turns the gimbal 180°, so that the camera points at you.'}]}]};

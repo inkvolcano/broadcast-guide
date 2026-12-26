@@ -334,7 +334,7 @@ Guide({title:'Sony ILME-FR7',maker:'Sony',intro:'A full-frame camera with interc
  modelNote:'Size and outline follow the dimension drawing on page 541. The places of the parts follow the drawings on pages 22 to 38 and Sony\'s product pictures. No maker logos are shown. The infrared remote control is not to scale with the camera.',
  unsure:['The size and thickness of the infrared remote control. The help guide only shows its front.','How deep the card slots are, and how the card cover hinges.','The hidden sides of the tilting cradle and the lens support.','The contacts inside the connectors, and the exact number of openings in the fan grille.','The path of the cable between the camera head and the arm when the head moves.'],
  gaps:['No lens is shown on the model. The FR7K is the same camera sold with a lens.',
- 'The help guide draws the live screen, playback, the auto framing setup and one page of the web menu. The other web menu pages list the settings from the manual in the same style, and the manual does not show which kind of button each one has.',
+ 'The help guide draws the live screen, playback, the auto framing setup and one page of the web menu. The simulator shows the other web menu pages as plain lists, because the manual does not show which kind of button each one has.',
  'The deeper levels of the camera menu are not drawn in the help guide. The simulator shows them as plain lists.',
  'The iris steps depend on the lens, and the manual gives no steps for the variable ND filter or the ECS frequency.',
  'The picture in the simulator is our own test picture. The pan, tilt and zoom speed on this page is not the real speed.',

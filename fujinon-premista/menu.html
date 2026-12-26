@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turn the rings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:18px}
+.r{display:grid;gap:7px}.h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.h b{font-weight:600}.h output{font-weight:600;font-variant-numeric:tabular-nums}
+.s{position:relative;height:62px;overflow:hidden;background:#232627;border-radius:4px;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.s i{position:absolute;top:0;height:20px;border-left:2px solid #c0c6c7}.s i.m{height:11px;border-color:#7e8587}
+.s span{position:absolute;top:23px;transform:translateX(-50%);font-size:17px;white-space:nowrap}
+.s::after{content:"";position:absolute;left:50%;top:0;height:21px;width:3px;margin-left:-1.5px;background:#86d3d1}
+.b{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}.b button{min-height:40px;padding:5px 14px;border:1px solid #454b4d;border-radius:5px;background:#26292b}
+input{width:100%;accent-color:#86d3d1;height:28px}
+#say{min-height:3em;margin:0;padding:11px 14px;font-size:15px;background:#1f2324;border-radius:4px}@media(max-width:560px){main{padding:12px}}
+</style></head><body><main id="m"></main>
+<script src="scales.js"></script>
+<script>
+/* Practice panel for a cine zoom without a motor: the three engraved scales, taken from scales.js, move past the index line. The layout is our own. */
+{const P=new URLSearchParams(location.search),L=LENS[P.get('m')]||Object.values(LENS)[0],$=q=>document.querySelector(q),X={zoom:0,foc:1,iris:1};let msg='';
+/* v = 0..1 as in the model, a = angle on the ring that stands at the index line */
+const R={foc:{n:'Focus',l:L.ft,e:L.fe,a:v=>(1-v)*L.fe,v:a=>1-a/L.fe,lo:'Nearer',hi:'Farther',u:L.unit||' ft'},zoom:{n:'Zoom',l:L.zf,e:L.ze,a:v=>v*L.ze,v:a=>a/L.ze,lo:'Wide',hi:'Tele',u:' mm'},iris:{n:'Iris',l:L.ir,e:L.ie,a:v=>(1-v)*L.ie,v:a=>1-a/L.ie,lo:'Close',hi:'Open',u:''}},px={foc:5,zoom:7,iris:11};
+const cl=v=>Math.max(0,Math.min(1,v)),nm=(f,t)=>(f=='iris'&&/^[\d.]+$/.test(t)?'T':'')+t.replace('_','')+(/^[\d.'’]+$/.test(t.replace('_',''))&&!(f=='foc'&&/'/.test(t))?R[f].u:'');
+const read=f=>{const r=R[f],a=r.a(X[f]),q=r.l.filter(e=>e[0]),n=q.reduce((p,c)=>Math.abs(c[1]-a)<Math.abs(p[1]-a)?c:p);if(Math.abs(n[1]-a)<1.2)return nm(f,n[0]);const s=q.filter(e=>Math.abs(e[1])<=Math.abs(a)).pop()||q[0],t=q[q.indexOf(s)+1];return t?'between '+nm(f,s[0])+' and '+nm(f,t[0]):nm(f,s[0])};
+$('#m').innerHTML=['foc','zoom','iris'].map(f=>`<div class="r"><div class="h"><b>${R[f].n} ring</b><output id="o_${f}"></output></div><div class="s" id="s_${f}"></div><div class="b"><button data-a="${f}:-0.05">${R[f].lo}</button><input type="range" id="i_${f}" min="0" max="1" step="0.002" aria-label="${R[f].n} ring"><button data-a="${f}:+0.05">${R[f].hi}</button></div></div>`).join('')+'<p id="say" aria-live="polite"></p>';
+let last='';const show=()=>{for(const f in R){const r=R[f],w=$('#s_'+f).clientWidth/2,a=r.a(X[f]);$('#s_'+f).innerHTML=r.l.map(([t,b])=>{const x=w+(b-a)*px[f];return Math.abs(x-w)>w+30?'':`<i class="${t?'':'m'}" style="left:${x-1}px"></i>${t?`<span style="left:${x}px">${t.replace('_','')}</span>`:''}`}).join('');$('#o_'+f).textContent=read(f);$('#i_'+f).value=X[f]}
+ $('#say').textContent=(msg||'Drag a scale or a slider. The line in the middle is the index line of the lens. The model turns along.')+(L.note?' '+L.note(+read('zoom').replace(/[^\d.]*(\d+).*/,'$1'),X):'');
+ const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:{...X}}}},'*')}};
+const why={foc:'Seen from the camera, clockwise goes nearer. The whole turn is '+Math.abs(L.fe)+' degrees.',zoom:'Seen from the camera, counterclockwise goes to tele. The whole turn is '+Math.abs(L.ze)+' degrees.',iris:'Seen from the camera, clockwise closes. The whole turn is '+Math.abs(L.ie)+' degrees.'};
+const act=a=>{const [f,v]=a.split(':');if(!R[f])return;X[f]=+cl(/^[+-]/.test(v)?X[f]+(+v):+v).toFixed(4);msg=why[f];show()};
+const go=f=>{const i=$('#i_'+f);if(!i)return false;i.focus();return true};
+for(const f in R){$('#i_'+f).addEventListener('input',e=>act(f+':'+e.target.value));const s=$('#s_'+f);let p=null;s.addEventListener('pointerdown',e=>{p=[e.clientX,R[f].a(X[f])];s.setPointerCapture(e.pointerId)});s.addEventListener('pointermove',e=>{if(p)act(f+':'+cl(R[f].v(p[1]-(e.clientX-p[0])/px[f])))});for(const t of ['pointerup','pointercancel'])s.addEventListener(t,()=>p=null)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.act)act(q.act);if(q.go)go(q.go)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(()=>{fit();show()}).observe(document.body);show();fit();window.__sim={act,go,X,show}}
+</script></body></html>

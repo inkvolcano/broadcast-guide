@@ -1,0 +1,40 @@
+/* SKM 5200-II. Length 200 mm without head and 35.5 mm across from the manual p. 32; the other sizes measured in the drawings on p. 7 to 9 and 15 and Sennheiser's photo.
+   Millimetres. y = 0 at the tip of the antenna, microphone head on top, power pack to the front (+z), display at the back. */
+function buildSKM52(k){const U=.04,N=SN(k,U),T=k.T,r=k.group(null,0,-126*U,0);r.scale.setScalar(U);const m=(c,o={})=>k.mat(c,{roughness:.62,metalness:.05,envMapIntensity:.34,...o}),bl=m('#1f2d3c',{roughness:.45,metalness:.25,envMapIntensity:.5}),bk=m('#0b0c0d'),dk=m('#060707'),grille=k.mat('#0d0e0e',{roughness:.95,metalness:.1}),wire=k.mat('#1e2021',{roughness:.7,metalness:.3}),INK='#d9dedf',R=17.75,E=53;
+ /* outline of power pack and antenna, seen from the end: straight sides, round to the front */
+ const W=10.2,sec=(zb,rb,g=0)=>{const s=new T.Shape,w=W-g,n=28,pt=[];for(let i=0;i<=n;i++){const a=Math.PI*i/n;pt.push([w*Math.cos(a),10.6+(7.2-g)*Math.sin(a)])}if(rb)for(let i=0;i<=n;i++){const a=Math.PI*i/n;pt.push([-w*Math.cos(a),zb+w*.62-w*.62*Math.sin(a)])}else pt.push([-w,zb],[w,zb]);pt.forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));return s};
+ /* shape x,z along y */
+ const bar=(s,y0,y1,mat,b=.3)=>{const e=k.ext(s,y1-y0,mat,b);e.applyMatrix4(new T.Matrix4().set(1,0,0,0, 0,0,1,y0, 0,1,0,0, 0,0,0,1));e.traverse(o=>{if(o.isMesh)o.material=Object.assign(o.material.clone(),{side:2})});return e};
+ const body=new T.Group;body.add(txTurn(k,[[E,0],[E,17.1],[E+.6,R],[186,R],[191,18.1],[196,19.1],[199,19.7],[199.6,19.6],[199.6,0]],bl,[{s:1,y0:E+.02,y1:192.5,hw:12.6,z:()=>12.5},{s:-1,y0:67.2,y1:100.8,hw:7.4,z:()=>16.75}]));body.add(txTurn(k,[[199.4,19.8],[199.6,20.1],[200.4,20.1],[200.6,19.8]],k.mat('#7b8186',{roughness:.35,metalness:.7})));r.add(body);k.part('body',body,{zoom:7,n:[0,0,1],az:.9,y:120});
+ /* channel seen when the pack is out */
+ const pocket=new T.Group;{const f=N_face(k,0);const q=k.rbox(20.4,129,.2,1,dk,.02);k.put(f,q,0,127.5,12.55);pocket.add(f)}r.add(pocket);k.extra('pack',pocket);
+ /* power pack with its own small display */
+ const pack=dy=>{const g=k.group(null,0,dy,dy?26:0);r.add(g);const p=new T.Group;p.add(bar(sec(dy?-4:4,0),63.2,158.6,bk));p.add(bar(sec(dy?-4:4,0),158.8,187,bk));p.add((()=>{const e=bar(sec(dy?-4:4,0),0,5.5,bk,1.6);e.position.y=187;return e})());g.add(p);k.part('pack',p,{zoom:7,n:[0,0,1],y:120});
+  const f=N_face(k,0);g.add(f);const l=new T.Group;l.add(k.rbox(9.6,15,.7,.8,'#15181a',.15));l.add(k.put(l,k.rbox(8.6,14,.12,.5,'#8d948f',.02),0,0,.7)||new T.Group);for(let i=0;i<6;i++)k.put(l,k.box(5.4,1.5,.06,i?'#30352f':'#30352f'),0,-4.9+i*1.95,.86);k.put(f,l,0,171.5,17.25);k.part('packlcd',l,{zoom:3.6,n:[0,0,1]});return g};
+ k.extra('pack',pack(0),true);k.extra('pack',pack(30));
+ /* locking mechanism: closed, and swung open when the pack is out */
+ const lock=o=>{const g=k.group(r,0,63,17.6);const e=bar(sec(0,0,-.12),E+.1,63,bk,.4);e.position.y-=63;e.position.z-=17.6;g.add(e);if(o)g.rotation.x=1.25;k.part('lock',g,{zoom:4.6,n:[0,0,1],az:.6});return g};
+ k.extra('pack',lock(0),true);{const g=k.group(r,0,E+1,16);const e=bar(sec(9,0,-.12),0,9.8,bk,.4);e.position.z=-16;g.add(e);g.rotation.x=1.15;k.part('lock',g,{zoom:4.6,n:[0,0,1],az:.6});k.extra('pack',g)}
+ /* antenna, cut at an angle towards the display side where the marker sits */
+ {const a=new T.Group,zb=-7.2,n=44,mk=6,v=[],ix=[],pts=[];for(let i=0;i<=n;i++){const t=Math.PI*i/n;pts.push([W*Math.cos(t),10.6+7.2*Math.sin(t)])}for(let i=1;i<8;i++)pts.push([-W,10.6-11.4*i/8]);for(let i=0;i<=n;i++){const t=Math.PI*i/n;pts.push([-W*Math.cos(t),zb+6.4-6.4*Math.sin(t)])}for(let i=1;i<8;i++)pts.push([W,-.8+11.4*i/8]);pts.push(pts[0]);
+  /* end: rounded near the front, sloping back to the display side */
+  const yb=z=>z>11?(z-11)*(z-11)*.06:(11-z)*.55,L=pts.length,ring=(f)=>pts.forEach(([x,z])=>v.push(...f(x,z)));ring((x,z)=>[x,E+.2,z]);ring((x,z)=>[x,yb(z)+1.2,z]);ring((x,z)=>[x*.965,yb(z)+.35,4+(z-4)*.965]);ring((x,z)=>[x*.9,yb(z)+.02,4+(z-4)*.9]);for(let j=1;j<=8;j++){const q=.9*(1-j/8);ring((x,z)=>{const zz=4+(z-4)*q;return [x*q,yb(zz),zz]})}
+  const nr=v.length/3/L;for(let j=0;j<nr-1;j++)for(let i=0;i<L-1;i++){const p=j*L+i;ix.push(p,p+1,p+L,p+1,p+L+1,p+L)}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const mm=bk.clone();mm.side=2;mm.roughness=1;mm.metalness=0;mm.envMapIntensity=.16;a.add(k.mesh(g,mm));r.add(a);k.part('ant',a,{zoom:6,n:[0,0,1],az:.7,y:26});
+  const c=new T.Group;const s=new T.Shape,hw=7.6;s.moveTo(-hw,-7);s.lineTo(hw,-7);s.lineTo(hw,3);for(let i=0;i<=20;i++){const t=Math.PI*i/20;s.lineTo(hw*Math.cos(t),3+4.6*Math.sin(t))}s.lineTo(-hw,-7);c.add(k.ext(s,.9,m('#a01f2a'),.2));
+  const z0=2.4,y0=yb(z0),nrm=new T.Vector3(0,-1,-.55).normalize(),up=new T.Vector3(0,.55,-1).normalize(),x=new T.Vector3().crossVectors(up,nrm);c.applyMatrix4(new T.Matrix4().makeBasis(x,up,nrm));c.position.set(0,y0,z0).addScaledVector(nrm,.02);const h=k.group(r,0,0,0);h.add(c);k.part('mark',h,{zoom:4.6,n:[0,-.8,-.6]});}
+ /* end face: switch, ON/OFF, lamp */
+ {const e=k.group(r,0,E,0);e.applyMatrix4(new T.Matrix4());e.matrixAutoUpdate=true;e.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(-1,0,0),new T.Vector3(0,0,-1),new T.Vector3(0,-1,0)));const n=[0,.75,.66];
+  /* lens-shaped recess with the slide switch */
+  const s=new T.Group,q=[];for(let i=0;i<=20;i++){const t=-1+i/10;q.push([t*8.2,9.6+(1-t*t)*3.6])}for(let i=0;i<=20;i++){const t=1-i/10;q.push([t*8.2,9.6+(1-t*t)*.7])}s.add(k.ext(k.shape(q),.12,dk,.02));for(let i=-6;i<=6;i++){const t=i/6.6,b=k.box(1.1,1.9,1.2,i?'#24272a':'#33373a');k.put(s,b,t*7,10.2+(1-t*t)*2,.5);b.rotation.z=-t*.45}k.put(s,k.rbox(2.6,2.5,1.7,.5,'#3a3e41',.2),0,12.2,.1);k.put(e,s);k.part('sw',s,{zoom:3.4,n,press:.4});
+  const A=(p)=>k.mesh(new T.ShapeGeometry(k.shape(p)),new T.MeshBasicMaterial({color:INK,side:2}));k.put(e,A([[-3.4,15.1],[-1.6,14.1],[-1.6,16.1]]),0,0,.12);k.put(e,A([[3.4,15.1],[1.6,16.1],[1.6,14.1]]),0,0,.12);k.put(e,k.cyl(.8,.05,INK),0,15.1,.1);
+  const o=new T.Group;o.add(k.rbox(5,11.4,.3,2.5,'#0b0c0d',.08));N.t(o,'ON',0,3.7,.36,1.7,{color:INK,w:600});N.t(o,'OFF',0,-3.7,.36,1.7,{color:INK,w:600});k.put(o,k.ring(1.75,1.3,.4,'#24272a'),0,0,.25);const b=k.cyl(1.25,1.3,m('#b3121b'));k.put(o,b,0,0,.25);k.put(e,o,13.4,1.2,0);o.rotation.z=-.08;k.part('onoff',o,{zoom:3.4,n,press:.4});
+  const l=new T.Group;l.add(k.cyl(1.25,.25,'#060707'));const lm=k.cyl(.85,.4,'#1fc24a');lm.material=new T.MeshBasicMaterial({color:'#17b03c'});l.add(lm);k.put(e,l,-13.6,3.6,.02);k.part('led',l,{zoom:3.2,n})}
+ /* display, in the middle of the back */
+ {const b=N_face(k,Math.PI);r.add(b);const d=new T.Group,g=k.shape([[-7,-16],[7,-16],[7,16],[-7,16]]);d.add(k.frame(15,33.5,1.3,1.5,1.3,bk));d.add(k.rbox(13.4,31.8,.2,.9,'#0a0b0b',.02));const s=k.screen(30,10.1,1130,(c,cw)=>s52Draw(c,cw/226,{t:'776.000',mhz:1,rf:1}));s.rotation.z=-Math.PI/2;k.put(d,s,0,0,.3);k.put(b,d,0,84,R-.75);k.part('display',d,{zoom:4,n:[0,0,1]})}
+ /* microphone head (separate accessory), as in Sennheiser's photo */
+ {const h=new T.Group,G=[[200.6,18.6],[200.6,19.7],[205,21.6],[210.6,23]],D=[[216.4,23.4],[224,22.4],[232,20.9],[240,19],[245,17.4],[248.4,15.4],[250.6,12.4],[251.8,8],[252.2,0]];h.add(txTurn(k,G,grille),txTurn(k,D,grille),txTurn(k,[[210.4,22.6],[210.6,23.5],[211.1,23.9],[215.8,24],[216.4,23.6],[216.6,22.8]],m('#1b1d1f')));
+  const q=(P,y)=>{for(let i=1;i<P.length;i++)if(y<=P[i][0]){const [a,c]=[P[i-1],P[i]];return a[1]+(c[1]-a[1])*(y-a[0])/((c[0]-a[0])||1)}return 0};
+  for(const [P,a,z] of [[G,201.6,210.4],[D,217.4,251.4]])for(let y=a;y<z;y+=1.75){const t=new T.Mesh(new T.TorusGeometry(q(P,y)+.04,.3,5,80),wire);t.rotation.x=Math.PI/2;t.position.y=y;h.add(t)}
+  for(const [P,a,z] of [[G,200.8,210.5],[D,216.6,250.8]])for(let i=0;i<72;i++){const v=[],n=9;for(let j=0;j<=n;j++){const y=a+(z-a)*j/n,w=q(P,y)+.12,t=i/72*2*Math.PI;v.push([w*Math.cos(t),y,w*Math.sin(t)])}h.add(k.cable(v,.26,wire))}
+  r.add(h);k.part('head',h,{zoom:7,n:[0,0,1],y:226})}
+ return r}

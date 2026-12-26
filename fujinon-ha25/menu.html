@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice controls of the HA25 lenses</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:none;user-select:none}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:16px 18px 18px;display:grid;gap:16px}
+.bars{display:grid;gap:9px}.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.tr{position:relative;height:30px;border-radius:4px;background:#232627}.tr i{position:absolute;top:3px;bottom:3px;width:6px;margin-left:-3px;border-radius:3px;background:#e8ebea;transition:left .25s}.tr b{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #ece93a}
+.tr span{position:absolute;top:5px;font-size:13px;color:#aab1b3}.tr span:first-child{left:22px}.tr span:nth-child(2){right:22px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0 0 6px;font-weight:600;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{min-height:42px;min-width:52px;padding:6px 13px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.sw button[aria-pressed=true]{background:#e8ebea;color:#141617;border-color:#e8ebea}.sw button.on{background:#86d3d1;color:#10201f;border-color:#86d3d1}
+.dip{display:grid;gap:6px;grid-template-columns:auto 4.6em minmax(0,1fr);align-items:center;font-size:15px}.dip button{min-height:34px;border:1px solid #454b4d;border-radius:5px;background:#26292b}.dip button[aria-pressed=true]{background:#e8ebea;color:#141617}
+.dip span{color:#c0c6c7}.dip .hi{outline:2px solid #ece93a;outline-offset:2px}
+#say{min-height:4.3em;margin:0;padding:11px 14px;font-size:15px;background:#1f2324;border-radius:4px}
+@media(max-width:560px){main{padding:12px}}
+.tr b.w{border-color:#86d3d1}#lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#33393b;margin-inline-end:7px;vertical-align:-1px}#lamp.on{background:#ff5a45}.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}.num{display:flex;gap:8px;align-items:center}.num b{min-width:3.4em;text-align:center}
+</style></head><body><main>
+<div class="bars" id="bars"></div><p id="say" aria-live="polite"></p><div class="row" id="row"></div><div class="row two" id="sw"></div></main>
+<script>
+/* Practice panel of the HA25x11.5 and HA25x16.5 with the S18D drive unit. What each control does follows the manual, PDF p. 11-25. There is no display on the lens: this panel is our own layout. */
+{const $=q=>document.querySelector(q),ID=new URLSearchParams(location.search).get('m')||'ha25-115',V=ID=='ha25-165'?[16.5,413,2.2,33,826,'F5.6']:[11.5,288,2.2,23,576,'F4'],X2='2',F1=ID=='ha25-165'?'F2.8':'F2',F0={a1:1,a2:0,a3:0,a4:1,a5:1,a6:0,a7:0,a8:0,b1:1,b2:1,b3:0,b4:0},
+X={zoom:0,foc:1,iris:1,mac:0,ext:0,am:'A',fsm:'S',zsm:'S',spd:4,zm:4,rk:'',press:'',...F0};
+let back=null,cruise=0,rec=false,msg='',hi='',run=0,held='';
+const fig=['zoom','iris','foc'],nm={zoom:['Zoom',V[0]+' mm',V[1]+' mm'],iris:['Iris','C',F1],foc:['Focus',V[2]+' m','∞']};
+$('#bars').innerHTML=fig.map(f=>`<div class="bar"><span>${nm[f][0]}</span><div class="tr" id="b_${f}"><span>${nm[f][1]}</span><span>${nm[f][2]}</span><i></i></div></div>`).join('');
+const sw=(n,l)=>`<fieldset><legend>${n}</legend><div class="sw">${l.map(([t,a,h])=>`<button ${h?`data-h="${h}"`:`data-a="${a}"`}>${t}</button>`).join('')}</div></fieldset>`,rg=(n,f,a,b)=>sw(n,[[a,`ring:${f}:-0.1`],[b,`ring:${f}:+0.1`]]),num=(n,id,a)=>`<fieldset><legend>${n}</legend><div class="sw num"><button data-a="${a}:-1" aria-label="${n}, lower">−</button><b id="${id}"></b><button data-a="${a}:+1" aria-label="${n}, higher">+</button></div></fieldset>`;
+$('#row').innerHTML=sw('Zoom seesaw lever',[['W','','rkW'],['T','','rkT']])+sw('RET button',[['Hold','','ret'],['Press while T','cr:T'],['Press while W','cr:W']])+sw('VTR buttons, top and rear',[['Press','','vtr'],['Press while T','cv:T'],['Press while W','cv:W']])+num('Zoom maximum speed knob, 7 steps','n_spd','spd')+sw('Zoom servo/manual knob',[['S','zsm:S'],['M','zsm:M']])+rg('Zoom ring','zoom','Wide','Tele')
+ +sw('Focus servo/manual knob',[['S','fsm:S'],['M','fsm:M']])+rg('Focus ring','foc','Near','Far')+sw('Macro ring',[['Normal','mac:0'],['Macro','mac:1']])+sw('Iris mode switch',[['A','am:A'],['M','am:M']])+rg('Iris ring','iris','Close','Open')+sw('Iris momentary button',[['Hold','','irisb']])+sw('Extender lever',[['×1','ext:0'],['×'+X2,'ext:1']]);
+const T1=['QuickZoom (not used)','VTR buttons do QuickZoom','RET button does QuickZoom','Preset','Auto cruising zoom','Iris compensation','Swap A and M','Preset of zoom and focus'],T2=['Camera communication','QuickFrame (not used)','Zoom mode, analog demand','Auxiliary'];
+$('#sw').innerHTML=[['Row of 8, under the rubber cap','a',T1],['Row of 4, under the rubber cap','b',T2]].map(([n,q,l])=>`<fieldset><legend>${n}</legend><div class="dip">${l.map((t,i)=>`<b>${i+1}</b><button data-a="flip:${q}${i+1}" id="d_${q}${i+1}" aria-label="${t}"></button><span>${t}</span>`).join('')}</div>${q=='b'?'<div style="height:14px"></div>'+num('Zoom mode, 0 to 9','n_zm','zmode'):''}</fieldset>`).join('');
+const cl=v=>Math.max(0,Math.min(1,v)),lo=()=>0,up=()=>1;let last='';
+const show=()=>{for(const f of fig)$(`#b_${f} i`).style.left=(1.5+97*X[f])+'%';
+ for(const b of document.querySelectorAll('[data-a]')){const [k,v]=b.dataset.a.split(':');if(k in X&&v&&!/^[+-]/.test(v))b.setAttribute('aria-pressed',X[k]==v);if(k=='flip'){const on=!!X[v];b.setAttribute('aria-pressed',on);b.textContent=on?'ON':'OFF';b.classList.toggle('hi',hi==v)}}
+ $('#n_spd').textContent=X.spd;$('#n_zm').textContent=X.zm==4?'4, Normal':X.zm;$('#n_zm').classList.toggle('hi',hi=='zm');
+ for(const b of document.querySelectorAll('[data-h]'))b.classList.toggle('on',held==b.dataset.h);
+ $('#say').textContent=msg||'The rings stand at wide, far and open, as in the drawings. The DIP switches are as they leave the factory. The manual gives no start position for the knobs and the A/M switch. Here they start on S, A and step 4.';
+ const j=JSON.stringify(X);if(j!=last){last=j;parent.postMessage({sim:{state:{x:{...X}}}},'*')}};
+const stop=()=>{clearInterval(run);run=0;cruise=0;X.rk=''};
+/* one step of the motor; with limits on, the zoom only moves towards or inside them */
+const step=(d,v)=>{let z=X.zoom,a=lo(),b=up();if(d>0){if(z>=b){return false}z=Math.min(b,z+v)}else{if(z<=a){return false}z=Math.max(a,z-v)}X.zoom=+z.toFixed(4);return true};
+const servo=()=>{if(X.zsm=='S')return true;msg='The zoom knob is on M, so the motor does not drive the zoom. Set it to S.';return false};
+const drive=(d,v)=>{clearInterval(run);run=setInterval(()=>{if(!step(d,v)){clearInterval(run);run=0;if(cruise){cruise=0;msg='The zoom has reached the end and stops.'}else msg='The zoom is at its end.'}show()},60)};
+const sp=()=>.004+.0075*X.spd;
+let asQ='';const press=b0=>{let b=b0;held=b0;X.press=/^rk/.test(b)?'':b;asQ='';const qzOn=/^vtr/.test(b)?X.a2:b=='ret'?X.a3:0;if(qzOn){asQ=b;b='qz'}
+ if(b=='rkT'||b=='rkW'){const d=b=='rkT'?1:-1,c=cruise;X.rk=b[2];if(servo()){cruise=0;msg=c?(c==d?'Pressing the same way takes over from auto cruising. The zoom goes on smoothly.':'Pressing the other way stops auto cruising at once, and the zoom turns round.'):(d>0?'Zooming to tele. ':'Zooming to wide. ')+'On the lens, pressing deeper makes it faster.';drive(d,sp())}return show()}
+ if(b=='qz'){if(cruise){stop();msg='Auto cruising stops at once.';held='';X.press='';return show()}
+  if(servo()){if(back==null)back=X.zoom;msg='QuickZoom: to the tele end at top speed, whatever the speed knob says. Focus or check the picture, then let go.';drive(1,.09)}return show()}
+ if(b=='ret')msg='The return picture shows in the viewfinder of the camera while you hold this button.';if(/^vtr/.test(b)){rec=!rec;msg=(rec?'The recorder starts. Press VTR again to stop.':'The recorder stops.')+' The two VTR buttons do the same.'}
+ if(b=='irisb')msg=X.am=='M'?'Automatic iris for as long as you hold the button.':'The switch is on A already, so the iris is automatic.';show()};
+const free=()=>{const b=asQ?'qz':held;asQ='';held='';X.press='';if(/^rk/.test(b)){X.rk='';clearInterval(run);run=0}
+ if(b=='qz'&&back!=null){const t=back;back=null;clearInterval(run);msg='Back to where it was, at top speed.';run=setInterval(()=>{X.zoom=+Math.max(t,X.zoom-.09).toFixed(4);if(X.zoom<=t){clearInterval(run);run=0}show()},60)}else if(b=='irisb'&&X.am=='M')msg='Manual iris again.';show()};
+const lock={zoom:()=>X.zsm=='S'&&'Set the zoom knob to M before you turn the ring. On S the motor holds the ring.',iris:()=>X.am=='A'&&'Set the iris switch to M before you turn the ring. On A the motor drives the ring.',foc:()=>X.fsm=='S'&&'Set the focus knob to M before you turn the ring. On S the motor holds the ring.'};
+const why={am:{A:()=>'The iris follows the brightness of the scene.',M:()=>'Turn the iris ring by hand.'},zsm:{S:()=>'The seesaw lever and a zoom demand drive the zoom.',M:()=>'Turn the zoom ring or its lever by hand.'},fsm:{S:()=>'A focus demand drives the focus.',M:()=>'Turn the focus ring by hand.'},
+ ext:{0:()=>'×1: '+V[0]+' to '+V[1]+' mm.',1:()=>'×'+X2+': '+V[3]+' to '+V[4]+' mm. The largest aperture is '+V[5]+' at the wide end, so the picture gets darker.'},mac:{0:()=>'The macro ring is back and the lever has gone back to its place.',1:()=>'Turn the focus ring to infinity first. Pull the macro lever and turn the ring along the arrow. Focus with the zoom.'}};
+const flips={a1:['This switch is not used. The lens has no QuickZoom button of its own.','This switch is not used. The lens has no QuickZoom button of its own.'],a2:['The VTR buttons start and stop the recorder.','Both VTR buttons now do QuickZoom'],a3:['The RET button is the return switch.','The RET button now does QuickZoom'],a4:['The preset function is off.','The preset function is on.'],a5:['Auto cruising zoom off. A button that is set to QuickZoom then only does QuickZoom.','Auto cruising zoom on, for the buttons that are set to QuickZoom.'],a6:['Iris compensation off.','Iris compensation on: the picture does not get darker when the extender goes in, with a remote iris.'],a7:['A is on the hand side and M on the lens side.','M is on the hand side and A on the lens side. Stick the label that comes with the lens on it.'],a8:['A preset moves the zoom.','A preset moves the zoom and the focus together.'],b1:['Serial communication with the camera is off.','Serial communication with the camera is on.'],b2:['This switch is not used. The lens has no QuickFrame function.','This switch is not used. The lens has no QuickFrame function.'],b3:['The zoom mode does not work with an analog zoom demand.','The zoom mode also works with an analog zoom demand.'],b4:['The manual gives this auxiliary switch no function.','The manual gives this auxiliary switch no function.']};
+const act=a=>{const [t,k,v]=a.split(':');hi='';
+ if(t=='ring'){const l=lock[k]();if(l)msg=l;else{stop();X[k]=+cl(X[k]+(+v)).toFixed(3);msg={zoom:'Seen from the camera, clockwise goes to wide and counterclockwise to tele.',iris:'Seen from the camera, clockwise closes and counterclockwise opens.',foc:'Seen from the camera, clockwise goes nearer and counterclockwise farther.'}[k]}}
+ else if(t=='hold'){if(held)free();press(k);return}else if(t=='free')return free();else if(t=='press'){press(k);setTimeout(free,350);return}
+ else if(t=='rk'){press('rk'+k);setTimeout(free,800);return}
+ else if(t=='cr'||t=='cv'){const q=t=='cr'?['a3','RET',3]:['a2','VTR',2];if(cruise){stop();msg='Auto cruising stops at once.'}else if(!X[q[0]]){hi=q[0];msg='The '+q[1]+' button does not do this yet. Set switch '+q[2]+' of the row of 8 to ON.'}else if(!X.a5){hi='a5';msg='Auto cruising zoom is off. Set switch 5 of the row of 8 to ON.'}else if(servo()){cruise=k=='T'?1:-1;msg='Auto cruising zoom: the zoom goes on at the speed of that moment. Press the button again to stop, or use the lever.';drive(cruise,sp()*.4)}}
+ else if(t=='spd'){X.spd=Math.max(1,Math.min(7,X.spd+(+k)));msg='The highest speed is on step '+X.spd+' of 7. Clockwise is faster.'}
+ else if(t=='zmode'){X.zm=(X.zm+(+k)+10)%10;msg='Zoom mode '+X.zm+(X.zm==4?', the factory setting.':X.zm>4?'. At the same angle of the lever, the zoom is faster than with 4.':'. At the same angle of the lever, the zoom is slower than with 4.')}
+ else if(t=='flip'){X[k]=X[k]?0:1;hi=k;msg=flips[k][X[k]]+(/a[23]/.test(k)&&X[k]?(X.a5?' and auto cruising zoom.':'.'):'')+(X[k]==F0[k]?' This is the factory setting.':'')}
+ else if(t in X){X[t]=/^(ext|mac)$/.test(t)?+k:k;if(t=='zsm'&&k=='M')stop();msg=(why[t]||{})[k]?why[t][k]():''}show()};
+const go=g=>{const [t,n]=g.split('|');hi=t=='sw1'?'a'+n:n==5?'zm':'b'+n;msg=hi=='zm'?'The zoom mode is marked below. Change it with minus and plus.':'Switch '+n+' of the row of '+(t=='sw1'?8:4)+' is marked below. Press it to change it.';show();return !!document.querySelector('.hi')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a);const h=e.target.closest('[data-h]');if(h&&e.detail===0){press(h.dataset.h);setTimeout(free,900)}});
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(h)press(h.dataset.h)});for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>held&&free());addEventListener('blur',()=>held&&free());
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+const fit=()=>parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*');new ResizeObserver(fit).observe(document.body);show();fit();window.__sim={act,go,X,show,press,free}}
+</script></body></html>

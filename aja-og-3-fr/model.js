@@ -74,7 +74,6 @@ window.OG3_BUILD=(k,D)=>{
   k.part(id,g,{at:[0,0,6]});
   const w=k.group(R,X(x),Y(223),0),q=[[0,11.6,4],[0,7.4,9],[s*11.4,5.4,13],[s*12.4,4.6,13],[s*12.4,-4.6,13],[s*11.4,-5.6,13],[0,-7.6,9],[0,-11.6,4]];
   const c=new T.CurvePath;for(let i=1;i<q.length;i++)c.add(new T.LineCurve3(new T.Vector3(...q[i-1]),new T.Vector3(...q[i])));w.add(k.mesh?k.mesh(new T.TubeGeometry(c,80,.8,8),MET):new T.Mesh(new T.TubeGeometry(c,80,.8,8),MET));k.part('plock',w,{at:[s*12.4,0,13.5]})};
- iec('ps2',118,1);iec('ps1',1787,-1);
 
  iec('ps2',95,1);iec('ps1',1820,-1);
  {const g=k.group(R,X(74),Y(433),1.4);g.add(k.frame(14,12.4,1.8,.9,.5,TIN));g.add(k.box(12.4,11,.3,HOLE));k.put(g,k.box(4.4,1.8,.4,'#232527'),0,3.6,.1);for(let i=0;i<8;i++)k.put(g,k.box(.5,3,.3,GOLD),-3.6+i*1.02,-2.8,.2);for(const s of [-1,1])k.put(g,k.box(2.8,1.7,.5,'#d9dcdc'),s*4.4,4.3,1.3);k.part('eth',g,{at:[0,0,2]});k.put(R,k.box(14.6,4.2,.15,'#eef0f0'),X(74),Y(482),1.45)}

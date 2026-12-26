@@ -11,8 +11,13 @@ canvas{width:100%;aspect-ratio:1000/562;display:block;background:#e6e7e8;border-
 button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0f1112;border:1px solid #6b7376;border-radius:4px;min-height:44px;min-width:44px;padding:0 11px;cursor:pointer;touch-action:manipulation}
 button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
 .push{background:#eef2f1;color:#0f1717;min-width:64px}#rec[aria-pressed=true]{background:#d3222a;border-color:#d3222a;color:#fff}
+#list{background:#f4f6f5;color:#17191a;border-radius:4px;padding:14px 16px}#list h2{font:600 22px "Barlow Semi Condensed",Barlow,sans-serif;margin:2px 0 4px}#list p{margin:0 0 8px}#list .np{display:inline-block;background:#17191a;color:#fff;font-weight:600;font-size:14px;padding:2px 8px;border-radius:3px}
+#list .st{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#list .st span,#list .v span{display:inline-block;padding:3px 8px;border-radius:3px;border:1px solid transparent}#list .st span{border-color:#8b9492;cursor:pointer;padding:8px 12px}
+#list .r{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:4px 12px;border-top:1px solid #c6cccb;padding:7px 6px;cursor:pointer;align-items:center;min-height:44px}#list .r.w{grid-template-columns:1fr}#list .r>b{font-weight:600;overflow-wrap:anywhere}#list .sub>b{padding-left:20px}#list .v{display:flex;flex-wrap:wrap;gap:4px;overflow-wrap:anywhere}#list .h{cursor:default}
+#list .r.on{background:#dff1f0}#list span.on{background:#0f6f6c;color:#fff}#list span.ed{background:#a83216;color:#fff}#list .v .e{color:#5d6664}#list .v .e.on{color:#fff}[hidden]{display:none!important}
 </style></head><body><div id="wrap">
 <canvas id="c" width="2000" height="1124" tabindex="0" aria-label="Viewfinder screen"></canvas>
+<div id="list" hidden></div>
 <p id="src"></p>
 <div id="tip" aria-live="polite"></div>
 <div class="row">
@@ -157,7 +162,6 @@ function view(){R(0,0,W,H,'#fff');if(!s.osd)return;
   if(n==36){R(766,377,213,125,s.pick==36?'#a9dcdb':'#fff');B(766,377,213,125,'#58595b',2);HG.forEach((v,i)=>R(768+i*3.9,501-v*.5,4.1,v*.5,'#808285'))}
   if(n==37)tx('FBR',800,535,{sp:2});if(n==38){for(let i=0;i<4;i++)B(887+(i%2)*14,523+(i>1?14:0),11,11,K,1.2);tx('F1.6',q,535,{a:'right',sp:2,w:66})}}
  if(st['OUTPUT/DCC']==0){R(400,215,200,44,'#58595b');tx('BARS',500,237,{a:'center',c:'#fff',z:26})}
- if(s.ask){R(200,190,600,160,P);tx(s.ask,500,235,{a:'center',c:LT,z:28,w:560});['Execute','Cancel'].forEach((t,k)=>{const x=280+k*240;if(s.ev==k)R(x,280,200,44,HI);tx(t,x+100,302,{a:'center',c:s.ev==k?K:LT});hitR(x,280,200,44,()=>{s.ev=k;push()})})}
 }
 /* ---------- setup menu, p. 110 and 111 ---------- */
 const X=v=>(v-15)*1.0741,Y=v=>v*1.0741,RH=46;
@@ -176,13 +180,21 @@ function menu(){R(0,0,W,H,'#e6e7e8');const ps=pagesOf(s.m),p=ps[s.pi];
    else{const y=Y(91)+row*RH;R(X(391),y-20,X(913)-X(391),39,'#77787b');R(X(391),y-20,X(672)-X(391),39,HI);tx(i.n,X(398),y,{z:31,c:K,w:290,b:400});tx(':',X(680),y,{z:31,c:LT});tx(val(i),X(706),y,{z:31,c:LT,b:400})}}}}
 /* ---------- status screens, p. 60 (words only, so a plain list) ---------- */
 const ST=['CAMERA','AUDIO','VIDEO','ASSIGN SWITCH','BATTERY/MEDIA'];
-function status(){R(0,0,W,H,'#33383b');tx(ST[s.stat],30,36,{z:30,b:600,c:'#fff'});const yn=(t,n)=>get(t,n);
+/* ---------- plain text list, for menu pages that the manual describes in a table but does not draw ----------
+   rows: {n name, sub, on, v:[{t text, on, ed, e muted}], go(k)}. stops: [text, on, ed, go] */
+const plain=({title,text,stops=[],rows})=>{const b=$('list'),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},cls=o=>o.on?o.ed?'on ed':'on':'';b.textContent='';b.append(el('p','Not pictured in the manual','np'));if(title)b.append(el('h2',title));b.append(el('p',text));
+ if(stops.length){const d=el('div','','st');for(const[t,on,ed,go]of stops){const e=el('span',t,cls({on,ed}));e.onclick=go;d.append(e)}b.append(d)}
+ for(const r of rows){const d=el('div','','r'+(r.sub?' sub':'')+(r.on?' on':'')+(r.v.length?'':' w')+(r.go?'':' h'));d.append(el('b',r.n));if(r.v.length){const v=el('div','','v');r.v.forEach((o,k)=>{const e=el('span',o.t,(o.e?'e ':'')+cls(o));if(r.go)e.onclick=x=>{x.stopPropagation();r.go(k)};v.append(e)});d.append(v)}if(r.go)d.onclick=()=>r.go(0);b.append(d)}
+ b.hidden=false};
+function status(){const yn=(t,n)=>get(t,n);
  const L=[()=>[['White Bal',wb()+' '+kel()],['Gain',gainV()],['Zoom Speed',yn('Assignable SW','Zoom Speed')],['Zebra',yn('Zebra','Zebra Select')],['Skin Detail',yn('Skin Detail','Skin Detail')]],
  ()=>[...[1,2,3,4].map(i=>['CH-'+i,'level meter and input']),['Wind Filter',[1,2,3,4].map(i=>'CH'+i+' '+yn('Audio',`CH${i} Wind Filter`)).join('  ')]],
  ()=>[['Video Format',vfmt()],['Rec Mode',yn('Format','Rec Format')],['Output&i.LINK',yn('Input/Output','Output&i.LINK')],['SDI Output',yn('Input/Output','SDI Output')],['HDMI Output',yn('Input/Output','HDMI Output')],...(sd()?[]:[['Down Converter',yn('Input/Output','Down Converter')]])],
  ()=>page('Assignable SW').i.slice(0,8).map(i=>[i.n,val(i)]),
  ()=>[['Battery','capacity left'],['Charge Count','times charged'],['Media A','capacity, recording time and Life'],['Media B','capacity, recording time and Life']]][s.stat]();
- L.forEach(([a,b],i)=>{const y=92+i*52;R(30,y+24,940,1,'#5b6265');tx(a,30,y,{c:'#c3cbc9',z:27});tx(b,330,y,{c:'#fff',z:27,w:640})})}
+ plain({title:ST[s.stat],text:'The manual names what this screen shows, but has no picture of it.',stops:ST.map((t,k)=>[t,k==s.stat,0,()=>{s.stat=k;s.msg='';render()}]),rows:L.map(([a,b])=>({n:a,v:[{t:b}]}))})}
+/* the camcorder asks to confirm. The manual has no picture of that message */
+function askL(){plain({title:s.ask,text:'The camcorder asks you to confirm.',rows:['Execute','Cancel'].map((t,k)=>({n:t,on:k==s.ev,v:[],go(){s.ev=k;push()}}))})}
 /* ---------- thumbnail and clip properties, p. 96 and 102, with Sony's example values. Pictures left grey ---------- */
 const TC=['00:00:00:00','01:10:30:00','01:10:40:00','01:10:50:00','01:11:00:00','01:11:10:00','01:11:20:00','01:11:30:00','01:11:40:00','01:11:50:00','01:12:00:00','01:12:10:00'],LK=[0,1,6,7,8,11],BG='#a7a9ac',WH='#e9eaeb';
 const slotI=(x,y,t,off)=>{R(x,y,72,30,off?'#939598':WH);R(x+8,y+4,53,22,off?'#88898c':'#808285');tx(t,x+34,y+15,{c:off?'#6d6e71':'#fff',a:'center',z:25});poly([[x+64,y+10],[x+71,y+15],[x+64,y+20]],off?'#808285':'#fff');B(x,y,72,30,'#6d6e71',1.4)};
@@ -237,13 +249,13 @@ function go(t){const[a,j]=t.split('|'),[n,w]=a.split('@');s.msg='';s.ask='';let 
 
 function tip(){let h='',t='',p='';if(s.msg)t=s.msg;
  if(s.scr=='view'){const v=VF.find(v=>v[0]==s.pick);if(v){h=v[6];t=t||v[7];p=pg(v[8])}else{h=h||'Viewfinder';t=t||'Tap a sign on the screen to see what it means. The values are Sony\'s own examples, unless they follow the menu or a switch below.';p=pg('24 to 28')}if(s.ask){h='Execute or Cancel';t='The camcorder asks you to confirm. The manual does not give the exact words.';p=pg([47,111])}}
- else if(s.scr=='stat'){h='Status screen '+(s.stat+1)+' of 5: '+ST[s.stat];t=t||'STATUS up goes to the next one. The manual names what each screen shows but does not draw it, so this list is our own layout.';p=pg(60)}
+ else if(s.scr=='stat'){h='Status screen '+(s.stat+1)+' of 5: '+ST[s.stat];t=t||'STATUS up goes to the next one. The manual names what each screen shows but does not draw it, so this is a plain list.';p=pg(60)}
  else if(s.scr=='thumb'){h='Thumbnail screen';t=t||'Your clips as small pictures. Turn the knob to choose one. Press MENU ON/OFF for the THUMBNAIL menu. These are Sony\'s example values.';p=pg('96 to 101')}
  else if(s.scr=='prop'){h='Clip Properties';t=t||'Details of the clip, with Sony\'s example values. PREV and NEXT go to other clips.';p=pg(102)}
  else{const[q,i]=cur();if(s.lv==0){h=FULL[s.m]+' menu';t=t||'Push to go into this menu.';p=pg([108,109,110])}else if(s.lv==1){h=q?q.t:'Return';t=t||(q?q.w:'Goes back one level.');p=q?pg(q.p):pg(110)}else if(s.si<0){h='Return';t=t||'Goes back one level.';p=pg(110)}else{h=q.t+' > '+i.n;const o=optText(i),gr=grey(q,i);t=t||i.w+(gr?' '+gr:'')+(o&&o.length<240?' Choices: '+o+'.':'');p=pg(i.p)}}
  $('tip').innerHTML='';const b=document.createElement('b');b.textContent=h;$('tip').append(b,t+' '+p);
- $('src').textContent=s.scr=='menu'?'Drawn after the menu pictures in Sony\'s manual, pages 110 and 111, which are in grey.':s.scr=='stat'?'Our own list. Sony describes this screen in words only.':s.scr=='view'?'Drawn after the viewfinder pictures in Sony\'s manual, pages 24 and 26.':'Drawn after pages 96 and 102 of Sony\'s manual. The clip pictures are left grey.'}
-function render(){hit.length=0;g.setTransform(2,0,0,2,0,0);({view,menu,stat:status,thumb,prop})[s.scr]();tip();
+ $('src').textContent=s.scr=='menu'?'Drawn after the menu pictures in Sony\'s manual, pages 110 and 111, which are in grey.':s.scr=='stat'?'Sony describes this screen in words only.':s.ask?'Sony describes this message in words only.':s.scr=='view'?'Drawn after the viewfinder pictures in Sony\'s manual, pages 24 and 26.':'Drawn after pages 96 and 102 of Sony\'s manual. The clip pictures are left grey.'}
+function render(){const L=s.scr=='stat'||s.scr=='view'&&s.ask;cv.hidden=L;$('list').hidden=!L;hit.length=0;g.setTransform(2,0,0,2,0,0);({view:s.ask?askL:view,menu,stat:status,thumb,prop})[s.scr]();tip();
  $('rec').setAttribute('aria-pressed',!!rec);document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x?!!s[b.dataset.x]:st[b.dataset.s]==b.dataset.v));
  if(parent!=self)parent.postMessage({sim:{h:$('wrap').offsetHeight,state:{rec:!!rec,open:s.scr=='menu'}}},'*')}
 $('set').innerHTML=Object.entries(sw).map(([k,o])=>`<div class="sw"><span>${k}</span><div>${o.map((t,i)=>`<button data-s="${k}" data-v="${i}">${t}</button>`).join('')}</div></div>`).join('')+`<div class="sw"><span>DISPLAY (viewfinder)</span><div><button data-s="x" data-x="osd">ON</button></div></div><div class="sw"><span>All signs at once, as in the manual</span><div><button data-s="x" data-x="all">Show</button></div></div>`;

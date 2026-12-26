@@ -291,7 +291,7 @@ Guide({title:'Sony BRC-AM7',maker:'Sony',intro:'A 4K camera with a built-in 20×
  unsure:['The size and thickness of the infrared remote control. The help guide only shows its front.','How deep the lens front and the card slots are.','The back of the camera head and the inside of the arms.','The contacts inside the connectors.'],
  gaps:['The black camera is shown. Product pictures also show a white one.',
  'The supplied ceiling brackets, the wire rope and the QR code sticker on the bottom are not on the model.',
- 'The help guide draws the live screen, playback, the auto framing setup and one page of the web menu. The other web menu pages list the settings from the manual in the same style, and the manual does not show which kind of button each one has.',
+ 'The help guide draws the live screen, playback, the auto framing setup and one page of the web menu. The simulator shows the other web menu pages as plain lists, because the manual does not show which kind of button each one has.',
  'The page for auto framing files is only described in words, so it is shown as text.',
  'The deeper levels of the camera menu are not drawn in the help guide. The simulator shows them as plain lists.',
  'The manual gives no steps for the iris, the variable ND filter or the ECS frequency.',

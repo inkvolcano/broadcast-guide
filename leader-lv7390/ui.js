@@ -1,0 +1,14 @@
+/* Leader LV7390: names, keys and texts of the practice screen. Read by leader-ras/ (load this file first). Page numbers are the printed ones; the PDF page is 14 higher. */
+window.ZENUI = {
+  fam: '73', name: 'LV7390', models: ['LV7390'], manual: 'https://www.leader.co.jp/uploads/2024/10/lv7390_e.pdf', off: 14,
+  hello: ['Press the keys as on the instrument', 'The LV7390 has no screen of its own: this is the picture on the monitor that you connect. F•1 to F•7 belong to the menu at the bottom. All inputs have color bars in this copy.', '66'],
+  about: { LV7390: 'One rack unit high, without a screen of its own. It has four SDI inputs and shows them on a connected monitor.' },
+  panel: [{ n: 'MODE', keys: [['WFM', 'k:wfm'], ['VECT', 'k:vect'], ['PIC', 'k:pic'], ['AUDIO', 'k:aud'], ['STATUS', 'k:sta'], ['EYE', 'k:eye'], ['MULTI', 'k:mul'], ['Hold MULTI (SELECT)', 'h:mul']] },
+    { n: 'Instrument', keys: [['Power', 'k:pow'], ['Hold Power', 'h:pow'], ['CAP', 'k:cap'], ['INPUT', 'k:inp'], ['PSET', 'k:rcl'], ['Hold PSET', 'h:rcl'], ['SYS', 'k:sys'], ['Hold SYS (LOCK)', 'h:sys'], ['EXT', 'k:ext'], ['SHORTCUT', 'k:scut']] }],
+  pages: { menu: '40', tabs: '41', lock: '45', input: '48', multi: '65', op: '66', scut: '66', cap: '124', file: '125', chars: '42', frame: '124', preset: '128', recall: '130', power: '36', usb: '126', ext: '36', pos: '31', panel: '30' },
+  modes: { WFM: ['Waveform', 'The levels of the picture, drawn as a line from left to right.', '134'], VECT: ['Vector', 'The colors of the picture.', '164'], PIC: ['Picture', 'The picture itself, with markers and light levels.', '178'], AUDIO: ['Audio', 'Level meters of the audio in the signal. The audio unit SER03 adds more displays.', '207'], STATUS: ['Status', 'The signal format, errors, event log and data in the signal.', '259'], EYE: ['Eye pattern', 'Not yet available on this instrument.', '30'], MULTI: ['Several displays', 'Six layouts with several displays at once.', '65'] },
+  keys: { inp: ['INPUT', 'F•1 to F•4 choose the input. DISPLAY on SIMUL shows several inputs together.', '48'], sys: ['SYS', 'Settings of the instrument.', '95'], mem: ['Hold PSET', 'Turn F•D to a number, give a comment and press F•2 to store.', '128'], rcl: ['PSET', 'The function keys load a preset.', '130'], cap: ['CAP', 'Keeps the screen as a still picture.', '124'] },
+  layouts: [0, 'Vector, waveform, status and picture in four parts.', 'The picture large, with a small waveform and vector on it.', 'The vector large, with the waveform and picture small.', 'Up to three inputs next to each other: picture, waveform and vector.', 'Up to three inputs next to each other: picture above waveform.', 'Tally display with a large picture and a waveform.'],
+  skip: /^PIC>CINELITE>CINEZONE SETUP>BRIGHTNESS INFO/,
+  tabPages: { INPUT: 48, SYS: 104, CAP: 124, MEM: 128, RECALL: 130, WFM: 134, VECT: 164, PIC: 178, AUDIO: 207, STATUS: 259, MULTI: 65, EYE: 30 }
+};

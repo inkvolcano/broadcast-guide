@@ -1,0 +1,39 @@
+/* RTS IFB-325: explanations, tasks and gaps. p = printed page; the PDF page is 2 higher. */
+const MAN='https://products.rtsintercoms.com/download/99153';
+const open1='Disconnect the line and everything else from the beltpack.',open2='Take out the screws that hold the case. The parts drawing shows two on each side.';
+const CONTROLS=[
+ {id:'vol',n:'Volume knob',g:'top',what:'Sets how loud you hear the channel in your headset or earpiece.',use:'It is the only control you need while you work.',try:[['Louder','up'],['Softer','down']],p:[3,5],k:'level listen headphone louder softer lower gain turn down'},
+ {id:'led',n:'ON light',g:'top',what:'Glows green when the beltpack is connected to a working intercom channel.',pos:[['Green','The line brings power'],['Dark','No power on the line, or no line connected']],use:'The beltpack has no power switch. It turns on together with the intercom system.',try:[['Connect the line','plug'],['Unplug it','unplug']],p:[3,5],k:'power led indicator on off green'},
+ {id:'head',n:'Headset connector',label:'HEADSET',g:'conn',what:'6.35 mm (1/4 inch) jack for a headset or earset with a mono plug.',pos:[['Tip','Sound'],['Sleeve','Common of the sound']],use:'The manual names the RTS models 2233 and 2234 as examples.',spec:[['Headphones','150 to 600 ohm'],['Highest output','165 mW into 150 ohm']],p:[4,5],k:'earpiece earset jack headphones talent ifb ear pinout'},
+ {id:'plug',n:'Hole plug',g:'conn',what:'Closes a hole that has no use on this model. The manual keeps it for the future.',p:[5,7],k:'cover blank empty hole'},
+ {id:'line',n:'Intercom channel connector',label:'LINES',g:'conn',what:'3-pin female XLR that brings in the intercom line and the power.',pos:[['Pin 1','Common'],['Pin 2','Channel 1 sound and +32 V DC'],['Pin 3','Channel 2 sound']],use:'You hear one of the two channels. A jumper inside chooses which one; it leaves the factory on channel 2.',spec:[['Supply','32 V DC nominal'],['Current','50 to 80 mA'],['Input level','0 dBu (2 V peak to peak) nominal'],['Input impedance','200 ohm ±5%']],p:[3,4,5,6],k:'xlr power party line cable pinout input',go:'j3'},
+ {id:'screws',n:'Case screws',g:'body',what:'Two on each side hold the end covers. Take them out to reach the channel jumper.',warn:'Disconnect the line and everything else first.',p:[6,7,10],k:'open housing jumper'},
+ {id:'clip',n:'Belt clip',g:'body',what:'Holds the beltpack on your belt. Two screws fix it to the underside.',p:[7,10],k:'belt attach wear'},
+ {id:'case',n:'Case',g:'body',what:'Housing with a cover at each end.',spec:[['Width','88 mm (3.5 in)'],['Height','82.6 mm (3.25 in)'],['Depth','45.7 mm (1.8 in)'],['Weight','0.45 kg'],['Use','0 to 50 °C, 0 to 95% humidity without condensation'],['Storage','-20 to 80 °C, 0 to 95% humidity without condensation'],['Gain from the line','27 dB ±3 dB'],['Frequency response','250 Hz to 8 kHz, +1/-4 dB'],['Noise added to the line','Less than -60 dB']],p:[4,7],k:'size weight dimensions temperature specifications'}];
+const TASKS=[
+ {n:'Turn the sound up or down',say:'volume, louder, softer, too loud, lower gain, i want to lower gain',steps:['Turn the volume knob next to the green light.'],c:['vol'],p:[5]},
+ {n:'Set up the beltpack for a presenter',say:'talent, ifb, earpiece, first use, connect, start',steps:['Plug the headset or earset into HEADSET.','Connect the intercom line to the 3-pin connector.','Check that the green light comes on. There is no power switch.','Set the level with the volume knob.'],c:['head','line','led','vol'],p:[3,5]},
+ {n:'Find out why there is no sound',say:'silent, hear nothing, no audio, does not work, dead',steps:['Look at the green light. If it is dark, the line brings no power: check the cable and the intercom power supply.','If it is green, turn up the volume knob and check the headset plug. It must be a mono plug.','Check that the sound is on the channel this beltpack is set to. It leaves the factory on channel 2.'],c:['led','vol','head','line'],go:'j3',p:[3,4,5,6]},
+ {n:'Listen to the other channel',say:'channel 1, channel 2, switch channel, change channel, jumper',steps:[open1,open2,'Find jumper J3 on the circuit board.','Pins 2 and 3 joined is channel 2. Pins 4 and 5 joined is channel 1.','Close the case again.'],c:['screws','line'],go:'j3',p:[6,10]},
+ {n:'Choose an earpiece that fits',say:'headphones, impedance, earset, plug, connector type',steps:['Use one of 150 to 600 ohm with a 1/4 inch mono plug.','The tip carries the sound, the sleeve is the common.'],c:['head'],p:[4]}];
+const GAPS=[
+ 'Height: the manual says 82.6 mm (3.25 in), the data sheet of February 2012 says 127 mm (5 in). Photos of the unit fit the manual, so the model uses that. How the height divides over case, covers and knob is measured from photos.',
+ 'The thickness of 45.7 mm does not fit the manual\'s own drawing of the end faces: at the given width the case comes out about 31 mm thick, with the belt clip about 34 mm. The model follows the drawing.',
+ 'No photo with the belt clip in place was found. Its width follows figure 1 and its shape the parts drawing on page 10, so its exact length is not certain.',
+ 'The hole plug is black here, as in the parts list. On two used units in photos it is light colored.',
+ 'The word LINES is not in the manual\'s drawing. It is taken from the data sheet and from photos. The CE mark on that side is left out.',
+ 'The maker\'s logo on the sides is replaced by plain letters.',
+ 'The text on page 6 says to take out two screws at the top and two at the bottom of each side. The parts drawing and photos show two on each side, four in all.',
+ 'The manual gives the supply as 32 V DC, the data sheet as 30 V DC.',
+ 'There is no scale for the volume knob, so the practice copy shows only louder and softer. Which way is louder is not in the manual either.'];
+Guide({title:'RTS IFB-325 listening beltpack',maker:'RTS',example:'no sound',
+ manual:{url:MAN,name:'IFB-325 Portable User Station User Manual',date:'93507488000 revision E, August 2007',size:'20 pages, 1.2 MB',offset:2},
+ sources:[{n:'IFB-325 data sheet, February 2012',url:'https://products.rtsintercoms.com/download/98870'},{n:'IFB-325 product page, for shape and finish',url:'https://products.rtsintercoms.com/ap/en/ifb-325/'},{n:'Photos of a used unit, for the connector side and the prints',url:'https://reverb.com/item/91678213'}],
+ modelNote:'The width follows the manual. The end faces with the knob, light and connectors are measured from the manual\'s drawing, the grooves, screws and prints from photos of the unit.',
+ intro:'Listen-only beltpack for one channel of an RTS two-wire intercom, for example to feed a presenter\'s earpiece. Turn the model and tap the knob, the light or a connector to read what it does. Every explanation links to its page in the manual.',
+ dist:11,center:[0,-.05,0],floor:-1.02,
+ views:{hero:{n:'Knob side, from above',az:-32,el:28,d:11},front:{n:'Knob and light',az:0,el:0,d:8.5},conn:{n:'Connectors',az:180,el:0,d:8.5},rear:{n:'Connectors, from above',az:150,el:30,d:11},side:{n:'Side with name',az:-90,el:0,d:9.5},under:{n:'Underside with clip',az:205,el:-42,d:11}},
+ groups:[{id:'top',n:'Knob and light',zoom:7},{id:'conn',n:'Connections',zoom:7},{id:'body',n:'Case, screws and clip',zoom:10}],
+ controls:CONTROLS,tasks:TASKS,gaps:GAPS,
+ menus:{title:'Practice: line, volume and channel jumper',intro:'The beltpack has no display and no menu. Its one setting is a jumper on the circuit board. Connect the line and move the jumper here to hear which channel you get.',frame:'menu.html',tabs:[{n:'Inside the case',what:'One jumper on the circuit board. Disconnect the line before you open the case.',p:[6],items:[{n:'J3: channel you hear',what:'Pins 2 and 3 joined: channel 2, the factory setting, which matches other RTS equipment. Pins 4 and 5 joined: channel 1.',opts:['Channel 2','Channel 1'],p:[6],go:'j3'}]}]},
+ build(k){IFBModel(k)}});

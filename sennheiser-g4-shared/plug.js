@@ -11,7 +11,7 @@ function buildPlug(k,o){
  const hb=y=>20.7+(y-1.5)*.5/62.7;
  r.add(shell([[0,19.2,6.2],[.45,20.1,7],[1.5,20.7,7.5],[64.2,21.2,7.5]],body));r.add(shell([[64.2,21.2,7.5],[66.3,20.6,8.4],[68.4,19.7,9.5],[73,17.3,15],[73.6,16.8,16.6]],blk));
  /* display */
- {const F=k.face(null,'left',0,0,0);r.add(F);const g=new T.Group;g.add(k.rbox(22.7,39.8,.3,.7,k.mat('#040505',{roughness:.3,envMapIntensity:.4}),.05));const s=k.screen(28,13.4,1100,(c,w,h,st)=>{c.fillStyle=st.on===false?'#8b9a90':'#b3cfbd';c.fillRect(0,0,w,h);const q=h/GH*.98;c.save();c.translate((w-GW*q)/2,h*.01);g4Lcd(c,q,st.v?st:PK0);c.restore()});s.rotation.z=-Math.PI/2;k.put(g,s,0,0,.34);g.rotation.x=.008;k.put(F,g,2.3,Y(75.6),hb(28)-.24);k.part('display',g,{zoom:6.6,n:[0,0,1],az:-.12});
+ {const F=k.face(null,'left',0,0,0);r.add(F);const g=new T.Group;g.add(k.rbox(22.7,39.8,.3,.7,k.mat('#040505',{roughness:.3,envMapIntensity:.4}),.05));const s=k.screen(28,13.4,1100,(c,w,h,st)=>{c.fillStyle=st.on===false?globalThis.LCDOFF||'#8b9a90':globalThis.LCDBG||'#b3cfbd';c.fillRect(0,0,w,h);const q=h/GH*.98;c.save();c.translate((w-GW*q)/2,h*.01);(o.lcd||g4Lcd)(c,q,st.v?st:PK0);c.restore()});s.rotation.z=-Math.PI/2;k.put(g,s,0,0,.34);g.rotation.x=.008;k.put(F,g,2.3,Y(75.6),hb(28)-.24);k.part('display',g,{zoom:6.6,n:[0,0,1],az:-.12});
   const w=new T.Group;w.add(k.rbox(9,3,.2,.5,'#1d1015',.02));k.put(g,w,0,16.9,.32);k.part('ir',w,{zoom:6,n:[0,0,1]})}
  /* control end */
  {const E=k.face(null,'bottom',0,0,0);r.add(E);k.put(E,k.rbox(32.4,18,.5,1.6,k.mat('#0f1011',{roughness:.75,envMapIntensity:.25}),.15),0,11.4,-.1);const wh='#e9ebec';
@@ -24,7 +24,7 @@ function buildPlug(k,o){
   const l=new T.Group,lm=k.cyl(1.7,.5,'#3a1212');lm.material=new T.MeshBasicMaterial({color:'#ff2d20'});k.screens.push(s=>lm.material.color.set(s.led&&!s.led.on?'#4a1515':'#ff2d20').convertSRGBToLinear());l.add(lm);k.put(E,l,10.9,8.5,.35);k.part('led',l,{zoom:5.4,n:[0,0,1]});
   for(const s of [1,-1])k.put(E,N.screw(3.1,'#1d1f20'),s*16.4,0,-.75)}
  {const L=k.face(null,'front',0,0,0);const S=new T.Group;S.rotation.y=-Math.PI/2;r.add(S);k.put(S,N.screw(2.4,'#1d1f20'),0,Y(43.5),hb(60)-.8)}
- {const R=new T.Group;R.rotation.y=Math.PI/2;r.add(R);const t=k.text('ew G4',{h:2.6,w:500,color:'#c9cdce'});k.put(R,t,0,11,hb(11)+.04)}
+ {const R=new T.Group;R.rotation.y=Math.PI/2;r.add(R);const t=k.text(o.k2?'SKP 2000':'ew G4',{h:2.6,w:500,color:'#c9cdce'});k.put(R,t,0,11,hb(11)+.04)}
  /* battery cover, slides towards the arrow and opens at the XLR side */
  {const B=k.face(null,'right',0,0,0);r.add(B);const mk=real=>{const g=new T.Group;g.add(k.rbox(32,55,.35,.4,body,.1));k.put(g,k.rbox(32,.6,12,.2,body,.1),0,-27.4,-11.6);const tr=k.ext(k.shape([[-9.3,0],[9.3,0],[0,-16.2]]),.25,k.mat(old?'#1f2c35':'#0e0f10',{roughness:.8,envMapIntensity:.2}),.05);k.put(g,tr,0,-8.9,.3);if(real){k.part('door',g,{zoom:9,n:[0,0,1]})}return g};
   const g=mk(1);g.rotation.x=.008;k.put(B,g,0,27.5,hb(27)-.22);k.extra('open',g,true);const h=new T.Group,q=mk(0);k.put(h,q,0,-29.5,.2);h.position.set(0,55,hb(54));h.rotation.x=-1.85;B.add(h);k.extra('open',h);
@@ -33,5 +33,5 @@ function buildPlug(k,o){
  {const g=new T.Group;g.add(txTurn(k,[[73,12],[74.6,12.1],[74.8,12.3],[82.8,12.3],[83,12],[85.6,12],[85.9,11.6],[85.9,9]],blk));for(let i=0;i<64;i++){const a=i/64*2*Math.PI,q=k.box(.6,7.6,.6,'#232526');q.position.set(Math.sin(a)*12.35,78.8,Math.cos(a)*12.35);q.rotation.y=a;g.add(q)}r.add(g);k.part('ring',g,{zoom:6.4,n:[0,0,1],y:79});
   const x=new T.Group;x.add(txTurn(k,[[85.8,9.3],[89.3,9.4],[89.5,9.2],[89.5,7.4],[90.4,7.4],[90.6,7.8],[91.4,7.8],[91.5,8],[102.9,8],[103.5,7.6],[103.5,6.5]],blk));k.put(x,k.face(null,'top',0,0,0),0,0,0);const t=k.face(null,'top',0,102.9,0);x.add(t);t.add(k.cyl(6.6,.2,'#0c0d0d'));k.put(t,k.box(5.2,3.4,.2,'#000000'),0,5.1,.25);for(const [px,py] of [[4,0],[-4,0],[0,-4]]){k.put(t,k.cyl(1.05,.1,'#000000'),px,py,.2);k.put(t,k.ring(1.3,1.05,.12,N.met('#c9b98a')),px,py,.2)}
   k.put(x,k.box(2.8,11.8,1,dk),0,91.6,-7.7);r.add(x);k.part('xlr',x,{zoom:6.6,n:[0,0,1],y:94});
-  /* print on the shoulder, along the ring */const s=k.face(null,'top',0,73.64,0);r.add(s);const arc=(w,a0)=>[...w].forEach((c,i)=>{const a=a0+i*.118,m=k.text(c,{h:1.75,w:700,color:'#dfe2e3'});m.rotation.z=a;k.put(s,m,Math.sin(a)*14.7,-Math.cos(a)*14.7,.05)});arc('◂UNFIX',-.76);arc('FIX▸',.22)}
+  /* print on the shoulder, along the ring */const s=k.face(null,'top',0,73.64,0);r.add(s);const arc=(w,a0)=>[...w].forEach((c,i)=>{const a=a0+i*.118,m=k.text(c,{h:1.75,w:700,color:'#dfe2e3'});m.rotation.z=a;k.put(s,m,Math.sin(a)*14.7,-Math.cos(a)*14.7,.05)});if(!o.k2){arc('◂UNFIX',-.76);arc('FIX▸',.22)}}
  return r}

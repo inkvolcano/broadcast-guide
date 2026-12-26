@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Display menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap"><link rel="stylesheet" href="dlmenu.css"></head><body><main id="m"></main>
+<script src="content.js"></script><script src="dlrack.js"></script><script src="dlmenu.js"></script>
+<script>
+const CLOCK = { t: 'AES clock select', val: 'clk', mark: 'flash', stay: 1, p: 14, h: 'AES clock', w: 'Press ↓ for the other source. It flashes until you press SELECT. Press MENU to go back.', said: () => [['Saving new', 'setting']], items: [{ n: 'Internal clock', w: 'The unit uses its own clock. ↓ shows the other source.' }, { n: 'External clock', w: 'The unit takes its clock from outside. A flashing line is not selected yet: press SELECT to choose it.' }] };
+const ID = { t: 'Select ID', val: 'id', mark: 'flash', p: 14, h: 'Unit ID', w: 'Any number from 1 to 18. A flashing number is not in use yet: press SELECT to choose it.', said: n => [['Trying ID', n], ['Saving new ID', n]], items: [...Array.from({ length: 18 }, (_, i) => ({ n: i + 1 + '' })), { n: 'Unchanged', none: 1, w: 'Press SELECT here to keep the present ID.' }] };
+const view = (t, n, w) => ({ t, back: 1, p: 15, items: [{ n, h: 'Version', w }] });
+DLMenu({ manual: MAN, first: 'dl151', vals: { clk: 0, id: 0 }, defPage: 13, defText: 'This is what the display normally shows: the model and the ID of the unit. Hold MENU for about two seconds to open the menu.',
+  def: (m, v) => ['MIDAS ' + (/^dl15\d$/.test(m) ? m : 'dl151').toUpperCase(), 'LINE I/O UNIT ' + (v.id + 1)],
+  root: { t: 'Main menu', wrap: 0, p: 13, items: [
+    { n: '1 AES clock', h: 'Menu 1: AES clock', w: 'Chooses how AES50 is kept in step. Press SELECT to open it, ↓ for the next menu.', node: CLOCK },
+    { n: '2 Set ID', h: 'Menu 2: Set ID', w: 'Sets the network ID of the unit.', node: ID },
+    { n: '3 CBMA Version', h: 'Menu 3: CBMA version', w: 'Shows a version number of the unit.', node: view('CBMA Version', 'CBMA V 0.081', 'The number is the example from the manual. SELECT goes back.') },
+    { n: '4 Software Vers.', h: 'Menu 4: software version', w: 'Shows the software version.', node: view('V1.00 RC2', 'LineIO build 6', 'The version is the example from the manual. SELECT goes back.') }] } });
+</script></body></html>

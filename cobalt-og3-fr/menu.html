@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cobalt OG3-FR door panel</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--line:light-dark(#c9d6d5,#2c3b3b);--soft:light-dark(#e6f4f3,#172626);--ok:light-dark(#00605f,#7fdedb);--bad:light-dark(#a4271c,#ffa79e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}button,select,input{font:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+.outs .bx b{white-space:nowrap}.outs .bx span{text-align:right}#top h3{margin:0 0 10px}#top h3:not(:first-child){margin-top:14px}
+h3{font:600 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:6px 0 0}.pick{width:100%;font-size:16px;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:70px}#say p{margin:0}#say p+p{margin-top:4px}.note{font-size:14px;color:var(--mut);margin:0}
+label.f{display:grid;gap:3px;font-size:15px;color:var(--mut)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 14px;align-items:end}input[type=range]{width:100%;height:46px;accent-color:#00807e}
+ol{margin:0;padding:0;list-style:none;display:grid}li{padding:8px 0 8px 32px;position:relative;border-top:1px solid var(--line);color:var(--mut)}li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}li.now{color:var(--ink);font-weight:600}li.done{color:var(--ok)}li.done::before{background:currentColor}
+/* signal flow */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.2fr);gap:10px;align-items:center}.bx{border:2px solid var(--line);border-radius:6px;padding:10px}.bx b{display:block;font-weight:600}.bx span{color:var(--mut);font-size:15px}.outs{display:grid;gap:5px}.outs .bx{padding:6px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}.on{border-color:var(--ok)}.unit{background:#4a4b4f;color:#fff;border-color:#4a4b4f;text-align:center}.unit span{color:#dfe2e3}
+.lamp{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid #0006}
+/* switches */
+#dip{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start;max-width:640px}.sw{background:#fff;border:2px solid #222;border-radius:3px;display:grid;align-self:start}.sw button{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:4px;border:0;background:none;color:#111;padding:0 4px 0 10px;font-weight:600}
+.kn{display:block;position:relative;width:64px;height:28px;border:2px solid #222;background:#fff}.kn i{position:absolute;top:0;bottom:0;left:0;width:50%;background:#555;transition:left .12s}.kn.r i{left:50%}
+.lab{background:#54575b;color:#fff;border-radius:8px;padding:10px;font:600 15px/1.45 "Barlow Semi Condensed",Barlow,sans-serif}.lab .r{display:grid;grid-template-columns:1fr 1.2fr 1fr;text-align:center}.lab .a{background:#ffd257;color:#111;border-radius:4px}
+.jb{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:6px;background:none;color:var(--ink);padding:8px 10px;min-height:60px}.jb svg{width:62px}.jb b{display:block;font-weight:600}.jb span{color:var(--mut);font-size:15px}.jb b{color:var(--ink)}.lab .md{border-top:1px solid #aaa;text-align:center;margin-top:8px;padding-top:6px}
+.gen .lab{align-content:start;display:grid}.gen .lab .r{min-height:40px;align-items:center}.lab .r span{border-radius:4px;padding:2px}
+.fp{display:flex;align-items:center;gap:16px;background:#23262d;border-radius:8px;padding:18px;flex-wrap:wrap}.tb{width:52px;height:52px;border-radius:50%;border:3px solid #eef1f1;background:#14161a;display:grid;place-items:center;padding:0}.tb i{width:22px;height:22px;border-radius:50%;background:#4a4f55}.lcd{flex:1 1 230px;max-width:420px;background:#4550b8;color:#fff;border:3px solid #111;border-radius:3px;padding:10px 14px;font:600 20px/1.45 "Courier New",monospace;display:grid}.lcd.off{background:#12162c}.lcd span{white-space:pre;overflow:hidden}.ld{color:#fff;font-size:15px;display:grid;justify-items:center;gap:6px}.ld i{width:22px;height:22px;border-radius:50%;border:2px solid #0b0c0d}.tgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tg{min-height:46px;border:2px solid var(--ink);border-radius:4px;background:none;color:var(--ink);font-weight:600}.tg[aria-pressed=true]{background:var(--ink);color:var(--bg)}#flow:empty{display:none}@media(max-width:480px){#dip{grid-template-columns:104px minmax(0,1fr);gap:6px}.sw button{padding-left:4px}.lab{padding:10px 4px;font-size:14px}.flow{grid-template-columns:1fr}}
+.mk{outline:4px solid #ffb400!important;outline-offset:3px;border-radius:6px}@media(prefers-reduced-motion:no-preference){.mk{animation:mk .7s 3}@keyframes mk{50%{outline-color:transparent}}}
+.unit canvas{width:100%;margin-top:6px;border-radius:3px;display:block}#say{min-height:96px}
+@keyframes bl{50%{opacity:.1}}.lamp.blink{animation:bl 1.2s steps(1) infinite}
+</style></head><body class="gen"><div id="w">
+<div id="top"></div><div id="say" aria-live="polite"></div><div id="flow"></div><p class="note" id="note"></p>
+<h3><label for="task">Practice</label></h3><select id="task" class="pick"></select><ol id="steps"></ol></div>
+<script src="../cobalt-shared/dipui.js"></script><script src="ui.js"></script><script>OG3UI()</script></body></html>

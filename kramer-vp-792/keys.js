@@ -1,0 +1,1 @@
+const OSDMODEL = { v: 792, unlock: 'Press Up and Down together to unlock.', keys: [['next', 'Input'], ['up', 'Up'], ['menu', 'Menu', 'm'], ['down', 'Down']], combos: [['unlock', 'Up + Down', 'Unlocks the buttons'], ['vga', 'Menu + Up', 'Output to VGA'], ['mode', 'Menu + Down', 'Mode reset'], ['factory', 'Menu + Up + Down', 'Factory reset']] };

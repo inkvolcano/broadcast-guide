@@ -3,7 +3,7 @@
 const PKS=.04;
 function buildPack(k,o){
  const N=SN(k,PKS),T=k.T,old=o.s==1,r=k.group(null,0,-100*PKS,-12*PKS);r.scale.setScalar(PKS);
- const metal=k.mat(old?'#22303a':'#19191a',{roughness:.7,metalness:.1,envMapIntensity:.3,side:2}),pl=k.mat(old?'#131314':'#171718',{roughness:.75,metalness:0,envMapIntensity:.28,side:2}),dk=k.mat('#0e0f10',{roughness:.85,metalness:0,envMapIntensity:.2,side:2}),gloss=k.mat('#050606',{roughness:.18,metalness:0,envMapIntensity:.6,side:2}),steel=k.mat('#8d9090',{roughness:.42,metalness:.55,envMapIntensity:.6});
+ const metal=k.mat(o.k2?'#1d1e20':old?'#22303a':'#19191a',{roughness:.7,metalness:.1,envMapIntensity:.3,side:2}),pl=k.mat(old?'#131314':'#171718',{roughness:.75,metalness:0,envMapIntensity:.28,side:2}),dk=k.mat('#0e0f10',{roughness:.85,metalness:0,envMapIntensity:.2,side:2}),gloss=k.mat('#050606',{roughness:.18,metalness:0,envMapIntensity:.6,side:2}),steel=k.mat('#8d9090',{roughness:.42,metalness:.55,envMapIntensity:.6});
  const itp=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const [a,b]=[P[i-1],P[i]],p0=P[i-2]||a,p3=P[i+1]||b,t=(x-a[0])/(b[0]-a[0]),h=b[0]-a[0],m0=(b[1]-p0[1])/(b[0]-p0[0])*h,m1=(p3[1]-a[1])/(p3[0]-a[0])*h,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[1]+(t3-t2)*m1}return P.at(-1)[1]};
  const HW=y=>itp([[0,28.2],[1.5,29.8],[4,30.5],[20,31.3],[36,31.8],[50,31.3],[65,30.6],[79,29.6],[81,28.8],[82,27]],y),ZF=y=>itp([[0,4.3],[2,10.6],[4,15],[7,18.6],[11,20.8],[20,22],[30,22.6],[45,23],[60,23],[76,22.6],[80,22],[82,20]],y),ZB=y=>itp([[0,3.4],[1,1.4],[3,.4],[6,0],[80,0],[82,1]],y);
  const LIP=[[-31.5,49.8],[-30.7,49.8],[-25,49.2],[-16.5,46.2],[-5.2,40],[-.4,37.8],[5.5,36.7],[11.4,37.8],[16.7,41.4],[20.1,44.9],[25.3,48.5],[30.6,49.8],[31.5,49.8]],lip=x=>itp(LIP,x);
@@ -41,7 +41,7 @@ function buildPack(k,o){
  for(const [id,x,y,s] of [['up',15.6,46.6,'u'],['down',2.9,42,'d']]){const g=new T.Group;g.add(k.ring(2.95,2.65,.25,dk));g.add(k.cyl(2.65,.5,old?'#1a1b1c':'#111213'));k.put(g,txIcon4(k,s,2.7,'#3d4143'),0,0,.55);at(id,g,x,y,.1,{press:.3})}
  /* top: sockets and mute switch */
  {const g=k.rbox(41,19.4,1.5,2.6,pl,.35);g.rotation.x=-Math.PI/2;k.put(r,g,-3.8,81.7,10.8);const U=k.face(null,'top',0,83.2,0);r.add(U);const Y=z=>-z,tt=(s,x,z)=>{const t=k.text(s,{h:1.75,w:600,color:'#e8eaea'});t.rotation.z=Math.PI;k.put(U,t,x,Y(z),.06)};
-  const jack=(id,x,z)=>{const g=new T.Group;g.add(k.cyl(5.2,.12,'#141516'));g.add(k.cyl(3.6,.5,steel));k.put(g,k.ring(3.1,1.8,2.2,steel),0,0,.3);for(let i=0;i<4;i++)k.put(g,k.ring(3.3,1.8,.22,steel),0,0,.6+i*.45);k.put(g,k.cyl(1.8,.1,'#040404'),0,0,.35);k.put(U,g,x,Y(z),0);k.part(id,g,{zoom:4.5,n:[0,0,1]})};
+  const jack=(id,x,z)=>{const g=new T.Group;g.add(k.cyl(5.2,.12,'#141516'));g.add(k.cyl(3.6,.5,steel));k.put(g,k.ring(3.1,1.8,2.2,steel),0,0,.3);for(let i=0;i<4;i++)k.put(g,k.ring(3.3,1.8,.22,steel),0,0,.6+i*.45);k.put(g,k.cyl(1.8,.1,'#040404'),0,0,.35);if(o.k2&&id=='mic')for(const a of [90,210,330])k.put(g,k.cyl(.36,.7,'#c9a95a'),.95*Math.cos(a*Math.PI/180),.95*Math.sin(a*Math.PI/180),.4);k.put(U,g,x,Y(z),0);k.part(id,g,{zoom:4.5,n:[0,0,1]})};
   if(o.iem){jack('phones',9.2,6.6);tt('PHONES',9.4,13.6);
    /* volume knob with its printed scale; measured on the outline drawing, seen from above: x to the right, z to the front */
    const kx=-13.4,kz=8.4,sc=new T.Group,ln=k.mat('#dfe2e2',{roughness:.6}),pt=(a,r)=>[r*Math.cos(a),r*Math.sin(a)],D=Math.PI/180;
@@ -55,15 +55,16 @@ function buildPack(k,o){
    k.put(r,kn,kx,83.1,kz);k.part('volume',kn,{zoom:5,n:[0,0,1],y:6});
    /* the groove points at the scale: OFF at 26 degrees, then clockwise to 10 at -208 degrees */
    k.screens.push(s=>{const v=s.v||PK0.v||{},n=s.on===false?0:v.vol??5;kn.rotation.y=(n?-2-(n-1)*22.4:26)*D})}
-  else if(o.ek){if(!old){jack('phones',-16.5,6.7);tt('PHONES',-14.4,14.6)}jack('afout',10.6,6.7);tt('AF OUT',10.6,14.6)}
+  else if(o.ek){if(!old||o.k2){jack('phones',-16.5,6.7);tt('PHONES',-14.4,14.6)}jack('afout',10.6,6.7);tt('AF OUT',10.6,14.6)}
   else{jack('mic',-16.9,6.6);tt('MIC/LINE',-15.8,14.8);const g=new T.Group;g.add(k.rbox(11.6,6.4,.15,3.2,'#070808',.02));const n=new T.Group;n.add(k.rbox(5,3.7,1.1,.5,'#202224',.2));for(let i=-2;i<3;i++)k.put(n,k.box(.35,3.4,.3,'#3b3f42'),i*.8,0,1.2);k.put(g,n,1.4,0,.05);k.screens.push(s=>{n.position.x=s.mute?-1.4:1.4});k.put(U,g,-3.7,Y(12.4),0);k.part('mute',g,{zoom:4.5,n:[0,0,1]});tt('MUTE',o.s==3?-2.6:7,o.s==3?6.6:12.4);
    if(o.s==3){const g=new T.Group;g.add(k.ring(5.2,4.7,.12,'#0a0b0b'));g.add(k.cyl(4.8,.06,'#17181a'));g.add(k.ring(2.3,1.4,.3,steel));g.add(k.cyl(1.35,.12,'#030303'));k.put(U,g,10.4,Y(10.9),0);k.part('rms',g,{zoom:4.5,n:[0,0,1]})}}}
  /* antenna */
  {const g=new T.Group,q=k.mat('#121314',{roughness:.75,envMapIntensity:.3});const cy=(r0,r1,h,y)=>{const m=k.mesh(new T.CylinderGeometry(r1,r0,h,28),q);m.position.y=y+h/2;g.add(m)};cy(4.5,4.3,1.6,0);cy(2,1.6,14,1.4);for(let i=0;i<7;i++){const a=3.5-i*.2;cy(a,a-.12,1.15,1.9+i*1.85)}cy(1.15,1.15,56,15);{const t=k.mesh(new T.SphereGeometry(1.75,20,10,0,7,0,Math.PI/2),q);cy(1.75,1.75,8.7,69.6);t.position.y=78.3;g.add(t)}k.put(r,g,23,81.8,9.6);k.part('ant',g,{zoom:12,n:[0,0,1],y:30})}
  /* side catches */
  for(const s of [1,-1]){const g=new T.Group;g.add(k.rbox(8.6,5.6,1.2,.7,pl,.25));k.put(r,g,s*31.5,43.6,17.4);g.rotation.y=s*Math.PI/2;g.children[0].rotation.z=Math.PI/2;if(s>0)k.part('catch',g,{zoom:7,n:[0,0,1]})}
+ if(o.k2&&!o.iem)for(const z of [8.6,13.2])k.put(r,k.box(.4,6.4,2,steel),31.6,44.6,z);
  /* back: label field, clip */
- {const B=k.face(null,'right',0,0,-.02);r.add(B);k.put(B,k.rbox(36.7,51.6,.12,1,k.mat(old?'#26333b':'#1c1d1e',{roughness:.5,envMapIntensity:.35}),.02),0,42.3,0);
+ {const B=k.face(null,'right',0,0,-.02);r.add(B);k.put(B,k.rbox(36.7,51.6,.12,1,k.mat(old&&!o.k2?'#26333b':'#1c1d1e',{roughness:.5,envMapIntensity:.35}),.02),0,42.3,0);
   const g=new T.Group,p=s=>[[22.4*s,43,.9],[23.8*s,50,.9],[23.2*s,74.5,.9],[22*s,77.6,1.1],[20.4*s,78,3],[19.4*s,77.4,5],[19*s,74,5.6],[19*s,40,1.8],[19*s,32.6,1],[18.8*s,29,2.8],[17*s,27.2,3.7]];g.add(k.cable([...p(1),...p(-1).reverse()],.95,steel));for(const s of [1,-1]){k.put(g,k.rbox(4,11.8,2.2,2,pl,.4),22.4*s,43,0);k.put(B,N.screw(2.5,'#2b2d2e'),17.6*s,76.6,0);k.put(B,N.screw(2.5,'#2b2d2e'),26.8*s,37.3,0)}k.put(B,g,0,0,.1);k.part('clip',g,{zoom:9,n:[0,0,1],y:0})
   /* hinge pins */ for(const s of [1,-1]){const c=k.cyl(1.4,.3,steel);c.rotation.y=s*Math.PI/2;k.put(r,c,s*30.1,3,3.6)}}
  /* inside: strip with the hidden keys, battery compartment */
@@ -75,7 +76,7 @@ function buildPack(k,o){
  k.extra('open',ins);
  /* lid */
  const lid=()=>{const g=new T.Group;g.add(skin(1.6,lip,11.5,.0,pl));g.add(skin(1.8,x=>lip(x)-.02,11.5,1.1,k.mat('#2c2d2f',{roughness:.8,envMapIntensity:.25,side:2})));{/* rim between the outer and inner skin */const a=[],b=[],H=half(40,11.5),I=half(40,11.5,1.1);H.forEach(([x],j)=>{const y=lip(x),p=half(y,11.5)[j],q=half(y,11.5,1.1)[j];a.push([p[0],y,p[1]]);b.push([q[0],y-.02,q[1]])});g.add(grid([a,b],pl))}return g};
- const l0=lid();{const t=k.text('ew G4',{h:2.1,w:500,color:'#d7dadb'});k.put(l0,t,.8,18.9,surf(0,18.9)+.08)}r.add(l0);k.extra('open',l0,true);
+ const l0=lid();{const t=k.text(o.tag??'ew G4',{h:2.1,w:500,color:'#d7dadb'});k.put(l0,t,.8,18.9,surf(0,18.9)+.08)}r.add(l0);k.extra('open',l0,true);
  const l1=lid();for(const [x,y] of [[-4,12],[4,24]])k.put(l1,k.box(14,2.4,3,'#3a3c3e'),x,y,surf(x,y)-2.4);const h=new T.Group;h.position.set(0,3,3.6);l1.position.set(0,-3,-3.6);h.add(l1);h.rotation.x=1.95;r.add(h);k.extra('open',h);k.part('lid',h,{zoom:12,n:[0,0,1]});
  return r}
 function txIcon4(k,s,r,c){const T=k.T,q=r*.5;return k.mesh(new T.ShapeGeometry(k.shape(s=='u'?[[-q,-q*.7],[q,-q*.7],[0,q]]:[[-q,q*.7],[q,q*.7],[0,-q]])),new T.MeshBasicMaterial({color:c,side:2}))}

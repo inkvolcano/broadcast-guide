@@ -1,0 +1,47 @@
+/* The DJI Assistant app for the Ronin-MX, from the user manual v1.2, pages 18 to 25. p = page, scr = the page of the app, v = choices the manual names. */
+const MENUS={frame:'menu.html',title:'DJI Assistant app',tabs:[
+{n:'Wizard',c:'led',scr:'wiz',what:'The settings you use most, on one page. Values are the ones in the pictures in the manual.',items:[
+ {id:'wiz',n:'Wizard page',at:'Gimbal, Wizard',p:[18,19],what:'Has the motor settings, Camera Type, Live Data, SmoothTrack and the speed of the sticks.'},
+ {id:'ctype',n:'Camera Type',at:'Wizard, or Gimbal, Motor',p:[19,20,44],what:'Sets the motors for the weight of your camera. Do this first.',v:['DSLR Camera','Mirrorless','RED Camera'],exp:{'DSLR Camera':'For the Canon 5D Mark III and cameras of about that weight.',Mirrorless:'For the Panasonic GH4 and cameras of about that weight.','RED Camera':'For a RED and cameras of about that weight.'},k:'preset weight'},
+ {id:'live',n:'Live Data',at:'Wizard, or Gimbal, Motor',p:19,what:'Power and angle of each motor. Power close to 0 is good. More than 10 often means bad balance. Angle is measured from the center.'},
+ {id:'ctlspd',n:'Control Speed Adjustment',at:'Wizard',p:19,what:'The highest speed of pan and tilt, when a stick is pushed all the way.'}]},
+{n:'Gimbal',c:'tiltm',scr:'gim',what:'Three pages: Motor, SmoothTrack and Push Mode.',items:[
+ {id:'g-mot',n:'Motor',at:'Gimbal',scr:'gim',to:'mot',p:20,what:'How strongly the motors work.'},
+ {id:'atune',n:'Auto Tune Stability',at:'Gimbal, Motor',scr:'mot',p:20,what:'Sets the stiffness of each motor by itself. Use it only when the Camera Type alone is not good enough.',k:'calibrate'},
+ {id:'stiff',n:'Stiffness',at:'Gimbal, Motor',scr:'mot',p:[20,44],what:'How much power the motors use to hold the camera. As high as possible without vibration. An axis vibrates: lower it.',k:'shaking vibration'},
+ {id:'stren',n:'Strength',at:'Gimbal, Motor',scr:'mot',p:21,what:'Higher gives smaller errors in the position. Only for experts.'},
+ {id:'outf',n:'Outfilter',at:'Gimbal, Motor',scr:'mot',p:[21,44],what:'Raise it when the gimbal vibrates very fast. Else keep it at 0.'},
+ {id:'cont',n:'Control',at:'Gimbal, Motor',scr:'mot',p:21,what:'Higher corrects more of the shaking. Only for experts.'},
+ {id:'g-st',n:'SmoothTrack',at:'Gimbal',scr:'gim',to:'smt',p:20,what:'How the camera follows the handle bar.'},
+ {id:'stmode',n:'SmoothTrack Mode',at:'Gimbal, SmoothTrack',scr:'smt',p:[19,20],what:'The camera follows the handle bar smoothly. On or off for each axis: pan, tilt and roll.',k:'follow'},
+ {id:'stadj',n:'SmoothTrack Adjustments',at:'Gimbal, SmoothTrack',scr:'smt',p:[19,20],what:'Three values for each axis.',opts:'Speed: how fast the camera follows. Deadband: how much you can move before the camera follows. Accel: how closely the camera follows. Too much makes a heavy camera shake',k:'speed deadband acceleration'},
+ {id:'sttest',n:'Test Speed',at:'Gimbal, SmoothTrack',scr:'smt',p:[19,20],what:'Moves the camera to show the speed. Keep the space around the camera free.'},
+ {id:'g-push',n:'Push Mode',at:'Gimbal',scr:'gim',to:'push',p:21,what:'Move the camera by hand, and the trim.'},
+ {id:'man',n:'Manual Adjustment',at:'Gimbal, Push Mode',scr:'push',p:21,what:'Lets you move the pan and tilt axes by hand while the gimbal is on.',k:'push'},
+ {id:'trim',n:'Trim',at:'Gimbal, Push Mode',scr:'push',p:21,what:'Corrects an axis that is not at the center. The default for the center is 0°.',k:'level horizon'}]},
+{n:'Control',c:'rcright',scr:'ctl',what:'The remote controller and the Thumb Controller.',items:[
+ {id:'c-dead',n:'Deadband',at:'Control',scr:'ctl',to:'dead',p:21,what:'How far you must move a stick before the gimbal moves. Separate for the Thumb Controller and the remote operator.'},
+ {id:'c-max',n:'Maximum Speed',at:'Control',scr:'ctl',to:'max',p:21,what:'The highest speed of the sticks. The first half of the stick reacts slowly, the last half faster.'},
+ {id:'c-smo',n:'Smoothing',at:'Control',scr:'ctl',to:'smo',p:22,what:'How softly the camera stops when you let go of the stick. At 0 it stops at once.'},
+ {id:'c-end',n:'Endpoint',at:'Control',scr:'ctl',to:'end',p:22,what:'How far the camera can turn to the left, right, up and down. 0 for pan means no end: it can turn round and round.',k:'limit range'},
+ {id:'endt',n:'Test Endpoints',at:'Control, Endpoint',scr:'end',p:22,what:'Moves the camera to its endpoints. Keep the space around the camera free. With pan at 0, the pan axis does not move.'},
+ {id:'c-chan',n:'Channels',at:'Control',scr:'ctl',to:'chan',p:[22,23],what:'Shows how the sticks move.'},
+ {id:'chan',n:'Stick functions',at:'Control, Channels',scr:'chan',p:[22,23],what:'Choose which stick moves pan, tilt and roll. Each one can also be reversed (REV).',k:'reverse invert stick'},
+ {id:'c-set',n:'Settings',at:'Control',scr:'ctl',to:'set',p:[22,23],what:'Priority and speeds.'},
+ {id:'prio',n:'Controller Priority',at:'Control, Settings',scr:'set',p:22,what:'Which controller wins when both send at the same time.',v:['Remote Operator','Thumb Controller']},
+ {id:'ptspd',n:'Pan/Tilt Remote Speed Adjustment',at:'Control, Settings',scr:'set',p:23,what:'One speed for pan and tilt together, or two separate ones.',v:['Combined','Independent']},
+ {id:'speedpre',n:'Speed Toggle Presets',at:'Control, Settings',scr:'set',p:[23,35],what:'The SmoothTrack speeds of the FUNCTION switch: Fast, Normal and Slow. While the remote controller is on, these are used in place of the SmoothTrack settings of the app.',k:'function switch'}]},
+{n:'Viewer',c:'panm',scr:'view',what:'Live values of the gimbal.',items:[
+ {id:'vdat',n:'Power and Angle',at:'Viewer',p:23,what:'Power and angle of each axis, as numbers and as a graph.',v:['Power','Angle']},
+ {id:'vbat',n:'Voltage, Temperature, Time',at:'Viewer',p:23,what:'The voltage of the battery, the temperature of the electronics and how long the gimbal is on.'}]},
+{n:'More',c:'batt',scr:'more',what:'Modes, calibration and default settings.',items:[
+ {id:'hmode',n:'Handheld or Car Mount Mode',at:'More',p:23,what:'Choose Car Mount Mode on a car or jib. The horizon then stays level with the car in fast turns.',v:['Handheld','Car Mount Mode'],k:'vehicle jib'},
+ {id:'brief',n:'Briefcase Mode',at:'More',p:24,what:'On: tilt the gimbal 90° and it becomes slim, close to your body. Off: the camera can roll when you tilt the gimbal far.',v:['On','Off']},
+ {id:'mkill',n:'Motor Kill',at:'More',p:24,what:'Motors off while the gimbal stays on. Put the gimbal in its normal position before you turn the motors on again.',v:['On','Off']},
+ {id:'rollc',n:'Roll Control',at:'More',p:24,what:'Off: the remote controller and the Thumb Controller cannot move the roll axis.',v:['On','Off']},
+ {id:'irec',n:'Internal Receiver',at:'More',p:24,what:'Off: only a device on D-Bus or Lightbridge can control the gimbal.',v:['On','Off']},
+ {id:'invert',n:'Camera Base Invert',at:'More',p:24,what:'Turn it on when the camera is mounted upside down. Else the gimbal turns back at the start and hits the lens. The text of the manual says it is on by default, its picture shows it off.',v:['On','Off']},
+ {id:'asleep',n:'Auto Sleep',at:'More',p:25,what:'Tilt the roll axis 75° or more and the motors turn off, while the battery stays on. Put the axes back level to wake the gimbal. With Auto Sleep off, do not hold the gimbal like that: it may get damaged.',v:['On','Off']},
+ {id:'cal',n:'Calibrate System',at:'More',p:25,what:'Only when an axis drifts. Put the gimbal on the tuning stand, completely still, with room to point the lens straight down. Do not touch it until it is done.',k:'drift'},
+ {id:'btest',n:'Balance Test',at:'More',p:25,what:'Checks the balance of the tilt and roll axes. Keep the space around the camera free.'},
+ {id:'reset',n:'Restore Default Settings',at:'More',p:25,what:'Sets everything in the app back to the factory settings.',k:'factory reset'}]}]};

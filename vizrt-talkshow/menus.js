@@ -1,0 +1,60 @@
+/* Texts of the practice screens: [id, name, what, options, page] */
+const TKT=[
+ ['TalkShow Desktop','desk','The main screen of the unit, with a picture for each caller.',[
+  ['gear','Setup','The gear next to the clock opens the Setup panel.','',18],
+  ['cgear','Configure channel','Move the pointer to the bar under a picture. A gear appears next to the name of the channel. Click it.','',18],
+  ['talk','Talk Back','Hold this button to speak to the caller privately, and let go to give the normal sound back. Hold CTRL and click to keep it on, for example for several callers.','',16],
+  ['over','Overlays','Lines over the picture to check safe zones, and sound meters.','Title Safe, 4:3 Safe, VU',11],
+  ['hp','Headphones source','Chooses the sound for the PHONES socket and the XLR outputs.','',16],
+  ['vol','Volume','The level for the PHONES socket and the XLR outputs.','',16],
+  ['disp','DISPLAY','Chooses which pictures you see.','RETURN with 1 to 4, all four, SCOPES, Skype TX, or one channel',27],
+  ['scope','SCOPES','Shows a waveform and a vectorscope, to check the level and the color of the picture.','',11],
+  ['tx','Skype TX','Starts the program for the calls.','',27]]],
+ ['Setup','setup','Settings for the whole unit. Click the gear next to the clock.',[
+  ['std','Video Standard','NTSC for North America and parts of Asia, otherwise PAL.','NTSC, PAL',18],
+  ['ofmt','Output Format','The format of all video outputs, both SDI and NDI.','',18],
+  ['gain','Headset Listen Gain','How loud you hear the headset for Talk Back.','',16],
+  ['gen','Genlock','Locks the video output to the reference on the GENLOCK connector.','On, off',25],
+  ['ref','Reference Type','Choose the kind of reference signal that you connected.','HD (Tri-Level), SD (Bi-Level)',25],
+  ['pos','Vertical Position, Horizontal Position, Phase','Fine tuning of the timing. Use a waveform monitor and a vectorscope.','',42],
+  ['cen','Center Frequency','Only works without a reference signal. Send color bars through and turn it until the vectorscope stands still.','',42]]],
+ ['Channel: Skype Video','video','The color of the caller\'s picture.',[
+  ['acol','Auto Color','Corrects the color when the light at the caller changes. Often this is all you need.','On, off',19],
+  ['multi','Multicam','VS 4000: treats several callers in the same light as one group.','On, off',19],
+  ['listen','Listen Only','VS 4000: the picture follows the group, but its own colors do not count.','On, off',20],
+  ['proc','Proc Amp','Switches the sliders below it on. They work after Auto Color.','On, off',20],
+  ['bri','Brightness, Hue, Contrast, Saturation','Brightness goes from -50 to +50, hue from -180° to +180°, contrast from 25 to 400 % and saturation from 0 to 500 %.','',20],
+  ['wb','White Balance','Drag from the color field to a part of the picture that must be white.','',20],
+  ['adv','Advanced Color','Brightness and contrast for each color. U Offset shifts between yellow and blue, V Offset between green and red.','',20]]],
+ ['Channel: Skype Audio','audio','The sound of the caller on its way to the studio.',[
+  ['lev','Level','The level of the sound that goes to the studio.','',21],
+  ['eq','Equalizer','Seven sliders that make low, middle or high tones louder or softer. Reset puts them back to 0 dB.','60, 150, 400, 1k, 2.4k, 6k, 12k',21],
+  ['comp','Compressor / Limiter','Keeps loud sounds in check. Threshold is the level from which it works, Ratio how strong. Attack and Release say how fast it starts and stops. The gain makes the result louder.','Threshold, Ratio, Attack, Release, Makeup Gain',22],
+  ['gate','Noise Gate','Silences sound below the level that you set.','On, off and Level',23]]],
+ ['Channel: Return to Caller','ret','The picture and sound that the caller gets back from the studio.',[
+  ['vsrc','Video Source','Chooses the picture for the caller.','',23],
+  ['vfmt','Video Format','Leave it on Auto-detect. Choose a format yourself only if the result is wrong.','',23],
+  ['asrc','Audio Source','Chooses the sound for the caller. Use a mix without the caller\'s own voice (mix minus), or the caller hears an echo.','',24],
+  ['atyp','Audio Types','The kind of sound in that source.','',24],
+  ['rlev','Sound channels','A meter and a slider for each of the four sound channels.','',24],
+  ['mute','Mute','Click the speaker above a sound channel. With a mix for each caller on its own sound channel, silence all but the right one.','',24]]],
+ ['Skype TX: sign in and channels','sky','The program for the calls. It runs on the TalkShow itself or on another computer in the network.',[
+  ['sign','Sign in','Sign in with a Skype or Microsoft account. It is used for all channels.','',28],
+  ['add','Add a Skype TX unit','Type the name or the IP address of the unit and click +. On the unit itself you can type localhost.','',29],
+  ['claim','Multiple channels found','Click the channel that you want to use. It then belongs to this account.','Channel 1 to 4',29],
+  ['view','Channel View','In the menu at the right. Compact hides the lower part of the columns.','Full, Compact',30],
+  ['out','Sign Out','Signs this channel out.','',30]]],
+ ['Skype TX: calls','call','Making and receiving calls.',[
+  ['con','Contacts','The list with the people you can call. A star puts someone in Favorites.','',36],
+  ['cam','Call a contact','Click the camera next to a name and then a free channel.','',34],
+  ['place','Place a call to','Type a Skype name or Microsoft account and click the camera. Put live: in front of a Microsoft account.','',35],
+  ['hang','Hang up','The red button ends the call.','',35],
+  ['snap','Snapshot','Saves a still picture of the caller, to show when the video gets bad.','',35],
+  ['inc','Incoming calls','Choose who may call you.','Do not allow incoming calls, contacts only, anyone',36]]],
+ ['Skype TX: lower part of a column','low','Three buttons at the bottom of each column choose what you see here.',[
+  ['info','Call quality','Shows data about the picture that comes in and the picture that goes back.','Incoming, Outgoing',30],
+  ['chs','Channel settings','The gear opens the lists Video Output, Audio and Information.','',30],
+  ['noc','When not on call','What goes to the studio if there is no call.','Test signal, NoCall picture, black',31],
+  ['dis','Disable all Skype audio processing','The manual advises to switch this on in a well prepared system.','On, off',31],
+  ['fall','Auto-Fallback Mode','What goes to the studio when the video gets bad: always the caller, automatically the snapshot, or always the snapshot.','Caller, automatic, snapshot',35],
+  ['minr','Minimum Resolution','Below this size the snapshot takes over in the automatic mode.','',35]]]];

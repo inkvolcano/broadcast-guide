@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RCP-200 screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d6cade;color:#1d1022;font:16px/1.4 Barlow,Arial,sans-serif;padding:12px}
+main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+section{display:grid;gap:8px;align-content:start;min-width:0}canvas{width:100%;display:block;border-radius:4px;background:#222;cursor:pointer;touch-action:manipulation}
+.r{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.r8{grid-template-columns:repeat(8,1fr);gap:0}
+button{font:700 13px/1.05 Barlow Semi Condensed,Arial;color:#111;background:#fff;border:2px solid #7a6d80;border-radius:6px;min-height:40px;padding:2px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+button.on{background:#bff36a;border-color:#3f6b00}button.red{background:#c8102e;color:#fff;border-color:#7d0a1d}button.grn{background:#7ddc7a;border-color:#1f6b1d}button.blu{background:#8cc6ff;border-color:#0b4f96}button.off{color:#6d6572;background:#e9e3ec}
+.k{display:grid;gap:3px;justify-items:center}.k button{width:92%;font-size:18px;min-height:36px}.k .p{width:min(44px,92%);height:44px;border-radius:50%;background:#2a2a2c;color:#fff;font-size:11px;border-color:#000}.k[data-x] button{opacity:.35}
+#n{grid-column:1/-1;margin:0;min-height:2.8em;background:#fff;border-radius:6px;padding:8px 12px}h2{font:700 16px/1.2 Barlow Semi Condensed,Arial;margin:0}
+@media(max-width:480px){.r{gap:4px}.r button{font-size:10.5px;border-width:1px}.k button{font-size:18px}.k .p{font-size:9px}}
+:focus-visible{outline:3px solid #0b42e0;outline-offset:2px}
+</style></head><body><main>
+<p id="n" role="status"></p>
+<section><h2>Left screen: find a device</h2><canvas id="l" width="800" height="480" aria-label="Left touch screen"></canvas>
+<div class="r" id="sk"></div><div class="r" id="vw"></div><div class="r" id="lk"></div></section>
+<section><h2>Right screen: set the device</h2><canvas id="c" width="800" height="480" aria-label="Right touch screen"></canvas>
+<div class="r r8" id="kn"></div><div class="r" id="rk"></div></section>
+</main><script src="screens.js"></script><script>
+const P=RCP(),s=P.s,$=i=>document.getElementById(i),L=$('l').getContext('2d'),C=$('c').getContext('2d');
+const mk=(o,a)=>a.forEach(([k,t])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=t;b.onclick=()=>{P.key(k);D()};$(o).append(b)});
+for(let i=0;i<6;i++){const b=document.createElement('button');b.setAttribute('aria-label','Soft key '+(i+1));b.onclick=()=>{const q=P.sk[i];s.note='';if(s.stby||s.lock)P.key('sk');else if(q)q.f();else s.note='This key has no job here, so it is dark.';D()};$('sk').append(b)}
+mk('vw',[['list','LIST'],['groups','GROUPS'],['router','ROUTER'],['custom','CUSTOM'],['dia','DIAGRAM'],['pic','PICTURE']]);
+mk('lk',[['esc','ESC / BACK'],['fav','FAVORITE'],['alt','ALT'],['pnl','PNL LOCK'],['cfg','CONFIG'],['alm','ALARMS']]);
+mk('rk',[['ctl','CTRL LOCK'],['home','HOME'],['rdef','RESTORE DEFAULTS'],['rpre','RESTORE PRESET'],['undo','UNDO'],['lk','LOCK']]);
+for(let i=0;i<8;i++){const d=document.createElement('div');d.className='k';const f=(n,t,a,c)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',`Knob ${i+1}: ${a}`);if(c)b.className=c;let h;const go=()=>{const k=P.kn[i];s.note='';if(s.stby||s.lock)P.key('kn');else if(s.ctl)s.note='The knobs are locked. Press CTRL LOCK.';else if(!k)s.note='This knob has no job on this page.';else if(n)k.t?k.t(n):s.note='Push this knob, do not turn it.';else k.p&&k.p();D()};b.onclick=go;if(n){b.onpointerdown=()=>{let t=0;h=setInterval(()=>{if(++t>4)go()},60)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(h)}d.append(b)};f(1,'+','turn right');f(0,'PUSH','push','p');f(-1,'−','turn left');d.addEventListener('wheel',e=>{const k=P.kn[i];if(k&&k.t&&!s.lock){e.preventDefault();k.t(e.deltaY<0?1:-1);D()}},{passive:false});$('kn').append(d)}
+for(const [e,k] of [[$('l'),'l'],[$('c'),'r']])e.onclick=ev=>{const b=e.getBoundingClientRect(),x=(ev.clientX-b.left)*800/b.width,y=(ev.clientY-b.top)*480/b.height;s.note='';if(s.stby||s.lock)P.key('t');else{const h=[...P.hot[k]].reverse().find(q=>x>=q.x&&x<q.x+q.w&&y>=q.y&&y<q.y+q.h);if(h)h.f();else if(k=='r'&&y>158&&!s.dlg)s.note='Here you change settings with the knobs, not by touch.'}D()};
+function D(){P.draw(L,C);[...$('sk').children].forEach((b,i)=>{const q=P.sk[i];b.textContent=q?q.n:'';b.className=q?(q.on?'on':''):'off'});
+ const c={list:s.l=='list'&&'on',groups:s.l=='groups'&&'on',router:s.alt?'blu':s.l=='router'&&'on',custom:s.l=='custom'&&'on',alt:s.alt&&'on',pnl:s.stby||s.alt?'blu':s.lock&&'red',cfg:/^(comm|system|nav|control)\./.test(s.r)&&'on',home:/^home/.test(s.r)&&'on',ctl:s.ctl?'red':'grn'};document.querySelectorAll('[data-k]').forEach(b=>b.className=c[b.dataset.k]||(/^(fav|dia|pic|alm|rpre|undo|lk)$/.test(b.dataset.k)?'off':''));
+ [...$('kn').children].forEach((d,i)=>P.kn[i]?delete d.dataset.x:d.dataset.x=1);$('n').textContent=s.note||(s.stby?'Standby. Press any key.':s.alt?'ALT is on. Now press ROUTER or PNL LOCK.':'Touch the screens, press the keys and turn the knobs. The values are the examples of the manual.');
+ parent.postMessage({sim:{h:document.documentElement.scrollHeight,state:JSON.parse(JSON.stringify(s))}},'*')}
+addEventListener('message',e=>{if(e.source!=parent)return;const a=e.data?.guide?.go??e.data?.guide?.act;if(a!=null){P.act(a);D()}});
+D();document.fonts?.ready.then(D);
+</script></body></html>

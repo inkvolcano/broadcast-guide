@@ -1,0 +1,62 @@
+/* Lumens DC-W50. Facts: the maker's manual. p = printed page. Made by lumens-tools/mkfly.py. */
+{
+const T = (n, say, steps, x) => ({ n, say, steps, ...x });
+Guide({
+ title: 'Lumens DC-W50', maker: 'Lumens', example: "connect a computer",
+ intro: "The black wireless base under the DC125 document camera, together sold as the DC125 Flyer. Turn the 3D model, tap a part to read what it does, or practise with its web page below.",
+ manual: { url: FLYURL, name: "Lumens DC-W50 User Manual, English, December 2016 (PDF)", offset: 1, note: 'Page numbers are the ones printed in the manual. The link opens the PDF one page further, on the same page.' },
+ sources: [{"n": "Data sheet of the DC125 Flyer, October 2015 (photos, wireless range and battery)", "url": "https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Lumens-DC125-Flyer-Data-Sheet.pdf"}, {"n": "Data sheet of the DC-A11, April 2013 (size and photo of the base with the same body)", "url": "https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/DC120Wireless-Datasheet.pdf"}],
+ dist: 19.5, center: [0, 0, 0], floor: -1.12,
+ views: { main: { n: 'Overview', az: -28, el: 34, d: 19.5, t: [0, -.9, 1] }, top: { n: 'From above', az: 0, el: 88, d: 16 }, front: { n: 'Lights', az: 0, el: 48, d: 8, t: [0, .5, 3.4] }, left: { n: 'Switch side', az: -98, el: 10, d: 10 }, rear: { n: 'Sockets', az: 184, el: 2, d: 7.4, t: [0, -.2, -3] }, right: { n: 'HDMI side', az: 118, el: 10, d: 10 }, under: { n: 'Underside', az: -30, el: -50, d: 16 } },
+ groups: [{"id": "rear", "n": "Rear sockets", "zoom": 6}, {"id": "sides", "n": "Sides", "zoom": 6}, {"id": "top", "n": "Top", "zoom": 8}, {"id": "case", "n": "Case", "zoom": 11}, {"id": "loose", "n": "Loose parts", "zoom": 6}],
+ controls: [
+  {"id": "lan", "n": "Network port", "label": "LAN", "g": "rear", "what": "Network socket. The manual names it, but gives no steps for a connection with a cable.", "p": 7, "k": "ethernet rj45 cable"},
+  {"id": "usb", "n": "USB port", "label": "USB sign", "g": "rear", "what": "Connects the DC125 document camera, with the USB connector holder or cable.", "p": [7, 12], "k": "camera cable aansluiten usb-a"},
+  {"id": "dc", "n": "Power input", "label": "DC IN", "g": "rear", "what": "For the power adapter, which charges the battery. Charge for 3 hours before the first use.", "p": [6, 9, 13], "k": "charge battery adapter opladen voeding"},
+  {"id": "hole", "n": "Fixing hole", "label": "No label", "g": "rear", "what": "The ball chain of the USB connector holder goes through this hole, so that the holder stays with the base.", "p": [7, 8], "k": "chain ketting lock usb"},
+  {"id": "switch", "n": "Power switch", "label": "ON, OFF", "g": "sides", "what": "Switches the base on or off.", "p": [7, 13], "k": "start aan uit on off"},
+  {"id": "lock", "n": "Security lock slot", "label": "Lock sign with K", "g": "sides", "what": "Slot for a Kensington security cable. The data sheet names it, the manual does not describe it.", "p": 7, "k": "kensington theft anti-theft"},
+  {"id": "lpower", "n": "Power light", "label": "POWER", "g": "top", "what": "Blue when the base is on.", "p": 9, "k": "led lamp on"},
+  {"id": "lbatt", "n": "Battery light", "label": "Battery sign", "g": "top", "what": "Shows how full the battery is. It flashes red when it charges with too little power.", "p": 9, "k": "led charge low power leeg", "spec": [["Off", "No power"], ["Blue", "Full"], ["Red", "Almost empty"], ["Flashing blue", "Starting or charging"]]},
+  {"id": "latch", "n": "Latch", "label": "No label", "g": "top", "what": "Holds the DC125 on the base. The manual pictures it and shows how the camera goes on, but does not name this part.", "p": 12, "k": "lock click release vergrendeling"},
+  {"id": "lip", "n": "Raised edge", "label": "No label", "g": "top", "what": "Keeps the front of the camera in its place.", "p": 12, "k": "rim"},
+  {"id": "tray", "n": "Tray for the camera", "label": "No label", "g": "top", "what": "The DC125 stands in this opening.", "p": 12, "k": "place mount install"},
+  {"id": "holder", "n": "USB connector holder", "label": "No label", "g": "loose", "what": "Joins the USB port of the base to the USB port of the DC125. Its ball chain goes through the fixing hole. Shown beside the base.", "p": [8, 12], "k": "cable chain plug usb"},
+  {"id": "leg", "n": "Block at the side", "label": "No label", "g": "case", "what": "A black block low on the right side, shown folded in, as in the drawing. The manual does not name it or say what it does.", "p": 7, "k": "foot support"},
+  {"id": "feet", "n": "Feet", "label": "No label", "g": "case", "what": "Feet under the base.", "p": 7, "k": "rubber"},
+  {"id": "hdmi", "n": "HDMI output", "label": "HDMI OUT", "g": "sides", "what": "To a screen or projector. The data sheet says that wireless and HDMI work at the same time.", "p": 7, "k": "monitor tv beamer screen"},
+  {"id": "wps", "n": "WPS button", "label": "WPS", "g": "sides", "what": "Connects a computer without typing the password. First choose Lumens_Wireless_Flyer on the computer, then press this button. It is ready when the light WPS is blue.", "p": [7, 15], "k": "pair connect button", "go": "web:b2"},
+  {"id": "reset", "n": "Reset button", "label": "RESET", "g": "sides", "what": "Hold it for 5 seconds to go back to the factory settings, also when you forgot the password.", "p": [7, 28], "k": "default factory erase password", "go": "web:m4"},
+  {"id": "lwps", "n": "WPS light", "label": "WPS", "g": "top", "what": "Shows the WPS connection.", "p": 9, "k": "led pair", "spec": [["Flashing red", "Looks for a connection"], ["Blue", "WPS is on"]]},
+  {"id": "body", "n": "Housing", "label": "No label", "g": "case", "what": "A black base with a battery. With the DC125 it is sold as the DC125 Flyer.", "p": 7, "k": "size dimensions battery", "spec": [["Size", "Not in the manual or data sheet"], ["Wireless", "2.4 and 5 GHz, up to 15 m, from the data sheet"], ["Battery", "8 hours after 3 hours of charging, from the data sheet"]]}
+ ],
+ tasks: [
+  T("Put the camera on the base", "install mount dc125 place", ["Set the DC125 in the tray of the base.", "Join the USB ports with the USB connector holder."], {"p": 12, "part": "holder"}),
+  T("Keep the USB holder on the base", "chain lose", ["Open the ball chain on the holder.", "Put it through the fixing hole and close it."], {"p": 8, "part": "hole"}),
+  T("Charge the battery", "power empty low opladen", ["Connect the adapter to DC IN.", "Charge for 3 hours before the first use.", "The battery light is blue when it is full."], {"p": [9, 13], "part": "dc"}),
+  T("Connect a computer or tablet", "wifi wireless network pair ipad", ["Switch the base on.", "Choose the network Lumens_Wireless_Flyer on the computer. On an iPad, open Settings, Wifi.", "Type the password ladibugflyer."], {"p": 15, "part": "switch"}),
+  T("Connect with one button", "wps pair no password", ["Choose the network Lumens_Wireless_Flyer on the computer and press Connect.", "Press WPS on the base.", "The light WPS goes blue."], {"p": 15, "part": "wps"}),
+  T("See the camera in Ladibug", "software live picture search", ["Open Ladibug and click the search button.", "Click Wireless Document Camera-1.", "Log in as Admin, password 1234, or as Viewer."], {"p": 13}),
+  T("Open the web page of the base", "browser address login password settings", ["Connect the computer to the wireless network of the base.", "Open 192.168.1.1 in a browser.", "Log in with Admin and 1234."], {"p": 15, "go": "web:b1"}),
+  T("Change the name of the network", "ssid wifi rename two bases", ["Open the page Basic.", "Type a new Device Name and SSID and press Save.", "Connect again."], {"p": 15, "go": "web:c2"}),
+  T("Change the wireless password", "security key wifi", ["Open the page Basic.", "Type 8 to 63 characters at Password and press Save."], {"p": 20, "go": "web:c6"}),
+  T("Change the password of the web page", "admin login security", ["Open the page User.", "Type the new password twice."], {"p": 21, "go": "web:u2"}),
+  T("Improve a weak signal", "slow interference channel disturbance picture stops", ["Put the base in an open place, without metal or walls between it and the computer.", "Keep away from microwave ovens, wireless phones and Bluetooth devices.", "Choose another channel on the page Basic."], {"p": [14, 28], "go": "web:c3"}),
+  T("Use the 5 GHz band", "frequency band", ["Open the page Basic and choose 5 at Frequency."], {"p": 20, "go": "web:c1"}),
+  T("Use more than one base", "multiple client ap host several cameras", ["Set one base to AP and give it its own network name.", "Set the others to Client, one at a time, with the name and password of the first.", "Connect the computer to the first base. Choose the camera in the Search Window of Ladibug."], {"p": [24, 25, 26], "go": "web:b3"}),
+  T("Change the picture quality", "resolution bitrate frame rate stream", ["Open the page Streaming."], {"p": 22, "go": "web:s1"}),
+  T("Show the picture on a screen without a computer", "hdmi projector tv beamer", ["Connect the screen to HDMI OUT."], {"p": 7, "part": "hdmi"}),
+  T("Update the firmware", "upgrade software", ["Open the page Maintenance.", "Choose the file at Image File and press Upgrade."], {"p": 23, "go": "web:m2"}),
+  T("Reset to factory settings", "default forgot password erase", ["Hold RESET for 5 seconds, or use the page Maintenance."], {"p": [23, 28], "part": "reset", "go": "web:m4"}),
+  T("Black picture in Ladibug", "firewall blocked windows mac", ["Let Ladibug through the firewall of the computer. The manual gives the steps for each system."], {"p": [16, 17, 18, 19, 27]}),
+  T("No light comes on", "dead does not start power", ["The battery can be empty. Connect the adapter."], {"p": 27, "part": "lbatt"}),
+  T("The base connects but the camera does not work", "no picture usb", ["Check that the USB connector holder sits in both devices.", "Connect to the base again, then start Ladibug."], {"p": 27, "part": "holder"}),
+  T("Ladibug cannot upload", "internet connection", ["The computer is on the network of the base, not on the internet.", "Go back to your own network when you are done, or add a network cable to the computer."], {"p": 28})
+ ],
+ menus: { title: 'Practice page', intro: "A working copy of the web page of the base.", frame: 'menu.html', tabs: LUMWEB.map(s => WEBUI.tab(s)) },
+ modelNote: "Built from the drawings in the manual (p. 7 and 8) and the photos in the data sheet. No source gives the size. The model uses the size of the DC-A11, whose body looks the same: 182 x 141 x 49 mm.",
+ unsure: ["The size of the base.", "How deep the tray is, and the exact place of the feet.", "The size of the USB connector holder."],
+ gaps: ["The underside is not in any picture, so it is plain on the model.", "The program Ladibug has its own manual. See the guide of the DC125.", "The web page picture shows the address 192.168.9.1, the text of the manual gives 192.168.1.1.", "Lists in the practice page hold only the choices that the manual shows."],
+ build: k => LumensFlyer(k, { hdmi: 1 })
+});
+}

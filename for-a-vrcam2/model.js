@@ -1,0 +1,35 @@
+// FOR-A VRCAM2 is software, so the monitor here is a plain example without a brand. The main window on it follows the picture on page 13 of the manual (positions in picture points, 821 x 613).
+const VRCAM_BUILD=k=>{
+ const T=k.T,W=821,H=613,S=.0075,PX=x=>(x-5-W/2)*S,PY=y=>(H/2-(y-8))*S;
+ const matte=c=>{const m=new T.MeshLambertMaterial({color:c});m.color.convertSRGBToLinear();return m};
+ const G=new T.Group;k.scene.add(G);G.position.set(0,3.55,0);const w=W*S,h=H*S;
+ {const g=new T.Group;const b=k.rbox(w+.46,h+.46,.34,.09,matte('#1a1b1d'));k.put(g,b,0,0,-.36);k.put(g,k.rbox(w-.7,h-.7,.3,.2,matte('#151618')),0,0,-.62);const f=k.frame(w+.46,h+.46,.05,.1,.22,matte('#222427'));k.put(g,f,0,0,-.02);G.add(g);k.part('mon',g,{zoom:11})}
+ {const g=new T.Group;k.put(g,k.box(.9,2.1,.22,matte('#17181a')),0,-2.35,-.72);k.put(g,k.box(3.1,.1,1.9,matte('#17181a')),0,-3.45,-.4);G.add(g);k.part('mon',g,{zoom:11})}
+ // ---- the window
+ const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const q=c.getContext('2d'),t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));m.userData.ink=1;k.put(G,m,0,0,.012);
+ const D={tab:'PROGRAM',oa:{c:0,p:[1,1,1,1]},pv:null,cs:[1,1,1,1],sel:1,th:1,tm:[...Array(8)].map((_,i)=>[0,i+1]),d:[],p:[],t:[],v:0};
+ const R=(x,y,a,b,f)=>{q.fillStyle=f;q.fillRect(x,y,a,b)},tx=(s,x,y,z=11,o={})=>{q.fillStyle=o.c||'#fff';q.font=`${o.w||400} ${z}px Arial,sans-serif`;q.textAlign=o.a||'left';q.textBaseline='middle';q.fillText(s,x,y,o.m)},GR={'':['#4a1c1c','#a56a6a'],rd:['#ff2a10','#d81800'],gn:['#00a010','#20e028'],tl:['#0b4c50','#58cccc'],off:['#2a1313','#3a1e1e']};
+ const btn=(s,x,y,a,b,v='',z=11,o={})=>{const g=q.createLinearGradient(0,y,0,y+b);g.addColorStop(0,GR[v][0]);g.addColorStop(1,GR[v][1]);q.fillStyle=g;q.fillRect(x,y,a,b);q.strokeStyle='#120707';q.lineWidth=1;q.strokeRect(x,y,a,b);tx(s,x+a/2,y+b/2+.5,z,{a:'center',c:v=='off'?'#6d5555':'#fff',m:a-4,...o})};
+ const fr=(s,x,y,a,b,l=s.length*7+4)=>{q.strokeStyle='#e8e0e0';q.lineWidth=1.6;q.strokeRect(x,y,a,b);if(s){R(x+4,y-6,l,12,'#1f1010');tx(s,x+6,y,11)}},ck=(s,x,y,on)=>{R(x,y-5,10,10,'#fff');R(x+1,y-4,8,8,'#1f1010');if(on){q.strokeStyle='#fff';q.lineWidth=1.8;q.beginPath();q.moveTo(x+2,y);q.lineTo(x+4.4,y+2.6);q.lineTo(x+8.4,y-3);q.stroke()}tx(s,x+13,y,11)},dd=(s,x,y,a,b=15)=>{R(x,y,a,b,'#b9c8e0');R(x+1,y+1,a-2,b-2,'#140c22');tx(s,x+4,y+b/2+.5,10);R(x+a-13,y+1,12,b-2,'#a9c1ee');tx('▾',x+a-7,y+b/2,9,{a:'center',c:'#223'})},sb=(x,y,a,b)=>{const v=b>a;R(x,y,a,b,'#e6e4dd');R(x,y,v?a:11,v?11:b,'#c8c5bb');R(v?x:x+a-11,v?y+b-11:y,v?a:11,v?11:b,'#c8c5bb')};
+ const draw=s=>{const d=s?.vr||D;q.setTransform(2,0,0,2,-10,-16);R(5,8,W,H,'#1f1010');
+  const g=q.createLinearGradient(5,0,826,0);g.addColorStop(0,'#0a246a');g.addColorStop(1,'#a6caf0');q.fillStyle=g;q.fillRect(5,8,W,17);tx('VRCAM2 Cont ver.1.2.0.1',25,17,11,{w:700});['_','□','×'].forEach((e,i)=>{R(782+i*14,11,12,11,'#d6d3ca');tx(e,788+i*14,16.5,9,{a:'center',c:'#000',w:700})});
+  ck('SEL CAM',104,37,d.sel);ck('THUMBNAIL',192,37,d.th);dd(d.pv?'[0] OA+PREV':'[0] OA',420,30,129);btn('LOAD',556,28,83,17,'',10);btn('SAVE',646,28,83,17,'',10);btn('SAVE IPF',737,28,83,17,'',10);
+  [['PROGRAM',15,67],['CAM PARAMS',84,87],['CAM MOTION',174,87],['PIO',264,60],['HVS',328,60],['SETUP',392,60]].forEach(([n,x,a])=>btn(n,x,n=='PROGRAM'?50:53,a,n=='PROGRAM'?28:25,n=='PROGRAM'?'tl':'',11.5));
+  R(9,78,812,1,'#6a4444');fr('PROGRAM',22,95,790,287,66);ck('DIRECT',28,112,1);ck('PLAYLIST',102,112,1);ck('TEXT',189,112,1);btn('SELECT LIBRARIES',463,101,109,21,'',11);btn('EDIT VIRTUAL SET',578,101,109,21,'',11);btn('VIDEO CONTROL',693,101,110,21,d.v?'':'off',11);
+  fr('DIRECT',31,136,250,238);R(265,141,12,217,'#e6e4dd');sb(265,141,12,217);sb(34,358,231,12);d.d.forEach((n,i)=>btn(n,38+(i%2)*112,146+(i>>1)*24,108,21,'',9));
+  for(const [n,x,L,hd] of [['PLAYLIST',293,d.p,['THUMBNAIL','CAMERA','COMMAND']],['TEXT',553,d.t,['TEXT','TEXT LINK','ACTION LINK']]]){fr(n,x,136,247,238);R(x+66-(n=='TEXT'?22:0),129,82,15,'#1f1010');const o=n=='TEXT'?597:361;btn('UP',o,130,37,13,'',9);btn('DOWN',o+42,130,37,13,'',9);R(x+5,150,237,18,'#000');hd.forEach((e,i)=>{tx(e,x+45+i*79,159,10.5,{a:'center',m:74});if(i)R(x+4+i*79,150,1,18,'#fff')});R(x+5,169,237,174,'#fff');L.forEach((r,i)=>{const y=170+i*26;R(x+6,y,223,25,r[3]==2?'#ff1c0c':r[3]==1?'#38d045':r[0]?'#0b6b14':'#f4f4f4');if(r[0])tx(r[0],x+12,y+13,10);else(n=='TEXT'?[r[1],r[2],'']:['',r[1],r[2]]).forEach((e,j)=>e&&tx(e,x+10+j*79,y+13,9,{c:'#111',m:72}))});sb(x+230,170,12,160);sb(x+5,331,225,12);['TAKE','SKIP','TOP'].forEach((e,i)=>btn(e,x+4+i*81,348,77,19,'',10.5))}
+  if(d.sel){fr('SELECT CAMERA',14,405,806,95,100);[0,1,2,3].forEach(i=>{R(119+i*59.5,398,58,14,'#1f1010');ck('CAM '+(i+1),122+i*59.5,405,d.cs[i])});const cl=(a,b)=>a?'rd':b?'gn':'';[0,1,2,3].forEach(i=>{if(!d.cs[i])return;const x=19+i*200;btn('CAM '+(i+1),x+55,416,84,18,cl(d.oa.c==i,d.pv?.c==i),13);dd('1-8',x+144,416,48,17);q.strokeStyle='#e8e0e0';q.strokeRect(x,438,194,56);for(let p=1;p<9;p++)btn(p,x+4+((p-1)%4)*50,441+(p>4?27:0),38,23,cl(d.oa.p[i]==p,d.pv?.p[i]==p),14)})}
+  if(d.th){fr('THUMBNAIL',14,516,806,98,72);d.tm.forEach(([a,b],i)=>{const x=21+i*88.8,e=a==null,oa=!e&&d.oa.c==a&&d.oa.p[a]==b,pv=d.pv?!e&&d.pv.c==a&&d.pv.p[a]==b:oa;btn(e?'':`C${a+1} P${b}`,x,525,79,25,pv?'gn':'',14);btn('',x,553,79,53,oa?'rd':'')});dd('1Line',731,527,80,16);btn('SWAP',731,552,80,38,'',15)}
+  t.needsUpdate=true;k.redraw&&k.redraw()};draw();k.screens.push(draw);
+ // ---- parts of the window: clear planes that turn red when chosen
+ const z=(id,x,y,a,b,l=0)=>{const mt=new T.MeshLambertMaterial({color:0,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false}),o=new T.Mesh(new T.PlaneGeometry(a*S,b*S),mt);k.put(G,o,PX(x+a/2),PY(y+b/2),.02+l*.004);k.part(id,o,{zoom:Math.max(4.5,Math.min(9,a*S*1.5)),az:0,el:2})};
+ z('sysmenu',98,26,452,21);z('load',553,26,89,21);z('save',643,26,89,21);z('ipf',734,26,89,21);
+ [['program',15,67],['params',84,87],['motion',174,87],['pio',264,60],['hvs',328,60],['setup',392,60]].forEach(([i,x,a])=>z('t-'+i,x,50,a,28));
+ z('show',24,103,215,18);z('lib',463,101,109,21);z('ev',578,101,109,21);z('vid',693,101,110,21);z('direct',28,130,256,247);z('playlist',290,130,253,247);z('text',550,130,253,247);
+ for(const [i,x] of [['pl',297],['tx',557]])['take','skip','top'].forEach((n,j)=>z(i+'-'+n,x+j*81,348,77,19,1));z('pl-up',361,130,79,14,1);z('tx-up',597,130,79,14,1);
+ z('camshow',119,398,240,14);[0,1,2,3].forEach(i=>{const x=19+i*200;z('cam'+(i+1),x+55,416,84,19);z('range',x+144,416,48,18);z('pos',x,437,194,58)});
+ z('prev',18,523,708,28);z('oa',18,552,708,55);z('lines',731,526,80,18);z('swap',731,551,80,40);
+ // dongles
+ const dg=(id,x)=>{const g=new T.Group;g.add(k.rbox(.34,.16,.72,.05,matte('#3c3f44')));k.put(g,k.box(.24,.1,.26,k.mat('#c3c8c9',{metalness:.7,roughness:.32})),0,.0,.8);g.position.set(x,.13,1.2);k.scene.add(g);k.part(id,g,{zoom:5,el:30})};dg('dongle',2.6);dg('dongle',3.2);
+};

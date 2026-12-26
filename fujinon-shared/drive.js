@@ -38,7 +38,7 @@ const Hb=()=>34.9;
  for(const s of [127,96]){const u=s==127?15.6:16,e=F(drv,-u,Hb(s,u)+.05,s,[-1,0,0],[0,0,1]);put(e,cyl(3.4,.15,dz),0,0,-.05);scr(e,0,0,.05,3)}
  const c=F(drv,-46.9,Hb(133.5,46.9)+.1,133.5,[-1,.3,0],[0,0,1]);scr(c,0,0,0,2.9);
  /* name plate: reads from the drive unit side */
- const n=F(drv,-42.4,Hb(107,42.4)+.35,107,[0,0,-1],[-1,.02,0]);put(n,plate([[-22.4,4.2],[21.7,4.2],[20.6,-4.2],[-18.4,-4.2]].reverse(),.3,dr2,.06),0,0,-.2);line(n,[[-20.2,-.8],[21,-.8]],.25,.2);fit(n,.22,o.name[0],-2,19.4,1.7,2.5);fit(n,.22,o.name[1],-1.8,20,-2.6,2.1);if(o.name[2])fit(n,.22,o.name[2],-19.5,-6,1.7,2.3);pt('model',n,{zoom:6})}
+ const n=F(drv,-42.4,Hb(107,42.4)+.35,107,[0,0,-1],[-1,.02,0]);put(n,plate([[-22.4,4.2],[21.7,4.2],[20.6,-4.2],[-18.4,-4.2]].reverse(),.3,dr2,.06),0,0,-.2);line(n,[[-20.2,-.8],[21,-.8]],.25,.2);fit(n,.22,o.name[0],-2,19.4,1.7,2.5);if(o.name[1])fit(n,.22,o.name[1],-1.8,20,-2.6,2.1);if(o.name[2])fit(n,.22,o.name[2],-19.5,-6,1.7,2.3);pt('model',n,{zoom:6})}
 /* ---- controls on top ---- */
 const sq=(id,s,u,w,h,lab,rot)=>{const g=TF(s,u);put(g,plate(rr(w/2+.8,h/2+.8,2.4),.5,dz,.1),0,0,-.3);const b=G(g);b.add(rb(w,h,1.8,2,btn,.5));if(lab){const t=txt(lab,2.8);t.rotation.z=rot;put(b,t,0,0,1.9)}pt(id,b,{zoom:3.6});return g};
 sq('irisb',162,71,8,8.2);sq('ret',84.7,70.5,8.6,8.6,'RET',0);
@@ -53,11 +53,12 @@ sq('irisb',162,71,8,8.2);sq('ret',84.7,70.5,8.6,8.6,'RET',0);
  pt('rocker',R,{zoom:5.4,n:[-.25,-.25,1],at:[0,0,.45]});mv.rocker=R}
 /* ---- rear: VTR, quick zoom, maximum speed ---- */
 {const v=F(drv,-68,-.7,63,[-1,0,.12],[0,1,0]);put(v,cyl(12.2,2.6,dr2,{top:9.6}),0,0,-1.6);v.add(ring(8.6,7.9,1.9,blk2));const b=G(v,0,0,.9);b.add(cyl(6,1.5,btn,{top:5.2}));put(b,ring(5,4.6,.12,blk2),0,0,1.5);pt('vtr',b,{zoom:3.8});const t=RF(67.6,14.6,61.8);put(t,txt('VTR',2.7),0,0,.3);lay(t.children[0]);
- const q=RF(44,-2.4,62.6);put(q,cyl(6.4,5,dru,{top:5.8}),0,0,-3.6);put(q,ring(4.9,4.2,.9,blk2),0,0,1.2);const c=G(q,0,0,1.2);c.add(cyl(3.9,1.3,btn,{top:3.4}));put(c,ring(2.4,2,.14,dr2),0,0,1.3);put(c,cyl(.8,.1,hole),0,0,1.32);pt('qz',c,{zoom:3.4});put(RF(44.9,6,60.9),txt('Q·Z',2),0,0,.3);lay(drv.children.at(-1).children[0]);
+ const q=RF(44,-2.4,62.6);put(q,cyl(6.4,5,dru,{top:5.8}),0,0,-3.6);put(q,ring(4.9,4.2,.9,blk2),0,0,1.2);const c=G(q,0,0,1.2);c.add(cyl(3.9,1.3,btn,{top:3.4}));put(c,ring(2.4,2,.14,dr2),0,0,1.3);put(c,cyl(.8,.1,hole),0,0,1.32);pt(o.la?'aux':'qz',c,{zoom:3.4});put(RF(44.9,6,60.9),txt(o.la?'AUX':'Q·Z',o.la?2.6:2),0,0,.3);lay(drv.children.at(-1).children[0]);
  scr(RF(50,22.3,63.4),0,0,0,2.8);
  /* speed knob, tilted upwards */
- const z=F(drv,-33.6,19.6,66.4,[-1,0,.22],[.02,.94,-.33]);put(z,cyl(6.6,1.6,dr2),0,0,-.6);mv.speed=G(z,0,0,1);mv.speed.add(knurl(5.4,9,34,blk2,.6));put(mv.speed,cyl(4.6,.5,blk2,{top:4.2}),0,0,9);const w=rb(5.4,7.6,1,.5,dr2,.2);put(mv.speed,w,0,0,9.1);put(mv.speed,box(.7,3,.12,ink),0,2,10.15);pt('speed',mv.speed,{zoom:3.8});
- const t2=txt('Z·SPEED',2.1);put(RF(39.4,27.2,65.3),t2,0,0,.3);
+ if(!o.la){const z=F(drv,-33.6,19.6,66.4,[-1,0,.22],[.02,.94,-.33]);put(z,cyl(6.6,1.6,dr2),0,0,-.6);mv.speed=G(z,0,0,1);mv.speed.add(knurl(5.4,9,34,blk2,.6));put(mv.speed,cyl(4.6,.5,blk2,{top:4.2}),0,0,9);const w=rb(5.4,7.6,1,.5,dr2,.2);put(mv.speed,w,0,0,9.1);put(mv.speed,box(.7,3,.12,ink),0,2,10.15);pt('speed',mv.speed,{zoom:3.8})}
+ if(o.zh){/* holder for the zoom lever you take off */const f=F(drv,-22.6,24.4,68.1,[-.756,0,-.65],[0,1,0]),h=G(f,0,0,0);h.add(cyl(3.3,1.6,blk2,{top:2.9}));put(h,ring(2.3,1.7,.3,blk2),0,0,1.6);put(h,cyl(1.6,.1,hole),0,0,1.55);pt('holder',h,{zoom:3.2});put(f,txt('Z·LEVER',1.45),0,5.9,.15);put(f,txt('HOLDER',1.45),0,4.2,.15)}
+ if(!o.la){const t2=txt('Z·SPEED',2.1);put(RF(39.4,27.2,65.3),t2,0,0,.3)}
  /* finger grooves at the end of the grip */
  for(const [i,sc] of [[4,116],[6,112],[8,108]]){const p=sec(sc),q=p[i],a=p[i-1],b=p[i+1],e=new T.Mesh(new T.SphereGeometry(1,24,12),dz);e.scale.set(1.5*S,.5*S,13*S);const g=F(drv,...q,[b[0]-a[0],b[1]-a[1],0],[-(b[1]-a[1]),b[0]-a[0],0]);g.add(e)}}
 /* ---- lens cable to the camera: leaves the base behind the lens, next to the grip ---- */
@@ -69,15 +70,18 @@ sq('irisb',162,71,8,8.2);sq('ret',84.7,70.5,8.6,8.6,'RET',0);
 {slab(drv,[[17,-34],[37.8,-30],[37.8,-37],[21,-36]],[[60,.6],[61,0],[112,0],[113,.6]],dru);
  const B=[[61,-36.5],[75,-40],[77,-41],[90,-44.4],[92,-46],[100,-47],[113,-47]];drv.add(loft([[60.4,-35.6],[61,-36.5],[75,-40],[90,-44.2],[96,-46.4],[113,-46.6],[114,-45.8]].map(([s,b])=>[[19,-32],[19,b+2],[21,b],[38,b-1.6],[38.4,-32]].map(([u,h])=>[-u,h,s])),dru,{crease:30}));
  const con=(id,u,h,s,r,l,pins,n,lab)=>{/* looks down, tilted n towards the rear */const g=F(drv,-u,h,s,[-1,-.12,0],[0,-n,1]);if(new T.Vector3(0,0,1).applyQuaternion(g.quaternion).y>0)g.rotateX(PI);put(g,cyl(r+1.4,1.6,dr2),0,0,-1);g.add(hr10(r,l,{pins,m:blk2,sil}));pt(id,g,{zoom:4.4,at:[0,0,l*S]});return g};
- con('expc',28,-39.4,67,6,3.4,20,.3);con('zoomc',28,-44.4,83.6,6.4,6,12,.34);con('focc',28,-47,106.8,6.4,7.6,12,.02);
- const p=F(drv,-18.9,-39.4,105,[0,0,-1],[0,1,0]);put(p,txt('FOCUS',2.3),0,0,.12);const q=F(drv,-18.9,-37.6,88.2,[0,.16,-1],[0,1,.16]);put(q,txt('ZOOM',2.1),0,0,.12);
+ if(o.la){con('zoomc',27,-41,71,6.4,8,8,.3);con('expc',27.5,-46.6,95.6,6,3.4,20,.24);const p=F(drv,-18.9,-39.6,93.6,[0,.2,-1],[0,1,.2]);put(p,txt('EXP',2.1),0,0,.12);const q=F(drv,-18.9,-35.6,76.6,[0,.2,-1],[0,1,.2]);put(q,txt('ZOOM',2.1),0,0,.12)}else{con('expc',28,-39.4,67,6,3.4,20,.3);con('zoomc',28,-44.4,83.6,6.4,6,12,.34);if(o.m6){con('focc',28,-46,106.8,5.2,11.4,5,.02)}else con('focc',28,-47,106.8,6.4,7.6,12,.02);
+ const p=F(drv,-18.9,-39.4,105,[0,0,-1],[0,1,0]);put(p,txt('FOCUS',2.3),0,0,.12);const q=F(drv,-18.9,-37.6,88.2,[0,.16,-1],[0,1,.16]);put(q,txt('ZOOM',2.1),0,0,.12)}
  for(const [s,h] of [[61.6,-38],[75.4,-42]])scr(F(drv,-35.4,h,s,[-1,0,0],[0,.3,1]).rotateX(PI),0,0,.2,1.3)}
 /* ---- servo and manual knobs, on slanted plates that face the lens side and down ---- */
 {const nn=[.76,-.65],hs=(s0,s1)=>{const q=[[24.6,-36],[23.4,-38.4],[37.4,-54.6],[39.4,-56.6],[41,-56.6],[41,-36]];drv.add(loft([[s0,.8],[s0+.8,0],[s1-.8,0],[s1,.8]].map(([s,d])=>q.map(([u,h])=>[-(u+d*.6),h+(h<-50?d*.6:0),s])),dru,{crease:30}))};
- hs(113.6,137.4);hs(138.2,163);
- for(const [id,s] of [['fsm',150.6],['zsm',126.4]]){const g=F(drv,-30.2,-46.3,s,[0,0,-1],[.65,.76,0]);/* x to the rear, y up along the plate */
+ hs(113.6,137.4);hs(138.2,163);if(o.m6||o.la){/* no focus servo on the M6 unit: a plain cover */const g=F(drv,-30.2,-46.3,150.6,[0,0,-1],[.65,.76,0]);put(g,plate([[-9.4,11.4],[-5.6,12],[10.6,12],[12,10.6],[12,-9.6],[10.4,-11],[-10,-11],[-12.4,-8.6],[-12.2,-5]].reverse(),1,dru,.4),0,0,0)}
+ for(const [id,s] of [['fsm',150.6],['zsm',126.4]].slice(o.m6||o.la?1:0)){const g=F(drv,-30.2,-46.3,s,[0,0,-1],[.65,.76,0]);/* x to the rear, y up along the plate */
   const sh=[[-9.4,11.4],[-5.6,12],[10.6,12],[12,10.6],[12,-9.6],[10.4,-11],[-10,-11],[-12.4,-8.6],[-12.2,-5]];put(g,plate(sh.slice().reverse(),1,dr2,.25),0,0,0);for(const [x,y] of [[8.6,9],[8.2,-7.6],[-8.6,2.6]])scr(g,x,y,1,1.7);
   const c=G(g,-1,1.2,1);c.add(cyl(7.4,1,dru));const kb=G(c,0,0,1);kb.add(cyl(6.2,3,blk2,{top:5.8}));kb.add(loft([[2.6,0],[8.6,0],[9.6,.8]].map(([z,e])=>[[-2.2+e,-5+e],[2.2-e,-5+e],[3-e,0],[2.6-e,8.6],[1.2,10.6-e],[-1.2,10.6-e],[-2.6+e,8.6],[-3+e,0]].map(([x,y])=>[x,y,z])),blk2,{crease:36}));line(kb,[[0,5.6],[0,9.6]],.8,9.7);mv[id]=kb;pt(id,kb,{zoom:4.6})}}
+if(o.la){/* LA30x7.8: button for the flange focal length on the plate next to the zoom knob, and its lamp on top */
+ const g=F(drv,-30.6,-47.2,155,[0,0,-1],[.65,.76,0]);put(g,ring(5.6,4.6,.8,blk2),0,0,1);put(g,cyl(4.6,.2,hole),0,0,.95);const b=G(g,0,0,1);b.add(cyl(3.2,1.5,btn,{top:2.4}));pt('ffsw',b,{zoom:3.6});line(g,[[6.6,0],[8.6,0]],.4,1.1);put(g,txt('F.f.',1.9),11,0,1.1);
+ const t=TF(161.6,47.2,2),l=G(t);put(l,cyl(1.5,.5,dr2),0,0,-.2);mv.lamp=k.mesh(new T.SphereGeometry(1*S,20,12),k.mat('#5b2b25',{roughness:.35}));mv.lamp.scale.z=.6;put(l,mv.lamp,0,0,.3);pt('ffind',l,{zoom:3.2})}
 /* ---- front: rubber cap over the switches, slot for the band ---- */
 {const zf=191.1,g=F(drv,-66,-23,zf+.05,[1,0,0],[0,1,0]),W=[[64,-12.5],[60,-13.8],[58.2,-17],[56.6,-25],[55.4,-31],[56.6,-34.2],[60,-35.4],[63,-34.2],[66.6,-31],[70,-30],[74,-30.6],[76.2,-28],[77,-22],[75.8,-18],[72.6,-14.6]].map(([u,h])=>[66-u,h+23]);if(T.ShapeUtils.area(W.map(p=>new T.Vector2(...p)))<0)W.reverse();
  const big=W.map(([x,y])=>{const l=Math.hypot(x,y);return [x+x/l*1.6,y+y/l*1.6]});put(g,plate(big,1.2,dr2,.3),0,0,-1);
@@ -102,5 +106,9 @@ sq('irisb',162,71,8,8.2);sq('ret',84.7,70.5,8.6,8.6,'RET',0);
  band([[54,95.6,-30.6],[48,97,-30.6],[44.6,102,-30.4],[45,109,-30.2],[49,113.8,-30],[58,116.2,-30],[80,116,-31],[100,114.4,-32]],15,1.3,web);band([[104,113.8,-34],[130,110,-37],[155,106,-39],[172,100.6,-40],[184,90,-40.5],[192,79,-40.6],[195.4,71,-40.4],[193.6,66,-40.2],[188.6,65.4,-40.2]],14,1.3,web);
  const Bk=F(st,-115,-32.6,96,[.09,0,1],[0,1,0]);if(new T.Vector3(0,0,1).applyQuaternion(Bk.quaternion).x>0)Bk.rotateY(PI);const bk=k.mat('#1b1c1e',{roughness:.6});put(Bk,frame(22,21,3.4,3,2,bk),0,0,.4);put(Bk,box(2.6,18,3,bk),0,0,1);
  pt('strap',st,{zoom:9,n:[-1,.1,.1],at:[-110*S,-34*S,120*S]});k.extra('strap',st,true)}
+if(o.s8||o.la){/* S8 unit of the thicker UA22x8: the grip stands 13 mm further out, the part at the lens 3.5 mm */
+ drv.updateWorldMatrix(true,true);const inv=new T.Matrix4().copy(drv.matrixWorld).invert(),m=new T.Matrix4,v=new T.Vector3,B=new T.Box3,d0=o.la?10:3.5,d1=o.la?12:12.8,f=u=>u<39?d0:u>41.5?d1:d0+(d1-d0)*(u-39)/2.5;
+ for(const c of drv.children){if(c.isMesh){c.updateMatrix();m.copy(c.matrix);const mi=new T.Matrix4().copy(m).invert();if(c.userData.ink){c.position.x-=f(-c.position.x/S)*S;continue}c.geometry=c.geometry.clone();const P=c.geometry.attributes.position;for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(m);v.x-=f(-v.x/S)*S;v.applyMatrix4(mi);P.setXYZ(i,v.x,v.y,v.z)}P.needsUpdate=true;c.geometry.computeBoundingSphere();c.geometry.computeBoundingBox()}
+  else{B.setFromObject(c).applyMatrix4(inv);if(B.isEmpty())continue;const u=-(B.min.x+B.max.x)/2/S;c.position.x-=f(u)*S}}}
 return {drv,mv,topH};
 };

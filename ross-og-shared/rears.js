@@ -30,8 +30,12 @@ const st=(f1,f2,ids,box)=>{const ys=[7.6,22.8,37.9,53.1,68.3];return {W,H:76.2,t
 /* 8320AR-056 and -057 of the Ethernet cards. e = ids of Ethernet 1, 2, 3 and 4 (-056 only); r and l = ids of the right and the left LC pair (upper, lower) */
 const eth=(e,r,l)=>({W,H:76.2,type:'rj',sc:[15.2,2.1],c:[[10.7,38.8,e[2]],[10.7,52.9,e[1]],[10.7,67.1,e[0]],...(l?[]:[[8.2,19.1,e[3],'',0,0,0,'rjt']]),...[[23.6,r],...(l?[[6.8,l]]:[])].flatMap(([x,p])=>[[x,15.7,p[0],'',0,0,0,'lc'],[x,22.5,p[1],'',0,0,0,'lc']])],
  blk:[23.6,...(l?[6.8]:[])].flatMap(x=>[['gry',x-4.9,10.9,9.8,1.8,1.6,5],['gry',x-4.9,25.5,9.8,1.8,1.6,5]])});
+/* 8310AR-036, 8320AR-036 and -036A: six BNCs, and two rows of 3-pin sockets below. a = the -036A, with the newer sockets. box: rows that are gray in the drawing */
+const mix=(ids,{a,box=[]}={})=>{const ys=[7.7,21.9,36.9,53.4,68.7],xs=a?[7.4,23.2]:[7.5,23.1],t=a?'weca':'weco';return {W,H:76.2,type:'bnc',boxc:GRY,box:box.flatMap(r=>[[0,ys[r]-7.1,13.9,14.1],[16.6,ys[r]-7.1,13.9,14.1]]),sc:[15.2,2.4],
+ c:[...rowsOf(ids.slice(0,6),[7.4,23.2],ys.slice(0,3)),...rowsOf(ids.slice(6),xs,ys.slice(3)).map(c=>[...c,'',0,0,0,t])],
+ txt:[...ys.flatMap((y,r)=>[[String(r*2+1),12.7,r<4?y+5.5:y-4.7,2.2],[String(r*2+2),17.8,r<4?y+5.5:y-4.7,2.2]]),...(a?[]:ys.slice(3).flatMap(y=>[2.1,28.4].flatMap(x=>[['+',x,y-3.3,1.7],['G',x,y,1.6],['-',x,y+3.3,1.7]])))]}};
 return {
- eth,fib,st,weco,ded,bnc,hd9,sfp,lc,
+ mix,eth,fib,st,weco,ded,bnc,hd9,sfp,lc,
  r336:(ids,name)=>{const p=sfp(ids,name);p.rect.push([4.4,54.9,21.6,12.6]);p.clr.push([12.2,54.4,6,1]);p.c.push([10.2,61.1,ids[8],'',0,0,0,'hdmi'],[22,61.1,ids[9],'',0,0,0,'hdmi']);p.txt.push(['HDMI',15.2,54.9,1.6],['1',7.2,57.6,1.5],['2',18.6,57.6,1.5],['OUT',7.1,61,1.1],['OUT',18.4,61,1.1]);p.arr.push([7.4,63,1],[18.7,63,1]);p.br=ids[10];return p},
  r311:(ids,o)=>hd([6.25,24],[9.3,27,35.9,44.8,53.6],ids,{code:'BF',box:[0,1],...o}),
  r312:ids=>hd([15.2,24],[9.3,18.1,27,36,44.7,53.5],ids,{code:'BG',box:[1]}),

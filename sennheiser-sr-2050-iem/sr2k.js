@@ -1,0 +1,14 @@
+/* SR 2000 IEM and SR 2050 IEM: what differs from the SR IEM G4 (../sennheiser-sr-iem-g4/sr.js, loaded first). Pages are PDF pages of the 2000 IEM manual (09/2026). */
+var OLEDW='#ff9a26';
+Object.assign(SRP,{menu:78,rf:[73,74],lock:75,sync:[106,107],off:70,home:[76,77],es:[39,40,82],ok:107,x:107,note:'This copy goes back to the values it started with. They follow the factory settings in the frequency sheet.',more:['AF I and AF II: sound level of the left and right channel','B.Ch: frequency bank and channel, then the name','Fork: a radio signal is sent, with its power. Without the fork and with a red display: RF Mute is on']});
+{const P={Sensitivity:[79,80],Mode:[72,81],'Easy Setup':[39,40,82],'Frequency Preset':83,Name:84,'Auto Lock':[75,85],Advanced:86,Tune:87,'Sync Settings':88,'RF Power':89,'Fullscreen Warnings':90,'AF Peak':90,'RF Mute':90,Brightness:91,Reset:92,'IP-Address':[39,93],'Software Revision':94},Q={Balance:44,Squelch:36,Mode:45,'High Boost':46,'Auto Lock':47,Limiter:51};
+ const walk=(L,s)=>L.forEach(m=>{if(m.exit)return;m.p=s?[88,Q[m.n]]:P[m.n];for(const k of ['use','what','opts'])if(m[k])m[k]=m[k].replace('AC 41 antenna combiner','AC 3200-II antenna combiner').replace(' up to 16 channels each',' up to 32 channels each');if(m.sub)walk(m.sub,m.n=='Sync Settings')});walk(SRTREE);
+ const A=SRTREE.find(m=>m.n=='Advanced').sub,g=n=>A.find(m=>m.n==n);Object.assign(g('Fullscreen Warnings'),{n:'Warnings'});Object.assign(g('Brightness'),{n:'LCD Contrast',k:'lc',what:'The contrast of the display.'});Object.assign(g('Tune'),{lo:558,hi:626});delete g('RF Power').use;g('RF Power').use='What is allowed depends on the country, see sennheiser.com/sifa. The SR 2050 XP IEM is a version with 100 mW.'}
+SRV.name='**2050**';SRV.f=iemF();SRV.lc='5';SRV.tf='558.000';
+/* the display turns from orange to red when the radio signal is off */
+const sr2Ink=s=>s&&s.on!==false&&s.rf===false?'#ff3a1e':OLEDW;
+srPage2=(c,s)=>{const {T,g,W,S,v}=c;if(S.k!='home')return false;T('B.Ch: '+v.b+'. '+v.c,180,42,44);T(v.name,716,42,44,'right');T(s.fr,560,112,66,'right',700);T('MHz',568,104,38);T(v.sens,630,264,44,'right');if(s.rf)srAnt(g,694,110,W);if(s.rf)srAnt(g,196,264,W);T(v.pw,214,264,44);if(s.lock)c.lockI(695,256);return true};
+const sr2Draw=(g,z,s,sy)=>srDraw(g,z,{...s,ink:sr2Ink(s)},sy);
+/* one round key is both ESC and STANDBY */
+function SR2K(){const D=SRG4(),act=D.act,dr=D.draw;D.draw=(g,z,s)=>dr(g,z,{...(s||D.state()),ink:sr2Ink(s||D.state())});D.act=a=>{if(a=='power'){const s=D.state();if(s.on&&s.st!='home')a='esc'}act(a)};return D}
+const sr2Menus={title:'Working menu',intro:'The display, jog dial and keys of one transmitter. The SR 2050 IEM has two of these, side by side. The screens are those on the pictures in the manual, and the frequencies come from the frequency table of range Gw.',frame:'menu.html',tabs:g4Tabs(SRTREE,79)};

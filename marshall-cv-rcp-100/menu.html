@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CV-RCP-100 practice screen</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}#w{padding:14px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+#tv{position:relative;background:#05070f;border:3px solid #b9bdc0;border-radius:20px;padding:10px;overflow:hidden}#in{position:relative}#cv{width:100%;height:auto;display:block}#hs button{position:absolute;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:4px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#hs button:hover{background:rgba(255,255,255,.14)}
+button:focus-visible{outline:3px solid #ff5a4f;outline-offset:1px}#say{min-height:132px}#say b{display:block;font-size:18px}#say p{margin:4px 0 0}
+#keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#keys button{font:inherit;font-weight:500;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--btn);color:var(--ink);cursor:pointer}
+@media(max-width:620px){#w{padding:10px;grid-template-columns:minmax(0,1fr);gap:10px}#tv{border-radius:14px;padding:7px}#say{min-height:150px}}</style></head><body><div id="w">
+<div id="tv"><div id="in"><canvas id="cv" width="1070" height="740" role="img" aria-label="Screen of the panel"></canvas><div id="hs"></div></div></div>
+<div><div id="say" aria-live="polite"></div><div id="keys" role="group" aria-label="Examples"><button data-q="hold">Hold camera 1</button><button data-q="wb">White balance page</button><button data-q="help">Hold ?</button></div></div>
+</div><script src="menus.js"></script><script src="sim.js"></script></body></html>
