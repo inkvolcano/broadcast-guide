@@ -1,0 +1,43 @@
+/* 3D parts of the Calrec control surfaces: a fader panel (260 x 491 mm) with its touch screen, and the 200 mm monitor panel. Sizes in mm; positions come from CAL in calui.js.
+   const q = CalrecParts(k, b, U); q.fader(parent, X, n) ; q.monitor(parent, X) ; q.tft(parent, X, n) */
+function CalrecParts(k, b, U) {
+  const { S, pl, metal, T } = b, G = CAL.G, MP = CAL.MP, st = q => ({ ...CAL.start, ...q }), A = a => [0, Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)], q = {};
+  const BK = '#0c0c0d', flat = m => ({ ...S(m), flat: 1 });
+  /* see-through live layer over the printing */
+  const over = (p, w, h, x0, y0, x1, y1, z, res, draw) => { const s = k.screen((x1 - x0) * U, (y1 - y0) * U, Math.round((x1 - x0) * res), (g, W, H, a) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save(); g.scale(W / (x1 - x0), H / (y1 - y0)); g.translate(-x0, -y0); draw(g, st(a)); g.restore(); }); s.material.transparent = true; s.material.depthWrite = false; s.raycast = () => { }; p.put(s, (x0 + x1) / 2, (y0 + y1) / 2, z); return s; };
+  const sq = (w, h) => [S(b.rbox(w, h, 1.1, 1.1, pl('#5d6062'), .3))], btn = (w, h, f) => [...sq(w, h), S(b.rbox(f, f * h / w, 2.5, .8, pl(BK), .5))], flatKey = (w, h) => [S(b.rbox(w, h, 1.15, 1.1, pl('#33353a'), .2))], pane = (w, h) => [S(b.box(w, h, .9, pl('#050505')))];
+  const pent = up => [S(b.extrude(b.shape(CAL.pent(0, 0, !up, .86)), 1.1, pl('#55585a')))].concat(S(b.extrude(b.shape(CAL.pent(0, 0, !up, .62)), 2.3, pl(BK), .3)));
+  const knob = (r, r2, h = 11) => [S(b.cyl(r + .5, .5, pl('#151516'))), S(b.cyl(r, h, pl('#101011'), r * .97)), { ...S(b.cyl(r2, .12, pl('#77787a')), h), flat: 1 }];
+  const slot = l => flat(b.box(2.4, l, .12, pl('#020202')));
+  /* silver fader cap with a groove across, p. 23 */
+  const cap = (w = 11, l = 24.6) => { const h = l / 2, g = new T.ExtrudeGeometry(b.shape([[-h, 0], [h, 0], [h, 6.5], [h - 2, 10], [3.2, 7.6], [-3.2, 7.6], [-h + 2, 10], [-h, 6.5]]), { depth: w * U, bevelEnabled: false }); g.applyMatrix4(new T.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1)); g.translate(-w / 2 * U, 0, 2.2 * U); return [{ geo: g, mat: metal('#c9cccd', .38, .75) }, S(b.box(1.2, 8, 3, pl('#111'))), { ...S(b.box(w + .1, .6, .1, pl('#111')), 9.85), flat: 1 }]; };
+  let P0;
+  q.fader = (parent, X, n, ang = 2.5) => {
+    const p = b.panel(parent, 'left', 260, 491, 1, X, 0, .1), I = [0, 1, 2, 3, 4, 5, 6, 7], N = A(ang), O = (zoom = 5, press = 1) => ({ zoom, press, n: N, az: 0 });
+    if (P0) { const m = P0.clone(); P0.parent.children.includes(P0) && p.f.add(m); } else P0 = p.print(0, 0, 260, 491, '#70879c', (g, L) => { g.save(); g.scale(L.s, L.s); CAL.print(g); g.restore(); }, 8);
+    const at = (dx, ys) => I.flatMap(i => ys.map(y => [G.cell(i) + dx, y])), s = (dx, y) => I.map(i => [G.strip(i) + dx, y]), two = f => G.row.flatMap(f);
+    p.many('cc-disp', at(13.8, G.row.map(y => y + 14.5)), pane(23.4, 24.7), O(5, 0)); p.many('cc-knob', at(G.kx, two(y => G.ky.map(d => y + d))), knob(5.05, 3.15), O(5, 0)); p.many('cc-btn', at(G.bx, two(y => G.ky.map(d => y + d))), btn(9, 9, 6.4), O(5));
+    p.many('fn', at(13.8, [G.fn + 12.4]), pane(23.4, 24.7), O(5, 0)); p.many('mode', at(13.8, [G.md + 12.4]), pane(23.4, 24.7), O(5, 0));
+    for (const [id, y] of [['fn', G.fn], ['mode', G.md]]) { p.many(id, I.flatMap(i => G.arx.map(a => [G.cell(i) + a, y + G.up])), pent(1), O(5)); p.many(id, I.flatMap(i => G.arx.map(a => [G.cell(i) + a, y + G.dn])), pent(0), O(5)); }
+    p.many('fs-assign', [...s(15.7, 261), ...s(15.7, 296.2)], btn(10.9, 7.2, 8), O(5)); p.many('fs-disp', s(15.85, 278.6), pane(23.1, 24.2), O(5, 0)); p.many('fs-cut', s(10.2, 312.9), flatKey(13.4, 13.4), O(5)); p.many('fs-cut', [...s(10.2, 303.8), ...s(10.2, 322.3)], [S(b.rbox(14.4, 3.2, 1.6, 1.2, pl('#1b1c1d'), .5))], O(5, 0));
+    p.many('fs-ind', s(24.35, 312.2), [flat(b.box(9, 18.3, .2, pl('#51647a')))], O(5, 0)); p.many('fs-colour', s(14.6, 327.85), [S(b.rbox(11.4, 3.3, .9, 1.5, pl('#c9cbcb'), .3))], O(5, 0)); p.many('fs-pk', s(6.3, 327.8), [S(b.cyl(1.2, .9, pl('#7b2a26')))], O(4, 0)); p.many('fs-null', [...s(6.3, 345.2), ...s(6.3, 349.9)], [S(b.cyl(1.5, .3, pl('#7b2a26')))], O(4, 0));
+    p.many('fs-afl', s(6.4, 335.5), flatKey(9, 9), O(5)); p.many('fs-iso', s(6.4, 417.2), flatKey(9, 9), O(5)); p.many('fs-dirtb', s(6.4, 442.6), flatKey(9, 9), O(5)); p.many('fs-pfl', s(6.4, 457.6), flatKey(9, 9), O(5)); p.many('fs-meter', s(6.35, 388.5), [flat(b.box(8, 44.6, .2, pl('#51647a')))], O(5, 0));
+    p.many('fs-fader', s(21.3, 398), [slot(114)], O(5, 0)); p.many('fs-fader', s(21.3, 444.9), cap(), O(5, 0));
+    over(p, 260, 491, 0, 0, 260, 246, 1.35, 7, (g, z) => CAL.live(g, z, n)); over(p, 260, 491, 0, 246, 260, 491, 1.35, 6, (g, z) => CAL.live(g, z, n)); over(p, 260, 491, 8, 40, 256, 142, 11.25, 3, (g, z) => CAL.caps(g, z, n)); return p; };
+  /* touch screen of a fader panel: meters above, the screen of the mode below (p. 21, 28, 138) */
+  q.tft = (parent, X, n, ang, ph = 348) => { const p = b.panel(parent, 'left', 260, ph, 1, X, 0, .1), w = 231.5, u = w / 724, y0 = 18, O = { press: 0, zoom: 11, n: A(ang), az: 0 };
+    p.put(b.box(258.6, ph - 1, 1.4, pl('#70879c')), 130, ph / 2, 0); p.one(null, 130, y0 + 154.5, [flat(b.rbox(w + 5, 314, .5, 2, pl('#0a0a0b'), .1))], { z: 1.5 });
+    const scr = (id, y, h, draw) => { const s = k.screen(w * U, h * u * U, 1448, (g, W, H, a) => { g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.scale(W / 724, H / h); draw(g, st(a)); g.restore(); }); const gr = new T.Group(); gr.add(s); p.put(gr, 130, y + h * u / 2, 2.2); k.part(id, gr, O); }; scr('tft-met', y0, 374, (g, z) => CAL.meters(g, z, n)); scr('tft', y0 + 374 * u, 592, (g, z) => CAL.tft(g, z, n)); return p; };
+  q.monitor = (parent, X, ang = 2.5) => { const p = b.panel(parent, 'left', 200, 491, 1, X, 0, .1), N = A(ang), M = (x, y) => [x * MP.X, y * MP.Y], m = (id, xy, ls, press = 0, zoom = 5) => p.many(id, xy.map(a => M(...a)), ls, { zoom, press, n: N, az: 0 });
+    p.print(0, 0, 200, 491, '#8fa9a8', (g, L) => { g.save(); g.scale(L.s * MP.X, L.s * MP.Y); CAL.mprint(g); g.restore(); }, 9);
+    const D = pane(23.1, 24.7), F = MP.fad, B = (id, i) => { const [x, y] = MP.bcell[i]; m(id, [[x + 48.5, y + 51]], D); m(id, [[x + 21, y - 22], [x + 76, y - 22]], pent(1), 1); m(id, [[x + 21, y + 122], [x + 76, y + 122]], pent(0), 1); }, C = (id, i) => { const [x, y] = MP.cell[i]; m(id, [[x + 56.5, y + 59]], D); m(id, [[x + 27, y + 154], [x + 27, y + 229]], knob(4.8, 3.1), 0); m(id, [[x + 86, y + 154], [x + 86, y + 229]], btn(8.4, 8.4, 6), 1); }, K = (id, xy, s, press = 1) => m(id, xy, flatKey(s, s * 1.02), press);
+    K('m-apfl', [[91, 86]], 16); K('m-air', [[216, 86], [299, 86]], 13); K('m-dark', [[383, 86]], 13); K('m-fail', [[466, 86]], 13);
+    m('m-sassign', F.flatMap(x => [[x + 91, 178], [x + 91, 325]]), btn(9.6, 6.9, 7), 1); m('m-sdisp', F.map(x => [x + 91.5, 251]), D); K('m-scut', F.map(x => [x + 55, 394]), 8.4); K('m-safl', F.flatMap(x => [[x + 51, 484], [x + 51, 787]]), 8.2); m('m-smeter', F.map(x => [x + 52, 666]), [flat(b.box(7.6, 45.8, .2, pl('#51647a')))]);
+    m('m-sfader', F.map(x => [x + 114, 606]), [slot(63)]); F.forEach(x => m('m-sfader', [[x + 114, 548]], cap(10, 20)));
+    m('m-dmix', [[240, 838]], btn(8, 8, 6), 1); m('m-spill', [[366, 838]], btn(8, 8, 6), 1); m('m-sdef', [[489, 838]], btn(8, 8, 6), 1); m('m-path', [[91.5, 934], [741.5, 149]], D); m('m-path', [[91, 860], [91, 1006], [740, 76], [740, 222]], btn(9.6, 6.9, 7), 1); m('m-leg', [[216.5, 934], [353.5, 934]], D);
+    B('m-spctrl', 0); B('m-spctrl', 1); B('m-loud', 2); B('m-joyctrl', 3); B('m-joyctrl', 4); m('m-match', [[489, 1063]], btn(8, 8, 6), 1); m('m-joyon', [[489, 1160]], btn(8, 8, 6), 1); B('m-panmenu', 9); C('m-pan', 4); C('m-pan', 5); m('m-pandisp', [[678.5, 634]], D);
+    m('m-joy', [[679, 833]], [S(b.rbox(26, 26, 1.6, 4, pl('#141415'), .5)), S(b.cyl(9.5, 3.4, pl('#0a0a0a'), 6)), S(b.cyl(1.9, 26, metal('#b4b8ba', .35), 1.7)), S(b.cyl(3.3, 6, pl('#1c1c1d'), 3), 24)], 0);
+    C('m-aflpfl', 0); C('m-small', 1); C('m-misc', 2); C('m-misc', 3); B('m-mainls', 5); B('m-miscsel', 6); m('m-level', [[416, 1524]], [S(b.cyl(10.4, .6, pl('#161617'))), S(b.cyl(9.6, 14, pl('#121213'), 9.3)), { ...S(b.cyl(7.6, .2, pl('#f2e21a')), 14), flat: 1 }]);
+    K('m-monp', [[232, 1608]], 12.6); K('m-dim', [[310, 1608]], 12.6); K('m-cut', [[522, 1608]], 12.6); K('m-stereo', [[600, 1608]], 12.6); B('m-monsel', 7); B('m-tb', 8); m('m-cust', MP.sw, [S(b.rbox(17.2, 17.4, 3.4, 1.4, pl('#dfe2e2'), .8))], 1);
+    over(p, 200, 491, 0, 0, 200, 491, 1.35, 7, (g, z) => { g.scale(MP.X, MP.Y); CAL.mlive(g, z); }); return p; };
+  q.pane = pane; q.btn = btn; q.A = A; return q; }

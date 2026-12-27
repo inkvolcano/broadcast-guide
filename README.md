@@ -1,6 +1,6 @@
 # Broadcast gear guide
 
-Interactive guides to 2028 broadcast and camera products from 92 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
+Interactive guides to 2163 broadcast and camera products from 99 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
 
 These are independent guides, not made or approved by the makers. Product names belong to their owners. The explanations are written in our own words; the manuals are linked, not included. Each guide says what could not be confirmed. "Known quirks" are user reports from other sources, kept apart from the manual content.
 
@@ -386,9 +386,18 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Bolin SD500 series](bolin-sd500/)
 - [Bolin VCC-7HD30S and VCC-7HD20S (7 Series)](bolin-7-series/)
 
+### Calrec
+
+- [Calrec Apollo](calrec-apollo/)
+- [Calrec Artemis](calrec-artemis/)
+- [Calrec Brio 36](calrec-brio-36/)
+- [Calrec Hydra2 I/O boxes](calrec-hydra2/)
+- [Calrec ImPulse core](calrec-impulse/)
+- [Calrec Summa](calrec-summa/)
+
 ### Canon
 
-- [Canon box lenses UJ and XJ (9 models)](canon-box-lenses/)
+- [Canon box lenses UJ and XJ (11 models)](canon-box-lenses/)
 - [Canon CJ portable 4K lenses (8 models)](canon-cj-4k/)
 - [Canon CR-N100](canon-cr-n100/)
 - [Canon CR-N300](canon-cr-n300/)
@@ -429,6 +438,11 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Canon XF405 and XF400](canon-xf405/)
 - [Canon XF605](canon-xf605/)
 - [Canon XF705](canon-xf705/)
+- [CJ12, HJ and KJ portable lenses](canon-hj-lenses/)
+- [CJ45, HJ40 and J35 lenses](canon-cj45-hj40/)
+- [DP-V2411 reference display](canon-dp-v2411/)
+- [ITS-ME and ITS-RE remote control lenses](canon-hj22-its/)
+- [RC-V100 remote controller](canon-rc-v100/)
 
 ### Clear-Com
 
@@ -527,11 +541,23 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [9220 ASI and IP gateway](cobalt-9220/)
 - [9902-2UDX](cobalt-9902-2udx/)
 - [9904-UDX-4K](cobalt-9904-udx/)
+- [9905-MPx four path converter](cobalt-9905-mpx/)
+- [9910DA distribution amplifier](cobalt-9910da/)
+- [9922-FS frame sync](cobalt-9922-fs/)
 - [OG3-FR openGear frame](cobalt-og3-fr/)
 
 ### Convergent Design
 
 - [Convergent Design Odyssey7Q+](convergent-odyssey-7q-plus/)
+
+### CueScript
+
+- [CueScript clock and camera number display](cuescript-displays/)
+- [CueScript CSM prompter monitors](cuescript-csm/)
+- [CueScript CSM V2 prompter monitors](cuescript-csm-v2/)
+- [CueScript CueB](cuescript-cueb/)
+- [CueScript EMC prompter monitors](cuescript-emc/)
+- [CueScript hand and foot scroll controllers](cuescript-controllers/)
 
 ### Cyanview
 
@@ -613,6 +639,13 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [SD7](digico-sd7/)
 - [SD8 and SD8-24](digico-sd8/)
 - [SD9](digico-sd9/)
+
+### DirectOut
+
+- [DirectOut ANDIAMO 2 converters](directout-andiamo-2/)
+- [DirectOut ANDIAMO.MC microphone preamp and MADI converter](directout-andiamo-mc/)
+- [DirectOut EXBOX.64 MADI converter](directout-exbox-64/)
+- [DirectOut EXBOX.MD Dante/MADI converter](directout-exbox-md/)
 
 ### DJI
 
@@ -718,6 +751,10 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 
 - [Ericsson RX8200](ericsson-rx8200/)
 
+### Eventide
+
+- [Eventide H9000 and H9000R effects processors](eventide-h9000/)
+
 ### Evertz
 
 - [7800 frame](evertz-7800/)
@@ -749,13 +786,27 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 ### EVS
 
 - [EVS Cerebrum control panels](evs-cerebrum-panels/)
+- [EVS Dyvi](evs-dyvi/)
+- [EVS IPDirector](evs-ipdirector/)
+- [EVS LSM Connect](evs-lsm-connect/)
 - [EVS LSM Remote](evs-lsm-remote/)
 - [EVS LSM-GO replay controller](evs-lsm-go/)
 - [EVS LSM-VIA replay controller](evs-lsm-via/)
 - [EVS Neuron BRIDGE](evs-neuron-bridge/)
+- [EVS Neuron COMPRESS](evs-neuron-compress/)
+- [EVS Neuron CONVERT-Hybrid](evs-neuron-convert-hybrid/)
+- [EVS Neuron CONVERT-IP](evs-neuron-convert-ip/)
 - [EVS Neuron CONVERT-SDI](evs-neuron-convert-sdi/)
+- [EVS Neuron PROTECT](evs-neuron-protect/)
+- [EVS Neuron SHUFFLE](evs-neuron-shuffle/)
+- [EVS Neuron VIEW](evs-neuron-view/)
+- [EVS Synapse frames SFR18, SFR08, SFR04](evs-synapse-frames/)
+- [EVS Xeebra](evs-xeebra/)
+- [EVS XFile3](evs-xfile3/)
+- [EVS XFly](evs-xfly/)
 - [EVS XHub-VIA switch](evs-xhub-via/)
 - [EVS XHub3 hub](evs-xhub3/)
+- [EVS XR-NEO](evs-xr-neo/)
 - [EVS XS server](evs-xs/)
 - [EVS XS-VIA replay server](evs-xs-via/)
 - [EVS XS4K server](evs-xs4k/)
@@ -765,6 +816,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [EVS XT2+ server](evs-xt2/)
 - [EVS XT3 server](evs-xt3/)
 - [EVS XT4K server](evs-xt4k/)
+- [EVS XTAccess](evs-xtaccess/)
 - [EVS XTnano server](evs-xtnano/)
 
 ### FOR-A
@@ -881,6 +933,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Grass Valley LDK 8000 Elite, 4000 Elite](grass-valley-ldk8000-elite/)
 - [Grass Valley LDK 8300](grass-valley-ldk8300/)
 - [Grass Valley LDX 150, 135, 110](grass-valley-ldx150/)
+- [Grass Valley LDX 80 (Flex, Première, Elite, WorldCam)](grass-valley-ldx80/)
 - [Grass Valley LDX 86 (WorldCam, 4K, HiSpeed, XtremeSpeed, Universe)](grass-valley-ldx86/)
 - [Grass Valley LDX 96 and LDX 98](grass-valley-ldx98/)
 - [Grass Valley MCP 450](grass-valley-mcp450/)
@@ -1181,6 +1234,13 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Kramer VP-793 warp and blend scaler](kramer-vp-793/)
 - [Kramer VP-794 scaler and switcher](kramer-vp-794/)
 
+### Lawo
+
+- [Lawo mc²36](lawo-mc36/)
+- [Lawo mc²56](lawo-mc56/)
+- [Lawo vsm GPIObox, SmartHub and UMD](lawo-vsm-boxes/)
+- [Lawo vsmLBP button panels and ENC 17](lawo-vsm-lbp/)
+
 ### Leader
 
 - [Leader LV5300A, LV5350 and LV7300](leader-lv5300a/)
@@ -1197,10 +1257,24 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 
 ### Lectrosonics
 
+- [Lectrosonics ALP690](lectrosonics-alp690/)
+- [Lectrosonics CHS12LB50a](lectrosonics-chs12lb50a/)
+- [Lectrosonics CHSIFBR1B](lectrosonics-chsifbr1b/)
 - [Lectrosonics DBSM](lectrosonics-dbsm/)
+- [Lectrosonics DBu](lectrosonics-dbu/)
 - [Lectrosonics DSR4](lectrosonics-dsr4/)
+- [Lectrosonics HH](lectrosonics-hh/)
+- [Lectrosonics IFBR1a](lectrosonics-ifbr1a/)
+- [Lectrosonics IFBR1B](lectrosonics-ifbr1b/)
+- [Lectrosonics LMb](lectrosonics-lmb/)
+- [Lectrosonics LR](lectrosonics-lr/)
+- [Lectrosonics LT](lectrosonics-lt/)
+- [Lectrosonics SMDWB](lectrosonics-smdwb/)
+- [Lectrosonics SMQV](lectrosonics-smqv/)
 - [Lectrosonics SMWB](lectrosonics-smwb/)
+- [Lectrosonics SRb](lectrosonics-srb/)
 - [Lectrosonics SRc](lectrosonics-src/)
+- [Lectrosonics WM](lectrosonics-wm/)
 
 ### LiveU
 
@@ -1446,8 +1520,11 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Panasonic AG-CX350](panasonic-cx350/)
 - [Panasonic AG-CX370](panasonic-cx370/)
 - [Panasonic AG-DVX200](panasonic-dvx200/)
+- [Panasonic AG-HCK10G](panasonic-hck10/)
+- [Panasonic AG-HMR10](panasonic-hmr10/)
 - [Panasonic AG-UX180](panasonic-ux180/)
 - [Panasonic AJ-CX4000](panasonic-cx4000/)
+- [Panasonic AJ-HPX3100](panasonic-hpx3100/)
 - [Panasonic AJ-PX230](panasonic-px230/)
 - [Panasonic AJ-PX270](panasonic-px270/)
 - [Panasonic AJ-PX380](panasonic-px380/)
@@ -1470,7 +1547,10 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Panasonic AK-HRP1005](panasonic-hrp1005/)
 - [Panasonic AK-HRP1010](panasonic-hrp1010/)
 - [Panasonic AK-HRP1015](panasonic-hrp1015/)
+- [Panasonic AK-HRP200](panasonic-hrp200/)
 - [Panasonic AK-HRP250](panasonic-hrp250/)
+- [Panasonic AK-HVF70 viewfinder](panasonic-hvf70/)
+- [Panasonic AK-HVF75 viewfinder](panasonic-hvf75/)
 - [Panasonic AK-PLV100](panasonic-plv100/)
 - [Panasonic AK-SHB800](panasonic-shb800/)
 - [Panasonic AK-SHU800](panasonic-shu800/)
@@ -1484,7 +1564,9 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Panasonic AK-UCU700 and AK-UCU710](panasonic-ucu700/)
 - [Panasonic AK-UCX100](panasonic-ucx100/)
 - [Panasonic AU-EVA1](panasonic-eva1/)
+- [Panasonic AV-HS400A](panasonic-hs400/)
 - [Panasonic AV-HS410](panasonic-hs410/)
+- [Panasonic AV-HS450](panasonic-hs450/)
 - [Panasonic AV-HS6000](panasonic-hs6000/)
 - [Panasonic AV-HS7300](panasonic-hs7300/)
 - [Panasonic AV-HSW10](panasonic-hsw10/)
@@ -1508,7 +1590,9 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Panasonic AW-HN130](panasonic-hn130/)
 - [Panasonic AW-HN40 / AW-HN38](panasonic-hn40/)
 - [Panasonic AW-HR140](panasonic-hr140/)
+- [Panasonic AW-PH405](panasonic-ph405/)
 - [Panasonic AW-RM50AG](panasonic-rm50/)
+- [Panasonic AW-RP120](panasonic-rp120/)
 - [Panasonic AW-RP150](panasonic-rp150/)
 - [Panasonic AW-RP200](panasonic-rp200/)
 - [Panasonic AW-RP60](panasonic-rp60/)
@@ -1527,6 +1611,10 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Panasonic AW-UN70](panasonic-un70/)
 - [Panasonic AW-UR100](panasonic-ur100/)
 - [Panasonic AW-VC2](panasonic-vc2/)
+- [Panasonic BT-LH1710 and BT-LH1760](panasonic-lh1710/)
+- [Panasonic BT-LH1850](panasonic-lh1850/)
+- [Panasonic BT-LH2550](panasonic-lh2550/)
+- [Panasonic BT-LH910](panasonic-lh910/)
 - [Panasonic KAIROS control panels](panasonic-kc10/)
 - [Panasonic KAIROS main frames](panasonic-kc100/)
 - [Panasonic VariCam 35](panasonic-varicam-35/)
@@ -1539,6 +1627,12 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Phabrix QxL](phabrix-qxl/)
 - [Phabrix Sx TAG](phabrix-sx-tag/)
 - [Phabrix SxD](phabrix-sxd/)
+
+### Pliant
+
+- [Pliant CrewCom CCU-22 and CCU-44 control units](pliant-crewcom-ccu/)
+- [Pliant CrewCom CRP-22 and CRP-44 radio packs](pliant-crewcom-crp/)
+- [Pliant CrewCom CRT-2400 and CRT-900 radio transceiver](pliant-crewcom-crt/)
 
 ### PreSonus
 
@@ -1633,6 +1727,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Riedel RSP-1216HL SmartPanel](riedel-rsp-1216hl/)
 - [Riedel RSP-1232HL SmartPanel](riedel-rsp-1232hl/)
 - [Riedel RSP-2318 SmartPanel](riedel-rsp-2318/)
+- [Riedel SimplyLive ViBox](riedel-vibox/)
 
 ### Roland
 
@@ -1898,6 +1993,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 
 - [Shure AD221](shure-ad221/)
 - [Shure AD600](shure-ad600/)
+- [Shure AD610](shure-ad610/)
 - [Shure AD8C](shure-ad8c/)
 - [Shure ADTD](shure-adtd/)
 - [Shure ADTQ](shure-adtq/)
@@ -1913,9 +2009,18 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Shure Axient Digital ADX2](shure-adx2/)
 - [Shure Axient Digital ADX3](shure-adx3/)
 - [Shure Axient Digital ADX5D](shure-adx5d/)
+- [Shure AXT600](shure-axt600/)
+- [Shure BLX1](shure-blx1/)
+- [Shure BLX2](shure-blx2/)
+- [Shure BLX4](shure-blx4/)
+- [Shure BLX4R](shure-blx4r/)
+- [Shure BLX88](shure-blx88/)
 - [Shure P3R](shure-p3r/)
 - [Shure P3RA](shure-p3ra/)
 - [Shure P3T](shure-p3t/)
+- [Shure PA411](shure-pa411/)
+- [Shure PA421B and PA821B](shure-pa821b/)
+- [Shure PA805](shure-pa805/)
 - [Shure PSM 1000 P10R+](shure-p10rplus/)
 - [Shure PSM 1000 P10T](shure-p10t/)
 - [Shure PSM 900 P9HW](shure-p9hw/)
@@ -1924,6 +2029,16 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Shure QLX-D QLXD1](shure-qlxd1/)
 - [Shure QLX-D QLXD2](shure-qlxd2/)
 - [Shure QLX-D QLXD4](shure-qlxd4/)
+- [Shure SBC200](shure-sbc200/)
+- [Shure SBC210](shure-sbc210/)
+- [Shure SBC220](shure-sbc220/)
+- [Shure SBC240](shure-sbc240/)
+- [Shure SBC250](shure-sbc250/)
+- [Shure SBC441](shure-sbc441/)
+- [Shure SBC800](shure-sbc800/)
+- [Shure SBC840](shure-sbc840/)
+- [Shure SBC840M](shure-sbc840m/)
+- [Shure SBRC](shure-sbrc/)
 - [Shure SLX-D SLXD1](shure-slxd1/)
 - [Shure SLX-D SLXD2](shure-slxd2/)
 - [Shure SLX-D SLXD3](shure-slxd3/)
@@ -1936,11 +2051,19 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Shure SLX-D+ SLXD4D+](shure-slxd4dplus/)
 - [Shure SLX-D+ SLXD4Q+](shure-slxd4qplus/)
 - [Shure SLX-D+ SLXD5+](shure-slxd5plus/)
+- [Shure UA834](shure-ua834/)
+- [Shure UA844+](shure-ua844plus/)
+- [Shure UA844SWB](shure-ua844swb/)
+- [Shure UA864](shure-ua864/)
+- [Shure UA874](shure-ua874/)
+- [Shure UA874V](shure-ua874v/)
 - [Shure ULX-D ULXD1](shure-ulxd1/)
 - [Shure ULX-D ULXD2](shure-ulxd2/)
 - [Shure ULX-D ULXD4](shure-ulxd4/)
 - [Shure ULX-D ULXD4D](shure-ulxd4d/)
 - [Shure ULX-D ULXD4Q](shure-ulxd4q/)
+- [Shure ULXD6](shure-ulxd6/)
+- [Shure ULXD8](shure-ulxd8/)
 
 ### SKAARHOJ
 
@@ -2002,19 +2125,26 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 
 ### Sony
 
+- [HDC-1500R, HDC-1400R, HDC-1550R, HDC-1450R](sony-hdc1500r/)
+- [HSC-300RF, HSC-100RF, HSC-300R, HSC-100R](sony-hsc300r/)
 - [Sony BRC-AM7](sony-brc-am7/)
 - [Sony BRC-H900](sony-brc-h900/)
 - [Sony BRC-X1000](sony-brc-x1000/)
 - [Sony BRC-X400](sony-brc-x400/)
 - [Sony BURANO](sony-burano/)
 - [Sony BVM-HX310](sony-bvm-hx310/)
+- [Sony BVM-X300](sony-bvm-x300/)
 - [Sony HDC-1700](sony-hdc1700/)
 - [Sony HDC-2000](sony-hdc2000/)
 - [Sony HDC-2500 / 2400 / 2570 / 2550](sony-hdc2500/)
 - [Sony HDC-3100](sony-hdc3100/)
+- [Sony HDC-3300R](sony-hdc3300r/)
 - [Sony HDC-3500](sony-hdc3500/)
 - [Sony HDC-4300](sony-hdc4300/)
+- [Sony HDC-4800](sony-hdc4800/)
 - [Sony HDC-5500](sony-hdc5500/)
+- [Sony HDC-P1](sony-hdcp1/)
+- [Sony HDC-P43](sony-hdcp43/)
 - [Sony HDCU1700](sony-hdcu1700/)
 - [Sony HDCU2000 / HDCU2500](sony-hdcu2000/)
 - [Sony HDCU3100](sony-hdcu3100/)
@@ -2030,9 +2160,17 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Sony MSU-1000 / MSU-1500](sony-msu-1500/)
 - [Sony MVS-3000](sony-mvs-3000/)
 - [Sony MVS-6500 series](sony-mvs-6500/)
+- [Sony MVS-8000X and MVS-7000X](sony-mvs-8000x/)
+- [Sony PDW-680](sony-pdw-680/)
+- [Sony PDW-850](sony-pdw-850/)
+- [Sony PDW-F1600](sony-pdw-f1600/)
 - [Sony PDW-F800](sony-pdw-f800/)
+- [Sony PDW-HD1500](sony-pdw-hd1500/)
 - [Sony PMW-F55 and PMW-F5](sony-pmw-f55/)
+- [Sony PVM-2541A and PVM-1741A](sony-pvm-2541a/)
+- [Sony PVM-A250 and PVM-A170](sony-pvm-a/)
 - [Sony PVM-X1800 / X2400 / X3200](sony-pvm-x/)
+- [Sony PWS-4500](sony-pws-4500/)
 - [Sony PXW-FS5](sony-pxw-fs5/)
 - [Sony PXW-FS7](sony-pxw-fs7/)
 - [Sony PXW-FS7 II](sony-pxw-fs7m2/)
@@ -2041,6 +2179,7 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Sony PXW-X320](sony-pxw-x320/)
 - [Sony PXW-X400](sony-pxw-x400/)
 - [Sony PXW-X500](sony-pxw-x500/)
+- [Sony PXW-X70](sony-pxw-x70/)
 - [Sony PXW-Z100](sony-pxw-z100/)
 - [Sony PXW-Z150](sony-pxw-z150/)
 - [Sony PXW-Z190](sony-pxw-z190/)
@@ -2053,9 +2192,11 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Sony RCP-1500 / RCP-1501 / RCP-1530](sony-rcp-1500/)
 - [Sony RCP-3100](sony-rcp-3100/)
 - [Sony RCP-3500 / RCP-3501](sony-rcp-3500/)
+- [Sony RM-B750](sony-rm-b750/)
 - [Sony RM-IP10](sony-rm-ip10/)
 - [Sony RM-IP500](sony-rm-ip500/)
 - [Sony VENICE](sony-venice/)
+- [Sony XDS-PD1000 / XDS-PD2000](sony-xds-pd1000/)
 
 ### Sound Devices
 
@@ -2114,12 +2255,18 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 
 - [Studio Technologies Model 204 announcer's console](studio-tech-204/)
 - [Studio Technologies Model 206 announcer's console](studio-tech-206/)
+- [Studio Technologies Model 210 announcer's console](studio-tech-210/)
 - [Studio Technologies Model 214A announcer's console](studio-tech-214a/)
 - [Studio Technologies Model 215A announcer's console](studio-tech-215a/)
 - [Studio Technologies Model 216A announcer's console](studio-tech-216a/)
+- [Studio Technologies Model 220 announcer's console](studio-tech-220/)
+- [Studio Technologies Model 230 announcer's console](studio-tech-230/)
+- [Studio Technologies Model 234 announcer's console](studio-tech-234/)
+- [Studio Technologies Model 370 intercom beltpack](studio-tech-370/)
 - [Studio Technologies Model 372A intercom beltpack](studio-tech-372a/)
 - [Studio Technologies Model 374A intercom beltpack](studio-tech-374a/)
 - [Studio Technologies Model 392 visual indicator](studio-tech-392/)
+- [Studio Technologies Model 47 intercom interface](studio-tech-47/)
 
 ### TASCAM
 
@@ -2149,6 +2296,10 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [Tektronix WFM7200](tektronix-wfm7200/)
 - [Tektronix WVR5000 and WVR4000](tektronix-wvr5000/)
 - [Tektronix WVR5200](tektronix-wvr5200/)
+
+### Telos
+
+- [Telos Hx1 and Hx2 telephone hybrids](telos-hx/)
 
 ### Teradek
 
@@ -2244,7 +2395,12 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 ### Wisycom
 
 - [Wisycom MCR54](wisycom-mcr54/)
+- [Wisycom MFL](wisycom-mfl/)
+- [Wisycom MPR30-IEM](wisycom-mpr30/)
+- [Wisycom MPR30-IFB](wisycom-mpr30-ifb/)
+- [Wisycom MPR50-IEM](wisycom-mpr50/)
 - [Wisycom MRK960](wisycom-mrk960/)
+- [Wisycom MTK952](wisycom-mtk952/)
 
 ### Wohler
 

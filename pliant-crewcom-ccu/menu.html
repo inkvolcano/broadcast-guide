@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice the CrewCom control unit menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Nunito:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="sim.css"></head><body>
+<div id="unit"><div id="lk"><button data-k="wired">WIRED</button><button data-k="packs">PACKS</button><button data-k="local">LOCAL</button></div><canvas id="lcd" width="1024" height="256" role="img" aria-label="Display"></canvas><div id="rk"><button data-k="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M6 11v9h4v-6h4v6h4v-9"/></svg></button><button data-k="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 11h12M9 16h12M9 21h12M4 6h1M4 11h1M4 16h1M4 21h1"/></svg></button></div>
+<div id="nav"><button data-k="up" aria-label="Up">▲</button><button data-k="left" aria-label="Left">◀</button><button data-k="enter">Enter</button><button data-k="right" aria-label="Right">▶</button><button data-k="down" aria-label="Down">▼</button></div>
+<div id="hs"><button data-k="talk" aria-pressed="false">TALK</button><label>Volume <input id="vol" type="range" min="0" max="10" value="5"></label></div></div>
+<ol id="list" hidden></ol><div id="say" aria-live="polite"></div>
+<h2>Try this</h2><div class="row" id="ev"><button data-e="usb">Plug in a USB drive</button><button data-e="lock">Hold Home, then Enter for 5 seconds</button><button data-e="power">Power off</button></div><button id="zero">Start again</button>
+<script src="lcd.js"></script><script src="sim.js"></script></body></html>

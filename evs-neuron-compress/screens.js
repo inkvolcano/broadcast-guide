@@ -1,0 +1,34 @@
+/* The Neuron COMPRESS screens in Cerebrum. Which screens there are, their pages and example values: user manual 5.9.12 (March 2024). The drawing code is in ../evs-shared/neuron5.js and neuronscr.js. */
+{
+const {range:R,p2}=N5,V='Video Paths',P=['A','B','C','D'].flatMap(g=>[1,2,3,4].map(i=>g+i)),sd=(a)=>R(a,a+3,i=>'SDI '+p2(i));
+const AB=['fs','pa','em','au'],CD=['de','fs','pa'],no=[0,0,0,0],w=[1,1,1,1],off=['Off','Off','Off','Off'],A1=['SDI 01','Stream 2','SDI 03','SDI 04'],C1=['Stream 1','SDI 10','SDI 11','SDI 12'];
+/* examples in the pictures of the stream tables; r counts from 0 */
+const vi=r=>r?{d:[`239.216.1.${17+r}`,`239.216.100.${17+r}`],s:['172.18.216.72','172.18.216.73'],p:'12700',st:['On','Off'],f:'1080p50'}:{d:['239.219.23.1','239.219.23.101'],s:['172.18.216.41','172.18.216.41'],p:'12700',st:['On','Off'],f:'1080p50'};
+const an=[,['239.218.20.218','239.218.20.201','12700','0.0.0.0','0.0.0.0'],['239.218.20.201','239.218.20.218','12700','0.0.0.0','0.0.0.0'],['239.218.30.46','239.218.30.45','10000','0.0.0.0','0.0.0.0'],['239.218.30.46','239.218.30.45','10000','0.0.0.0','0.0.0.0'],['239.218.20.208','239.218.20.234','12700','172.18.216.174','172.18.216.188'],['239.218.20.206','239.218.20.223','12700','172.18.216.174','172.18.216.173'],['239.218.20.207','239.218.20.224','12700','172.18.216.174','172.18.216.173'],,['239.218.20.207','239.218.20.224','12700','172.18.216.174','172.18.216.173']];
+const vm=[['239.219.23.101','239.219.23.1','172.18.216.181','172.18.219.123','8.2944','8.2944',1,0,803,1],['239.219.30.2','239.219.30.102','172.18.216.1','172.10.10.1','0.0000','0.0000',5,0,0,0],['239.219.23.2','239.219.23.102','172.18.219.123','172.18.219.123','8.2603','0.0000',538,0,804,1]],se=[15,29,21,35,27,17,33,5,10,11,14,14,15];
+const vmet=(r,i)=>{const o={st:r==1||r==2?'Off':'On',al:'On',p:r<3?'12700':'10000'};if(r<3){const q=vm[r];return{...o,d:q[i],s:q[2+i],dr:q[4+i],se:q[6],mi:q[7],ma:r==2&&i?0:q[8],av:r==2&&i?0:q[9]}}const n=r+1,g=n<9?['1.0368',n==4?5:4,n<6?833:834,9]:n<11?['2.0736',1,808,4]:n<12?['1.4853',2,8,7]:['2.9705',1,5,3];return{...o,d:`239.216.${i?100:1}.${n}`,s:n==9||n==10?'0.0.0.0':'172.18.216.7'+(2+i),dr:g[0],se:se[r-3],mi:g[1],ma:g[2],av:g[3]}};
+const tree=[['IDENTITY',[]],['GENERAL',[]],['REFERENCE',[]],['INPUT',[]],['PROCESSING',[]],['PROCESSING AUDIO',[]],['OUTPUT',[]],['BIDIRECTIONAL',[]],['COMPRESS',[['Quality Optimization','Visual'],['ENCODER 1',[['Compression Rate','207.359.999'],['Compression Ratio','1:10.000019']],1],...R(2,12,i=>['ENCODER '+i,[]])],1],['Programming',[]]];
+CEF.board({text:{...N5.T,ade:NT.T.ade},fn:NS.fn,hello:'Tap a tab, a button or a field. The screens start as in the pictures in the manual.',
+ nav:[['Hardware Status','hw'],[V,'video'],['IP Video I/O','vip'],['Audio Paths','audio'],['IP Audio I/O','aip'],['IP AncData I/O','dip'],['SDI I/O','sdi'],['Network Settings','net'],['General Settings','gen'],['IP Metrics','mv'],['Monitoring','mon'],['About','about'],['Object Browser','obj']],
+ screens:[
+  NS.hardware({p:[19,20],card:'',nosm:1,pw:[0,0],ar:'Off',v:['-','-','-','','','',''],ps:[[738,'Left',['','','',''],['','-','']],[6,'Right',['','','',''],['','-','']]]}),NS.sfp(20),
+  N5.video({p:[21,22,23,24,25,26,27,28,29,30,31],w:1470,h:985,x:{fm:20,si:40,ii:81,l:162,g:287,k:307,n:330,m:354,a:436,b:452,e:724,t:1078,f:1118,d:1207,r:1221,io:1234,ip:1269,so:1345,sp:1371,bn:1434},
+   op:{de:[748,40,'Deembed\nAudio','de','opde','',1],fs:[794,40,'Framesync','fs','opfs','fsync',1],pa:[829,22,'Proc Amp','pal','oppa','procamp'],em:[864,40,'Embed\nAudio','em','opem',''],au:[910,40,'Audio Proc','au','opau','',1]},
+   g:[{n:'A',ops:AB,m:A1,b:A1,i:[1,0,0,0],o:w,w:[0,1,1,1],f:['1080i50','1080i50','1080i50','1080i50']},{n:'B',ops:AB,m:sd(5),b:sd(5),i:no,o:no,w,f:off},{n:'C',ops:CD,m:C1,b:sd(9),i:no,o:no,w,f:off},{n:'D',ops:CD,m:sd(13),b:sd(13),i:no,o:no,w,f:off}],
+   sdi:[1],sdu:[1],sdo:[1],sout:R(0,31,i=>P[i%16]),paths:P,ipn:24,ipc:{1:'#1c9a1c',2:'#1fd01f'},iog:[1,2],out:R(0,23,i=>P[i]||'D4')}),
+  ...N5.videoWindows({ipf:[21,22],ipo:[24,25],pat:23,bak:23,pse:24,so:26,fs:[28,29],pa:30}),
+  N5.streams({id:'vip',k:'video',n:'IP Video I/O',p:[34,35,36],xs:'PSNR',m:'s2110-20',go:['sdpin','sdpout'],i:vi,o:r=>({d:[`239.219.13.${r+1}`,`239.219.13.${r+101}`],st:['On','On'],info:'Ok'})}),N5.jxs(36),
+  N5.audio({p:[37,38,39],h:790,i0:8,L:P.slice(8).map((n,i)=>[n,'SDI '+p2(i+9),'SDI '+p2(i+9),0]),n:24}),
+  N5.streams({id:'aip',k:'audio',n:'IP Audio I/O',p:[40,41,42,43],m:'s2110-30',i:r=>({d:['239.216.10.'+(r+1),'239.216.110.'+(r+1)],s:['0.0.0.0','0.0.0.0'],p:'20000',st:['On','On']}),o:r=>({d:['239.219.23.'+(51+r),'239.219.23.'+(151+r)],st:r?['Off','Off']:['On','On'],ch:r?'0':'16',on:r<4?'Enabled':'Disabled'})}),
+  ...N5.audioWindows({sh:42,ga:43,n:32,v:257}),
+  N5.streams({id:'dip',k:'anc',n:'IP AncData I/O',p:[44,45,46],m:'s2110-40',i:r=>{const q=an[r];return{st:r==1?['On','On']:['Off','Off'],on:r==1?'Enabled':'Disabled',...(q?{d:[q[0],q[1]],p:q[2],s:[q[3],q[4]],info:r==3||r==4?'SDP Ok':''}:{})}},o:r=>({d:['239.218.20.'+(201+r),'239.218.20.'+(218+r)],st:r?['Off','Off']:['On','On'],on:r?'Disabled':'Enabled'})}),
+  N5.sdi({p:[32,33],in:'wwgwwwww'.split(''),out:'ggogggggggggggggggoggggggggggggg'.split(''),bi:R(0,23,i=>(i>>2)%2?'IN':'OUT')}),
+  N5.network({p:[47,48],ms:['Manual','10 . 4 . 219 . 13','255 . 255 . 255 . 0','10 . 4 . 219 . 254'],mt:['Manual','','10.4.219.13','255.255.255.0','10.4.219.254'],m:[[1,'100 Gb',1,['DHCP','172 . 0 . 0 . 1','255 . 255 . 255 . 0',,,,'Reed-Solomon'],['DHCP Leased','','172.18.216.182','255.255.0.0','172.18.255.254'],'2.19'],[2,'100 Gb',1,['Manual','172 . 0 . 0 . 2','255 . 255 . 255 . 0',,,,'Off'],['Manual','','172.0.0.2','255.255.255.0'],'2.19'],...[3,4].map(n=>[n,'Unknown',0,['Manual',`172 . 0 . 0 . ${n}`,'255 . 255 . 255 . 0',,,,'Off'],['Manual','','172.0.0.'+n,'255.255.255.0'],'0.00'])]}),
+  N5.general({p:[49,50,51,52,53]}),...N5.settingWindows({ptp:[50,51],net:48}),
+  N5.metrics({id:'mv',n:'IP Video Metrics',p:[54,55,56],r:vmet,go:'sdpin'}),
+  N5.metrics({id:'ma',n:'IP Audio Metrics',p:[55,56],r:(r,i)=>({st:i?'Off':'On',d:`239.216.${i?110:10}.${r+1}`,s:'0.0.0.0',p:'20000',dr:i?'0.0000':'0.0184',al:i?'On':'Off',mi:i?0:123,ma:i?0:126,av:i?0:124})}),
+  N5.metrics({id:'md',n:'IP Anc Data Metrics',p:[55,56],r:(r,i)=>{const q=an[r],o=r==1;return{st:o?'On':'Off',al:o?'On':'Off',...(o?{mi:19982,ma:20017,av:19600}:{}),...(q?{d:q[i],s:q[3+i],p:q[2]}:{})}}}),
+  NS.monitor({p:57,ip:'10.4.219.13',ev:[['3946','10:41:45:00 28/02/2024',1],['4015','10:36:22:02 29/02/2024',1],['4078','15:25:10:04 06/03/2024',1],['4164','10:14:40:11 08/03/2024',1]]}),
+  N5.about({p:58,card:'OJG0606-2Q2S7-U'}),
+  NS.objects({p:59,tree,pr:N5.objPr('COMPRESS.Quality Optimization\u0001Visual',{...Object.fromEntries(['COMPRESS.Quality Optimization','Quality Optimization'].map(k=>[k,{type:'ENUM',enums:'PSNR,Visual',access:'READ / WRITE',def:'1',val:'1',sel:'Visual'}]))})})]});
+}

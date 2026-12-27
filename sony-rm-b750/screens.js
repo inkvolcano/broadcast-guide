@@ -1,0 +1,40 @@
+/* The touch screen of the RM-B750, laid out as in the pictures on p. 10(E) to 13(E) and 21(E) to 23(E). Drawing units: 280 x 226. */
+const LCD=(()=>{
+const init=()=>({m:'',back:'',mon:false,scr:'',pg:2,sel:'',sub:1,wf:false,mw:'',clr:false,store:false,file:0,tab:'op',sp:1,sw:{},v:{},f:{nd:1,cc:0,g:45},fc:false,date:[2001,11,17],time:[22,12,31],nd:null,none:'',cam:false,disp:false});
+const V=(S,k,d=0)=>S.v[k]??d;
+const P1=['S-Skin Knee','Low Key Sat','ATW','PsF','Sat','','Mono','','Black Gamma','','Knee Aperture','Knee Sat','5600K','Auto Knee','Skin Detail','Detail Gate'];
+const MM=[['Adjusting',4,56],['Auto Setup',66,56],['Camera Config',128,56],['File',204,56],['Super Motion',204,106],['RM Config',4,157],['LCD',66,157],['Memory Stick',204,157]],RC=[['RM Adjusting',9,52],['SW Setting',73,52],['VR Setting',138,52],['Information',213,52],['Cable Comp',9,108],['Date Time',213,108],['Security',213,162]];
+/* what the four control knobs do on the screen that shows: [label, key, standard] */
+const knobs=S=>{if(S.mon||S.none)return [];const s=S.scr;if(s=='paint'&&S.pg==2&&S.sel=='White')return ['R','G','B'].map(l=>[l,'w'+l,0]);if(s=='paint'&&S.pg==3&&S.sel=='Skin Detail')return ['Level','Phase','Width','Sat'].map(l=>[l,'s'+S.sub+l,0]);if(s=='buzz')return ['Call','Touch','Switch','Master'].map(l=>[l,'b'+l,50]);if(s=='led')return [['Switch','lSwitch',50],['Other','lOther',50],null,['Master','lMaster',50]];if(s=='lcd')return [['Bright','cBright',50]];if(s=='date')return ['Year','Month','Day'].map((l,i)=>[l,i]);if(s=='time')return ['Hour','Minute','Second'].map((l,i)=>[l,i]);if(s=='fn'&&S.tab=='op')return [['Shutter','x'],['ECS','x']];return []};
+const draw=(c,W,H,S)=>{S=S&&S.sw?S:init();const H1=[],kx=W/280,ky=H/226;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='#e9eef2';c.fillRect(0,0,W,H);c.textBaseline='middle';c.lineJoin='miter';
+ const T=(t,x,y,s=12,o={})=>{c.save();c.translate(x*kx,y*ky);c.scale(kx,ky);c.font=`${o.b||500} ${s}px "Barlow Condensed",Arial,sans-serif`;c.textAlign=o.a||'center';c.fillStyle=o.c||'#10151a';const l=t.split('\n'),mx=o.w||999;l.forEach((q,i)=>c.fillText(q,0,(i-(l.length-1)/2)*s*1.02,mx));c.restore()};
+ const R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x*kx,y*ky,w*kx,h*ky);c.strokeStyle='#10151a';c.lineWidth=1.3*ky;c.strokeRect(x*kx,y*ky,w*kx,h*ky)};
+ const B=(t,x,y,w,h,a,on,s=12)=>{R(x,y,w,h,on?'#f0b43c':'#fff');T(t,x+w/2,y+h/2,s,{w:w-3});if(a)H1.push([x,y,w,h,a,t.replace(/-\n/g,'').replace(/\n/g,' ')||'Empty',on])};
+ const L=(t,x,y,w,h,s=11)=>{R(x,y,w,h,'#cfd8df');T(t,x+w/2,y+h/2+.5,s,{w:w-3})},N=(t,x,y,w,h,a,n)=>{R(x,y,w,h,'#fff');T(String(t),x+w-8,y+h/2+.5,17,{a:'right',w:w-10});if(a)H1.push([x,y,w,h,a,n,false])};
+ const A=(x,y,w,h,d,a,n)=>{R(x,y,w,h,'#fff');c.fillStyle='#5c666e';c.beginPath();const m=x+w/2,q=y+h/2;c.moveTo((m-8)*kx,(q+d*7)*ky);c.lineTo((m+8)*kx,(q+d*7)*ky);c.lineTo(m*kx,(q-d*8)*ky);c.fill();H1.push([x,y,w,h,a,n,false])};
+ const vals=(y,ks)=>ks.forEach((k,i)=>{if(!k)return;L(k[0],9+65*i,y,63,14);N(V(S,k[1],k[2]),9+65*i,y+15,63,31,'val:'+k[1],k[0])});
+ const s=S.scr;
+ if(S.mon){c.fillStyle='#15191d';c.fillRect(0,0,W,H);T(S.cam?'Menu of the camera':'Picture of the camera',140,104,17,{c:'#dfe5ea'});T(S.cam?'See the manual of the camera':'Only an SDTV signal shows here',140,126,12,{c:'#9fa8b0'})}
+ else if(S.none){T(S.none,140,96,17,{b:600,w:260});T('Not pictured in the manual',140,118,12,{c:'#4d5a64'});T('See the list below the screen',140,133,12,{c:'#4d5a64'})
+  if(s=='paint'){B('Clear',9,17,56,32,'clear',S.clr);T(S.pg+' / 8',206,31,11);A(241,17,28,32,1,'pgup','Page back');A(241,50,28,30,-1,'pgdn','Next page')}else if(s=='fn')tabs()}
+ else if(!s){L('Shutter',3,10,64,18);N('60',3,28,64,34);L('M. Gain',70,10,64,18);N('0dB',70,28,64,34);L('Gamma',3,63,64,16);N((S.f.g/100).toFixed(2),3,79,64,31);L('ND',70,63,31,16);L('ND',103,63,31,16);N(S.f.nd,70,79,31,31);N('ABCDE'[S.f.cc],103,79,31,31);
+  L('White',148,10,63,18);L('',213,10,63,18);N(V(S,'kWR'),148,28,63,34);N(V(S,'kWB'),213,28,63,34);L('Black',148,63,63,16);L('',213,63,63,16);N(V(S,'kBR'),148,79,63,31);N(V(S,'kBB'),213,79,63,31);L('M. Blk',213,111,63,16);N(V(S,'kMB'),213,127,63,30);L('Iris',213,158,63,16);R(213,174,63,30,'#fff');T(S.iris||'CL',222,184,14,{a:'left'});T('White Mem  :  A',9,124,12,{a:'left'});T('Scene File   :  '+(S.file||1),9,139,12,{a:'left'})}
+ else if(s=='paint'){const it=S.pg==2?['White','Black','Flare','Gamma']:['V Mod Saw','Skin Detail','Sat','Black Gamma'];
+  if(S.wf){L('WF/PIX Monitor Select',9,30,262,18);['R','G','B','RGB','SEQ','ENC'].forEach((t,i)=>B(t,[9,48,88,128,180,232][i],50,i>2?34:30,30,'mw:'+t,S.mw==t,13))}
+  else{B('Clear',9,17,56,32,'clear',S.clr,13);T(S.pg+' / 8',206,31,12);it.forEach((t,i)=>B(t.replace(' Mod ',' Mod\n').replace(/^(Skin|Black) /,'$1\n'),9+56*i,50,54,30,'it:'+t,S.sel==t,13));A(241,17,28,32,1,'pgup','Page back');A(241,50,28,30,-1,'pgdn','Next page')}
+  if(S.sel){B('WF/PIX\nSelect',9,95,54,31,'wf',S.wf);B(S.sel,74,95,130,31,'title',true,14);if(S.pg==2){B('ATW',214,111,54,32,'sw:ATW',S.sw.ATW,13);vals(159,knobs(S))}else{[1,2,3].forEach(n=>B(''+n,9+56*(n-1),128,46,30,'sub:'+n,S.sub==n,18));B('Skin\nDTL   '+S.sub,214,128,54,30,'sw:Skin DTL '+S.sub,S.sw['Skin DTL '+S.sub]);vals(159,knobs(S))}}}
+ else if(s=='scene'){L('Scene File Recall',9,31,202,17,13);B('Store',222,14,50,34,'store',S.store,14);[1,2,3,4,5].forEach(n=>B(''+n,10+49*(n-1),62,47,34,'file:'+n,S.file==n,18))}
+ else if(s=='fn'){tabs();if(S.tab=='op'){B('Filter\nCtrl',9,60,38,37,'fc',S.fc,11);const ud=(l,v,x,w,aw,k,y=60)=>{L(l,x,y,w,37);N(v,x,y+38,w,31);A(x+w+1,y,aw,37,1,k+'+',l.replace('\n',' ')+' up');A(x+w+1,y+38,aw,31,-1,k+'-',l.replace('\n',' ')+' down')};ud('ND',S.f.nd,51,29,25,'nd');ud('CC','ABCDE'[S.f.cc],112,29,25,'cc');ud('Gamma',(S.f.g/100).toFixed(2),177,64,27,'gm');B('Shutter',9,136,64,30,'sw:Shutter',S.sw.Shutter,13);B('ECS',75,136,64,30,'sw:ECS',S.sw.ECS,13);N('60',9,167,64,33);N('30.00',75,167,64,33);ud('Master\nGain','0dB',177,64,27,'mg',132)}
+  else{P1.forEach((t,i)=>B(t.replace(/ (?=\S+$)/,'\n'),9+56*(i%4),83+32.5*Math.floor(i/4),54,31,'sw:'+t,!!t&&S.sw[t]));T('1 / 2',255,105,11);A(241,115,28,31,1,'spg','SW page 2');A(241,147,28,31,-1,'spg','SW page 2')}}
+ else if(s=='maint'){L('Maintenance Menu',4,12,262,20,13);MM.forEach(([t,x,y])=>B(t.replace(' ','\n'),x,y,58,36,'mm:'+t))}
+ else if(s=='rmc'){L('RM Config Menu',9,9,224,20,13);B('Exit',236,9,36,38,'exit');RC.forEach(([t,x,y])=>B(t.replace(' ','\n').replace('Information','Infor-\nmation').replace('Security','Secu-\nrity'),x,y,61,36,'rc:'+t))}
+ else if(s=='dt'||s=='date'||s=='time'){L(s=='dt'?'Date Time Set Menu':'Date Time Setting',9,9,224,20,13);B('Exit',236,9,36,38,'exit');const p=n=>String(n).padStart(2,'0'),d=S.date,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d[0],d[1]-1,d[2]).getDay()];R(106,60,68,50,'#fff');T(`${d[0]}/${p(d[1])}/${p(d[2])}\n(${wd})\n${S.time.map(p).join(' : ')}`,140,86,13,{w:64});B('Date',6,124,62,32,'date',s=='date',13);B('Time',73,124,62,32,'time',s=='time',13);
+  if(s!='dt'){B('Set',140,124,62,32,'set',false,13);B('Cancel',208,124,62,32,'cancel',false,13);knobs(S).forEach((k,i)=>{L(k[0],6+67*i,157,65,13);N(S.nd[i],6+67*i,171,65,31)})}}
+ else{B('Clear',9,14,56,32,'clear',S.clr,13);B('Exit',236,14,36,36,'exit',false,13);
+  if(s!='lcd'){B('Buzzer\nVolume',9,48,56,34,'buzz',s=='buzz');B('LED\nBright',73,48,60,34,'led',s=='led')}
+  if(s=='buzz'){B('Buzzer Volume',73,95,132,31,'title',true,14);[['Call\nBuzzer','Call Buzzer'],['Touch\nClick','Touch Click'],['SW\nClick','SW Click'],['All\nOff','All Off']].forEach(([t,k],i)=>B(t,9+65*i,128,63,30,'sw:'+k,S.sw[k]));vals(159,knobs(S))}
+  if(s=='led'){B('LED Brightness',73,92,132,31,'title',true,14);vals(159,knobs(S))}
+  if(s=='lcd'){B('LCD Brightness',73,92,132,31,'title',true,14);vals(159,knobs(S))}}
+ function tabs(){['Operation','SW','WHITE'].forEach((t,i)=>B(t.replace('Operation','Opera-\ntion'),9+56*i,15,54,31,'tab:'+['op','sw','wh'][i],S.tab==['op','sw','wh'][i],13))}
+ c.restore();return H1};
+return {init,draw,knobs,P1,V}})();

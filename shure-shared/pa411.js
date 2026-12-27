@@ -1,0 +1,55 @@
+// Shure PA411 antenna combiner for four PSM300 transmitters, 3D model and guide. No display. Pages: PA411 guide 1.1 (2020-I), 11 pages.
+// Model, millimetres: 42 x 198 x 177 (guide p. 9). Front: shop photo, 0.1688 mm per point (1207 wide). Back: Shure's photo, 0.0998 mm per point (2000 wide). The case is that of the P3T transmitter (p3t.js).
+const build=k=>{
+ const s=.05,P=SHParts(k,s),T=k.T,u=P.u,{put,rb,cy,bx,rg,pl,HOLE,NI,NI2,GOLD}=P,rr=P.rr,INK='#e9ecec',G=()=>new T.Group,part=(id,g,q={})=>k.part(id,g,{zoom:4.2,...q});
+ const W=198,H=42,D=175,blk=P.paint('#1a1b1c',.85),face=P.paint('#242628',.7),chr=k.mat('#8b8c8d',{metalness:.95,roughness:.3}),blkp=P.dk('#141516',.55),root=k.group(null,0,0,0);
+ {const c=G();root.add(c);put(c,rb(W-1,H-3.4,D-8,.8,blk,.3),0,-1.4,-(D-8)/2);const t=k.face(c,'top',0,u(H/2-3.2),0);put(t,rb(W-22,D-3,2.9,.6,blk,.4),0,0,0);const b=k.face(c,'bottom',0,u(-H/2+.2),0);for(const x of [-60,60])for(const y of [-60,60])put(b,cy(7,1.6,P.dk('#2c2f31',.8),{seg:32}),x,y,0);part('case',c,{zoom:9})}
+ // front
+ const F=k.face(root,'left',0,0,u(D/2-4)),m=.1688,X=x=>(x-600.5)*m,Y=y=>(575-y)*m,Z=4,at=(id,g,x,y,q,z=Z)=>part(id,put(F,g,X(x),Y(y),z),q),lab=(t,x,y,h,c={})=>put(F,P.text(t,{h,color:INK,w:500,...c}),X(x),Y(y),Z+.1);
+ const holes=[];for(let r=0;r<11;r++){const odd=r%2;for(let c=0;c<(odd?16:15);c++){const x=X((odd?406.5:424)+c*35),y=Y(488+r*17.5),o=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2;o.push([x+Math.cos(a)*1.45,y+Math.sin(a)*1.45])}holes.push(o)}}
+ put(F,rb(W-3,H-3,2,1,HOLE,.1),0,0,-.2);{const g=G();g.add(P.holed(rr(W,H-.6,1.2),holes,2.2,face,.12));part('front',put(F,g,0,0,1.8),{zoom:8});const gr=put(F,rb(92,32,.02,1,new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})),X(670),Y(575),Z+.02);part('grill',gr,{zoom:5})}
+ lab('PA411',190,481,3.1,{align:'left'});lab('Antenna Combiner',190,499,1.8,{align:'left'});lab('470-865 MHz',190,516,1.7,{align:'left'});lab('INPUT SIGNAL',276,608,1.8);lab('MAIN OUT - 50 OHMS',131,646,1.8);lab('POWER',1103,494,1.7);['1','2','3','4'].forEach((t,i)=>lab(t,229+i*31,589,1.7));
+ {const g=G(),lens=(c,e)=>k.mat(c,{roughness:.35,...(e?{emissive:new T.Color(e).convertSRGBToLinear()}:{})});[227,258,288,319].forEach((x,i)=>{const o=put(g,G(),X(x)-X(273),0,0);o.add(rg(1.9,1.55,.3,P.dk('#0d0e0f',.4)));const d=(q)=>put(o,cy(1.55,.8,q,{seg:26,top:1.2}),0,0,0),a=d(lens('#2e3133')),b=d(i==3?lens('#a81a16','#80100d'):lens('#3f8a1a','#2c6a10'));k.extra('sig',a,true);k.extra('sig',b)});at('sigled',g,273,562,{zoom:3.4})}
+ {const g=G();g.add(rg(1.9,1.55,.3,P.dk('#0d0e0f',.4)));put(g,cy(1.55,.8,k.mat('#5d8a12',{roughness:.35,emissive:new T.Color('#4a7a0a').convertSRGBToLinear()}),{seg:26,top:1.2}),0,0,0);at('pled',g,1017,575,{zoom:3})}
+ {const g=G();g.add(rb(10.2,21.6,.9,.5,P.dk('#0c0d0e',.45),.2));const r=G();r.add(rb(6.2,14.6,2.6,.4,P.dk('#1e2022',.42),.4));put(r,bx(.35,2.5,.05,P.ink(INK)),0,3.6,2.64);put(r,rg(1.1,.8,.05,P.ink(INK)),0,-3.4,2.62);r.rotation.x=.1;put(g,r,0,.3,.5);at('power',g,1106,578,{zoom:3.4})}
+ const nut=(g,a=.2,R1=8.1,R2=7.8,h=2.2)=>{g.add(cy(R1,.8,NI2,{seg:44}));const n=cy(R2,h,NI,{seg:6});n.rotation.z=a;put(g,n,0,0,.7)};
+ {const g=G();nut(g);put(g,P.bnc(12),0,0,2.6);at('out',g,130,566,{zoom:4})}
+ // antenna (belongs to the transmitter)
+ {const g=G(),v=(o,y,z=0)=>{o.rotation.x=-Math.PI/2;return put(g,o,0,y,z)};put(g,cy(5.6,9,chr,{seg:40}),0,0,-9);put(g,k.mesh(new T.SphereGeometry(u(4),28,18),chr),0,0,1.5);v(cy(4,7,chr,{seg:32}),4.2,1.5);v(cy(2.6,66,blkp,{seg:28,top:2.5}),10.4,1.5);v(cy(3.6,14.6,blkp,{seg:32,top:3.4}),76,1.5);put(g,k.mesh(new T.SphereGeometry(u(3.4),24,16),blkp),0,90.6,1.5);at('ant',g,130,566,{zoom:9},Z+19);k.extra('an',g)}
+ // back
+ const R=k.face(root,'right',0,0,u(-D/2+4)),n=.0998,A=x=>(x-996)*n,B=y=>(819-y)*n,z=1.6,bt=(id,g,x,y,q)=>part(id,put(R,g,A(x),B(y),z),{zoom:3.6,...q}),tx=(t,x,y,h,c={})=>put(R,P.text(t,{h:h*(t.length>2?.82:1),color:'#dde1e2',w:600,...c}),A(x),B(y),z+.08),ln=(x0,y0,x1,y1)=>put(R,P.flat(bx(Math.max(.28,Math.abs(x1-x0)*n),Math.max(.28,Math.abs(y1-y0)*n),.03,P.ink('#dde1e2'))),A((x0+x1)/2),B((y0+y1)/2),z+.05);
+ put(R,rb(W-12,H-7,1.6,.4,P.paint('#2a2c2e',.9),.1),0,-1.2,0);put(R,rb(W-21,6.4,4,.5,blk,.4),0,H/2-3.3,-.4);for(const q of [-1,1]){put(R,rb(7,H-3.6,4,.5,blk,.4),q*(W/2-3.6),-1.8,-.4);put(R,rb(10.4,6,4,.5,blk,.4),q*(W/2-14.6),H/2-5.8,-.4)}
+ put(R,rb(W-13.6,1.6,.2,.1,P.paint('#a9a9a8',.8)),0,B(1001),z);
+ tx('PA411 ANTENNA COMBINER',468,715,2);['4','3','2','1'].forEach((t,i)=>tx(t,[699,1047,1390,1737][i],690,2.3));tx('SHURE INCORPORATED',1563,684,1.6);tx('WWW.SHURE.COM',1563,703,1.6);tx('MADE IN CHINA',1838,703,1.6);
+ tx('POWER INPUT',183,907,1.8);tx('15 V DC 1.8 A',182,941,1.7);tx('POWER OUT',431,906,1.8);tx('12 V DC 520 mA',438,941,1.7);tx('RF ANTENNA INPUTS',1224,892,1.9);ln(702,898,1118,898);ln(1330,898,1740,898);ln(702,886,702,898);ln(1740,886,1740,898);
+ for(const x of [182,424]){const g=G(),i=P.ink('#dde1e2');g.add(P.flat(rg(.95,.65,.03,i)));g.add(P.flat(cy(.42,.03,i,{seg:16})));for(const q of [-1,1])put(g,P.flat(bx(.7,.18,.03,i)),q*1.9,0,0);put(g,P.flat(bx(.18,.7,.03,i)),1.9,0,0);put(R,g,A(x),B(962),z+.06)}
+ for(const x of [706,1051,1396,1741])for(const y of [923,960])put(R,rb(31.4,2.5,.08,.6,HOLE,.02),A(x),B(y),z);
+ {const o=G();[704,1050,1395,1741].forEach((x,i)=>{const g=G();nut(g,.1+i*.4);put(g,P.bnc(14.6),0,0,2.6);put(o,g,A(x),B(795),z)});R.add(o);part('inp',o,{zoom:7.5})}
+ for(const [id,x] of [['pin',182],['pout',434]]){const g=G();nut(g,.3,6.1,5.7,2);put(g,rg(4.2,2.9,6.2,chr),0,0,0);put(g,cy(2.95,.1,HOLE,{seg:30}),0,0,2.8);put(g,cy(.95,2.8,NI,{seg:20}),0,0,2.8);bt(id,g,x,822,{zoom:3.3})}
+ P.backlight(root)};
+function PA411_GUIDE(){const controls=[
+{id:'out',n:'Antenna output',label:'MAIN OUT - 50 OHMS',g:'front',what:'Connect one antenna here. It sends out all four transmitters.',use:'Use the antenna of a P3T transmitter or another Shure antenna for 470 to 865 MHz.',spec:[['Connector','BNC, 50 Ω'],['Frequency','470 to 865 MHz']],p:[5,6,9,10],k:'antenne uitgang BNC'},
+{id:'ant',n:'Antenna',g:'front',what:'Not in the box. Use the one that came with a transmitter.',p:[5,6],k:'antenne'},
+{id:'sigled',n:'Input lights 1 to 4',label:'INPUT SIGNAL',g:'front',what:'One light for each transmitter. Green: there is a signal. Red: the signal is too strong.',spec:[['Turns green from','3 dBm (±1.5 dB)'],['Turns red from','17.5 dBm (±1 dB)']],p:[5,10],k:'led lamp signaal overbelasting'},
+{id:'pled',n:'Power light',g:'front',what:'Green: the unit is on. Flashing green and red: the transmitters take too much power.',p:5,k:'led lamp voeding overbelasting'},
+{id:'power',n:'Power switch',label:'POWER',g:'front',what:'Turns the unit on and off.',p:5,k:'aan uit schakelaar'},
+{id:'grill',n:'Grille',g:'front',what:'Lets air through. Do not block it.',p:[3,5],k:'ventilatie koeling'},
+{id:'front',n:'Front panel',g:'front',what:'Half as wide as a rack. The rack kit is in the box.',p:[4,5],k:'rack inbouwen'},
+{id:'pin',n:'Power input',label:'POWER INPUT',g:'back',what:'Connect the PS60 power supply that comes with the unit.',spec:[['Voltage','15 V DC']],p:[5,6,9],k:'voeding adapter PS60'},
+{id:'pout',n:'Power output',label:'POWER OUT',g:'back',what:'Powers up to four transmitters through the PS411-PC cable that comes with the unit.',spec:[['Voltage','12 V DC'],['Current','1.4 A at most in total']],p:[5,6,9],k:'voeding zenders verdeelkabel'},
+{id:'inp',n:'Antenna inputs 1 to 4',label:'RF ANTENNA INPUTS',g:'back',what:'Connect the antenna output of each transmitter here.',spec:[['Connector','BNC, 50 Ω'],['Signal','4.5 to 15 dBm for each transmitter'],['Strongest signal allowed','20 dBm for each input'],['Frequency','470 to 865 MHz']],p:[6,9,10],k:'antenne ingang zenders BNC'},
+{id:'case',n:'Case',g:'back',what:'Metal case, half a rack wide.',spec:[['Size','42 x 198 x 177 mm'],['Weight','1.32 kg'],['Working temperature','–18 to 63 °C']],p:[3,9],k:'behuizing maat gewicht'}];
+Guide({title:'PA411',maker:'Shure',intro:'Puts up to four PSM300 in-ear transmitters on one antenna and one power supply. Turn the model and tap a part.',example:'connect transmitters, red light, power',
+ manual:{name:'PA411 guide (PDF)',url:'https://pubs.shure.com/view/guide/PA411/en-US.pdf',date:'Version 1.1 (2020-I)'},sources:[{n:'Shure product page of the PA411: photo of the back',url:'https://www.shure.com/en-US/products/accessories/pa411'},{n:'Leisuretec shop page: photo of the front',url:'https://www.leisuretec.co.uk/product/pa411-antenna-combiner-for-up-to-four-psm300-transmitters-webshu01472/'}],
+ dist:16,center:[0,0,0],floor:-1.15,extras:[{id:'an',n:'Antenna',on:false},{id:'sig',n:'Signal on the inputs, 4 too strong',on:false}],
+ views:{front:{n:'Front',az:-18,el:14,d:16},ff:{n:'Front, straight on',az:0,el:0,d:12.5},back:{n:'Back',az:198,el:14,d:16},bb:{n:'Back, straight on',az:180,el:0,d:12.5},top:{n:'Top',az:0,el:60,d:19}},
+ groups:[{id:'front',n:'Front'},{id:'back',n:'Back'}],start:{n:'Tap any part',what:'Drag to turn the unit. Tap a part to read what it does.'},controls,build,
+ tasks:[
+ {n:'Connect up to four transmitters',say:'aansluiten, zenders, transmitters, connect, P3T, PSM300, combineren, combine antennas',steps:['Connect the PS60 power supply to POWER INPUT.','Connect the 1-to-4 cable to POWER OUT, and one plug to the power input of each transmitter.','Connect the antenna output of each transmitter to an antenna input.','Connect an antenna to MAIN OUT on the front.','Turn on the unit.'],c:['pin','pout','inp','out','power'],p:[6,7]},
+ {n:'Choose an antenna',say:'antenne, welke antenne, which antenna',steps:['Use the quarter-wave antenna of a P3T transmitter.','Or use another Shure antenna for 470 to 865 MHz.'],c:['out','ant'],p:[5,6]},
+ {n:'Find out what a red input light means',say:'rood, red light, overload, te sterk, input signal',steps:['The signal on that input is too strong.','Use a transmitter that sends 4.5 to 15 dBm.'],c:['sigled','inp'],p:[5,9,10]},
+ {n:'Solve a flashing power light',say:'knippert, flashing, power led, green red, voeding overbelast',steps:['The transmitters take more power than the unit can give.','Connect only P3T transmitters, four at most, with the PS411-PC cable.'],c:['pled','pout'],p:[4,5,6,9]},
+ {n:'Find out why an input light stays off',say:'geen signaal, no signal, lampje uit, werkt niet',steps:['Turn on the unit and the transmitter.','Check the cable from the transmitter to the input.','Check that the transmitter gets power.'],c:['sigled','inp','pout'],p:[5,6]}],
+ modelNote:'The 3D model follows Shure’s photo of the back, a shop photo of the front and the drawings on page 5. The case is that of the P3T transmitter, which looks the same in the photos.',
+ unsure:['The top and the underside are not in any picture of the PA411. They are taken over from the P3T.','The antenna is measured from the shop photo.'],
+ gaps:['The guide allows 1.4 A in total from the power output, the unit in Shure’s photo says 520 mA. It says 1.8 A for the input.','The guide calls the antenna output “P3T antenna output on the front panel” on page 6. It means MAIN OUT.','Shure’s logo is left off on purpose.']})}

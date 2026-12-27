@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice display of the lens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+.pan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 22px;align-items:center;padding:18px;background:#232627;max-width:900px;margin:0 auto}
+#lcd{display:block;width:100%;background:#050605;border-radius:9px}
+.keys{display:grid;justify-items:center;gap:14px}
+.joy{position:relative;width:148px;height:148px;border-radius:50%;background:#0f1011}
+.joy button{position:absolute;width:48px;height:48px;border:0;background:none;padding:0;font-size:17px;line-height:1}
+.joy [data-a=up]{left:50px;top:0}.joy [data-a=down]{left:50px;bottom:0}.joy [data-a=left]{left:0;top:50px}.joy [data-a=right]{right:0;top:50px}
+.joy [data-a=set]{left:49px;top:49px;width:50px;height:50px;border-radius:50%;background:#3a3e40;font-size:14px;font-weight:600}
+.joy button:active{color:#ece93a}
+.disp{border:0;background:none;padding:0;display:grid;justify-items:center;gap:4px;font-size:13px;letter-spacing:.04em}.disp i{width:42px;height:42px;border-radius:50%;background:#3a3e40;box-shadow:0 0 0 5px #0f1011}.disp{gap:9px}
+#say{min-height:4.4em;margin:0 auto;max-width:900px;padding:11px 18px;font-size:15px;background:#1b1e1f}
+.more{max-width:900px;margin:0 auto;padding:12px 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 16px}
+.more label{display:grid;gap:3px;font-size:14px;color:#c0c6c7}.more select,.more button{min-height:40px;padding:5px 10px;border:1px solid #454b4d;border-radius:5px;background:#26292b;color:#e8ebea;font-size:15px;width:100%;text-align:left}
+.more button{align-self:end}
+@media(max-width:560px){.pan{grid-template-columns:minmax(0,1fr);padding:12px}.keys{grid-template-columns:auto auto;gap:30px;justify-content:center;align-items:center}#say,.more{padding-inline:12px}}
+</style></head><body>
+<div class="pan"><canvas id="lcd" role="img" aria-label="Lens display"></canvas><div class="keys"><div class="joy" role="group" aria-label="Display control key"><button data-a="up" aria-label="Up">▲</button><button data-a="left" aria-label="Left">◀</button><button data-a="set" aria-label="Press in, Set">Set</button><button data-a="right" aria-label="Right">▶</button><button data-a="down" aria-label="Down">▼</button></div><button class="disp" data-a="disp"><i></i>DISPLAY</button></div></div>
+<p id="say" aria-live="polite"></p>
+<div class="more"><label>Go straight to<select id="go"></select></label><label>20-pin copy cable<select id="cab"><option value="0">Not connected</option><option value="1">Connected to another lens</option></select></label><button data-a="escape">Hold DISPLAY and the key for 2 seconds</button></div>
+<script src="menus.js"></script><script src="lcd.js"></script><script>
+{const $=q=>document.querySelector(q),m=new URLSearchParams(location.search).get('m')||'cj45a',L=LongLCD(m),cv=$('#lcd'),M=CJ45_MENUS(L.is),X={am:'A',ext:1,fk:'S',zk:'S',zoom:1,foc:0,iris:0,mac:0,vol:.5,press:''};
+const T={};for(const t of M)for(const i of t.items)T[i.go.replace(/^\w+\//,'')]=i;
+const X2={gotop:'Set goes to the Top screen, down goes back.',name:'Up and down choose a character, left and right move. Up to 8 characters. Press Set when the name is ready.',pw:'Up and down choose a character, left and right move. Up to 8 characters. Press Set when it is complete.',pwq:'Choose y or n with left and right, then press Set.',msg:'One moment.','user|ResetAll':'Press Set to open the reset screen.','user|Copy':'Press Set to copy these settings to another user.','user|ToOtherLens':'Press Set to copy settings to another lens.','copy|Copy:':'Choose y with left, then press Set to copy.','toother|Connect:':'Choose y with left, then press Set. The two lenses must be joined by the special cable.','touser|To No. :':'Choose the user on the other lens.','touser|Copy:':'Choose y and press Set. The manual warns that copying cannot be undone once it starts.','toall|Copy:':'Choose y and press Set. The manual warns that copying cannot be undone once it starts.','is|Mode':'Press Set to open the two directions.','is|SwSetting':'Press Set to open the settings of the IS switch.','preset|ZMovement':'Press Set to open the start and stop of the preset zoom.','iris|[I-Gain]':'Press Set to open the iris gain.','zoom|Movement':'Press Set to open the start and stop of the zoom.','zoom|CurveMode':'Press Set to open the zoom curve.','zoom|SpeedAdj':'Press Set to open the limits of the zoom speed.','focus|CurveMode':'Press Set to open the focus curve.'};
+let last='';
+const say=()=>{if(L.note)return L.note;if(!L.on)return 'The display is off. Press DISPLAY.';const p=L.st[L.st.length-1],w=L.where();if(p.err)return 'Connect the cable first. Here you can choose it below the screen. DISPLAY goes back.';
+ const t=T[w];if(t)return t.n+'. '+t.what+(p.id=='top'?(p.ed?' Choose with left and right, then press Set.':/menu|gain|zm|basic/.test(w)?' Press Set.':' Press Set to change it.'):'');
+ return X2[w]||X2[p.id]||(p.id=='fol'?T['fol|'].what:p.c?'':L.st.length>2||p.par?'Down goes to the settings, up or Set goes back.':'The cursor is on the title: left and right change the screen, down goes to the settings, up leads back to the Top screen.')};
+const show=()=>{const fr=L.frame(),j=JSON.stringify([L.on,fr,X]);if(j!=last){last=j;LongLCD.draw(cv.getContext('2d'),cv.width,cv.height,fr);parent.postMessage({sim:{state:{on:L.on,f:fr,x:{...X}}}},'*')}const s=say();if($('#say').textContent!=s)$('#say').textContent=s};
+const cl=v=>Math.max(0,Math.min(1,v));
+const act=a=>{const t=/^x:(\w+):(.+)$/.exec(a);if(t){const k=t[1],v=t[2];if(/^[+-]/.test(v))X[k]=+cl(X[k]+(+v)).toFixed(2);else X[k]=/^(ext|mac|isp|ison)$/.test(k)?+v:v;if(k=='isp'&&!X.isp)X.ison=0;X.press=''}else{if(/^(up|down|left|right|set|disp)$/.test(a))X.press=a;L.act(a);if(a.startsWith('cable:'))$('#cab').value=a.slice(6)}show();if(X.press)setTimeout(()=>{X.press='';show()},220)};
+const go=g=>{L.open(g);$('#cab').value=L.cable;show()};
+/* holding left or right repeats: our own shortcut, so that a value such as 800 is quick to change */
+let hold=0,rep=0,did=0;const stop=()=>{clearTimeout(hold);clearInterval(rep);hold=rep=0};
+document.addEventListener('pointerdown',e=>{did=0;const b=e.target.closest('[data-a=left],[data-a=right]');if(b)hold=setTimeout(()=>{rep=setInterval(()=>{did=1;act(b.dataset.a)},60)},450)});for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,stop);
+document.addEventListener('click',e=>{stop();const b=e.target.closest('[data-a]');if(b&&!did)act(b.dataset.a);did=0});$('#cab').onchange=e=>act('cable:'+e.target.value);
+$('#go').innerHTML='<option value="">Choose a setting</option>'+M.map(t=>'<optgroup label="'+t.n+'">'+t.items.map(i=>'<option value="'+i.go+'">'+i.n.replace(/</g,'&lt;')+'</option>').join('')+'</optgroup>').join('');$('#go').onchange=e=>{if(e.target.value)go(e.target.value);e.target.value=''};
+addEventListener('keydown',e=>{if(e.target.matches('select'))return;const a={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+setInterval(()=>{if(L.on&&L.tick())show()},180);
+let w0=0;const fit=()=>{const w=cv.clientWidth,d=Math.min(3,devicePixelRatio||1);if(w&&w!=w0){w0=w;cv.width=Math.round(w*d);cv.height=Math.round(cv.width*68/132);last='';show()}parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*')};
+new ResizeObserver(fit).observe(document.body);L.act('disp');fit();window.__sim={L,act,go,X,say,show,T,M}}
+</script></body></html>

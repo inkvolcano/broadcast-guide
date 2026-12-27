@@ -1,0 +1,15 @@
+/* The menus of the MPR30-IEM and MPR30-IFB, as changes to the MPR50 lists in ../wisycom-mpr50/tree.js. Pages 9 to 18 of the two manuals (printed numbers), which have the same page layout. RXKIND is 'IEM' or 'IFB' */
+{
+const F = RXKIND == 'IFB', find = (id, L = RXROOT) => { for (const e of L) { if (e.id == id) return e; const r = e.c && find(id, e.c); if (r) return r; } }, set = (id, o) => Object.assign(find(id), o), drop = (...ids) => { const go = L => { for (let i = L.length - 1; i >= 0; i--) if (ids.includes(L[i].id)) L.splice(i, 1); else if (L[i].c) go(L[i].c); }; go(RXROOT); };
+RXCFG.pg = n => ({ 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 12, 13: 13, 14: 14, 17: 15, 18: 16, 19: 17, 20: 18, 21: 18, 23: 21, 24: 21, 25: 27 })[n] || n;
+const all = L => L.forEach(e => { e.p = [...new Set(e.p.map(RXCFG.pg))]; if (e.c) all(e.c); }); all(RXROOT);
+drop('mon', 'batt', 'dir', 'lmode', 'lbri', 'ltop', 'max', 'show', 'op', ...(F ? ['out', 'bal', 'mix'] : ['jack']));
+Object.assign(RXCFG, { doc: 'https://wisycom.com/app/uploads/2019/08/' + (F ? 'MPR30-IFB_en_u03-A5.pdf' : 'MPR30-IEM_en_u06.pdf'), name: 'MPR30-' + RXKIND + ' RX', lo: 12, mono: F });
+set('eq', { p: [10], opts: '−12 to +12 dB, in steps of 1 dB' }); set('boost', { o: ['-12dB', '-6dB', '0dB', '3dB', '6dB', '9dB', '12dB'], d: 2, p: [10], t: 'Makes the headphone louder or softer. Set the volume with the knob again afterwards.' }); set('load', { p: [10] });
+set('lim', { o: ['OFF', '100mW', '50mW', '30mW'], p: [10] }); set('sq', { p: [9, 11], t: 'Below this radio level the sound is muted. 0 dBµV is −107 dBm. OFF works with a lithium battery only.' }); set('ssq', { p: [9, 11] }); set('scan', { p: [11, 12] }); set('sbt', { p: [11] }); set('last', { p: [11] }); set('dep', { p: [11] }); set('sgr', { p: [12, 13] });
+set('quick', { o: F ? ['Clone', 'OFF'] : ['Bal/Mix', 'Clone', 'OFF'] }); delete find('led').c; set('led', { o: ['Full', 'Alarm', 'OFF'], d: 0, t: 'Full: the lights work. Alarm: only for an alarm. OFF: never.' });
+set('ir', { p: [14] }); set('lock', { o: ['No', 'Yes'], d: 0, t: 'With Yes the volume locks when the display gets darker (Low timeout). To unlock, turn the knob below the old volume, or switch off and on quickly.' });
+set('clone', { p: [15, 16, 17] }); for (const c of ['cadd', 'cload', 'cdel', 'call']) set(c, { p: c == 'cadd' || c == 'cload' ? [15, 16] : [15] });
+set('info', { p: [17] }); find('info').c.forEach(e => { e.p = [17]; }); set('i8', { p: [17, 18], t: 'Number of errors. When there are any, SEL shows the list with the codes of page 18.' }); set('i1', { v: 'MPR30-' + RXKIND, opts: 'MPR30-' + RXKIND }); if (F) { set('i3', { v: 'Q152657', opts: 'For example Q152657' }); set('i4', { v: 'V1.5', opts: 'For example V1.5' }); set('i5', { v: '2', opts: 'For example 2' }); }
+if (F) { set('audio', { p: [9, 10] }); set('jack', { o: ['Stereo', 'Mono'], p: [10] }); set('pil', { t: 'Yes: sound only when the 19 kHz pilot tone is there. No: sound as soon as the radio level is above the squelch.' }); }
+}

@@ -1,0 +1,36 @@
+/* 3D model of the DirectOut EXBOX.MD: 140 x 42 x 146 mm (manual, page 70). S = 0.07 units per mm, z = 0 at the front.
+   Front and back: DirectOut's product pictures, 3.76 picture points per mm at half size, checked on width and height. Needs HDParts and TWKit. */
+const EXC={g:'#8ef03a',y:'#ffd21a',r:'#ff4632',b:'#55b8ff',p:'#b45cff',w:'#f4f8ff'};
+const EXL=[['sfp','SFP',1214,'clock'],['bnc','BNC',1248,'clock'],['sc','SC',1282,'clock'],['ptp','PTP',1316,'clock'],['int','INT',1350,'clock'],['k44','44.1',1398,'rate'],['k48','48',1432,'rate'],['fs2','2 FS',1467,'rate'],['fs4','4 FS',1500,'rate'],['state','STATE',1548.5,'state'],['poe','PoE',1598,'psu'],['psu1','PSU 1',1632,'psu'],['psu2','PSU 2',1666,'psu']];
+function EXModel(k){
+const S=.07,DEP=146,X=TWKit(k,S,{dep:DEP}),{T,P,F,B,m,bb,HOLE,root,tx,holed,circ,rr}=X,{put,cy,rg,rb,NI,CHR,GOLD}=P,ST=k.mat('#b9bcbf',{metalness:.7,roughness:.36}),PLA=m('#17181a',.5);
+const FACE=m('#212225',.55),LID=m('#121315',.7),SIDE=m('#060607',.7),W=140,H=42,WH='#e9ecec',lin=c=>'#'+P.C(c).getHexString();
+/* cover: front and lid folded from one sheet, round upper edge; black tray below */
+{const prof=[[0,-H/2]],r=3;for(let i=0;i<=10;i++){const a=i/10*Math.PI/2;prof.push([-r+Math.cos(a)*r,H/2-r+Math.sin(a)*r])}prof.push([-DEP,H/2]);prof.push([-DEP,H/2-1.6]);for(let i=0;i<=10;i++){const a=Math.PI/2-i/10*Math.PI/2;prof.push([-r+Math.cos(a)*(r-1.6),H/2-r+Math.sin(a)*(r-1.6)])}prof.push([-1.6,-H/2]);
+ const o=holed(prof,[],W,LID,.12);o.rotation.y=-Math.PI/2;o.position.x=W/2*S;const g=new T.Group;g.add(o);for(const [x,z] of [[-63,-36],[-63,-110],[-23,-140],[25,-140],[63,-110],[63,-36]]){const q=new T.Group;const d=cy(3,.15,m('#1a1b1d',.5));q.add(d);put(q,cy(1.2,.05,HOLE,{seg:6}),0,0,.16);q.rotation.x=-Math.PI/2;put(g,q,x,H/2,z)}
+ root.add(k.part('lid',g,{zoom:7,at:[0,H/2*S,-70*S],n:[0,1,.4]}));
+ const t=new T.Group;put(t,bb(W-1.2,H-2,DEP-4,SIDE),0,-.9,-DEP+1.8);root.add(k.part('case',t,{zoom:7,at:[W/2*S,0,-70*S],n:[1,.3,.4]}))}
+/* ---------- front ---------- */
+const fx=x=>(x-1440.5)/3.764,fy=y=>(293.5-y)/3.764;put(F,bb(W-.6,H-3.6,.05,FACE),0,-1.4,0);X.on(F);
+X.ink('#54cfa6');tx('DirectOut',4,fx(1258),fy(235.5),{w:700});tx('TECHNOLOGIES',1.5,fx(1270),fy(246.5),{w:600});X.ink(lin('#3fb48d'));
+X.path(new T.CatmullRomCurve3([[1177.6,263],[1230,260],[1300,258],[1370,259.5],[1440,262.5],[1530,265],[1600,264.8],[1660,263],[1703.4,260.5]].map(q=>new T.Vector3(fx(q[0]),fy(q[1]),0))).getPoints(80).map(v=>[v.x,v.y]),.55);
+X.ink(WH);tx('EXBOX.MD',2.1,fx(1357),fy(237),{w:800});tx('|  DANTE / MADI CONVERTER',2.1,fx(1447),fy(237),{w:500});tx('Dante',2.6,fx(1657),fy(239),{w:700});
+for(const [a,b,t] of [[1203,1361,'CLOCK SOURCE / SYNC'],[1387,1512,'SAMPLE RATE'],[1587,1678,'POWER']]){X.path([[fx(a),fy(317)],[fx(a),fy(309)],[fx(b),fy(309)],[fx(b),fy(317)]],.32);tx(t,2,fx((a+b)/2),fy(315),{w:600})}
+const GR={};for(const l of EXL)(GR[l[3]]||(GR[l[3]]=[])).push(l);const glow=new T.CircleGeometry(1.95*S,28),dot=new T.CircleGeometry(1.25*S,24),lens=m('#1c2a20',.3),DEF={sfp:['g',1],sc:['g',1],ptp:['g',2],k48:['g',2],state:['b',2],poe:['g',2],psu1:['g',2]};
+for(const [id,a] of Object.entries(GR)){const cx=(fx(a[0][2])+fx(a[a.length-1][2]))/2,g=new T.Group,f={};X.on(g);for(const l of a){const x=fx(l[2])-cx;put(g,cy(1.55,.5,lens,{top:1.25}),x,0,0);const M=()=>new T.MeshBasicMaterial({color:'#fff',toneMapped:false}),q=new T.Mesh(dot,M()),h=new T.Mesh(glow,M());h.material.transparent=true;h.material.opacity=.28;h.material.depthWrite=false;q.userData.ink=h.userData.ink=1;put(g,h,x,0,.36);put(g,q,x,0,.55);f[l[0]]=[q,h];tx(l[1],2,x,fy(344)-fy(329),{w:600})}
+ const s=st=>{const v=st?.l||DEF;for(const i in f){const [c,n]=v[i]||['g',0],[q,h]=f[i];q.visible=n>0;h.visible=n>1;if(n){q.material.color.copy(P.C(EXC[c])).multiplyScalar(n>1?1:.35);h.material.color.copy(P.C(EXC[c]))}}};k.screens.push(s);s();X.on(F);X.put(id,g,cx,fy(329),{zoom:3.6})}
+/* ---------- back ---------- */
+const rx=x=>(x-480)/3.76,ry=y=>(833-y)/3.76;put(B,rb(W-.4,H-3,1.4,.4,m('#2f3033',.65),.1),0,-1.2,-1.4);X.on(B);X.ink(WH);
+{const g=new T.Group,q=holed([[-70,20.6],[-70,17.4],[19.4,17.4],[19.4,21],[-70,21]],[],1.2,LID,.05);put(B,q,0,0,.05);const q2=holed([[59,21],[59,17.4],[70,17.4],[70,21]],[],1.2,LID,.05);put(B,q2,0,0,.05)}
+tx('MADE IN GERMANY',1.7,rx(384),ry(776),{w:600});tx('DirectOut',3,rx(486),ry(773.5),{w:700});tx('TECHNOLOGIES',1.2,rx(500),ry(783.5),{w:600});tx('CE',3.4,rx(385),ry(794),{w:600});tx('Dante',2.7,rx(388),ry(819),{w:700});tx('SERIAL NO.',1.7,rx(504),ry(822),{w:600});
+{const p=rr(rx(493),ry(802.5),18.8,6.8,.1,2);X.path([...p,p[0]],.25);const c=[rx(352),ry(794)];X.path([...circ(...c,1.8,30),[c[0]+1.8,c[1]]],.2);X.path([[c[0],c[1]+1.5],[c[0],c[1]-.2]],.22);[[1.2,-.2],[.75,-.7],[.3,-1.2]].forEach(([w,y])=>X.path([[c[0]-w,c[1]+y],[c[0]+w,c[1]+y]],.2));const a=tx('9..24 V  |  DC  |  MAX. 1.5 A',1.8,rx(228.5),ry(837),{w:600});a.rotation.z=Math.PI/2}
+for(const [n,x] of [[1,259],[2,313]]){tx('PSU '+n,1.9,rx(x),ry(776),{w:600});const g=new T.Group,D=m('#1c1d1f',.4);put(g,cy(5.4,.9,m('#3a3b3e',.4),{top:5}),0,0,0);put(g,rg(4.3,3.4,2.6,D),0,0,.8);put(g,cy(3.4,.8,m('#101113',.6)),0,0,.8);for(const [a,b] of [[-1.05,1.05],[1.05,1.05],[-1.05,-1.05],[1.05,-1.05]]){put(g,rg(.62,.34,.25,GOLD),a,b,1.6);put(g,cy(.34,.05,HOLE),a,b,1.62)}put(g,bb(1,.9,2.2,D),0,-3.2,1);X.put('ps'+n,g,rx(x),ry(801),{zoom:3.4})}
+const rj=(id,x,c1,c2,t)=>{const g=new T.Group,o=[[-5.9,-5.3],[5.9,-5.3],[5.9,2.2],[3,2.2],[3,5.3],[-3,5.3],[-3,2.2],[-5.9,2.2]];put(g,holed(rr(0,0,16.3,14.4,.4,2),[o],2.2,ST,.15),0,0,0);put(g,bb(12.4,11.4,.05,HOLE),0,0,.1);for(let i=0;i<8;i++)put(g,bb(.55,3,.4,GOLD),(i-3.5)*1.04,-3.6,.4);for(const [s,c] of [[-1,c1],[1,c2]])put(g,rb(3.3,2,.2,.2,m(c,.4)),s*4.9,4.6,2.15);for(const s of [-1,1])for(const y of [-4,3])put(g,bb(.5,2.4,1,ST),s*8.2,y,.4);X.put(id,g,rx(x),ry(856.5),{zoom:3.6});tx(t,1.8,rx(x),ry(890),{w:600})};
+rj('net4',269,'#2f7f38','#d98534','04');rj('net3',345,'#2f7f38','#d98534','03');rj('net2',421,'#2f7f38','#d98534','02');rj('net1',497,'#dfe6e8','#cdb520','01 (PoE)');
+const br=(a,b,y,t,h=1.8)=>{const c=(rx(a)+rx(b))/2,w=t.length*h*.35+1;X.path([[rx(a),ry(y-8)],[rx(a),ry(y)],[c-w,ry(y)]],.28);X.path([[c+w,ry(y)],[rx(b),ry(y)],[rx(b),ry(y-8)]],.28);tx(t,h,c,ry(y),{w:600})};
+br(239,376,897,'SECONDARY');br(389,528,897,'PRIMARY');br(541,711,828,'MADI BNC');br(628,724,897,'MADI SC');tx('MADI SFP I/O',1.8,rx(577),ry(897),{w:600});
+for(const [a,b,y] of [[553,703,822],[639,718,891]]){tx('OUT',1.7,rx(a),ry(y),{w:600});tx('IN',1.7,rx(b),ry(y),{w:600})}
+X.put('bnco',P.bnc(13),rx(585),ry(799),{zoom:3.4});X.put('bnci',P.bnc(13),rx(666),ry(799),{zoom:3.4});
+{const g=new T.Group;put(g,holed(rr(0,0,15.4,10.4,.3,2),[rr(0,0,13.8,8.8,.2,2)],3,ST,.1),0,0,0);put(g,bb(13.9,8.9,.05,m('#26282a',.6)),0,0,.08);put(g,bb(6,1,1.6,ST),0,-4.2,1.4);for(const s of [-1,1])for(const y of [-1.8,1.8])put(g,bb(.3,1,1,ST),s*7.9,y,1);X.put('sfpp',g,rx(577),ry(865.5),{zoom:3.4})}
+{const g=new T.Group;put(g,holed(rr(0,0,25.6,11,.4,3),[rr(0,-.3,22.4,8.2,.3,2)],6,PLA,.25),0,0,0);put(g,bb(22.6,8.4,.1,HOLE),0,-.3,.1);put(g,rb(17.5,5.4,2.2,.4,m('#303133',.8),.3),0,-.6,2.6);for(const s of [-1,1])put(g,bb(2.6,1.3,1.2,PLA),s*7.6,5.4,4.6);X.put('scp',g,rx(676),ry(861),{zoom:3.6})}
+X.done()}

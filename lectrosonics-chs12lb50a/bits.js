@@ -1,0 +1,21 @@
+/* Parts of the Lectrosonics chargers: logo, LB-50 battery, 6-pin power connector, fuse, screw. Used by lectrosonics-chs12lb50a and lectrosonics-chsifbr1b. All sizes in mm. */
+function LXCH(k, s, P) {
+  const T = k.T, { rb, cy, rg, bx, pl, put } = P, PI = Math.PI, G = () => new T.Group, A = { G };
+  const ink = c => c && c.isMaterial ? c : P.ink(c);
+  A.tx = (g, t, h, x, y, o = {}) => { const m = P.text(t, h, { color: '#e6e8ee', w: 600, ...o }); m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, w0 = (b.max.x - b.min.x) / s, f = o.fit ? o.fit / w0 : 1; if (o.it) m.geometry.applyMatrix4(new T.Matrix4().set(1, o.it, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)); m.scale.x *= f; put(g, m, o.l ? x + w0 * f / 2 : x, y, o.z ?? .06); return m; };
+  A.line = (g, p, w, c, z = .06) => { for (let i = 1; i < p.length; i++) { const [x, y] = p[i - 1], [x1, y1] = p[i], b = P.flat(bx(Math.hypot(x1 - x, y1 - y) + w * .6, w, .02, ink(c))); b.rotation.z = Math.atan2(y1 - y, x1 - x); put(g, b, (x + x1) / 2, (y + y1) / 2, z); } };
+  A.flat = (g, p, c, z = .06) => { const q = P.flat(k.mesh(new T.ShapeGeometry(P.shape(p)), ink(c))); put(g, q, 0, 0, z); return q; };
+  A.ring = (r, n = 40) => Array.from({ length: n }, (_, i) => [Math.cos(i / n * 2 * PI) * r, Math.sin(i / n * 2 * PI) * r]);
+  /* maker's mark; w = width of the name. c = printed colour, b = colour of the panel. step = distance between the layers */
+  A.logo = (w, c, b, step = .03) => { const g = G(), q = w / 57, z = i => .05 + i * step; [[0, 0, 10.85, 1], [.09, -.9, 9.2, 0], [-.6, -2.3, 8.62, 1], [-.8, -1.96, 7.22, 0], [-1.7, -3.2, 6.83, 1], [-1.84, -3.24, 5.41, 0], [-3, -4.3, 5.26, 1], [-3.77, -4.1, 4.1, 0]].forEach(([x, y, r, on], i) => A.flat(g, A.ring(r * q, 60).map(p => [p[0] + x * q, p[1] + y * q]), on ? c : b, z(i))); put(g, P.flat(bx(22 * q, 4.8 * q, .02, ink(b))), 0, -2.9 * q, z(9)); for (const x of [1.2, 3.1, 5]) { const m = P.flat(bx(.66 * q, 3 * q, .02, ink(b))); m.rotation.z = -.6; put(g, m, x * q, -6.7 * q, z(9)); } A.tx(g, 'LECTROSONICS', 3.4 * q, 11 * q, -2.9 * q, { color: c, w: 800, fit: w, z: z(11) }); return g; };
+  A.screw = (r, m) => { const a = G(); a.add(rg(r + .35, r, .08, P.HOLE)); a.add(cy(r, .35, m || P.dark('#1b1d20', .45), { top: r * .85 })); for (const z of [.3, .3 + PI / 2]) { const b = bx(r * 1.2, r * .28, .06, P.HOLE); b.rotation.z = z; put(a, b, 0, 0, .36); } return a; };
+  /* 6-pin socket, two rows of three; w along the rows of three */
+  A.molex = () => { const g = G(), m = P.dark('#111214', .6), h = [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]; g.add(rb(14, 9.8, 2.6, .5, m, .2)); put(g, rb(4, 3, 2.2, .3, m, .15), 0, 6, 0); for (const [x, y] of h) { put(g, rb(3.7, 3.7, .12, y ? .9 : .2, P.HOLE), -4.3 + x * 4.3, -2.2 + y * 4.4, 2.6); put(g, rg(1, .6, .25, k.mat('#b9b4a4', { metalness: .9, roughness: .3 })), -4.3 + x * 4.3, -2.2 + y * 4.4, 2.6); } return g; };
+  /* blade fuse in its holder */
+  A.fuse = (hc = '#111214') => { const g = G(), m = P.dark(hc, .6), r = k.mat('#c42a24', { roughness: .35 }); g.add(rb(21, 7, 2.4, .8, m, .2)); put(g, rb(7, 11, 1.8, .8, m, .2), 0, 0, 0); put(g, rb(17, 4.6, 5, .6, r, .3), 0, 0, 2.2); put(g, rb(7.5, 3.2, .4, .4, P.dark('#7c1512', .5)), 0, 0, 7.2); A.tx(g, '10', 2.6, 0, 0, { color: '#f3d9d5', w: 700, z: 7.7 }); return g; };
+  /* LB-50: w across the contacts, t thick, l long (away from the contacts, +z). Contacts at z = 0, notch at +x */
+  A.LB = { w: 35, t: 7.4, l: 40 };
+  A.battery = () => { const g = G(), { w, t, l } = A.LB, wt = k.mat('#eceeef', { roughness: .5 }), bk = P.dark('#14161a', .55), bl = k.mat('#1c50a8', { roughness: .5 }); g.add(rb(w, t, l, 1.4, wt, .4)); put(g, rb(1.6, t + .1, l - 1, .7, bl, .2), -w / 2 + .75, 0, .5); put(g, rb(w - 9, t + .12, 1.6, 1, bk, .2), -4.4, 0, -.1); put(g, rb(4, t + .12, 3.4, 1, bk, .2), w / 2 - 1.95, 0, -.1); for (const x of [-12.5, -7, -1.5]) put(g, bx(3.2, 3.6, .2, P.GOLD), x, 0, -.2); for (const x of [-w / 2 + 4.5, w / 2 - 4.5]) put(g, rb(9, t + .14, 2, 1, bk, .2), x, 0, l - 1.9);
+    const L = G(); L.rotation.x = -PI / 2; for (let i = 0; i < 11; i++) { const m = P.flat(bx(22 - (i % 3) * 3, .45, .02, P.ink('#7d8287'))); put(L, m, -1 - (i % 3) * 1.5, -9 - i * 1.9, 0); } A.tx(L, 'LB-50', 2.4, 0, -6, { color: '#2a2d30', w: 700, z: .02 }); put(g, L, 0, t / 2 + .05, 0); return g; };
+  return A;
+}

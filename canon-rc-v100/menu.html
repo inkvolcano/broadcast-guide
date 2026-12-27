@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon RC-V100 practice panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#1a1c1d;color:#eef1f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:14px;grid-template-columns:minmax(260px,400px) minmax(0,1fr);align-items:start}@media(max-width:640px){#wrap{grid-template-columns:1fr}}
+svg{width:100%;display:block;touch-action:pan-y}svg text{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:500;pointer-events:none;user-select:none}
+[data-c]{cursor:pointer;outline:none}[data-c]:hover .cap{filter:brightness(1.15)}[data-c]:focus-visible .cap,[data-c]:focus-visible .kn{stroke:#8fd4d6;stroke-width:7}
+#side{display:grid;gap:14px}#tip{min-height:150px;background:#2b2f31;border-radius:4px;padding:10px 12px}#tip b{font:600 20px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;display:block}#tip p{margin:4px 0}#tip mark{background:none;color:#ffe08a}
+h2{font:600 17px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 6px}.r{display:flex;flex-wrap:wrap;gap:5px}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef1f1;background:#0b0c0d;border:1px solid #6b7274;border-radius:4px;min-height:40px;padding:4px 10px;cursor:pointer}button:hover{background:#25292b}button:focus-visible{outline:3px solid #8fd4d6;outline-offset:2px}button.on{background:#eef1f1;color:#111}
+.dip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:#173a75;border-radius:4px;padding:6px;margin-bottom:6px}.dip button{padding:0 0 2px;min-height:58px;background:#0a1a38;border-color:#5c7fbd;display:grid;justify-items:center;align-content:space-between;font-size:13px}.dip i{display:block;width:14px;height:30px;margin-top:4px;background:linear-gradient(#0000 50%,#f2f4f4 50%);border:1px solid #7d9bd0}.dip .on{background:#0a1a38;color:#eef1f1}.dip .on i{background:linear-gradient(#f2f4f4 50%,#0000 50%)}.dip .mk{outline:3px solid #ffe08a}
+small{color:#bcc3c4;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.fq{animation:f .4s steps(2,jump-none) infinite}.fs{animation:f 1s steps(2,jump-none) infinite}}@keyframes f{from{opacity:1}to{opacity:0}}
+</style></head><body><div id="wrap"><div id="pan"></div><div id="side"><div id="tip" aria-live="polite"></div>
+<div><h2>Cable</h2><div class="r" id="cab"></div></div><div><h2>Terminal selection switch</h2><div class="r" id="tsw"></div></div>
+<div><h2>SET UP switches</h2><div id="dips"></div><small>Up is ON, down is OFF.</small></div><div class="r"><button data-a="press:ext">Extender on the lens</button></div></div></div>
+<script src="layout.js"></script><script>
+const L=RCV,O='#ff9a2e',G='#3fe07a',R='#ff4136',$=s=>document.querySelector(s),dip={};for(const s in L.sw)dip[s]=false;
+const S={cam:true,cable:'B',sw:'B',lock:0,wbm:'awb',reg:{wa:false,wb:false},ang:{},dip,nd:0,ft:null,ftv:0,mk:null};
+const NAME={power:'CAMERA POWER',start:'START/STOP',bars:'BARS',setwb:'Set custom white balance',active:'ACTIVE',menu:'MENU',set:'SET',onscreen:'ONSCREEN',cancel:'CANCEL',review:'Review recording',cpict:'CUSTOM PICT.',nd:'ND',sel:'SHUTTER SELECT',agc:'AGC',aknee:'AUTO KNEE',wa:'Custom white balance A',wb:'Custom white balance B',awb:'AWB',preset:'PRESET',af:'AF',airis:'AUTO IRIS',up:'Up',down:'Down',left:'Left',right:'Right',shup:'SHUTTER ▲',shdn:'SHUTTER ▼',isoup:'ISO/GAIN ▲',isodn:'ISO/GAIN ▼',as1:'Assignable button 1',as2:'Assignable button 2',as3:'Assignable button 3',as4:'Assignable button 4',kp:'KNEE POINT',ks:'KNEE SLOPE',bg:'BLACK GAMMA LEVEL',sh:'SHARPNESS LEVEL',wbr:'WHITE BALANCE R',wbb:'WHITE BALANCE B',mbr:'MASTER BLACK R',mbb:'MASTER BLACK B',zoom:'ZOOM',focus:'FOCUS',mped:'MASTER PEDESTAL',iris:'IRIS'};
+const PG={power:11,up:11,down:11,left:11,right:11,set:11,menu:11,cancel:11,onscreen:11,start:12,bars:12,cpict:12,review:12,nd:12,sel:12,shup:12,shdn:12,agc:13,isoup:13,isodn:13,aknee:13,kp:13,ks:13,bg:13,sh:14,awb:14,wa:14,wb:14,setwb:14,preset:15,wbr:15,wbb:15,mbr:15,mbb:15,zoom:16,af:16,focus:16,active:16,mped:17,airis:17,iris:17,as1:17,as2:17,as3:17,as4:17,ext:17};
+const LOCK=['All controls locked','All controls active','Only master pedestal and iris active','Only zoom and focus active'],DS={kp:['A1','B1','B2'],ks:['A1','B1','B2'],bg:['A1','B1','B2'],sh:['A1','B1','B2'],wbr:['A2','B1','B3'],wbb:['A2','B1','B3'],mbr:['A2','B1','B3'],mbb:['A2','B1','B3'],zoom:['A3','B1'],focus:['A4','A8'],mped:['A5','B1','B4'],iris:['A6','A7']};
+let msg=['Practice panel','The camera is on and all controls are locked. Press ACTIVE.',16],flash=null,tm=0,phase=S.cam?'on':'off';
+const linked=()=>S.cable!='none'&&S.cable==S.sw,on=()=>S.cam&&linked()&&phase=='on',can=id=>S.lock==1||S.lock==2&&['iris','mped','airis'].includes(id)||S.lock==3&&['zoom','focus','af'].includes(id);
+function lamps(){const l={},f={};if(!(S.cam&&linked()))return[l,f];if(phase=='conn'){l.power=G;f.power='fq'}else{l.power=G;const b=S.cable=='B',a=S.lock==1;
+ if(b&&a)for(const i of ['up','down','left','right','set','cancel','nd','sel','shup','shdn','isoup','isodn','as1','as2','as3','as4'])l[i]=O;
+ if(b){if(S.menu)l.menu=O;if(S.cpict)l.cpict=O;if(S.onscreen)l.onscreen=O}
+ if(S.start)l.start=R;for(const i of ['bars','review','agc','aknee','af','airis','ext'])if(S[i])l[i]=O;l[S.wbm]=O;l['nd'+S.nd]=O;
+ if(S.setting){l.setwb=R;f.setwb='fq'}else if(S.ft)l.setwb=R;else if((S.wbm=='wa'||S.wbm=='wb')&&!S.reg[S.wbm]){l.setwb=R;f.setwb='fs'}
+ const li=[null,'active','mpi','fz'][S.lock];if(li){l[li]=G;if(flash==li)f[li]='fq'}}
+ if(S.dip.B5)return[{},{}];return[l,f]}
+const T0=(x,y,t,al,s=25)=>`<text x="${x}" y="${y+8}" fill="#eceeee" font-size="${s}" text-anchor="${al=='right'?'end':al=='left'?'start':'middle'}"${t.length>2?` textLength="${(13.2*t.length).toFixed(0)}" lengthAdjust="spacingAndGlyphs"`:''}>${t}</text>`;
+function draw(){const [l,f]=lamps(),dm=S.dip.B6?.55:1,fa=document.activeElement?.dataset?.c;let h='';
+ const lit=(id,sh)=>l[id]?sh.replace('<',`<`).replace('/>',` fill="${l[id]}" fill-opacity="${dm}" class="${f[id]||''}" pointer-events="none"/>`):'';
+ h+=`<rect x="157" y="116" width="776" height="1992" rx="10" fill="#1b1c1e" stroke="#46494b" stroke-width="4"/><rect x="192" y="140" width="703" height="1950" rx="27" fill="#141516"/>`;
+ for(const p of L.lin)h+=`<path d="M${p.map(q=>q.join(' ')).join('L')}" fill="none" stroke="#b9bebf" stroke-width="2"/>`;
+ for(const [t,x,y,a] of L.txt)h+=T0(x,y,t,a);
+ const B=(id,inner)=>`<g data-c="${id}" role="button" tabindex="0" aria-label="${NAME[id]}">${inner}</g>`;
+ for(const [id,[x,y,t]] of Object.entries(L.pill)){const r=`<rect x="${x-43}" y="${y-25}" width="86" height="50" rx="22"/>`;h+=B(id,`<rect class="cap" x="${x-43}" y="${y-25}" width="86" height="50" rx="22" fill="#d9dddd"/>`+lit(id,r)+(id=='set'?`<text x="${x}" y="${y+9}" font-size="26" text-anchor="middle" fill="#111">SET</text>`:''));if(t)h+=T0(x,y+42,t)}
+ h+=`<g fill="none" stroke="#eceeee" stroke-width="2"><rect x="680" y="439" width="34" height="26" rx="5"/><path d="M709 447H690a4 4 0 0 0-4 5 4 4 0 0 0 4 5H703"/></g><path d="M702 452l9 5-9 5z" fill="#eceeee"/><path d="M502 991v17h16zM542 991v17h-16z" fill="none" stroke="#eceeee" stroke-width="2"/><rect x="514" y="989" width="16" height="10" rx="4" fill="#eceeee"/>`;
+ for(const [id,[x,y,c]] of Object.entries(L.grd)){const Y=y-12;h+=B(id,`<path d="M${x-63} ${Y+36}V${Y-22}l14-14h98l14 14V${Y+36}h-22V${Y-12}H${x-41}V${Y+36}z" fill="#0a0b0c" stroke="#55595b" stroke-width="2"/><rect class="cap" x="${x-39}" y="${Y-12}" width="78" height="49" rx="10" fill="${c}"/>`+lit(id,`<rect x="${x-39}" y="${Y-12}" width="78" height="49" rx="10"/>`))}
+ for(const [id,[x,y,a]] of Object.entries(L.tri)){const p='M0-36Q8-36 12-26L33 26Q37 36 26 36H-26Q-37 36-33 26L-12-26Q-8-36 0-36Z';h+=B(id,`<g transform="translate(${x} ${y})rotate(${-a})"><path class="cap" d="${p}" fill="#d9dddd"/>${lit(id,`<path d="${p}"/>`)}</g>`)}
+ for(const [id,[x,y,t]] of Object.entries(L.rnd))h+=B(id,`<circle class="cap" cx="${x}" cy="${y}" r="37" fill="#d9dddd"/>${lit(id,`<circle cx="${x}" cy="${y}" r="37"/>`)}<text x="${x}" y="${y+12}" font-size="36" text-anchor="middle" fill="#111">${t}</text>`);
+ for(const [id,[x,y,w,q]] of Object.entries(L.ind)){const r=`<rect x="${x-w/2}" y="${y-q/2}" width="${w}" height="${q}" rx="${w<20?4:13}"/>`;h+=r.replace('/>',' fill="#2a2220" stroke="#5a5553" stroke-width="2"/>')+lit(id,r)}
+ for(const [id,[x,y,r,mk,c]] of Object.entries(L.dial)){const n=r==59?20:r==90?28:36,a=S.ang[id]||0;if(c)h+=`<circle cx="${x}" cy="${y}" r="77" fill="none" stroke="${c}" stroke-width="11"/>`;
+  if(mk){const q=r==59?76:107;for(const t of [0,150,210])h+=`<rect x="${x-9}" y="${y-q-13}" width="18" height="26" fill="#141516" transform="rotate(${t} ${x} ${y})"/><rect x="${x-4}" y="${y-q-9}" width="8" height="18" rx="4" fill="#fff" transform="rotate(${t} ${x} ${y})"/>`}
+  h+=`<g data-c="${id}" data-dial="1" role="slider" tabindex="0" aria-label="${NAME[id]} dial" aria-valuemin="-150" aria-valuemax="150" aria-valuenow="${Math.round(a)}" aria-valuetext="turned ${Math.round(a)} degrees"><circle class="kn" cx="${x}" cy="${y}" r="${r}" fill="#0d0e0f" stroke="#4b4f51" stroke-width="2"/><g transform="rotate(${a} ${x} ${y})"><circle cx="${x}" cy="${y}" r="${r*.82}" fill="none" stroke="#34383a" stroke-width="${r*.18}" stroke-dasharray="${(2*Math.PI*r*.82/n*.55).toFixed(2)} ${(2*Math.PI*r*.82/n*.45).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${r*.66}" fill="#1c1e1f" stroke="#4b4f51" stroke-width="2"/>${mk?`<rect x="${x-5}" y="${y-r*.55}" width="10" height="${r*.42}" rx="5" fill="#fff"/><rect x="${x-3}" y="${y-r*.96}" width="6" height="${r*.24}" fill="#fff"/>`:''}</g></g>`}
+ $('#pan').innerHTML=`<svg viewBox="150 108 790 2008" role="group" aria-label="Panel of the RC-V100">${h}</svg>`;if(fa)$(`[data-c="${fa}"]`)?.focus({preventScroll:true});
+ $('#tip').innerHTML=`<b>${msg[0]}</b><p>${msg[1]}</p>${msg[2]?`<p><a style="color:#8fd4d6" target="_blank" rel="noopener" href="https://gdlp01.c-wss.com/gds/2/0300015012/02/rc-v100-im2-en.pdf#page=${msg[2]}">Manual, p. ${msg[2]}</a></p>`:''}<p><mark>${!S.cam?'Camera off':!linked()?'Not connected':phase=='conn'?'Connecting':LOCK[S.lock]}</mark></p>`;
+ $('#cab').innerHTML=[['none','No cable'],['A','Supplied cable in REMOTE A'],['B','8-pin cable in REMOTE B']].map(([v,n])=>`<button data-a="cable:${v}" class="${S.cable==v?'on':''}" aria-pressed="${S.cable==v}">${n}</button>`).join('');
+ $('#tsw').innerHTML=['A','B'].map(v=>`<button data-a="sw:${v}" class="${S.sw==v?'on':''}" aria-pressed="${S.sw==v}">REMOTE ${v}</button>`).join('');
+ $('#dips').innerHTML=['A','B'].map(g=>`<div class="dip" role="group" aria-label="Switches ${g}">${[1,2,3,4,5,6,7,8].map(i=>`<button data-a="dip:${g+i}" class="${S.dip[g+i]?'on':''} ${S.mk==g+i?'mk':''}" aria-pressed="${S.dip[g+i]}" title="${L.sw[g+i][0]}"><i></i>${g+'-'+i}</button>`).join('')}</div>`).join('');
+ parent.postMessage({sim:{state:{on:on(),lamp:l,dim:S.dip.B6,ang:S.ang,sw:S.sw,dip:S.dip},h:$('#wrap').offsetHeight}},'*')}
+const say=(a,b,p)=>{msg=[a,b,p]};
+let ct=0;function connect(){clearTimeout(ct);S.lock=0;flash=null;S.ft=null;S.setting=false;S.menu=S.cpict=S.review=S.start=false;if(!(S.cam&&linked())){phase='off';return}phase='conn';ct=setTimeout(()=>{phase='on';say('Connected','CAMERA POWER is green. All controls are locked after the start, so press ACTIVE.',8);draw()},1300)}
+const why=()=>!S.cam?'The camera is off. Press CAMERA POWER.':S.cable=='none'?'There is no cable, so the controller has no power.':!linked()?'The cable is in the other terminal than the one selected with the switch.':'The controller is still connecting. Wait for the green light.';
+function press(id){const n=NAME[id]||id,p=PG[id];
+ if(id=='power'){if(!linked()){say(n,S.cable=='none'?'There is no cable, so the button has no effect.':'The cable is in the other terminal than the one selected with the switch.',11);return}S.cam=!S.cam;connect();say(n,S.cam?'The camera goes on. The button flashes quickly while the controller connects.':'The camera is off.',11);return}
+ if(id=='ext'){if(!on())return say('EXTENDER',why(),17);S.ext=!S.ext;return say('EXTENDER',S.ext?'An extender is in use. The indicator lights up orange.':'No extender in use. The indicator is off.',17)}
+ if(!on())return say(n,why(),p);
+ if(id=='active'){S.lock=(S.lock+1)%4;S.ft=null;clearTimeout(tm);flash=[null,'active','mpi','fz'][S.lock];if(flash)tm=setTimeout(()=>{flash=null;draw()},700);return say('ACTIVE',LOCK[S.lock]+'.'+(S.lock?' The lamp may flash for a moment first.':''),16)}
+ if(!can(id))return say(n,'This control is locked: '+LOCK[S.lock].toLowerCase()+'. Press ACTIVE until it lights up green.',16);
+ const tg=(k,a,b)=>{S[k]=!S[k];say(n,S[k]?a:b,p)};
+ if(id=='start')tg('start','The camera records. The button is red.','Recording stopped.');
+ else if(id=='bars')tg('bars','Color bars are on.','Color bars are off.');
+ else if(id=='menu'){tg('menu','The camera shows its menu.','The camera menu is closed.');if(S.menu)S.cpict=false}
+ else if(id=='cpict'){tg('cpict','The camera shows its custom picture menu.','The custom picture menu is closed.');if(S.cpict)S.menu=false}
+ else if(id=='onscreen')tg('onscreen','The onscreen displays are now in the video output.','The onscreen displays are off the video output.');
+ else if(id=='review')tg('review','The camera plays the recording. The button is orange during the review.','The review has ended.');
+ else if(id=='agc')tg('agc','ISO speed or gain is automatic.','ISO speed or gain is manual. Use ISO/GAIN ▲ and ▼.');
+ else if(id=='aknee')tg('aknee','The knee is automatic. KNEE POINT and KNEE SLOPE do nothing now.','The knee is manual. Use KNEE POINT and KNEE SLOPE.');
+ else if(id=='af')tg('af','Autofocus is on.','Focus is manual. Use the FOCUS dial.');
+ else if(id=='airis')tg('airis','The aperture is automatic.','The aperture is manual. Use the IRIS dial.');
+ else if(id=='nd'){S.nd=(S.nd+1)%5;say(n,S.nd?'ND filter '+S.nd+' is in use.':'No ND filter.',12)}
+ else if(['awb','wa','wb','preset'].includes(id)){S.ft=null;S.setting=false;S.wbm=id;say(n,{awb:'The white balance is automatic.',preset:'The preset white balance or color temperature of the camera is in use.'}[id]||(S.reg[id]?'The stored white balance is in use.':'Nothing is stored yet, so the set custom white balance button flashes slowly. Press it.'),p)}
+ else if(id=='setwb'){if(S.wbm=='preset'){S.ft=!S.ft;say(n,S.ft?'Fine adjustment is on and the button is red. Press Up or Down.':`Done. The adjustment is ${S.ftv>0?'+':''}${S.ftv}.`,15)}else if(S.wbm=='awb')say(n,'First press A or B to store a white balance, or PRESET to adjust a preset.',14);else{const w=S.wbm;S.setting=true;say(n,'The camera sets the white balance. The button flashes quickly.',14);setTimeout(()=>{if(!S.setting||S.wbm!=w)return;S.setting=false;S.reg[w]=true;say(n,'Done. The light is out and the value is stored as '+(w=='wa'?'A':'B')+'.',14);draw()},1600)}}
+ else if((id=='up'||id=='down')&&S.ft){S.ftv=Math.max(-9,Math.min(9,S.ftv+(id=='up'?1:-1)));say(n,`Adjustment: ${S.ftv>0?'+':''}${S.ftv}. It goes from -9 to +9.`,15)}
+ else if(['up','down','left','right'].includes(id))say(n,S.menu||S.cpict?'The orange frame moves in the camera menu.':'This moves the frame in the camera menu. Open it with MENU.',11);
+ else if(id=='set')say(n,S.menu||S.cpict?'The marked setting is selected.':'This selects a setting in the camera menu. Open it with MENU.',11);
+ else if(id=='cancel')say(n,'The camera goes back to the previous submenu, or interrupts what it was doing.',11);
+ else if(id=='sel')say(n,'The camera goes to the next shutter mode. Which modes there are depends on the camera.',12);
+ else if(id=='shup'||id=='shdn')say(n,'The shutter value changes, if the shutter mode has one.',12);
+ else if(id=='isoup'||id=='isodn')say(n,S.agc?'ISO speed or gain is automatic. Press AGC first.':'ISO speed or gain goes '+(id=='isoup'?'up':'down')+' by 1 stop.',13);
+ else if(/^as/.test(id))say(n,'The camera does the function that you gave this button in its menu.',17)}
+function turn(id,d,to){const n=NAME[id],p=PG[id],free=id=='focus'||id=='iris';let a=S.ang[id]||0;a=to!=null?to:d===0?0:a+d*15;S.ang[id]=free?a:Math.max(-150,Math.min(150,a));
+ if(!on())return say(n,why(),p);if(!can(id))return say(n,'This dial is locked: '+LOCK[S.lock].toLowerCase()+'. Press ACTIVE until it lights up green.',16);
+ if((id=='kp'||id=='ks')&&S.aknee)return say(n,'The knee is automatic. Press AUTO KNEE first.',13);if(id=='iris'&&S.airis)return say(n,'The aperture is automatic. Press AUTO IRIS first.',17);if(id=='focus'&&S.af)return say(n,'Autofocus is on. Press AF first.',16);
+ const [q,s,m]=DS[id],x=[S.dip[q]?`Direction is reversed (${q[0]}-${q[1]}).`:'',S.dip[s]?`Sensitivity is low (${s[0]}-${s[1]}).`:''].filter(Boolean).join(' ');
+ if(id=='zoom')return say(n,(S.ang.zoom?`The lens zooms${Math.abs(S.ang.zoom)>75?' fast':' slowly'}. Turn the dial back to the centre to stop.`:'The dial is in the centre. The zoom stops.')+' '+x,16);
+ say(n,(m&&S.dip[m]?(S.ang[id]==0?'Absolute mode: the centre is the standard value.':Math.abs(S.ang[id])==150?'Absolute mode: the end of the dial is a limit of the setting.':'Absolute mode: the position of the dial is the value.'):'Relative mode: the setting changes by how far you turn. The position of the dial says nothing about the value.')+' '+x,p)}
+function act(a){const [k,v,w]=a.split(':');if(k=='press')press(v);else if(k=='dial')turn(v,+w);
+ else if(k=='cable'||k=='sw'){if(S.cam&&linked()){S.cam=false;}S[k]=v;connect();say(k=='sw'?'Terminal selection switch':'Cable',(k=='sw'?'The switch is at REMOTE '+v+'.':v=='none'?'The controller is disconnected.':'The cable is in REMOTE '+v+'.')+' The camera must be off for this, so it is off now.'+(S.cable!='none'&&S.cable!=S.sw?` Set the ${k=='sw'?'cable':'switch'} to REMOTE ${k=='sw'?v:S.cable} too.`:S.cable=='none'?'':' Press CAMERA POWER to go on.'),v=='B'?7:6)}
+ else if(k=='dip'){S.mk=v;const n='Micro switch '+v[0]+'-'+v[1],t=L.sw[v];if(v=='B8')say(n,'Reserved for service.',19);else if(S.cam&&linked())say(n,t[0]+'. OFF: '+t[2]+', ON: '+t[1]+'. You can change it only while the controller is off and disconnected. Choose "No cable" first.',20);else if(S.cable!='none')say(n,'First disconnect the controller. Choose "No cable".',20);else{S.dip[v]=!S.dip[v];say(n,t[0]+': '+t[S.dip[v]?1:2]+' ('+(S.dip[v]?'ON':'OFF')+').',19)}}
+ draw()}
+function ready(){if(!linked()){if(S.cable=='none')S.cable=S.sw;else S.sw=S.cable}if(!on()){clearTimeout(ct);S.cam=true;phase='on';S.lock=1}if(S.lock!=1)S.lock=1}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)return act(b.dataset.a);const c=e.target.closest('[data-c]');if(c&&!c.dataset.dial)act('press:'+c.dataset.c)});
+let dr=null;const angAt=(e,id)=>{const s=$('svg').getBoundingClientRect(),q=790/s.width,[x,y]=L.dial[id];return Math.atan2(150+(e.clientX-s.left)*q-x,-(108+(e.clientY-s.top)*q-y))*180/Math.PI};
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-dial]');if(!c)return;e.preventDefault();c.focus({preventScroll:true});const id=c.dataset.c;dr={id,l:angAt(e,id),a:S.ang[id]||0,mv:0}});
+document.addEventListener('pointermove',e=>{if(!dr)return;const n=angAt(e,dr.id);let d=n-dr.l;d=((d+540)%360)-180;dr.l=n;dr.a+=d;dr.mv+=Math.abs(d);if(dr.mv>3){turn(dr.id,0,dr.a);draw()}});
+document.addEventListener('touchmove',e=>{if(dr)e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{if(!dr)return;const {id,mv}=dr;if(mv<=3){const x=L.dial[id][0],s=$('svg').getBoundingClientRect();turn(id,150+(e.clientX-s.left)*790/s.width<x?-1:1);draw()}dr=null});document.addEventListener('pointercancel',()=>{dr=null});
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('[data-c]');if(!c)return;const id=c.dataset.c;if(c.dataset.dial){const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,Home:0}[e.key];if(d!=null){e.preventDefault();act(`dial:${id}:${d}`)}}else if(e.key=='Enter'||e.key==' '){e.preventDefault();act('press:'+id)}});
+addEventListener('message',e=>{const g=e.data&&e.data.guide;if(!g)return;if(g.go){S.mk=g.go;const t=L.sw[g.go];if(t)say('Micro switch '+g.go[0]+'-'+g.go[1],t[1]?`${t[0]}. OFF: ${t[2]}, ON: ${t[1]}. It is now ${S.dip[g.go]?'ON':'OFF'}.`:'Reserved for service.',19);draw()}else if(g.act){if(/^(press:(?!power|active|ext)|dial)/.test(g.act)||g.act=='press:ext')ready();else if(g.act=='press:active'&&!on()){ready();S.lock=0}act(g.act)}});
+addEventListener('resize',draw);window.__sim={S,act,draw};draw();document.fonts?.ready.then(draw);
+</script></body></html>

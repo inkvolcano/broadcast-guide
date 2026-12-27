@@ -1,0 +1,3 @@
+/* The LCD of the AV-HS450: two lines of forty characters, as in the pictures of the manual. The down arrow is a small character there. */
+window.HS450_LCD={draw(g,w,h,s={}){const on=s.l1!=null&&s.light!==false;g.fillStyle=on?'#69b356':s.l1==null?'#0d1210':'#2c3a2a';g.fillRect(0,0,w,h);if(s.l1==null)return;const cw=w/41,ch=h/2.25;g.fillStyle=on?'#07130a':'#131b12';g.textAlign='center';g.textBaseline='middle';
+ [s.l1,s.l2||''].forEach((t,r)=>[...t].slice(0,40).forEach((c,i)=>{if(c==' ')return;if(c=='|'){g.fillRect((i+1)*cw-w*.001,(r+.14)*ch,w*.002,ch*.98);return}g.font=`600 ${Math.min(ch*.74,cw*1.62)*(c=='↓'?.72:1)}px ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace`;g.fillText(c,(i+1)*cw,(r+.63)*ch,cw*1.02)}))}};

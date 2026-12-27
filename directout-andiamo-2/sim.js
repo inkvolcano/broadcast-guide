@@ -1,0 +1,63 @@
+/* Practice copy of the ANDIAMO 2 menu. Order and lights: ANDIAMO 2 guide pages 24 to 39, 2.AD pages 24 to 37, 2.XT pages 24 to 43. */
+(()=>{
+const K=(/u=(\w+)/.exec(location.search)||[])[1],kind=['a2','ad','xt','src'].includes(K)?K:'a2',Q=ANDP(kind),{xt,src,ad}=Q,$=s=>document.querySelector(s),p=(a,d,x)=>xt?x:ad?d:a;
+const MAN=xt?'https://www.broadcastrental.com/api/download-file/33993':ad?'https://www.bigtv.ru/storage/goodsDocuments/616/616685/616685_1_1567880474.pdf':'https://www.bigtv.ru/storage/goodsDocuments/616/616683/616683_1_1567878340.pdf',MP=p([38,39],[36,37],[43]);
+/* options: name and lit lights (~ = heartbeat) */
+const CLK=xt?[['Internal','int'],['AES input','aes'],['Word clock','wck'],['Word clock, 75 Ω on','wck t75'],['MADI input','madi']]:[['Internal','int'],['MADI input','madi'],['Word clock','wck'],['Word clock, 75 Ω on','wck t75']];
+const RATE=[['44.1 kHz','k44'],['48 kHz','k48'],['88.2 kHz','fs2 k44'],['96 kHz','fs2 k48'],['176.4 kHz','~fs2 k44'],['192 kHz','~fs2 k48']],FMT=[['64 channels, 48k frame',''],['56 channels, 96k frame','c56 f96'],['64 channels, 96k frame','f96'],['56 channels, 48k frame','c56']],BANK=[['Channels 1 to 32','b01'],['Channels 33 to 64','b33']];
+const SEC={clock:{n:'Clock source',o:CLK,g:'clock',p:p(24,24,24)},rate:{n:'Sample rate',o:RATE,g:'rate',p:p(26,26,29)},format:{n:'MADI output format',o:FMT,g:'format',p:p(27,27,30)},bank:{n:'Bank',o:BANK,g:'bank',p:30},inl:{n:'Analog input level',o:ad?[['High','lhi'],['Low','llo']]:[['High',''],['Low','lin']],g:'level',p:p(28,28,31)},outl:{n:'Analog output level',o:[['High',''],['Low','lout']],g:'level',p:p(28,28,31)}};
+const ORD=xt?['clock','rate','format','inl','outl']:ad?['clock','rate','format','bank','inl']:['clock','rate','format','bank','inl','outl'];
+const DST=['AES outputs','Analog outputs','MADI out 1 to 32','MADI out 33 to 64'],SRCN=['AES input','Analog input','MADI in 1 to 32','MADI in 33 to 64','Fallback: AES, else analog','Mute','MADI in, all channels'],SRCL=[[0],[1],[2],[3],[0,1],[],[2,3]];
+const RO=[0,1,2,3,...(src?[4,5,6,7]:[])];
+const DEF=()=>({v:{clock:0,rate:1,format:0,bank:0,inl:0,outl:0},route:[2,2,1,1],src:[0,0,0,0],mx:0,m:'',i:0,sig:{m1:1,m2:0,wc:0,ae:0},act:1});let S=DEF(),left=0,tick=0,cur='idle';
+const opts=d=>{const hi=S.v.rate>1;return d<2?(hi?[0,1,6,5]:[0,1,2,3,5]):[0,1,2,3,4,5]};
+const fixRoute=()=>S.route=S.route.map((v,d)=>opts(d).includes(v)?v:v==6?2:6);
+const TX={idle:['Normal use','Hold SELECT longer than 2 seconds to open the menu. You can also use the buttons under the panel.',MP],keep:['Keep holding','After 2 seconds the button does its second job.',p([22],[22],[22])],closed:['The menu is closed','SET works only in the menu. Hold SELECT longer than 2 seconds first.',[22]],time:['Back to normal use','The menu closed by itself.',MP],
+ clock:['Clock source','Press SET for the next source. A source without a signal keeps blinking after the menu closes.',[SEC.clock.p,...MP]],rate:['Sample rate','You can choose 44.1 or 48 only with the internal clock. Otherwise the clock source decides, and you choose the multiple. A heartbeat of 2 FS is 4 times the base rate.',[SEC.rate.p,...MP]],format:['MADI output format','56ch off means 64 channels. 96k frame works only at 88.2 and 96 kHz.',[SEC.format.p,...MP]],bank:['Bank','Which half of the MADI channels is converted. Hold SET for Matrix Mode.',[30,31,...MP]],
+ inl:ad?['Analog input level','HIGH or LOW: which analog level gives 0 dBFS.',[28,...MP]]:['Analog input level','In the menu IN glows at half strength for high, and at full strength for low.',[SEC.inl.p,...MP]],outl:['Analog output level','In the menu OUT glows at half strength for high, and at full strength for low.',[SEC.outl.p,...MP]],
+ route:['Signal routing','The column that blinks is the output. Press the upper SET for the next source. Hold it for Matrix Mode.',[34,35,42]],fall:['Fallback mode','AES and A/D both lit: a pair of channels uses AES while that input is locked, and the analog input when it is not. Only for the MADI outputs.',[35,36,42]],src:['Sample rate converters','Blue is on. One group is eight channels, or four AES inputs.',[26,42]],
+ mx1:['Matrix Mode is on',(xt?'All 16 lights are on.':'Both BANK lights are on.')+' Each output now takes its sound per channel from the matrix that you made with ANDIAMO Remote.',xt?[35,42]:[31,...MP]],mx0:['Matrix Mode is off','Back to the normal routing in blocks of 32 channels.',xt?[34,42]:[30,...MP]],nomx:['Nothing happens here','Holding SET switches Matrix Mode in the '+(xt?'routing menu.':'BANK section.'),xt?[42]:MP],mxset:['Matrix Mode is on','Hold SET again to go back to the normal routing first.',xt?[35,42]:[31,...MP]],
+ madi:['MADI signal','The input that locks first is used and shines at full strength. The other one shines at half strength. When the signal in use goes away the other input takes over, and it stays that way.',[p(25,25,28)]],nosig:['No clock signal','The light of the chosen source blinks because nothing comes in. Switch a signal on under the panel.',[SEC.clock.p]]};
+const say=k=>{cur=k;const [h,t,g]=TX[k];$('#say').innerHTML=`<h3>${h}</h3><p>${t}</p><small>Manual: ${[...new Set(g)].map(n=>`<a href="${MAN}#page=${n}" target="_blank" rel="noopener">page ${n}</a>`).join(', ')}</small>`};
+/* panel */
+{const [x0,y0,x1,y1]=Q.box,f=xt?6.2:7.6,W=x1-x0;$('#pan').innerHTML=`<svg viewBox="${x0} ${y0} ${W} ${y1-y0}" role="group" aria-label="Lights and buttons on the front">${Q.R.map(r=>{const d=r.down?4:-4,w=r.t.length*f*.5+8;return `<path d="M${r.x0} ${r.y-d}V${r.y}M${Math.min(r.x0+w,r.x1)} ${r.y}H${r.x1}V${r.y-d}" fill="none" stroke="#e9ecec" stroke-width=".6"/><text style="font-size:${f-.6}px" x="${r.x0+4}" y="${r.y+f*.33}">${r.t}</text>`}).join('')}${Q.rule?`<path d="M${Q.rule[0]} ${Q.rule[2]}H${Q.rule[1]}" stroke="#e9ecec" stroke-width=".6"/>`:[1518,1534].map(y=>`<path d="M1440 ${y}H1460" stroke="#e9ecec" stroke-width=".6"/>`).join('')}${Q.L.map(l=>`<circle cx="${l.x}" cy="${l.y}" r="${xt?4.4:5.2}" fill="#15171a" stroke="#0a0b0c"/><circle data-l="${l.id}" cx="${l.x}" cy="${l.y}" r="${xt?4:4.8}" fill="${ANDC[l.c]}" opacity="0"/><text style="font-size:${f}px" x="${l.x+(xt?7.4:10)}" y="${l.y+f*.34}">${l.t}</text>`).join('')}${Q.btn.map(b=>`<g class="kb" tabindex="0" role="button" data-b="${b[0]}" aria-label="${xt?(b[0][0]=='r'?'Upper ':'Lower '):''}${b[1]}"><rect x="${b[2]-24}" y="${b[3]-15}" width="48" height="46" fill="transparent"/><circle cx="${b[2]}" cy="${b[3]}" r="13" fill="#17181a" stroke="#5a5e63"/><text style="font-size:${f}px" text-anchor="middle" x="${b[2]}" y="${b[4]+f*.34}">${b[1]}</text></g>`).join('')}</svg>`}
+const KEYS=xt?[['rlong','Hold upper SELECT'],['rsetlong','Hold upper SET'],['long','Hold lower SELECT']]:[['long','Hold SELECT'],['setlong','Hold SET']];$('#keys').innerHTML=KEYS.map(([a,t])=>`<button data-a="${a}">${t}</button>`).join('');
+const SIG=[['m1','MADI 1'],['m2','MADI 2'],['wc','Word clock'],...(xt?[['ae','AES input']]:[])];$('#sig').innerHTML=SIG.map(([a,t])=>`<button data-g="${a}">${t}</button>`).join('');
+const isClk=t=>CLK[S.v.clock][1].split(' ').includes(t),aesOK=()=>S.sig.ae&&!(src&&S.src.every(v=>v));
+const clkOK=()=>isClk('int')||(isClk('wck')?S.sig.wc:isClk('aes')?aesOK():S.act);
+/* strength per light: 2 full, 1 half or weak, 0 dark */
+function lights(){const l={psu1:2,psu2:2},bl=tick%6<3,hb=[1,0,1,0,0,0,0,0][tick%8],put=(sec,f=2)=>SEC[sec].o[S.v[sec]][1].split(' ').filter(Boolean).forEach(t=>{const h=t[0]=='~';l[h?t.slice(1):t]=h?(hb?2:0):f});
+ for(const s of ORD)if(s!='bank'||!S.mx)put(s);if(!xt&&S.mx)l.b01=l.b33=2;
+ if(!clkOK()){for(const t of ['wck','aes','madi'])if(isClk(t))l[t]=bl?2:0}
+ for(const n of [1,2])if(S.sig['m'+n])l['in'+n]=S.act==n?2:1;if(xt&&S.act)l.sync=2;
+ if(xt)for(let d=0;d<4;d++)for(let s=0;s<4;s++)l['r'+d+s]=S.mx||SRCL[S.route[d]].includes(s)?2:0;if(src)S.src.forEach((v,i)=>l['src'+i]=v?2:0);
+ if(S.m=='sys'){const sec=ORD[S.i],on=SEC[sec].o[S.v[sec]][1].split(' ').filter(Boolean);if(sec=='inl'||sec=='outl'){if(ad){l.lhi=l.llo=1;l[on[0]]=bl?2:0}else{const t=sec=='inl'?'lin':'lout';l[t]=bl?(S.v[sec]?2:1):0}}
+  else if(!(sec=='bank'&&S.mx)){for(const q of Q.L)if(q.g==SEC[sec].g&&!(xt&&q.id=='sync'))l[q.id]=1;for(const t of on){const h=t[0]=='~',i=h?t.slice(1):t;l[i]=(h?hb:bl)?2:0}}}
+ if(S.m=='rt'&&!S.mx){const r=RO[S.i];if(r<4){for(let s=0;s<4;s++)l['r'+r+s]=1;for(const s of SRCL[S.route[r]])l['r'+r+s]=bl?2:0}else{const i=r-4;l['src'+i]=S.src[i]?(bl?2:0):(bl?1:0)}}
+ return l}
+function draw(){const l=lights();for(const c of document.querySelectorAll('[data-l]'))c.setAttribute('opacity',[0,.34,1][l[c.dataset.l]||0]);
+ const rows=[...ORD.map(s=>[s,SEC[s].n,s=='bank'&&S.mx?'Matrix Mode':SEC[s].o[S.v[s]][0]])];if(xt)DST.forEach((t,d)=>rows.push(['r'+d,t,S.mx?'Matrix Mode':SRCN[S.route[d]]]));if(src)rows.push(['src','Sample rate converters on',['1 to 8','9 to 16','17 to 24','25 to 32'].filter((_,i)=>S.src[i]).join(', ')||'None']);
+ const hit=S.m=='sys'?ORD[S.i]:S.m=='rt'?(RO[S.i]<4?'r'+RO[S.i]:'src'):'';$('#now').innerHTML=rows.map(r=>`<div class="${r[0]==hit?'hit':''}"><dt>${r[1]}</dt><dd>${r[2]}</dd></div>`).join('');
+ document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',!!S.sig[b.dataset.g]));post(l)}
+let last='';const post=l=>{const h=document.documentElement.scrollHeight,s=JSON.stringify(l)+h;if(s==last)return;last=s;parent.postMessage({sim:{h,state:{l,on:1}}},'*')};
+const secSay=()=>say(S.m=='sys'?(ORD[S.i]=='bank'&&S.mx?'mxset':ORD[S.i]):S.mx?'mxset':RO[S.i]>3?'src':S.route[RO[S.i]]==4?'fall':'route');
+const wake=()=>left=20;
+function act(a){const r=a[0]=='r'&&xt,m=r?'rt':'sys',b=r?a.slice(1):a;wake();
+ if(b=='long'){if(S.m!=m){S.m=m;S.i=0}secSay()}
+ else if(b=='sel'){if(S.m!=m)say('idle');else{S.i=(S.i+1)%(r?RO:ORD).length;secSay()}}
+ else if(b=='setlong'){if(S.m!=m)say('closed');else if(r?RO[S.i]<4:ORD[S.i]=='bank'){S.mx^=1;say('mx'+S.mx)}else say('nomx')}
+ else if(b=='set'){if(S.m!=m)say('closed');else if(r){const q=RO[S.i];if(q>3)S.src[q-4]^=1;else if(S.mx)return say('mxset');else{const o=opts(q);S.route[q]=o[(o.indexOf(S.route[q])+1)%o.length]}secSay()}
+  else{const s=ORD[S.i];if(s=='bank'&&S.mx)say('mxset');else{if(s=='rate'&&!isClk('int'))S.v.rate=(S.v.rate+2)%6;else S.v[s]=(S.v[s]+1)%SEC[s].o.length;if(s=='rate')fixRoute();secSay()}}}
+ draw()}
+function sig(g){S.sig[g]^=1;const n=+g[1];if(g=='m1'||g=='m2'){if(S.sig[g]){if(!S.act)S.act=n}else if(S.act==n)S.act=S.sig['m'+(3-n)]?3-n:0;say('madi')}else say(clkOK()?'clock':'nosig');draw()}
+function go(x){const at=s=>{S.m='sys';S.i=ORD.indexOf(s);wake();secSay()},rt=i=>{S.m='rt';S.i=i;S.mx=0;wake();secSay()};
+ if(x=='m1'||x=='m2')return sig(x);if(['sel','set','long','setlong','rsel','rset','rlong','rsetlong'].includes(x))return act(x);
+ if(x=='level')at('inl');else if(x=='levelout')at(ad?'inl':'outl');else if(ORD.includes(x)){if(x=='bank')S.mx=0;at(x)}else if(xt&&x=='route')rt(0);else if(xt&&x=='routeda')rt(1);else if(xt&&x=='fall'){S.route[2]=4;rt(2)}else if(xt&&x=='route33')rt(3);else if(src&&x=='src')rt(4);
+ else if(x=='matrix'){if(xt){S.m='rt';S.i=0}else{S.m='sys';S.i=ORD.indexOf('bank')}S.mx=1;wake();say('mx1')}else if(x=='madi'){S.m='';S.sig.m1=S.sig.m2=1;S.act=1;say('madi')}else if(x=='noclock'){S.m='';S.v.clock=CLK.findIndex(c=>c[1]=='wck');S.sig.wc=0;say('nosig')}else say('idle');draw()}
+/* keys: a press longer than 2 seconds does the second job */
+document.querySelectorAll('.kb').forEach(e=>{const b=e.dataset.b,lg=b[0]=='r'&&b!='r'?{rsel:'rlong',rset:'rsetlong'}[b]:{sel:'long',set:'setlong'}[b];let t=0,w=0,dn=0;const stop=()=>{clearTimeout(t);clearTimeout(w);dn=0},down=()=>{stop();dn=1;w=setTimeout(()=>say('keep'),600);t=setTimeout(()=>{dn=0;act(lg)},2000)},up=()=>{if(!dn)return;stop();act(b)};
+ e.addEventListener('pointerdown',v=>{v.preventDefault();e.focus();e.setPointerCapture?.(v.pointerId);down()});e.addEventListener('pointerup',up);e.addEventListener('pointercancel',stop);e.addEventListener('blur',stop);e.addEventListener('keydown',v=>{if((v.key==' '||v.key=='Enter')&&!v.repeat){v.preventDefault();down()}});e.addEventListener('keyup',v=>{if(v.key==' '||v.key=='Enter')up()})});
+$('#keys').onclick=e=>{const b=e.target.closest('button');if(b)act(b.dataset.a)};$('#sig').onclick=e=>{const b=e.target.closest('button');if(b)sig(b.dataset.g)};$('#zero').onclick=()=>{S=DEF();say('idle');draw()};
+addEventListener('message',e=>{const g=e.data&&e.data.guide;if(g)go(g.go||g.act)});addEventListener('resize',()=>{last='';draw()});
+setInterval(()=>{if(document.hidden)return;tick++;draw()},180);setInterval(()=>{if(S.m&&--left<=0){S.m='';say('time');draw()}},1000);
+window.__sim={act,go,sig,lights,get S(){return S}};say('idle');draw()})();

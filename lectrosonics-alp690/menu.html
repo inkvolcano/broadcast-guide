@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lectrosonics ALP690 practice keypad</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}#w{padding:14px;max-width:620px;margin:auto}button{font:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #e0a03f;outline-offset:1px}
+#fr{max-width:420px;margin:auto;padding:14px;border-radius:14px;background:#232227}#cv{display:block;width:100%;cursor:pointer}
+.k5{grid-template-columns:repeat(5,1fr)!important}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:520px;margin:8px auto 0}.b{min-height:44px;min-width:44px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--btn);color:var(--ink);font-weight:500}.b:active{border-color:var(--ac)}
+#say{margin:12px 0 0;min-height:96px}#say b{display:block}#say a{color:var(--ac);display:inline-block;padding:4px 0}.h{margin:8px 0 0;color:var(--soft);font-size:14px}@media(max-width:560px){#w{padding:8px}#fr{padding:8px}.k5{grid-template-columns:repeat(3,1fr)!important}.k{grid-template-columns:repeat(3,1fr)}}</style></head><body><div id="w">
+<div id="fr"><canvas id="cv" width="885" height="543" role="img" tabindex="0" aria-label="Display"></canvas></div>
+<div class="k" role="group" aria-label="Keypad"><button class="b" data-a="up" data-h="uph">&#9650; UP</button><button class="b" data-a="dn" data-h="dnh">&#9660; DOWN</button><button class="b" data-a="uph">Hold &#9650;</button><button class="b" data-a="dnh">Hold &#9660;</button><button class="b" data-a="both">Hold &#9650; and &#9660;</button><button class="b" data-a="bothl">Hold both longer</button><button class="b" data-a="bias">Cable power on/off</button></div>
+<div id="say" aria-live="polite"></div>
+<p class="h">You can also press the arrows in the picture. The settings at the start are examples.</p>
+</div><script src="../lectrosonics-dsr4/shell.js"></script><script src="sim.js"></script></body></html>

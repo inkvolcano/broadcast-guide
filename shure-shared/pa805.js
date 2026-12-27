@@ -1,0 +1,40 @@
+// Shure PA805 passive directional antenna for in-ear transmitters (PSM): 3D model of the large version (PA805SWB) and guide. No display. Pages: PA805SWB guide, 3 pages.
+// Model, millimetres. Outline measured from Shure's photo, 0.2535 mm per point, straightened by 3.1 degrees. Sizes: guide p. 3. Front (+z) = side with the print, antenna points to the right.
+const build=k=>{
+ const s=.028,P=SHParts(k,s),T=k.T,u=P.u,{put,cy,bx,rg,pl,rb,HOLE,NI,NI2}=P,G=()=>new T.Group,part=(id,g,q={})=>k.part(id,g,{zoom:4,...q}),INK='#eef0f0',root=k.group(null,0,0,0),m=.2535,ca=Math.cos(.054),sa=Math.sin(.054);
+ const blk=P.paint('#1e2022',.7),cop=P.paint('#121314',.75),rub=P.dk('#141516',.6),lite=k.mat('#c9cccb',{metalness:.8,roughness:.35});
+ // photo point to model millimetres, straightened
+ const q=(x,y)=>{const a=x-750,b=y-660;return [(a*ca+b*sa)*m,(a*sa-b*ca)*m]};
+ const round=C=>{const o=[];C.forEach(([x,y,r],i)=>{const a=C[(i+C.length-1)%C.length],b=C[(i+1)%C.length],v=p=>{const d=Math.hypot(p[0]-x,p[1]-y);return [(p[0]-x)/d,(p[1]-y)/d,d]},A=v(a),B=v(b);if(!r)return o.push([x,y]);const h=Math.acos(Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1])))/2,t=Math.min(r/Math.tan(h),A[2]*.49,B[2]*.49),p=[x+A[0]*t,y+A[1]*t],e1=[x+B[0]*t,y+B[1]*t];for(let j=0;j<=10;j++){const e=j/10;o.push([(1-e)*(1-e)*p[0]+2*e*(1-e)*x+e*e*e1[0],(1-e)*(1-e)*p[1]+2*e*(1-e)*y+e*e*e1[1]])}});return o};
+ // large curve top left, a circle through the photo points
+ const arc=[];for(let i=0;i<=30;i++){const a=(184+i/30*(296-184))*Math.PI/180;arc.push([370+Math.cos(a)*338,338+Math.sin(a)*338])}
+ const rest=round([[518,34,0],[1440,470,0],[1470,500,0],[1490,585,0],[1500,680,0],[1495,770,0],[1470,860,0],[1432,928,30],[800,1132,0],[718,1172,0],[640,1238,0],[545,1290,0],[522,1250,0],[495,1240,20],[325,1287,70],[60,1003,140],[-4,890,110],[8,690,0],[66,691,10],[72,560,10],[17,556,0]]);
+ let pts=[...arc,...rest].map(p=>q(p[0],p[1])),ar=0;pts.forEach((p,i)=>{const n=pts[(i+1)%pts.length];ar+=p[0]*n[1]-n[0]*p[1]});if(ar<0)pts.reverse();
+ {const g=G();put(g,pl(pts,2.6,blk,.4),0,0,-1.3);const st=(x0,y0,x1,y1,w)=>{const a=q(x0,y0),b=q(x1,y1),o=bx(w*m,Math.hypot(b[0]-a[0],b[1]-a[1]),.2,cop);o.rotation.z=Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2;put(g,o,(a[0]+b[0])/2,(a[1]+b[1])/2,1.36)};
+  for(const e of [[394,60,332,1210,48],[576,100,512,1190,42],[727,170,662,1143,34],[861,236,802,1090,31],[980,290,926,1055,28],[1084,343,1038,1025,25],[1180,385,1134,990,22],[1262,430,1222,960,17],[1328,460,1294,945,14],[1390,490,1362,930,12]])st(...e);
+  st(345,644,1440,708,24);const w=[[205,596],[205,675],[345,652],[345,634]].map(p=>q(...p));put(g,pl(w,.25,cop,0),0,0,1.25);const w2=[[72,572],[78,690],[205,694],[205,574]].map(p=>q(...p));put(g,pl(w2,.25,cop,0),0,0,1.25);
+  const t=(tx,x,y,h)=>{const e=q(x,y),o=put(g,P.text(tx,{h,color:INK,w:500}),e[0],e[1],1.75)};t('PA805WB  UNIDIRECTIONAL WIDEBAND ANTENNA',880,732,4.1);t('470-870 MHz',873,771,4.1);
+  for(const [x,y] of [[117,602],[138,592],[160,583],[177,605],[170,632],[174,658],[134,666],[113,655],[92,662],[77,578],[72,677],[1460,710]]){const e=q(x,y);put(g,cy(.7,.3,lite,{seg:10}),e[0],e[1],1.4)}
+  part('plate',put(root,g,0,0,0),{zoom:9})}
+ {const g=G(),b=P.bnc(16);b.rotation.y=-Math.PI/2;put(g,b,-6,0,0);const c=cy(5.6,3,NI,{seg:36});c.rotation.y=-Math.PI/2;put(g,c,-6,0,0);const d=cy(4.7,12,NI2,{seg:30});d.rotation.y=-Math.PI/2;put(g,d,6,0,0);const e=q(86,630);part('bnc',put(root,g,e[0],e[1],0),{zoom:4})}
+ // swivel mount on a piece of microphone stand
+ {const v=G(),e=q(578,1245),side=()=>{const pr=[[-11,-23],[-10,1]];for(let i=1;i<14;i++){const a=Math.PI-i/14*Math.PI;pr.push([Math.cos(a)*12,1+Math.sin(a)*11.5])}pr.push([10,1],[11,-23]);return pl(pr.reverse(),7,rub,1)};put(v,side(),0,0,2);put(v,side(),0,0,-9);const c=cy(13,13,rub,{seg:44,top:12.4});c.rotation.x=Math.PI/2;put(v,c,0,-21.5,0);
+  put(v,rb(15.5,25,.7,7,P.dk('#1c1e1f',.7),.3),0,-6,8.9);put(v,cy(5.6,1.4,P.dk('#26282a',.45),{seg:36}),0,0,9.4);const sl=bx(8.8,1.1,.3,HOLE);sl.rotation.z=.75;put(v,sl,0,0,10.8);const st=cy(7.9,34,k.mat('#c5c8c9',{metalness:.9,roughness:.2}),{seg:40});st.rotation.x=Math.PI/2;put(v,st,0,-34,0);part('clip',put(root,v,e[0],e[1],0),{zoom:5})}
+ P.backlight(root)};
+function PA805_GUIDE(){const url='https://pubs.shure.com/view/guide/PA805SWB/en-US.pdf';
+const controls=[
+{id:'bnc',n:'Antenna connector',g:'ant',what:'Runs with a cable to the antenna output of a transmitter or antenna combiner.',use:'Keep the cable as short as you can, because a longer cable loses more signal.',spec:[['Connector','BNC, female, 50 Ω'],['Cable','50 Ω with low loss, such as RG-8X']],p:[1,2],k:'BNC kabel coax aansluiting'},
+{id:'plate',n:'Antenna plate',g:'ant',what:'Sends most of the signal to the side it points at, with the narrow end forward. That gives more range and less interference than a straight rod antenna.',spec:[['Beam width','100 degrees (3 dB)'],['PA805SWB','470 to 952 MHz, 6.5 dBi'],['PA805X','944 to 952 MHz, 6 dBi'],['Size, PA805SWB','334 x 378 x 27.9 mm, 319 g with mount'],['Size, PA805X','226 x 234 x 27.9 mm, 227 g']],p:[1,2,3],k:'richting bereik frequentie band maat gewicht'},
+{id:'clip',n:'Swivel mount',g:'ant',what:'Goes on a microphone stand or a wall. You can tilt it from 0 to 90 degrees.',spec:[['Thread','5/8 inch, 27 turns per inch']],p:[1,2],k:'statief standaard muur kantelen klem'}];
+Guide({title:'PA805',maker:'Shure',intro:'Directional antenna for Shure in-ear transmitters. It has no amplifier and needs no power. Turn the model and tap a part.',example:'mount, cable length, combiner',
+ manual:{name:'PA805SWB guide (PDF)',url,date:'no date in the guide'},sources:[{n:'Shure product page of the PA805: photo used for shape, colors and print',url:'https://www.shure.com/en-US/products/accessories/pa805'}],
+ dist:17,center:[0,-.5,0],floor:-6.9,views:{front:{n:'Overview',az:-24,el:10,d:17.5},face:{n:'Straight on',az:0,el:0,d:17},con:{n:'Connector',az:-22,el:10,d:5.5,t:[-4.6,.3,0]},mount:{n:'Mount',az:-20,el:6,d:6.5,t:[-1.4,-4.6,0]},back:{n:'Back',az:200,el:6,d:18}},
+ groups:[{id:'ant',n:'Antenna'}],start:{n:'Tap any part',what:'Drag to turn the antenna. Tap a part to read what it does.'},controls,build,
+ tasks:[
+ {n:'Connect it to an in-ear transmitter',say:'aansluiten, connect, PSM, zender, in-ear, antenna out',steps:['Choose a 50 Ω cable with low loss that is no longer than you need.','Connect one end to the antenna.','Put the antenna on its stand or wall and point it at the area you want to cover.','Connect the other end to the antenna output of the transmitter.','Walk around with the receiver and listen before the show.'],c:['bnc','clip'],p:1},
+ {n:'Mount it on a stand or wall',say:'statief, muur, ophangen, monteren, mount, microphone stand',steps:['Screw the mount onto a microphone stand, or fix it to a wall.','Tilt the antenna, up to 90 degrees.','Point the narrow end at the area you want to cover.'],c:['clip','plate'],p:[1,2]},
+ {n:'Use one antenna for several transmitters',say:'combiner, meerdere zenders, multiple transmitters, een antenne, PA821',steps:['Connect the transmitters to an antenna combiner. The guide names the PA821.','Connect this antenna to the output of the combiner.','Too many antennas in one place make the result worse.'],c:['bnc'],p:1},
+ {n:'Choose a cable',say:'kabel, verlies, cable loss, lengte, UA825, UA850, PA725, coax',steps:['3 m (10 ft), PA725: loses 1.4 dB.','7.6 m (25 ft), UA825: loses 2.8 dB.','15.2 m (50 ft), UA850: loses 5.6 dB.','These values are for 650 MHz.'],c:['bnc'],p:2}],
+ modelNote:'The 3D model shows the large version. It follows Shure’s photo, scaled to the width in the guide.',
+ unsure:['The thickness of the plate is estimated. The guide gives 27.9 mm for everything together.','The back is not in any picture, so it is plain.','We found no picture of the smaller PA805X, so it is not on the model.'],
+ gaps:['Shure’s photo shows a unit with the print PA805WB, 470-870 MHz. The guide calls the current one PA805SWB, 470 to 952 MHz.','The PA805Z2-RSMA (2.05 to 2.70 GHz) is a different antenna and is not on this page.','Shure’s logo is left off on purpose.']})}

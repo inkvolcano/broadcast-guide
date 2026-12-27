@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PXW-X70 screen and menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#232628;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:12px}
+canvas{width:100%;aspect-ratio:960/540;display:block;background:#101213;border-radius:3px;cursor:pointer;touch-action:manipulation}canvas[hidden],#form[hidden]{display:none}
+#src{font-size:14px;color:#c3cbc9;margin:-4px 0 0}
+#tip{min-height:74px;background:#33383b;border-radius:4px;padding:10px 12px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:18px;display:block}
+#form{background:#171a1b;border-radius:4px;border:1px solid #4d5558}#form h2{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif;margin:0;padding:10px 12px;border-bottom:1px solid #4d5558}
+#list{height:min(400px,70vh);overflow:auto;padding:4px;overscroll-behavior:contain}
+#list button{display:flex;gap:14px;justify-content:space-between;width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:3px;font-weight:500;padding:8px 10px}#list button span:last-child:not(:first-child){color:#86d3d1;text-align:right}
+#list button.on{border-color:#f3a71b;background:#262b2d}#list button.was::before{content:"●";font-size:9px;align-self:center;margin-right:-8px}#list button.was>:first-child{margin-right:auto}
+#list p{margin:0;padding:8px 10px;color:#c3cbc9}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}.sw{display:grid;gap:4px}.sw>span{font-size:14px;font-weight:600}.sw div{display:flex;flex-wrap:wrap;gap:3px}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef2f1;background:#0f1112;border:1px solid #6b7376;border-radius:4px;min-height:44px;min-width:44px;padding:0 11px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:#86d3d1;color:#0f1717;border-color:#86d3d1}button:hover{border-color:#fff}:focus-visible{outline:3px solid #ff5a5f;outline-offset:2px}
+.push{background:#eef2f1;color:#0f1717;min-width:64px}#rec[aria-pressed=true]{background:#d3222a;border-color:#d3222a;color:#fff}
+</style></head><body><div id="wrap">
+<canvas id="c" width="960" height="540" tabindex="0" aria-label="LCD screen"></canvas>
+<div id="form" hidden><h2 id="ft"></h2><div id="list"></div></div>
+<p id="src"></p>
+<div id="tip" aria-live="polite"></div>
+<div class="row">
+<div class="sw"><span>▲▼◀▶ and EXEC button</span><div><button id="lf" aria-label="Left">◀</button><button id="up" aria-label="Up">▲</button><button id="push" class="push">EXEC</button><button id="dn" aria-label="Down">▼</button><button id="rt" aria-label="Right">▶</button></div></div>
+<div class="sw"><span>MENU</span><div><button data-a="menu">Press</button></div></div>
+<div class="sw"><span>THUMBNAIL</span><div><button data-a="thumb">Press</button></div></div>
+<div class="sw"><span>START/STOP</span><div><button id="rec" data-a="rec">REC</button></div></div></div>
+<div class="row">
+<div class="sw"><span>AUTO/MANUAL</span><div><button data-m="0">AUTO</button><button data-m="1">MANUAL</button></div></div>
+<div class="sw"><span>Exposure</span><div><button data-a="iris">IRIS</button><button data-a="gain">GAIN</button><button data-a="shutter">SHUTTER SPEED</button></div></div>
+<div class="sw"><span>WHT BAL</span><div><button data-a="wb">Press</button></div></div>
+<div class="sw"><span>MANUAL dial</span><div><button data-a="dl">Turn back</button><button data-a="dr">Turn on</button></div></div>
+<div class="sw"><span>AF/MF</span><div><button data-a="af">Press</button></div></div>
+<div class="sw"><span>ND FILTER</span><div><button data-nd="0">CLEAR</button><button data-nd="1">1</button><button data-nd="2">2</button><button data-nd="3">3</button></div></div>
+<div class="sw"><span>Other buttons</span><div><button data-a="last">LAST SCENE REVIEW</button><button data-a="status">STATUS CHECK</button><button data-a="pp">PICTURE PROFILE</button><button data-a="slot">SLOT SELECT</button><button data-a="display">DISPLAY</button><button data-a="dext">D.EXTENDER</button></div></div></div>
+</div>
+<script src="menus.js"></script>
+<script>
+/* Drawn screens follow drawings in the manual: shooting screen p. 39 and 40, thumbnail screen p. 67, playback screen p. 68 and 71, status check p. 72.
+   The manual does not draw the menu itself, so that is a plain list. */
+{
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),F='Barlow,system-ui,sans-serif',W=960,H=540,K='#0c0d0d',OR='#f08a1c';
+const ALL=Object.values(MENU).flat(),page=t=>ALL.find(p=>p.t==t),it=(t,n)=>page(t).i.find(i=>i.n==(n||t)),get=(t,n)=>val(it(t,n)),on=(t,n)=>get(t,n)=='ON';
+for(const p of ALL)for(const i of p.i)i.v=i.d??(i.o?-1:null);
+const sys=()=>it('60i/50i SEL').v==1?'50i':'60i',ff=()=>it('REC SET','FILE FORMAT').v,fr=()=>it('S&Q MOTION','FRAME RATE');
+/* choices that follow 60i/50i and the file format */
+const raw=i=>{const y=sys(),b=i.by;return b=='rec'||b=='sq'?TAB[b][y][ff()]:TAB[b][y]};
+const ch=i=>i.by?raw(i).map(t=>t.replace('*','')):i.o,follow=()=>{for(const p of ALL)for(const i of p.i)if(i.by){const r=raw(i);i.v=r.length==1?0:r.findIndex(t=>t[0]=='*')}};follow();
+const val=i=>i.o||i.by?ch(i)[i.v]??'':'a'in i?numText(i,i.v):i.show||'';
+const REC=Object.keys(MENU).filter(m=>m!='EDIT'&&m!='PICTURE PROFILE');
+/* scr: view, thumb, play, menu */
+const s={scr:'view',lv:0,m:0,pi:0,si:0,ev:0,th:0,pp:1,slot:'A',msg:'',osd:1,sel:'',cur:2,from:'view',top:null};
+let man=0,rec=0,nd=0,mf=0,sq=0;const au={iris:1,gain:1,shutter:1,wb:1};
+const auto=k=>!man||au[k];
+/* shutter speed: the manual gives the range (p. 40) but not the steps, so the value on the screen stays Sony's example */
+const shr=()=>sys()=='50i'?'1/6 to 1/10000':/24p/.test(get('REC SET','REC FORMAT'))?'1/6 to 1/10000':'1/8 to 1/10000';
+const WBN=['PRESET','A','B'];let wbk=0;
+const tx=(t,x,y,o={})=>{g.font=`${o.b?600:500} ${o.z||32}px ${F}`;g.textAlign=o.a||'left';g.textBaseline='middle';g.fillStyle=o.c||K;g.fillText(t,x,y,o.w)};
+const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},B=(x,y,w,h,c=K,l=2)=>{g.strokeStyle=c;g.lineWidth=l;g.strokeRect(x,y,w,h)};
+const hit=[],hitR=(x,y,w,h,f)=>hit.push([x,y,w,h,f]);
+const bat=(x,y)=>{B(x+4,y-11,44,22);R(x-1,y-5,5,10,K);g.lineWidth=5;g.beginPath();for(let i=0;i<3;i++){g.moveTo(x+10+i*13,y+8);g.lineTo(x+16+i*13,y-8)}g.stroke()};
+const card=(x,y,l,q=1)=>{g.strokeStyle=K;g.lineWidth=2.5*q;g.beginPath();g.moveTo(x,y+8*q);g.lineTo(x,y-7*q);g.moveTo(x+4*q,y-14*q);g.lineTo(x+40*q,y-14*q);g.lineTo(x+40*q,y-8*q);g.moveTo(x+2*q,y+13*q);g.lineTo(x+12*q,y+13*q);g.stroke();g.fillStyle=K;g.beginPath();g.moveTo(x+12*q,y-6*q);g.lineTo(x+4*q,y);g.lineTo(x+12*q,y+6*q);g.fill();tx(l,x+16*q,y+4*q,{z:28*q})};
+const small=(x,y,l)=>{B(x,y-12,30,24);g.fillStyle=K;g.beginPath();g.moveTo(x+10,y-5);g.lineTo(x+4,y);g.lineTo(x+10,y+5);g.fill();tx(l,x+13,y+1,{z:18})};
+const A=(x,y)=>{g.fillStyle=K;g.beginPath();g.moveTo(x,y-14);g.lineTo(x+14,y-14);g.lineTo(x+22,y);g.lineTo(x+14,y+14);g.lineTo(x,y+14);g.fill();tx('A',x+9,y+1,{z:20,c:'#fff',a:'center',b:1})};
+const fmt=(x,y,t)=>{const m=t.match(/^(\S+(?: \(1440\))?) (\S+)$/),n=['XAVC','AVCHD'][ff()],q=m?m[2].replace('Mbps',''):'';tx(n+' '+(m?m[1]:t),x,y,{z:30});g.font=`500 30px ${F}`;const w=g.measureText(n+' '+(m?m[1]:t)).width+10;if(q){tx(q,x+w+18,y+1,{z:20,a:'center'});R(x+w,y-13,36,2.5,K);R(x+w,y+12,36,2.5,K)}};
+const hand=(x,y,t)=>{g.strokeStyle=K;g.lineWidth=2.5;for(const d of[0,8]){g.beginPath();g.arc(x+16,y,16-d,2.3,4);g.stroke();g.beginPath();g.arc(x+46,y,16-d,-.9,.8);g.stroke()}R(x+20,y-4,20,14,K);for(let i=0;i<4;i++)R(x+21+i*5,y-13,3.6,12,K);tx(t,x+54,y+10,{z:16})};
+const mfi=(x,y)=>{g.strokeStyle=K;g.lineWidth=2.5;g.beginPath();g.roundRect(x,y-14,30,28,8);g.stroke();tx('F',x+8,y+2,{z:22,b:1});R(x+22,y-7,14,3,K);R(x+22,y-1,14,3,K);R(x+22,y+5,14,3,K)};
+const VF=[
+['bat',30,34,140,38,'Battery left',13],['stat',466,30,170,44,'Card and recording state',13],['tc',676,30,250,42,'Timecode',13],['left',760,86,150,40,'Recording time left on the card',13],['fmt',36,146,260,42,'File format, picture size, frame rate and bit rate',37],
+['iris',152,467,122,42,'Iris',39],['gain',286,467,130,42,'Gain',40],['sh',424,467,150,42,'Shutter speed',40]];
+const kOf={iris:'iris',gain:'gain',sh:'shutter'};
+function view(){R(0,0,W,H,'#eceeee');if(!s.osd)return;const cd=on('CAMERA DATA DISPLAY');
+ for(const[n,x,y,w,h]of VF){const m=y+h/2,k=kOf[n],a=k&&auto(k);if(k&&!cd&&a)continue;
+  hitR(x,y,w,h,()=>{s.sel=s.sel==n?'':n;render()});if(s.sel==n)R(x,y,w,h,'#a9dcdb');const hi=k&&s.k==k;if(hi)R(x,y,w-4,h,'#2b2f31');const c=hi?'#fff':K,X=x+4;
+  if(n=='bat'){bat(X+2,m);tx('100%',X+60,m)}else if(n=='stat'){card(X+4,m,s.slot);tx(rec?'REC':'STBY',X+58,m,{c:rec?'#d3121c':K})}else if(n=='tc')tx('00:04:50.04',x+w-4,m,{a:'right',z:36});else if(n=='left'){tx('60min',X,m,{z:28});small(x+112,m,s.slot)}
+  else if(n=='fmt')fmt(X,m,get(...(sq?['S&Q MOTION','REC FORMAT']:['REC SET','REC FORMAT'])));
+  else{let q=X;if(a){A(q,m);q+=28}tx(n=='iris'?'F2.8':n=='gain'?'0dB':'100',n=='sh'?q+16:q,m,{c,w:x+w-q-2})}}}
+const TM=['1:18AM','1:21AM','1:25AM','1:25AM','1:36AM','1:42AM','1:42AM','2:09AM','2:11AM','2:12AM','2:12AM','2:15AM'];
+/* p. 67 */
+function thumbs(){R(0,0,W,H,'#eceeee');bat(56,60);tx('100%',116,60);R(0,122,W,2,K);R(0,488-46,W,2,K);
+ for(const[i,l]of[[0,'A'],[1,'B']]){const x=282+i*166;B(x,34,148,66);card(x+48,64,l);if(s.slot==l)R(x+4,92,140,5,K);hitR(x,34,148,66,()=>{s.slot=l;render()})}
+ B(760,34,170,66);tx('AVCHD ▼',845,68,{a:'center',z:26,w:160});
+ B(52,136,84,58);tx('▲',94,166,{a:'center'});B(52,372,84,58);tx('▼',94,402,{a:'center'});hitR(52,136,84,58,()=>{s.th=Math.max(0,s.th-4);render()});hitR(52,372,84,58,()=>{s.th=Math.min(11,s.th+4);render()});B(166,136,18,294);
+ TM.forEach((t,i)=>{const x=202+i%4*184,y=136+(i>>2)*102;B(x,y,166,90,i==s.th?OR:K,i==s.th?6:2);tx('1–1',x+100,y+24,{a:'center',z:28});tx(t,x+158,y+66,{a:'right',z:28});if(!i)tx('I▶I',x+12,y+24,{z:22,c:'#8a8f90'});hitR(x,y,166,90,()=>{if(s.th==i){s.scr='play';s.pp=1}else s.th=i;render()})});
+ tx('2014–1–1',58,470);tx('1:18:57 AM',330,470);tx('DUR',664,470);tx('00:00:48',760,470);tx('1920x1080  60i',58,514);tx('FX',295,515,{z:22,a:'center'});R(278,502,34,2.5,K);R(278,526,34,2.5,K);tx('TCR',664,514);tx('00:04:26.00',760,514);
+ hitR(760,34,170,66,()=>{s.pm=s.pm?0:1;render()});if(s.pm){hit.length=0;hitR(0,0,W,H,()=>{s.pm=0;render()});R(640,104,290,226,'#eceeee');B(640,104,290,226);['XAVC HD','AVCHD','PHOTO'].forEach((t,i)=>{const y=114+i*71;R(652,y,266,62,'#cfd3d3');B(652,y,266,62);tx(t,785,y+32,{a:'center'});hitR(652,y,266,62,()=>{s.pm=0;say(['XAVC HD recordings. The manual pictures only the AVCHD list, so that one stays here.','AVCHD recordings.','Still images from another device. This camcorder cannot take them, but it can show them. The manual pictures only the AVCHD list, so that one stays here.'][i]);render()})})}}
+function play(){R(0,0,W,H,'#eceeee');if(s.osd){B(48,32,118,56);tx('✕',107,61,{a:'center',b:1});hitR(48,32,118,56,()=>{s.scr='thumb';render()});bat(190,42);tx('100%',246,42);tx(s.pp?'▶':'▶❙❙',480,42,{a:'center',z:30});tx('00:00:00.00',902,42,{a:'right',z:34});tx('1/15',838,80,{a:'right',z:28});small(852,80,s.slot);
+  tx('AVCHD 1080/60i',64,156,{z:30});tx('FX',297,157,{z:20,a:'center'});R(279,143,36,2.5,K);R(279,168,36,2.5,K);
+  if(get('DATA CODE')=='CAMERA DATA'){tx('6500K',62,324);tx('100',62,370);tx('F2.8',62,410);hand(212,324,'');R(212,354,80,32,K);tx('AUTO',252,371,{c:'#fff',a:'center',z:26});tx('6dB',212,410)}
+  [['■','Stop'],['I◀◀','Back to the start or the recording before'],[s.pp?'◀◀':'◀I',s.pp?'Fast reverse':'Slow reverse'],[s.pp?'❙❙':'▶','Play or pause'],[s.pp?'▶▶':'I▶',s.pp?'Fast forward':'Slow forward'],['▶▶I','Next recording']].forEach(([t,w],i)=>{const x=48+i*149;R(x,458,120,54,'#cfd3d3');B(x,458,120,54,i==3?OR:K,i==3?5:2);tx(t,x+60,486,{a:'center',z:26});hitR(x,458,120,54,()=>{if(i==3)s.pp=s.pp?0:1;else if(!i)s.scr='thumb';else say(w+'.');render()})})}}
+/* status check, p. 72: 1 AUDIO, 5 REC BUTTON SET, 6 MEDIA INFO, 7 BATTERY INFO are pictured, 2 to 4 are not */
+const SP=['AUDIO','OUTPUT','ASSIGN','CAMERA','REC BUTTON SET','MEDIA INFO','BATTERY INFO'];
+function status(){R(0,0,W,H,'#eceeee');const n=s.sp,min=n==4;bat(34,40);tx(min?'60min':'100%',88,40,{z:28});card(452,40,s.slot);tx('STBY',502,40);tx('00:00:00.00',902,40,{a:'right',z:34});
+ B(32,68,894,400);R(32,112,894,2,K);tx(SP[n],50,91,{z:28});tx(n+1+'/7',904,91,{a:'right',z:28});tx('[MENU]: END',50,502,{z:28});
+ if(n!=4){B(44,122,14,336);R(44,122+n*48,14,48,K)}
+ if(!n){B(172,116,624,132);['−∞','−40','−30','−20','−10','0'].forEach((t,i)=>{const x=[292,350,430,532,632,746][i];tx(t,x,136,{a:'center',z:24});R(x-2,148,5,5,K)});
+  for(const[l,y,q]of[['CH1',181,8],['CH2',224,9]]){tx(l,184,y,{z:26});for(let i=0;i<24;i++){const x=294+i*20;i<q||i==14?R(x,y-14,9,28,K):R(x,y-5,9,10,i>22?'#9aa0a1':K)}}
+  tx('♪LPCM',882,266,{a:'right',z:24});[['SELECTED MIC:','INT MIC'],['AUDIO REC LEVEL:',get('AUDIO REC LEVEL','REC LEVEL MODE')],['INT MIC WIND:',get('INT MIC WIND')],['AUDIO OUTPUT TIMING:',get('AUDIO OUTPUT TIMING')]].forEach(([a,b],i)=>{tx(a,84,310+i*42,{z:28});tx(b,484,310+i*42,{z:28})})}
+ else if(n==4){tx('︽',62,142,{a:'center',z:26});tx('︾',62,440,{a:'center',z:26});[['1','REC BUTTON','A'],['2','HANDLE REC BUTTON','B']].forEach(([a,b,c],i)=>{const y=144+i*92;g.fillStyle=K;g.beginPath();g.arc(112,y,14,0,7);g.fill();tx(a,112,y+1,{a:'center',z:20,c:'#fff',b:1});tx(b,146,y,{z:28});tx('MEMORY CARD '+c,146,y+42,{z:28})})}
+ else if(n==5){for(const[l,y,u,f,q]of[['A',206,'23126','7810',.75],['B',376,'-----','-----',0]]){card(108,y,l,1.2);tx('Used space:'+u+'MB',208,y-30,{z:26});tx('Free space:'+f+'MB',866,y-30,{z:26,a:'right'});tx('0%',222,y+14,{z:26});tx('100%',866,y+14,{z:26,a:'right'});for(let i=0;i<10;i++){const x=270+i*51;R(x,y+8,47,11,'#a5aaab');const e=Math.min(47,Math.max(0,q*510-i*51));if(e)R(x,y+8,e,11,K)}}R(88,290,788,3,K)}
+ else if(n==6){tx('InfoLITHIUM',880,144,{a:'right',z:28,b:1});tx('REMAINING BATTERY:',88,226,{z:28});tx('100%',494,226,{z:28});tx('0%',90,316,{z:26});tx('50%',478,316,{a:'center',z:26});tx('100%',864,316,{a:'right',z:26});for(let i=0;i<10;i++)R(84+i*79,342,72,22,i<2?'#6c7172':i<5?'#c9cdcd':i<9?'#8f9596':K)}}
+/* ---------- the menu as a plain list ---------- */
+const names=()=>s.from=='pp'?['PICTURE PROFILE']:s.from=='edit'?['EDIT',...REC]:REC,mn=()=>names()[s.m],pages=()=>MENU[mn()],pg=()=>pages()[s.pi],one=p=>p.i.length==1&&p.i[0].n==p.t,cur=()=>pg()?.i[s.si],opts=i=>i.run?i.o2:ch(i);
+const rows=()=>s.lv==0?names().map(m=>[m]):s.lv==1?pages().map(p=>one(p)?[p.t,val(p.i[0])]:[p.t]):s.lv==2?pg().i.map(i=>[i.n,val(i)]):'a'in cur()?[[val(cur())]]:opts(cur()).map(o=>[o]);
+const key=()=>['m','pi','si','ev'][s.lv];
+function form(){const e=$('list'),r=rows(),p=s[key()],top=e.scrollTop,k0=[s.lv,s.from,s.m,s.pi,s.si].slice(0,s.lv+2).join();$('ft').textContent=['MENU',...(s.lv>0?[mn()]:[]),...(s.lv>1?[pg().t]:[]),...(s.lv>2&&!one(pg())?[cur().n]:[])].join('  ›  ');
+ e.textContent='';r.forEach(([a,b],k)=>{const q=document.createElement('button');q.type='button';for(const t of b?[a,b]:[a]){const c=document.createElement('span');c.textContent=t;q.append(c)}if(k==p||s.lv==3&&'a'in cur())q.className='on';if(s.lv==3&&!('a'in cur())&&!cur().run&&k==cur().v)q.classList.add('was');q.onclick=()=>{if(!(s.lv==3&&'a'in cur()))s[key()]=k;push()};e.append(q)});
+ if(s.lv==3&&'a'in cur()){const o=document.createElement('p');o.textContent='Range '+numText(cur(),cur().a)+' to '+numText(cur(),cur().b)+'. Use ▲ and ▼, then EXEC.';e.append(o)}
+ e.scrollTop=form.k==k0?top:0;form.k=k0;const c=e.querySelector('.on');if(c){const a=c.offsetTop-e.offsetTop;if(a<e.scrollTop)e.scrollTop=a;else if(a+c.offsetHeight>e.scrollTop+e.clientHeight)e.scrollTop=a+c.offsetHeight-e.clientHeight}}
+const MW={'CAMERA SET':'Exposure, colour, focus, zoom and motion.','REC/OUT SET':'Recording formats and video outputs.','AUDIO SET':'Sound.','DISPLAY SET':'What you see on the screens.','TC/UB SET':'Timecode and user bits.','NETWORK SET':'Phone and Wi-Fi.',OTHERS:'Clock, buttons, cards and device settings.',EDIT:'Work with recorded clips.','PICTURE PROFILE':'The look of the picture. Open it with the ASSIGN3/PICTURE PROFILE button.'};
+function tip(){let h,t,p;
+ if(s.scr=='view'){const v=VF.find(v=>v[0]==s.sel);h=v?v[5]:!s.osd?'No screen text':rec?'Recording':'Recording standby';t=v?`Manual page ${v[6]}.`:s.osd?'Tap any indicator to read what it is. Set AUTO/MANUAL to MANUAL to try the exposure buttons.':'Press DISPLAY to bring it back.';p='Layout: manual pages 39 and 40. Battery, time, iris, gain and shutter are Sony’s example values. White balance and steady shot also show on the camcorder, but the manual does not draw where.'}
+ else if(s.scr=='status'){h='Status check: '+SP[s.sp];const un=s.sp>0&&s.sp<4;t=['Sound meters and sound settings.','The settings of the video outputs.','The jobs of the ASSIGN buttons.','The settings of the camera.','Which record button works on which card. The camcorder also shows a small drawing here.','Used and free space on the cards.','Charge left in the battery.'][s.sp]+' Use ▲▼◀▶ for the other pages. Press MENU to stop.';p=un?'Not pictured in the manual.':'Layout: manual page 72. The values are Sony’s example, except the settings that you change here.'}
+ else if(s.scr=='thumb'){h='Thumbnail screen';t='Your recordings on this card. Tap one to choose it and tap it again to play it. Press MENU here for the EDIT menu.';p='Layout: manual page 67. The recordings and values are Sony’s example. The pictures are left out.'}
+ else if(s.scr=='play'){h=s.pp?'Playback':'Playback, paused';t='The buttons at the bottom work by touch. DISPLAY hides the text. THUMBNAIL goes back to recording.';p='Layout: manual pages 68 and 71. The values are Sony’s example.'}
+ else{p='The manual does not draw the menu, so this is a plain list, not a picture of the screen. Names, choices and factory values: pages 53 to 102.';if(!s.lv){h=mn();t=MW[h]}else if(s.lv==1){h=pg().t;t=pg().w}else{const i=cur();h=i.n;t=i.w+(i.o||'a'in i?' Choices: '+optText(i)+'.':'')+(i.v===-1||'a'in i&&i.d==null?' The manual gives no factory value.':'')}}
+ $('src').textContent=p;const e=$('tip');e.textContent='';const b=document.createElement('b');b.textContent=s.msg?'The camcorder':h;e.append(b,s.msg||t)}
+const say=m=>{s.msg=m;s.new=1};
+function form2(){$('ft').textContent=SP[s.sp]+'  '+(s.sp+1)+'/7';const e=$('list');e.textContent='';const o=document.createElement('p');o.textContent='Not pictured in the manual.';e.append(o);if(s.sp==2)for(const i of page('ASSIGN BUTTON').i){const q=document.createElement('p');q.textContent=i.n+': '+val(i);e.append(q)}}
+function show(){const u=s.scr=='status'&&s.sp>0&&s.sp<4,f=s.scr=='menu'||u;cv.hidden=f;$('form').hidden=!f;hit.length=0;u?form2():f?form():({view,thumb:thumbs,play,status})[s.scr]();tip();$('rec').setAttribute('aria-pressed',!!rec);
+ for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',+b.dataset.m==man);for(const b of document.querySelectorAll('[data-nd]'))b.setAttribute('aria-pressed',+b.dataset.nd==nd);document.querySelector('[data-a=menu]').setAttribute('aria-pressed',s.scr=='menu');document.querySelector('[data-a=thumb]').setAttribute('aria-pressed',s.scr=='thumb');
+ if(parent!=self)parent.postMessage({sim:{h:$('wrap').offsetHeight,state:{rec:!!rec}}},'*')}
+function render(){if(!s.new)s.msg='';s.new=0;show()}
+/* ---------- operation ---------- */
+const c3=(v,a,b)=>Math.max(a,Math.min(b,v));
+const setOn=i=>{if(['FILE FORMAT','60i/50i SEL'].includes(i.n))follow();if(i.n=='60i/50i SEL')say('The camcorder restarts by itself after this change.');if(i.n=='WIDE REC'||i.n=='WIDE CONVERT')say('This works only for DV mode.')};
+const dial=n=>{const k=s.k;if(!man)say('With AUTO/MANUAL at AUTO the camcorder sets iris, gain, shutter and white balance. Choose MANUAL first.');else if(!k)say('First press IRIS, GAIN, SHUTTER SPEED or WHT BAL. The value you can change is then highlighted.');else if(k=='shutter')say('The shutter speed changes, from '+shr()+' second. The manual does not list the steps, so the value stays the same here.');else if(k=='wb'){wbk=(wbk+n+3)%3;say(wbk?'White balance from memory '+WBN[wbk]+'.':'White balance preset: '+get('WB PRESET')+'.')}else say(k=='iris'?'The iris opens or closes. The manual does not list the steps, so the value stays the same here.':'The gain changes. The manual does not list the steps, so the value stays the same here.')};
+const expo=k=>{s.scr='view';if(!man)say('Set AUTO/MANUAL to MANUAL first.');else if(s.k==k&&!au[k]){au[k]=1;s.k='';say('Back to automatic.')}else{au[k]=0;s.k=k;say({iris:'The iris is manual now.',gain:'The gain is manual now.',shutter:'The shutter speed is manual now.',wb:'The white balance is manual now: '+(wbk?'memory '+WBN[wbk]:'PRESET')+'.'}[k]+' Turn the MANUAL dial.')}};
+function turn(n,h){if(s.scr=='menu'){if(h)return n<0?esc():push();if(s.lv==3&&'a'in cur()){const i=cur();i.v=c3((i.v??c3(0,i.a,i.b))-n*i.s,i.a,i.b)}else{const k=key();s[k]=c3(s[k]+n,0,rows().length-1)}}
+ else if(s.scr=='thumb')s.th=c3(s.th+(h?n:4*n),0,11);else if(s.scr=='status')s.sp=(s.sp+n+7)%7;
+ render()}
+function push(){if(s.scr=='status')return turn(1);if(s.scr=='view')say('These buttons choose a face when FACE DETECTION finds more than one, and they work the menus.');
+ else if(s.scr=='thumb'){s.scr='play';s.pp=1}else if(s.scr=='play')s.pp=s.pp?0:1;
+ else if(s.lv==0){s.lv=1;s.pi=0}
+ else if(s.lv==1&&!one(pg())){s.lv=2;s.si=0}
+ else if(s.lv<3){if(s.lv==1)s.si=0;const i=cur();if(i.show!=null){say(i.w+(i.show||/manual/.test(i.w)?'':' You enter or read this on the camcorder.'));return render()}if(i.pp&&0)0;const O='a'in i?[1]:opts(i);s.old=i.v;s.ev=i.run?0:Math.max(0,i.v??0);s.back=s.lv;s.lv=3}
+ else{const i=cur();if(i.run&&i.n=='STATUS CHECK'){s.scr='status';s.sp=0;return render()}if(i.run&&i.n=='EXECUTE'){sq=1;say('Slow and quick motion is on. Press START/STOP to record without sound. Press MENU to leave.');s.scr='view';return render()}else if(i.run)say(/^(NO|CANCEL)$/.test(i.o2[s.ev])?'Nothing changes.':i.w);else if('a'in i){i.v??=c3(0,i.a,i.b)}else{i.v=s.ev;setOn(i)}s.lv=s.back}render()}
+function esc(){if(s.scr=='menu'){if(s.lv==3){if('a'in cur())cur().v=s.old;s.lv=s.back}else if(s.lv>1||s.lv&&s.from!='pp')s.lv--;else s.scr=s.from=='edit'?'thumb':'view'}else if(s.scr=='play')s.scr='thumb';else if(s.scr=='thumb'&&s.pm)s.pm=0;else{s.scr='view'}render()}
+const home=()=>{s.scr='view'};
+const ACT={menu(){s.pm=0;if(s.scr=='status')s.scr='view';else if(s.scr=='menu')s.scr=s.from=='edit'?'thumb':'view';else if(s.scr=='view'&&sq&&!rec){sq=0;say('Slow and quick motion is off.')}else{s.from=s.scr=='view'?'view':'edit';s.scr='menu';s.lv=0;s.m=0}},
+ rec(){home();rec=rec?0:1;say(rec?'Recording. The recording lamp is lit.':'Recording has stopped.')},thumb(){s.scr=s.scr=='view'||s.scr=='menu'?'thumb':'view'},display(){if(s.scr=='menu')home();s.osd=s.osd?0:1;if(s.scr=='view')say('On the camcorder the steps are detailed, simple and nothing. The manual does not say what the simple step shows, so it is left out here.')},
+ iris(){expo('iris')},gain(){expo('gain')},shutter(){expo('shutter')},wb(){expo('wb')},dl(){home();dial(-1)},dr(){home();dial(1)},af(){home();mf=mf?0:1;say(mf?'Focus is manual. Set ZOOM/FOCUS to FOCUS and turn the lens ring.':'Focus is automatic.')},
+ dext(){home();const i=it('D.EXTENDER');i.v=i.v?0:1;say(i.v?'The digital extender is on: 2 times magnification.':'The digital extender is off.')},last(){home();say('The camcorder plays the last recording from start to end and goes back to standby.')},status(){if(s.scr=='status')s.scr='view';else{home();s.scr='status';s.sp=0}},
+ pp(){s.scr='menu';s.from='pp';s.lv=1;s.m=0;s.pi=0;say('The camcorder first lets you choose PP1 to PP6. PP4 is in use from the factory. Then choose SETTING for these items.')},slot(){home();if(rec)say('You cannot change the card while you record.');else{s.slot=s.slot=='A'?'B':'A';say('Card '+s.slot+' is now in use.')}}};
+const run=a=>{ACT[a]?.();render()};
+$('up').onclick=()=>turn(-1);$('dn').onclick=()=>turn(1);$('lf').onclick=()=>turn(-1,1);$('rt').onclick=()=>turn(1,1);$('push').onclick=push;
+$('wrap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.a)run(d.a);else if(d.m){home();man=+d.m;if(!man)s.k='';say(man?'You can now set iris, gain, shutter and white balance yourself.':'The camcorder sets iris, gain, shutter and white balance.');render()}else if(d.nd){nd=+d.nd;say(nd?`ND filter ${nd}: about 1/${[0,4,16,64][nd]} of the light.`:'No ND filter.');render()}});
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;for(const[a,b,w,h,f]of hit)if(x>=a&&x<=a+w&&y>=b&&y<=b+h)return f()};
+document.onkeydown=e=>{if(e.target.tagName=='BUTTON'&&(e.key=='Enter'||e.key==' '))return;const k={ArrowUp:()=>turn(-1),ArrowDown:()=>turn(1),ArrowRight:()=>turn(1,1),ArrowLeft:()=>turn(-1,1),Enter:push,Escape:esc}[e.key];if(k){e.preventDefault();k()}};
+/* go: "Page name|item number" or "act:name" */
+function go(t){if(t.startsWith('act:'))return run(t.slice(4));const[n,i]=t.split('|'),m=Object.keys(MENU).find(m=>MENU[m].some(p=>p.t==n));if(!m)return;s.scr='menu';s.from=m=='EDIT'?'edit':m[0]=='P'?'pp':'view';s.m=names().indexOf(m);s.pi=MENU[m].findIndex(p=>p.t==n);s.si=+i||0;s.lv=one(pg())?1:2;render()}
+addEventListener('message',e=>{if(e.source!=parent)return;const m=e.data?.guide;if(!m)return;if(m.act)run(m.act);if(m.go)go(m.go)});
+document.fonts?.ready.then(show);addEventListener('resize',show);render();
+window.__sim={s,turn,push,esc,run,go,get,rows,cur,ALL};
+}
+</script></body></html>

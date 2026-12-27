@@ -1,0 +1,33 @@
+/* AV-HS400A: page set-up. Parts, menus and 3D model are in the other files. */
+{
+const pdf='https://archive.org/download/manualsonline-id-b3d06624-d39e-4968-9f9b-c70df111bf59/b3d06624-d39e-4968-9f9b-c70df111bf59.pdf',M=HS400_MENUS,mi=id=>M.findIndex(m=>m.id==id);
+const opts=f=>f.r?`${f.r[0]} to ${f.r[1]}`:f.o?(f.o.length>14?f.o[0]+' to '+f.o.at(-1):f.o.map(x=>typeof x=='string'?x:x[0]).join(', ')):undefined,def=f=>f.d==null||/^([-—]+|\s*)$/.test(f.d)?undefined:String(f.d);
+const all=m=>m.subs.flatMap((s,j)=>s.f.map((f,i)=>f&&{n:`${s.n}: ${f.n}`,at:`FUNC, ${m.id}, ${s.n}, F${i+2}`,what:f.w,p:f.p||s.p||m.p,opts:opts(f),def:def(f),k:f.k,go:`m|${mi(m.id)}|${j}|${i}`}).filter(Boolean));
+const tab=(n,ids,what,p)=>({n,p,what,items:ids.flatMap(id=>all(M[mi(id)]).map(x=>ids.length>1?{...x,n:id+' '+x.n}:x))});
+const sub=(n,id,re,what,p)=>({n,p,what,items:all(M[mi(id)]).filter(x=>re.test(x.n))});
+const tabs=[{n:'Work on the panel',p:23,what:'What you do with the buttons, without a menu.',items:[
+ {n:'Cut to another picture',at:'PST/B row, CUT',what:'Choose the next picture in the lower row and press CUT.',p:[23,24],go:'act|PST5,CUT',k:'take switch'},
+ {n:'Automatic transition',at:'AUTO',what:'Runs the chosen mix or wipe in the time that you set. Press it again to pause.',p:[14,24],go:'act|BKGD,MIX,AUTO',k:'dissolve'},
+ {n:'Transition by hand',at:'Fader',what:'Move the lever from one end to the other.',p:24,go:'act|f50'},
+ {n:'Next transition: picture, key or both',at:'BKGD and KEY',what:'Press the two buttons together to change both at once.',p:[13,24,32],go:'act|both'},
+ {n:'Choose a wipe pattern',at:'BKGD PATT or KEY PATT, keys 1 to 12',what:'Four pages of patterns: WIPE, SQ, SL and 3D.',p:25,go:'act|PBKGD',k:'slide squeeze'},
+ {n:'Open a menu',at:'FUNC, keys 1 to 12',what:'With FUNC lit, each key opens the menu that is printed below it.',p:[11,15],go:'act|FUNC,n4'},
+ {n:'Choose an AUX picture',at:'AUX, AUX row',what:'Press AUX and a button in the AUX row, or CLN, PVW or PGM.',p:[10,52],go:'act|DAUX,AUX4',k:'monitor feed'},
+ {n:'Fade to black',at:'FTB ON',what:'Fades the whole programme out and in.',p:[14,49],go:'act|LFTB'}]},
+ tab('Transitions and wipes',['TIME','WIPE','COLOR'],'Times, wipe borders and starting places, and the plain colour CBGD.',24),tab('Keys',['KEY','CHR KEY'],'A title or a green screen in the programme, with its edge, mask and flying key.',29),tab('DSK',['DSK'],'A title or logo over the finished picture.',44),tab('Picture in picture',['PinP'],'An inserted picture with its border and trimming.',40),
+ sub('Inputs and outputs','IN/OUT',/^(Input|Output|Ref|OutPhs|OSD|Anci|UpConvt|CmpsitIn|DownConv|DVI)/,'Signals, sync, phase, and the settings of the option boards. The practice panel shows a board’s sub menu when that board is in.',62),sub('Multi view','IN/OUT',/^Multi/,'Four, eight or ten pictures on one monitor.',76),
+ tab('Memory and freeze',['MEMORY','FREEZE'],'Ten panel memories, two still stores, the memory card, and freezing an input.',53),tab('Buttons',['XPT'],'Which signal is under which button.',85),tab('System',['SYSTEM'],'Format, user buttons, cameras, remote contacts, network, clock and factory reset.',84)];
+Guide({title:'Panasonic AV-HS400A',maker:'Panasonic',intro:'Compact live switcher with four SDI inputs, and up to eight with option boards. Every button, dial, lamp, connector and menu setting is explained from the official manual, with a working copy of the panel and its LCD.',example:'green screen',
+ manual:{url:pdf,name:'AV-HS400AE Operating Instructions, archive.org copy',size:'123 pages',page:p=>pdf+'#page='+p,label:p=>'page '+p},
+ sources:[{n:'Panasonic Switcher and AV Mixer Catalog, archive.org copy (colours of the 3D model, page 11)',url:'https://archive.org/download/manualsonline-id-4b852c10-c250-4a47-8e85-e4678eab5bc2/4b852c10-c250-4a47-8e85-e4678eab5bc2.pdf'}],
+ floor:-2,
+ views:{hero:{n:'Overview',az:-14,el:40,d:22,t:[0,-.2,0]},top:{n:'Panel',az:0,el:75,d:18,t:[0,0,.2]},lcd:{n:'LCD and dials',az:0,el:55,d:9.5,t:[-2.6,1.2,-.4]},bus:{n:'Rows',az:0,el:70,d:10,t:[-2.8,0,2.2]},trans:{n:'Transitions',az:0,el:70,d:8.5,t:[3.5,0,2.2]},mem:{n:'Patterns and menus',az:0,el:68,d:9,t:[3.2,.9,-.2]},left:{n:'Left side',az:-90,el:6,d:17,t:[0,-.2,0]},right:{n:'Right side',az:90,el:6,d:17,t:[0,-.2,0]},rear:{n:'Rear',az:180,el:4,d:17,t:[0,-.2,-5]}},
+ extras:[['bm1','SDI in, slot 1','I1'],['bm2','Analogue in, slot 1','I1'],['bm3','DVI-I in, slot 2','I2'],['bm6','Composite in, slot 2','I2'],['bm4','Analogue out, slot 1','O1'],['bm7','SDI out, slot 1','O1'],['bm5','DVI + analogue out, slot 2','O2']].map(([id,n,slot])=>({id,n,slot})),
+ groups:[{id:'xpt',n:'Picture buttons',zoom:9},{id:'trans',n:'Transitions',zoom:7},{id:'lcd',n:'LCD and dials',zoom:8},{id:'mem',n:'Patterns and menu keys',zoom:7},{id:'pos',n:'Positioner',zoom:7},{id:'lamp',n:'Lamps and memory card',zoom:6},{id:'in',n:'Inputs',zoom:7},{id:'out',n:'Outputs',zoom:7},{id:'ctl',n:'Control and sync',zoom:7},{id:'power',n:'Power and cooling',zoom:7},{id:'board',n:'Option boards',zoom:9}],
+ controls:HS400_CONTROLS,tasks:HS400_JOBS,
+ menus:{title:'Practice panel and menus',intro:'This is a working copy of the panel with its LCD and all 12 menus. The menus start with the factory settings, and the pictures on the rows are examples.',frame:'menu.html',tabs},
+ modelNote:'The model is measured from the drawings in the manual (page 116) at real proportions: 420 mm wide, 408 mm deep and 132 mm high. Each option board fits in either slot of its kind; here each one has a fixed place. The maker’s logo is left out on purpose. The lamps follow the practice panel.',
+ unsure:['The underside. The manual does not draw it.','The faces of the option boards come from the pictures of the rear panel in this manual (page 18) and from the manual of the AV-HS410, which uses the same boards.'],
+ gaps:['The panel says AV-HS400A. This manual is of the AV-HS400AE, the version for 220 to 240 V. The mains voltage of other versions is not in it.','The manual does not say how far one click of a dial changes a value. The practice panel uses one step.','For the brightness (Lum) of the chroma key colour the menu table gives 7.0 as the factory value, and the table of the preset memory gives 100.0.','For the network address the text gives 192.168.0.10, and the table and the picture give 192.168.0.1.','Version numbers, the MAC address and the time stay empty, because the manual gives no real values.','The maker’s catalogue also lists a DVI-D input board, AV-HS04M8. This manual does not explain it, so it is not in the model.'],
+ build:HS400_BUILD});
+}

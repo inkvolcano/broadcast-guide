@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canon DP-V2411 working menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#1a1c1d;color:#eef1f1;font:16px/1.45 Barlow,system-ui,sans-serif}
+#wrap{padding:14px;display:grid;gap:12px}
+canvas{width:100%;display:block;background:#030303;border-radius:3px;cursor:pointer;touch-action:manipulation}
+#tip{min-height:118px;background:#2b2f31;border-radius:4px;padding:10px 12px}#tip b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600;font-size:19px;display:block;line-height:1.25}#tip a{color:#8fd4d6}#tip p{margin:2px 0}#tip mark{background:none;color:#ffe08a}
+#plain{background:#f4f6f6;color:#15191a;border-radius:4px;padding:12px}#plain h2{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}#plain p{margin:2px 0 8px;font-size:14px;color:#4a5557}
+#plain nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}#plain button{color:#15191a;background:#fff;border-color:#8b9698}#plain button:hover{background:#dfe6e6}#plain button.on{background:#15191a;color:#fff}#plain button:focus-visible{outline-color:#0b6b70}#plain nav button{min-height:34px;font-size:14px}
+#plain ul{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}#plain li{border-top:1px solid #cdd5d6}#plain li>button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;border:0;border-radius:0;font-weight:400;background:none;padding:6px 8px}#plain li>button b{font-weight:600}#plain li>button span{text-align:right}#plain li.on>button{background:#15191a;color:#fff}#plain li.dim>button{color:#6b7678}#plain li.dim.on>button{color:#c4cccd}#plain .o{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px 10px;align-items:center}
+#quick{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}.g>div{display:flex;gap:4px;flex-wrap:wrap}
+button{font:600 15px Barlow,system-ui,sans-serif;color:#eef1f1;background:#0b0c0d;border:1px solid #6b7274;border-radius:4px;min-height:40px;min-width:42px;padding:4px 9px;cursor:pointer}button:hover{background:#25292b}button:focus-visible,canvas:focus-visible{outline:3px solid #8fd4d6;outline-offset:2px}button.on{background:#eef1f1;color:#111}
+#jog{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,40px);gap:4px}#jog button{padding:0}#jog .p{border-radius:50%}
+#pw i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#ffae3b}#pw.lit i{background:#4cd964}
+small{color:#bcc3c4;font-size:14px}
+</style></head><body><div id="wrap">
+<canvas id="c" width="1536" height="810" tabindex="0" role="img" aria-label="Screen of the display. Use the keys below to work the menu."></canvas>
+<div id="plain" hidden></div>
+<div id="tip" aria-live="polite"></div>
+<div class="row">
+<div class="g"><div id="ch"></div></div><div class="g"><div><button data-a="cdl" id="cdl">CDL</button></div></div><div class="g"><div id="f"></div></div></div>
+<div class="row" style="align-items:center"><button data-a="menu">MENU</button>
+<div id="jog" role="group" aria-label="Jog dial"><button data-a="ccw" aria-label="Turn left">↺</button><button data-a="up" aria-label="Up">▲</button><button data-a="cw" aria-label="Turn right">↻</button><button data-a="left" aria-label="Left">◀</button><button class="p" data-a="press">Press</button><button data-a="right" aria-label="Right">▶</button><span></span><button data-a="down" aria-label="Down">▼</button><span></span></div>
+<button data-a="reset">RESET</button><button data-a="power" id="pw"><i></i>Power</button></div>
+<small>The Adjustment menu is drawn from Canon's pictures on pages 20 to 22 of the manual. Canon does not picture the other menus, so those appear as plain text lists with the names and values from pages 42 to 105. The colour chart and the place of the menu on the screen are our own choice.</small>
+</div>
+<script src="menus.js"></script><script src="osd.js"></script>
+<script>
+const $=s=>document.querySelector(s),D=DPV,O=OSD,c=$('#c'),x=c.getContext('2d'),esc=s=>String(s??'').replace(/[&<>"']/g,z=>'&#'+z.charCodeAt()+';'),MAN='https://gdlp01.c-wss.com/gds/5/0300029115/03/dpv2411-im3-en.pdf';
+let S=O.init(),hits=[],pop=null;const pg=p=>p.map(n=>`<a href="${MAN}#page=${n}" target="_blank" rel="noopener">p. ${n}</a>`).join(', ');
+const FP={'TC/ALM':['Function Settings>Time Code>Enable','Function Settings>Audio Level Meter>Enable'],'WFM/VEC':['Function Settings>Wave Form Monitor>Enable','Function Settings>Vector Scope>Enable'],'Histogram/Frame Luminance':['Function Settings>Histogram>Enable','Function Settings>Frame Luminance Monitor>Enable'],'Pixel Value Check':['Function Settings>Pixel Value Check>Enable'],'CDL SOP/SAT':['Slope','Offset','Power','Saturation'].map(n=>'Adjustment>CDL/User LUT>'+n),'CDL/User LUT':['Adjustment>CDL/User LUT>CDL/User LUT']};
+/* the setting behind a function name; names on p. 103 and 104 */
+function paths(n){if(FP[n])return FP[n];const a=Object.keys(D.by).filter(p=>p.split('>').pop()==n&&!/^(Channel Settings>Picture Mode|System|Signal)/.test(p)),q=a.map(p=>D.by[p]).find(q=>q.k!='text');if(!q)return[];if(q.k=='sub'){const e=q.c.find(z=>z.n=='Enable'||z.n==n);return e?[e.path]:[]}return[q.path]}
+const fn=i=>O.raw(S,'System Settings>Function/Channel Button>Display Function'+(S.cdl?' (CDL)':'')+'>F'+(i+1));
+$('#ch').innerHTML=[1,2,3].map(i=>`<button data-a="ch:${i}">CH${i}</button>`).join('');$('#f').innerHTML=Array.from({length:8},(_,i)=>`<button data-a="f:${i}">F${i+1}</button>`).join('');
+function info(){const b=(t,w,p,m)=>`<b>${esc(t)}</b><p>${esc(w)}</p>${m?`<p><mark>${esc(m)}</mark></p>`:''}<small>Manual ${pg(p)}</small>`;
+ if(!S.on)return b('Standby','The power lamp is amber. Press the power button to switch the display on.',[10,18],S.msg);
+ if(pop)return pop();
+ if(S.slide){const q=D.by[S.slide];return b(q.n,q.w+(q.d!=null&&q.path.split('>').length?' Turn the jog dial or use left and right, and press it when you are done.':''),q.p,S.msg)}
+ if(!S.menu)return b('Picture','Press MENU to open the menu. With the menu closed, pressing the jog dial shows the banner with the channel, the signal and the state of the display.',[20,35],S.msg);
+ if(S.col=='main'){const t=D.T[S.tab];return b(t.n,t.w,t.p,S.msg)}
+ const q=O.cur(S);if(!q)return '';let e='';if(S.col=='list')e='Choose with up and down and press the jog dial.';return b(q.n,q.w+(e?' '+e:''),q.p,S.msg)}
+function banner(){const n=i=>fn(i);return ()=>`<b>Banner and list of F buttons</b><p>On the display, pressing the jog dial shows a banner for about 6 seconds: channel CH${S.ch}, picture mode ${esc(O.pm(S))}. With Function Button Guide on, the list of F buttons opens as well: ${Array.from({length:8},(_,i)=>`F${i+1} ${esc(n(i))}`).join(', ')}.</p><p>The manual has no picture of either one, so they are not drawn.</p><small>Manual ${pg([31,35,99])}</small>`}
+function fpop(i){const n=fn(i),P=paths(n);return ()=>`<b>F${i+1}: ${esc(n)}</b><p>${P.length?P.map(p=>esc(D.by[p].w)).join(' '):'This function has no setting of its own in the menu.'} The manual does not picture what appears on the screen here, so choose below. On the display it goes away after about 10 seconds.</p>${P.map(p=>{const q=D.by[p],dim=O.grey(S,q)||(p.split('>').length>2&&O.grey(S,D.by[p.slice(0,p.lastIndexOf('>'))]||q));return `<div id="quick">${P.length>1?`<small style="align-self:center">${esc(p.split('>').slice(-2,-1)[0]=='CDL/User LUT'?q.n:p.split('>').slice(-2,-1)[0])}</small>`:''}${dim?'<small>Greyed out: it cannot be set in this picture mode or without a CDL.</small>':q.k=='num'?`<button data-n="${esc(p)}">Open the slider (${esc(O.fmt(q,O.get(S,p)))})</button>`:O.opts(S,q).slice(0,26).map(o=>`<button class="${o==O.get(S,p)?'on':''}" data-q="${esc(p)}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}).join('')}<small>Manual ${pg([31,...new Set(P.flatMap(p=>D.by[p].p))])}</small>`}
+/* pages without a picture in the manual: plain text, still clickable */
+function plain(){const P=$('#plain'),q0=S.slide?D.by[S.slide]:null;if(!S.on||O.drawn(S)){P.hidden=true;P.innerHTML='';return}P.hidden=false;
+ const num=q=>`<div class="o"><button data-k="left10" aria-label="Much lower">−10</button><button data-k="left" aria-label="Lower">−</button><b>${esc(O.fmt(q,O.raw(S,q.path)))}</b><button data-k="right" aria-label="Higher">+</button><button data-k="right10" aria-label="Much higher">+10</button><button data-k="press">Done</button></div>`;
+ const top=P.querySelector('ul')?.scrollTop||0,R=O.rows(S),c0=O.cur(S),head=[D.T[S.tab].n,...S.lvl.map(p=>D.by[p].n)];
+ P.innerHTML=`<h2>${esc(head.join(' › '))}</h2><p>Not pictured in the manual. This is a plain list, not the look of the screen.</p>`+
+ (S.back=='off'&&q0?`<div><b>${esc(q0.n)}</b>${num(q0)}</div>`:`<nav aria-label="Main menus">${D.T.map((t,i)=>`<button class="${i==S.tab?'on':''}" data-t="${i}">${esc(t.n)}</button>`).join('')}</nav><ul>${R.map((q,i)=>{const on=S.col!='main'&&i==S.sel,v=q.path=='Adjustment>CDL/User LUT'?O.get(S,q.path+'>CDL/User LUT'):q.k=='sub'?'›':q.k=='act'?'':O.fmt(q,O.get(S,q.path));
+ return `<li class="${on?'on':''} ${O.grey(S,q)?'dim':''}"><button data-r="${i}"><b>${esc(q.n)}</b><span>${esc(/^(Reset|Anchor|Reset All)/.test(q.n)?'':v)}</span></button>${on&&S.col=='list'?`<div class="o">${O.opts(S,q).map((o,j)=>`<button class="${j==S.li?'on':''}" data-o1="${j}">${esc(o)}</button>`).join('')}</div>`:''}${on&&q0?(q0!=c0&&q0.path!=q.path?`<div class="o">${esc(q0.n)}</div>`:'')+num(q0):''}</li>`}).join('')}</ul>`);
+ const u=P.querySelector('ul');if(u){u.scrollTop=top;const l=u.querySelector('.on');if(l){const y=l.offsetTop-u.offsetTop;if(y<u.scrollTop)u.scrollTop=y;else if(y+Math.min(l.offsetHeight,400)>u.scrollTop+u.clientHeight)u.scrollTop=y+Math.min(l.offsetHeight,400)-u.clientHeight}}}
+function ui(){hits=[];plain();O.draw(x,c.width,c.height,S,hits);$('#tip').innerHTML=info();$('#pw').className=S.on?'lit':'';$('#cdl').className=S.on&&S.cdl?'on':'';document.querySelectorAll('[data-a^="ch:"]').forEach((b,i)=>b.className=S.on&&S.ch==+chn(i)?'on':'');
+ parent.postMessage({sim:{state:{osd:S,cdl:S.cdl,on:S.on,fled:O.raw(S,'System Settings>Power Indicator/Button LED Settings>Display Button LED')=='On',x:{tab:S.tab}}}},'*');parent.postMessage({sim:{h:$('#wrap').offsetHeight}},'*')}
+const chn=i=>O.raw(S,'System Settings>Function/Channel Button>Display Channel>CH'+(i+1)).slice(2);
+function act(a){pop=null;
+ if(a.startsWith('setv:')){const [p,v]=a.slice(5).split('=');if(!S.on)O.act(S,'power');O.put(S,p,D.by[p].k=='num'?+v:v);return ui()}
+ if(a.startsWith('go:')){O.go(S,a.slice(3));return ui()}
+ if(a=='home'){S.menu=false;S.slide=null;S.col='main';return ui()}
+ if(!S.on&&a!='power'){S.msg='The display is in standby. Press the power button first.';return ui()}
+ if(a.startsWith('ch:')){S.msg='';O.put(S,'Channel Settings>Select Channel','CH'+chn(a.slice(3)-1));S.msg='Channel CH'+S.ch+': '+O.raw(S,'Channel Settings>Input Configuration')+', picture mode '+O.pm(S)+'.'}
+ else if(a=='cdl'){S.cdl=!S.cdl;S.msg=S.cdl?'CDL mode: the F buttons now do their CDL functions.':'The F buttons do their normal functions again.'}
+ else if(a.startsWith('f:')){if(S.slide)O.act(S,'press');S.menu=false;S.col='main';const i=+a.slice(2),P=paths(fn(i));S.msg='';if(P.length==1&&D.by[P[0]].k=='num'&&!O.grey(S,D.by[P[0]]))O.edit(S,D.by[P[0]],1);else pop=fpop(i)}
+ else if(O.act(S,a)=='closed')pop=banner();ui()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)return act(b.dataset.a);const d=b.dataset;if(d.k)return act(d.k);if(d.t){pop=null;S.msg='';S.slide=null;S.tab=+d.t;S.lvl=[];S.sel=0;S.col='main';return ui()}if(d.r){pop=null;S.msg='';if(S.slide)O.act(S,'press');S.col='sub';S.sel=+d.r;O.act(S,'press');return ui()}if(d.o1){pop=null;S.li=+d.o1;O.act(S,'press');return ui()}if(b.dataset.n){pop=null;O.edit(S,D.by[b.dataset.n],1);return ui()}if(b.dataset.q){O.put(S,b.dataset.q,b.dataset.o);ui()}});
+c.onclick=e=>{const r=c.getBoundingClientRect(),X=(e.clientX-r.left)*c.width/r.width,Y=(e.clientY-r.top)*c.height/r.height,h=hits.filter(q=>X>=q[0]&&X<=q[0]+q[2]&&Y>=q[1]&&Y<=q[1]+q[3]).pop();pop=null;if(!S.on)return ui();if(!h){if(!S.menu&&!S.slide)O.act(S,'menu');return ui()}const [k,i]=h[4].split(':');S.msg='';if(k=='tab'){S.tab=+i;S.lvl=[];S.sel=0;S.col='sub'}else if(k=='row'){if(S.col=='list'){S.col='sub';S.sel=+i}else{S.col='sub';S.sel=+i;O.act(S,'press')}}else{S.li=+i;O.act(S,'press')}ui()};
+c.onkeydown=e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'press',' ':'press',Escape:'menu',Backspace:'reset'}[e.key];if(a){e.preventDefault();act(a)}};
+addEventListener('message',e=>{const g=e.data&&e.data.guide;if(!g)return;if(g.go!=null){pop=null;if(!S.on)O.act(S,'power');O.go(S,g.go);ui()}else if(g.act)act(g.act)});
+addEventListener('resize',ui);window.__sim={get S(){return S},act};ui();document.fonts?.ready.then(ui);document.fonts?.load('500 40px "Barlow Semi Condensed"').then(ui,()=>{});
+</script></body></html>

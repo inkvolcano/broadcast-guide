@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lectrosonics IFBR1a practice panel</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}#w{padding:14px;max-width:620px;margin:auto}button{font:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #e0a03f;outline-offset:1px}
+#fr{max-width:520px;margin:auto;border:12px solid #4a535c;border-radius:14px;background:#4a535c}#cv{display:block;width:100%;cursor:pointer}
+.k5{grid-template-columns:repeat(5,1fr)!important}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:520px;margin:8px auto 0}.b{min-height:44px;min-width:44px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--btn);color:var(--ink);font-weight:500}.b:active{border-color:var(--ac)}
+#say{margin:12px 0 0;min-height:96px}#say b{display:block}#say a{color:var(--ac);display:inline-block;padding:4px 0}.h{margin:8px 0 0;color:var(--soft);font-size:14px}@media(max-width:560px){#w{padding:8px}#fr{border-width:7px}.k5{grid-template-columns:repeat(3,1fr)!important}.k{grid-template-columns:repeat(3,1fr)}}</style></head><body><div id="w">
+<div id="fr"><canvas id="cv" width="960" height="560" role="img" tabindex="0" aria-label="Front panel and switches"></canvas></div>
+<div class="k" role="group" aria-label="Knob"><button class="b" data-a="dn">Knob &#8634;</button><button class="b" data-a="up">Knob &#8635;</button><button class="b" data-a="push" data-h="hold">Press knob</button><button class="b" data-a="hold">Hold knob</button><button class="b" data-a="power">Off / on</button><button class="b" data-a="onhold">On, knob held</button></div>
+<div id="say" aria-live="polite"></div>
+<div class="k" role="group" aria-label="Frequency switches"><button class="b" data-a="c-">1.6MHz &minus;</button><button class="b" data-a="c+">1.6MHz +</button><button class="b" data-a="f-">100kHz &minus;</button><button class="b" data-a="f+">100kHz +</button></div>
+<p class="h">The upper part is the front panel, the lower part the two switches on the side. The transmitters that this copy finds are examples, in block 22. The scan goes faster than the real one.</p>
+</div><script src="../lectrosonics-dsr4/shell.js"></script><script src="sim.js"></script></body></html>

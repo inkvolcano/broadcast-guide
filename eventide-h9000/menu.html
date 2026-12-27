@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice the Eventide H9000</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Mono&display=swap"><link rel="stylesheet" href="sim.css"></head><body>
+<div id="dev"><div id="scr"><div class="sk" id="skl"></div><canvas id="lcd" width="1280" height="480" role="img" aria-label="Display"></canvas><div class="sk" id="skr"></div></div>
+<div id="ctl"><div class="col a"><button data-k="setup">Setup</button><button data-k="meters">Meters</button><button data-k="save">Save<small>Import</small></button><button data-k="tap">Tap<small>Scenes</small></button><button data-k="mute">Mute<small>Bypass</small></button><button data-k="power">Power</button></div>
+<div class="nav"><button data-k="up" aria-label="Cursor up">▲</button><button data-k="left" aria-label="Cursor left">◀</button><button data-k="ok" aria-label="Enter">✓</button><button data-k="right" aria-label="Cursor right">▶</button><button data-k="down" aria-label="Cursor down">▼</button><button data-k="x" aria-label="Cancel">✕</button><button data-k="w-" class="wh" aria-label="Turn the wheel left">↺</button><button data-k="w+" class="wh" aria-label="Turn the wheel right">↻</button></div>
+<div class="col b"><button data-k="sess">Sessions</button><button data-k="fx">FX Chains</button><button data-k="alg">Algorithms</button><button data-k="par">Parameters</button></div><div id="pad"></div></div></div>
+<div id="say" aria-live="polite"></div>
+<div class="row"><label><input type="checkbox" id="hold"> Next press is a long press</label><button id="zero">Start again</button></div>
+<script src="ui.js"></script><script src="sim.js"></script></body></html>

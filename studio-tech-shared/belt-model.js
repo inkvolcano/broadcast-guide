@@ -1,8 +1,9 @@
-/* 3D model of the Model 372A and Model 374A beltpacks. Millimetres; x right, y up from the clip side, the panel with the buttons towards +z.
-   Positions worked out from the two photos on page 5 of each user guide, scaled with the width of page 21. */
+/* 3D model of the Model 370, 372A and 374A beltpacks. Millimetres; x right, y up from the clip side, the panel with the buttons towards +z.
+   Positions worked out from the two photos on page 5 of each user guide, scaled with the width of page 21.
+   Model 370: photos of the data sheet, page 1 (front, rear) and page 2 (underside, square on). */
 function STBelt3D(k, M) {
-  const s = .1, T = k.T, H = STHW(k, s), { put, bx, rb, cy, pl, txt } = H, all = new T.Group, big = M == '374A'; k.scene.add(all);
-  const W = big ? 92 : 79, h = big ? 40 : 36, D = big ? 126 : 125, F = D / 2, bend = big ? 2.6 : 7, side = big ? .9 : 6.6, Z = .14; all.position.y = -h / 2 * s;
+  const s = .1, T = k.T, H = STHW(k, s), { put, bx, rb, cy, pl, txt } = H, all = new T.Group, m0 = M == '370', big = M == '374A' || m0; k.scene.add(all);
+  const W = big ? 92 : 79, h = big ? 40 : 36, D = m0 ? 118 : big ? 126 : 125, F = D / 2, bend = big ? 2.6 : 7, side = big ? .9 : 6.6, Z = .14; all.position.y = -h / 2 * s;
   /* bent cover: rounded front edge, open at the rear */
   { const N = 10, ring = (hh, z) => { const o = [[-W / 2, 0]]; for (const e of [-1, 1]) for (let i = 0; i <= N; i++) { const a = (e < 0 ? 180 - 90 * i / N : 90 - 90 * i / N) * Math.PI / 180; o.push([e * (W / 2 - side) + Math.cos(a) * side, hh - side + Math.sin(a) * side]); } o.push([W / 2, 0]); return o.map(p => new T.Vector3(p[0] * s, p[1] * s, z * s)); };
     const rows = [ring(h, -F)]; for (let i = 0; i <= 10; i++) { const a = Math.PI / 2 * i / 10; rows.push(ring(h - bend * (1 - Math.cos(a)), F - bend + bend * Math.sin(a))); }
@@ -15,13 +16,23 @@ function STBelt3D(k, M) {
     for (const e of [1, -1]) for (const z of big ? [-44, 40] : [-44, 40]) { const g = H.phil(2.2); g.rotation.y = e * Math.PI / 2; put(q, g, e * W / 2, big ? 10 : 14, z); }
     k.part('case', q, { zoom: 11, at: [W * .3 * s, h * s, -28 * s] }); all.add(q); }
   /* belt clip: a bent strip; only its front end shows in the photos */
-  { const w = big ? 21.6 : 23, g = new T.Group, st = k.mat('#1b1d20', { metalness: .55, roughness: .42 }), p = [[-46, 0], [-30, 0], [-26, -4.6], [44, -4.6], [51, -2], [57, -7], [56, -7.8], [51, -3.3], [44, -5.6], [-26.4, -5.6], [-30.6, -1], [-46, -1]]; const m = pl(p.map(q => [q[0], q[1]]).reverse(), w, st, .15); m.rotation.y = -Math.PI / 2; put(g, m, w / 2, 0, 0); for (const x of [-5, 5]) { const f = H.phil(2.6); f.rotation.x = Math.PI / 2; put(g, f, x, -1, -38); } k.part('clip', g, { zoom: 9 }); put(all, g, big ? -3.2 : -1.4, -.1, 0); }
+  if (m0) under(); else { const w = big ? 21.6 : 23, g = new T.Group, st = k.mat('#1b1d20', { metalness: .55, roughness: .42 }), p = [[-46, 0], [-30, 0], [-26, -4.6], [44, -4.6], [51, -2], [57, -7], [56, -7.8], [51, -3.3], [44, -5.6], [-26.4, -5.6], [-30.6, -1], [-46, -1]]; const m = pl(p.map(q => [q[0], q[1]]).reverse(), w, st, .15); m.rotation.y = -Math.PI / 2; put(g, m, w / 2, 0, 0); for (const x of [-5, 5]) { const f = H.phil(2.6); f.rotation.x = Math.PI / 2; put(g, f, x, -1, -38); } k.part('clip', g, { zoom: 9 }); put(all, g, big ? -3.2 : -1.4, -.1, 0); }
   const A = k.face(all, 'left', 0, 0, F * s), R = k.face(all, 'right', 0, 0, (-F + .5) * s), tx = (t, hh, x, y, o) => txt(A, t, hh, x, y, Z, o), rt = (t, hh, x, y, o) => txt(R, t, hh, x, y, .06, o), ink = P => P;
   const pot = (id, x, y) => { const g = H.pot(id, big ? 5.8 : 6, big ? 4.9 : 4.6, 3.8); k.part('pot' + id, g, { zoom: 6 }); put(A, g, x, y, 0); }, btn = (id, x, y, w) => { const g = H.cap(id, w, w, 0, 3); k.part('talk' + (big ? id : ''), g, { press: .05, zoom: 6 }); H.lit(g); put(A, g, x, y, 0); };
   /* round mark of the maker: green disc with dark stripes */
   const disc = (x, y, r) => { put(A, H.flat(cy(r, .05, H.GREEN)), x, y, .06); for (let i = 0; i < 4; i++) { const b = H.flat(bx(r * (1.25 - i * .08), r * .13, .04, H.CASE)); b.rotation.z = -.45; put(A, b, x - r * .12 + i * .12 * r, y + r * (.55 - i * .3), .15); } };
   const E = (id, l, x, y) => { const g = H.led(l, .8); k.part(id, g, { zoom: 5 }); put(R, g, x, y, 0); }, con = (id, kd, x, y) => { const g = H.con(kd); k.part(id, g, { zoom: 7 }); put(R, g, x, y, 0); }, B = { w: 600 };
-  if (big) {
+  if (m0) {
+    H.box(A, 29.4, 21.4, 3, -21.3, 12.6, Z - .04, .5); H.box(A, 29.6, 21.4, 3, 10.1, 12.4, Z - .04, .5); H.box(A, 14, 18.9, 2.6, 33.2, 13, Z - .04, .5);
+    const lab = (t, x, y, w) => { put(A, H.flat(bx(w, 1, .06, H.CASE)), x, y, .17); txt(A, t, 2.7, x, y, .26, B); }; lab('CHANNEL 1', -21.3, 23.3, 17.4); lab('CHANNEL 2', 10.1, 23.1, 17.4); tx('CALL', 2.6, 33.2, 19.5, B);
+    pot('k1', -28, 14.6); btn('t1', -14.2, 13, 12.2); btn('t2', 2.8, 13, 12.2); pot('k2', 17.3, 14.4); { const g = H.cap('call', 10.4, 10.4, 0, 3); k.part('call', g, { press: .05, zoom: 6 }); H.lit(g); put(A, g, 33.2, 11.1, 0); }
+    for (const [t, x, y] of [['LISTEN', -28, 5.5], ['TALK', -14.1, 4.1], ['TALK', 2.9, 4.1], ['LISTEN', 17.3, 5.8]]) tx(t, 2.6, x, y, B);
+    H.stripes(A, -45.3, 36.2, 9, 5.4, 1.9, 1.1, Z); tx('STUDIO', 2.9, -19.2, 35.4, { w: 700 }); tx('TECHN  LOGIES', 2.9, -19.1, 32.2, { w: 700 }); disc(-19.4, 32.2, 1.35); tx('www.studio-tech.com', 2.1, -18.9, 28.8, B); tx('MODEL 370', 2.8, 23.8, 35.5, B); tx('INTERCOM BELTPACK', 2.8, 23.8, 32.5, B);
+    con('eth', 'eth', -14.3, 20); con('headset', 'f5', 15, 20.4); E('link', 'link', -22.1, 5.1); E('sys', 'sys', -14.4, 5.2); E('sync', 'sync', -6.7, 5.2); E('comp', 'comp', 7.5, 5.3);
+    { const g = new T.Group, q = new T.Group, w = k.mat('#e9e9e4', { roughness: .5 }); put(g, cy(3.2, .1, H.HOLE), 0, 0, 0); g.add(q); put(q, cy(2.6, 2, w, { seg: 18 }), 0, 0, 0); put(q, H.flat(bx(.6, 2.6, .06, H.HOLE)), 0, .5, 2.02); put(q, H.flat(bx(1.7, .6, .06, H.HOLE)), 0, .6, 2.02); H.lights.push(S => q.rotation.z = (135 - 270 * ((S.knob || {}).s ?? .5)) * Math.PI / 180); k.part('sidetone', g, { zoom: 5 }); put(R, g, 33.9, 15.3, 0); }
+    for (let i = 0; i < 16; i++) { const a = Math.PI * (.88 - .76 * i / 15), b = H.flat(bx(.75, .25 + i * .045, .05, H.WHITE)); b.rotation.z = a + Math.PI / 2; put(R, b, 34.1 + Math.cos(a) * 4.7, 15.2 + Math.sin(a) * 4.7, .05); }
+    for (const [t, hh, x, y] of [['CE', 4, -38, 34.6], ['PoE ETHERNET', 2.4, -14.3, 36.5], ['HEADSET', 2.4, 15, 36.5], ['MODEL 370', 2.4, 33.6, 36.5], ['Dante', 3.4, -33.6, 24.7], ['MADE', 1.9, -37.4, 6.3], ['IN USA', 1.9, -37.4, 3.8], ['LINK', 1.9, -22.1, 7.8], ['ACT', 1.9, -22.1, 2.7], ['SYS', 1.9, -14.3, 2.7], ['SYNC', 1.9, -6.7, 2.7], ['COMP', 1.9, 7.4, 2.8], ['SIDETONE', 2.1, 34, 22.4], ['STUDIO', 2.1, 29.3, 6], ['TECHNOLOGIES, INC.', 2.1, 29.3, 3.3]]) rt(t, hh, x, y, B);
+  } else if (big) {
     [-25.7, -5.6, 15, 35.8].forEach((x, i) => { H.box(A, 16.6, 31, 2.6, x, 22.1, Z - .04, .4); btn('t' + (i + 1), x, 30.6, 10.7); tx('CH ' + (i + 1), 2.7, x, 22.6, B); pot('k' + (i + 1), x, 14.4); });
     H.stripes(A, -45.8, 36.9, 9.2, 5.3, 2.05, 1.25, Z); disc(-40.4, 7.3, 2.75); tx('studio-tech.com', 2.4, -34.2, 2.7, B); tx('MODEL ' + M + ' INTERCOM BELTPACK', 2.75, 16.2, 2.8, B);
     rt('PoE ETHERNET', 2.4, -15.8, 37, B); rt('HEADSET', 2.4, 13.3, 36.6, B); rt('STUDIO', 1.95, 31.7, 34.8, B); rt('TECHNOLOGIES,', 1.95, 31.7, 32.3, B); rt('INC.', 1.95, 31.7, 29.7, B); rt('Dante', 3.5, -33.2, 24.8, B); rt('100BASE-TX', 2.1, -34.7, 20.9, B); rt('CE', 4.4, -38.2, 4.3); rt('LINK', 1.8, -23.1, 7.9, B); rt('ACT', 1.8, -23.1, 2.7, B); rt('SYS', 1.8, -15.9, 2.7, B); rt('SYNC', 1.8, -8.3, 2.6, B); rt('COMP', 1.8, 5.5, 2.5, B); rt('MIC PWR', 1.8, 21, 2.3, B); rt('MADE', 1.8, 36.8, 4.6, B); rt('IN USA', 1.8, 36.8, 2.3, B);
@@ -32,5 +43,15 @@ function STBelt3D(k, M) {
     rt('PoE ETHERNET', 1.95, -19.3, 32.8, B); rt('HEADSET A', 1.95, 4.4, 32.7, B); rt('STUDIO', 1.95, 25.7, 32.5, B); rt('TECHNOLOGIES,', 1.95, 25.7, 30.1, B); rt('INC.', 1.95, 25.7, 27.7, B); { const g = new T.Group; txt(g, 'Dante', 2.8, 0, 0, .06, B); g.rotation.z = Math.PI / 2; put(R, g, -34.6, 19.6, 0); } rt('LINK', 1.7, -28.8, 6.7, B); rt('ACT', 1.7, -28.8, 2.1, B); rt('SYS', 1.7, -21.3, 2.1, B); rt('SYNC', 1.7, -13.8, 2, B); rt('COMP', 1.7, -4.3, 2, B); rt('MIC PWR', 1.7, 10.7, 1.9, B); rt('HEADSET B', 1.95, 24.6, 17.1, B); rt('(TRRS)', 1.95, 24.6, 14.6, B); rt('CE', 3, 33.2, 6); rt('MADE IN USA', 1.6, 28.6, 2, B);
     con('eth', 'eth', -21.2, 19.8); con('heada', 'f5', 3.4, 19.6); { const g = new T.Group; put(g, H.rg(3.1, 1.8, 1.5, H.BLACK), 0, 0, 0); put(g, cy(1.8, .1, H.HOLE), 0, 0, .1); k.part('headb', g, { zoom: 6 }); put(R, g, 24.1, 9.1, 0); } E('link', 'link', -28.8, 4.4); E('sys', 'sys', -21.4, 4.4); E('sync', 'sync', -13.9, 4.4); E('comp', 'comp', -4.3, 4.3); E('micpwr', 'mic', 10.6, 4.2);
   }
+  /* Model 370: underside with the five switches and the clip that turns on its rivet */
+  function under() {
+    const U = new T.Group; U.rotation.x = Math.PI / 2; all.add(U); U.position.y = -.02 * s; put(U, bx(W - 3, D - 3, .06, H.P0.ink('#1b1d1f')), 0, 0, 0); const at = (o, x, d, z = 0) => put(U, o, x, F - d, z), hole = (x, d, r) => { const g = new T.Group; put(g, H.rg(r + 1, r, .35, k.mat('#2b2d30', { metalness: .5, roughness: .45 })), 0, 0, 0); put(g, cy(r, .1, H.HOLE), 0, 0, 0); at(g, x, d, .1); };
+    for (const [x, d, r] of [[-36.5, 29.6, 1.2], [36.4, 29.6, 1.2], [-.8, 93.4, 1.3], [-.4, 71.2, 1.8]]) hole(x, d, r);
+    { const g = new T.Group; put(g, bx(13.8, 6.3, .1, H.HOLE), 0, 0, .05); put(g, rb(13, 5.6, .2, .2, H.P0.ink('#0a0b0c')), 0, 0, .1); put(g, P0t('ON', 1.05), -4.6, 2.3, .34); for (let i = 0; i < 5; i++) { const x = (i - 2) * 2.5, n = bx(1.25, 1.3, .7, H.P0.ink('#e9e6de')); put(g, bx(1.35, 2.9, .06, H.HOLE), x, .2, .3); put(g, n, x, 0, .3); put(g, P0t('' + (i + 1), 1), x, -2.2, .34); H.lights.push(S => n.position.y = ((S.dip || [])[i] ? .95 : -.55) * s); } k.part('dip', g, { zoom: 5 }); at(g, 0, 24); }
+    const g = new T.Group, q = new T.Group, st = k.mat('#2a2c30', { metalness: .3, roughness: .5 }).clone(), slab = p => { const m = pl(p.slice().reverse(), 21.4, st, .15); const o = new T.Group; m.rotation.y = -Math.PI / 2; m.rotation.z = 0; m.position.x = 10.7 * s; o.add(m); o.rotation.x = -Math.PI / 2; return o; };
+    st.emissive = new T.Color('#1d1f22'); q.add(slab([[-31, -.1], [16, -.1], [16, -1.1], [-31, -1.1]])); q.add(slab([[-15, -1.2], [3, -1.2], [9, -5], [29, -4.4], [32.5, -2.8], [36, -6.2], [35.2, -7], [32.2, -4.2], [29, -5.5], [9, -6.1], [2.6, -2.2], [-15, -2.2]])); put(q, H.rg(4, 2.4, 1, st), 0, 0, 2.2); put(q, cy(2.4, 1.2, H.BLACK), 0, 0, 2.2);
+    { const f = H.phil(2.6); put(q, f, 0, -24.6, 1.1); H.lights.push(S => f.visible = !S.clip); } g.add(q); H.lights.push(S => q.rotation.z = S.clip ? -57 * Math.PI / 180 : 0); k.part('clip', g, { zoom: 8, press: 'sw:clip' }); at(g, -.2, 46.6, .1);
+  }
+  function P0t(t, h) { return H.P0.text(t, h, { color: '#dfe2e4', w: 600 }); }
   H.done(all);
 }

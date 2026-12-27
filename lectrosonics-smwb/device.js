@@ -7,7 +7,7 @@ Guide({
  manual: { url: 'https://www.markertek.com/Attachments/Manuals/Lectrosonics/SMWB-A1-Manual.pdf', name: 'SMWB Series instruction manual (PDF)', date: 'Rio Rancho, New Mexico', note: 'Page links open the maker’s own manual, in the copy that Markertek keeps online.' },
  sources: [{ n: 'Large product photo, Lectrosonics', url: 'https://lectrosonics.com/wp-content/uploads/SMWB-SMDWB-3000x3000-1.png' }, { n: 'Straight front photo of the DBSM, which has the same case size', url: 'https://lectrosonics.com/wp-content/uploads/DBSM-Front-LARGE-scaled.png' }],
  dist: 14, center: [0, .1, 0], floor: -3.4,
- views: { main: { n: 'Angled', az: -24, el: 14, d: 12.5 }, front: { n: 'Panel', az: 0, el: 0, d: 12.6 }, top: { n: 'Top, connectors', az: 0, el: 62, d: 11 }, door: { n: 'Battery door', az: 14, el: -48, d: 12 }, right: { n: 'Side', az: 78, el: 6, d: 12 }, whole: { n: 'With antenna', az: -20, el: 6, d: 34 } },
+ views: { main: { n: 'Angled', az: -24, el: 14, d: 12.5 }, front: { n: 'Panel', az: 0, el: 0, d: 12.6 }, top: { n: 'Top, connectors', az: 0, el: 62, d: 11 }, door: { n: 'Battery door', az: 14, el: -48, d: 12 }, right: { n: 'Side', az: 78, el: 6, d: 12 }, whole: { n: 'With antenna', az: -20, el: 6, d: 34, t: [0, 4.5, 0] } },
  groups: [{ id: 'keys', n: 'Buttons', zoom: 3.5 }, { id: 'scr', n: 'Display and lights', zoom: 3.5 }, { id: 'con', n: 'Connections', zoom: 5 }, { id: 'body', n: 'Case, battery and card', zoom: 7 }],
  start: { n: 'Pick a part', what: 'Drag to turn the transmitter. Tap a part to read what it does. The display and the lights show the same as the working copy below.' },
  controls: [

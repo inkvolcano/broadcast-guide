@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AW-RP120 LCD panel and menus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#26282b;color:#f2f4f4;font:16px/1.45 Barlow,Arial,sans-serif;padding:12px}
+.p{max-width:760px;display:grid;gap:12px}.top{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;align-items:center}
+#l{border:8px solid #0b0b0c;border-radius:6px;background:#0b0b0c}#l canvas{display:block;width:100%;height:auto}
+button{font:600 14px/1.15 Barlow,Arial,sans-serif;min-height:42px;min-width:0;padding:4px 3px;border:1px solid #6b7779;border-radius:5px;background:#17181b;color:#f2f4f4;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:#86d3d1}button:focus-visible{outline:3px solid #86d3d1;outline-offset:1px}
+button small{display:block;font-size:13px;font-weight:500;color:#eba223;overflow-wrap:anywhere}button[aria-pressed=true]{background:#ffc48a;color:#111}button[aria-pressed=true] small{color:#111}button[data-blink]{background:#6c4a22}
+.d{display:grid;grid-template-columns:34px 1fr 1fr 1.3fr;gap:5px;align-items:center}.d+.d{margin-top:6px}.d b{color:#eba223}
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.n{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+h2{font:600 14px/1.3 Barlow,Arial,sans-serif;margin:0 0 5px}
+#s{min-height:6em;margin:0}#s b{display:block}
+@media(max-width:620px){body{padding:8px}.top{grid-template-columns:minmax(0,1fr)}.n{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style></head><body>
+<div class="p"><div class="top"><div id="l"><canvas width="1020" height="256" role="img" aria-label="LCD panel"></canvas></div><div id="f"></div></div>
+<p id="s" aria-live="polite"></p>
+<div><h2>Operation mode and memory</h2><div class="g" id="m"></div></div><div><h2>Number buttons</h2><div class="n" id="n"></div><div class="g" id="n2" style="margin-top:6px"></div></div>
+<div><h2>Picture</h2><div class="g" id="c"></div></div><div><h2>Camera</h2><div class="n" id="k"></div></div><div><h2>User buttons</h2><div class="g" id="u"></div></div></div>
+<script src="menus.js"></script><script src="lcd.js"></script><script src="sim.js"></script></body></html>

@@ -1,5 +1,5 @@
 /* Working copies of EVS Cerebrum device screens (Neuron boards), drawn as SVG.
-   A board gives CEF.board({nav,screens,text}). A screen: {id,n,p,what,w,h,min,dlg,draw(d)}. draw() places the parts with the helpers below, in the pixel sizes of the manual's picture.
+   A board gives CEF.board({nav,screens,text}). page:fn writes a page as text (for more than one manual); own:1 on a screen = it draws its own title bar. A screen: {id,n,p,what,w,h,min,dlg,draw(d)} (pz = larger choice lists on a big screen). draw() places the parts with the helpers below, in the pixel sizes of the manual's picture.
    text[key] = [name, what it does, 'choice|choice', search words]. The settings list of the guide holds every key that a screen really shows. */
 window.CEF=(()=>{
 const FONT='Tahoma,Verdana,"DejaVu Sans","Open Sans",Roboto,Arial,sans-serif',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -55,7 +55,7 @@ function kit(S,sc){
   led:(x,y,c,r=5.5)=>d.c(x,y,r,c),jack(x,y,c='#2fa84f'){d.r(x,y,17,17,c,0,2);d.r(x+3,y+7,11,7,'#222');for(let i=0;i<4;i++)d.r(x+4+i*2.6,y+4,1.4,4,'#222')},
   dead:(x,y,w,h,k)=>d.help(x,y,w,h,k),use};
  return d}
-const page=p=>{const a=[].concat(p||[]);return a.length?` (manual, page ${a.slice(0,3).join(', ')})`:''};
+const page=p=>{const a=[].concat(p||[]);return a.length&&B.page?` (${a.slice(0,3).map(B.page).join('; ')})`:a.length?` (manual, page ${a.slice(0,3).join(', ')})`:''};
 /* ---------- lists for the guide ---------- */
 const tabs=()=>{const seen={};return B.nav.map(([n,sub])=>{const ids=B.screens.filter(s=>s.tab==n);const items=[];for(const s of ids){const d=kit({v:{}},s);s.draw(d);if(s.dlg)items.push({n:s.n,what:s.what,p:s.p,go:s.id,at:'opens in its own window'});for(const k of d.used){if(seen[k]||!TX[k])continue;seen[k]=1;const [nm,w,o,q]=TX[k];items.push({n:nm,what:w,p:TX[k][4]||s.p,go:s.id,at:s.n,...(o?{opts:o.split('|').join(', ')}:{}),...(q?{k:q}:{})})}}
  return{n,p:ids[0].p,what:ids.filter(s=>!s.dlg).map(s=>s.what).join(' '),items}}).filter(t=>t.items.length)};
@@ -79,10 +79,10 @@ function mount(){
   if(k=='reset')S=fresh()};
  const post=()=>parent!=window&&parent.postMessage({sim:{h:Math.ceil(document.body.getBoundingClientRect().height),state:{}}},'*');
  const ui=()=>{const sc=B.by[S.p],f=document.activeElement?.closest?.('[data-a]')?.dataset.a,sl=$('v').scrollLeft,same=S.last==S.p;S.pop=null;const d=kit(S,sc);d.raw(`<rect width="${sc.w}" height="${sc.h}" fill="${sc.bg||'#535353'}"/>`);
-  if(sc.dlg){d.r(0,0,sc.w,22,'#f3f5fa');d.r(6,6,11,9,'#4f8d8d');d.r(8,9,7,5,'#fff');d.t(24,11.5,sc.t??sc.n,{c:'#222',w:sc.w-50});d.t(sc.w-14,11.5,'✕',{c:'#222',a:'middle',z:13});d.hot(sc.w-30,0,30,22,'Close','x')}
+  if(sc.dlg&&!sc.own){d.r(0,0,sc.w,22,'#f3f5fa');d.r(6,6,11,9,'#4f8d8d');d.r(8,9,7,5,'#fff');d.t(24,11.5,sc.t??sc.n,{c:'#222',w:sc.w-50});d.t(sc.w-14,11.5,'✕',{c:'#222',a:'middle',z:13});d.hot(sc.w-30,0,30,22,'Close','x')}
   sc.draw(d);
-  let H=sc.h;if(S.pop){const p=S.pop;if(p.opts.length){const c=p.opts.length>14?Math.ceil(p.opts.length/14):1,rw=Math.ceil(p.opts.length/c),w=Math.max(p.w,60,...p.opts.map(o=>o.length*6.6+10)),x=Math.max(0,Math.min(p.x,sc.w-w*c)),h=rw*18;let y=p.y;if(y+h>H){if(p.y-17-h>=0)y=p.y-17-h;else H=y+h+4}
-   if(H>sc.h)d.r(0,sc.h,sc.w,H-sc.h,sc.bg||'#535353');d.r(x,y,w*c,h,'#fff','#0a64c8');p.opts.forEach((o,i)=>{const X=x+Math.floor(i/rw)*w,Y=y+i%rw*18;if(o==p.v)d.r(X,Y,w,18,'#0a78d6');d.t(X+5,Y+9.5,o,{c:o==p.v?'#fff':'#111',w:w-8});d.hot(X,Y,w,18,o,`o:${p.id}:${i}`)})}
+  let H=sc.h;if(S.pop){const p=S.pop;if(p.opts.length){const c=p.opts.length>14?Math.ceil(p.opts.length/14):1,rw=Math.ceil(p.opts.length/c),Z=sc.pz||1,rh=18*Z,w=Math.max(p.w,60,...p.opts.map(o=>(o.length*6.6+10)*Z)),x=Math.max(0,Math.min(p.x,sc.w-w*c)),h=rw*rh;let y=p.y;if(y+h>H){if(p.y-17-h>=0)y=p.y-17-h;else H=y+h+4}
+   if(H>sc.h)d.r(0,sc.h,sc.w,H-sc.h,sc.bg||'#535353');d.r(x,y,w*c,h,'#fff','#0a64c8');p.opts.forEach((o,i)=>{const X=x+Math.floor(i/rw)*w,Y=y+i%rw*rh;if(o==p.v)d.r(X,Y,w,rh,'#0a78d6');d.t(X+5*Z,Y+rh/2+.5,o,{z:11*Z,c:o==p.v?'#fff':'#111',w:w-8*Z});d.hot(X,Y,w,rh,o,`o:${p.id}:${i}`)})}
    else S.msg+=' The manual gives no list of the choices.'}
   $('v').innerHTML=`<svg viewBox="0 0 ${sc.w} ${H}" style="width:max(${sc.w<700?`min(100%,${Math.round(sc.w*1.5)}px)`:'100%'},${sc.min||Math.min(sc.w,Math.max(340,Math.round(sc.w*.62)))}px)" font-family='${FONT}' role="group" aria-label="${esc(sc.n)}">${d.html}</svg>`;
   $('v').scrollLeft=same?sl:0;S.last=S.p;
@@ -94,5 +94,7 @@ function mount(){
  $('pg').onchange=e=>{go(e.target.value,1);ui()};
  addEventListener('message',e=>{const q=e.data?.guide;if(!q||e.source!=parent)return;if(q.go)go(q.go,1);else if(q.act)act(q.act);ui()});
  addEventListener('resize',post);if(location.hash.length>1)go(location.hash.slice(1),1);ui();window.CE={act:run,S:()=>S,pages}}
-return{board,tabs,mount,pages,get B(){return B},C:{OL,PK,GN,OR}};
+/* one screen as a picture (used on the model of a guide) */
+const svg=(id,z=2,v={})=>{const sc=B.by[id],d=kit({v},sc);sc.draw(d);return`<svg xmlns="http://www.w3.org/2000/svg" width="${sc.w*z}" height="${sc.h*z}" viewBox="0 0 ${sc.w} ${sc.h}" font-family='${FONT}'><rect width="${sc.w}" height="${sc.h}" fill="${sc.bg||'#535353'}"/>${d.html}</svg>`};
+return{board,tabs,mount,pages,svg,get B(){return B},C:{OL,PK,GN,OR}};
 })();

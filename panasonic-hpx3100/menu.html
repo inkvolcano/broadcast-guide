@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AJ-HPX3100 menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Roboto+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,Arial,sans-serif;background:#26282b;color:#eef2f2;padding-bottom:10px}
+#vf{position:relative;height:408px;background:#101112;color:#f2f2ee;font:500 15px/24px "Roboto Mono",Consolas,monospace;overflow:hidden;padding:20px 0}
+#in{width:min(620px,96%);margin:0 auto}
+.r{display:flex;width:100%;min-height:24px;font:inherit;color:inherit;background:none;border:0;padding:0 4px;margin:0;text-align:left;white-space:pre;cursor:pointer}
+.r u{text-decoration:none;width:2ch;flex:none}.r b{font-weight:500;width:23ch;flex:none}.r b.w{width:auto}.r i{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis}div.r{cursor:default}
+.r:hover{background:#2a2d30}div.r:hover{background:none}
+.bl{animation:bl 1s steps(1) infinite;background:#f2f2ee;color:#101112;padding:0 .5ch}@keyframes bl{50%{background:none;color:#f2f2ee}}@media(prefers-reduced-motion:reduce){.bl{animation:none}}
+#msg{position:absolute;left:0;right:0;bottom:8px;text-align:center}
+#off{margin:150px auto 0;padding:0 20px;max-width:560px;text-align:center;font:400 16px/1.4 Barlow,Arial,sans-serif}
+.k{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;padding:0 10px}.k button{font:600 15px Barlow,Arial,sans-serif;min-height:44px;padding:8px 14px;border:1px solid #6b7779;border-radius:6px;background:#33373a;color:#eef2f2;cursor:pointer}
+.k button:hover{background:#3f4447}button:focus-visible,#vf:focus-visible{outline:3px solid #6fc7cb;outline-offset:-3px}#say{margin:0;min-height:4.2em;padding:0 12px}
+@media(max-width:560px){#vf{font-size:12px}.r b{width:22ch}}
+</style></head><body>
+<div id="vf" tabindex="0" role="group" aria-label="Camera menu. Use the arrow keys, Enter and Escape."></div>
+<div class="k"><button data-a="hold">Hold MENU 3 s</button><button data-a="menu">MENU</button><button data-a="up">Turn jog dial: up</button><button data-a="down">Turn jog dial: down</button><button data-a="press">Press jog dial</button><button data-a="mcl">Pull MODE CHECK/MENU CANCEL</button><button data-a="thumb" aria-pressed="false">THUMBNAIL</button><button data-a="option">Hold LIGHT, press MENU</button></div>
+<p id="say" aria-live="polite"></p>
+<script src="menus.js"></script>
+<script>
+/* Practice copy of the camera menu (manual p. 50-56, 73, 76, 85, 136, 158-161): white text, an arrow for the cursor that also stands on the title line, a blinking value while it is changed,
+   an up arrow in the title and a down arrow under the last line when a screen has more pages, and the MENU CANCEL function. */
+const ALL=window.PX50_MENUS,M=ALL.filter(m=>m.n!='THUMBNAIL MENU'),$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),ROWS=13;
+const MAIN=M.filter(m=>m.n!='OPTION MENU'),val=new Map,base=n=>n.replace(/ \d\/\d$/,'');
+const item=(m,s,n)=>M.find(x=>x.n==m).scr.find(x=>x.n==s).items.find(x=>x.n==n),SM=item('SYSTEM SETTING','SYSTEM MODE','SYSTEM MODE'),RF=item('SYSTEM SETTING','SYSTEM MODE','REC FORMAT'),CM=item('SYSTEM SETTING','SYSTEM MODE','CAMERA MODE'),MO=item('SYSTEM SETTING','OUTPUT SEL','MONITOR OUT');
+const raw=it=>val.get(it)??it.def??'',sys=()=>raw(SM),hd=()=>sys().startsWith('1080'),hz50=()=>sys().endsWith('-50i');
+/* lists that follow SYSTEM MODE (p. 162, 165) */
+const FMT={'1080-50i':'DVCPROHD/50i, AVC-I100/50i, AVC-I100/25PN, AVC-I50/50i, AVC-I50/25PN','480-59.94i':'DVCPRO50/60i, DVCPRO/60i, DV/60i','576-50i':'DVCPRO50/50i, DVCPRO/50i, DV/50i'};
+function dyn(it){if(it==RF&&FMT[sys()])return {o:FMT[sys()],d:sys()=='1080-50i'?'AVC-I100/50i':FMT[sys()].split(', ')[0]};if(it==CM&&hz50())return {o:'50i, 25P',d:'50i'};if(it==MO&&!hd())return {o:'SD SDI, VBS',d:'SD SDI'};return {o:it.opts,d:it.def||''}}
+const num=x=>parseFloat(String(x).replace('−','-'));
+function opts(it){const {o,d}=dyn(it);const c=it.vals||(it.vals={});if(c[o])return c[o];if(!o)return c[o]=[];
+ return c[o]=o.split(/, (?![^(]*\))/).flatMap(s=>{const r=s.match(/^([^…]+)…([^(]+)(?:\((\d*\.?\d+) step\))?$/);if(!r)return / to /.test(s)?[]:/^up to/.test(s)?[]:[s];
+  const a=num(r[1]),b=num(r[2]),st=+r[3]||1,dec=(r[3]||'').split('.')[1]?.length||0,unit=r[2].trim().replace(/^[−+-]?[\d.]+/,''),sg=/^\+/.test(d),w=(String(d).match(/\d+/)||['0'])[0].length;it.range=1;
+  return Array.from({length:Math.round((b-a)/st)+1},(_,i)=>{const v=a+i*st,t=Math.abs(v).toFixed(dec);return (v<-1e-9?'−':sg?'+':'')+(dec?t:t.padStart(w,'0'))+unit})})}
+const get=it=>{const {o,d}=dyn(it),v=val.get(it);return v!=null&&opts(it).includes(v)?v:d};
+/* lines that the camera leaves out (p. 136, 162, 167, 168) */
+const hide=(it,s)=>s=='SYSTEM MODE'?(it.n=='ASPECT'&&hd()||it.n=='SETUP'&&sys()!='480-59.94i'||it.n=='AUDIO SMPL RES'&&!get(RF).startsWith('AVC')):s=='GENLOCK'?(!hd()&&/RETURN|GL PHASE/.test(it.n)):false;
+let on=false,thumb=false,m=null,s=null,pg=0,cur=0,ed=null,can=0,last=null,note='';
+const screens=x=>[...new Set(x.scr.map(q=>base(q.n)))].filter(n=>n!='DOWNCON SETTING'||hd());
+function pages(){return m.scr.filter(q=>base(q.n)==s).flatMap(q=>{const L=q.items.filter(i=>!hide(i,s)),o=[];for(let i=0;i<Math.max(1,L.length);i+=ROWS)o.push({t:q.n,it:L.slice(i,i+ROWS)});return o})}
+/* rows of the screen now: {k:'t'|'l'|'n'|'h', ...}; only h (a heading) cannot be chosen */
+function rows(){
+ if(!m)return [{k:'t',x:'**** MAIN MENU ****'},...MAIN.map(x=>({k:'l',x:x.n,go:()=>{if(x.n=='USER MENU SELECT'){note='Here you choose what the USER MENU shows. The seven pages of the main menu come up again, with a star at every line that you chose. This part is not copied.';return}m=x;cur=1}}))];
+ if(!s)return [{k:'t',x:m.n=='OPTION MENU'?'< OPTION MENU >':`< ${m.n} >`},...screens(m).map(n=>({k:'l',x:n,go:()=>{s=n;pg=0;cur=0}}))];
+ const P=pages(),p=P[pg],R=[{k:'t',x:(pg?'↑':'')+`< ${p.t} >`}];let g='';
+ for(const it of p.it){const q=s=='USER SW GAIN'&&it.n.match(/^(S\.GAIN|DS\.GAIN) (\d+) dB$/);if(q&&q[1]!=g)R.push({k:'h',x:g=q[1]});R.push({k:'l',it,x:q?`${q[2].padStart(2)}dB${q[1]=='DS.GAIN'?'↑':''}`:it.n.replace(/ \(USER\d SW\)$/,'').replace('PC MODE SELECT','PC MODE SEL'),star:!!q,sub:(it.n.match(/\(USER\d SW\)/)||[''])[0]})}
+ if(P[pg+1])R.push({k:'n',x:'↓'});return R}
+const mark=v=>v=='Enable'?'✱':v=='Disable'?'•':v;
+function draw(){const R=rows();if(cur>=R.length)cur=R.length-1;let h='',say=note;
+ if(!on)h=`<p id="off">${thumb?'The LCD monitor shows the thumbnails.':'Camera picture.'} Hold MENU for three seconds to open the main menu.</p>`;
+ else{h='<div id="in">'+R.map((r,i)=>{const v=r.it?ed&&ed.it==r.it?`<span class="bl">${esc(mark(opts(r.it)[ed.i]))}</span>`:esc(mark(get(r.it))):'',c=`<u>${i==cur?'→':''}</u>`;
+   if(r.k=='h')return `<div class="r"><u></u><b>${esc(r.x)}</b></div>`;
+   const has=r.it&&(opts(r.it).length||get(r.it)||r.it.opts);
+   return `<button tabindex="-1" class="r" data-l="${i}">${c}${r.star?`<b class="w">${v}${esc(r.x)}</b>`:`<b class="${has?'':'w'}">${esc(r.x)}</b>${has?`<i>:${v}</i>`:''}`}</button>`+(r.sub?`<div class="r"><u></u><b>${esc(r.sub)}</b></div>`:'')+(r.k=='t'&&s!='USER SW GAIN'||r.x=='MAINTENANCE'&&!m?'<div class="r"></div>':'')}).join('')+'</div>';
+  const r=R[cur];if(can){h+='<div id="msg">PUSH CANCEL BACK TO PREV</div>';say='Pull the switch again to go back to the value from before.'}
+  else if(!say){const it=r.it;if(it){say=it.what+(it.warn?' '+it.warn:'');if(ed)say+=' Turn the jog dial to change the value and press it to confirm.';else if(!opts(it).length&&/ to |^up to/.test(it.opts))say+=' Range: '+it.opts+'. You cannot change it in this copy.'}
+   else if(r.k=='n')say='There is another page. Turn the jog dial one step further down.';
+   else if(r.k=='t')say=m?pg?'Turn up for the page before.':'Press the jog dial here to go back in this copy. The manual does not say how the camera does that.':'Turn the jog dial to move the arrow and press it to choose.';
+   else{const q=m?m.scr.find(x=>base(x.n)==r.x):MAIN.find(x=>x.n==r.x);say=q?.what||''}}}
+ $('#vf').innerHTML=h;$('#say').textContent=say;$('[data-a=thumb]').setAttribute('aria-pressed',thumb);
+ parent.postMessage({sim:{h:document.documentElement.offsetHeight+4,state:{on,title:[m?.n,s,s&&pages()[pg]?.t].filter(Boolean).join(' > '),lines:on?R.map((r,i)=>[i==cur,r.x,r.it?get(r.it):'']):[],ed:ed&&opts(ed.it)[ed.i],cancel:can}}},'*')}
+function press(){const r=rows()[cur];if(!r)return;
+ if(ed){const v=opts(ed.it)[ed.i];if(v!=ed.old){val.set(ed.it,v);last=[ed.it,ed.old];if(ed.it==SM)note='The camera now shows TURN POWER OFF. Switch it off, wait five seconds and switch it on again.'}ed=null;return}
+ if(r.k=='t'){if(s&&!pg){const n=s;s=null;cur=1+Math.max(0,screens(m).indexOf(n))}else if(m&&!s){if(m.n=='OPTION MENU')return close();cur=1+MAIN.indexOf(m);m=null}return}
+ if(r.k=='n')return next();if(r.go)return r.go();
+ const o=opts(r.it);if(!o.length)return;if(r.star){const v=get(r.it)=='Enable'?'Disable':'Enable';val.set(r.it,v);return}
+ ed={it:r.it,i:Math.max(0,o.indexOf(get(r.it))),old:get(r.it)}}
+const next=()=>{pg++;cur=0},close=()=>{on=false;m=s=null;pg=cur=0;ed=null;last=null};
+const NOCAN=()=>m?.n=='FILE'||['CAMERA ID','USER SW GAIN','BATTERY SETTING','UMID SET/INFO'].includes(s);
+function act(a){const c0=can;can=0;note='';
+ if(a=='thumb'){close();thumb=!thumb;note=thumb?'The menu stays closed while the thumbnails are open.':''}
+ else if(thumb&&/hold|menu|option/.test(a))note='The viewfinder shows THUMBNAIL OPEN. Press THUMBNAIL first to close the thumbnails.';
+ else if(a=='hold'){if(on)close();else on=true}
+ else if(a=='menu'){if(on)close();else note='One press opens the USER MENU, a short menu with lines of your own choice. The manual does not say which lines are in it from the factory, so it is not copied.'}
+ else if(a=='option'){close();on=true;m=M.find(x=>x.n=='OPTION MENU');cur=0}
+ else if(!on){if(a=='mcl')note='Without the menu, pulling this switch shows the screens with the settings of the camera, one after the other.'}
+ else if(a=='press')press();
+ else if(a=='mcl'){if(NOCAN())note='MENU CANCEL does not work on this screen (page 160).';
+  else if(ed&&opts(ed.it)[ed.i]!=ed.old||!ed&&last){if(!c0)can=1;else if(ed)ed=null;else{val.set(last[0],last[1]);last=null}}else note='Nothing to cancel yet: change a value first.'}
+ else{const d={up:-1,down:1}[a];if(!d)return;const R=rows();if(ed)ed.i=ed.it.range?Math.max(0,Math.min(opts(ed.it).length-1,ed.i-d)):Math.max(0,Math.min(opts(ed.it).length-1,ed.i+d));
+  else{last=null;let z=cur+d;if(R[z]?.k=='h')z+=d;if(z<0){if(s&&pg){pg--;cur=rows().length-2}}else if(z>=R.length){if(R.at(-1).k=='n')next()}else cur=z}}
+ draw()}
+function go(x){const [t,b,i]=x.split('.').map(Number),A=ALL[t],q=A?.scr[b],it=q?.items[i];close();can=0;note='';thumb=false;
+ if(!it){note='This line belongs to the menu of the clips, which this copy does not have.';return draw()}
+ if(!M.includes(A)){note='THUMBNAIL MENU, '+q.n+', '+it.n+': '+it.what+' This menu is not copied here.';return draw()}
+ on=true;m=A;s=base(q.n);const P=pages();pg=P.findIndex(p=>p.it.includes(it));if(pg<0){pg=0;cur=0;note=it.n+': '+it.what+' '+it.warn+' The camera does not show this line with the present SYSTEM MODE.'}else cur=rows().findIndex(r=>r.it==it);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'),l=e.target.closest('[data-l]');if(b)return act(b.dataset.a);if(!l)return;can=0;note='';const i=+l.dataset.l;if(ed&&i!=cur)ed=null;cur=i;press();draw()});
+$('#vf').addEventListener('keydown',e=>{const a={ArrowUp:'up',ArrowDown:'down',ArrowRight:'press',Enter:'press',Escape:'hold'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(g?.act)act(g.act);if(g?.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);act('hold');
+</script></body></html>

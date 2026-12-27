@@ -122,7 +122,6 @@ function shot(){const c=document.querySelector('#gl'),t=document.createElement('
   putCatalog()}
  const files=[...listed.filter(f=>!packed.has(f.as)),...packs].sort((a,b)=>a.as<b.as?-1:1);
  for(const f of ['index.html','site.js','site.css','catalog.js','find/0.json','problems.json','kit/kit.js'])if(!files.some(x=>x.as==f))throw Error(f+' is missing from the list of files');
- if(files.length>440)warn.unshift(`${files.length} files: a version of the site may hold 512`);
  {const size=files.map(f=>[fs.statSync(f.path).size,f.as]).sort((a,b)=>b[0]-a[0]),all=size.reduce((n,x)=>n+x[0],0);if(size[0][0]>25e6)warn.unshift(`${size[0][1]} is ${(size[0][0]/1e6).toFixed(1)} MB: a file may be 32 MB`);if(all>7e8)warn.unshift(`${(all/1e6).toFixed(0)} MB in all: the online copy may be 1 GB`)}
  /* what differs from the last publish */
  const live=fs.existsSync(LIVE)?JSON.parse(fs.readFileSync(LIVE)):{},next=Object.fromEntries(files.map(f=>[f.as,sha(fs.readFileSync(f.path))]));

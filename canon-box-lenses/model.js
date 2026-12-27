@@ -1,5 +1,5 @@
-/* Canon studio and field box lenses (UHD-DIGISUPER and DIGISUPER): 3D model of nine lenses. All sizes are in mm. Every outline, panel, lamp, screw and connector is measured in the size drawings
-   of the manual BT1-D004-C, p. 34-42. Colours follow Canon's product photos.
+/* Canon studio and field box lenses (UHD-DIGISUPER and DIGISUPER): 3D model of eleven lenses. All sizes are in mm. Every outline, panel, lamp, screw and connector is measured in the size drawings
+   of the manual BT1-D004-C, p. 34-42, and for the UJ86 of BT1-D004-B, p. 37. The XJ100: size drawing in Canon's brochure. Colours follow Canon's product photos.
    Scale: 1 unit = 25 mm (S = 0.04 units per mm). z = distance in front of the rear face, y = height above the lens axis, x = to the left as seen from the camera (the side with the indicator). */
 window.CBOX_BUILD=(k,model='uj122')=>{
 const T=k.T,S=.04,PI=Math.PI,deg=PI/180;
@@ -8,13 +8,15 @@ uj122af:{w:[225.4,123.2],h:'A',L:662,d:24.6,n:'UHD DIGISUPER 122AF',s:'UJ122×8.
 uj122:{w:[195.5,110.4],h:'A',L:637.4,n:'UHD DIGISUPER 122',s:'UJ122×8.2B 8.2-1000mm 1:1.7',is:1,uhd:1,gl:110.3,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'8.2 10 15 25 45 90 200 430 800 1000',nesd:1},
 uj111:{w:[190,103.8],h:'A',L:637.4,n:'UHD DIGISUPER 111',s:'UJ111×8.3B 8.3-925mm 1:1.7',is:1,uhd:1,gl:110.3,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'8.3 10 15 24 42 85 180 380 725 925',nesd:1},
 uj90:{w:[185.5,93.4],h:'B',L:610,n:'UHD DIGISUPER 90',s:'UJ90×9B 9-810mm 1:2.4',is:1,uhd:1,gl:106.6,iris:'- 2.4 2.8 4 5.6 8 11 16 22 C',zoom:'9 11 15 22 34 60 116 260 600 810'},
+uj86:{w:[186,104.2],h:'A',L:637.4,n:'UHD DIGISUPER 86',s:'UJ86×9.3B 9.3-800mm 1:1.7',is:1,uhd:1,gl:110.3,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'9.3 12 17 27 45 90 170 350 650 800'},
 uj66:{w:[184.6,92.5],h:'B',L:610,n:'UHD DIGISUPER 66',s:'UJ66×9B 9-600mm 1:1.7',is:1,uhd:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'9 10 14 20 30 50 92 185 410 600',sq:1},
 uj27:{w:[184,103],h:'C',L:550,n:'UHD DIGISUPER 27',s:'UJ27×6.5B 6.5-180mm 1:1.5',uhd:1,gl:89,iris:'1.5 2 2.8 4 5.6 8 11 16 22 C',zoom:'6.5 8 12 18 27 42 65 100 150 180',sq:1},
 xj95t:{w:[203.6,135],h:'B',L:610,n:'DIGISUPER 95 TELE',s:'XJ95×12.4B 12.4-1178mm 1:2.5',is:1,gl:106.6,iris:'- 2.5 2.8 4 5.6 8 11 16 22 C',zoom:'12.4 15 20 30 48 85 167 378 880 1178',sq:1},
+xj100:{w:[173.2,126.5],h:'B',L:610,n:'DIGISUPER 100',s:'XJ100×9.3B 9.3-930mm 1:1.7',is:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'9.3 11 15 23 37 65 130 295 700 930',sq:1},
 xj95:{w:[161,121.5],h:'B',L:610,n:'DIGISUPER 95',s:'XJ95×8.6B 8.6-820mm 1:1.7',is:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'8.6 10 14 21 34 60 115 265 610 820',sq:1},
 xj80:{w:[161.4,119.4],h:'B',L:610,n:'DIGISUPER 80',s:'XJ80×8.8B 8.8-710mm 1:1.7',is:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'8.8 10 14 21 33 55 104 220 500 710',sq:1}
 }[model]||{};
-const A=M.h=='A',B=M.h=='B',C27=M.h=='C',dz=M.d||0;
+const SM=model=='xj100'?4.6:0,A=M.h=='A',B=M.h=='B',C27=M.h=='C',dz=M.d||0;
 const body=k.mat('#1a1c1e',{roughness:.72,metalness:.08}),hoodm=k.mat('#121416',{roughness:.7,metalness:.1}),blk=k.mat('#17191b',{roughness:.5,metalness:.3}),blk2=k.mat('#101214',{roughness:.6,metalness:.2}),dk=k.mat('#040405',{roughness:.85}),pan=k.mat('#0c0d0f',{roughness:.45,metalness:.1}),lab=k.mat('#0e1012',{roughness:.6}),
  sil=k.mat('#c3c8ca',{metalness:.85,roughness:.28}),sat=k.mat('#b9bfc2',{metalness:.7,roughness:.42}),nik=k.mat('#3a3d3f',{metalness:.6,roughness:.4}),pla=k.mat('#1d2022',{roughness:.7}),btn=k.mat('#26292b',{roughness:.6}),ink='#e9ecec',gold='#d8b25a';
 /* ---- helpers in mm ---- */
@@ -95,7 +97,7 @@ const hr=(R,d,zf,lo)=>TH.map((t,i)=>{const x=C0[0]+Math.cos(t)*(R[i]-d);let y=C0
  const y0=A?[108,116]:B?[107.5,114.6]:[100.5,115];const zl=at(ZF,112)+.03;for(const s of [1,-1]){const o=A?[[47.5,115.6],[60,108],[97,108],[100.6,111],[100.6,113.6],[98,116],[49,116]]:B?[[62,114.4],[65.5,108],[104,108],[107.4,110],[106,112.4],[98,114.4]]:[[41,113.4],[60.5,100.5],[90,100.5],[95,104.5],[95,111],[91,115],[43,115]],i=A?[[55,114.6],[63.5,109],[94,109],[96.2,111],[96.2,113.4],[94,115],[56,115]]:B?[[77,114],[81,108.6],[103,108.6],[106,110.4],[104.6,112],[97,113.8]]:[[53.6,112],[62,106.4],[89,106.4],[92,108.6],[92,110.6],[90,112.6],[54.4,112.6]];
   const q=l=>l.map(([x,y])=>[x*s,y]);const g=G(hood);put(g,plate(q(o),.12,dk,.02),0,0,zl);put(g,plate(q(i),.1,k.mat('#000'),.02),0,0,zl+.13);line(g,[...q(o),q(o)[0]],.35,zl+.14,'#2b2e31')}
  /* feet under the front */
- {const zz=A?[434,454]:B?[390,414]:[374,395];
+ {const zz=A?[434,454]:B?[390-SM,414-SM]:[374,395];
   const sec=(z,f)=>[[-76.5,-136],[-72,-150],[-47,-150],[-43,-147.5],[43,-147.5],[47,-150],[72,-150],[76.5,-136]].map(([x,y])=>[x,y,z+dz-(f?(-136-y)/14*8:0)]);shr.add(loft([sec(zz[0]),sec(zz[1],1)],hoodm))}}
 /* ================= shroud with the recessed handles ================= */
 const HY=A?(dz?{a:()=>97.5,b:()=>86,c:73.5,d:56,e:53}:{a:z=>98.5-4.3*smooth(158,170,z),b:z=>97.6-12.3*smooth(156,184,z),c:73.3,d:55.5,e:52}):B?{a:()=>98.5,b:z=>97.4-10.4*smooth(160,179,z),c:74,d:59,e:52.5}:{a:z=>98.5-9*smooth(160,180,z),b:z=>97.8-11.3*smooth(159,181,z),c:75.5,d:53.4,e:52.5},deep=15;
@@ -103,30 +105,30 @@ const half=(kind,z,d=0)=>{const O=kind=='col'?BC:BO,X=y=>at(O,y)-d,p=[[0,121-d],
  p.push([X(h.a(z)),h.a(z)],[X(h.a(z)-.5)-(s?1.2:0),h.a(z)-.5],[X(h.b(z))-(s?2.4:0),h.b(z)],[X(h.b(z)-.3)-(s?deep:0),h.b(z)-.3],[X(h.c)-(s?deep:0),h.c],[X(h.c-.3)-(s?9:0),h.c-.3],[X(h.d)-(s?2.6:0),h.d],[X(h.e+.3)-(s?1.4:0),h.e+.3],[X(h.e),h.e]);
  for(const y of [35,20,8,-5,-20,-45,-70,-87.8,-101.3,-105.5,-112.6,-128,-133.5,-135.5+d])p.push([X(y),y]);return p};
 const ringB=(kind,z,d)=>{const f=typeof z=='function'?z:()=>z,h=y=>half(kind,f(y),d),q=half(kind,typeof z=='function'?400:z,d);return [...q.map(([x,y])=>[x,y,f(y)]),...q.slice(1).reverse().map(([x,y])=>[-x,y,f(y)])]};
-const zs=B?390:null,zend=y=>at(ZB,y)+3,SL=[];
-{const r=[['plain',74.4,.5],['plain',74.9,0],['plain',100,0]];const sl=[100.02,130,152,156,160,164,168,172,176,180,184,200,300,390].map(z=>['slot',z,0]);
- if(B)r.push(...sl,['plain',390.02,0],['plain',413.5,0],['plain',413.6,.7],['plain',414.4,.7],['plain',414.5,0],['plain',zend,0]);else r.push(...sl,['slot',y=>Math.min(zend(y),453+dz),0],['slot',zend,0]);
+const zs=B?390-SM:null,zend=y=>at(ZB,y)+3,SL=[];
+{const r=[['plain',74.4,.5],['plain',74.9,0],['plain',100,0]];const sl=[100.02,130,152,156,160,164,168,172,176,180,184,200,300,390-SM].map(z=>['slot',z,0]);
+ if(B)r.push(...sl,['plain',390.02-SM,0],['plain',413.5-SM,0],['plain',413.6-SM,.7],['plain',414.4-SM,.7],['plain',414.5-SM,0],['plain',zend,0]);else r.push(...sl,['slot',y=>Math.min(zend(y),453+dz),0],['slot',zend,0]);
  const rs=r.map(([a,z,d])=>ringB(a,z,d));
- const IN=p=>p[2]>=100.01&&p[2]<=(B?390.01:1e4)&&p[1]<=HY.a(p[2])+.02&&p[1]>=HY.e-.02&&Math.abs(p[0])>90;
+ const IN=p=>p[2]>=100.01&&p[2]<=(B?390.01-SM:1e4)&&p[1]<=HY.a(p[2])+.02&&p[1]>=HY.e-.02&&Math.abs(p[0])>90;
  shr.add(loft(rs,body,{c0:0,c1:0,crease:26,open:IN}));
  /* the handle channel on both sides, in black */
  const n0=6,n1=15;for(const s of [1,-1]){const v=r.filter(q=>q[0]=='slot').map(([a,z,d])=>{const f=typeof z=='function'?z:()=>z;return half('slot',typeof z=='function'?400:z,d).slice(n0,n1).map(([x,y])=>[s*x,y,f(y)])});
   const e=v[0],m=e.length,g=[];const last=p=>Math.abs(p[1]-HY.a(p[2]))<.02||Math.abs(p[1]-HY.e)<.02;const o=loft(v,blk2,{c0:0,c1:0,crease:26,open:last});shr.add(o);
   /* the ends of the channel */
-  for(const zz of B?[100.03,389.98]:[100.03]){const q=half('slot',zz,0).slice(n0,n1).map(([x,y])=>[s*x*S,y*S]),w=k.mesh(new T.ShapeGeometry(k.shape(q)),blk2);w.material=w.material.clone();w.material.side=T.DoubleSide;put(shr,w,0,0,zz)}
+  for(const zz of B?[100.03,389.98-SM]:[100.03]){const q=half('slot',zz,0).slice(n0,n1).map(([x,y])=>[s*x*S,y*S]),w=k.mesh(new T.ShapeGeometry(k.shape(q)),blk2);w.material=w.material.clone();w.material.side=T.DoubleSide;put(shr,w,0,0,zz)}
   if(s>0)pt('handle',o,{zoom:16,n:[1,.12,-.1],at:[116*S,78*S,250*S]});else pt('handle',o,{zoom:16,n:[-1,.12,-.1],at:[-116*S,78*S,250*S]})}
- if(B)for(const s of [1,-1])for(const y of [96.4,94,91.6,89.2])tube(shr,[[s*(at(BO,y)-1.6),y,182],[s*(at(BO,y)-1.6),y,388]],.45,nik)}
+ if(B)for(const s of [1,-1])for(const y of [96.4,94,91.6,89.2])tube(shr,[[s*(at(BO,y)-1.6),y,182],[s*(at(BO,y)-1.6),y,388-SM]],.45,nik)}
 /* frame on the side of the shroud: s = 1 for the indicator side; x reads to the right for someone looking at that side */
 const SF=(p,s,y,z,l=.05)=>{const t=(at(BO,y+3)-at(BO,y-3))/6;return F(p,s*(at(BO,y)+l),y,z,[0,0,-s],[s*t,1,0])};
 /* rear blocks of the handle strips and the fasteners */
 for(const s of [1,-1]){const g=SF(shr,s,75.2,88.5,0);put(g,plate(rr(11.5,23.1,1.2),.8,blk2,.3),0,0,-.1);
- if(B){const h=SF(shr,s,75.2,401.6,0);put(h,plate(rr(11.7,23.1,1.2),.8,blk2,.3),0,0,-.1)}
+ if(B){const h=SF(shr,s,75.2,401.6-SM,0);put(h,plate(rr(11.7,23.1,1.2),.8,blk2,.3),0,0,-.1)}
  if(!dz){const h=SF(shr,s,84.5,118,-1.2),b=G(h),e=s*13.4;const o=[[-17,-11],[-15.5,-12.5],[15.5,-12.5],[17,-11],[17,11],[15.5,12.5],[-15.5,12.5],[-17,11]].map(([x,y])=>[x,y]);put(b,plate(o,3.2,blk,.9),0,0,-1);put(b,box(34,25,12,blk2),0,0,-13);
   const fx=s>0?-14.8:14.8;put(b,plate(rr(2.1,6.6,2),.1,dk,.02),fx,.2,2.95);const q=txt('PUSH',3.6);q.rotation.z=-PI/2;put(b,q,fx+(s>0?5.4:-5.4),.2,2.98);
   pt('fastener',b,{zoom:6,n:[0,0,1]})}}
 /* tally lights */
 const tlm=()=>k.mat('#3a3436',{roughness:.35}),tly=[];
-for(const s of [1,-1]){const m=tlm();let g;if(B){g=SF(shr,s,75.5,446,0);const o=[[-31.8,-23],[-31.8,23],[26,23],[30.4,21.6],[32.6,17],[29.6,-17.6],[28,-21.6],[23.5,-23]].map(([x,y])=>[(s>0?-1:1)*x,y]);const e=plate(o,.9,m,.3);put(g,e,0,0,-.2);tly.push(e);pt('tally',g,{zoom:8,n:[0,0,1]})}
+for(const s of [1,-1]){const m=tlm();let g;if(B){g=SF(shr,s,75.5,446-SM,0);const o=[[-31.8,-23],[-31.8,23],[26,23],[30.4,21.6],[32.6,17],[29.6,-17.6],[28,-21.6],[23.5,-23]].map(([x,y])=>[(s>0?-1:1)*x,y]);const e=plate(o,.9,m,.3);put(g,e,0,0,-.2);tly.push(e);pt('tally',g,{zoom:8,n:[0,0,1]})}
  else{const z=(A?531.5:458)+dz,p=F(shr,s*112.55,114.55,z,[0,0,-s],[-s*.42,.6,0]);g=p;const e=plate(rr(28.5,3.5,3.4),.5,m,.15);p.add(e);tly.push(e);pt('tally',p,{zoom:8,n:[0,0,1]})}}
 /* lettering, measured on the indicator side and mirrored on the other */
 for(const s of [1,-1]){const w=(t,cap,W,y)=>{const g=SF(shr,s,y,99.3,.12);put(g,ft(t,cap,W),-s*W/2,0,0);return g};
@@ -236,7 +238,7 @@ const bk=F(cam,0,0,0,[-1,0,0],[0,1,0]),R=(x,y)=>[(x-784)/5.794,(774-y)/5.794];
  if(!M.af){
  {const p=[[1268,811],[1268,927],[1142,927]];for(let i=1;i<10;i++){const t=(270-18*i)*deg;p.push([1142+57*Math.cos(t),869-58*Math.sin(t)])}p.push([1142,811]);wr(p)}
  {const g=G(bk,...R(1334,1005),.14);g.add(ring(10.6,9.8,.7,blk));g.add(cyl(9.8,.08,k.mat('#08090a')));scr(bk,...R(1386,1060),.14,2.4)}
-  if(!A)for(const [x,y,r] of [[-82.5,-25.5,9.6],[-57.3,-14,8.9]]){const g=G(bk,x,y,.14);g.add(ring(r+.7,r,.6,blk));g.add(cyl(r,.08,k.mat('#08090a')))}
+  if(!A||model=='uj86')for(const [x,y,r] of [[-82.5,-25.5,9.6],[-57.3,-14,8.9]]){const g=G(bk,x,y,.14);g.add(ring(r+.7,r,.6,blk));g.add(cyl(r,.08,k.mat('#08090a')))}
  }else{const g=G(bk,35.5,-63,.13);g.add(plate(rr(15.8,7.7,4),.08,k.mat('#08090a'),.02));const h=G(bk,74.6,-35,.13);h.add(plate(rr(8.6,31,3),.08,k.mat('#0b0c0e'),.02))}
  for(const l of [[[145,372],[205,362],[210,374],[210,750],[196,765],[145,765],[133,750]],[[133,912],[146,902],[198,902],[210,914],[210,1140],[202,1153],[150,1163],[133,1152]]])line(bk,[...l.map(([x,y])=>R(x,y)),R(...l[0])],.3,.2,'#07080a');}
 /* V-wedge that hangs on the camera's own wedge */
