@@ -1,2 +1,14 @@
-/* Security plate of the Model 210: the drawing of Appendix A in the maker's user guide. */
-var STPLATE='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=';
+/* Plate of the Model 210. Words and places: user guide, page 34. */
+var STPLATE = STPlateDraw(1005, 1557, D => {
+  D.head(210, 502, 182); D.t('Assign to Left Headphone', 309, 328, 22, 'r'); D.t('Assign to Right Headphone', 359, 328);
+  const S2 = D.sw(249, 486, 132, 56, 8, 270, 14.3), S3 = D.sw(249, 558, 132, 56, 8, 270, 14.3), S1 = D.sw(839, 576, 132, 56, 8, 859, 14.2);
+  ['Line In 2', 'Line In 1', 'IFB Channel 2 (Pin 3)', 'IFB Channel 1 (Pin 2)'].forEach((s, i) => D.lead(S2, [4 - i], s, 244, 359 + i * 24, 'l', 1)); ['IFB Channel 1 (Pin 2)', 'IFB Channel 2 (Pin 3)', 'Line In 1', 'Line In 2'].forEach((s, i) => D.lead(S2, [5 + i], s, 393, 359 + i * 24, 'r', 1));
+  D.t('Switch SW2', 240, 503, 22, 'r'); D.t('Headphone Sources', 240, 527, 22, 'r'); D.t('Switch SW3', 240, 575, 22, 'r'); D.t('Operating Modes', 240, 599, 22, 'r');
+  D.lead(S3, [1, 2], 'Main Button', 245, 666, 'l'); D.lead(S3, [3], 'Talkback Button', 245, 690, 'l'); D.lead(S3, [4], 'Headphone Controls', 245, 714, 'l'); D.lead(S3, [8], 'System Mode', 393, 666, 'r'); D.lead(S3, [7], 'Main Output Source', 393, 690, 'r'); D.lead(S3, [6], 'Headphone Minimum', 393, 714, 'r'); D.lead(S3, [5], 'Headphone Reverse', 393, 738, 'r');
+  D.lead(S1, [8], 'Phantom Power (P48)', 834, 383, 'l', 1); D.lead(S1, [7], 'Relay Mode', 834, 408, 'l', 1); D.lead(S1, [6], 'Headphone Stereo/Mono', 834, 432, 'l', 1); D.gain(S1, 834, [458, 482, 506, 530, 554], 763, 746);
+  D.t('Compressor', 797, 592, 22, 'r'); D.t('Active LED', 790, 616, 22, 'r'); D.dot(813, 603); ['Switch SW1', 'Phantom Power', 'Relay Mode', 'Headphone Stereo/Mono', 'Mic Preamp Gain'].forEach((s, i) => D.t(s, 963, 651 + i * 24.2, 22, 'r'));
+  D.block(57, 846, 'Main Button', [['dd', 'Push to Mute', 876], ['ud', 'Push to Talk', 906], ['du', 'Latching', 935], ['uu', 'Hybrid', 965]], 113); D.block(57, 1013, 'Talkback Button', [['d', 'Push to Talk', 1043], ['u', 'Hybrid', 1073]], 87); D.block(57, 1120, 'Headphone Controls', [['d', 'Level/Level', 1150], ['u', 'Level/Balance', 1180]], 87);
+  D.block(337, 846, 'Headphone Reverse', [['d', 'Normal', 876], ['u', 'Reverse', 906]], 367); D.block(337, 954, 'Headphone Minimum', [['d', '–40 dB', 984], ['u', 'Full Mute', 1014]], 367); D.block(337, 1062, 'Main Output Source', [['d', 'Mic Preamplifier', 1092], ['u', 'Compressor', 1121]], 367); D.block(337, 1169, 'System Mode', [['d', 'On-Air', 1199], ['u', 'Production', 1229]], 367);
+  D.block(628, 846, 'Phantom Power (P48)', [['d', 'Off', 876], ['u', 'On', 906]], 659); D.block(628, 954, 'Relay Mode*', [['d', 'Follows Main Out', 984], ['u', 'Follows Talkback Out', 1014]], 659); D.block(628, 1062, 'Headphone Stereo/Mono', [['d', 'Stereo', 1092], ['u', 'Mono', 1121]], 659);
+  D.t('*', 632, 1170, 26); D.t('Relay function provided only', 650, 1169); D.t('on units with serial numbers', 650, 1198); D.t('M210-01151 and later.', 650, 1226); D.name(218, 1440, 276); D.t('31049 Rev A', 652, 1509);
+});
