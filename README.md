@@ -1,6 +1,6 @@
 # Broadcast gear guide
 
-Interactive guides to 2163 broadcast and camera products from 99 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
+Interactive guides to 2166 broadcast and camera products from 99 makers. Turn a 3D model, click a button, connector or light to read what it does, and practise the menus where the maker documents them. Every explanation links to its page in the maker's manual.
 
 These are independent guides, not made or approved by the makers. Product names belong to their owners. The explanations are written in our own words; the manuals are linked, not included. Each guide says what could not be confirmed. "Known quirks" are user reports from other sources, kept apart from the manual content.
 
@@ -2286,6 +2286,9 @@ The first build opens every guide in a browser, so it takes a while. Lines that 
 - [TASCAM DR-701D recorder](tascam-dr-701d/)
 - [TASCAM DR-70D recorder](tascam-dr-70d/)
 - [TASCAM DR-V1HD video recorder](tascam-dr-v1hd/)
+- [TASCAM HS-2 two-channel recorder](tascam-hs-2/)
+- [TASCAM HS-4000 four-channel recorder](tascam-hs-4000/)
+- [TASCAM HS-8 eight-track recorder](tascam-hs-8/)
 - [TASCAM Model 12, 16 and 24](tascam-model/)
 - [TASCAM Sonicview 16 and 24](tascam-sonicview/)
 
