@@ -74,5 +74,7 @@ const draw=(x,W0,H0,s)=>{const W=1600,H=Math.round(1600*H0/W0),hit=[];x.save();x
   x.restore();for(const q of hit){q.x=q.x*Z+W/2*(1-Z);q.y=q.y*Z+H/2-398*Z;q.w*=Z;q.h*=Z}}
  x.restore();return hit};
 /* pages that the manual does not draw */
-return{und,vis,opt,MENU,PG,TOP,INP,FUNCS,FN,IP,SC,S0,V,val,key,pages,grey,sel,fk,lit,MAP,draw}})();
+/* the page names the monitor. The manual of the PVM-2541 and PVM-1741 has MANUAL ADJUSTMENT on p. 24 */
+const name=id=>{const old=id&&!/a$/.test(id),r=PG.s.rows.find(r=>/^PVM/.test(r[1]));r[1]=(id||'pvm2541a').replace('pvm','PVM-').replace(/a$/,'A');r[4]='Name and serial number of the monitor. The manual draws the page of the PVM-2541'+(old?'':'A');PG.c.rows.forEach((r,i)=>{if(i>0&&i<5)r[5]=old?24:23})};
+return{name,und,vis,opt,MENU,PG,TOP,INP,FUNCS,FN,IP,SC,S0,V,val,key,pages,grey,sel,fk,lit,MAP,draw}})();
 if(typeof module!='undefined')module.exports=PA;

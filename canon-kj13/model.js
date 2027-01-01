@@ -63,7 +63,7 @@ for(const [u,h] of [[19.3,-9],[18.6,10.6],[5.5,20.4],[-5.3,20.4],[-18.4,10.6],[-
 const fb=G(rear);turn(fb,[[12.9,29.9],[12.9,30.5],[13.3,30.9],[19.4,30.9],[19.8,30.5],[19.8,29.9]],blk,60,112*deg,214*deg);
 {const c=C(fb,16.4,133,30.4);put(c,rb(16.5,6.8,4,1,blk2,.4),0,0,-.8);dot(C(fb,18.6,116.5,31),0,0,.45,.05,'#0a0b0c')}
 pt('fbring',fb,{zoom:5,n:[-.5,.8,-.6],at:[-1.2,1.55,.97]});
-{const ax=F(rear,KTS?-34.2:-32.6,0,16,[0,0,1],[-1,-.1,0]);/* z points up along the screw */const Ln=KTS?[36,12.6,50.8]:[15.6,13,30.5];
+{const ax=F(rear,KTS?-34.2:-32.6,0,16,[0,0,-1],[-1,.1,0]);/* z points up along the screw */const Ln=KTS?[36,12.6,50.8]:[15.6,13,30.5];
  for(const z of [-1.8,4.6])put(ax,rb(6.6,9,3,1,blk2,.4),0,-2.4,z);put(ax,cyl(3.1,Ln[0]-7,sil),0,0,7);put(ax,cyl(1.6,3,sil),0,0,2);
  const kn=G(ax,0,0,Ln[0]);put(kn,cyl(3.2,1.6,sil,{top:4}),0,0,-1.4);kn.add(cyl(3.85,Ln[1],blk2,{seg:28}));for(let i=0;i<26;i++){const a=i/26*2*PI,b=box(.5,.6,Ln[1]-.8,blk2);b.rotation.z=a;put(kn,b,3.85*Math.cos(a),3.85*Math.sin(a),Ln[1]/2)}put(kn,cyl(3.2,Ln[2]-Ln[0]-Ln[1],sil,{top:2.9}),0,0,Ln[1]);
  pt('fblock',kn,{zoom:4,n:[-1,.35,-.5],at:[0,0,.5],press:[0,0,0]})}

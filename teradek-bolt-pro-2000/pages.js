@@ -1,0 +1,3 @@
+/* Two documents of Teradek: the quick start guide (one sheet, two PDF pages without page numbers) and the Bolt Manager manual (6 numbered pages, copy at the shop Adorama). */
+const G2 = 'https://cdn.teradek.com/Public/Bolt/Docs/Teradek_Bolt_Pro_2000_Quick_Start_Guide_v1_0114.pdf', BM = 'https://www.adorama.com/col/productManuals/TE100032.pdf', PAGE = { a1: ['Quick start guide, page 1', G2 + '#page=1'], a2: ['Quick start guide, page 2', G2 + '#page=2'], sh: ['Bolt Pro 2000 transmitter at Adorama', 'https://www.adorama.com/tebolt991.html'] }, PAGE_URL = k => PAGE[k][1];
+for (let n = 2; n < 7; n++) PAGE['m' + n] = ['Bolt Manager manual, page ' + n, BM + '#page=' + n];

@@ -1,5 +1,5 @@
-/* Canon studio and field box lenses (UHD-DIGISUPER and DIGISUPER): 3D model of eleven lenses. All sizes are in mm. Every outline, panel, lamp, screw and connector is measured in the size drawings
-   of the manual BT1-D004-C, p. 34-42, and for the UJ86 of BT1-D004-B, p. 37. The XJ100: size drawing in Canon's brochure. Colours follow Canon's product photos.
+/* Canon studio and field box lenses (UHD-DIGISUPER and DIGISUPER): 3D model of twelve lenses. All sizes are in mm. Every outline, panel, lamp, screw and connector is measured in the size drawings
+   of the manual BT1-D004-C, p. 34-42, and for the UJ86 of BT1-D004-B, p. 37. The XJ100 and XJ76: size drawings in Canon's brochures. Colours follow Canon's product photos.
    Scale: 1 unit = 25 mm (S = 0.04 units per mm). z = distance in front of the rear face, y = height above the lens axis, x = to the left as seen from the camera (the side with the indicator). */
 window.CBOX_BUILD=(k,model='uj122')=>{
 const T=k.T,S=.04,PI=Math.PI,deg=PI/180;
@@ -14,7 +14,8 @@ uj27:{w:[184,103],h:'C',L:550,n:'UHD DIGISUPER 27',s:'UJ27×6.5B 6.5-180mm 1:1.5
 xj95t:{w:[203.6,135],h:'B',L:610,n:'DIGISUPER 95 TELE',s:'XJ95×12.4B 12.4-1178mm 1:2.5',is:1,gl:106.6,iris:'- 2.5 2.8 4 5.6 8 11 16 22 C',zoom:'12.4 15 20 30 48 85 167 378 880 1178',sq:1},
 xj100:{w:[173.2,126.5],h:'B',L:610,n:'DIGISUPER 100',s:'XJ100×9.3B 9.3-930mm 1:1.7',is:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'9.3 11 15 23 37 65 130 295 700 930',sq:1},
 xj95:{w:[161,121.5],h:'B',L:610,n:'DIGISUPER 95',s:'XJ95×8.6B 8.6-820mm 1:1.7',is:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'8.6 10 14 21 34 60 115 265 610 820',sq:1},
-xj80:{w:[161.4,119.4],h:'B',L:610,n:'DIGISUPER 80',s:'XJ80×8.8B 8.8-710mm 1:1.7',is:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'8.8 10 14 21 33 55 104 220 500 710',sq:1}
+xj80:{w:[161.4,119.4],h:'B',L:610,n:'DIGISUPER 80',s:'XJ80×8.8B 8.8-710mm 1:1.7',is:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'8.8 10 14 21 33 55 104 220 500 710',sq:1},
+xj76:{w:[160.4,104.6],h:'B',L:610,n:'DIGISUPER 76',s:'XJ76×9B 9-690mm 1:1.7',one:1,gl:106.6,iris:'1.7 2 2.8 4 5.6 8 11 16 22 C',zoom:'9 11 15 21 33 55 103 215 480 690',sq:1}
 }[model]||{};
 const SM=model=='xj100'?4.6:0,A=M.h=='A',B=M.h=='B',C27=M.h=='C',dz=M.d||0;
 const body=k.mat('#1a1c1e',{roughness:.72,metalness:.08}),hoodm=k.mat('#121416',{roughness:.7,metalness:.1}),blk=k.mat('#17191b',{roughness:.5,metalness:.3}),blk2=k.mat('#101214',{roughness:.6,metalness:.2}),dk=k.mat('#040405',{roughness:.85}),pan=k.mat('#0c0d0f',{roughness:.45,metalness:.1}),lab=k.mat('#0e1012',{roughness:.6}),
@@ -132,7 +133,7 @@ for(const s of [1,-1]){const m=tlm();let g;if(B){g=SF(shr,s,75.5,446-SM,0);const
  else{const z=(A?531.5:458)+dz,p=F(shr,s*112.55,114.55,z,[0,0,-s],[-s*.42,.6,0]);g=p;const e=plate(rr(28.5,3.5,3.4),.5,m,.15);p.add(e);tly.push(e);pt('tally',p,{zoom:8,n:[0,0,1]})}}
 /* lettering, measured on the indicator side and mirrored on the other */
 for(const s of [1,-1]){const w=(t,cap,W,y)=>{const g=SF(shr,s,y,99.3,.12);put(g,ft(t,cap,W),-s*W/2,0,0);return g};
- if(M.uhd){const g=SF(shr,s,36.1,114.6,.12),f=(a,b,r)=>{const q=rr(a,b,r);line(g,[...q,q[0]],.45,.02,gold)};f(14.6,9.2,2.6);f(13.5,8.1,1.8);put(g,ft('4K',12.4,19.7,gold),0,0,.05)}else put(SF(shr,s,34.8,111.4,.12),ft('HD',12.5,23.6),0,0,.02);
+ if(M.uhd){const g=SF(shr,s,36.1,114.6,.12),f=(a,b,r)=>{const q=rr(a,b,r);line(g,[...q,q[0]],.45,.02,gold)};f(14.6,9.2,2.6);f(13.5,8.1,1.8);put(g,ft('4K',12.4,19.7,gold),0,0,.05)}else if(M.one)put(SF(shr,s,-53.4,374,.12),ft('HD',20.5,39),0,0,.02);else put(SF(shr,s,34.8,111.4,.12),ft('HD',12.5,23.6),0,0,.02);
  if(M.is)put(SF(shr,s,M.uhd?30.2:31.7,M.uhd?178.2:172.2,.12),ft('IMAGE STABILIZER',7.1,76),0,0,.02);
  if(model=='xj95t'){const g=SF(shr,s,-54.1,99.3,.12);const a=ft('DIGISUPER 95',20.5,160.8),b=ft('TELE',15,39.2);if(s>0){put(g,b,-19.6,-2.7,0);put(g,a,-42.8-80.4,0,0)}else{put(g,a,80.4,0,0);put(g,b,164.4+19.6,-2.7,0)}}else w(M.n,M.uhd?17.3:20.5,M.w[0],M.uhd?-57:-54.1);w(M.s,6.4,M.w[1],-74.6)}
 pt('shroud',shr.children.find(o=>o.isMesh),{zoom:26,n:[1,.1,0],at:[124*S,-10*S,300*S]});
@@ -149,13 +150,13 @@ const PF=(s,y,z,l=0,up)=>{const t=(up??(y>-12))?(112.4-119.8)/114.8:(119.8-117.2
 /* lamps: one material per lamp, lit by the practice page */
 const LED={},glow=(o,c)=>{const g=new T.Mesh(o.geometry,new T.MeshBasicMaterial({color:new T.Color(c).convertSRGBToLinear()}));g.position.z=.05*S;g.scale.set(1.01,1.01,1);g.visible=false;o.add(g);return g},led=(p,id,x,y,z,c)=>{const o=plate(rr(2.5,.98,.95),.25,k.mat('#4a4340',{roughness:.4}),.05);LED[id]=glow(o,c);put(p,o,x,y,z)};
 const TLY=tly.map(o=>glow(o,'#ffffff'));
-/* ---------- indicator side: coordinates measured in the drawing (7.7 px per mm) ---------- */
+/* ---------- indicator side: coordinates measured in the drawing (7.70 px per mm) ---------- */
 const PX=7.7,ipl=PF(1,42.2,49.17,0,true),I=(x,y)=>[(x-239)/PX,(494-y)/PX],ind=G(ipl,0,0,.1);
 {const w=318/PX/2,h=848/PX/2,o=[[-w,-h],[w,-h],...[0,1,2,3,4,5,6].map(i=>[w-6+6*Math.cos(i*PI/12),h-6+6*Math.sin(i*PI/12)]),...[0,1,2,3,4,5,6].map(i=>[-w+6-6*Math.sin(i*PI/12),h-6+6*Math.cos(i*PI/12)])];const b=plate(o,3.4,pan,.3);ind.add(b);pt('indicator',ind,{zoom:11,n:[0,.05,1],at:[0,0,.1]});
  const J=(x,y,t,hh,al=0)=>{const q=ft(t,hh),W=q.userData.W,p=I(x,y);put(ind,q,p[0]-al*W/2,p[1],3.5)};
  const L=(id,x,y,c)=>led(ind,id,...I(x,y),3.4,c);const ln=(a,b,c,d,e)=>line(ind,[I(a,b),I(c,d)],e,3.48);
  for(const [x,y] of [[107,94],[369,893]])scr(ind,...I(x,y),3.4,1.9);
- J(309,118,'POWER LOW',2.9,1);L('low',338,118,'#ff2d18');ln(95,141,381,141,.7);ln(95,600,381,600,.7);ln(238,157,238,550,.6);
+ J(309,118,'POWER LOW',2.9,1);L('low',338,118,'#ff2d18');ln(95,141,381,141,.7);if(M.one){const c=I(238,691),q=rr(18.85,10,.9);line(ind,[...q,q[0]].map(([x,y])=>[x+c[0],y+c[1]]),.35,3.48)}else ln(95,600,381,600,.7);ln(238,157,238,550,.6);
  M.iris.split(' ').forEach((t,i)=>{if(t=='-')return;const y=164+38.4*i;L('i'+i,138,y,'#ff2d18');J(169,y,t,2.3,-1)});
  M.zoom.split(' ').forEach((t,i)=>{const y=164+38.4*i;L('z'+i,338,y,'#ffa51e');J(309,y,t,2.3,1)});
  J(138,543,'IRIS',2.9);J(338,543,'ZOOM',2.9);
@@ -187,7 +188,7 @@ const DF=(s,y,z,l=0)=>{const x=121.2-(-105.5-y);return F(rear,s*(x+l*.707),y-l*.
 const servo=(p,x,y,r=11.15)=>{const g=G(p,x,y,0),w=14.15,h=14.6;put(g,plate([[-w,-h+2],[-w+2,-h],[w-2,-h],[w,-h+2],[w,h-2],[w-2,h],[-w+2,h],[-w,h-2]],1.4,sat,.3),0,0,1);for(const a of [-1,1])for(const b of [-1,1])scr(g,a*11.5,b*11.6,2.4,1.9);
  g.add(cyl(r,14.6,sat));put(g,ring(r+.35,r-1.2,3.2,sil),0,0,12);put(g,cyl(r-1.2,.3,dk),0,0,14.5);put(g,ring(r-2.4,r-3.1,1.1,nik),0,0,14.4);return g};
 {const g=DF(1,-121,(73.9-(242-49)/PX));put(g,plate(rr(22.6,21.7,3.6),1.1,pan,.25),0,0,-.05);const X=x=>(x-242)/PX;for(const [x,y] of [[109,1],[374,1],[109,-1],[374,-1]])scr(g,X(x)+(x<200&&y<0?0:0),y*17.6,1.05,2);
- const top=lo1;if(C27){pill(rear.add?PF(1,-99.6,49.2,.05):0,[0,0],40.1,[['TO SERVO CONTROL',0]]);const c=servo(g,0,0);pt('servol',c,{zoom:4.6,n:[0,0,1]})}
+ const top=lo1;if(C27||M.one){pill(rear.add?PF(1,-99.6,49.2,.05):0,[0,0],40.1,[['TO SERVO CONTROL',0]]);const c=servo(g,0,0);pt('servol',c,{zoom:4.6,n:[0,0,1]})}
  else{const q=F(rear,at(BC,-99.8)+.02,-99.8,49.2,[0,0,-1],[.04,1,0]);pill(q,[0,0],40.1,[['TO SERVO CONTROL',(205-238)/PX],['AUX.',(346-238)/PX]]);
   const c=servo(g,X(184),0);pt('servol',c,{zoom:4.6,n:[0,0,1]});const a=G(g,X(348),2.6,1);a.add(ring(5.8,4.2,1.8,k.mat('#26292b',{roughness:.6})));a.add(cyl(4.5,6.6,sat));put(a,ring(4.6,3.6,.7,sil),0,0,6.2);put(a,cyl(3.6,.1,dk),0,0,6.75);pt('aux',a,{zoom:3.6,n:[0,0,1]})}}
 /* ---------- the other side: display or cover, IS switches, extender, DC input ---------- */

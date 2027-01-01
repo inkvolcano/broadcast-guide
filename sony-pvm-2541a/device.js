@@ -1,6 +1,6 @@
-/* Sony PVM-2541A and PVM-1741A. Source: Operating Instructions 4-461-017-12(1), © 2012 Sony. Printed page = PDF page. */
+/* Sony PVM-2541A and PVM-1741A, source: Operating Instructions 4-461-017-12(1), © 2012 Sony. PVM-2541 and PVM-1741, source: 4-284-713-15(1), © 2011 Sony. Printed page = PDF page. */
 {
-const A25=['pvm2541a'],A17=['pvm1741a'];
+const A25=['pvm2541a'],A17=['pvm1741a','pvm1741'];
 const inb=(id,n,at,i,k)=>({id,n:n+' button',label:n,g:'btn',what:'Shows the signal of the '+at+'.',p:[10,11],k:'input source select switch ingang kiezen '+k,go:'act:in'+i});
 const controls=[
 {id:'screen',n:'Screen',g:'front',what:'The OLED panel. The menu, scopes and markers appear on it too.',spec:[['Picture, 2541A','543.4 × 305.6 mm, 24.6 inch'],['Picture, 1741A','365.8 × 205.7 mm, 16.5 inch'],['Pixels','1920 × 1080, 16:9, 10 bits per colour'],['Viewing angle','89° to each side (contrast over 10:1)']],use:'Let it warm up for more than 30 minutes for a stable picture. Black bars appear when the picture has another shape than the panel. That is not a fault.',warn:'Still pictures, markers, menus and black bars can burn in for good. Turn off the ones you do not need and keep the screen saver on.',p:[6,34,35],k:'display oled panel burn-in inbranden beeldscherm black bars',go:'act:menu'},
@@ -68,7 +68,8 @@ const DIM={
   fr:{t:13,e:230,s:[28,33,206,215],h:[44.2,79.2,144.2,179.2],top:[18.5,29,38,52],bars:[[169.5,184.5]],low:[215.5,228.5],ts:20.5,sc:[[-10,23.5],[-10,222]],tab:222.8},side:[16,[34.5,255.2],0],
   foot:{x:186,f:-35,b:126,pads:[[-25],[41],[116]],sq:[[-12,2],[12,2],[-12,28],[12,28]]}}};
 function build(k,model){
- const T=k.T,add=k.put,P=k.part,D=DIM[model]||DIM.pvm2541a,BIG=D==DIM.pvm2541a,M=(c,r,m=.1,o={})=>k.mat(c,{roughness:r,metalness:m,...o});
+ PA.name(model);
+ const T=k.T,add=k.put,P=k.part,D=DIM[/1741/.test(model)?'pvm1741a':'pvm2541a'],BIG=D==DIM.pvm2541a,M=(c,r,m=.1,o={})=>k.mat(c,{roughness:r,metalness:m,...o});
  const CAB=M('#131516',.66,.06),CASE=M('#131516',.66,.1),PANEL=M('#111314',.68,.06),BLK=M('#0b0c0d',.6),DARK=M('#040505',.95,0),KEY=M('#0f1112',.5,.08),NIC=M('#a39a86',.32,.6),GOLD=M('#d9b45a',.3,.8),PLATE=M('#8f8f89',.4,.45),LINE='#e3e6e6',KNOB=M('#121415',.48,.12),RUB=M('#0f1011',.88,0),SCR=M('#5a5d60',.4,.6),EDGE=M('#2c2f31',.6);
  const H=D.H,Y=v=>U(H/2-v),W=U(D.W),line=k.mat(LINE);
  const flat=(L,z,m)=>{const v=[];for(const[x,y,w,h]of L){const a=x-w/2,b=y-h/2,c=x+w/2,d=y+h/2;v.push(a,b,z,c,b,z,c,d,z,a,b,z,c,d,z,a,d,z)}const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();const o=k.mesh(g,m);o.castShadow=false;return o};
@@ -171,7 +172,11 @@ const url='https://archive.org/download/sony-pdf-repository-7b87dece9c8e/PVM-254
 const intro=(n,x)=>`A ${n}-inch OLED monitor to judge the picture of a camera or a production, with SDI, HDMI and composite inputs. ${x} Click any part to see what it does.`;
 /* camera places for each size: distance, floor, height and place of the buttons, middle of the connectors */
 const place=(d,f,b,bx,c)=>({floor:f,dist:d,views:{three:{n:'Overview',az:-24,el:10,d},front:{n:'Front',az:0,el:0,d:d*.95},ctrl:{n:'Buttons',az:0,el:8,d:7.5,t:[bx,b,0]},side:{n:'Side',az:90,el:0,d:d*.9},rear:{n:'Back',az:180,el:0,d:d*.95},rq:{n:'Back, angled',az:148,el:16,d},con:{n:'Connectors',az:172,el:6,d:6.5,t:c},under:{n:'Underneath',az:168,el:-42,d:d*.9}}});
-Guide({title:'Sony PVM-2541A',maker:'Sony',intro:intro('24.6','It works on mains power.'),example:'brightness',
+const old2='https://archive.org/download/sony-pdf-repository-17c294443ac2/PVM-2541PVM-1741.pdf';
+/* the earlier PVM-2541 and PVM-1741: the same drawings, sizes and menus in their own manual, so the texts are the same with the other name */
+const ren=o=>typeof o=='string'?o.replace(/(2541|1741)A/g,'$1'):Array.isArray(o)?o.map(ren):o&&typeof o=='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,['go','c','m','id'].includes(k)?v:ren(v)])):o;
+const P24=['MANUAL ADJUSTMENT','ADJUST GAIN','ADJUST BIAS','COPY FROM'],tabO=ren(tabs).map(t=>({...t,items:t.items.map(i=>P24.includes(i.n)?{...i,p:24}:/^COLOR TEMP$/.test(i.n)&&/^c\./.test(i.go)?{...i,what:i.what+' From serial number 3100001 on, D65 and D93 have a small offset that makes the panel look the same as other kinds of screen.'}:i)}));
+const G={title:'Sony PVM-2541A',maker:'Sony',intro:intro('24.6','It works on mains power.'),example:'brightness',
  models:[{id:'pvm2541a',n:'PVM-2541A',over:{title:'Sony PVM-2541A'}},{id:'pvm1741a',n:'PVM-1741A',over:{title:'Sony PVM-1741A',...place(14.5,-3.22,-2.6,1.4,[3,-.5,-1.8]),intro:intro('16.5','It works on mains power or 12 volts, and fits in a 19-inch rack.')}}],
  manual:{name:'PVM-2541A/PVM-1741A Operating Instructions (PDF)',url,date:'Sony, document 4-461-017-12(1), © 2012',note:'The Internet Archive hosts this copy of Sony\'s manual. One manual covers both monitors.'},
  groups:[{id:'front',n:'Screen, tally and sound',zoom:14},{id:'btn',n:'Buttons, knob and light',zoom:8},{id:'sig',n:'Video and audio connectors',zoom:7},{id:'ctl',n:'Remote control',zoom:6},{id:'pow',n:'Power',zoom:7},{id:'case',n:'Case and mounting',zoom:14}],
@@ -217,5 +222,9 @@ Guide({title:'Sony PVM-2541A',maker:'Sony',intro:intro('24.6','It works on mains
  'The manual gives no factory value or range for many settings, so those stay empty or do not change.',
  'The manual does not draw the small adjustment windows, the names of the F buttons on the screen, the signal format display or the H/V DELAY picture. The copy gives those in plain text.',
  'The manual does not draw the MONITOR and CONTROLLER pages of the REMOTE menu. The copy gives those as a plain text list, not as a screen.'],
- sources:[['PVM-2541A','2541a'],['PVM-1741A','1741a']].map(([n,m])=>({n:'Sony product picture, '+n+' (hosted by Adorama)',url:img(m)}))});
+ sources:[['PVM-2541A','2541a'],['PVM-1741A','1741a']].map(([n,m])=>({n:'Sony product picture, '+n+' (hosted by Adorama)',url:img(m)}))};
+const src=G.sources,MN={...G.menus},later="The colours. They follow Sony's product pictures of the later PVM-2541A and PVM-1741A, whose manual has the same drawings.";
+const older={manual:{name:'PVM-2541/PVM-1741 Operating Instructions (PDF)',url:old2,date:'Sony, document 4-284-713-15(1), © 2011',note:"The Internet Archive hosts this copy of Sony's manual. One manual covers both monitors."},controls:ren(controls),tasks:ren(G.tasks),modelNote:ren(G.modelNote).replace(/The colours follow.*?pictures\./,'The colours follow the later PVM-2541A and PVM-1741A.'),unsure:[later,...ren(G.unsure).filter(u=>!/^The colours of the back/.test(u)),'The colours of the back and of the connectors.'],gaps:ren(G.gaps),sources:src};
+for(const m of [...G.models]){m.over.menus={...MN,frame:'menu.html#m='+m.id};const o=m.id.slice(0,-1);G.models.push({id:o,n:'PVM-'+o.slice(3),over:{...m.over,...older,title:'Sony PVM-'+o.slice(3),menus:{...MN,tabs:tabO,frame:'menu.html#m='+o}}})}
+Guide(G);
 }

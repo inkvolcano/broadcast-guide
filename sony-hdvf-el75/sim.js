@@ -1,0 +1,51 @@
+/* Working menu of the HDVF viewfinders. */
+{const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),mo=(location.hash.match(/m=(\w+)/)||[])[1],M=IDS.includes(mo)?mo:'el75',E=M=='el75',MENU=buildMenu(M),ALL={},URL=MAN[M].url;
+for(const q of MENU)for(const i of q.items)ALL[i.id]=i;document.querySelectorAll('[data-m]').forEach(b=>b.hidden=!b.dataset.m.split(' ').includes(M));
+const S={on:true,b:0,c:0,p:0,lock:false,inp:'CAM',R:false,G:false,Y:false,B:'',A:false,det:false};let nav=null,msg='',say='',last;
+const V=n=>ALL[n].v,PP=E?'PEAKING PLUS ':'PEAKING ';
+const dead=i=>{if(i.sdi&&S.inp!='SDI')return 1;const s=V(PP+'COLOR/AREA SEL');if(i.id==PP+'POSITION'&&s=='COLOR')return 1;if(i.act&&s=='AREA')return 1;if(i.id=='DISPLAY POSITION'&&V('MODE SEL')!='MODE2')return 1;if(i.id=='WAVEFORM LINE SELECT'&&V('WAVEFORM SWEEP')!='LINE')return 1;if(/^(WAVEFORM LINE|LINE COLOR|LINE INTENSITY)$/.test(i.id)&&(V('WAVEFORM LINE SELECT')!='ON'||V('WAVEFORM SWEEP')!='LINE'))return 1;return 0};
+const show=(i)=>i.act||i.v+(i.u||'');
+function set(i,v){i.v=v;if(i.area){for(const k of [PP+'POSITION','MAG POSITION'])ALL[k].v=v}if(E&&(i.id=='CHROMA'||i.id=='PEAKING CHROMA')){ALL.CHROMA.v=ALL['PEAKING CHROMA'].v=v}}
+function view(){if(!S.on)return {off:true};const P=V('PRESET PRESET')=='ON',n=k=>+V('PRESET PRST '+k),b=P?n('BRIGHT'):S.b,c=P?n('CONTRAST'):S.c,h=P?n('CHROMA'):+V('CHROMA'),v={m:M,bri:1+b/200,con:1+c/200,sat:V('MONOCHROME')=='ON'?0:1+h/99,msg};
+ if(V('MAGNIFICATION')=='ON')v.mag={mode:V('MODE SEL'),pos:V('MAG POSITION'),side:V('DISPLAY POSITION')};
+ if(!E&&V('GUIDE FRAME')=='ON')v.grid={n:V('PATTERN SEL'),c:V('GUIDE COLOR'),l:+V('LEVEL')};
+ if(V('WAVEFORM WAVEFORM')=='ON'&&!v.mag)v.wf={side:V('WAVEFORM POSITION'),half:V('WAVEFORM HALF TONE')=='ON',i:+V('WAVEFORM INTENSITY'),sweep:V('WAVEFORM SWEEP'),line:V('WAVEFORM LINE SELECT')=='ON'&&V('WAVEFORM SWEEP')=='LINE'?+V('WAVEFORM LINE'):null,lc:V('LINE COLOR'),li:+V('LINE INTENSITY'),cur:+V('WAVEFORM CURSOR'),cc:V('CURSOR COLOR')};
+ if(nav){const q=MENU[nav.g];let y=2;v.menu={no:q.no,t:q.t,drawn:!!q.drawn,mode:nav.i==null?'page':nav.e?'value':'item',rows:q.items.map((i,j)=>{y+=1+(i.gap?1:0);return {n:i.n,v:dead(i)?(q.drawn?'---':'– – –'):show(i),y,cur:nav.i==j&&!nav.e,ed:nav.i==j&&nav.e}})}}
+ return v}
+const lamps=()=>{if(!S.on)return {};const t=V('TALLY/IND'),up=t=='ON'||t=='UPPER',lo=t=='ON'||t=='LOWER',any=t!='OFF',d=.4+.06*V('TALLY/IND DIM');return {d,pp:any&&V(PP+'PEAKING MODE')=='PLUS',mag:any&&V('MAGNIFICATION')=='ON',ru:up&&S.R,rl:lo&&S.R,gu:up&&S.G,gl:lo&&S.G,yu:up&&S.Y,yl:lo&&S.Y,batt:S.B,att:any&&S.A,ut:S.R&&V('UP TALLY')=='ON',ud:.35+.065*V('UP TALLY DIM')}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),pg=(...p)=>[...new Set(p.flat())].map(x=>`<a href="${URL}#page=${x}" target="_blank" rel="noopener">Manual, page ${x}</a>`).join(' ');
+function tip(){let h='';const q=nav&&MENU[nav.g],i=q&&nav.i!=null?q.items[nav.i]:null;
+ if(!S.on)h=`<b>${S.save?'Power saving':'The viewfinder is off'}</b><p>${S.save?'With POWER on SAVE, the panel is off and the viewfinder saves power.':'The camera supplies the power.'}</p><p>${pg(E?[33,36]:[6,11])}</p>`;
+ else if(i)h=`<b>${esc(i.n)}</b><p>${esc(i.what)}</p><p>${i.act?'Press the MENU control to run it.':'Choices: '+esc(i.o?i.o.join(', '):`${i.r[0]} to ${i.r[1]}${i.u||''}`)+`. Factory setting: ${esc(i.d+(i.u||''))}.`}</p>${i.w?`<p><mark>${esc(i.w)}</mark></p>`:''}<p>${nav.e?'Turn the MENU control to change the value and press it to keep it. ':'Press the MENU control to change it. '}${pg(i.p)}</p>`;
+ else if(q)h=`<b>Page ${q.no}: ${esc(q.t)}</b><p>${esc(q.what)}</p><p>Turn the MENU control for another page, or press it to pick an item. ${pg(q.p,q.drawn||[])}</p>`;
+ else h=`<b>Picture of the ${S.inp=='SDI'?'SDI input':'camera'}</b><p>Press the MENU switch to open the menu. Press the MENU control for the status.</p><p>${pg(E?[33,43]:[6,20])}</p>`;
+ $('tip').innerHTML=(say?`<p><mark>${esc(say)}</mark></p>`:'')+h}
+let raf=0;function draw(){last=view();raf=raf||requestAnimationFrame(()=>{raf=0;drawScreen(g,1280,720,last)});tip();document.querySelectorAll('[data-s]').forEach(b=>{const [k,v]=b.dataset.s.split('=');b.setAttribute('aria-pressed',String(S[k])==v)});parent.postMessage({sim:{h:$('wrap').offsetHeight+2,state:{v:JSON.parse(JSON.stringify(last)),l:lamps(),on:S.on,inp:S.inp,pw:S.save?'SAVE':'ON'}}},'*')}
+const step=(i,d,fast)=>{if(i.o){const n=i.o.length;set(i,i.o[(i.o.indexOf(i.v)+d+n)%n])}else set(i,Math.max(i.r[0],Math.min(i.r[1],+i.v+d*(fast?10:1))))};
+function turn(d,fast){if(!nav){say='The MENU control turns only in the menu.';return}const q=MENU[nav.g];if(nav.e){step(q.items[nav.i],d,fast);return}if(nav.i==null)nav.g=(nav.g+d+MENU.length)%MENU.length;else nav.i=Math.max(0,Math.min(q.items.length-1,nav.i+d))}
+function press(){if(!nav){say='The status of the viewfinder shows on the screen now. The manual does not picture it, so this copy does not draw it.';return}const q=MENU[nav.g];if(nav.i==null){nav.i=0;return}const i=q.items[nav.i];if(nav.e){nav.e=false;return}if(dead(i)){say=i.w||'This item does not work now.';return}if(i.act){detect();return}nav.e=true;nav.old=i.v}
+const detect=()=>{say='COLOR DETECT reads the colour in the marker in the middle of the screen. The manual gives no example values, so HUE PHASE stays as it is here.'};
+function run(f,hold){const tog=k=>{ALL[k].v=V(k)=='ON'?'OFF':'ON';return V(k)};switch(f){case 'OFF':say='This switch has no function now. Give it one on the FUNCTION page.';break;case 'MONO':msg='MONO '+tog('MONOCHROME');break;
+ case 'MAG':if(hold){if(V('MAGNIFICATION')!='ON'){say='Press the switch first. Then hold it to move the magnified part.';break}const o=ALL['MAG POSITION'];step(o,1);msg=o.v}else{msg='MAG '+tog('MAGNIFICATION');if(V('MAGNIFICATION')=='ON'&&V('AUTO RELEASE')=='AUTO')say='With AUTO RELEASE on AUTO, the normal picture comes back by itself. The manual does not say after how long, so this copy waits for you.'}break;
+ case 'WFM':msg='WFM '+tog('WAVEFORM WAVEFORM');break;
+ case 'PEAK+':if(hold){if(V(PP+'COLOR/AREA SEL')=='AREA')say='COLOR DETECT needs COLOR or BOTH in COLOR/AREA SEL.';else detect();break}{const a=ALL[PP+'PEAKING MODE'],b=ALL[PP+'COLOR/AREA SEL'];if(V('PEAKING PLUS SW')=='MODE1')a.v=a.v=='STD'?'PLUS':'STD';else if(a.v=='STD'){a.v='PLUS';b.v='COLOR'}else if(b.v=='BOTH')a.v='STD';else b.v=b.o[b.o.indexOf(b.v)+1];msg='PEAK+ '+(a.v=='STD'?'STD':V('PEAKING PLUS SW')=='MODE1'?'PLUS':b.v);say='Sharper edges are not drawn in this copy. The PEAKING PLUS lamp shows the mode.'}break;
+ case 'KNEE':msg='KNEE '+tog('KNEE');say='The effect of the knee circuit is not drawn in this copy.';break;case 'PRESET':msg='PRESET '+tog('PRESET PRESET');break;case 'UPTLY':msg='UP TALLY '+tog('UP TALLY');break;
+ case 'FAN':ALL['FAN MODE'].v=hold?'AUTO':'STOP';msg='FAN '+V('FAN MODE');if(!hold)say='The STATUS lamp lights while the fan is stopped. After about five minutes the fan works by itself again.';break;
+ case 'GUIDE':msg='GUIDE '+tog('GUIDE FRAME');break;case 'ZEBRA':msg='ZEBRA '+tog('ZEBRA/FALSE');say='The zebra and the false colours are not pictured in the manual, so this copy does not draw them.';break;case 'DISP':say='DISP shows or hides the markers and characters. The manual does not picture them.';break;
+ case 'RET':say=S.inp=='CAM'?'While you hold the switch, the screen shows the signal of SDI IN.':'RET works only while the INPUT switch is on CAM.';break}}
+function act(a){say='';msg='';const n=a.indexOf(':'),c=n<0?a:a.slice(0,n),v=n<0?'':a.slice(n+1);
+ if(c=='power'){S.on=v=='ON';S.save=v=='SAVE';nav=null;draw();return}if(c=='sig'){S[v]=v=='B'?(S.B==''?'low':S.B=='low'?'empty':''):!S[v];if(v=='B')say=S.B=='low'?'BATT flashes: the battery is below the limit that the camera sets.':S.B?'BATT is lit: the battery is empty.':'';draw();return}
+ if(!S.on){S.on=true;S.save=false}
+ switch(c){case 'turn':turn(+v);break;case 'fast':turn(+v,1);break;case 'press':press();break;
+ case 'menu':if(!nav)nav={g:0,i:null,e:false};else if(nav.e){const i=MENU[nav.g].items[nav.i];set(i,nav.old);nav.e=false}else if(nav.i!=null)nav.i=null;else nav=null;break;
+ case 'close':nav=null;break;case 'lock':if(nav)say='The lock works only while the menu is closed.';else{S.lock=!S.lock;msg=S.lock?'VR LOCK':'VR UNLOCK'}break;
+ case 'reset':{const i=nav&&nav.i!=null&&MENU[nav.g].items[nav.i];if(!i||i.act)say='Pick an item first. Then hold the MENU control for two seconds to restore its factory setting.';else{set(i,i.d);nav.e=false;say=i.n+' is back to its factory setting.'}break}
+ case 'dial':{const [k,d]=v.split(',');if(S.lock){say='The controls are locked. Hold the MENU switch for three seconds to unlock them.';break}if(V('PRESET PRESET')=='ON'){say='BRIGHT, CONTRAST and PEAKING do nothing while PRESET is ON.';break}S[k]=Math.max(-50,Math.min(50,S[k]+d*10));if(k=='p')say='PEAKING makes the edges sharper when you turn it clockwise. This copy does not draw the edges.';else say='The strength of one step is our example.';break}
+ case 'asg':{const [k,h]=v.split(',');nav=null;run(V('ASSIGN.'+k),h=='hold');if(V('SHOW '+k)!='ON')msg='';break}
+ case 'inp':S.inp=v;say=v=='SDI'?'The screen shows SDI IN now. The same colour bars stand in for both signals here.':'';break}
+ draw()}
+function go(p){say='';msg='';S.on=true;S.save=false;const g2=MENU.findIndex(q=>q.no==p),i=ALL[p];if(i)nav={g:MENU.indexOf(i.pg),i:i.pg.items.indexOf(i),e:false};else if(g2>=0)nav={g:g2,i:null,e:false};draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});
+cv.addEventListener('click',()=>act(nav?'press':'menu'));cv.addEventListener('wheel',e=>{if(nav){e.preventDefault();act('turn:'+(e.deltaY>0?1:-1))}},{passive:false});
+cv.addEventListener('keydown',e=>{const a={ArrowUp:'turn:-1',ArrowDown:'turn:1',ArrowLeft:'turn:-1',ArrowRight:'turn:1',Escape:'menu',Enter:'press',m:'menu',M:'menu'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{if(e.source!==parent)return;const q=e.data?.guide;if(!q)return;if(q.act)act(q.act);if(q.go!=null)go(q.go)});addEventListener('resize',()=>draw());document.fonts?.load?.('30px "Share Tech Mono"').then(()=>draw());draw();window.__sim={act,go,S,ALL,MENU,view,get nav(){return nav}}}

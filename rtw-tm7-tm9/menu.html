@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TM7 and TM9 practice screen</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>:root{--bg:#fff;--ink:#1a2124;--soft:#55636a;--line:#cfd6d9;--btn:#eef2f3;--ac:#0b6b70}[data-theme=dark]{--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2326;--ink:#eef2f2;--soft:#b4c0c4;--line:#465257;--btn:#2b3337;--ac:#8fdde0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}#w{padding:14px}button{font:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #e0483f;outline-offset:1px}
+#fr{padding:14px;border-radius:12px;background:#b9bdc0}#fr canvas{display:block;width:100%;background:#000;border-radius:3px;cursor:pointer;touch-action:manipulation}#keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;background:var(--btn);color:var(--ink);font-weight:500}.b:active{border-color:var(--ac)}.b[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+#say{margin:14px 0 0;min-height:118px}#say b{display:block}#say a{color:var(--ac);display:inline-block;padding:4px 14px 4px 0}@media(max-width:560px){#w{padding:8px}#fr{padding:6px}}</style></head><body><div id="w">
+<div id="fr"><canvas id="cv" width="800" height="480" role="img" aria-label="Touch screen. The buttons below and the menu list on the page do the same with a keyboard."></canvas></div><div id="keys"><button class="b" id="usb" data-a="usb:"></button><button class="b" data-a="pg:main">Main menu</button><button class="b" data-a="cancel:">Normal screen</button><button class="b" data-a="w:reset">Start again</button></div><div id="say" aria-live="polite"></div>
+</div><script src="../rtw-shared/ins.js"></script><script src="tm.js"></script><script src="sim.js"></script></body></html>

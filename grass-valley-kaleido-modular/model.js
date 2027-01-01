@@ -1,7 +1,7 @@
 /* 3D model of the Kaleido-Modular-X multiviewer: Densité 3 frame, Densité 3+ FR1 frame, and the loose cards and rear panels. 1 unit = 30 mm.
    Doors: drawings on page 5. Inside: pages 21 and 22. Backs: pages 9, 23, 29 and 30. Rear panels: pages 11, 13, 15, 16, 17 and 18.
    Cards: pages 6, 10, 14, 32 and 35. Control panel: page 38. The scale comes from the 19-inch front and the 17.6 mm between two slots. */
-function KmxModel(k,id){
+function KmxModel(k,id,mx){/* mx: card list [type, slot] of a Kaleido-MX, whose manual does not picture the card panels at the back */
 const T=k.T,S=k.scene,put=k.put,M=k.mat,mm=v=>v/30;
 const PU=M('#4a1552',{roughness:.45,metalness:.2}),PD='#2c0c33',BD=M('#3a3440',{roughness:.5,metalness:.3}),ST=M('#85898b',{metalness:.45,roughness:.45}),CH=M('#b9bfc1',{metalness:.8,roughness:.25}),BK='#0b0c0d',WH='#a9adae',PCB='#0b4a18',PK='#a987ab',GR='#24582b',YL='#9a955a',AU=M('#d9b45a',{metalness:.8,roughness:.3}),IC='#232526',MG='#6d0f78',GN='#0d8a20',RD='#a01712',OR='#b06406';
 const pill=(p,s,x,y,z,h)=>{const g=new T.Group,t=k.text(s,{h}),q=t.geometry.parameters;g.add(k.rbox(q.width+h*.7,q.height+h*.1,.02,.08,'#2b2f32',0));put(g,t,0,0,.026);return put(p,g,x,y,z)};
@@ -118,7 +118,7 @@ function door(one){const g=new T.Group,q=482.6/(one?1091:1088)/30,cx=one?864.5:8
   const hi=(id,L)=>{const s=new T.Group;for(const [x,y,n] of L){put(s,k.cyl(5*q,.03,M(GN,{emissive:GN,emissiveIntensity:.4})),X(x)-X(L[0][0]),Y(y)-Y(L[0][1]),0);if(n)P(k.text(n,{h:.085}),x-12,y,.66)}P(s,L[0][0],L[0][1],.64);k.part(id,s,{zoom:6,n:[0,0,1]})};hi('f-cpu',[[448,611]]);hi('f-led',[[679,621,'1'],[679,661,'2']]);hi('f-led',[[956,621,'3'],[956,661,'4']]);hi('f-gpi',[[1279,611]]);scr(338,645,20);scr(1390,645,20)}
  const base=g.children;const D=new T.Group;D.add(g);return D}
 
-const one=id=='fr1',H=mm(one?43.6:132),D=mm(one?300:320),Z=D/2,W=mm(446),t=.05,F=k.group(S,0,0,Z);
+const one=id=='fr1'||!!mx,H=mm(one?43.6:132),D=mm(one?300:320),Z=D/2,W=mm(446),t=.05,F=k.group(S,0,0,Z);
 put(S,k.box(W,t,D,BD),0,H/2-t/2,0);put(S,k.box(W,t,D,BD),0,-H/2+t/2,0);for(const s of [-1,1])put(S,k.box(t,H-2*t,D,BD),s*(W/2-t/2),0,0);
 if(!one)for(const s of [-1,1]){put(S,k.box(.08,H*.5,D*.6,BD),s*(W/2+.03),-H*.02,-D*.12);put(S,k.box(.05,H*.94,.08,PD),s*(W/2+.03),0,-D*.1)}
 /* door, with its two guides */
@@ -150,7 +150,7 @@ if(!one){
  /* inside, from the left: controller with its panel, slots 1 and 2, slots 3 and 4, second power supply */
  const lp=local();put(F,lp,mm(-182),.02,-.45);
  for(const x of [-134,-5,119])put(F,k.box(.05,H-.12,D*.55,ST),mm(x),0,-D*.3);
- const lay=(ty,right,y)=>{const c=card(ty,.12),q=new T.Group;c.rotation.z=-Math.PI/2;q.add(c);put(F,q,mm(right),y,-.35)};lay('out',-9,-.18);lay('out',115,.52);
+ const lay=(ty,right,y)=>{const c=card(ty,.12),q=new T.Group;c.rotation.z=-Math.PI/2;q.add(c);if(mx)q.scale.z=.9;put(F,q,mm(right),y,-.35)};for(const [ty,n] of mx||[['out',2],['out',3]])lay(ty,n<3?-9:115,n%2?.52:-.18);
  for(const [a,b] of [[-132,-7],[-3,117]])for(const y of [.46,-.24])for(const x of [a,b])put(F,k.box(.1,.05,D-2,PD),mm(x),y,-D/2);
  {const g=new T.Group;put(g,k.box(mm(96),mm(30),6,ST),0,-.12,-3.2);put(g,k.frame(mm(32),mm(32),.06,.03,.05,ST),mm(26),-.1,-.2);put(g,fan(mm(15)),mm(26),-.1,-.2);const h=k.cable([[-.62,0,-.2],[-.6,0,.5],[-.4,0,.7],[.4,0,.7],[.6,0,.5],[.62,0,-.2]],.07,CH);put(g,h,mm(-20),-.12,0);put(F,g,mm(171),0,-.7);k.part('p-2',g,{zoom:10,n:[0,0,1]})}
  {const g=new T.Group;put(g,k.box(mm(88),.05,5,PCB),0,0,-2.5);put(g,k.box(mm(28),.2,.1,MG),mm(28),.05,0);put(F,g,mm(171),H/2-.16,-.6);k.part('g-card',g,{zoom:9,n:[0,0,1]})}
@@ -164,6 +164,7 @@ if(!one){
  for(const [x] of [[139],[-150]]){const g=new T.Group,s=mm(38);g.add(k.rbox(s,s,.35,.06,'#1d1f21'));put(g,k.cyl(s*.45,.012,BK),0,0,.35);const f=fan(s*.44);put(g,f,0,0,.35);for(const [a,b] of [[-1,1],[1,-1]])put(g,cross(.09),a*s*.42,b*s*.42,.35);put(R,g,mm(x),0,.03);k.part('b-fan',g,{zoom:7,n:[0,0,1]})}
  put(R,k.box(mm(34),mm(12),.02,'#5d6365'),-mm(200),mm(14),.05);
  /* rear panels lie flat here: double at slots 1 and 2, single at slot 3, blank at slot 4 */
+ if(mx){const g=new T.Group;for(const x of [56.5,-70.5])put(g,k.box(PLn,H-.12,.5,'#6d7275'),mm(x),0,.2);put(g,k.text('CARD CONNECTORS: LAYOUT NOT IN THE MANUAL',{h:.2,color:'#fff'}),mm(-7),0,.46);put(R,g,0,0,0);k.part('q-all',g,{zoom:10,n:[0,0,1]});return}
  const a=rear('out2');put(R,a,mm(56.5),0,0);const b=rear('srp');put(R,b,mm(-70.5),mm(8.7),0);const c=new T.Group;c.add(k.box(PLn,mm(17),.05,ST));put(c,cross(.11),PLn/2-.2,0,.05);put(R,c,mm(-70.5),mm(-9),0);k.part('b-blk',c,{zoom:9,n:[0,0,1]});
 }
 }

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVS Epsio FX screens, practice copy</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0f1113;color:#eceded;font:15px/1.4 Barlow,Roboto,Arial,sans-serif;padding:12px}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}nav button{min-height:36px;padding:0 11px;border:1px solid #6b7074;border-radius:5px;background:#2b2d31;color:#eceded;font:600 13.5px Barlow,Arial,sans-serif;cursor:pointer}nav button[aria-pressed=true]{background:#e4e5e3;color:#17181b}button:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+#v{overflow:auto;border:1px solid #3a3d42;background:#1b1d20}#v svg{display:block;margin:0 auto;max-width:100%;height:auto}@media(max-width:700px){#v svg{max-width:none;height:360px;width:auto}}.z{cursor:pointer;outline:none}.z:hover rect{fill:#ffffff22}.z:focus-visible rect{stroke:#ffd34d;stroke-width:5}
+#m{min-height:66px;margin-top:10px}#m b{display:block}p{color:#c9cccf;margin:6px 0}</style></head><body><nav id="n"></nav><div id="v" tabindex="0" role="region" aria-label="Screen"></div><div id="m" aria-live="polite"></div><p>Practice copy, drawn after the pictures in the user manual 1.2. On a phone, swipe the screen sideways.</p>
+<script src="screens.js"></script><script>
+const $=q=>document.querySelector(q),{S,T,FX,svg,df}=EFX;let st=df(),id='work',msg='';
+const INT={work:'Select a clip or transition on the right, then tap an effect on the left.',info:'This window is on the screen of the Epsio server. Tap a cell to read it.',serv:'Choose the server and its remote panel.',epsi:'Four green lights: Epsio FX is ready.',sett:'Choose which effects you see on the work screen.',card:'Four examples from the lists Clip FX and Transition FX. The manual has no picture of a whole list.',bnc:'The back of the Epsio server, as the drawing in the manual shows it.'};
+const say=(k,x)=>msg=`<b>${T[k][0]}</b>${x||T[k][1]}`;
+function draw(){$('#n').innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="${k==id}">${S[k].n}</button>`).join('');$('#v').innerHTML=svg(id,st);$('#m').innerHTML=msg||INT[id];parent.postMessage({sim:{h:document.body.scrollHeight+4,state:{}}},'*')}
+function go(t){if(!S[t])return false;id=t;msg='';draw();return true}
+function act(a){const [k,q]=a.split(':'),n=+q,all=!st.sel.length,on=all?[0,1,2,3,4]:st.sel.filter(i=>i<5);
+ if(k=='el'){if(st.multi)st.sel=st.sel.includes(n)?st.sel.filter(i=>i!=n):[...st.sel,n].sort();else st.sel=[n];say('el',st.sel.length?'Now tap an effect on the left. A clip and the transition before it are always selected together.':'Nothing is selected apart from the playlist itself.')}
+ else if(k=='multi'){st.multi=+!st.multi;if(!st.multi)st.sel=st.sel.slice(0,1);say(k,st.multi?'On: you can select more than one.':'Off: you select one at a time.')}
+ else if(k=='all'){st.sel=[];say(k,'The whole playlist is selected. An effect now goes on every clip, or on every transition except the first.')}
+ else if(k=='fx'){on.forEach(i=>st.clip[i]=n);say('fx',FX[n].trim()+' is now on '+(all?'every clip':on.length+' clip(s)')+'. Its picture is next to the clip.')}
+ else if(k=='tr'){const L=all?[1,2,3,4,5]:st.sel;L.forEach(i=>st.tr[i]=1);say('tr',L.includes(0)?'The overlay cannot work on the first transition. The manual shows an orange picture there.':'The overlay is on '+L.length+' transition(s), on top of the normal mix.')}
+ else if(k=='rc'){on.forEach(i=>delete st.clip[i]);say(k,'The clip effect is off.')}else if(k=='rt'){(all?[0,1,2,3,4,5]:st.sel).forEach(i=>delete st.tr[i]);say(k,'The transition effect is off.')}
+ else if(k=='show'){st.show=+!st.show;say(k)}else if(k=='hph'){st.h++;say(k)}else if(k=='vph'){st.v++;say(k)}
+ else if(k=='srv'){st.srv=n;say(k,'LSM Connect now works with this remote panel.')}
+ else if(k=='conn'){st.on=+!st.on;say(k,st.on?'Connected. All four lights are green.':'')}
+ else if(k=='gconn'){id='serv';say('srv')}else if(k=='cfx'||k=='tfx'){id='card';say(k)}
+ else if(k=='fall'||k=='fnon'){for(const x in st.fav)st.fav[x]=+(k=='fall');say(k)}
+ else if(k=='fav'){st.fav[q]=+!st.fav[q];say(k,st.fav[q]?'Blue: the effect is on your work screen now.':'Gray: the effect is off your work screen.')}
+ else if(k=='edit'){st['p'+q]=1;say(k)}else if(k=='del'){st['p'+q]=0;say(k)}
+ else if(T[k])say(k);draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)return go(b.dataset.s);const z=e.target.closest('.z');if(z)act(z.dataset.a)});
+document.addEventListener('keydown',e=>{const z=document.activeElement.closest&&document.activeElement.closest('.z');if(z&&(e.key=='Enter'||e.key==' ')){e.preventDefault();act(z.dataset.a)}});
+addEventListener('message',e=>{const g=e.data&&e.data.guide;if(g&&g.go)go(g.go)});window.__sim={go,reset(){st=df();go('work')}};draw();
+</script></body></html>

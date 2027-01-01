@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HelixNet HBP-2X menu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#0f1717,#eef4f3);--mut:light-dark(#4b5a5a,#a9b9b8);--soft:light-dark(#e6f4f3,#172626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+#w{display:grid;gap:12px}
+#dev{background:#2e3657;border:8px solid #24282b;border-radius:30px;padding:14px;display:grid;gap:12px}
+#row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+canvas{display:block;width:100%;height:auto;border:8px solid #0b0d10;border-radius:6px;background:#05060a}
+.tk{display:grid;gap:8px}
+button{font:600 16px/1.1 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;padding:6px 8px;color:#eef1f2;background:#1d2022;user-select:none;-webkit-user-select:none}
+.tk button{width:62px;height:50px;padding:0;font-size:15px;color:#1a1614}.tk small{color:inherit;font-size:12px}.t1{background:#e98a72}.c1{background:#e2c56a}.t1.on{background:#ff3a30;box-shadow:0 0 0 3px #fff inset}.c1.on{background:#ffd21c;box-shadow:0 0 0 3px #fff inset}
+button:active{transform:translateY(1px)}button.on{background:#e8edf0;color:#111}
+:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+.kn,.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fr{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kn>div{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;background:#24282b;border-radius:8px;color:#dfe6e8;text-align:center;font-size:14px;font-weight:600;line-height:1.15}.kn button{font-size:24px;background:#3a4145}
+small{display:block;font-size:13px;font-weight:500;color:#c3cdd0}#src{color:var(--mut)}
+#say{background:var(--soft);border-radius:4px;padding:10px 12px;min-height:74px}
+#lw{position:relative}#nd{position:absolute;inset:8px;display:grid;place-content:center;text-align:center;color:#e6ecee;font-size:15px;line-height:1.3;padding:6px}
+#pl{display:grid;gap:6px}#pl h2{font:600 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0}#pl p{margin:0;font-size:14px;color:var(--mut)}
+#pl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}#pl li{display:grid}
+#pl li button{background:none;color:inherit;border:2px solid var(--mut);text-align:left;min-height:44px;padding:6px 10px;font-weight:500}#pl li button[aria-current=true]{border-color:var(--ink);background:var(--soft);font-weight:600}
+#pl li.t{border-left:3px solid var(--mut);padding:4px 10px}
+#pl label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#pl input[type=range]{flex:1;min-width:160px;min-height:44px}#pl input[type=text]{font:inherit;width:7em;min-height:44px;padding:4px 10px;background:var(--bg);color:inherit;border:2px solid var(--mut);border-radius:4px}#pl .ok{background:var(--ink);color:var(--bg);justify-self:start;padding:6px 16px}
+@media(max-width:560px){body{padding:8px}#dev{padding:10px;border-radius:22px}#row{grid-template-columns:1fr 1fr}#lw{grid-column:1/3;grid-row:1}.tk button{width:auto}.fr{grid-template-columns:repeat(3,minmax(0,1fr))}.kn{grid-template-columns:1fr}}
+</style><script>/* follow the light/dark button of the page around this one */try{const P=parent.document.documentElement,f=()=>{const t=P.dataset.theme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme};if(P!==document.documentElement){f();new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['data-theme']})}}catch(e){}</script></head><body><div id="w">
+<div id="dev"><div id="row"><div class="tk"><button class="t1" data-a="T1" aria-label="Talk, left">Talk</button><button class="c1" data-a="C1" aria-label="Call, left; back in the menu">Call<small>back</small></button></div><div id="lw"><canvas id="c" width="768" height="384" role="img" aria-label="Beltpack display"></canvas><div id="nd"></div></div><div class="tk"><button class="c1" data-a="C2" aria-label="Call, right; select in the menu">Call<small>select</small></button><button class="t1" data-a="T2" aria-label="Talk, right">Talk</button></div></div>
+<div class="kn"><div><button data-a="L-" aria-label="Left wheel, counter-clockwise">&#8630;</button><span>Left wheel</span><button data-a="L+" aria-label="Left wheel, clockwise">&#8631;</button></div><div><button data-a="R-" aria-label="Right wheel, counter-clockwise">&#8630;</button><span>Right wheel</span><button data-a="R+" aria-label="Right wheel, clockwise">&#8631;</button></div></div>
+<div class="fr"><button data-a="menu">menu</button><button data-a="P+">Program up</button><button data-a="P-">Program down</button></div></div>
+<div id="say" aria-live="polite"></div><div id="pl"></div><small id="src"></small></div>
+<script src="lcd.js"></script><script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s),cv=$('#c'),H=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lim=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* scr: '' = main screen, 'bal', or 'menu' with a stack st of {x:item, l:lines, i:picked line or -1} */
+const S={scr:'',talk:{},v:{1:.5,2:.5},call:0},val={};let st=[],msg='';
+const cur=()=>st[st.length-1],roles=()=>cur()?.x?.k=='roles',opts=x=>x.k=='roles'?['Local Config','Mark']:x.o,now=x=>val[x.path]??(x.k=='roles'?0:x.d);
+function open(x){msg='';if(x.k=='menu')st.push({x,l:x.sub,i:-1});else st.push({x,i:x.k=='list'||x.k=='roles'?now(x):-1})}
+const state=()=>({talk:{...S.talk},v:{...S.v},call:S.call,lim:(val['1.1']??2)!=0,...(S.scr?{none:1}:{})});
+function panel(){const p=cur();if(S.scr!='menu')return '';const x=p.x,h=t=>`<h2>${H(t)}</h2>`,li=(l,c)=>`<ul>${l.map((n,i)=>`<li><button data-i="${i}" aria-current="${i===c}">${H(n)}</button></li>`).join('')}</ul>`;
+ if(p.l)return h(x?x.n:'First level')+li(p.l.map(a=>a.n),p.i)+(x?'':'<p>The guide lists these items in a table. The beltpack may show them in another order.</p>');
+ if(x.k=='list'||x.k=='roles')return h(x.n)+li(x.o.map((n,i)=>n+(i==x.d&&x.k=='list'?' (standard)':'')),p.i)+(now(x)==null?"":`<p>Now: ${H(x.o[now(x)])}</p>`);
+ if(x.k=='info')return h(x.n)+`<ul>${x.rows.map(r=>`<li class="t">${H(r)}</li>`).join('')}</ul>`;
+ return h(x.n)}
+function hint(){const p=cur();if(!p)return 'Main screen. Press Talk to speak, turn a wheel for volume, or press menu.';
+ if(p.l)return p.i<0?'Turn a wheel to scroll, or tap a line. The right Call key selects, the left one goes back.':p.l[p.i].n+': '+p.l[p.i].what+' Press the right Call key to select it.';
+ const x=p.x;if(x.k=='roles')return 'Roles comes first when you open the menu. Pick a role with the right Call key, or press the left Call key for the other menus.';
+ return x.n+': '+x.what+(x.warn?' '+x.warn:'')+(x.k=='list'?' Scroll with a wheel, then press the right Call key.':'')}
+let shown=null;
+function draw(){const s=state();hxLcd(cv.getContext('2d'),cv.width,cv.height,s);document.querySelectorAll('.t1').forEach(b=>b.classList.toggle('on',!!S.talk[b.dataset.a[1]]));document.querySelectorAll('.c1').forEach(b=>b.classList.toggle('on',S.call==b.dataset.a[1]));
+ $('#nd').textContent=s.none?"The user guide describes this screen but does not picture it. See the list below.":'';
+ const h=panel();if(h!==shown){const f=document.activeElement?.dataset?.i;$('#pl').innerHTML=shown=h;if(f!=null)$(`#pl [data-i="${f}"]`)?.focus()}
+ $('#say').textContent=msg||hint();$('#src').textContent=s.none?'':'Screen as pictured on page 43 of the user guide, with names of our own.';
+ cv.setAttribute('aria-label','Beltpack display. '+(s.none?'Menu, not pictured in the guide':'Main screen'));
+ parent.postMessage({sim:{h:Math.ceil($('#w').getBoundingClientRect().height)+30,state:s}},'*')}
+const top_=()=>{S.scr='menu';st=[{x:null,l:HXM,i:-1}]},home=()=>{S.scr='';st=[]};
+function back(){const p=cur();if(p.x?.k=='roles'){top_();return}st.pop();if(!st.length)home()}
+let ct=0;
+function turn(k,d){if(!S.scr){const n=k=='L'?1:2;S.v[n]=lim(+(S.v[n]+d*.1).toFixed(2),0,1);msg='Channel '+n+' is '+(d>0?'louder':'quieter')+'. The guide does not give the size of a step.';return}
+ const p=cur(),n=p.l?p.l.length:p.x.o?.length;if(n)p.i=lim(p.i+d,0,n-1)}
+function sel(){const p=cur(),x=p.x;if(p.l){if(p.i>=0)open(p.l[p.i]);return}
+ if(x.k=='list'){val[x.path]=p.i;st.pop();msg='Set: '+x.n+' is now '+x.o[p.i]+'.'}
+ else if(x.k=='roles'){val[x.path]=p.i;home();msg=opts(x)[p.i]+' is selected. The beltpack goes back to the main screen.'}
+ else msg='The guide does not show what comes after this, so this copy stops here.'}
+function act(a){msg='';const c=a[0],n=+a[1];
+ if(a=='home')home();else if(a=='menu'){if(S.scr)home();else{S.scr='menu';st=[{x:null,l:HXM,i:0}];open(HXM[0])}}
+ else if(c=='P')msg='Program audio is '+(a[1]=='+'?'louder':'quieter')+'. The display then shows the program level for a moment. The guide does not picture that.';
+ else if(a[1]=='+'||a[1]=='-')turn(c,a[1]=='+'?1:-1);
+ else if(S.scr&&a=='C1')back();else if(S.scr&&a=='C2')sel();
+ else if(S.scr)msg='In the menu, the left Call key goes back and the right Call key selects.';
+ else if(c=='T'){const m=val['2.'+(n-1)+'.1']??0;if(m==2)msg='This Talk key is disabled in the menu.';else if(m==1){S.talk[n]=true;msg='Non-latching: you talk as long as you hold the key.';setTimeout(()=>{S.talk[n]=false;draw()},900)}else{S.talk[n]=!S.talk[n];msg='Talk on channel '+n+(S.talk[n]?' stays on. Press again to switch it off.':' is off.')}}
+ else if(c=='C'){S.call=n;msg='You send a call to every keyset on channel '+n+'.';clearTimeout(ct);ct=setTimeout(()=>{S.call=0;draw()},900)}
+ draw()}
+function go(path){top_();const q=String(path).split('.').map(Number);q.forEach(i=>{const p=cur();p.i=i;open(p.l[i])});msg='';draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a)return act(b.dataset.a);const p=cur(),i=+b.dataset.i;msg='';if(p.i===i)sel();else p.i=i;draw()});
+addEventListener('message',e=>{const g=e.data?.guide;if(e.source!=parent||!g)return;if(g.act)act(g.act);if(g.go)go(g.go)});
+addEventListener('resize',draw);document.fonts?.ready.then(draw);draw();
+</script></body></html>

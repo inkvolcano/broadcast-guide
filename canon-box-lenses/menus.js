@@ -67,8 +67,8 @@ window.CBOX_MENUS=[
 {n:'Demand',p:[28],what:'Shows the switches and knobs of a connected demand. Right and Left are as seen from the lens mount.',go:'demand|Right',k:'af demand response frame size'},
 {n:'Func',p:[29],what:'Shows whether the lens can send the camera data against colour fringes (Chr-Abb) and dark corners (Lumi-Comp).',opts:'Available, None',go:'func',k:'chromatic aberration shading'},
 {n:'Adjust',p:[26],what:'For service technicians only. The manual does not show what is in it.',go:'support|Adjust'}]}]}
-/* XJ100x9.3B: settings from the display part of its manual, pages 109 to 120 at manualowl.com (300 + page). Read as text, so no pictures of the screens. */
-window.CBOX_OLD={frame:'menu.html?m=xj100',title:'Settings on the display',intro:'These are the settings of the information display of the XJ100x9.3B, from its own manual. We could read the text, not the pictures, so there is no copy of the screen. The lamps and switches of the model do work.',tabs:[
+/* XJ100x9.3B and XJ76x9B: settings from the display part of their shared manual, pages 109 to 120 at manualowl.com (300 + page). Read as text, so no pictures of the screens. */
+window.CBOX_OLD=id=>({frame:'menu.html?m='+id,title:'Settings on the display',intro:'These are the settings of the information display of the '+(id=='xj76'?'XJ76x9B':'XJ100x9.3B')+', from its own manual. We could read the text, not the pictures, so there is no copy of the screen. The lamps and switches of the model do work.',tabs:[
 {n:'Top',what:'DISPLAY switches the display on. The cursor buttons move, pressing the button confirms.',p:[409,410,411],items:[
 {n:'IG',p:[411,351],what:'How strongly the automatic iris reacts.',opts:'01 to 99',def:'50',warn:'Set it as high as it goes without the iris hunting.',k:'iris gain hunting'},
 {n:'CODE',p:[410,411],what:'Lens code, a number that the lens can send to the camera.',opts:'0000 to 1111',k:'lens code id'},
@@ -100,4 +100,4 @@ window.CBOX_OLD={frame:'menu.html?m=xj100',title:'Settings on the display',intro
 {n:'Initialize',p:[410,349],what:'Lets the lens find the position of zoom and focus by itself after power-up. OFF: the position is corrected when the lens passes a fixed point.',opts:'Zoom ON, OFF. Focus ON, OFF',def:'OFF',warn:'“Initialize Error!” means that a servo module is not fitted well or that something holds the lens. Solve it and switch the power off and on.',k:'initialise error e7'},
 {n:'CamSeri',p:[419],what:'Lets the lens recognise the serial connection of the camera by itself. OFF means analog control.',opts:'ON, OFF',k:'serial analog camera'},
 {n:'Adjust: Camera Fol',p:[420],what:'Adjusts the voltages for iris, zoom and focus that the lens sends to the camera.',opts:'-32760 to 32760',warn:'It asks for a password from the dealer or Canon. Write the old values down first: a reset does not bring them back.',k:'follow voltage service password'}]}
-]};
+].filter(t=>id!='xj76'||!/^IS/.test(t.n))});

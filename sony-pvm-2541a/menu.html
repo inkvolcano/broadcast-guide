@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PVM-2541A and PVM-1741A on-screen menu</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PVM-2541A, 1741A, 2541 and 1741 on-screen menu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Barlow:wght@400;500;600&family=Noto+Sans:wght@400;600&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}body{margin:0;background:#232628;color:#eef2f1;font:16px/1.45 Barlow,system-ui,sans-serif}
@@ -89,7 +89,8 @@ let sig='';
 function draw(){{const U=!!S.pw&&PA.und(S);$('lcd').hidden=U;if(U)asText();else $('list').hidden=true}const h=PA.draw(cx,1600,900,S),g=JSON.stringify(h);if(g!=sig){sig=g;const f=document.activeElement,k=f&&f.closest('#hits')?[...$('hits').children].indexOf(f):-1;$('hits').innerHTML='';hit=h;for(const q of h){const b=document.createElement('button');b.textContent=q.tx;b.setAttribute('aria-label',q.tx);b.style.cssText=`left:${q.x/16}%;top:${q.y/9}%;width:${q.w/16}%;height:${q.h/9}%`;b.onclick=()=>act(q.a);$('hits').append(b)}if(k>=0)$('hits').children[Math.min(k,$('hits').children.length-1)]?.focus()}
  const on=(b,v)=>b.setAttribute('aria-pressed',!!v&&!!S.pw);[...$('a').children].forEach((b,i)=>on(b,S.inp==i));[...$('f').children].forEach((b,i)=>{const n=fk(S,i);b.lastChild.textContent=n.replace(/\/(?=\w)/g,'/\u200b');on(b,lit(S,n))});
  $('ask').hidden=!S.ask;$('pw').textContent=S.pw?'Power off':'Power on';post()}
-const post=()=>{try{const{ask,...s}=S;parent.postMessage({sim:{h:Math.ceil($('wrap').getBoundingClientRect().height),state:{ui:JSON.parse(JSON.stringify(s))}}},'*')}catch(e){}};
+const post=()=>{try{PA.name((location.hash.match(/m=(pvm\w+)/)||[])[1]);
+const{ask,...s}=S;parent.postMessage({sim:{h:Math.ceil($('wrap').getBoundingClientRect().height),state:{ui:JSON.parse(JSON.stringify(s))}}},'*')}catch(e){}};
 $('a').innerHTML=INP.map(n=>`<button class="f">${n}</button>`).join('');$('f').innerHTML=[...Array(7)].map((_,i)=>`<button class="f"><b>F${i+1}</b><span></span></button>`).join('');
 /* turning goes on while you hold an arrow */
 const repeat=(b,f)=>{let t,n;const stop=()=>{clearTimeout(t);clearInterval(t)};b.onpointerdown=()=>{n=0;t=setTimeout(()=>{t=setInterval(()=>{n++;f()},60)},450)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(n)return n=0;f()}};
@@ -102,6 +103,6 @@ const goto=s=>{const[p,r]=s.split('.');if(!PG[p])return;base();S.pw=S.open=1;S.o
 const ACT={menu(){if(!S.open){S.pw=1;opn()}},back,power,press(){shut();sel(0)},right(){sel(1)},first(){shut();S.open=1;S.only=1;S.pg='ar';S.lv=1;S.r=0;msg('The first time you turn on the monitor it asks where you use it. Turn the control and press it.')}};for(const f of FUNCS)ACT['fn:'+f[0]]=()=>{shut();run(f[0])};for(let i=0;i<4;i++)ACT['in'+i]=()=>{S.pw=1;input(i)};
 addEventListener('message',e=>{if(e.source!=parent)return;const g=e.data?.guide;if(!g)return;const s=g.go||(g.act?'act:'+g.act:'');if(typeof s!='string')return;if(s.startsWith('act:')){const f=ACT[s.slice(4)];if(f){f();draw()}return}if(/^[a-z][a-z0-9]*(\.\d+)?$/.test(s)){goto(s);draw()}});
 new ResizeObserver(post).observe($('wrap'));document.fonts?.ready.then(()=>{sig='';draw()});msg('Press MENU to start.');draw();
-if(location.hash=='#test')window.T={get S(){return S},set S(v){S=v},act,sel,back,fnkey,run,menu,goto,draw,input,ACT,get hit(){return hit}};
+window.T={get S(){return S},set S(v){S=v},act,sel,back,fnkey,run,menu,goto,draw,input,ACT,get hit(){return hit}};
 }
 </script></body></html>

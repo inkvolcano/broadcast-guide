@@ -29,7 +29,7 @@ window.V20_BUILD=k=>{
    c.add(k.plate(p,9,m(A),2));
    let q=[...arc(0,AY,41,-PI,PI*.98,70)].map(([x,y])=>[x*u,y]);if(s<0)q.reverse();k.put(c,k.plate(q,8,m(A),4),0,0,8.5);
    /* round badge */
-   const d=k.group(c,0,AY,16.2);d.add(k.cyl(25,1.8,m(R)));d.add(k.ring(24,22.9,2.3,m(W,.4)));k.put(d,k.cyl(22.8,.3,m('#0b0c0d',.25)),0,0,1.8);k.put(d,k.text('VIDEO 20 S1',{h:5}),0,0,2.2);for(const y of [6,-6])k.put(d,k.box(40,.7,.12,m(W)),0,y,2.1);
+   const d=k.group(c,0,AY,16.2);d.add(k.cyl(25,1.8,m(R)));d.add(k.ring(24,22.9,2.3,m(W,.4)));k.put(d,k.cyl(22.8,.3,m('#0b0c0d',.25)),0,0,1.8);k.put(d,k.text(window.V20_NAME||'VIDEO 20 S1',{h:5}),0,0,2.2);for(const y of [6,-6])k.put(d,k.box(40,.7,.12,m(W)),0,y,2.1);
    if(s>0)k.part('badge',d,{zoom:8});
    /* mount for the pan bar */
    const h=k.group(c,51.4*u,-36.5,0);h.add(k.cyl(21.4,21,m(A)));k.put(h,k.rbox(20,17,14,3,m(A),1.5),-9*u,11,0);const r=Q.rosette(19.6,0);r.add(k.ring(8,3.4,4.6,m(B)));r.add(k.cyl(3.6,1.8,m(R)));k.put(h,r,0,0,20.6);for(const [a,o] of [[-1,-1],[1,1]])k.put(r,k.cyl(3.7,3.4,m(G)),a*10*u,o*-10*(-1),0);for(const [a,o] of [[-1,-1],[1,1]])k.put(r,k.cyl(1.6,.3,m(R),{seg:6}),a*10*u,o*10,3.35);k.part('mount',r,{zoom:7,az:s>0?.3:-.3})}

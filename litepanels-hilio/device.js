@@ -1,0 +1,43 @@
+/* Litepanels Hilio (H72). Facts: user manual, ©2012 (p = PDF page; printed page = PDF page - 4). */
+const PH = { t: 'Data sheet', n: 'Litepanels Hilio data sheet (PDF)', s: '4wall.com', u: 'https://cdn01.4wall.com/cms/rentals/files/f572a84e47884a.pdf' }, T = (n, say, steps, o) => ({ n, say, steps, ...o });
+Guide({
+  title: 'Litepanels Hilio', maker: 'Litepanels', example: 'dimmer, dmx address, fan noise',
+  intro: 'The Hilio is a strong LED light with 72 one-watt daylight LEDs in a narrow 15° beam. It lights a subject up to 7.6 m away. You dim it with a knob on the rear or from a DMX desk.',
+  manual: { url: 'https://www.adorama.com/col/productManuals/LPAHLF.pdf', name: 'Litepanels Hilio User Manual (PDF)', date: '2012', offset: 0, label: n => 'p. ' + (n - 4), page: n => 'https://www.adorama.com/col/productManuals/LPAHLF.pdf#page=' + n, note: 'This is the maker\'s manual, opened at the dealer Adorama. The numbers are the page numbers printed in the manual.' },
+  sources: [{ n: PH.n, url: PH.u }],
+  dist: 15.5, center: [0, -1.4, 0], floor: -5.15,
+  views: { main: { n: 'Rear, angled', az: 205, el: 12, d: 15.5 }, rear: { n: 'Rear', az: 180, el: 0, d: 15 }, panel: { n: 'Controls', az: 180, el: 0, d: 7.5, t: [0, -1.15, 0] }, front: { n: 'Front', az: 0, el: 0, d: 15 }, fronta: { n: 'Front, angled', az: 32, el: 12, d: 15.5 }, side: { n: 'Side', az: 90, el: 0, d: 15 } },
+  groups: [{ id: 'ctl', n: 'Controls', zoom: 6 }, { id: 'con', n: 'Connections', zoom: 5 }, { id: 'body', n: 'Light and body', zoom: 9 }, { id: 'mnt', n: 'Mounting', zoom: 9 }],
+  start: { n: 'Pick a part', what: 'Drag to turn the light. Tap a part to read what it does.' },
+  controls: [
+    { id: 'power', n: 'Power switch', label: 'POWER ON / OFF', g: 'ctl', what: 'Turns the light on and off.', pos: [['I', 'On'], ['O', 'Off']], p: 8, k: 'on off aan uit schakelaar' },
+    { id: 'dim', n: 'Dimmer knob', label: 'MANUAL DIMMING, MIN, MAX', g: 'ctl', what: 'Sets the brightness from 0 to 100%. The colour of the light stays the same.', pos: [['All the way clockwise', '100%'], ['All the way back', '0']], p: 9, k: 'brightness helderheid dimmen intensity' },
+    { id: 'silent', n: 'Extended silent mode', label: 'EXTENDED SILENT MODE', g: 'ctl', what: 'Keeps the light silent for longer. The fans then start at 65 °C, not at 50 °C.', warn: 'This goes back to 50 °C each time you switch the light off. The light turns itself off at 85 °C and works again when it has cooled.', p: 9, k: 'fan noise ventilator geluid stil quiet cooling' },
+    { id: 'dmxadr', n: 'DMX address', label: 'CHANNEL SELECTION', g: 'ctl', what: 'Three counters for the DMX address of this light. Press + or − at each digit.', spec: [['Valid addresses', '001 to 512']], use: 'Give each light its own address. Lights with the same address dim together.', p: 10, k: 'channel kanaal dmx512 remote' },
+    { id: 'term', n: 'Terminate switch', label: 'TERMINATE', g: 'ctl', what: 'Closes the end of the DMX line. Set it only on the last Hilio of the chain.', pos: [['Down', 'Terminated']], p: 10, k: 'dmx termination afsluiten last' },
+    { id: 'dmxled', n: 'DMX activity light', label: 'DMX ACTIVITY', g: 'ctl', what: 'A light in the DMX field. The manual shows it but does not explain it.', p: 10, k: 'led indicator lampje' },
+    { id: 'dmx', n: 'DMX in and out', label: 'DMX IN, OUT', g: 'con', what: 'Two jacks for the DMX line. Both can be input or output.', use: 'From the desk to the first light: the Litepanels cable 906-0006 (5-pin XLR to RJ45). Between lights: a normal CAT5 network cable.', spec: [['Type', 'RJ45']], p: 10, k: 'rj45 cat5 daisy chain remote desk' },
+    { id: 'dcin', n: 'Power in', label: 'POWER IN, 24V DC', g: 'con', what: 'For the power adapter that comes with the light.', warn: 'Use only an approved adapter. Another one can damage the light and ends the warranty.', spec: [['Type', '3-pin XLR, locking'], ['Pin 1', 'Ground'], ['Pin 2', '+24 V'], ['Power', '115 W']], p: [7, 8, 9], k: 'voeding adapter xlr stroom' },
+    { id: 'leds', n: 'LEDs', label: 'No label', g: 'body', what: '72 daylight LEDs of one watt each.', spec: [['Colour', '5600 K, daylight'], ['Beam', '15°'], ['Reach', 'up to 7.6 m (25 ft)']], p: 7, k: 'daylight beam angle colour temperature kleurtemperatuur filter' },
+    { id: 'vents', n: 'Air openings', label: 'No label', g: 'body', what: 'Openings for the fans inside.', warn: 'Do not cover them.', p: [5, 6, 7], k: 'fan ventilation koeling' },
+    { id: 'body', n: 'Housing', label: 'No label', g: 'body', what: 'Anodized aluminium. Clean it with a dry cloth.', spec: [['Size', '356 x 254 x 102 mm'], ['Weight', '5.9 kg'], ['Temperature', '-32 to +49 °C'], ['Humidity', 'up to 85%']], p: [6, 7], k: 'size weight maat gewicht clean' },
+    { id: 'name', n: 'Name', label: 'LITEPANELS, MODEL H72', g: 'body', what: 'The model name. H72 is the Hilio with 72 LEDs.', p: 8 },
+    { id: 'yoke', n: 'Yoke', label: 'No label', g: 'mnt', what: 'The bracket that holds the light and lets it tilt.', p: 7, k: 'beugel tilt bracket' },
+    { id: 'handle', n: 'Locking handles', label: 'No label', g: 'mnt', what: 'Two spring-loaded handles. They fix the tilt of the light.', p: 7, k: 'tilt lock kantelen vastzetten' },
+    { id: 'pin', n: 'Junior pin', label: 'No label', g: 'mnt', what: 'Goes into the socket of a light stand.', spec: [['Size', '28.5 mm (1-1/8")']], p: 8, ref: PH, k: 'stand statief spigot' },
+    { id: 'mplate', n: 'Mounting area', label: 'No label', g: 'mnt', what: 'Here goes the optional plate that holds the power adapter.', warn: 'Mount the bracket with its opening up, so the adapter can\'t fall out.', p: 11, k: 'gimbal adapter plate power supply bracket' },
+    { id: 'slots', n: 'Mounting slots', label: 'No label', g: 'mnt', what: 'The plate hooks into two of these slots.', p: 11 }, { id: 'align', n: 'Alignment holes', label: 'No label', g: 'mnt', what: 'Help you to put the plate in the right place.', p: 11 }, { id: 'lock', n: 'Locking pin hole', label: 'No label', g: 'mnt', what: 'The spring pin of the plate snaps in here.', p: 11 }],
+  tasks: [
+    T('Make the light brighter or darker', 'dim brightness intensity feller donkerder dimmen', ['Turn the dimmer knob to the right for more light, to the left for less.'], { p: 9, c: 'dim' }),
+    T('Stop the fan noise for a recording', 'silent fan noise geluid stil opname', ['Press EXTENDED SILENT MODE.', 'The fans now start at 65 °C, not at 50 °C.', 'Press it again after each time you switch the light off.'], { p: 9, c: 'silent' }),
+    T('Control the light from a DMX desk', 'dmx remote desk aansturen afstandsbediening', ['Connect the desk to the first light with the cable from 5-pin XLR to RJ45.', 'Connect the next lights with CAT5 cables.', 'Set an address on each light.', 'Set TERMINATE down on the last light only.'], { p: 10, c: ['dmx', 'dmxadr', 'term'] }),
+    T('Set the DMX address', 'channel address adres kanaal', ['Press + or − at each of the three digits.', 'Use 001 to 512.'], { p: 10, c: 'dmxadr' }),
+    T('Dim several lights together', 'group same address samen groep', ['Give the lights the same DMX address.'], { p: 10, c: 'dmxadr' }),
+    T('The light turned itself off', 'overheat too hot uitgevallen heet', ['At 85 °C the light switches itself off.', 'Let it cool. It then works again.', 'Keep the air openings free.'], { p: 9, c: 'vents' }),
+    T('Put the power adapter on the back', 'mount adapter power supply plate ophangen', ['You need the optional mounting plate.', 'Put it in the alignment holes and two of the slots.', 'Turn it clockwise until the pin snaps in.', 'Put the adapter in, with the opening of the bracket up.'], { p: 11, c: ['mplate', 'slots', 'align', 'lock'] }),
+    T('Take the mounting plate off', 'remove plate bracket losmaken', ['Take the adapter out first.', 'Pull the spring pin out.', 'Turn the bracket counter-clockwise.'], { p: 11, c: 'lock' })],
+  modelNote: 'Built to the size in the manual, with positions measured in its photos.',
+  unsure: ['The thickness of each part of the body is estimated from two photos. The whole light is 102 mm deep in the manual, 76 mm in the data sheet.', 'The air openings are visible on one side in the photo of the manual, so the model shows them only there.', 'The printing on the rear follows the photo in the manual. The data sheet shows a light with another logo.'],
+  gaps: ['The manual says 24 V DC for the power input. The data sheet also names 28 V DC for battery use.', 'The manual says "115W current draw"; this is the power that the light uses.', 'Addresses above 512 are kept for special functions, which the manual does not describe.'],
+  build: k => LPMODEL(k, 'hilio')
+});

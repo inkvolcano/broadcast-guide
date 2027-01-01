@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>9501-DCDA and 9502-DCDA working copy</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600&family=Barlow:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="../cobalt-shared/cbui.css"><style>#cd{display:flex;gap:6px;margin:0 0 10px}#cd button{flex:1;min-height:40px;border:1px solid #6b7074;border-radius:5px;background:transparent;color:inherit;font:600 15px Barlow,Arial,sans-serif;cursor:pointer}#cd button[aria-pressed=true]{background:#24525c;color:#fff}</style></head>
+<body><div id="cd"></div><div id="w"></div>
+<script src="menus.js"></script><script src="../cobalt-shared/cbui.js"></script><script>
+// one window per card; a link to a page that only the other card has changes the card first
+const H=location.hash.slice(1).split('~'),two=H[0]=='2',C=CBDCDA(two?1:0),card=(n,q)=>{location.hash=n+(q?'~'+q:'');location.reload()};
+document.getElementById('cd').append(...['9501-DCDA','9502-DCDA'].map((t,i)=>{const e=document.createElement('button');e.textContent=t;e.setAttribute('aria-pressed',two==!!i);e.onclick=()=>{if(two!=!!i)card(i+1)};return e}));
+const need=m=>{const g=m.go||m.act||'',x=/^([12])!/.exec(g);return x&&(x[1]=='2')!=two?x[1]:null},cut=x=>x&&x.replace(/^[12]!/,'');
+addEventListener('message',e=>{const g=e.data&&e.data.guide;if(!g||!(g.go||g.act))return;const n=need(g);if(n){e.stopImmediatePropagation();card(n,(g.go?'g':'a')+encodeURIComponent(cut(g.go||g.act)));return}if(g.go)g.go=cut(g.go);if(g.act)g.act=cut(g.act)});
+CBUI(C,{url:'https://cobaltdigital.com/wp-content/uploads/2024/12/950'+(two?2:1)+'DCDA-OM_V1.8.pdf',first:'Input Video',note:'Drawn after the pictures in the manual (V1.8), which show each group of settings by itself. The one picture of the whole window is from an older version with other names for the tabs, so the places of the tabs are our choice. Values that belong to one real card, such as temperatures, stay empty. The connected signals, the test pictures and the practice tasks are our own examples.'});
+window.__sim={go:g=>{const n=/^[12]!/.exec(g);if(n&&(g[0]=='2')!=two)return 'other card';g=cut(g);const [id,k]=g.split('/');if(/^(sig|set|tab|reboot)/.test(g)){for(const q of g.split('|')){const [x,y,z]=q.split(':');if(x=='set'&&!__cb.REG[z]||x=='tab'&&!C.pages.some(p=>p.id==y))return false}__cb.cmd(g);return true}const pg=C.pages.find(p=>p.id==id);if(!pg)return false;__cb.goto(g);return !k||__cb.U.on==k}};
+if(H[1]){const q=decodeURIComponent(H[1].slice(1));history.replaceState(0,'','#'+H[0]);H[1][0]=='g'?__cb.goto(q):__cb.cmd(q)}
+</script></body></html>

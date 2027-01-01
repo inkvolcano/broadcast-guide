@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice display of the lens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Barlow,"Segoe UI",Arial,sans-serif;color:#e8ebea;background:#141617}
+button,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #86d3d1;outline-offset:2px}
+.pan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 22px;align-items:center;padding:18px;background:#232627;max-width:900px;margin:0 auto}
+#lcd{display:block;width:100%;background:#050605;border-radius:9px}
+.keys{display:grid;justify-items:center;gap:14px}
+.joy{position:relative;width:148px;height:148px;border-radius:50%;background:#0f1011}
+.joy button{position:absolute;width:48px;height:48px;border:0;background:none;padding:0;font-size:17px;line-height:1}
+.joy [data-a=up]{left:50px;top:0}.joy [data-a=down]{left:50px;bottom:0}.joy [data-a=left]{left:0;top:50px}.joy [data-a=right]{right:0;top:50px}
+.joy [data-a=set]{left:49px;top:49px;width:50px;height:50px;border-radius:50%;background:#3a3e40;font-size:14px;font-weight:600}
+.joy button:active{color:#ece93a}
+.disp{border:0;background:none;padding:0;display:grid;justify-items:center;gap:4px;font-size:13px;letter-spacing:.04em}.disp i{width:42px;height:42px;border-radius:50%;background:#3a3e40;box-shadow:0 0 0 5px #0f1011}.disp{gap:9px}
+#say{min-height:4.4em;margin:0 auto;max-width:900px;padding:11px 18px;font-size:15px;background:#1b1e1f}
+.more{max-width:900px;margin:0 auto;padding:12px 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 16px}
+.more label{display:grid;gap:3px;font-size:14px;color:#c0c6c7}.more select,.more button{min-height:40px;padding:5px 10px;border:1px solid #454b4d;border-radius:5px;background:#26292b;color:#e8ebea;font-size:15px;width:100%;text-align:left}
+.more button{align-self:end}
+@media(max-width:560px){.pan{grid-template-columns:minmax(0,1fr);padding:12px}.keys{grid-template-columns:auto auto;gap:30px;justify-content:center;align-items:center}#say,.more{padding-inline:12px}}
+.is{max-width:900px;margin:0 auto;padding:14px 18px 18px;background:#1b1e1f}.is h2{font-size:17px;font-weight:600;margin:0 0 10px}.isb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end}.isb label{display:grid;gap:3px;font-size:14px;color:#c0c6c7}.isb select,.isb button{min-height:40px;padding:5px 10px;border:1px solid #454b4d;border-radius:5px;background:#26292b;color:#e8ebea;font-size:15px;width:100%;text-align:left}.isb button[aria-pressed=true]{border-color:#86d3d1;background:#23393a}.is p{margin:12px 0 0;font-size:15px;min-height:4.2em}
+</style></head><body>
+<div class="pan"><canvas id="lcd" role="img" aria-label="Lens display"></canvas><div class="keys"><div class="joy" role="group" aria-label="Display control key"><button data-a="up" aria-label="Up">▲</button><button data-a="left" aria-label="Left">◀</button><button data-a="set" aria-label="Press in, Set">Set</button><button data-a="right" aria-label="Right">▶</button><button data-a="down" aria-label="Down">▼</button></div><button class="disp" data-a="disp"><i></i>DISPLAY</button></div></div>
+<p id="say" aria-live="polite"></p>
+<div class="more"><label>Go straight to<select id="go"></select></label></div>
+<section class="is" aria-label="Image stabilizer"><h2>Image stabilizer</h2><div class="isb"><button data-a="ison" id="b_on">Slide IS ON</button><button data-a="isoff" id="b_off">Press IS OFF</button><button data-a="x:hold:1" id="b_pan">Hold PAN</button>
+<label>EFFECT switch<select id="s_eff"><option value="VH">V+H</option><option value="V">V</option></select></label><label>IS MODE switch<select id="s_mode"><option value="T">TRIPOD</option><option value="P">PORTABLE</option></select></label><label>Mode on the display<select id="s_set"><option>STD</option><option>HIGH</option></select></label></div><p id="iss" aria-live="polite"></p></section>
+<script src="menus.js"></script><script src="lcd.js"></script><script>
+{const $=q=>document.querySelector(q),m=new URLSearchParams(location.search).get('m')||'hj15',L=LongLCD(m),cv=$('#lcd'),M=HJ15_MENUS(),X={am:'A',zk:'S',zoom:1,foc:0,iris:0,mac:0,vol:.5,press:'',lock:1,led:0,mode:'T',eff:'VH',hold:0};
+const T={};for(const t of M)for(const i of t.items)if(i.go)T[i.go.replace(/^\w+\//,'')]=i;
+const X2={gotop:'Set goes to the Top screen, down goes back.','zoom|Movement':'The lens manual names Movement but does not show the screen behind it.'};
+let last='';
+const say=()=>{if(L.note)return L.note;if(!L.on)return 'The display is off. Press DISPLAY.';const p=L.st[L.st.length-1],w=L.where();if(p.err)return 'Connect the cable first. Here you can choose it below the screen. DISPLAY goes back.';
+ const t=T[w];if(t)return t.n+'. '+t.what+(p.id=='top'?(p.ed?' Choose with left and right, then press Set.':/menu|gain|zm|basic/.test(w)?' Press Set.':' Press Set to change it.'):'');
+ return X2[w]||X2[p.id]||(p.c?'':L.st.length>2||p.par?'Down goes to the settings, up or Set goes back.':'The cursor is on the title: down goes to the settings, up leads back to the Top screen.')};
+const USE={TSTD:'Suits the tripod with a lot of panning. The picture moves least at the end of a pan.',THIGH:'Suits the tripod with less panning.',PSTD:'Suits work on the shoulder.',PHIGH:'Gives the strongest stabilization, but the picture moves most at the end of a pan.'};let SET='STD';
+const isay=()=>{$('#b_on').setAttribute('aria-pressed',!X.lock);$('#b_pan').setAttribute('aria-pressed',!!X.hold);$('#b_pan').textContent=X.hold?'Let go of PAN':'Hold PAN';$('#s_eff').value=X.eff;$('#s_mode').value=X.mode;$('#s_set').value=SET;
+ $('#iss').textContent=X.lock?'The stabilizer is off and locked. Lock it like this before you switch the camera on, and again when you are done: switching the camera off does not lock it.':X.hold?'While you hold PAN the stabilizer pauses, so that a pan ends without a jump.':'The stabilizer is on and the IS lamp is lit. It works '+(X.eff=='V'?'only up and down.':'sideways and up and down.')+' '+USE[X.mode+SET]};
+const show=()=>{L.auto=X.am=='A';isay();const fr=L.frame(),j=JSON.stringify([L.on,fr,X]);if(j!=last){last=j;LongLCD.draw(cv.getContext('2d'),cv.width,cv.height,fr);parent.postMessage({sim:{state:{on:L.on,f:fr,x:{...X}}}},'*')}const s=say();if($('#say').textContent!=s)$('#say').textContent=s};
+const cl=v=>Math.max(0,Math.min(1,v));
+const act=a=>{if(a=='ison'){X.lock=0;X.led=1;show();return}if(a=='isoff'){X.lock=1;X.led=0;X.hold=0;X.press='isoff';show();setTimeout(()=>{X.press='';show()},220);return}if(a=='x:hold:1'&&X.lock){L.note='';show();return}if(a=='x:hold:1'&&X.hold){X.hold=0;show();return}const t=/^x:(\w+):(.+)$/.exec(a);if(t){const k=t[1],v=t[2];if(/^[+-]/.test(v))X[k]=+cl(X[k]+(+v)).toFixed(2);else X[k]=/^(mac|hold|vol|zoom|foc|iris)$/.test(k)?+v:v;if(k=='isp'&&!X.isp)X.ison=0;X.press=''}else{if(/^(up|down|left|right|set|disp)$/.test(a))X.press=a;L.act(a);}show();if(X.press)setTimeout(()=>{X.press='';show()},220)};
+const go=g=>{L.open(g);show()};
+/* holding left or right repeats: our own shortcut, so that a value such as 800 is quick to change */
+let hold=0,rep=0,did=0;const stop=()=>{clearTimeout(hold);clearInterval(rep);hold=rep=0};
+document.addEventListener('pointerdown',e=>{did=0;const b=e.target.closest('[data-a=left],[data-a=right]');if(b)hold=setTimeout(()=>{rep=setInterval(()=>{did=1;act(b.dataset.a)},60)},450)});for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,stop);
+document.addEventListener('click',e=>{stop();const b=e.target.closest('[data-a]');if(b&&!did)act(b.dataset.a);did=0});
+$('#go').innerHTML='<option value="">Choose a setting</option>'+M.filter(t=>t.items.some(i=>i.go)).map(t=>'<optgroup label="'+t.n+'">'+t.items.filter(i=>i.go).map(i=>'<option value="'+i.go+'">'+i.n.replace(/</g,'&lt;')+'</option>').join('')+'</optgroup>').join('');for(const [i,k] of [['#s_eff','eff'],['#s_mode','mode']])$(i).onchange=e=>act('x:'+k+':'+e.target.value);$('#s_set').onchange=e=>{SET=e.target.value;show()};$('#go').onchange=e=>{if(e.target.value)go(e.target.value);e.target.value=''};
+addEventListener('keydown',e=>{if(e.target.matches('select'))return;const a={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(a){e.preventDefault();act(a)}});
+addEventListener('message',e=>{const q=e.data&&e.data.guide;if(e.source!=parent||!q)return;if(q.go)go(q.go);if(q.act)act(q.act)});
+setInterval(()=>{if(L.on&&L.tick())show()},180);
+let w0=0;const fit=()=>{const w=cv.clientWidth,d=Math.min(3,devicePixelRatio||1);if(w&&w!=w0){w0=w;cv.width=Math.round(w*d);cv.height=Math.round(cv.width*68/132);last='';show()}parent.postMessage({sim:{h:document.documentElement.scrollHeight}},'*')};
+new ResizeObserver(fit).observe(document.body);L.act('disp');fit();window.__sim={L,act,go,X,say,show,T,M}}
+</script></body></html>

@@ -1,0 +1,88 @@
+/* Menu of the Z CAM E2, firmware 0.89, manual v0.6. Order and first values: the menu pictures; the rest in the order of the text.
+   [name, page, values or type, value at start, what, extra search words, only when] */
+window.E2MENU = (() => {
+  const n = (a, b) => ({ r: [a, b] }), OO = ['Off', 'On'], ED = ['Disable', 'Enable'], CO = ['Red', 'Green', 'Blue', 'Orange', 'White'], sub = (...x) => ({ sub: x }), info = t => ({ info: t });
+  return [
+    ['Record', 'Record', 13, [
+      ['Resolution', 13, ['4K (Low Noise)', 'C4K (Low Noise)', '4K', 'C4K', 'C4K 2.4:1', '4K 2.4:1', '3696x2772(LN)', '3696x2772', '3312x2760', 'Super 16', '1920x1080'], '4K', 'Picture size. The low noise versions have less noise in dark parts, but moving things look more skewed.', '4k size formaat'],
+      ['Project FPS', 14, ['23.98', '24', '25', '29.97', '50', '59.94'], '29.97', 'Frame rate of the project. The low noise versions go up to 29.97.', 'frame rate'],
+      ['File Format', 14, ['MOV', 'MP4'], 'MOV', 'The kind of file.'],
+      ['Split Duration', 14, ['1min', '5min', '10min', '15min', '20min', '30min', '60min'], '5min', 'The camera starts a new file after this time. Join the parts with the program Z CAM Video Concatenator, or sound and picture do not stay together.'],
+      ['Time Code', 15, sub(['Source', 15, ['Internal', 'External'], '', 'Where the time code comes from.'], ['Value', 15, ['Reset', 'Manual', 'Current'], '', 'Reset sets it to zero. Manual lets you type it. Current takes the camera clock.'], ['Count Up', 15, ['Rec Run', 'Free Run'], '', 'Rec Run counts only while you record. Free Run always counts, also with the camera off.'], ['Mode', 15, ['DF', 'NDF'], '', 'With or without drop frame.'], ['HDMI Display', 15, OO, '', 'Show the time code on the HDMI output.']), '...', 'Source, value, and how it counts.', 'timecode tijdcode'],
+      ['Playback FR', 15, ['Default', 'VFR'], '', 'Default plays at the project rate, so a high frame rate gives slow motion. VFR plays at normal speed.', 'slow motion'],
+      ['Meta Setup', 16, sub(['Camera ID', 16, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], '', 'A letter for this camera.'], ['Reel Name', 16, { r: [1, 999], pad: 3 }, '', 'Number of the reel.']), '...', 'Camera letter and reel number for the file names.', 'metadata'],
+      ['Pre Roll', 16, OO, '', 'Also saves the 5 seconds before you press Record. A red circle flashes on the screen.', 'cache buffer']]],
+    ['Video', 'Video', 16, [
+      ['Variable Framerate', 16, ['Off', '60', '120', '150', '160', '240'], 'Off', 'Film faster or slower than the project rate, for slow or fast motion. The highest rate depends on the resolution. This copy has only the rates that the manual names.', 'vfr slow motion slowmo'],
+      ['Encoder', 18, ['H.264', 'H.265', 'ProRes 422 Proxy', 'ProRes 422 LT', 'ProRes 422', 'ProRes 422 HQ', 'ZRAW'], 'H.265', 'How the video is stored. H.264 has 8 bits, H.265 and ProRes 10 bits.', 'codec raw prores'],
+      ['Bitrate', 19, ['High', 'Medium', 'Low'], 'High', 'Quality and file size. Not for ProRes and ZRAW.', 'quality'],
+      ['Proxy File', 20, OO, 'Off', 'Also records a small file. Not with the bit rate on High, and not with ZRAW.'],
+      ['Rotation', 20, ['Normal', 'Upside Down'], 'Normal', 'Turns the recording by 180 degrees, up to 30 frames a second. The screen and HDMI do not turn.', 'flip upside down ondersteboven'],
+      ['WDR', 20, OO, 'Off', 'More detail in bright and dark parts: 16 stops. Only with Z-Log2, and not with ZRAW. The camera restarts.', 'wide dynamic range'],
+      ['Timelapse', 21, { lapse: 1 }, 'Off', 'One picture at each interval, from 0.2 to 60 seconds. Variable Framerate must be Off.', 'interval'],
+      ['VFR Control', 21, ['Coarse', 'Fine'], '', 'Fine changes the frame rate by 1 at a time.']]],
+    ['Audio', 'Audio', 21, [
+      ['Encoder', 21, ['None', 'AAC', 'PCM'], 'AAC', 'How the sound is stored.', 'codec'],
+      ['Input', 21, ['Off', 'Microphone', 'XLR', 'Mic Left + XLR Right', 'Mic Right + XLR Left'], 'Microphone', 'Microphone is the one inside, or the one in the 3.5 mm jack.', 'mic xlr source'],
+      ['Input Level', 21, sub(['Control', 22, ['Auto', 'Manual'], '', 'Automatic or by hand.'], ['Manual Gain', 22, { r: [-18, 6], u: 'dB' }, '0dB', 'Level of the input.']), '0dB', 'Automatic, or a level from -18 to 6 dB. The text of the manual calls it Input Gain.', 'gain volume'],
+      ['Output Lever', 22, { r: [-6, 6], u: 'dB' }, '0dB', 'Level of the headphones, -6 to 6 dB. The picture of the menu has this spelling. The text calls it Output Gain.', 'headphone volume koptelefoon'],
+      ['Phantom Power', 22, ED, 'Disable', 'Power for microphones on the XLR input. Input must be set to XLR.', '48v'],
+      ['Audio Level Display', 22, ED, '', 'Sound meters on the screen.', 'vu meter']]],
+    ['Exposure', 'Exposure', 22, [
+      ['Flicker Reduction', 22, ['60Hz', '50Hz'], '50Hz', 'Against flickering lamps. 50 Hz for Europe, 60 Hz for North America.', 'flicker knipperen'],
+      ['EV', 22, ['-3.0', '0', '3.0'], '0', 'Brighter or darker in automatic exposure, -3.0 to 3.0. The steps between are not in the manual.', 'exposure compensation'],
+      ['Shutter Angle', 23, ['Auto', '1°', '360°'], 'Auto', 'Shutter time, as an angle or as a speed. Angle from 1 to 360 degrees, speed from 1 second to 1/8000.', 'shutter speed sluitertijd'],
+      ['Aperture', 23, info('F2.8'), 'F2.8', 'Depends on the lens. Empty with a lens without electronics.', 'iris diafragma f-stop'],
+      ['ISO', 23, ['Auto', '500', '2500', '102400'], '500', 'Sensitivity, 500 to 102400. With WDR 250 to 51200. The steps between are not in the manual.', 'gain sensitivity gevoeligheid'],
+      ['Minimum ISO', 23, info(), '', 'Lowest value for automatic ISO, 500 to 3200.', '', 'ISO on Auto'],
+      ['Max ISO', 24, info(), '', 'Highest value for automatic ISO, 1000 to 102400.', '', 'ISO on Auto'],
+      ['Dual Native ISO', 24, ['Auto', 'Low', 'High'], '', 'Which of the two basic settings of the sensor is used.', 'native'],
+      ['Max Shutter Angle', 24, info(), '', 'Limit for the automatic shutter.'],
+      ['Metering Mode', 24, ['Center', 'Average', 'Spot'], '', 'Which part of the picture sets the exposure.', 'lichtmeting'],
+      ['Shutter Operation', 24, ['Speed', 'Angle'], '', 'Set the shutter as a speed or as an angle.'],
+      ['ISO Control', 24, ['Fine', 'Native ISO'], '', 'Native ISO allows only 500 and 2500, or 250 and 1250 with WDR.']]],
+    ['WB', 'White Balance', 24, [
+      ['Mode', 24, ['Auto', 'Incandescent', 'Cloudy', 'D10000', 'Fluorescent', 'Daylight', 'Shade', 'Manual'], 'Auto', 'White balance by itself, for a kind of light, or by hand.', 'white balance witbalans'],
+      ['Kelvin', 25, { r: [2300, 7500], step: 100 }, '4200', 'Colour temperature, 2300 to 7500 K. You can change it in Manual. The size of a step is not in the manual.', 'colour temperature kleurtemperatuur'],
+      ['Tint', 25, n(-100, 100), '5', 'More green or more magenta, -100 to 100. Standard is 0.', 'green magenta'],
+      ['Priority', 25, ['Ambiance', 'White'], 'Ambiance', 'In tungsten light: keep the warm look, or make it whiter.', 'warm']]],
+    ['Focus', 'Focus', 25, [
+      ['Focus Mode', 25, ['MF', 'AF'], 'MF', 'By hand or automatic.', 'autofocus scherpstellen'],
+      ['Focus Area', 25, ['Flexible Zone', 'Human Track'], 'Flexible Zone', 'A zone that you move, or follow a person. Only with AF.', 'tracking', 'Focus Mode on AF'],
+      ['Focus Area Size', 25, ['Small', 'Medium', 'Large'], 'Medium', 'Size of the zone.', '', 'Focus Mode on AF'],
+      ['Change Focus Area', 25, info('...'), '...', 'Move the zone with Up and Down.', '', 'Focus Mode on AF'],
+      ['Continuous AF', 26, OO, 'Off', 'Keeps following a moving subject.', 'caf'],
+      ['Live CAF', 26, OO, '', 'Follows the scene in real time.'],
+      ['CAF Sensitivity', 26, ['High', 'Medium', 'Low'], '', 'How fast continuous focus reacts.'],
+      ['MF Assist', 26, sub(['Preview', 26, OO, '', 'Enlarge before you record.'], ['Recording', 26, OO, '', 'Enlarge while you record.']), '...', 'Shows the picture 2 times larger while you focus by hand.', 'magnify zoom']]],
+    ['Image', 'Image', 26, [
+      ['Image Profile', 26, ['Rec.709', 'Z-Log2', 'Flat', 'HLG'], 'Z-Log2', 'The look. Rec.709 is ready to use. Z-Log2 keeps the most detail for grading. HLG is for HDR.', 'log hdr picture profile'],
+      ['Sharpness', 27, ['Strong', 'Medium', 'Weak'], 'Weak', 'Standard is Medium.', 'scherpte detail'],
+      ['Brightness', 27, n(0, 100), '50', 'Only with Rec.709 or HLG. Standard is 50.', 'helderheid', 'Image Profile on Rec.709 or HLG'],
+      ['Saturation', 27, n(0, 100), '50', 'Only with Rec.709 or HLG. Standard is 50.', 'colour kleur', 'Image Profile on Rec.709 or HLG'],
+      ['Contrast', 27, n(0, 100), '50', 'Only with Rec.709 or HLG. Standard is 50.', '', 'Image Profile on Rec.709 or HLG'],
+      ['Luminance Level', 27, ['Full', 'Limited'], '', 'Full uses 0 to 255, Limited 16 to 235.', 'range']]],
+    ['Connect', 'Connection', 27, [
+      ['Network', 27, sub(['Wi-Fi', 27, OO, 'Off', 'Wireless network of the camera. When it is on, this line shows its name.', 'wifi draadloos'], ['Wi-Fi IP', 27, info('10.98.33.1'), '10.98.33.1', 'Address of the camera on Wi-Fi.'], ['ETH.Mode', 27, ['Router', 'Direct', 'Static'], 'Direct', 'Direct for a cable to one computer. Router if a router gives the address. Static needs a file.', 'ethernet'], ['ETH.IP', 27, info('10.98.32.1'), '10.98.32.1', 'Address of the camera on the cable.', 'ip address']), '...', 'Wi-Fi and network cable.', 'wifi ethernet ip'],
+      ['USB', 28, ['Host', 'Mass storage', 'Network'], 'Host', 'Host for an SSD or a phone. Mass storage to copy files to a computer. Network for control.', 'ssd copy'],
+      ['HDMI', 28, sub(['Display Info.', 28, OO, '', 'Camera settings over the picture on the monitor.', 'osd overlay'], ['Format', 28, ['Auto', 'Manual'], '', 'Auto picks the best format of the monitor.', 'resolution'], ['Use EDID', 29, ED, '', 'Read what the monitor can show.']), '...', 'Output to a monitor.', 'monitor output'],
+      ['Multi Camera', 29, info('Single'), 'Single', 'Shows the position of the switch in the battery bay.', 'sync master slave'],
+      ['UART', 30, ['Controller', 'Pelco D', 'Multiplexer', 'Linear TC'], 'Controller', 'Use of the COM port. Linear TC takes time code through an adapter. Restart the camera after a change.', 'serial rs232 com']]],
+    ['System', 'System', 31, [
+      ['Clear Settings', 31, info('...'), '...', 'All settings back to standard.', 'factory reset'],
+      ['Format Card', 31, info('...'), '...', 'Erases everything on the card or SSD.', 'erase wissen formatteren'],
+      ['Assist Tools', 31, sub(['Display', 31, OO, '', 'All tools on or off. They also show on HDMI, so turn them off for an external recorder.'], ['Scope', 31, ['Disable', 'Waveform', 'Parade', 'Vectorscope'], '', 'A measuring picture on HDMI. You can also set how clear it is.', 'waveform'], ['Peak', 31, sub(['Enable', 31, OO, '', 'Coloured edges on what is sharp.'], ['Color', 31, CO, '', 'Colour of the edges.'], ['Monochrome', 31, OO, '', 'The rest of the picture in black and white.'], ['Threshold', 32, n(10, 100), '', 'A lower value marks more.']), '...', 'Coloured edges on what is sharp.', 'peaking focus'], ['Exposure', 32, sub(['Tool', 32, ['Disable', 'False Color', 'Zebra', 'Monochrome'], '', 'False Color shows only on HDMI.', 'zebra'], ['Zebra1 setting', 32, n(55, 100), '', 'For bright parts.'], ['Zebra2 setting', 32, n(0, 50), '', 'For dark parts.']), '...', 'Zebra, false colour or black and white.', 'zebra false color'], ['Frame Line', 32, sub(['Ratio', 32, ['None', '2.4:1', '2.35:1', '1.9:1', '1.85:1', '4:3'], '', 'Lines on HDMI for another picture shape.'], ['Color', 32, CO, '', 'Colour of the lines.']), '...', 'Lines for another picture shape.', 'guides'], ['Center Mark', 32, sub(['Enable', 32, OO, '', 'A cross in the middle, on HDMI.'], ['Color', 32, CO, '', 'Colour of the cross.']), '...', 'A cross in the middle.']), '...', 'Peaking, zebra, scopes and frame lines.', 'peaking zebra'],
+      ['Load LUT', 32, ['None', 'Rec709', 'V709', 'LC709A', 'zRGB_AR', 'zRGB_AX2', 'F709', 'sRGB', 'sCINE_709', 'Rec2020', 'HLG', 'P3D60', 'P3D65', 'P3DCI', 'Import'], 'HLG', 'A look for the picture that you watch.', 'lut look'],
+      ['Desqueeze Display', 32, ['1x', '1.33x', '1.5x', '2x'], '1x', 'Corrects the view with an anamorphic lens.', 'anamorphic'],
+      ['User Profile', 32, sub(['Save Profile', 32, info('...'), '...', 'Keep the settings in the camera.'], ['Load Profile', 33, ['Profile_00', 'Profile_01'], '', 'Use saved settings.'], ['Save To Card', 33, info('...'), '...', 'Write the settings to the card.'], ['Load From Card', 33, info('...'), '...', 'Read settings from the card.']), '...', 'Save and load all settings.', 'preset'],
+      ['User Button', 33, info('...'), '...', 'Give another function to any button except MENU, such as ISO, Peak, White Balance, AF Lock or Magnifier.', 'assign custom'],
+      ['Record Indicator', 33, OO, '', 'The lights on the front and back.', 'tally led'],
+      ['Restore Lens Pos.', 33, ED, '', 'Remembers the focus when the camera is off. Only with the same lens.'],
+      ['LCD Brightness', 33, n(10, 100), '50', 'Standard is 50.', 'screen'],
+      ['Power', 33, sub(['Auto Power Off', 33, ['Off', '30s', '1min', '2mins', '4mins', '8mins', '15mins'], '', 'Switches off by itself.'], ['Low Alarm', 33, info('...'), '...', 'Warning voltage. NP-F 6.6 to 7.0 V, standard 6.8 V. V-mount 13.1 to 13.5 V, standard 13.5 V.', 'battery']), '...', 'Automatic off, and the battery alarm.'],
+      ['Language', 33, ['简体中文', 'English'], 'English', 'Chinese or English.'],
+      ['Date / Time', 33, info('...'), '...', 'Set the clock.', 'clock'],
+      ['Time Zone', 33, info('...'), '...', 'Set the time zone.'],
+      ['Camera Status', 34, { status: 1 }, '...', 'Space on the card, temperature, firmware version and serial number.', 'temperature version'],
+      ['Version', 34, info(), '', 'Firmware version. Press OK to update with a file on the card.', 'firmware update']]]];
+})();

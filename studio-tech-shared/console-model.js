@@ -1,4 +1,4 @@
-/* 3D model of the Model 204 and Model 206. Millimetres; x right, y up from the table, front towards +z.
+/* 3D model of the Model 204, 205 and 206. Millimetres; x right, y up from the table, front towards +z.
    Rear measured in the rear photo of the user guide (page 5, 0.115 mm a pixel). Front, slope and print worked out from the angled photo on the same page, with the overall size of page 28. */
 function STConsole3D(k, M) {
   const s = .085, T = k.T, H = STHW(k, s), { P } = { P: H }, { put, bx, rb, cy, pl, txt } = H, all = new T.Group; k.scene.add(all); all.position.y = -26 * s;
@@ -19,6 +19,7 @@ function STConsole3D(k, M) {
   const y = 8.8, ln = (p, q, v = y) => H.line(slope, p, q, v, Z - .02); ln(-48, -43); ln(-38, -23.6); ln(-18.8, 2); ln(17.6, 38); ln(42.8, 47.8); txt(slope, 'A', 3, -40.6, y, Z); txt(slope, 'B', 3, -21.3, y, Z); txt(slope, 'PHONES', 3, 9.7, y, Z); txt(slope, 'C', 3, 40.5, y, Z);
   const cap = (key, id, x, w, h, v) => { const g = H.cap(key, w, h, 1); k.part(id, g, { press: .06, zoom: 6 }); H.lit(g); put(slope, g, x, v, .12); };
   if (M == 204) { H.box(slope, 29.6, 35.6, 5, -16.2, 48.2, Z - .02); H.box(slope, 29.6, 35.6, 5, 16.6, 48.2, Z - .02); txt(slope, 'MAIN', 2.9, -16.6, 61.7, Z); txt(slope, 'TALKBACK', 2.9, 16.4, 61.7, Z); cap('main', 'main', -15.8, 16.2, 17.4, 48.2); cap('tb1', 'talk', 17, 16.2, 17.4, 48.2); }
+  else if (M == 205) { H.box(slope, 30.5, 34, 5, -25.9, 48.4, Z - .02); H.box(slope, 47.4, 33.6, 5, 18.3, 48.5, Z - .02); txt(slope, 'MAIN', 2.9, -25.5, 62, Z); txt(slope, 'TALKBACK', 2.9, 18.1, 62, Z); txt(slope, '1', 3, 9.3, 35.1, Z); txt(slope, '2', 3, 26.7, 35.1, Z); cap('main', 'main', -25.5, 16.2, 17.4, 48.2); cap('tb1', 'tb1', 9.5, 16.2, 17.4, 48.3); cap('tb2', 'tb2', 27.4, 16.2, 17.4, 48.3); }
   else { H.box(slope, 83, 33.4, 4.5, 1, 48.6, Z - .02); txt(slope, 'MAIN', 2.9, -25.8, 61.4, Z); txt(slope, 'TALKBACK', 2.9, 9.2, 61.4, Z); H.line(slope, -14.7, -.9, 61.4, Z - .02); H.line(slope, 19.3, 32.9, 61.4, Z - .02); [1, 2, 3].forEach(n => txt(slope, String(n), 3, -26.6 + n * 17.7, 35.1, Z)); ['main', 'tb1', 'tb2', 'tb3'].forEach((q, i) => cap(q, i ? 'talk' : 'main', -25.3 + i * 17.7, 16.4, 17.6, 49)); }
   /* rear: millimetres from the middle, seen from behind */
   const R = k.face(all, 'right', 0, 0, (F - D + 2.4) * s), X = p => (p - 477) * .1149, Y = p => (470 - p) * .1149, rp = (id, g, x, yy, q = {}) => { k.part(id, g, { zoom: 6, ...q }); put(R, g, X(x), Y(yy), 0); }, rt = (t, h, x, yy, al) => txt(R, t, h, X(x), Y(yy), .06, { align: al || 'center' });
